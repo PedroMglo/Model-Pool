@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "models": [
+    {
+      "id": "nli-minilm", "source": "MoritzLaurer/multilingual-MiniLMv2-L6-mnli-xnli",
+      "engine": "onnx-cpu", "capabilities": ["verify_claim", "classify"],
+      "languages": ["pt", "en", "multilingual"], "license": "MIT",
+      "files": ["onnx/model.onnx", "onnx/config.json", "onnx/tokenizer.json"],
+      "estimated_peak_mib": 1800, "installable": true, "status": "experimental",
+      "notes": "NLI entailment vs given evidence; zero-shot label scoring. Not a fact checker."
+    },
+    {
+      "id": "e5-small", "source": "intfloat/multilingual-e5-small",
+      "engine": "onnx-cpu", "capabilities": ["embed"],
+      "languages": ["pt", "en", "multilingual"], "license": "MIT",
+      "files": ["onnx/model.onnx", "onnx/config.json", "onnx/tokenizer.json"],
+      "estimated_peak_mib": 1900, "installable": true, "status": "experimental",
+      "notes": "384-dimensional mean-pooled L2-normalized embeddings; query/passage prefixes."
+    },
+    {
+      "id": "mmarco-minilm", "source": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+      "engine": "onnx-cpu", "capabilities": ["rerank"],
+      "languages": ["pt", "en", "multilingual"], "license": "Apache-2.0",
+      "files": ["onnx/model.onnx", "onnx/config.json", "onnx/tokenizer.json"],
+      "estimated_peak_mib": 2000, "installable": true, "status": "experimental",
+      "notes": "Cross-encoder relevance logits, not calibrated probabilities."
+    },
+    {
+      "id": "gliner-multi", "source": "urchade/gliner_multi-v2.1",
+      "engine": "research-pytorch-or-onnx", "capabilities": ["extract_entities"],
+      "languages": ["pt", "en", "multilingual"], "license": "Apache-2.0",
+      "files": [], "estimated_peak_mib": null, "installable": false, "status": "research",
+      "notes": "Requires validated offline tokenizer/backbone provisioning and safe loader before enabling."
+    }
+  ]
+}
