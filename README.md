@@ -1,0 +1,69 @@
+# Model Pool MCP
+
+Standalone, local-first intelligence service for applications and AI agents. Consumers request **capabilities**, not model names. The service resolves specialized providers behind a stable MCP/CLI contract. This is not a new LLM router, chatbot, knowledge store, or inference engine.
+
+**Status: experimental foundation (0.1.0)** — software and MCP protocol smoke tests can run without model weights; real inference and local hardware qualification are pending. Python 3.11–3.13 on Linux, CPU-first. No changes to Coucou or Tesy.
+
+## Quick start (Fedora / Linux)
+
+Install Python and uv using your normal package management. From a terminal:
+
+```bash
+git clone https://github.com/PedroMglo/Model-Pool-MCP-.git
+cd Model-Pool-MCP-
+uv venv --python 3.12
+uv pip install --python .venv/bin/python '.[onnx,install]'
+.venv/bin/model-pool status
+.venv/bin/model-pool install core
+.venv/bin/model-pool status
+.venv/bin/model-pool run < examples/verify.json
+.venv/bin/model-pool run < examples/compose.json
+```
+
+Installation intentionally downloads only three selected ONNX graphs and associated files; approximately 1.4 GB of graph weights alone, plus tokenizer/config files, temporary files and dependencies. Install selectively to save disk (e.g. `model-pool install nli-minilm`). Local artifacts live under `~/.local/share/model-pool-mcp/models`, not in Git. Each download resolves and records the exact source SHA. For reproducing an installation use `model-pool install nli-minilm --revision FULL_SHA`. Do not delete or replace local weights during inference. Upgrades and publisher-signed integrity policy are future work. Run `model-pool verify nli-minilm` to compare files against the local SHA-256 manifest (integrity, not authenticity).
+
+The install command requires internet and trusts official catalog publishers. It downloads no pickle files or repository Python. Inference uses only local files, CPU Execution Provider, no cloud API, no model download. Do not treat untrusted local model directories as safe.
+
+Without models you can still run a Python AST analysis:
+```bash
+echo '{"capabilities":["inspect_python"],"inputs":{"code":"def hello(): pass"}}' | .venv/bin/model-pool run
+```
+
+## MCP
+
+Launch `.venv/bin/model-pool-mcp` as a stdio MCP subprocess. See [client config example](examples/mcp-client.json); replace the absolute path and adapt it to your client schema. No public socket, no server-side access to Drive, source repos, arbitrary files or shell. The caller supplies authorized text, code or evidence.
+
+| Tool | Purpose |
+| --- | --- |
+| capabilities | Discover models, status and available functions |
+| analyze | Prompt + typed inputs, or explicit list of capabilities; bounded deterministic intent planning |
+| verify_claim | Evaluate entailment or contradiction relative to supplied evidence |
+| classify | Zero-shot classification with caller-provided labels |
+| embed | Versioned E5 normalized representations, query or passage |
+| rerank | Relevance ordering of supplied passages |
+| inspect_python | AST syntax, imports and symbols; never executes code |
+
+`analyze` does not interpret arbitrary prompts like a chat LLM; unknown intent or missing fields returns an explicit error. Multiple matching capabilities execute sequentially against supplied inputs, not an autonomous agent. The model pool selects providers without a consumer model override.
+
+## Resource policy
+Default CPU-only, one isolated operation at a time per MODEL_POOL_HOME, one process per capability. The operating system releases worker memory at exit. Model selection checks estimated peak memory and available host RAM; estimates are **not measured limits** or a guarantee against OOM (other processes, cgroups and download overhead can change availability). Each operation has a timeout. No automatic fallback across incompatible embedding representations.
+
+| Environment variable | Default |
+| --- | --- |
+| MODEL_POOL_HOME | ~/.local/share/model-pool-mcp |
+| MODEL_POOL_MAX_ESTIMATED_MIB | 2500 |
+| MODEL_POOL_RESERVE_MIB | 2048 |
+| MODEL_POOL_THREADS | 2 |
+| MODEL_POOL_TIMEOUT_SECONDS | 60 per operation |
+
+Inputs are bounded and models reject sequences over 512 tokens rather than silently truncating. NLI and reranking scores are not calibrated truth probabilities. Embedding representation identity includes model revision; rebuild indexes if identity changes.
+
+## Development
+
+```bash
+uv venv --python 3.12
+uv pip install --python .venv/bin/python -e .
+.venv/bin/python -m unittest discover -s tests -v
+```
+
+Core tests use no model weights or network. Install extras are optional. See [architecture](docs/architecture.md), [catalog](docs/models.md), [roadmap](docs/roadmap.md) and [local acceptance](docs/local-validation.md).
