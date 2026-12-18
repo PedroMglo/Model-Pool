@@ -1,4 +1,4 @@
-# Experimental full capability profile (0.2.0)
+# Experimental full capability profile (0.2.1)
 
 This release extends the *standalone* MCP. Coucou integration remains dormant until Pedro explicitly authorizes it. No router, runtime replacement, or changes to Paperless.
 
@@ -55,3 +55,59 @@ MCP callers use `analyze` or `specialized` tools with a typed request; file cont
 
 ## Local acceptance
 Run the above commands with non-sensitive fixtures. Compare against original models and manually verified annotations. For each capability capture installed revision, correctness, elapsed time, worker RSS, failures, CPU/GPU contention and offline behavior. Distinguish model scores from calibrated probabilities and never treat forecasts as guaranteed. New defaults are experimental until accepted. GLiNER/Docling may need several GiB RAM; estimates are provisional, default model admission max is 6000 MiB, reserve 2048 MiB. Existing resource policy still serializes operations; no hard memory quota.
+
+## Troubleshooting 0.2.1
+
+Initial local profile installation on Fedora/Python 3.12.13 completed. SQLGlot
+(661 ms / 70,128 KiB), SymPy (622 ms / 73,180 KiB), OR-Tools (1,898 ms /
+114,400 KiB) and LinearRegression (1,536 ms / 136,772 KiB) returned expected
+results for the supplied examples. OCR exited successfully on a photograph but
+there was no recognized text (not a positive OCR quality test). GLiNER returned
+AttributeError, Docling returned ConversionError, and Whisper returned TypeError.
+These three failures remain open until real local retests succeed.
+
+The repository now excludes PyAV 19+ (see
+[upstream faster-whisper #1738](https://github.com/SYSTRAN/faster-whisper/issues/1738))
+and constrains Transformers to the 4.x family for the legacy GLiNER/Docling
+profile (see [GLiNER #324](https://github.com/urchade/GLiNER/issues/324) and
+[Docling #3090](https://github.com/docling-project/docling/issues/3090)).
+GLiNER's local tokenizer directory also includes the existing backbone
+configuration. These are compatibility fixes/precautions, not confirmation of
+the original failures' causes. No model catalog artifacts or manifests changed.
+
+Update without downloading weights:
+
+```bash
+git pull --ff-only
+bash scripts/setup.sh --dependencies-only
+.venv/bin/model-pool doctor
+```
+
+As with normal setup, supply the existing model-store directory and profile if
+using an external SSD. The dependency-only path checks package space and skips
+all model metadata/download operations. Run with the selected store as before.
+
+Create non-sensitive fixtures (Pillow from the documents extra):
+
+```bash
+.venv/bin/python scripts/make_test_documents.py
+.venv/bin/model-pool --debug run < examples/extended/entities.json
+.venv/bin/model-pool --debug file analyze_document artifacts/smoke-fixtures/native.pdf --language pt
+.venv/bin/model-pool --debug file analyze_document artifacts/smoke-fixtures/scanned.pdf --language pt
+.venv/bin/model-pool file ocr artifacts/smoke-fixtures/ocr.png --language pt
+```
+
+Expect recognizable text including `MODEL POOL TEST` and `123.45 EUR` in the
+document/OCR outputs. The PNG and scanned PDF share the same visual fixture;
+the native PDF contains selectable text. For audio, use a short known speech
+sample, set its actual spoken language, and compare the transcript manually.
+Check `text_detected` before treating OCR success as a useful extraction.
+
+Debug diagnostics are explicitly CLI-only and write at most the last 16 KiB
+(approximately) of worker stderr to the terminal, while JSON responses remain
+unchanged except for additive OCR metadata. Worker logs and exception details
+may reveal sensitive data, so do not enable diagnostics on private documents
+when collecting shared logs. Use the synthetic fixtures instead. The MCP
+request schema does not expose a debug field. Run `doctor` to capture package
+versions without model imports or contents. Full inference qualification is
+still required on the machine with the installed artifacts.

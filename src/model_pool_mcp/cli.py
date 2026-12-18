@@ -11,9 +11,11 @@ from .service import discover, execute, execution_slot
 
 def main():
     parser = argparse.ArgumentParser(prog="model-pool")
+    parser.add_argument("--debug", action="store_true", help="Local run/file only: show worker logs and traceback on stderr; may contain private content")
     parser.add_argument("--home",help="Existing selected model-store directory; alternatively MODEL_POOL_HOME")
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("status")
+    sub.add_parser("doctor", help="Report local dependency versions without loading or downloading models")
     admin = sub.add_parser("install", help="Explicitly download approved catalog artifacts")
     admin.add_argument("models", nargs="+", help="Catalog ID(s), or core")
     admin.add_argument("--revision", help="Full commit SHA, only for one model")
@@ -30,6 +32,8 @@ def main():
     bench.add_argument("--repeat", type=int, default=3)
     sub.add_parser("serve")
     args = parser.parse_args()
+    if args.debug and args.command not in ("run", "file"):
+        parser.error("--debug is only available for local run/file commands")
     try:
         if args.home:
             home = Path(args.home).expanduser().resolve()
@@ -38,6 +42,9 @@ def main():
             os.environ["MODEL_POOL_HOME"] = str(home)
         if args.command == "status":
             response = discover()
+        elif args.command == "doctor":
+            from .diagnostics import doctor
+            response = doctor()
         elif args.command == "install":
             with execution_slot():
                 response = install_many(args.models, args.revision)
@@ -50,7 +57,7 @@ def main():
             if path.stat().st_size > 16*1024**2:
                 raise PoolError("invalid_input","File exceeds 16 MiB")
             response = execute(Request(capabilities=[args.capability],language=args.language,
-                inputs={"file_b64":base64.b64encode(path.read_bytes()).decode(),"file_type":path.suffix.lower().lstrip(".")}))
+                inputs={"file_b64":base64.b64encode(path.read_bytes()).decode(),"file_type":path.suffix.lower().lstrip(".")}), diagnostics=args.debug)
         elif args.command == "verify":
             with execution_slot():
                 response = verify_artifacts(args.model)
@@ -60,7 +67,7 @@ def main():
                 parser.error("--repeat must be between 1 and 30")
             response = benchmark(Request.model_validate_json(sys.stdin.read(24*1024**2)), args.repeat)
         elif args.command == "run":
-            response = execute(Request.model_validate_json(sys.stdin.read(24*1024**2)))
+            response = execute(Request.model_validate_json(sys.stdin.read(24*1024**2)), diagnostics=args.debug)
         else:
             from .server import main as serve
             serve()

@@ -2,6 +2,8 @@
 import base64
 import binascii
 import json
+import logging
+import sys
 import os
 import shutil
 import subprocess
@@ -112,6 +114,8 @@ def specialized(job):
     cap, data = job["capability"], job["inputs"]
     directory = Path(job["directory"])
     deps = {k:Path(v) for k,v in job.get("dependencies", {}).items()}
+    if job.get("diagnostics") is True:
+        logging.basicConfig(level=logging.INFO, stream=sys.stderr)
     if cap == "extract_entities":
         from gliner import GLiNER
         import torch
@@ -122,7 +126,8 @@ def specialized(job):
             cfg["model_name"] = str(deps["gliner-backbone"])
             (local/"gliner_config.json").write_text(json.dumps(cfg))
             (local/"model.safetensors").symlink_to(directory/"model.safetensors")
-            for filename in ("spm.model","tokenizer_config.json"):
+            # Include the backbone model type for AutoTokenizer fallback.
+            for filename in ("config.json","spm.model","tokenizer_config.json"):
                 (local/filename).symlink_to(deps["gliner-backbone"]/filename)
             model = GLiNER.from_pretrained(str(local), local_files_only=True, map_location="cpu")
             model.eval()
@@ -138,7 +143,9 @@ def specialized(job):
             r = subprocess.run(["tesseract",str(file),"stdout","--tessdata-dir",str(directory),"-l",lang],capture_output=True,text=True,timeout=45)
             if r.returncode:
                 raise PoolError("ocr_failure", "Tesseract failed on supplied image")
-            return {"text": r.stdout[:100000], "limitations": ["OCR may misread characters; limited to 100k chars."]}
+            return {"text": r.stdout[:100000], "text_detected": bool(r.stdout.strip()),
+                    "truncated": len(r.stdout) > 100000,
+                    "limitations": ["OCR may misread characters; empty output means no text recognized, not proof of no text; limited to 100k chars."]}
         if cap == "transcribe":
             from faster_whisper import WhisperModel
             file = _file(data,tmp,{"wav","mp3","flac","m4a","ogg"})

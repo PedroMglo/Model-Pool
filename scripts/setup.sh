@@ -2,6 +2,8 @@
 # Explicit local admin setup; never run from MCP.
 set -euo pipefail
 cd "$(dirname "$0")/.."
+DEPS_ONLY=0
+if [[ "${1:-}" == --dependencies-only ]]; then DEPS_ONLY=1; shift; fi
 HOME_DIR="${1:-${MODEL_POOL_HOME:-$HOME/.local/share/model-pool-mcp}}"
 PROFILE="${2:-full}"
 if [[ "$PROFILE" != full && "$PROFILE" != core && "$PROFILE" != documents && "$PROFILE" != code && "$PROFILE" != audio ]]; then
@@ -44,9 +46,11 @@ else:
         if shutil.disk_usage(path).free < budget: raise SystemExit(f"Insufficient dependency space at {path}")
 PY
 [[ -x "$VENV/bin/python" ]] || uv venv --python 3.12 "$VENV"
-uv pip install --python "$VENV/bin/python" '.[onnx,install]'
-# Check entire weight profile BEFORE installing optional large dependencies.
-"$VENV/bin/model-pool" plan "$PROFILE"
+if [[ "$DEPS_ONLY" == 0 ]]; then
+  uv pip install --python "$VENV/bin/python" '.[onnx,install]'
+  # Check entire weight profile BEFORE installing optional large dependencies.
+  "$VENV/bin/model-pool" plan "$PROFILE"
+fi
 case "$PROFILE" in
   full) EXTRA=full ;;
   core) EXTRA=onnx,install ;;
@@ -55,7 +59,12 @@ case "$PROFILE" in
   audio) EXTRA=onnx,install,audio ;;
 esac
 uv pip install --torch-backend cpu --python "$VENV/bin/python" ".[$EXTRA]"
-# Check again after dependencies; do not download if free space changed.
-"$VENV/bin/model-pool" install "$PROFILE"
+uv pip check --python "$VENV/bin/python"
+if [[ "$DEPS_ONLY" == 0 ]]; then
+  # Check again after dependencies; do not download if free space changed.
+  "$VENV/bin/model-pool" install "$PROFILE"
+else
+  echo "Dependencies updated; existing model artifacts unchanged. No model downloads."
+fi
 "$VENV/bin/model-pool" status
 echo "Use: MODEL_POOL_HOME=$HOME_DIR $VENV/bin/model-pool status (or --home before each command)."

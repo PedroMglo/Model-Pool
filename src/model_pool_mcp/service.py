@@ -66,10 +66,10 @@ def discover() -> dict:
             "transport": "stdio",
             "policy": "experimental; CPU only; one worker per call; no automatic downloads"}
 
-def _run_step(capability: str, req: Request) -> dict:
+def _run_step(capability: str, req: Request, *, diagnostics: bool = False) -> dict:
     started = time.monotonic()
     job = {"capability": capability, "inputs": req.inputs.model_dump(), "language": req.language,
-           "threads": get_int("MODEL_POOL_THREADS", 2, 1, 16)}
+           "threads": get_int("MODEL_POOL_THREADS", 2, 1, 16), "diagnostics": diagnostics}
     if capability in BUILTINS:
         job["engine"] = "builtin"
         provenance = {"engine": BUILTINS[capability], "revision": sys.version.split()[0]}
@@ -96,8 +96,12 @@ def _run_step(capability: str, req: Request) -> dict:
             os.killpg(response.pid,signal.SIGKILL)
         except ProcessLookupError:
             pass
-        response.communicate()
+        _, stderr = response.communicate()
+        if diagnostics and stderr:
+            print(stderr[-16384:], file=sys.stderr)
         raise PoolError("timeout", f"{capability} worker timed out") from None
+    if diagnostics and stderr:
+        print(stderr[-16384:], file=sys.stderr)
     if response.returncode:
         raise PoolError("worker_failure", f"{capability} worker exited with code {response.returncode}")
     try:
@@ -114,7 +118,7 @@ def _run_step(capability: str, req: Request) -> dict:
                     "elapsed_ms": round((time.monotonic() - started) * 1000),
                     "peak_worker_rss_kib": payload.get("peak_worker_rss_kib"), "result": result}
 
-def execute(req: Request) -> dict:
+def execute(req: Request, *, diagnostics: bool = False) -> dict:
     try:
         try:
             steps = plan(req)
@@ -130,15 +134,15 @@ def execute(req: Request) -> dict:
             with execution_slot():
                 classifier = Request(capabilities=["classify_intent"],language=req.language,
                     inputs={"text":req.prompt,"labels":list(options)})
-                choice = _run_step("classify_intent", classifier)
+                choice = _run_step("classify_intent", classifier, diagnostics=diagnostics)
                 ranks = choice["result"]["labels"]
                 if not ranks or ranks[0]["score"] < .8 or (len(ranks)>1 and ranks[0]["score"]-ranks[1]["score"] < .2):
                     raise PoolError("ambiguous_request","Specify capability explicitly; semantic intent classifier abstained")
                 steps = [options[ranks[0]["label"]]]
-                results = [_run_step(steps[0],req)]
+                results = [_run_step(steps[0],req,diagnostics=diagnostics)]
             return {"schema_version":1,"status":"ok","operations":results,"planning":{"method":"experimental_nli","selection":choice}}
         with execution_slot():
-            results = [_run_step(capability,req) for capability in steps]
+            results = [_run_step(capability,req,diagnostics=diagnostics) for capability in steps]
         return {"schema_version": 1, "status": "ok", "operations": results}
     except PoolError as exc:
         return {"schema_version": 1, "status": "error", "error": {"code": exc.code, "message": str(exc)}}

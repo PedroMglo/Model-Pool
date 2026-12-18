@@ -2,7 +2,7 @@
 
 Standalone, local-first intelligence service for applications and AI agents. Consumers request **capabilities**, not model names. The service resolves specialized providers behind a stable MCP/CLI contract. This is not a new LLM router, chatbot, knowledge store, or inference engine.
 
-**Status: experimental full profile (0.2.0)** — software and MCP protocol smoke tests can run without model weights; the original three models passed local smoke tests; new providers and broader hardware/quality qualification are pending. Python 3.11–3.13 on Linux, CPU-first. No changes to Coucou or Tesy.
+**Status: experimental full profile (0.2.1)** — software and MCP protocol smoke tests can run without model weights; the original three models passed local smoke tests; SQL, exact linear systems, selection optimization and simple forecasting also passed initial local tests; other new providers and broader hardware/quality qualification are pending. Python 3.11–3.13 on Linux, CPU-first. No changes to Coucou or Tesy.
 
 ## Quick start (Fedora / Linux)
 
@@ -32,6 +32,9 @@ echo '{"capabilities":["inspect_python"],"inputs":{"code":"def hello(): pass"}}'
 ## Full experimental profile
 
 Run `bash scripts/setup.sh /existing/model/store full` to install all optional engines and artifacts (see [full profile](docs/full-profile.md)). On Fedora the document profile needs the Tesseract executable (`sudo dnf install tesseract` if absent). The weights for Portuguese and English are managed by the catalog, not by the system package. To use the current default location, simply run `bash scripts/setup.sh`. Select an already-mounted SSD and an existing directory; alternatively set MODEL_POOL_HOME.
+
+For a repository/package update **without any model downloads**, run `bash scripts/setup.sh --dependencies-only /existing/model/store full` (omit the path to use the default store). The same dependency-space preflight applies. Use `model-pool doctor` for installed dependency versions, and `model-pool --debug run` or `model-pool --debug file ...` for opt-in local stderr diagnostics. Debug logs can contain input contents or local paths; use synthetic fixtures and review before sharing. They are never exposed via MCP. See [full profile troubleshooting](docs/full-profile.md#troubleshooting-021).
+
 
 `model-pool --home /existing/model/store plan full` checks the actual SSD free space against pending artifact sizes at immutable revisions, with staging reserve. `install full` repeats the check before any weight download and skips valid existing installations. The new providers are experimental; see the full profile for concrete examples and limitations.
 
