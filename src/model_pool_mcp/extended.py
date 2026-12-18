@@ -117,8 +117,8 @@ def specialized(job):
     if job.get("diagnostics") is True:
         logging.basicConfig(level=logging.INFO, stream=sys.stderr)
     if cap == "extract_entities":
-        from gliner import GLiNER
         import torch
+        from gliner import GLiNER
         torch.set_num_threads(job["threads"])
         with tempfile.TemporaryDirectory() as tmp:
             local = Path(tmp)
@@ -130,6 +130,8 @@ def specialized(job):
             for filename in ("config.json","spm.model","tokenizer_config.json"):
                 (local/filename).symlink_to(deps["gliner-backbone"]/filename)
             model = GLiNER.from_pretrained(str(local), local_files_only=True, map_location="cpu")
+            if len(list(model.data_processor.words_splitter(data["text"]))) > cfg["max_len"]:
+                raise PoolError("token_limit", "Split entity inputs into shorter spans")
             model.eval()
             with torch.no_grad():
                 entities = model.predict_entities(data["text"], data["labels"], threshold=.5)
@@ -164,14 +166,35 @@ def specialized(job):
             artifacts.mkdir()
             (artifacts/"docling-project--docling-layout-heron").symlink_to(directory, target_is_directory=True)
             (artifacts/"docling-project--docling-models").symlink_to(deps["docling-tableformer"],target_is_directory=True)
-            os.environ["TESSDATA_PREFIX"] = str(deps["tesseract-fast"])
+            tessdata = prepare_tessdata(artifacts, deps["tesseract-fast"])
+            os.environ["TESSDATA_PREFIX"] = str(tessdata)
             lang = ["por"] if job["language"]=="pt" else ["eng"] if job["language"]=="en" else ["por","eng"]
             opts = PdfPipelineOptions(artifacts_path=artifacts, do_ocr=True, do_table_structure=True,
                 ocr_options=TesseractCliOcrOptions(lang=lang),
                 accelerator_options=AcceleratorOptions(device=AcceleratorDevice.CPU,num_threads=job["threads"]))
             opts.table_structure_options.mode = TableFormerMode.FAST
             converter = DocumentConverter(format_options={InputFormat.PDF:PdfFormatOption(pipeline_options=opts)})
-            doc = converter.convert(file,max_num_pages=30,max_file_size=16*1024**2).document
-            markdown = doc.export_to_markdown()
-            return {"markdown":markdown[:100000],"truncated":len(markdown)>100000,"limitations":["At most 30 pages and 100k output chars; verify extracted table values."]}
+            conversion = converter.convert(file,max_num_pages=30,max_file_size=16*1024**2)
+            markdown = document_text(conversion)
+            return {"pages":len(conversion.document.pages),"tables":len(conversion.document.tables),"markdown":markdown[:100000],"truncated":len(markdown)>100000,"limitations":["At most 30 pages and 100k output chars; verify extracted table values. No orientation weights, supply upright scans."]}
     raise PoolError("unsupported_capability",cap)
+
+
+def prepare_tessdata(parent, weights):
+    """The CLI silently outputs plain text when configs/tsv is absent."""
+    directory = parent / "tessdata"
+    (directory / "configs").mkdir(parents=True)
+    (directory / "configs/tsv").write_text("tessedit_create_tsv 1\n")
+    for lang in ("eng", "por"):
+        name = f"{lang}.traineddata"
+        (directory / name).symlink_to(weights / name)
+    return directory
+
+
+def document_text(conversion):
+    if conversion.status.value != "success" or conversion.errors:
+        raise PoolError("conversion_failure", "Incomplete document conversion")
+    text = conversion.document.export_to_markdown()
+    if not text.replace("<!-- image -->", "").strip():
+        raise PoolError("empty_document", "No readable document content")
+    return text

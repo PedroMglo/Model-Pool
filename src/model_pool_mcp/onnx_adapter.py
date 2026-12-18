@@ -59,10 +59,18 @@ class Engine:
             labels = data["labels"]
             if capability == "classify_intent" and not labels:
                 labels = ["verify evidence","classify text","embed text","rank passages","extract entities","inspect code","analyze a document","recognize text in an image","transcribe audio","solve a mathematical problem","optimize a decision","forecast values","detect anomalies"]
+            intent = capability == "classify_intent"
+            if intent:
+                template = "O pedido é para {}." if language == "pt" else "The user wants to {}."
             for label in labels:
                 scores = self.nli(data["text"], template.format(label))
+                if intent:
+                    items.append({"label": label, "score": scores["entailment"], "neutral": scores["neutral"]})
+                    continue
                 denom = scores["entailment"] + scores["contradiction"]
                 items.append({"label": label, "score": scores["entailment"] / denom if denom else 0.0})
+            if intent:
+                return intent_decision(items)
             return {"labels": sorted(items, key=lambda x: -x["score"]),
                     "limitations": ["Independent zero-shot scores; not calibrated or mutually exclusive."]}
         if capability == "rerank":
@@ -90,3 +98,13 @@ class Engine:
             return {"vectors": vectors, "dimension": expected_dim, "role": data["embedding_role"],
                     "pooling": "masked_mean_l2", "limitations": ["Use same representation ID for all indexed vectors."]}
         raise PoolError("unsupported_capability", capability)
+
+
+def intent_decision(items):
+    ranked = sorted(items, key=lambda x: -x["score"])
+    top = ranked[0]
+    margin = top["score"] - ranked[1]["score"] if len(ranked) > 1 else None
+    abstain = margin is None or margin < 0.2 or top["score"] < 0.8
+    return {"labels": ranked, "abstained": abstain, "margin": margin,
+            "selection": None if abstain else top["label"],
+            "limitations": ["Uncalibrated three-way NLI entailment. Requires two alternatives, score >=0.8 and margin >=0.2."]}

@@ -26,7 +26,8 @@ def get_int(name: str, default: int, low: int, high: int) -> int:
 def execution_slot():
     base = root()
     base.mkdir(parents=True, exist_ok=True)
-    with (base / "execution.lock").open("a") as lock:
+    path = base / "execution.lock"
+    with path.open("r" if path.exists() else "a") as lock:
         try:
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError:
@@ -127,7 +128,7 @@ def execute(req: Request, *, diagnostics: bool = False) -> dict:
                 raise
             from .planner import eligible_intents
             options = eligible_intents(req)
-            if not options or len(options)>16:
+            if not 2 <= len(options) <= 16:
                 raise
             # Reuse the fixed NLI provider for bounded semantic intent classification.
             # Scores are not calibrated; abstain rather than guessing on ambiguous cases.
@@ -135,10 +136,10 @@ def execute(req: Request, *, diagnostics: bool = False) -> dict:
                 classifier = Request(capabilities=["classify_intent"],language=req.language,
                     inputs={"text":req.prompt,"labels":list(options)})
                 choice = _run_step("classify_intent", classifier, diagnostics=diagnostics)
-                ranks = choice["result"]["labels"]
-                if not ranks or ranks[0]["score"] < .8 or (len(ranks)>1 and ranks[0]["score"]-ranks[1]["score"] < .2):
+                selection = choice["result"]["selection"]
+                if selection is None:
                     raise PoolError("ambiguous_request","Specify capability explicitly; semantic intent classifier abstained")
-                steps = [options[ranks[0]["label"]]]
+                steps = [options[selection]]
                 results = [_run_step(steps[0],req,diagnostics=diagnostics)]
             return {"schema_version":1,"status":"ok","operations":results,"planning":{"method":"experimental_nli","selection":choice}}
         with execution_slot():
