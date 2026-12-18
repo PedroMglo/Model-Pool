@@ -10,11 +10,28 @@ INTENTS = {
     "rerank": r"\b(rerank\w*|reorden\w*|ranking|ordenar)\b",
     "inspect_python": r"\b(python|ast)\b",
     "extract_entities": r"\b(entidades|entities|ner)\b",
+    "inspect_code": r"\b(estrutura do codigo|code structure|sql|rust|yaml)\b",
+    "embed_code": r"\b(code embedding|embeddings de codigo)\b",
+    "analyze_document": r"\b(docling|documento|document|pdf)\b",
+    "ocr": r"\b(ocr|reconhecimento de texto)\b",
+    "transcribe": r"\b(transcrev\w*|transcri\w*|transcrib\w*|audio)\b",
+    "solve_linear": r"\b(sistema linear|linear system)\b",
+    "check_constraints": r"\b(restricoes|constraints)\b",
+    "optimize_selection": r"\b(otimiz\w*|optimiz\w*|knapsack)\b",
+    "forecast": r"\b(previsao|forecast)\b",
+    "detect_anomalies": r"\b(anomalias|anomalies)\b",
+    "classify_intent": r"\b(intent classification|classificacao de intencao)\b",
 }
 REQUIRED = {
     "verify_claim": ("claim", "evidence"), "classify": ("text", "labels"),
     "embed": ("texts", "embedding_role"), "rerank": ("query", "passages"),
     "inspect_python": ("code",), "extract_entities": ("text", "labels"),
+    "inspect_code": ("code","code_language"), "embed_code": ("texts","embedding_role"),
+    "classify_intent": ("text",), "analyze_document": ("file_b64","file_type"),
+    "ocr": ("file_b64","file_type"), "transcribe": ("file_b64","file_type"),
+    "solve_linear": ("matrix","values"), "check_constraints": ("matrix","values"),
+    "optimize_selection": ("weights","values","capacity"), "forecast": ("values",),
+    "detect_anomalies": ("matrix",),
 }
 
 def plan(req: Request) -> list[str]:
@@ -29,7 +46,30 @@ def plan(req: Request) -> list[str]:
     if len(steps) > 4:
         raise PoolError("too_many_steps", "At most four operations")
     for step in steps:
-        missing = [key for key in REQUIRED[step] if not getattr(req.inputs, key)]
+        missing = [key for key in REQUIRED[step] if getattr(req.inputs, key) is None or getattr(req.inputs,key) == "" or getattr(req.inputs,key) == []]
         if missing:
             raise PoolError("missing_inputs", f"{step} needs {', '.join(missing)}")
     return list(steps)
+
+
+INTENT_LABELS = {
+    "verify_claim":"verify a claim against supplied evidence", "classify":"classify text into provided categories",
+    "embed":"create general text embeddings", "rerank":"rank supplied passages by relevance",
+    "extract_entities":"extract named entities", "inspect_python":"inspect Python syntax",
+    "inspect_code":"inspect source code structure", "embed_code":"create source code embeddings",
+    "analyze_document":"extract document layout and tables", "ocr":"recognize text in a scanned image",
+    "transcribe":"transcribe speech from audio", "solve_linear":"solve a linear system",
+    "check_constraints":"check integer linear constraints", "optimize_selection":"optimize item selection under capacity",
+    "forecast":"forecast future numeric observations", "detect_anomalies":"detect anomalies in numeric observations",
+}
+def eligible_intents(req):
+    result = {}
+    for cap,label in INTENT_LABELS.items():
+        if all(getattr(req.inputs,k) is not None and getattr(req.inputs,k) != "" and getattr(req.inputs,k) != [] for k in REQUIRED[cap]):
+            if cap in ("ocr","transcribe","analyze_document"):
+                allowed = {"ocr":{"png","jpg","jpeg","tiff"},"transcribe":{"wav","mp3","flac","m4a","ogg"},
+                           "analyze_document":{"pdf","docx","xlsx","pptx"}}[cap]
+                if req.inputs.file_type not in allowed:
+                    continue
+            result[label] = cap
+    return result

@@ -40,6 +40,11 @@ def inspect_python(code: str) -> dict[str, Any]:
     """Inspect Python syntax and symbols without executing code."""
     return execute(Request(capabilities=["inspect_python"], inputs=Inputs(code=code)))
 
+@mcp.tool()
+def specialized(request: Request) -> dict[str, Any]:
+    """Run any supported typed capability, including document, code, math, ML, optimization and audio. Supply bounded base64 files, not paths."""
+    return execute(request)
+
 def main():
     mcp.run(transport="stdio")
 

@@ -6,7 +6,11 @@ from pathlib import Path
 from .contracts import PoolError
 
 def root() -> Path:
-    return Path(os.environ.get("MODEL_POOL_HOME", Path.home() / ".local/share/model-pool-mcp")).expanduser()
+    configured = os.environ.get("MODEL_POOL_HOME")
+    path = Path(configured or Path.home() / ".local/share/model-pool-mcp").expanduser()
+    if configured and not path.is_dir():
+        raise PoolError("invalid_storage", "Selected MODEL_POOL_HOME is not available; mount/create it explicitly")
+    return path.resolve()
 
 def catalog() -> list[dict]:
     data = json.loads(files("model_pool_mcp").joinpath("catalog.json").read_text())

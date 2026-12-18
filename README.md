@@ -2,7 +2,7 @@
 
 Standalone, local-first intelligence service for applications and AI agents. Consumers request **capabilities**, not model names. The service resolves specialized providers behind a stable MCP/CLI contract. This is not a new LLM router, chatbot, knowledge store, or inference engine.
 
-**Status: experimental foundation (0.1.1)** — software and MCP protocol smoke tests can run without model weights; real inference and local hardware qualification are pending. Python 3.11–3.13 on Linux, CPU-first. No changes to Coucou or Tesy.
+**Status: experimental full profile (0.2.0)** — software and MCP protocol smoke tests can run without model weights; the original three models passed local smoke tests; new providers and broader hardware/quality qualification are pending. Python 3.11–3.13 on Linux, CPU-first. No changes to Coucou or Tesy.
 
 ## Quick start (Fedora / Linux)
 
@@ -29,6 +29,12 @@ Without models you can still run a Python AST analysis:
 echo '{"capabilities":["inspect_python"],"inputs":{"code":"def hello(): pass"}}' | .venv/bin/model-pool run
 ```
 
+## Full experimental profile
+
+Run `bash scripts/setup.sh /existing/model/store full` to install all optional engines and artifacts (see [full profile](docs/full-profile.md)). On Fedora the document profile needs the Tesseract executable (`sudo dnf install tesseract` if absent). The weights for Portuguese and English are managed by the catalog, not by the system package. To use the current default location, simply run `bash scripts/setup.sh`. Select an already-mounted SSD and an existing directory; alternatively set MODEL_POOL_HOME.
+
+`model-pool --home /existing/model/store plan full` checks the actual SSD free space against pending artifact sizes at immutable revisions, with staging reserve. `install full` repeats the check before any weight download and skips valid existing installations. The new providers are experimental; see the full profile for concrete examples and limitations.
+
 ## MCP
 
 Launch `.venv/bin/model-pool-mcp` as a stdio MCP subprocess. This is a JSON-RPC server, not an interactive chat terminal: the client launches it, initializes the protocol and sends JSON-RPC requests. An empty line is invalid JSON; press Ctrl+C to exit a manually started server. To validate the actual handshake, run `.venv/bin/python -m unittest discover -s tests -p test_mcp.py -v`. See [client config example](examples/mcp-client.json); replace the absolute path and adapt it to your client schema. No public socket, no server-side access to Drive, source repos, arbitrary files or shell. The caller supplies authorized text, code or evidence.
@@ -43,7 +49,7 @@ Launch `.venv/bin/model-pool-mcp` as a stdio MCP subprocess. This is a JSON-RPC 
 | rerank | Relevance ordering of supplied passages |
 | inspect_python | AST syntax, imports and symbols; never executes code |
 
-`analyze` does not interpret arbitrary prompts like a chat LLM; unknown intent or missing fields returns an explicit error. Multiple matching capabilities execute sequentially against supplied inputs, not an autonomous agent. The model pool selects providers without a consumer model override.
+`analyze` does not interpret arbitrary prompts like a chat LLM; unknown intent or missing fields returns an explicit error. Multiple matching capabilities execute sequentially against supplied inputs, not an autonomous agent. If no rule matches, the new experimental NLI planner may classify the prompt among input-compatible capabilities; it abstains on low or marginal scores. The model pool selects providers without a consumer model override.
 
 ## Resource policy
 Default CPU-only, one isolated operation at a time per MODEL_POOL_HOME, one process per capability. The operating system releases worker memory at exit. Model selection checks estimated peak memory and available host RAM; estimates are **not measured limits** or a guarantee against OOM (other processes, cgroups and download overhead can change availability). Each operation has a timeout. No automatic fallback across incompatible embedding representations.
@@ -51,10 +57,10 @@ Default CPU-only, one isolated operation at a time per MODEL_POOL_HOME, one proc
 | Environment variable | Default |
 | --- | --- |
 | MODEL_POOL_HOME | ~/.local/share/model-pool-mcp |
-| MODEL_POOL_MAX_ESTIMATED_MIB | 2500 |
+| MODEL_POOL_MAX_ESTIMATED_MIB | 6000 |
 | MODEL_POOL_RESERVE_MIB | 2048 |
 | MODEL_POOL_THREADS | 2 |
-| MODEL_POOL_TIMEOUT_SECONDS | 60 per operation |
+| MODEL_POOL_TIMEOUT_SECONDS | 60 per core operation, 180 for documents/NER/audio |
 
 Inputs are bounded and models reject sequences over 512 tokens rather than silently truncating. NLI and reranking scores are not calibrated truth probabilities. Embedding representation identity includes model revision; rebuild indexes if identity changes.
 

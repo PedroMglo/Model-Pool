@@ -2,35 +2,239 @@
   "schema_version": 1,
   "models": [
     {
-      "id": "nli-minilm", "source": "MoritzLaurer/multilingual-MiniLMv2-L6-mnli-xnli",
-      "engine": "onnx-cpu", "capabilities": ["verify_claim", "classify"],
-      "languages": ["pt", "en", "multilingual"], "license": "MIT",
-      "files": ["onnx/model.onnx", "onnx/config.json", "onnx/tokenizer.json"],
-      "estimated_peak_mib": 1800, "installable": true, "status": "experimental",
+      "id": "nli-minilm",
+      "source": "MoritzLaurer/multilingual-MiniLMv2-L6-mnli-xnli",
+      "engine": "onnx-cpu",
+      "capabilities": [
+        "verify_claim",
+        "classify",
+        "classify_intent"
+      ],
+      "languages": [
+        "pt",
+        "en",
+        "multilingual"
+      ],
+      "license": "MIT",
+      "files": [
+        "onnx/model.onnx",
+        "onnx/config.json",
+        "onnx/tokenizer.json"
+      ],
+      "estimated_peak_mib": 1800,
+      "installable": true,
+      "status": "experimental",
       "notes": "NLI entailment vs given evidence; zero-shot label scoring. Not a fact checker."
     },
     {
-      "id": "e5-small", "source": "intfloat/multilingual-e5-small",
-      "engine": "onnx-cpu", "capabilities": ["embed"],
-      "languages": ["pt", "en", "multilingual"], "license": "MIT",
-      "files": ["onnx/model.onnx", "onnx/config.json", "onnx/tokenizer.json"],
-      "estimated_peak_mib": 1900, "installable": true, "status": "experimental",
+      "id": "e5-small",
+      "source": "intfloat/multilingual-e5-small",
+      "engine": "onnx-cpu",
+      "capabilities": [
+        "embed"
+      ],
+      "languages": [
+        "pt",
+        "en",
+        "multilingual"
+      ],
+      "license": "MIT",
+      "files": [
+        "onnx/model.onnx",
+        "onnx/config.json",
+        "onnx/tokenizer.json"
+      ],
+      "estimated_peak_mib": 1900,
+      "installable": true,
+      "status": "experimental",
       "notes": "384-dimensional mean-pooled L2-normalized embeddings; query/passage prefixes."
     },
     {
-      "id": "mmarco-minilm", "source": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
-      "engine": "onnx-cpu", "capabilities": ["rerank"],
-      "languages": ["pt", "en", "multilingual"], "license": "Apache-2.0",
-      "files": ["onnx/model.onnx", "config.json", "tokenizer.json"],
-      "estimated_peak_mib": 2000, "installable": true, "status": "experimental",
+      "id": "mmarco-minilm",
+      "source": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+      "engine": "onnx-cpu",
+      "capabilities": [
+        "rerank"
+      ],
+      "languages": [
+        "pt",
+        "en",
+        "multilingual"
+      ],
+      "license": "Apache-2.0",
+      "files": [
+        "onnx/model.onnx",
+        "config.json",
+        "tokenizer.json"
+      ],
+      "estimated_peak_mib": 2000,
+      "installable": true,
+      "status": "experimental",
       "notes": "Cross-encoder relevance logits, not calibrated probabilities."
     },
     {
-      "id": "gliner-multi", "source": "urchade/gliner_multi-v2.1",
-      "engine": "research-pytorch-or-onnx", "capabilities": ["extract_entities"],
-      "languages": ["pt", "en", "multilingual"], "license": "Apache-2.0",
-      "files": [], "estimated_peak_mib": null, "installable": false, "status": "research",
-      "notes": "Requires validated offline tokenizer/backbone provisioning and safe loader before enabling."
+      "id": "gliner-backbone",
+      "source": "microsoft/mdeberta-v3-base",
+      "engine": "artifact-only",
+      "capabilities": [],
+      "languages": [
+        "pt",
+        "en",
+        "multilingual"
+      ],
+      "license": "MIT",
+      "files": [
+        "config.json",
+        "spm.model",
+        "tokenizer_config.json"
+      ],
+      "estimated_peak_mib": 0,
+      "installable": true,
+      "status": "experimental",
+      "notes": "Tokenizer and config only; no backbone weights."
+    },
+    {
+      "id": "gliner-multi",
+      "source": "urchade/gliner_multi-v2.1",
+      "engine": "gliner-cpu",
+      "capabilities": [
+        "extract_entities"
+      ],
+      "languages": [
+        "pt",
+        "en",
+        "multilingual"
+      ],
+      "license": "Apache-2.0",
+      "files": [
+        "gliner_config.json",
+        "model.safetensors"
+      ],
+      "estimated_peak_mib": 4500,
+      "installable": true,
+      "status": "experimental",
+      "requires": [
+        "gliner-backbone"
+      ],
+      "notes": "Original safetensors, local tokenizer/config; CPU PyTorch."
+    },
+    {
+      "id": "docling-tableformer",
+      "source": "docling-project/docling-models",
+      "engine": "artifact-only",
+      "capabilities": [],
+      "languages": [
+        "pt",
+        "en",
+        "multilingual"
+      ],
+      "license": "CDLA-Permissive-2.0 / Apache-2.0",
+      "files": [
+        "model_artifacts/tableformer/fast/tableformer_fast.safetensors",
+        "model_artifacts/tableformer/fast/tm_config.json"
+      ],
+      "estimated_peak_mib": 0,
+      "installable": true,
+      "status": "experimental",
+      "notes": "TableFormer FAST artifact dependency."
+    },
+    {
+      "id": "docling-heron",
+      "source": "docling-project/docling-layout-heron",
+      "engine": "docling-cpu",
+      "capabilities": [
+        "analyze_document"
+      ],
+      "languages": [
+        "pt",
+        "en",
+        "multilingual"
+      ],
+      "license": "Apache-2.0",
+      "files": [
+        "config.json",
+        "preprocessor_config.json",
+        "model.safetensors"
+      ],
+      "estimated_peak_mib": 5000,
+      "installable": true,
+      "status": "experimental",
+      "requires": [
+        "docling-tableformer",
+        "tesseract-fast"
+      ],
+      "notes": "PDF layout and tables; local Docling; OCR with pinned Tesseract."
+    },
+    {
+      "id": "tesseract-fast",
+      "source": "tesseract-ocr/tessdata_fast",
+      "engine": "tesseract-cpu",
+      "capabilities": [
+        "ocr"
+      ],
+      "languages": [
+        "pt",
+        "en",
+        "multilingual"
+      ],
+      "license": "Apache-2.0",
+      "files": [
+        "eng.traineddata",
+        "por.traineddata",
+        "osd.traineddata"
+      ],
+      "estimated_peak_mib": 1000,
+      "installable": true,
+      "status": "experimental",
+      "source_type": "github",
+      "notes": "Official integer LSTM OCR data. Requires system tesseract."
+    },
+    {
+      "id": "jina-code",
+      "source": "jinaai/jina-embeddings-v2-base-code",
+      "engine": "onnx-cpu",
+      "capabilities": [
+        "embed_code"
+      ],
+      "languages": [
+        "pt",
+        "en",
+        "multilingual"
+      ],
+      "license": "Apache-2.0",
+      "files": [
+        "onnx/model_quantized.onnx",
+        "config.json",
+        "tokenizer.json"
+      ],
+      "estimated_peak_mib": 1800,
+      "installable": true,
+      "status": "experimental",
+      "notes": "INT8 code/text embeddings, English/code retrieval; Portuguese quality unverified."
+    },
+    {
+      "id": "whisper-base",
+      "source": "Systran/faster-whisper-base",
+      "engine": "ctranslate2-cpu",
+      "capabilities": [
+        "transcribe"
+      ],
+      "languages": [
+        "pt",
+        "en",
+        "multilingual"
+      ],
+      "license": "MIT",
+      "files": [
+        "config.json",
+        "model.bin",
+        "tokenizer.json",
+        "vocabulary.txt"
+      ],
+      "estimated_peak_mib": 2000,
+      "installable": true,
+      "status": "experimental",
+      "notes": "Multilingual Whisper base native CTranslate2 binary; int8 compute."
     }
   ]
 }

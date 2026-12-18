@@ -1,18 +1,28 @@
 import argparse
 import json
 import sys
+import os
+import base64
+from pathlib import Path
 from .catalog import catalog
 from .contracts import PoolError, Request
-from .provision import install, verify_artifacts
+from .provision import install_many, plan_install, verify_artifacts
 from .service import discover, execute, execution_slot
 
 def main():
     parser = argparse.ArgumentParser(prog="model-pool")
+    parser.add_argument("--home",help="Existing selected model-store directory; alternatively MODEL_POOL_HOME")
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("status")
     admin = sub.add_parser("install", help="Explicitly download approved catalog artifacts")
     admin.add_argument("models", nargs="+", help="Catalog ID(s), or core")
     admin.add_argument("--revision", help="Full commit SHA, only for one model")
+    plan = sub.add_parser("plan", help="Resolve sizes and check storage before downloading weights")
+    plan.add_argument("models", nargs="+")
+    file = sub.add_parser("file",help="Send an explicitly selected local file to a capability")
+    file.add_argument("capability",choices=["analyze_document","ocr","transcribe"])
+    file.add_argument("path")
+    file.add_argument("--language",choices=["pt","en","multilingual"],default="multilingual")
     verify = sub.add_parser("verify", help="Verify installed artifact SHA-256 against local manifest")
     verify.add_argument("model")
     sub.add_parser("run", help="Read a structured JSON request from stdin")
@@ -21,14 +31,26 @@ def main():
     sub.add_parser("serve")
     args = parser.parse_args()
     try:
+        if args.home:
+            home = Path(args.home).expanduser().resolve()
+            if not home.is_dir():
+                raise PoolError("invalid_storage", "Create the chosen directory on the mounted SSD first")
+            os.environ["MODEL_POOL_HOME"] = str(home)
         if args.command == "status":
             response = discover()
         elif args.command == "install":
-            ids = [m["id"] for m in catalog() if m["installable"]] if args.models == ["core"] else args.models
-            if args.revision and len(ids) != 1:
-                parser.error("--revision requires one model")
             with execution_slot():
-                response = {model_id: install(model_id, args.revision) for model_id in ids}
+                response = install_many(args.models, args.revision)
+        elif args.command == "plan":
+            with execution_slot():
+                response = plan_install(args.models)
+                response["status"] = response["storage"]["status"]
+        elif args.command == "file":
+            path = Path(args.path)
+            if path.stat().st_size > 16*1024**2:
+                raise PoolError("invalid_input","File exceeds 16 MiB")
+            response = execute(Request(capabilities=[args.capability],language=args.language,
+                inputs={"file_b64":base64.b64encode(path.read_bytes()).decode(),"file_type":path.suffix.lower().lstrip(".")}))
         elif args.command == "verify":
             with execution_slot():
                 response = verify_artifacts(args.model)
@@ -36,16 +58,16 @@ def main():
             from .benchmark import benchmark
             if not 1 <= args.repeat <= 30:
                 parser.error("--repeat must be between 1 and 30")
-            response = benchmark(Request.model_validate_json(sys.stdin.read(1000000)), args.repeat)
+            response = benchmark(Request.model_validate_json(sys.stdin.read(24*1024**2)), args.repeat)
         elif args.command == "run":
-            response = execute(Request.model_validate_json(sys.stdin.read(1000000)))
+            response = execute(Request.model_validate_json(sys.stdin.read(24*1024**2)))
         else:
             from .server import main as serve
             serve()
             return 0
         print(json.dumps(response, indent=2, ensure_ascii=False))
         return 1 if response.get("status") == "error" else 0
-    except (PoolError, ValueError) as exc:
+    except (PoolError, ValueError, OSError) as exc:
         print(json.dumps({"error": getattr(exc, "code", "invalid_request"), "message": str(exc)}), file=sys.stderr)
         return 1
 

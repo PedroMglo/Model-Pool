@@ -21,7 +21,7 @@ class Core(unittest.TestCase):
 
     def test_catalog(self):
         models = catalog()
-        self.assertEqual(len(models), 4)
+        self.assertEqual(len(models), 10)
         self.assertEqual(len({m["id"] for m in models}), len(models))
         self.assertTrue(all(m["files"] for m in models if m["installable"]))
 
@@ -48,7 +48,7 @@ class Core(unittest.TestCase):
 
     def test_research_not_available(self):
         res = execute(Request(capabilities=["extract_entities"], inputs=Inputs(text="a", labels=["b"])))
-        self.assertEqual(res["error"]["code"], "not_supported")
+        self.assertEqual(res["error"]["code"], "model_unavailable")
 
     def test_actual_subprocess(self):
         res = execute(Request(capabilities=["inspect_python"], inputs=Inputs(code="import os\ndef f():\n    pass")))

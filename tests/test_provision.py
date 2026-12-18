@@ -8,7 +8,7 @@ from unittest.mock import Mock, patch
 
 from model_pool_mcp.catalog import candidate, installed
 from model_pool_mcp.contracts import PoolError
-from model_pool_mcp.provision import install, verify_artifacts
+from model_pool_mcp.provision import install, verify_artifacts, expand, plan_install, install_many
 
 REVISION = "a" * 40
 
@@ -21,7 +21,7 @@ class ProvisionTests(unittest.TestCase):
         self.addCleanup(env.stop)
         self.model = candidate("mmarco-minilm")
         self.api = Mock()
-        self.api.model_info.return_value = SimpleNamespace(sha=REVISION)
+        self.api.model_info.return_value = SimpleNamespace(sha=REVISION, siblings=[SimpleNamespace(rfilename=f,size=7) for f in self.model["files"]])
         self.api.list_repo_files.return_value = self.model["files"]
         def download(**kwargs):
             for name in kwargs["allow_patterns"]:
@@ -41,14 +41,14 @@ class ProvisionTests(unittest.TestCase):
         self.assertEqual(record["revision"], REVISION)
         self.assertEqual(self.download.call_args.kwargs["token"], "test-credential-not-real")
         self.assertEqual(self.api.model_info.call_args.kwargs["token"], "test-credential-not-real")
-        self.assertEqual(self.api.list_repo_files.call_args.kwargs["revision"], REVISION)
+        self.assertTrue(self.api.model_info.call_args.kwargs["files_metadata"])
         self.assertTrue(installed(self.model))
         self.assertEqual(verify_artifacts("mmarco-minilm")["status"], "ok")
         self.assertEqual(install("mmarco-minilm"), record)
         self.download.assert_called_once()
 
     def test_missing_paths_abort_before_download(self):
-        self.api.list_repo_files.return_value = ["onnx/model.onnx"]
+        self.api.model_info.return_value.siblings = [SimpleNamespace(rfilename="onnx/model.onnx",size=7)]
         with self.assertRaises(PoolError) as ctx:
             install("mmarco-minilm")
         self.assertEqual(ctx.exception.code, "missing_artifact")
@@ -60,3 +60,35 @@ class ProvisionTests(unittest.TestCase):
         self.hf.get_token.return_value = None
         install("mmarco-minilm")
         self.assertIs(self.download.call_args.kwargs["token"], False)
+
+    def test_space_rejection_before_download(self):
+        with patch("model_pool_mcp.provision.shutil.disk_usage",return_value=SimpleNamespace(free=0)):
+            with self.assertRaises(PoolError) as ctx:
+                install("mmarco-minilm")
+            self.assertEqual(ctx.exception.code,"insufficient_disk")
+            self.download.assert_not_called()
+
+    def test_plan_and_profiles(self):
+        p = plan_install(["mmarco-minilm"])
+        self.assertEqual(p["storage"]["download_bytes"],21)
+        self.download.assert_not_called()
+        self.assertEqual(expand(["core"]),["nli-minilm","e5-small","mmarco-minilm"])
+        self.assertEqual(len(expand(["full"])),10)
+        self.assertLess(expand(["full"]).index("gliner-backbone"),expand(["full"]).index("gliner-multi"))
+
+    def test_existing_install_not_redownloaded(self):
+        install("mmarco-minilm")
+        self.api.model_info.side_effect = AssertionError("unexpected network request")
+        self.assertEqual(plan_install(["mmarco-minilm"])["storage"]["download_bytes"],0)
+        install("mmarco-minilm")
+        self.download.assert_called_once()
+
+    def test_whole_profile_rejected_before_first_download(self):
+        def fake_metadata(model, revision):
+            return {"revision":REVISION,"sizes":{name:200_000_000 for name in model["files"]}}
+        with patch("model_pool_mcp.provision.metadata",side_effect=fake_metadata), patch(
+            "model_pool_mcp.provision.shutil.disk_usage",return_value=SimpleNamespace(free=2_500_000_000)):
+            with self.assertRaises(PoolError) as ctx:
+                install_many(["core"])
+            self.assertEqual(ctx.exception.code,"insufficient_disk")
+            self.download.assert_not_called()

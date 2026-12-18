@@ -53,10 +53,13 @@ class Engine:
             scores = self.nli(data["evidence"], data["claim"])
             return {"relation": max(scores, key=scores.get), "scores": scores,
                     "limitations": ["Only relation to supplied evidence; no external fact verification. Scores are uncalibrated."]}
-        if capability == "classify":
+        if capability in ("classify", "classify_intent"):
             template = "Este texto é sobre {}." if language == "pt" else "This text is about {}."
             items = []
-            for label in data["labels"]:
+            labels = data["labels"]
+            if capability == "classify_intent" and not labels:
+                labels = ["verify evidence","classify text","embed text","rank passages","extract entities","inspect code","analyze a document","recognize text in an image","transcribe audio","solve a mathematical problem","optimize a decision","forecast values","detect anomalies"]
+            for label in labels:
                 scores = self.nli(data["text"], template.format(label))
                 denom = scores["entailment"] + scores["contradiction"]
                 items.append({"label": label, "score": scores["entailment"] / denom if denom else 0.0})
@@ -71,17 +74,19 @@ class Engine:
                 items.append({"index": i, "score": float(result.item())})
             return {"ranking": sorted(items, key=lambda x: -x["score"]),
                     "limitations": ["Raw relevance logits, not probability or factual correctness."]}
-        if capability == "embed":
+        if capability in ("embed", "embed_code"):
             vectors = []
             for item in data["texts"]:
-                hidden, mask = self.infer(data["embedding_role"] + ": " + item, output="last_hidden_state")
-                if hidden.shape != (1, len(mask), 384):
-                    raise PoolError("incompatible_model", "Unexpected E5 hidden shape")
+                expected_dim = 384 if capability == "embed" else 768
+                text = data["embedding_role"] + ": " + item if capability == "embed" else item
+                hidden, mask = self.infer(text, output="last_hidden_state")
+                if hidden.shape != (1, len(mask), expected_dim):
+                    raise PoolError("incompatible_model", "Unexpected embedding hidden shape")
                 vec = (hidden[0] * mask[:, None]).sum(axis=0) / max(1, mask.sum())
                 norm = np.linalg.norm(vec)
                 if not np.isfinite(norm) or norm == 0:
                     raise PoolError("invalid_output", "Invalid embedding norm")
                 vectors.append((vec / norm).tolist())
-            return {"vectors": vectors, "dimension": 384, "role": data["embedding_role"],
+            return {"vectors": vectors, "dimension": expected_dim, "role": data["embedding_role"],
                     "pooling": "masked_mean_l2", "limitations": ["Use same representation ID for all indexed vectors."]}
         raise PoolError("unsupported_capability", capability)

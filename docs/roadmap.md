@@ -1,6 +1,6 @@
 # Roadmap
 
-Issues are grouped by milestone identifiers in titles, not native GitHub milestones (the available connector cannot create milestones). Keep issues open for unverified acceptance. Do not integrate Coucou before standalone validation.
+Issues are grouped by milestone identifiers in titles, not native GitHub milestones (the available connector cannot create milestones). Keep issues open for unverified acceptance. Do not integrate Coucou unless the owner explicitly authorizes it; standalone validation alone does not trigger integration.
 
 | Group | Issues | Outcome |
 | --- | --- | --- |
@@ -17,3 +17,5 @@ Dependency order: #1 → #2 and #3 → #4 and #5 → #6 and #7; #8 and #9 gate #
 - Explicit model provenance; no model downloads during serving; model scores carry limitations.
 - Model-specific acceptance includes real offline execution and PT/EN fixtures, measured resource peaks and comparison against baseline.
 - Integration is opt-in and does not change existing routers/runtimes.
+
+Version 0.2.0 implements the experimental full profile and SSD admission; see [full profile](full-profile.md). New models must pass local real-weight acceptance before promotion.
