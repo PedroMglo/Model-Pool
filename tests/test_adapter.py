@@ -37,3 +37,42 @@ class NumericalContracts(unittest.TestCase):
         result = self.engine.run("embed", {"embedding_role": "query", "texts": ["find"]}, "en")
         self.assertEqual(result["dimension"], 384)
         np.testing.assert_allclose(result["vectors"][0], expected / np.linalg.norm(expected))
+
+class ArtifactPaths(unittest.TestCase):
+    def test_split_layout_engine_loads_exact_paths(self):
+        import json
+        import sys
+        import tempfile
+        from pathlib import Path
+        from types import SimpleNamespace
+        from unittest.mock import Mock, patch
+
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / "config.json").write_text(json.dumps({"id2label": {"0": "LABEL_0"}}))
+            tok = Mock()
+            tok.from_file.return_value = Mock()
+            ort = SimpleNamespace(SessionOptions=Mock(), InferenceSession=Mock())
+            with patch.dict(sys.modules, {"tokenizers": SimpleNamespace(Tokenizer=tok),
+                                          "onnxruntime": ort, "numpy": Mock()}):
+                Engine(root, 2, {"model.onnx": "onnx/model.onnx", "config.json": "config.json",
+                                 "tokenizer.json": "tokenizer.json"})
+            tok.from_file.assert_called_once_with(str(root / "tokenizer.json"))
+            self.assertEqual(ort.InferenceSession.call_args.args[0], str(root / "onnx/model.onnx"))
+    def test_nested_layout_still_works(self):
+        import sys
+        import tempfile
+        from pathlib import Path
+        from types import SimpleNamespace
+        from unittest.mock import Mock, patch
+
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / "onnx").mkdir()
+            (root / "onnx/config.json").write_text("{}")
+            tok = Mock()
+            ort = SimpleNamespace(SessionOptions=Mock(), InferenceSession=Mock())
+            with patch.dict(sys.modules, {"tokenizers": SimpleNamespace(Tokenizer=tok),
+                                          "onnxruntime": ort, "numpy": Mock()}):
+                Engine(root, 2, {name: "onnx/" + name for name in ["model.onnx", "config.json", "tokenizer.json"]})
+            tok.from_file.assert_called_once_with(str(root / "onnx/tokenizer.json"))

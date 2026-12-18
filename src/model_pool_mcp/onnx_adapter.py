@@ -4,19 +4,19 @@ from pathlib import Path
 from .contracts import PoolError
 
 class Engine:
-    def __init__(self, directory: Path, threads: int):
+    def __init__(self, directory: Path, threads: int, artifacts: dict[str, str]):
         import numpy as np
         import onnxruntime as ort
         from tokenizers import Tokenizer
         self.np = np
-        self.tokenizer = Tokenizer.from_file(str(directory / "tokenizer.json"))
+        self.tokenizer = Tokenizer.from_file(str(directory / artifacts["tokenizer.json"]))
         self.tokenizer.no_truncation()
         self.tokenizer.no_padding()
-        self.config = json.loads((directory / "config.json").read_text())
+        self.config = json.loads((directory / artifacts["config.json"]).read_text())
         opts = ort.SessionOptions()
         opts.intra_op_num_threads = threads
         opts.inter_op_num_threads = 1
-        self.session = ort.InferenceSession(str(directory / "model.onnx"),
+        self.session = ort.InferenceSession(str(directory / artifacts["model.onnx"]),
                                             sess_options=opts, providers=["CPUExecutionProvider"])
 
     def infer(self, first: str, second: str | None = None, output: str = "logits"):

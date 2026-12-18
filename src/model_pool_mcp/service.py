@@ -68,7 +68,8 @@ def execute(req: Request) -> dict:
                     provenance = {"engine": "python-ast", "revision": sys.version.split()[0]}
                 else:
                     model, lock = resolve(capability, req.language)
-                    job["directory"] = str(root() / "models" / model["id"] / "snapshot/onnx")
+                    job["directory"] = str(root() / "models" / model["id"] / "snapshot")
+                    job["artifacts"] = {name.rsplit("/", 1)[-1]: name for name in model["files"]}
                     provenance = {"model": model["id"], "source": model["source"], "engine": model["engine"],
                                   "revision": lock["revision"], "qualification": "experimental"}
                 try:

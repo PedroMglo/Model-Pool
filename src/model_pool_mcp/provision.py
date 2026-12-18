@@ -41,23 +41,33 @@ def install(model_id: str, revision: str | None = None) -> dict:
     if target.exists():
         raise PoolError("invalid_installation", "Existing installation is incomplete; inspect it manually")
     try:
-        from huggingface_hub import HfApi, snapshot_download
+        from huggingface_hub import HfApi, snapshot_download, get_token
     except ImportError as exc:
         raise PoolError("dependency_missing", "Install the [install] extra") from exc
     if revision and not re.fullmatch(r"[a-f0-9]{40}", revision):
         raise PoolError("invalid_revision", "Use a full immutable commit SHA")
-    resolved = HfApi().model_info(model["source"], revision=revision or "main", token=False).sha
+    # Explicitly honor an existing HF login or HF_TOKEN; public downloads
+    # still work anonymously when no credential is configured.
+    token = get_token() or False
+    api = HfApi()
+    resolved = api.model_info(model["source"], revision=revision or "main", token=token).sha
     if not resolved or not re.fullmatch(r"[a-f0-9]{40}", resolved):
         raise PoolError("revision_unresolved", "Could not resolve immutable source revision")
     if revision and revision != resolved:
         raise PoolError("revision_mismatch", "Source revision mismatch")
+    # Validate the exact pinned revision before downloading large weights.
+    remote_files = set(api.list_repo_files(model["source"], revision=resolved, token=token))
+    missing = sorted(set(model["files"]) - remote_files)
+    if missing:
+        raise PoolError("missing_artifact", f"{model_id}: publisher revision {resolved} is missing {', '.join(missing)}")
     temp = Path(tempfile.mkdtemp(prefix=f".{model_id}-", dir=parent))
     try:
         snap = temp / "snapshot"
         snapshot_download(repo_id=model["source"], revision=resolved, local_dir=snap,
-                          allow_patterns=model["files"], token=False)
-        if not all((snap / name).is_file() for name in model["files"]):
-            raise PoolError("missing_artifact", "Required ONNX artifact or tokenizer missing")
+                          allow_patterns=model["files"], token=token)
+        missing = [name for name in model["files"] if not (snap / name).is_file()]
+        if missing:
+            raise PoolError("missing_artifact", f"{model_id}: download missing {', '.join(missing)}")
         record = {"source": model["source"], "revision": resolved, "engine": model["engine"],
                   "files": model["files"], "sha256": {name: digest(snap / name) for name in model["files"]}}
         (temp / "manifest.json").write_text(json.dumps(record, indent=2) + "\n")

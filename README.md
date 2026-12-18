@@ -2,7 +2,7 @@
 
 Standalone, local-first intelligence service for applications and AI agents. Consumers request **capabilities**, not model names. The service resolves specialized providers behind a stable MCP/CLI contract. This is not a new LLM router, chatbot, knowledge store, or inference engine.
 
-**Status: experimental foundation (0.1.0)** — software and MCP protocol smoke tests can run without model weights; real inference and local hardware qualification are pending. Python 3.11–3.13 on Linux, CPU-first. No changes to Coucou or Tesy.
+**Status: experimental foundation (0.1.1)** — software and MCP protocol smoke tests can run without model weights; real inference and local hardware qualification are pending. Python 3.11–3.13 on Linux, CPU-first. No changes to Coucou or Tesy.
 
 ## Quick start (Fedora / Linux)
 
@@ -22,7 +22,7 @@ uv pip install --python .venv/bin/python '.[onnx,install]'
 
 Installation intentionally downloads only three selected ONNX graphs and associated files; approximately 1.4 GB of graph weights alone, plus tokenizer/config files, temporary files and dependencies. Install selectively to save disk (e.g. `model-pool install nli-minilm`). Local artifacts live under `~/.local/share/model-pool-mcp/models`, not in Git. Each download resolves and records the exact source SHA. For reproducing an installation use `model-pool install nli-minilm --revision FULL_SHA`. Do not delete or replace local weights during inference. Upgrades and publisher-signed integrity policy are future work. Run `model-pool verify nli-minilm` to compare files against the local SHA-256 manifest (integrity, not authenticity).
 
-The install command requires internet and trusts official catalog publishers. It downloads no pickle files or repository Python. Inference uses only local files, CPU Execution Provider, no cloud API, no model download. Do not treat untrusted local model directories as safe.
+The install command requires internet and trusts official catalog publishers. It honors the existing Hugging Face login or HF_TOKEN; anonymous public downloads remain possible. It checks all required paths at the resolved revision before downloading large weights. Running install again skips complete installations. It downloads no pickle files or repository Python. Inference uses only local files, CPU Execution Provider, no cloud API, no model download. Do not treat untrusted local model directories as safe.
 
 Without models you can still run a Python AST analysis:
 ```bash
@@ -31,7 +31,7 @@ echo '{"capabilities":["inspect_python"],"inputs":{"code":"def hello(): pass"}}'
 
 ## MCP
 
-Launch `.venv/bin/model-pool-mcp` as a stdio MCP subprocess. See [client config example](examples/mcp-client.json); replace the absolute path and adapt it to your client schema. No public socket, no server-side access to Drive, source repos, arbitrary files or shell. The caller supplies authorized text, code or evidence.
+Launch `.venv/bin/model-pool-mcp` as a stdio MCP subprocess. This is a JSON-RPC server, not an interactive chat terminal: the client launches it, initializes the protocol and sends JSON-RPC requests. An empty line is invalid JSON; press Ctrl+C to exit a manually started server. To validate the actual handshake, run `.venv/bin/python -m unittest discover -s tests -p test_mcp.py -v`. See [client config example](examples/mcp-client.json); replace the absolute path and adapt it to your client schema. No public socket, no server-side access to Drive, source repos, arbitrary files or shell. The caller supplies authorized text, code or evidence.
 
 | Tool | Purpose |
 | --- | --- |

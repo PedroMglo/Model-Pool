@@ -13,7 +13,7 @@ def main():
             result = inspect_python(job["inputs"]["code"])
         else:
             from .onnx_adapter import Engine
-            result = Engine(Path(job["directory"]), job["threads"]).run(
+            result = Engine(Path(job["directory"]), job["threads"], job["artifacts"]).run(
                 job["capability"], job["inputs"], job["language"])
         print(json.dumps({"result": result, "peak_worker_rss_kib": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss}, allow_nan=False))
     except PoolError as exc:
