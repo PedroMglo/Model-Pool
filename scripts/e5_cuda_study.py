@@ -11,6 +11,7 @@ from tempfile import TemporaryDirectory
 from time import perf_counter
 
 from model_pool_mcp.catalog import candidate, root
+from model_pool_mcp.compute.capacity import percentile
 from model_pool_mcp.onnx_adapter import Engine
 from model_pool_mcp.provision import verify_artifacts
 
@@ -19,6 +20,12 @@ SIZES = (1, 4, 16)
 THREADS = 2
 CUDA = "CUDAExecutionProvider"
 CPU = "CPUExecutionProvider"
+TIMING_FIELDS = (
+    "model_setup_ms",
+    "request_ms",
+    "process_wall_ms",
+    "end_to_end_ms",
+)
 TEXTS = tuple(
     text
     for pt, en in (
@@ -99,15 +106,17 @@ def _batched_embeddings(engine, texts, role):
     }
 
 
-def _worker(backend, size, role, profile_prefix, batch, long_inputs):
+def _fixture_texts(size, repetitions):
+    return tuple(" ".join([text] * repetitions) for text in TEXTS[:size])
+
+
+def _worker(backend, size, role, profile_prefix, batch, repetitions):
     import onnxruntime
 
     model = candidate(MODEL_ID)
     directory = root() / "models" / MODEL_ID / "snapshot"
     artifacts = {Path(name).name: name for name in model["files"]}
-    texts = TEXTS[:size]
-    if long_inputs:
-        texts = tuple(" ".join([text] * 6) for text in texts)
+    texts = _fixture_texts(size, repetitions)
     started = perf_counter()
     engine = (
         CudaQualificationEngine(directory, artifacts, profile_prefix)
@@ -153,9 +162,9 @@ def _worker(backend, size, role, profile_prefix, batch, long_inputs):
     }
 
 
-def _sample(
-    backend, size, role, profile_prefix=None, *, batch=False, long_inputs=False
-):
+def _sample(backend, size, role, profile_prefix=None, *, batch=False, repetitions=1):
+    sample_started = perf_counter()
+    device_preflight_ms = None
     if backend == "cuda":
         subprocess.run(
             ["nvidia-smi", "--query-gpu=memory.used", "--format=csv,noheader"],
@@ -178,6 +187,7 @@ def _sample(
             raise RuntimeError("The GPU state could not be verified")
         if active.stdout.strip():
             raise RuntimeError("The GPU already has an active compute process")
+        device_preflight_ms = (perf_counter() - sample_started) * 1000
     command = [
         sys.executable,
         "-m",
@@ -188,13 +198,13 @@ def _sample(
         str(size),
         "--role",
         role,
+        "--text-repetitions",
+        str(repetitions),
     ]
     if profile_prefix:
         command.extend(("--profile-prefix", str(profile_prefix)))
     if batch:
         command.append("--batch")
-    if long_inputs:
-        command.append("--long")
     started = perf_counter()
     proc = subprocess.run(
         command,
@@ -207,7 +217,13 @@ def _sample(
     if proc.returncode:
         raise RuntimeError(proc.stderr[-2000:] or f"{backend} worker failed")
     wall_ms = (perf_counter() - started) * 1000
-    return {**json.loads(proc.stdout), "process_wall_ms": wall_ms}
+    payload = json.loads(proc.stdout)
+    return {
+        **payload,
+        "device_preflight_ms": device_preflight_ms,
+        "process_wall_ms": wall_ms,
+        "end_to_end_ms": (perf_counter() - sample_started) * 1000,
+    }
 
 
 def _compare(cpu, gpu, size):
@@ -241,8 +257,20 @@ def main():
     parser.add_argument(
         "--size", type=int, choices=SIZES, help="Restrict the study to one batch size"
     )
-    parser.add_argument(
-        "--long", action="store_true", help="Use longer passages within the token limit"
+    length = parser.add_mutually_exclusive_group()
+    length.add_argument(
+        "--text-repetitions",
+        type=int,
+        choices=(1, 6, 11),
+        default=1,
+        help="Select the short, medium or near-limit passage fixture",
+    )
+    length.add_argument(
+        "--long",
+        action="store_const",
+        const=6,
+        dest="text_repetitions",
+        help="Use the same medium-length fixture as the original screen",
     )
     parser.add_argument(
         "--role",
@@ -261,7 +289,7 @@ def main():
                     args.role,
                     args.profile_prefix,
                     args.batch,
-                    args.long,
+                    args.text_repetitions,
                 )
             )
         )
@@ -270,6 +298,28 @@ def main():
     if verified["status"] != "ok":
         raise ValueError("E5 artifact hashes failed verification")
 
+    from tokenizers import Tokenizer
+
+    tokenizer_file = next(
+        name
+        for name in candidate(MODEL_ID)["files"]
+        if Path(name).name == "tokenizer.json"
+    )
+    tokenizer = Tokenizer.from_file(
+        str(root() / "models" / MODEL_ID / "snapshot" / tokenizer_file)
+    )
+    token_counts = [
+        len(row.ids)
+        for row in tokenizer.encode_batch(
+            [
+                f"passage: {text}"
+                for text in _fixture_texts(max(SIZES), args.text_repetitions)
+            ]
+        )
+    ]
+    if max(token_counts) > 512:
+        raise ValueError("E5 passage fixture exceeds the worker token limit")
+
     with TemporaryDirectory(prefix="model-pool-ort-profile-") as directory:
         proof = _sample(
             "cuda",
@@ -277,23 +327,24 @@ def main():
             "query",
             Path(directory) / "e5",
             batch=args.batch,
-            long_inputs=args.long,
+            repetitions=args.text_repetitions,
         )
     result = {
         "model": MODEL_ID,
         "revision": verified["revision"],
         "runtime_version": proof["runtime_version"],
         "padded_batch": args.batch,
-        "long_inputs": args.long,
+        "long_inputs": args.text_repetitions > 1,
+        "text_repetitions": args.text_repetitions,
         "query_parity": _compare(
-            _sample("cpu", 4, "query", long_inputs=args.long), proof, 4
+            _sample("cpu", 4, "query", repetitions=args.text_repetitions), proof, 4
         ),
         "profile_ops_by_provider": proof["provider_ops"],
         "passages": [],
     }
     for size in (args.size,) if args.size else SIZES:
         reference = (
-            _sample("cpu", size, "passage", long_inputs=args.long)
+            _sample("cpu", size, "passage", repetitions=args.text_repetitions)
             if args.batch
             else None
         )
@@ -302,7 +353,11 @@ def main():
             backends = ("cpu", "cuda") if index % 2 == 0 else ("cuda", "cpu")
             pair = {
                 backend: _sample(
-                    backend, size, "passage", batch=args.batch, long_inputs=args.long
+                    backend,
+                    size,
+                    "passage",
+                    batch=args.batch,
+                    repetitions=args.text_repetitions,
                 )
                 for backend in backends
             }
@@ -316,11 +371,7 @@ def main():
                     **{
                         backend: {
                             key: pair[backend][key]
-                            for key in (
-                                "model_setup_ms",
-                                "request_ms",
-                                "process_wall_ms",
-                            )
+                            for key in (*TIMING_FIELDS, "device_preflight_ms")
                         }
                         for backend in backends
                     },
@@ -329,20 +380,30 @@ def main():
         summary = {
             backend: {
                 key: statistics.median(row[backend][key] for row in runs)
-                for key in ("model_setup_ms", "request_ms", "process_wall_ms")
+                for key in TIMING_FIELDS
             }
             for backend in ("cpu", "cuda")
         }
+        summary["cuda"]["device_preflight_ms"] = statistics.median(
+            row["cuda"]["device_preflight_ms"] for row in runs
+        )
         result["passages"].append(
             {
                 "size": size,
+                "tokens_per_passage": token_counts[:size],
                 "medians_ms": summary,
                 "p95_process_wall_ms": {
-                    backend: statistics.quantiles(
-                        [row[backend]["process_wall_ms"] for row in runs],
-                        n=20,
-                        method="inclusive",
-                    )[-1]
+                    backend: percentile(
+                        [row[backend]["process_wall_ms"] for row in runs], 0.95
+                    )
+                    for backend in ("cpu", "cuda")
+                }
+                if len(runs) >= 20
+                else None,
+                "p95_end_to_end_ms": {
+                    backend: percentile(
+                        [row[backend]["end_to_end_ms"] for row in runs], 0.95
+                    )
                     for backend in ("cpu", "cuda")
                 }
                 if len(runs) >= 20

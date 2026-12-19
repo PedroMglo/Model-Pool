@@ -155,10 +155,38 @@ These are medians of three independent cold processes per backend and shape.
 Process time includes import, model and provider initialization, prediction,
 response serialization and exit. The long batch was 14.3% faster end to end
 on CUDA. That screening estimate falls short of the 20% decision threshold.
-Comparative p95 remains unmeasured. Keep these E5 requests on the CPU and
-preserve the local CUDA candidate for workload sizes that justify a new
-screen. The CUDA provider was installed only in the temporary qualification
+Comparative p95 remains unmeasured for those shapes. Keep those requests on
+the CPU. The CUDA provider was installed only in the temporary qualification
 environment. Model files were reused from the local verified snapshot.
+
+The largest allowed E5 request holds 16 passages. A separate synthetic fixture
+uses the same bilingual text profiles at 477–499 tokens per passage including
+the role prefix and special tokens, below the 512-token worker bound. Run it
+with `python -m scripts.e5_cuda_study --size 16 --batch --text-repetitions 11
+--repeat 20` in the prepared CPU/CUDA qualification environment. Each pair
+launches fresh processes, alternating CPU-first and CUDA-first. End-to-end
+timings include the CUDA device and occupancy check, child process startup
+and exit, and decoding the result. The process interval and the CUDA check
+are also recorded separately. A separate profiling invocation verifies CUDA
+operators and is excluded from timed samples. Query vectors and every batch
+are checked for parity with per-input CPU results. The p95 calculation uses
+the same nearest-rank method as the compute ledger.
+
+| Backend | Median setup | Median request | Median process | Median end-to-end | End-to-end p95 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| CPU | 1.242 s | 4.136 s | 6.395 s | 6.397 s | 6.636 s |
+| RTX 4060 Laptop GPU | 1.575 s | 0.283 s | 3.101 s | 3.147 s | 3.528 s |
+
+Across 20 paired runs, the RTX p95 was 46.8% lower. All 20 pairs favored the
+RTX and 19 cut end-to-end time by at least 20%. The largest absolute CPU–CUDA
+vector difference was 5.38e-8. The CUDA availability check
+took 44 ms at the median and 1.962 s at the maximum. All timed processes
+exited, and the final NVIDIA compute process list was empty. These measurements
+justify a local CUDA candidate for this near-limit input shape. Batch count
+alone is insufficient to identify it because the short and medium 16-item
+fixtures have different costs. Admission will need measured token shape and
+device availability. The reported intervals cover the study harness. They
+leave full MCP delivery latency, device memory peaks and energy unmeasured.
 
 ## Accounting and routing
 
