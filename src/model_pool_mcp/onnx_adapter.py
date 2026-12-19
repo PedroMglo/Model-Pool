@@ -3,15 +3,20 @@ import json
 from pathlib import Path
 from .contracts import PoolError
 
+def load_tokenizer(path):
+    from tokenizers import Tokenizer
+    tokenizer = Tokenizer.from_file(str(path))
+    tokenizer.no_truncation()
+    tokenizer.no_padding()
+    return tokenizer
+
 class Engine:
-    def __init__(self, directory: Path, threads: int, artifacts: dict[str, str]):
+    def __init__(self, directory: Path, threads: int, artifacts: dict[str, str], *, tokenize=True):
         import numpy as np
         import onnxruntime as ort
-        from tokenizers import Tokenizer
         self.np = np
-        self.tokenizer = Tokenizer.from_file(str(directory / artifacts["tokenizer.json"]))
-        self.tokenizer.no_truncation()
-        self.tokenizer.no_padding()
+        if tokenize:
+            self.tokenizer = load_tokenizer(directory / artifacts["tokenizer.json"])
         self.config = json.loads((directory / artifacts["config.json"]).read_text())
         opts = ort.SessionOptions()
         opts.intra_op_num_threads = threads

@@ -51,3 +51,18 @@ def probe_cuda():
         free_mib=int(free_mib),
         busy=bool(applications.stdout.strip()),
     )
+
+
+def cuda_worker_released(pid):
+    """Check that the already reaped worker PID has no CUDA compute context."""
+    try:
+        applications = subprocess.run(
+            ["nvidia-smi", "--query-compute-apps=pid", "--format=csv,noheader,nounits"],
+            check=True,
+            capture_output=True,
+            text=True,
+            timeout=3,
+        )
+        return pid not in {int(row) for row in applications.stdout.splitlines()}
+    except (OSError, subprocess.SubprocessError, ValueError):
+        return False

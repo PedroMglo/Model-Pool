@@ -31,13 +31,17 @@ from model_pool_mcp.compute.shadow import (
     _local_contract,
 )
 from model_pool_mcp.onnx_adapter import Engine
+from model_pool_mcp.onnx_cuda import (
+    CUDA,
+    CudaEngine,
+    encode_passages,
+    padded_embeddings,
+)
 from model_pool_mcp.provision import verify_artifacts
 
 MODEL_ID = "e5-small"
 SIZES = (1, 4, 16)
 THREADS = 2
-CUDA = "CUDAExecutionProvider"
-CPU = "CPUExecutionProvider"
 TIMING_FIELDS = (
     "model_setup_ms",
     "request_ms",
@@ -71,59 +75,6 @@ TEXTS = tuple(
 )
 
 
-class CudaQualificationEngine(Engine):
-    def __init__(self, directory, artifacts, profile_prefix):
-        self.profile_prefix = profile_prefix
-        super().__init__(directory, THREADS, artifacts)
-
-    def _open_session(self, ort, model_path, options):
-        if CUDA not in ort.get_available_providers():
-            raise RuntimeError("CUDA execution provider is unavailable")
-        if self.profile_prefix:
-            options.enable_profiling = True
-            options.profile_file_prefix = str(self.profile_prefix)
-        session = ort.InferenceSession(
-            str(model_path),
-            sess_options=options,
-            providers=[
-                (CUDA, {"use_tf32": "0", "gpu_mem_limit": str(2 * 1024**3)}),
-                CPU,
-            ],
-        )
-        if session.get_providers()[0] != CUDA:
-            raise RuntimeError("ONNX Runtime did not initialize CUDA")
-        session.disable_fallback()
-        return session
-
-
-def _batched_embeddings(engine, texts, role):
-    encodings = engine.tokenizer.encode_batch([f"{role}: {text}" for text in texts])
-    width = max(len(row.ids) for row in encodings)
-    if width > 512:
-        raise ValueError("E5 fixture input exceeds the worker token limit")
-    data = {"input_ids": [], "attention_mask": [], "token_type_ids": []}
-    for row in encodings:
-        missing = width - len(row.ids)
-        data["input_ids"].append(row.ids + [engine.config["pad_token_id"]] * missing)
-        data["attention_mask"].append(row.attention_mask + [0] * missing)
-        data["token_type_ids"].append(row.type_ids + [0] * missing)
-    hidden = engine._run_tokens(data, "last_hidden_state")
-    if hidden.shape != (len(texts), width, 384):
-        raise ValueError("Unexpected batched E5 output shape")
-    vectors = [
-        engine._embedding_vector(
-            hidden[index : index + 1], engine.np.asarray(mask), 384
-        )
-        for index, mask in enumerate(data["attention_mask"])
-    ]
-    return {
-        "vectors": vectors,
-        "dimension": 384,
-        "role": role,
-        "pooling": "masked_mean_l2",
-    }
-
-
 def _fixture_texts(size, repetitions):
     return tuple(" ".join([text] * repetitions) for text in TEXTS[:size])
 
@@ -137,14 +88,14 @@ def _worker(backend, size, role, profile_prefix, batch, repetitions):
     texts = _fixture_texts(size, repetitions)
     started = perf_counter()
     engine = (
-        CudaQualificationEngine(directory, artifacts, profile_prefix)
+        CudaEngine(directory, THREADS, artifacts, profile_prefix=profile_prefix)
         if backend == "cuda"
         else Engine(directory, THREADS, artifacts)
     )
     model_setup_ms = (perf_counter() - started) * 1000
     started = perf_counter()
     result = (
-        _batched_embeddings(engine, texts, role)
+        padded_embeddings(engine, encode_passages(engine.tokenizer, texts, role), role)
         if batch
         else engine.run(
             "embed", {"texts": texts, "embedding_role": role}, "multilingual"

@@ -217,8 +217,49 @@ Two actual local MCP calls exercised the same shadow path in an isolated
 model home. The 477–499-token fixture recorded a GPU shadow recommendation
 and a 1.983 s availability check. The 47–49-token fixture recorded a CPU
 recommendation and skipped the device query. Both executed on the CPU and
-their workers exited. The shadow comparison leaves live CUDA delivery
-through the MCP production path unqualified.
+their workers exited.
+
+### Opt-in CUDA through MCP
+
+`MODEL_POOL_LOCAL_CUDA=1` permits the E5 worker to use the qualified local CUDA
+profile. The server requires an installed CUDA-enabled ONNX Runtime and the
+same reviewed snapshot, role, token counts, runtime, thread count, model
+revision, hardware, driver and observed memory headroom as the shadow policy.
+The parent sends the approved token arrays directly to its ephemeral worker.
+The CUDA worker validates the shape and runs the same padded implementation
+as the qualification study. Its E5 representation ID is identical to the CPU
+worker's. The receipt records the actual engine and the CUDA admission,
+session setup, embedding and release-check intervals.
+
+After reaping the worker, the server independently checks that the worker PID
+has no NVIDIA compute context. A recoverable CUDA failure can retry once on
+CPU within the original timeout after verified release. The attempts have
+separate receipts for the same job. Requests outside the qualified shape
+use the CPU. The opt-in expects a pre-existing, compatible local CUDA
+environment and installs no providers, drivers or dependencies.
+
+The local stdio MCP comparison used 20 alternating CPU/CUDA pairs of the
+same 16 passages at 477–499 tokens. Each call started a new inference
+worker. The timer covered the complete MCP call, including admission,
+worker teardown and result decoding.
+
+| Backend | Median MCP call | MCP p95 |
+| --- | ---: | ---: |
+| Per-input CPU | 4.088 s | 5.236 s |
+| Padded RTX 4060 Laptop GPU | 2.394 s | 2.960 s |
+
+CUDA reduced p95 by **43.5%** in this series. It preserved the representation
+ID and the largest absolute vector difference was 5.38e-8. All 20 CUDA
+receipts confirmed release. Median CUDA admission, session setup, embedding
+and release checks took 419 ms, 757 ms, 239 ms and 21 ms respectively. The
+embedding interval includes the synchronized ONNX call, its host/device
+copies and pooling. Those components were not timed independently.
+
+The short 47–49-token request with opt-in still used CPU. In a separate
+screen one CUDA call spent 2.346 s in admission and took 4.024 s end to end,
+versus 3.014 s on CPU for its pair. The measured p95 qualifies consecutive
+requests of the studied shape. Waking a suspended GPU can change the
+comparison for isolated requests. The production CPU default is retained.
 
 ## Accounting and routing
 

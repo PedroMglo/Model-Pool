@@ -4,6 +4,8 @@ import os
 import sqlite3
 import stat
 from datetime import timedelta
+from importlib.metadata import version
+from pathlib import Path
 from subprocess import SubprocessError
 from time import monotonic
 from typing import Annotated, Literal
@@ -154,7 +156,7 @@ def _local_contract(implementation):
     return implementation.model_copy(update=fields)
 
 
-def _cuda_candidate(trace, entry, snapshot, workload, selected, now):
+def _cuda_candidate(trace, entry, snapshot, workload, selected, now, *, local_only):
     candidate = entry.candidate
     parity_ok = entry.parity and entry.parity.matches(
         selected, candidate.implementation, now
@@ -217,9 +219,10 @@ def _cuda_candidate(trace, entry, snapshot, workload, selected, now):
     except (OSError, SubprocessError, ValueError):
         reason = "device-observation-unavailable"
     finally:
-        trace.update(
-            persist=False, shadow_device_check_ms=(monotonic() - started) * 1000
-        )
+        if not local_only:
+            trace.update(
+                persist=False, shadow_device_check_ms=(monotonic() - started) * 1000
+            )
     return candidate.model_copy(
         update={
             "local_admission": (*candidate.local_admission, reason)
@@ -230,8 +233,79 @@ def _cuda_candidate(trace, entry, snapshot, workload, selected, now):
     )
 
 
-def project(trace, language, *, embedding_shape=None):
-    if os.getenv("MODEL_POOL_SHADOW_ROUTING") != "1":
+def admit_local_cuda(trace, job):
+    """Apply the same measured routing policy before a worker can open CUDA."""
+    if (
+        trace.ledger is None
+        or os.getenv("MODEL_POOL_LOCAL_CUDA") != "1"
+        or os.getenv("CUDA_VISIBLE_DEVICES") not in (None, "0")
+    ):
+        return None
+    started = monotonic()
+    try:
+        snapshots = tuple(
+            item
+            for item in _snapshots(trace.ledger)
+            if item.embedding_shape is not None
+            and item.language == job["language"]
+            and item.workload.size == trace.receipt.workload.size
+            and any(entry.cuda for entry in item.alternatives)
+        )
+        if not snapshots:
+            return None
+        runtime_version = version("onnxruntime-gpu")
+        role = job["inputs"]["embedding_role"]
+        if not any(
+            (
+                item.embedding_shape.role,
+                item.embedding_shape.runtime_version,
+                item.embedding_shape.threads,
+            )
+            == (role, runtime_version, job["threads"])
+            for item in snapshots
+        ):
+            return None
+        from ..onnx_adapter import load_tokenizer
+        from ..onnx_cuda import encode_passages
+
+        try:
+            tokenizer = load_tokenizer(
+                Path(job["directory"]) / job["artifacts"]["tokenizer.json"]
+            )
+            tokens = encode_passages(tokenizer, job["inputs"]["texts"], role)
+        except Exception as error:  # noqa: BLE001 - tokenizers can raise a generic Exception
+            LOG.info("Local CUDA token profile unavailable (%s)", type(error).__name__)
+            return None
+        shape = EmbeddingShape(
+            role=role,
+            token_counts=tuple(sorted(len(row) for row in tokens["input_ids"])),
+            runtime_version=runtime_version,
+            threads=job["threads"],
+        )
+        selection = project(
+            trace,
+            job["language"],
+            embedding_shape=shape,
+            local_only=True,
+            snapshots=snapshots,
+        )
+        if (
+            selection
+            and not selection.target.external
+            and selection.target.device_kind == "gpu"
+        ):
+            return shape, tokens
+    except (OSError, sqlite3.Error, ValueError, ImportError) as error:
+        LOG.info("Local CUDA evidence unavailable (%s)", type(error).__name__)
+    finally:
+        trace.update(
+            persist=False, local_cuda_preflight_ms=(monotonic() - started) * 1000
+        )
+    return None
+
+
+def project(trace, language, *, embedding_shape=None, local_only=False, snapshots=None):
+    if not local_only and os.getenv("MODEL_POOL_SHADOW_ROUTING") != "1":
         return
     receipt = trace.receipt
     actual = receipt.decision
@@ -264,7 +338,7 @@ def project(trace, language, *, embedding_shape=None):
         now = utcnow()
         matches = (
             entry
-            for entry in _snapshots(trace.ledger)
+            for entry in (_snapshots(trace.ledger) if snapshots is None else snapshots)
             if selected is not None
             and entry.workload == workload
             and entry.language == language
@@ -293,6 +367,8 @@ def project(trace, language, *, embedding_shape=None):
         for entry in snapshot.alternatives if snapshot else ():
             candidate = entry.candidate
             if candidate.target.external:
+                if local_only:
+                    continue
                 parity_ok = (
                     selected
                     and entry.parity
@@ -317,12 +393,20 @@ def project(trace, language, *, embedding_shape=None):
                 )
             elif entry.cuda:
                 candidates.append(
-                    _cuda_candidate(trace, entry, snapshot, workload, selected, now)
+                    _cuda_candidate(
+                        trace,
+                        entry,
+                        snapshot,
+                        workload,
+                        selected,
+                        now,
+                        local_only=local_only,
+                    )
                 )
         represented = {
             (entry.target.provider_id, entry.target.resource_id) for entry in external
         }
-        for target in _declared_targets():
+        for target in () if local_only else _declared_targets():
             if (target.provider_id, target.resource_id) in represented:
                 continue
             external.append(
@@ -343,10 +427,20 @@ def project(trace, language, *, embedding_shape=None):
             tuple(candidates),
             PlacementPolicy(
                 as_of=utcnow(),
-                experimental_account=os.getenv("MODEL_POOL_SHADOW_ACCOUNT") or None,
+                experimental_account=None
+                if local_only
+                else os.getenv("MODEL_POOL_SHADOW_ACCOUNT") or None,
                 compare_local_accelerators=True,
             ),
         )
-        trace.update(persist=False, shadow_decision=decision)
+        if not local_only:
+            trace.update(persist=False, shadow_decision=decision)
+        elif (
+            decision.selection
+            and not decision.selection.target.external
+            and decision.selection.target.device_kind == "gpu"
+        ):
+            trace.update(persist=False, decision=decision)
+        return decision.selection
     except (OSError, sqlite3.Error, ValueError) as error:
         LOG.warning("Shadow evidence unavailable (%s)", type(error).__name__)

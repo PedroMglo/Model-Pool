@@ -5,10 +5,17 @@ from tempfile import TemporaryDirectory
 from unittest import TestCase
 from unittest.mock import patch
 
+from model_pool_mcp import service
 from model_pool_mcp.compute import local, shadow
-from model_pool_mcp.compute.contracts import Workload, utcnow
+from model_pool_mcp.compute.contracts import (
+    Alternative,
+    RoutingDecision,
+    Workload,
+    utcnow,
+)
 from model_pool_mcp.compute.ledger import Attempt, Ledger
 from model_pool_mcp.compute.local_cuda import CudaDevice
+from model_pool_mcp.contracts import PoolError, Request
 from scripts.e5_cuda_study import shadow_snapshot
 
 
@@ -151,3 +158,95 @@ class CudaShadowTest(TestCase):
             self.snapshot.embedding_shape, {"return_value": self.device}
         )
         self.assertEqual(row.shadow_decision.selection.target.device_kind, "cpu")
+
+    def test_failed_cuda_worker_can_retry_cpu_only_after_confirmed_release(self):
+        request = Request(
+            capabilities=["embed"],
+            inputs={"texts": ["passage"], "embedding_role": "passage"},
+        )
+        for release_status in ("confirmed", "unknown"):
+            with self.subTest(release_status=release_status):
+                attempts = []
+
+                def worker(
+                    capability,
+                    req,
+                    trace,
+                    *,
+                    diagnostics,
+                    deadline,
+                    allow_cuda=True,
+                    observed_attempts=attempts,
+                    gpu_release_status=release_status,
+                ):
+                    observed_attempts.append(trace)
+                    if allow_cuda:
+                        candidate = self.snapshot.alternatives[0].candidate
+                        trace.update(
+                            persist=False,
+                            decision=RoutingDecision(
+                                alternatives=(
+                                    Alternative(
+                                        implementation=candidate.implementation,
+                                        target=self.device.target,
+                                    ),
+                                ),
+                                selected_index=0,
+                                rationale="measured-local-accelerator-gain",
+                            ),
+                        )
+                        trace.update(
+                            state="running",
+                            target=self.device.target,
+                            assignment_id="b" * 32,
+                            assigned_at=trace.stamp(),
+                            owned=True,
+                            release_status=gpu_release_status,
+                            released_at=trace.stamp()
+                            if gpu_release_status == "confirmed"
+                            else None,
+                        )
+                        raise PoolError(
+                            "cuda_unavailable", "CUDA execution provider is unavailable"
+                        )
+                    decision = local.place(trace.receipt.workload, [(self.impl, ())])
+                    trace.update(
+                        persist=False,
+                        decision=decision,
+                        state="running",
+                        target=decision.selection.target,
+                        assignment_id="c" * 32,
+                        assigned_at=trace.stamp(),
+                        owned=True,
+                        release_status="confirmed",
+                        released_at=trace.stamp(),
+                    )
+                    return {
+                        "capability": capability,
+                        "provenance": {"engine": "onnx-cpu"},
+                    }
+
+                with (
+                    patch.dict(
+                        os.environ,
+                        {
+                            "MODEL_POOL_HOME": str(self.ledger.directory.parent),
+                            "MODEL_POOL_LOCAL_CUDA": "1",
+                        },
+                    ),
+                    patch.object(service, "_run_worker", side_effect=worker),
+                ):
+                    response = service.execute(request)
+
+                self.assertEqual(attempts[0].receipt.outcome, "failed")
+                if release_status == "confirmed":
+                    self.assertEqual(response["status"], "ok")
+                    self.assertEqual(len(attempts), 2)
+                    first, retry = (attempt.receipt for attempt in attempts)
+                    self.assertEqual(first.job_id, retry.job_id)
+                    self.assertEqual(retry.target.device_kind, "cpu")
+                    self.assertEqual(retry.outcome, "completed")
+                    self.assertNotEqual(first.attempt_id, retry.attempt_id)
+                else:
+                    self.assertEqual(response["error"]["code"], "cuda_unavailable")
+                    self.assertEqual(len(attempts), 1)

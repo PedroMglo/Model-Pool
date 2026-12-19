@@ -438,12 +438,13 @@ class Attempt:
         *,
         source="local-worker",
         created_at=None,
+        job_id=None,
     ):
         self.ledger = ledger
         self.receipt = Receipt(
             source=source,
             request_id=request_id,
-            job_id=uuid4().hex,
+            job_id=job_id or uuid4().hex,
             attempt_id=uuid4().hex,
             operation_index=operation_index,
             workload=workload,

@@ -323,6 +323,9 @@ class Receipt(Contract):
     shadow_decision: RoutingDecision | None = None
     embedding_shape: EmbeddingShape | None = None
     shadow_device_check_ms: NonNegative | None = None
+    local_cuda_preflight_ms: NonNegative | None = None
+    local_cuda_setup_ms: NonNegative | None = None
+    local_cuda_embedding_ms: NonNegative | None = None
     target: Target | None = None
     assignment_id: OpaqueId | None = None
     device_refs: Annotated[tuple[OpaqueId, ...], Field(max_length=16)] = ()
@@ -378,6 +381,11 @@ class Receipt(Contract):
             raise ValueError(
                 "Embedding token profile must match a local embed workload"
             )
+        if (self.local_cuda_setup_ms is not None or self.local_cuda_embedding_ms is not None) and (
+            self.source != "local-worker" or self.target is None
+            or self.target.external or self.target.device_kind != "gpu"
+        ):
+            raise ValueError("CUDA worker timings require an assigned local GPU")
         stamps = [
             self.created_at,
             self.allocation_requested_at,

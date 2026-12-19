@@ -87,12 +87,12 @@ def place(workload, alternatives):
 
 
 @contextmanager
-def local_attempt(request_id, index, capability, inputs):
+def local_attempt(request_id, index, capability, inputs, *, job_id=None):
     try:
         ledger = Ledger(root())
     except (PoolError, OSError):
         ledger = None
-    trace = Attempt(ledger, request_id, index, describe(capability, inputs))
+    trace = Attempt(ledger, request_id, index, describe(capability, inputs), job_id=job_id)
     start = monotonic()
     outcome, code = "completed", None
     try:

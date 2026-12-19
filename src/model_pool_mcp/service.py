@@ -14,6 +14,12 @@ from .catalog import catalog, installed, candidate, root, status
 from .contracts import PoolError, Request
 from .planner import plan
 from .compute import local as compute
+from .compute.local_cuda import cuda_worker_released
+
+CUDA_FALLBACK_ERRORS = {
+    "cuda_unavailable", "cuda_shape_mismatch", "dependency_missing",
+    "inference_failure", "incompatible_model", "invalid_output", "worker_failure",
+}
 
 def get_int(name: str, default: int, low: int, high: int) -> int:
     try:
@@ -83,9 +89,10 @@ def discover() -> dict:
             "builtins": list(BUILTINS), "storage_path": str(root()),
             "engine_dependencies": {**{k:find_spec(v) is not None for k,v in packages.items()},"tesseract":bool(shutil.which("tesseract"))},
             "transport": "stdio",
-            "policy": "experimental; CPU only; one worker per call; no automatic downloads"}
+            "policy": "Experimental. CPU first with opt-in local CUDA for qualified workloads. No automatic downloads."}
 
-def _run_worker(capability: str, req: Request, trace, *, diagnostics: bool = False) -> dict:
+def _run_worker(capability: str, req: Request, trace, *, diagnostics: bool = False,
+                deadline: float | None = None, allow_cuda: bool = True) -> dict:
     started = time.monotonic()
     job = {"capability": capability, "inputs": req.inputs.model_dump(), "language": req.language,
            "threads": get_int("MODEL_POOL_THREADS", 2, 1, 16), "diagnostics": diagnostics}
@@ -110,15 +117,28 @@ def _run_worker(capability: str, req: Request, trace, *, diagnostics: bool = Fal
         provenance = {"model": model["id"], "source": model["source"], "engine": model["engine"],
                       "revision": lock["revision"], "qualification": "experimental",
                       "dependencies": {dep:installed(candidate(dep))["revision"] for dep in model.get("requires",[])}}
+    cuda_shape = None
     if capability == "embed" and provenance.get("model") == "e5-small":
         job["embedding_shape"] = os.getenv("MODEL_POOL_SHADOW_ROUTING") == "1"
-    if not job.get("embedding_shape"):
+        if allow_cuda and os.getenv("MODEL_POOL_LOCAL_CUDA") == "1":
+            from .compute.shadow import admit_local_cuda
+            admission = admit_local_cuda(trace, job)
+            if admission is not None:
+                cuda_shape, job["cuda_tokens"] = admission
+                job["cuda_shape"] = cuda_shape.model_dump(mode="json")
+                job["inputs"] = {"embedding_role": cuda_shape.role}
+    if cuda_shape is None and not job.get("embedding_shape"):
         compute.shadow(trace, req.language)
-    timeout = get_int("MODEL_POOL_TIMEOUT_SECONDS", 180 if capability in ("analyze_document","transcribe","extract_entities") else 60, 1, 600)
-    env = {**os.environ,"HF_HUB_OFFLINE":"1","TRANSFORMERS_OFFLINE":"1","CUDA_VISIBLE_DEVICES":"",
+    timeout = deadline - time.monotonic() if deadline is not None else _worker_timeout(capability)
+    if timeout <= 0:
+        raise PoolError("timeout", f"{capability} worker timed out")
+    env = {**os.environ,"HF_HUB_OFFLINE":"1","TRANSFORMERS_OFFLINE":"1","CUDA_VISIBLE_DEVICES":"0" if cuda_shape else "",
            "OMP_NUM_THREADS":str(job["threads"])}
-    response = subprocess.Popen([sys.executable,"-m","model_pool_mcp.worker"],
-        stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True,env=env,start_new_session=True)
+    try:
+        response = subprocess.Popen([sys.executable,"-m","model_pool_mcp.worker"],
+            stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True,env=env,start_new_session=True)
+    except OSError:
+        raise PoolError("worker_failure", f"{capability} worker could not start") from None
     try:
         selected = trace.receipt.decision.selection.target
         stamp = trace.stamp()
@@ -135,7 +155,10 @@ def _run_worker(capability: str, req: Request, trace, *, diagnostics: bool = Fal
         raise
     else:
         # communicate() drained the pipes and waited for the isolated child.
-        trace.update(persist=False, release_status="confirmed", released_at=trace.stamp())
+        if cuda_shape:
+            _record_cuda_release(response, trace)
+        else:
+            trace.update(persist=False, release_status="confirmed", released_at=trace.stamp())
     if diagnostics and stderr:
         print(stderr[-16384:], file=sys.stderr)
     if response.returncode:
@@ -146,12 +169,15 @@ def _run_worker(capability: str, req: Request, trace, *, diagnostics: bool = Fal
         raise PoolError("worker_failure", "Invalid worker output") from None
     trace.update(persist=False, **{field: payload.get(field) for field in (
         "worker_pipeline_ms", "cpu_core_seconds", "peak_worker_rss_kib",
+        "local_cuda_setup_ms", "local_cuda_embedding_ms",
     )})
     if "error" in payload:
-        if job.get("embedding_shape"):
+        if cuda_shape is None and job.get("embedding_shape"):
             compute.shadow(trace, req.language)
         raise PoolError(payload["error"]["code"], payload["error"]["message"])
-    if job.get("embedding_shape"):
+    if cuda_shape:
+        provenance["engine"] = "onnx-cuda"
+    elif job.get("embedding_shape"):
         compute.shadow(trace, req.language, embedding_shape=payload.get("embedding_shape"))
     result = payload["result"]
     if capability in ("embed","embed_code"):
@@ -160,6 +186,20 @@ def _run_worker(capability: str, req: Request, trace, *, diagnostics: bool = Fal
     return {"capability": capability, "provenance": provenance,
                     "elapsed_ms": round((time.monotonic() - started) * 1000),
                     "peak_worker_rss_kib": payload.get("peak_worker_rss_kib"), "result": result}
+
+def _worker_timeout(capability):
+    return get_int("MODEL_POOL_TIMEOUT_SECONDS", 180 if capability in ("analyze_document","transcribe","extract_entities") else 60, 1, 600)
+
+def _record_cuda_release(response, trace):
+    started = time.monotonic()
+    requested = trace.stamp()
+    released = cuda_worker_released(response.pid)
+    trace.update(
+        persist=False, release_requested_at=requested,
+        release_status="confirmed" if released else "unknown",
+        released_at=trace.stamp() if released else None,
+        teardown_ms=(time.monotonic() - started) * 1000,
+    )
 
 def _release_worker(response, trace):
     started = time.monotonic()
@@ -172,7 +212,9 @@ def _release_worker(response, trace):
             pass
         try:
             response.communicate(timeout=2)
-            status = "confirmed"
+            target = trace.receipt.target
+            if not (target and target.device_kind == "gpu") or cuda_worker_released(response.pid):
+                status = "confirmed"
         except subprocess.TimeoutExpired:
             # Descendants outside the operation group may still hold a pipe.
             response.wait(timeout=2)
@@ -193,8 +235,32 @@ def execute(req: Request, *, diagnostics: bool = False) -> dict:
         nonlocal operation_index
         index = operation_index
         operation_index += 1
-        with compute.local_attempt(request_id, index, capability, request.inputs) as trace:
-            return _run_worker(capability, request, trace, diagnostics=diagnostics)
+        started = time.monotonic()
+        trace = None
+        deadline = None
+        try:
+            with compute.local_attempt(request_id, index, capability, request.inputs) as trace:
+                if capability == "embed" and os.getenv("MODEL_POOL_LOCAL_CUDA") == "1":
+                    deadline = started + _worker_timeout(capability)
+                return _run_worker(capability, request, trace, diagnostics=diagnostics, deadline=deadline)
+        except PoolError as error:
+            selection = trace.receipt.decision.selection if trace and trace.receipt.decision else None
+            if (
+                error.code not in CUDA_FALLBACK_ERRORS
+                or selection is None
+                or selection.target.external
+                or selection.target.device_kind != "gpu"
+                or (trace.receipt.owned and trace.receipt.release_status != "confirmed")
+                or deadline is None
+                or time.monotonic() >= deadline
+            ):
+                raise
+        with compute.local_attempt(request_id, index, capability, request.inputs,
+                                   job_id=trace.receipt.job_id) as retry:
+            result = _run_worker(capability, request, retry, diagnostics=diagnostics,
+                                 deadline=deadline, allow_cuda=False)
+        result["elapsed_ms"] = round((time.monotonic() - started) * 1000)
+        return result
 
     try:
         try:
