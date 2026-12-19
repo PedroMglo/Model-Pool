@@ -1,7 +1,9 @@
 """Compare lease boundaries on one fixed, entirely synthetic arrival trace."""
 
+import argparse
 import json
 from datetime import UTC, datetime, timedelta
+from pathlib import Path
 from statistics import median
 
 from model_pool_mcp.compute.contracts import (
@@ -145,15 +147,45 @@ def replay(*, batch, max_idle_ms):
 
 
 if __name__ == "__main__":
-    print(
-        json.dumps(
-            {
-                "source": "synthetic-fixed-arrivals-perfect-forecast",
-                "arrival_ms": ARRIVALS_MS,
-                "ephemeral": replay(batch=False, max_idle_ms=0),
-                "batch": replay(batch=True, max_idle_ms=0),
-                "adaptive_warm": replay(batch=True, max_idle_ms=5000),
-            },
-            indent=2,
-        )
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--offline", action="store_true", help="Run the causal held-out study"
     )
+    parser.add_argument("--case", help="Select one offline scenario")
+    parser.add_argument("--mode", help="Select one offline policy")
+    parser.add_argument(
+        "--ledger-home", type=Path, help="Record one replay in an existing store"
+    )
+    args = parser.parse_args()
+    if (args.case or args.mode or args.ledger_home) and not args.offline:
+        parser.error("--case, --mode and --ledger-home require --offline")
+    if args.offline:
+        from scripts.lease_offline_study import MODES, SCENARIOS, evaluate, study
+
+        if args.case or args.mode or args.ledger_home:
+            scenario = next(
+                (case for case in SCENARIOS if case.name == args.case), None
+            )
+            if scenario is None or args.mode not in MODES:
+                parser.error(
+                    "Choose an existing scenario and mode with --case and --mode"
+                )
+            ledger = None
+            if args.ledger_home is not None:
+                from model_pool_mcp.compute.ledger import Ledger
+
+                if not args.ledger_home.is_dir():
+                    parser.error("--ledger-home must be an existing directory")
+                ledger = Ledger(args.ledger_home)
+            result = evaluate(scenario, args.mode, ledger=ledger)
+        else:
+            result = study()
+    else:
+        result = {
+            "source": "synthetic-fixed-arrivals-perfect-forecast",
+            "arrival_ms": ARRIVALS_MS,
+            "ephemeral": replay(batch=False, max_idle_ms=0),
+            "batch": replay(batch=True, max_idle_ms=0),
+            "adaptive_warm": replay(batch=True, max_idle_ms=5000),
+        }
+    print(json.dumps(result, indent=2))

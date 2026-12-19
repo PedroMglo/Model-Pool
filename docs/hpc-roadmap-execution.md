@@ -460,6 +460,105 @@ T4 ×2 fixture. The TPU remains deferred.
 | Large fixed classifier, Modal T4 | CPU | Matching predictions and confirmed release. Modal took 10.958 s versus a local median of 3.246 s. |
 | Kaggle accelerators | GPU pending, TPU deferred | The authenticated GPU quota check is unresolved. |
 
+## Offline routing with imperfect arrival forecasts
+
+The offline study compares five policies on 19 held-out traces of 24 arrivals
+each. It keeps the original four-arrival perfect-forecast replay as a
+regression check. The new traces include sparse traffic, bursts, a sustained
+queue, abrupt drift, cold start, incompatible revisions, cancellations, and
+early and late arrivals. Phase timing shocks include one shared term and
+independent residuals for queue, initialization, transfer, compute and
+teardown. Calibration, held-out arrivals and held-out timings use seeds 18,
+19 and 20 respectively. Pending arrivals and realized durations are hidden
+from placement and release decisions. A regression test changes a hidden
+arrival and compares the decisions before it occurs.
+
+```sh
+PYTHONPATH=src python -m scripts.lease_replay --offline
+store=$(mktemp -d)
+PYTHONPATH=src python -m scripts.lease_replay --offline --case periodic-low-error --mode automatic --ledger-home "$store"
+PYTHONPATH=src python -m model_pool_mcp.cli --home "$store" compute-dashboard --port 8890
+```
+
+The synthetic receipts use 2026-12-19 UTC. In the dashboard, choose that date
+and open Routing or Lifecycle to see selected and rejected alternatives,
+successors and teardown evidence. The report accounts for one allocation and
+one teardown per lease. Unknown release retains a reservation and excludes
+the allocation from confirmed time. The replay uses one serialized dispatch
+slot. A separate CP-SAT fixture exercises concurrent placement across device
+scopes.
+
+| Synthetic traffic | Matched completions | Batch p95 | Automatic p95 | Batch allocated | Automatic allocated | Decision |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| Periodic, low error | 24 | 8.868 s | 8.648 s | 180.376 s | 164.251 s | Eleven fewer cold starts. The 2.5% p95 gain misses the latency gate. |
+| Periodic, high error | 24 | 10.312 s | 10.312 s | 170.998 s | 171.714 s | Prefer ready batching. The automatic confidence gate limits failed holds to 0.716 s, versus 10.016 s with ungated median forecasts. |
+| Sparse | 24 | 8.868 s | 8.868 s | 180.376 s | 182.833 s | Release when the queue empties. Unguarded retention spent 9.201 s holding for requests that did not arrive in time. |
+| Burst | 24 | 15.767 s | 15.767 s | 90.329 s | 90.329 s | Ready batching completed all 24 jobs. Ephemeral completed 14. |
+| Mixed revisions and cancellation | 20 | 8.698 s | 8.698 s | 153.672 s | 156.272 s | Prefer ready batching. Four requests were cancelled. |
+| Sustained queue | 10 | — | — | 43.322 s | 43.322 s | Ten completed, twelve deferred and two timed out. The latency sample gate is unmet. |
+
+For the periodic matrix profile, the assumed billed setup saved by successful
+reuse is 4.7 s of initialization plus 0.5 s of teardown. With the same task
+work and flat metering, the expected saved allocated time breaks even when
+the expected hold costs 5.2 s times the probability of successful reuse. For
+example, a 3 s mean hold needs a reuse probability above about 58% under
+these assumptions. Queue latency enters request timing separately. The study
+reports matched p95s only with at least 20 clean pairs and exposes the 20%
+latency screen against local, ephemeral and batching baselines.
+
+The small classifier stays on CPU. E5 keeps its existing qualified RTX opt-in
+when the device is active and uses CPU when it is suspended. The 10 GiB
+capacity-only fixture completed 24 mock jobs within 20 s each under a
+synthetic limit of USD 0.06 for the trace. Its local candidates were
+infeasible. In the separate 10 s CP-SAT study, the mock RTX had 1 GiB available
+after a resident model and the reserve, and the mock T4 had 14 GiB available.
+The solver placed the 1 GiB task on the RTX and the 10 GiB task on the T4
+concurrently. The overflow task was deferred under the one-lease account
+limit. These figures describe simulated capacity with independent device
+scopes.
+
+The 95 replay combinations respected the modeled lease limit, covered
+budget and provider idle rules. Stale entitlement, unknown quota or price,
+and fully reserved credit blocked external placement. Unresolved release
+blocked a second allocation. The existing mock lifecycle suite covers late
+assignment, cancellation and ownership-specific restart reconciliation.
+The latency gain over ready batching and the capacity evidence are
+insufficient to propose a live pilot.
+
+### Local CPU workload screening
+
+JAX and jaxlib 0.11.1 and NumPy 2.4.6 were reused offline. Precision was
+FP32 with the highest matmul precision setting. Each row is a single
+process or case with repeated synchronized kernels. All checked cells
+matched the FP64 reference.
+
+| Workload | Kernel repetitions | Median synchronized compute | Compilation | Input staging | Compiled buffers |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 512 × 512 matrix | 5 | 0.96 ms | 155.80 ms | 6.40 ms | 3 MiB |
+| 2048 × 2048 matrix | 5 | 28.23 ms | 14.22 ms | 7.39 ms | 48 MiB |
+| 4096 × 4096 matrix | 5 | 242.82 ms | 14.82 ms | 51.40 ms | 192 MiB |
+| 4096 × 4096 matrix, fresh process | 64 | 259.18 ms | 127.79 ms | 60.68 ms | 192 MiB |
+| Four 2048 × 2048 matrices | 5 | 124.91 ms | 141.71 ms | 58.29 ms | 192 MiB |
+| Four 2048 matrix-vector products | 64 | 1.21 ms | 197.76 ms | 31.35 ms | 64.09 MiB |
+
+```sh
+JAX_PLATFORMS=cpu CUDA_VISIBLE_DEVICES="" python -m scripts.jax_capacity_study --iterations 5
+JAX_PLATFORMS=cpu CUDA_VISIBLE_DEVICES="" python -m scripts.jax_capacity_study --size 4096 --iterations 64
+JAX_PLATFORMS=cpu CUDA_VISIBLE_DEVICES="" python -m scripts.jax_capacity_study --size 2048 --batch 4
+JAX_PLATFORMS=cpu CUDA_VISIBLE_DEVICES="" python -m scripts.jax_capacity_study --size 2048 --batch 4 --operation matvec --iterations 64
+```
+
+Compiled-buffer estimates and process peak RSS are recorded separately. Peak
+CPU RSS across these screens was 684 MiB, and result staging was below 0.06 ms.
+The small CPU classifier reproduced the same held-out accuracy and prediction
+digest in three launches, with a median of 2.869 s through process exit. Three
+long E5 CPU launches with 16 passages of 477–499 tokens had a median of
+5.933 s including process launch, initialization and exit. The RTX was
+passively observed suspended. This round has no current per-device peak VRAM
+or interference measurement. The previously qualified RTX runs are the
+historical comparator. Local rendering could not be screened because no
+supported renderer was found in the existing environment.
+
 Public execution uses local resources. Issue #18 remains open for external
 measurements, cost and availability evidence, and workload-specific
 provider review. [Issue #18](https://github.com/PedroMglo/Model-Pool-MCP-/issues/18)
