@@ -261,6 +261,32 @@ versus 3.014 s on CPU for its pair. The measured p95 qualifies consecutive
 requests of the studied shape. Waking a suspended GPU can change the
 comparison for isolated requests. The production CPU default is retained.
 
+### Suspended CUDA device
+
+Three additional paired MCP calls began the GPU leg with the RTX confirmed
+in runtime suspension. The CPU median was 3.316 s and the CUDA median was
+4.116 s. CUDA admission took 2.264–2.400 s and CUDA lost two of three pairs.
+This screen leaves cold-start p95 unmeasured.
+
+Local admission and shadow routing now consult the single NVIDIA display or
+compute PCI device's runtime power state before querying the NVIDIA driver.
+Known suspended, transitional or error states keep the request on CPU.
+Active placement checks early enough to skip the routing tokenizer as well.
+The receipt records the state used by active placement. The shadow GPU
+alternative records the corresponding rejection reason. An absent, unsupported
+or ambiguous power reading leaves the existing live device checks in charge.
+The passive observation is instantaneous and a later power transition remains
+possible. [Linux runtime power status reference](https://www.kernel.org/doc/Documentation/ABI/testing/sysfs-devices-power)
+
+After the guard, three real long requests with CUDA opt-in completed on CPU
+at a median of 2.977 s. Admission took 0.928–2.043 ms. The GPU remained
+suspended and the kernel's accumulated active-time counter did not change
+during any of those requests. A real request in shadow mode also recorded
+the suspension rejection while the device stayed suspended.
+A separate request starting with the GPU active still executed through CUDA
+with verified release and a maximum absolute CPU–CUDA vector difference of
+5.38e-8.
+
 ## Accounting and routing
 
 The read model exposes per-attempt phases, credit reservations and confirmed
@@ -287,7 +313,18 @@ after the earlier OAuth tool response. GPU quota, exact request-to-session
 correlation and terminal resource release are required before scheduling the
 T4 ×2 fixture. The TPU remains deferred.
 
-No capability, implementation and provider combination has the evidence for
-owner activation review. All public requests still execute locally. Issue #18
-remains open for comparable provider samples, capability parity and cost,
-and real lifecycle evidence. [Issue #18](https://github.com/PedroMglo/Model-Pool-MCP-/issues/18)
+## Current routing decisions
+
+| Workload and resource | Decision | Evidence |
+| --- | --- | --- |
+| E5 near-limit 16-passage fixture, active local RTX 4060 | Qualified for explicit local CUDA opt-in | 43.5% lower MCP p95 across 20 pairs, with embedding parity and confirmed release |
+| E5 other tested shapes or runtime-suspended local RTX | CPU | Smaller shapes showed insufficient benefit. Suspended-device screening favored CPU in two of three pairs. |
+| Fixed classifier at all three tested sizes, Colab T4 | CPU | Comparable prediction fingerprints and confirmed release. The Colab run was slower at every size. |
+| E5 embeddings on external providers | Pending | Comparable external E5 predictions and timings remain unmeasured. |
+| JAX tensor workload, Colab TPU v5e-1 | Pending | Offline fixture and lifecycle checks passed. The supervised provider benchmark awaits specific approval. |
+| Fixed classifier, Modal T4 | Pending | The historical run lacks comparable digests and exact per-execution cost evidence. |
+| Kaggle accelerators | GPU pending, TPU deferred | The authenticated GPU quota check is unresolved. |
+
+Public execution uses local resources. Issue #18 remains open for external
+measurements, cost and availability evidence, and workload-specific
+provider review. [Issue #18](https://github.com/PedroMglo/Model-Pool-MCP-/issues/18)

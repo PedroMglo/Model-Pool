@@ -14,7 +14,7 @@ from pydantic import AwareDatetime, Field, model_validator
 
 from .contracts import Contract, EmbeddingShape, Implementation, Slug, Target, utcnow
 from .ledger import LOG
-from .local_cuda import probe_cuda
+from .local_cuda import UNQUALIFIED_RUNTIME_STATES, cuda_runtime_status, probe_cuda
 from .provider_profiles import profiles
 from .routing import (
     Candidate,
@@ -195,6 +195,19 @@ def _cuda_candidate(trace, entry, snapshot, workload, selected, now, *, local_on
     started = monotonic()
     observation = None
     try:
+        runtime_status = cuda_runtime_status()
+        if local_only:
+            trace.update(persist=False, local_cuda_runtime_status=runtime_status)
+        if runtime_status in UNQUALIFIED_RUNTIME_STATES:
+            return candidate.model_copy(
+                update={
+                    "local_admission": (
+                        *candidate.local_admission,
+                        f"device-runtime-{runtime_status}",
+                    ),
+                    "observation": None,
+                }
+            )
         device = probe_cuda()
         if (
             device.target != candidate.target
@@ -264,6 +277,10 @@ def admit_local_cuda(trace, job):
             == (role, runtime_version, job["threads"])
             for item in snapshots
         ):
+            return None
+        runtime_status = cuda_runtime_status()
+        trace.update(persist=False, local_cuda_runtime_status=runtime_status)
+        if runtime_status in UNQUALIFIED_RUNTIME_STATES:
             return None
         from ..onnx_adapter import load_tokenizer
         from ..onnx_cuda import encode_passages

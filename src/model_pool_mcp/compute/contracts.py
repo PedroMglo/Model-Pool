@@ -9,6 +9,9 @@ Slug = Annotated[str, Field(pattern=r"^[a-z0-9][a-z0-9._-]{0,119}$")]
 OpaqueId = Annotated[str, Field(pattern=r"^[a-f0-9]{32}$")]
 NonNegative = Annotated[float, Field(ge=0, allow_inf_nan=False)]
 Count = Annotated[int, Field(ge=0)]
+DeviceRuntimeStatus = Literal[
+    "active", "suspended", "suspending", "resuming", "error", "unsupported", "unknown"
+]
 POLICY_VERSION = "1.0.0"
 
 
@@ -323,6 +326,7 @@ class Receipt(Contract):
     shadow_decision: RoutingDecision | None = None
     embedding_shape: EmbeddingShape | None = None
     shadow_device_check_ms: NonNegative | None = None
+    local_cuda_runtime_status: DeviceRuntimeStatus | None = None
     local_cuda_preflight_ms: NonNegative | None = None
     local_cuda_setup_ms: NonNegative | None = None
     local_cuda_embedding_ms: NonNegative | None = None

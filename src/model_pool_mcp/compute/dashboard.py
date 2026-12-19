@@ -388,6 +388,8 @@ def _receipt(row, view, phases):
         ("Implementation", selected_impl),
         ("Assignment", row["assignment_id"]),
     ]
+    if row.get("local_cuda_runtime_status") is not None:
+        fields.append(("Local CUDA runtime status", row["local_cuda_runtime_status"]))
     content = _properties(fields)
     shape = row.get("embedding_shape")
     if view == "routing" and shape:

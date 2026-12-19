@@ -3,8 +3,14 @@
 import csv
 import re
 import subprocess
+from pathlib import Path
+from typing import cast, get_args
 
-from .contracts import Contract, Count, Slug, Target
+from .contracts import Contract, Count, DeviceRuntimeStatus, Slug, Target
+
+PCI_DEVICES = Path("/sys/bus/pci/devices")
+RUNTIME_STATUS = frozenset(get_args(DeviceRuntimeStatus))
+UNQUALIFIED_RUNTIME_STATES = frozenset(("suspended", "suspending", "resuming", "error"))
 
 
 class CudaDevice(Contract):
@@ -22,6 +28,23 @@ class CudaDevice(Contract):
             device_kind="gpu",
             hardware=self.hardware,
         )
+
+
+def cuda_runtime_status(pci_devices: Path = PCI_DEVICES) -> DeviceRuntimeStatus:
+    """Read kernel state without opening a device or querying its driver."""
+    try:
+        devices = [
+            path
+            for path in pci_devices.iterdir()
+            if (path / "vendor").read_text().strip() == "0x10de"
+            and int((path / "class").read_text().strip(), 16) >> 16 == 3
+        ]
+        if len(devices) != 1:
+            return "unknown"
+        status = (devices[0] / "power/runtime_status").read_text().strip()
+    except (OSError, ValueError):
+        return "unknown"
+    return cast(DeviceRuntimeStatus, status) if status in RUNTIME_STATUS else "unknown"
 
 
 def probe_cuda():

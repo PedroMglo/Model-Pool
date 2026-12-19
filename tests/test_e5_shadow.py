@@ -14,9 +14,30 @@ from model_pool_mcp.compute.contracts import (
     utcnow,
 )
 from model_pool_mcp.compute.ledger import Attempt, Ledger
-from model_pool_mcp.compute.local_cuda import CudaDevice
+from model_pool_mcp.compute.local_cuda import CudaDevice, cuda_runtime_status
 from model_pool_mcp.contracts import PoolError, Request
 from scripts.e5_cuda_study import shadow_snapshot
+
+
+class CudaRuntimeStatusTest(TestCase):
+    def test_only_single_nvidia_display_or_compute_device_identifies_state(self):
+        root = Path(self.enterContext(TemporaryDirectory()))
+
+        def device(slot, vendor, pci_class, state):
+            path = root / slot
+            (path / "power").mkdir(parents=True)
+            (path / "vendor").write_text(vendor)
+            (path / "class").write_text(pci_class)
+            (path / "power/runtime_status").write_text(state)
+
+        self.assertEqual(cuda_runtime_status(root), "unknown")
+        device("0000:c4:00.1", "0x10de", "0x040300", "active")
+        device("0000:c5:00.0", "0x1002", "0x030000", "active")
+        self.assertEqual(cuda_runtime_status(root), "unknown")
+        device("0000:c4:00.0", "0x10de", "0x030200", "suspended\n")
+        self.assertEqual(cuda_runtime_status(root), "suspended")
+        device("0000:c6:00.0", "0x10de", "0x030000", "active")
+        self.assertEqual(cuda_runtime_status(root), "unknown")
 
 
 class CudaShadowTest(TestCase):
@@ -70,7 +91,7 @@ class CudaShadowTest(TestCase):
         self.evidence.write_text(json.dumps([snapshot.model_dump(mode="json")]))
         self.evidence.chmod(0o600)
 
-    def project(self, shape, behavior, *, enabled="1"):
+    def project(self, shape, behavior, *, enabled="1", runtime_status="active"):
         workload = Workload(
             capability="embed", workload_class="texts", size=16, unit="items"
         )
@@ -79,6 +100,7 @@ class CudaShadowTest(TestCase):
         trace.update(persist=False, decision=decision)
         with (
             patch.dict(os.environ, {"MODEL_POOL_SHADOW_ROUTING": enabled}),
+            patch.object(shadow, "cuda_runtime_status", return_value=runtime_status),
             patch.object(shadow, "probe_cuda", **behavior) as probe,
         ):
             shadow.project(trace, "multilingual", embedding_shape=shape)
@@ -158,6 +180,54 @@ class CudaShadowTest(TestCase):
             self.snapshot.embedding_shape, {"return_value": self.device}
         )
         self.assertEqual(row.shadow_decision.selection.target.device_kind, "cpu")
+
+    def test_suspended_or_transitioning_gpu_is_not_probed_in_shadow(self):
+        for state in ("suspended", "suspending", "resuming", "error"):
+            with self.subTest(state=state):
+                row, probe = self.project(
+                    self.snapshot.embedding_shape, {}, runtime_status=state
+                )
+                probe.assert_not_called()
+                self.assertEqual(
+                    row.shadow_decision.selection.target.device_kind, "cpu"
+                )
+                option = next(
+                    x
+                    for x in row.shadow_decision.alternatives
+                    if x.target == self.device.target
+                )
+                self.assertIn(f"device-runtime-{state}", option.reasons)
+
+    def test_suspended_gpu_is_skipped_before_tokenization_in_active_routing(self):
+        trace = Attempt(self.ledger, "a" * 32, 0, self.snapshot.workload)
+        decision = local.place(trace.receipt.workload, [(self.impl, ())])
+        trace.update(persist=False, decision=decision)
+        with (
+            patch.dict(
+                os.environ, {"MODEL_POOL_LOCAL_CUDA": "1", "CUDA_VISIBLE_DEVICES": "0"}
+            ),
+            patch.object(
+                shadow,
+                "version",
+                return_value=self.snapshot.embedding_shape.runtime_version,
+            ),
+            patch.object(shadow, "cuda_runtime_status", return_value="suspended"),
+            patch.object(shadow, "probe_cuda") as probe,
+            patch("model_pool_mcp.onnx_adapter.load_tokenizer") as tokenizer,
+        ):
+            result = shadow.admit_local_cuda(
+                trace,
+                {
+                    "language": "multilingual",
+                    "inputs": {"embedding_role": "passage"},
+                    "threads": 2,
+                },
+            )
+        self.assertIsNone(result)
+        self.assertEqual(trace.receipt.local_cuda_runtime_status, "suspended")
+        self.assertEqual(trace.receipt.decision, decision)
+        probe.assert_not_called()
+        tokenizer.assert_not_called()
 
     def test_failed_cuda_worker_can_retry_cpu_only_after_confirmed_release(self):
         request = Request(
