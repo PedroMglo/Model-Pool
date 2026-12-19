@@ -2,6 +2,7 @@ import asyncio
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from types import SimpleNamespace
 from unittest import IsolatedAsyncioTestCase
 from unittest.mock import patch
 
@@ -126,10 +127,36 @@ class FixtureSession:
         }
 
 
+class CatalogueSession(FixtureSession):
+    subscription = "FREE"
+
+    async def initialize(self):
+        return SimpleNamespace(protocolVersion="2025-03-26")
+
+    async def list_tools(self, *, cursor=None):
+        names = (*lifecycle_tools(), "get_subscription", "list_runtime_specs")
+        return SimpleNamespace(
+            tools=[SimpleNamespace(name=name, inputSchema={}) for name in names],
+            nextCursor=None,
+        )
+
+    async def call_tool(self, name, args):
+        if name == "get_subscription":
+            payload = {"subscriptionTier": self.subscription}
+        elif name == "list_runtime_specs":
+            payload = {"runtimeSpecs": [{"key": T4_KEY, "eligible": True}]}
+        else:
+            return await super().call_tool(name, args)
+        self.calls.append((name, args))
+        return types.CallToolResult(content=[], structuredContent=payload)
+
+
 class PilotTest(IsolatedAsyncioTestCase):
     async def asyncSetUp(self):
         temp = self.enterContext(TemporaryDirectory())
         self.ledger = Ledger(Path(temp))
+        self.describe_tools = provider_mcp.describe_tools
+        self.account_evidence = provider_mcp.account_evidence
         self.enterContext(
             patch.object(
                 provider_mcp,
@@ -172,6 +199,63 @@ class PilotTest(IsolatedAsyncioTestCase):
                 "delete_runtime",
                 "get_runtime",
             ],
+        )
+
+    async def test_mcp_call_timings_persist_phases_and_omit_rpc_payloads(self):
+        provider = CatalogueSession()
+        with (
+            patch.object(provider_mcp, "describe_tools", self.describe_tools),
+            patch.object(provider_mcp, "account_evidence", self.account_evidence),
+        ):
+            receipt = await colab_t4_pilot.run(provider, self.ledger, "a" * 32)
+        stored, _ = self.ledger.attempt(receipt.attempt_id)
+        self.assertEqual(stored, receipt)
+        calls = receipt.colab_mcp_calls
+        self.assertEqual(
+            [(call.phase, call.operation) for call in calls],
+            [
+                ("preflight", "initialize"),
+                ("preflight", "list_tools"),
+                ("preflight", "get_subscription"),
+                ("preflight", "list_runtime_specs"),
+                ("preflight", "get_runtime"),
+                ("allocation", "create_runtime"),
+                ("session", "create_session"),
+                ("execution", "execute_code"),
+                ("release", "delete_runtime"),
+                ("release", "get_runtime"),
+            ],
+        )
+        self.assertEqual(calls[-1].outcome, "error-reply")
+        self.assertEqual(receipt.release_status, "confirmed")
+        self.assertNotIn("private-runtime-token", receipt.model_dump_json())
+        self.assertEqual(
+            set(calls[0].model_dump()),
+            {"phase", "operation", "elapsed_ms", "outcome"},
+        )
+        self.assertEqual(
+            phases(receipt)["colab_mcp_observed_ms_by_phase"]["execution"],
+            calls[7].elapsed_ms,
+        )
+        self.assertIn("MCP phase", render(report(self.ledger, {}), "lifecycle", {}))
+
+    async def test_unverified_preflight_records_timings_without_allocating(self):
+        provider = CatalogueSession()
+        provider.subscription = "PRO"
+        with (
+            patch.object(provider_mcp, "describe_tools", self.describe_tools),
+            patch.object(provider_mcp, "account_evidence", self.account_evidence),
+            self.assertRaisesRegex(ValueError, "eligibility"),
+        ):
+            await colab_t4_pilot.run(provider, self.ledger, "a" * 32)
+        (row,) = report(self.ledger, {})["receipts"]
+        self.assertEqual(row["outcome"], "refused")
+        self.assertEqual(row["release_status"], "unassigned")
+        self.assertIsNone(row["allocation_requested_at"])
+        self.assertEqual(len(row["colab_mcp_calls"]), 4)
+        self.assertEqual(
+            [name for name, _ in provider.calls],
+            ["get_subscription", "list_runtime_specs"],
         )
 
     def tpu_evidence(self, eligible):
@@ -364,6 +448,14 @@ class PilotTest(IsolatedAsyncioTestCase):
         self.assertEqual(recovered["receipt"]["outcome"], "completed")
         self.assertEqual(
             recovered["receipt"]["notebook_measurement"]["computation_wall_ms"], 500
+        )
+        self.assertEqual(
+            [
+                call["operation"]
+                for call in recovered["receipt"]["colab_mcp_calls"]
+                if call["phase"] == "recovery"
+            ],
+            ["get_runtime", "delete_runtime", "get_runtime"],
         )
 
     async def test_absence_from_another_credential_cannot_confirm_release(self):

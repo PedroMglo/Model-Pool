@@ -85,6 +85,41 @@ transfer was input staging to the device. Provider calls and unattributed
 time now appear separately in the CLI and dashboard. Neither the catalogue
 control nor the unattributed time establishes a network-only execution cost.
 
+A second public control used 20 sequential pairs. Each curl process sent
+the first `tools/list` request over a new connection and reused that
+connection for the second request. All 40 responses were HTTP 200.
+
+| Client interval | Fresh p50 | Fresh p95 | Reused p50 | Reused p95 |
+| --- | ---: | ---: | ---: | ---: |
+| DNS lookup | 1.7 ms | 2.2 ms | — | — |
+| TCP connect after lookup | 22.2 ms | 22.6 ms | — | — |
+| TLS after TCP connect | 102.6 ms | 105.3 ms | — | — |
+| Pre-transfer to first response byte | 653.3 ms | 722.1 ms | 148.4 ms | 157.3 ms |
+| Whole public catalogue request | 822.7 ms | 877.4 ms | 170.5 ms | 179.7 ms |
+
+These intervals are client observations for the public catalogue. The
+first-byte interval includes request transit and provider response work.
+The catalogue cannot substitute for an authenticated runtime call,
+and its latency is kept out of the pilot performance cohort.
+[Colab MCP catalogue](https://developers.google.com/colab/api/reference/mcp#get_mcp_tool_specifications) · [curl timing definitions](https://curl.se/docs/manpage.html#-w)
+
+One separate anonymous run through the repository's MCP client recorded
+847 ms for protocol initialization and 958 ms for tool listing, using
+protocol version 2025-11-25. This checked the instrumentation against the
+live endpoint. The curl series and the single client run measure different
+call sequences.
+
+New Colab receipts record client wall time and outcome for each reviewed
+MCP operation. The preflight includes protocol initialization, catalogue
+and account queries, and the initial runtime lookup. Allocation, kernel
+session creation, execution and release have their own entries. Durable
+recovery records its observed lookup and verified release separately.
+An error reply on the release lookup can be the expected proof of absence.
+The RPC view contains operation names and timings. It discards request
+arguments, reply payloads and credentials. History predating this
+instrumentation continues to show its broader measured intervals. The
+execute RPC interval outside the fixture remains unattributed.
+
 ### Local JAX tensor screen
 
 The optional `scripts.jax_tensor_study` probe requires JAX only in its

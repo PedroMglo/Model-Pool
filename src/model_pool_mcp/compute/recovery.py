@@ -157,6 +157,7 @@ async def reconcile(
                 "resource_status": receipt.release_status,
             }
 
+        call_timings = None
         if target.provider_id == "modal":
             status, assignment, proof = await _modal(client, receipt, handle)
             if status == "present":
@@ -164,8 +165,17 @@ async def reconcile(
             elif status == "confirmed":
                 handle = proof
         elif target.provider_id == "google-colab":
+            from .colab_transport import ObservedColabSession
+
+            session = ObservedColabSession(
+                client,
+                calls=receipt.colab_mcp_calls,
+                omitted=receipt.colab_mcp_calls_omitted,
+            )
+            session.phase = "recovery"
+            call_timings = session.timings
             status, assignment, cleanup = await _colab(
-                client, receipt, handle, credential_scope
+                session, receipt, handle, credential_scope
             )
         else:
             raise ValueError("No provider recovery transport for this attempt")
@@ -197,14 +207,25 @@ async def reconcile(
                 state="final",
                 outcome=receipt.outcome or "interrupted",
                 ended_at=receipt.ended_at or observed,
+                **(call_timings() if call_timings else {}),
             )
         requested = None
         if status == "present" and release:
             requested = observed
-            receipt = _update(ledger, receipt, release_requested_at=requested)
+            receipt = _update(
+                ledger,
+                receipt,
+                release_requested_at=requested,
+                **(call_timings() if call_timings else {}),
+            )
             status = "confirmed" if await cleanup() else "unknown"
             if status == "unknown":
-                receipt = _update(ledger, receipt, release_status="unknown")
+                receipt = _update(
+                    ledger,
+                    receipt,
+                    release_status="unknown",
+                    **(call_timings() if call_timings else {}),
+                )
         if status == "confirmed" and receipt.release_status != "confirmed":
             released = max(observed, utcnow())
             measurement = receipt.notebook_measurement
@@ -233,6 +254,7 @@ async def reconcile(
                 teardown_ms=(released - requested).total_seconds() * 1000
                 if requested
                 else receipt.teardown_ms,
+                **(call_timings() if call_timings else {}),
             )
         return {"receipt": receipt.model_dump(mode="json"), "resource_status": status}
 

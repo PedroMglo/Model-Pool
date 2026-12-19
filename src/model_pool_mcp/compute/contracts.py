@@ -315,6 +315,30 @@ class CreditReservation(Contract):
         return self
 
 
+ColabMcpPhase = Literal[
+    "preflight", "allocation", "session", "execution", "release", "recovery"
+]
+ColabMcpOperation = Literal[
+    "initialize",
+    "list_tools",
+    "get_subscription",
+    "list_runtime_specs",
+    "get_runtime",
+    "create_runtime",
+    "create_session",
+    "execute_code",
+    "delete_runtime",
+]
+COLAB_MCP_CALL_LIMIT = 64
+
+
+class ColabMcpCall(Contract):
+    phase: ColabMcpPhase
+    operation: ColabMcpOperation
+    elapsed_ms: NonNegative
+    outcome: Literal["completed", "error-reply", "failed", "interrupted"]
+
+
 class Receipt(Contract):
     schema_version: Literal["1.0.0"] = "1.0.0"
     source: Literal["local-worker", "synthetic", "provider-pilot"]
@@ -375,9 +399,22 @@ class Receipt(Contract):
     notebook_measurement: NotebookMeasurement | None = None
     tensor_measurement: TensorProbeMeasurement | None = None
     credit: CreditReservation | None = None
+    colab_mcp_calls: Annotated[
+        tuple[ColabMcpCall, ...], Field(max_length=COLAB_MCP_CALL_LIMIT)
+    ] = ()
+    colab_mcp_calls_omitted: Count = 0
 
     @model_validator(mode="after")
     def check_invariants(self):
+        if self.colab_mcp_calls or self.colab_mcp_calls_omitted:
+            selection = self.decision.selection if self.decision else None
+            provider = self.target or (selection.target if selection else None)
+            if (
+                self.source != "provider-pilot"
+                or not provider
+                or provider.provider_id != "google-colab"
+            ):
+                raise ValueError("Colab MCP timings require a Colab pilot")
         if self.embedding_shape is not None and (
             self.source != "local-worker"
             or self.workload.capability != "embed"

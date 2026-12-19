@@ -4,16 +4,81 @@ import asyncio
 import json
 import logging
 import re
+from time import monotonic
+from typing import get_args
 
 from mcp.shared.exceptions import McpError
 
 from . import provider_mcp
+from .contracts import (
+    COLAB_MCP_CALL_LIMIT,
+    ColabMcpCall,
+    ColabMcpOperation,
+    ColabMcpPhase,
+)
 
 LOG = logging.getLogger(__name__)
+OBSERVED_OPERATIONS = frozenset(get_args(ColabMcpOperation))
 
 
 class ProviderFailure(Exception):
     """A stable provider status that excludes raw responses and credentials."""
+
+
+class ObservedColabSession:
+    """Measure awaited MCP calls without retaining arguments or replies."""
+
+    def __init__(self, session, *, calls=(), omitted=0):
+        self._session = session
+        self.phase: ColabMcpPhase = "preflight"
+        self._calls = list(calls)
+        self._omitted = omitted
+
+    async def _observe(self, operation, call):
+        started = monotonic()
+        phase = self.phase
+        outcome = "failed"
+        try:
+            result = await call
+            outcome = (
+                "error-reply" if getattr(result, "isError", False) else "completed"
+            )
+            return result
+        except asyncio.CancelledError:
+            outcome = "interrupted"
+            raise
+        finally:
+            if len(self._calls) < COLAB_MCP_CALL_LIMIT:
+                self._calls.append(
+                    ColabMcpCall(
+                        phase=phase,
+                        operation=operation,
+                        elapsed_ms=(monotonic() - started) * 1000,
+                        outcome=outcome,
+                    )
+                )
+            else:
+                self._omitted += 1
+
+    async def initialize(self):
+        return await self._observe("initialize", self._session.initialize())
+
+    async def list_tools(self, *, cursor=None):
+        return await self._observe(
+            "list_tools", self._session.list_tools(cursor=cursor)
+        )
+
+    async def call_tool(self, name, args):
+        if name not in OBSERVED_OPERATIONS:
+            self._omitted += 1
+            return await self._session.call_tool(name, args)
+        return await self._observe(name, self._session.call_tool(name, args))
+
+    def timings(self):
+        return {
+            "colab_mcp_calls": tuple(self._calls),
+            "colab_mcp_calls_omitted": self._omitted,
+        }
 
 
 def _failure(payload):

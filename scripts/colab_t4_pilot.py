@@ -8,6 +8,7 @@ from uuid import uuid4
 from model_pool_mcp.compute import provider_mcp
 from model_pool_mcp.compute.colab_headless import ColabPilotPlan, ColabProfile
 from model_pool_mcp.compute.colab_transport import (
+    ObservedColabSession,
     ProviderFailure,
     _call,
     _lookup,
@@ -137,39 +138,70 @@ async def _run(
     target = decision.selection.target
     if target.account_ref is None:
         raise ValueError("A provider pilot requires an account reference")
-    summary = await provider_mcp.describe_tools(session, "google-colab")
-    summary["observations"] = await provider_mcp.account_evidence(
-        session, "google-colab", summary["tools"]
+    session = ObservedColabSession(session)
+    attempt = DurableAttempt(
+        ledger,
+        uuid4().hex,
+        0,
+        workload,
+        source="provider-pilot",
+        created_at=created_at,
     )
-    plan = ColabPilotPlan.from_readiness(
-        provider_mcp.colab_remote_readiness(summary, profile=profile), profile=profile
-    )
-    with external_slot(ledger):
-        if ledger.has_unresolved_provider_pilot(target):
-            raise RuntimeError(
-                "An unresolved pilot needs reconciliation before allocating again"
+    submitted = False
+    try:
+        summary = await provider_mcp.describe_tools(session, "google-colab")
+        summary["observations"] = await provider_mcp.account_evidence(
+            session, "google-colab", summary["tools"]
+        )
+        plan = ColabPilotPlan.from_readiness(
+            provider_mcp.colab_remote_readiness(summary, profile=profile),
+            profile=profile,
+        )
+        with external_slot(ledger):
+            if ledger.has_unresolved_provider_pilot(target):
+                raise RuntimeError(
+                    "An unresolved pilot needs reconciliation before allocating again"
+                )
+            if await _lookup(session, plan) is not None:
+                raise ValueError("The generated runtime name is already in use")
+            attempt.update(
+                decision=decision,
+                recovery={
+                    "plan": plan.model_dump(mode="json"),
+                    "request": attempt.receipt.request_id,
+                    "credential_scope": credential_scope,
+                },
+                state="allocating",
+                allocation_requested_at=attempt.stamp(),
+                **session.timings(),
             )
-        if await _lookup(session, plan) is not None:
-            raise ValueError("The generated runtime name is already in use")
-        attempt = DurableAttempt(
-            ledger,
-            uuid4().hex,
-            0,
-            workload,
-            source="provider-pilot",
-            created_at=created_at,
-        )
-        attempt.update(
-            decision=decision,
-            recovery={
-                "plan": plan.model_dump(mode="json"),
-                "request": attempt.receipt.request_id,
-                "credential_scope": credential_scope,
-            },
-            state="allocating",
-            allocation_requested_at=attempt.stamp(),
-        )
-        return await _execute(session, attempt, plan, target, code, measure)
+            submitted = True
+            return await _execute(session, attempt, plan, target, code, measure)
+    except BaseException as error:
+        if not submitted:
+            if isinstance(error, (asyncio.CancelledError, KeyboardInterrupt)):
+                outcome = "cancelled"
+            elif isinstance(error, TimeoutError):
+                outcome = "timeout"
+            elif isinstance(error, (ValueError, RuntimeError)):
+                outcome = "refused"
+            else:
+                outcome = "failed"
+            try:
+                attempt.update(
+                    decision=decision,
+                    state="final",
+                    outcome=outcome,
+                    error_code=f"colab-preflight-{outcome}",
+                    ended_at=attempt.stamp(),
+                    **session.timings(),
+                )
+            except Exception as checkpoint_error:  # noqa: BLE001 - preserve the original error
+                LOG.warning(
+                    "Colab preflight receipt unavailable (%s)",
+                    type(checkpoint_error).__name__,
+                )
+        raise
 
 
 async def _execute(session, attempt, plan, target, code, measure):
@@ -189,9 +221,11 @@ async def _execute(session, attempt, plan, target, code, measure):
             owned=True,
             assigned_at=attempt.stamp(),
             release_status="pending",
+            **session.timings(),
         )
 
     try:
+        session.phase = "allocation"
         LOG.info("Requesting one verified Colab Free %s specification", plan.profile)
         created = await _call(session, "create_runtime", plan.create_arguments(), 100)
         owned = plan.owned_assignment(created)
@@ -199,12 +233,16 @@ async def _execute(session, attempt, plan, target, code, measure):
         assigned = monotonic()
         record_assignment()
         LOG.info("Colab assigned the exact pilot runtime")
+        session.phase = "session"
         kernel = await _call(
             session, "create_session", owned.create_session_arguments(), 30
         )
         identity = owned.execution_identity(kernel)
-        attempt.update(state="running", execution_started_at=attempt.stamp())
+        attempt.update(
+            state="running", execution_started_at=attempt.stamp(), **session.timings()
+        )
         execution_started = monotonic()
+        session.phase = "execution"
         result = await _call(session, "execute_code", {**identity, "code": code}, 75)
         measurement, pipeline_ms = _measure(
             result, identity, (assigned - requested) * 1000, measure
@@ -241,6 +279,7 @@ async def _execute(session, attempt, plan, target, code, measure):
             else None
         )
         if unknown_allocation:
+            session.phase = "allocation"
             try:
                 delayed = await _lookup(session, plan)
                 if delayed is not None:
@@ -264,6 +303,7 @@ async def _execute(session, attempt, plan, target, code, measure):
                 worker_pipeline_ms=pipeline_ms,
                 notebook_measurement=notebook_measurement,
                 tensor_measurement=tensor_measurement,
+                **session.timings(),
             )
             checkpoint = attempt.receipt.sequence
         except Exception as error:  # noqa: BLE001 - cleanup still runs after storage failure
@@ -273,6 +313,7 @@ async def _execute(session, attempt, plan, target, code, measure):
         release_requested_at = released_at = teardown_ms = None
         release_status = "unassigned"
         if owned is not None:
+            session.phase = "release"
             release_requested_at = attempt.stamp()
             teardown_start = monotonic()
             LOG.info("Releasing the pilot runtime and verifying absence")
@@ -308,5 +349,6 @@ async def _execute(session, attempt, plan, target, code, measure):
             worker_pipeline_ms=pipeline_ms,
             notebook_measurement=notebook_measurement,
             tensor_measurement=tensor_measurement,
+            **session.timings(),
         )
     return attempt.receipt

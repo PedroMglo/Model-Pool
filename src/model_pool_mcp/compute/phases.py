@@ -20,6 +20,20 @@ def phases(row):
         and execution_call_ms >= row.worker_pipeline_ms
     ):
         execution_unattributed_ms = execution_call_ms - row.worker_pipeline_ms
+    observed_mcp_ms = {}
+    for call in row.colab_mcp_calls:
+        observed_mcp_ms[call.phase] = (
+            observed_mcp_ms.get(call.phase, 0) + call.elapsed_ms
+        )
+    mcp_execution_ms = observed_mcp_ms.get("execution")
+    mcp_execution_unattributed_ms = None
+    if (
+        row.colab_mcp_calls_omitted == 0
+        and mcp_execution_ms is not None
+        and row.worker_pipeline_ms is not None
+        and mcp_execution_ms >= row.worker_pipeline_ms
+    ):
+        mcp_execution_unattributed_ms = mcp_execution_ms - row.worker_pipeline_ms
     timings = {
         "queue_ms": queue * 1000 if queue is not None else None,
         "preflight_observation_ms": (
@@ -45,6 +59,8 @@ def phases(row):
         "computation_ms": measured.computation_wall_ms if measured else None,
         "execution_call_ms": execution_call_ms,
         "execution_unattributed_ms": execution_unattributed_ms,
+        "colab_mcp_observed_ms_by_phase": observed_mcp_ms or None,
+        "colab_mcp_execution_unattributed_ms": mcp_execution_unattributed_ms,
         "release_observation_ms": row.teardown_ms,
         "request_to_release_ms": elapsed(row.created_at, row.released_at),
     }

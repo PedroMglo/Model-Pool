@@ -429,6 +429,17 @@ def _receipt(row, view, phases):
                 ),
             ]
         )
+        calls = row.get("colab_mcp_calls", [])
+        if calls or row.get("colab_mcp_calls_omitted"):
+            content += _table(
+                ("MCP phase", "Operation", "Client wall ms", "Outcome"),
+                [(call["phase"], call["operation"], call["elapsed_ms"], call["outcome"])
+                 for call in calls],
+            )
+            content += _properties([
+                ("Execute RPC time outside the fixture ms", phases["colab_mcp_execution_unattributed_ms"]),
+                ("MCP timings omitted", row["colab_mcp_calls_omitted"]),
+            ])
         if row["credit"]:
             credit = row["credit"]
             content += _properties(
