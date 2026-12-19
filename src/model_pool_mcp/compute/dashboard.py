@@ -391,6 +391,56 @@ def _receipt(row, view, phases):
     if row.get("local_cuda_runtime_status") is not None:
         fields.append(("Local CUDA runtime status", row["local_cuda_runtime_status"]))
     content = _properties(fields)
+    if row.get("lease_decisions"):
+        content += "<h3>Synthetic lease decisions</h3>" + _table(
+            (
+                "Mode",
+                "Reason",
+                "Successor job",
+                "Estimated saving ms",
+                "Estimated reserve µUSD",
+                "Idle until UTC",
+            ),
+            [
+                (
+                    decision["mode"],
+                    decision["reason"],
+                    decision["successor_job_id"],
+                    decision["estimated_saved_ms"],
+                    decision["estimated_reserve_microusd"],
+                    _stamp(decision["idle_until"]),
+                )
+                for decision in row["lease_decisions"]
+            ],
+        )
+    if row.get("lease_tasks"):
+        content += "<h3>Tasks on this assignment</h3>" + _table(
+            (
+                "Request",
+                "Operation",
+                "Job",
+                "Attempt",
+                "Ready UTC",
+                "Deadline UTC",
+                "Start UTC",
+                "End UTC",
+                "Outcome",
+            ),
+            [
+                (
+                    task["request_id"],
+                    task["operation_index"],
+                    task["job_id"],
+                    task["attempt_id"],
+                    _stamp(task["ready_at"]),
+                    _stamp(task["deadline"]),
+                    _stamp(task["started_at"]),
+                    _stamp(task["ended_at"]),
+                    task["outcome"],
+                )
+                for task in row["lease_tasks"]
+            ],
+        )
     shape = row.get("embedding_shape")
     if view == "routing" and shape:
         counts = shape["token_counts"]

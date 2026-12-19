@@ -50,6 +50,39 @@ The bounded CP-SAT study runs on the local CPU with one solver worker. It compar
 
 The simulator records allocation intent and then verified ownership before processing. It attempts release on successful completion, failed result persistence, exceptions, interruption, cancellation and timeout. It confirms release independently of the release acknowledgement and retries cleanup at most twice. A refusal ends that attempt. Lost allocation acknowledgements and unresolved cleanup visibly block further activity in the same scope. A restart can reconcile an exact recorded assignment or queue ticket. Simulator deadlines depend on cooperative test doubles, and there is no live transport. Local cleanup targets only the subprocess group created for the operation and confirms observed worker exit.
 
+### Synthetic lease reuse
+
+The simulator releases after one task by default. A versioned, account-scoped
+lease policy can group already-ready synthetic tasks for the same target and
+implementation revision. At each task boundary, the simulator considers the
+earliest deadlines first and checks the successor's admission, expected timing
+benefit, evidence lifetime, quota, cost and available time for execution and
+cleanup. Each task retains its request, operation, job, attempt and outcome.
+If a successor fails or is cancelled, the simulator releases the assignment
+and leaves the remaining jobs untouched. Restart reconciliation targets only
+the recorded assignment and marks an unfinished successor as interrupted.
+
+The lease receipt owns the allocation interval and release evidence. Reused
+tasks count as logical attempts in the report, and allocation time is recorded
+once. Request, job and attempt filters can find the containing lease. The
+dashboard shows the lease decisions and task records. The existing latency
+percentiles continue to use single-attempt timings. The linked reuse records
+include their own readiness and completion timestamps.
+
+```sh
+PYTHONPATH=src python -m scripts.lease_replay
+```
+
+The fixed replay compares release after each task, ready-task batching and
+bounded idle reuse with a deliberately perfect synthetic forecast. It reports
+request-to-result time, allocated time, useful work, idle time and estimated
+cost for identical inputs and arrivals. The sample contains four tasks and
+reports medians. Adaptive idle retention is evaluated in the replay for Modal
+Starter and is eligible for simulation on local workers. Colab Free and Kaggle
+remain restricted to ready work. The Provider pilots and public MCP continue
+to use their existing entry points. Live retention and provider costs require
+independent qualification.
+
 ## Restart recovery and Modal credits
 
 ```sh

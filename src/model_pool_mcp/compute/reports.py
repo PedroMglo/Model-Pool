@@ -110,6 +110,13 @@ def _implementation(row):
 
 def _measure(rows, start, end):
     counted = [row for row in rows if start <= row.created_at < end]
+    reused = [
+        task
+        for row in rows
+        for task in row.lease_tasks
+        if start <= task.started_at < end
+    ]
+    tasks = [*counted, *reused]
     assigned = [row for row in counted if row.target is not None]
     started = [
         row
@@ -130,7 +137,7 @@ def _measure(rows, start, end):
         and row.elapsed_ms is not None
         and row.source != "provider-pilot"
     ]
-    outcomes = Counter(row.outcome or "pending" for row in counted)
+    outcomes = Counter(row.outcome or "pending" for row in tasks)
     elapsed, accelerator = [], defaultdict(list)
     cpu = []
     for row in rows:
@@ -184,11 +191,12 @@ def _measure(rows, start, end):
         if row.peak_worker_rss_kib is not None
     ]
     return {
-        "requests": len({row.request_id for row in counted}),
-        "operations": len({(row.request_id, row.operation_index) for row in counted}),
-        "jobs": len({row.job_id for row in counted}),
-        "attempts": len(counted),
-        "started": len(started),
+        "requests": len({row.request_id for row in tasks}),
+        "operations": len({(row.request_id, row.operation_index) for row in tasks}),
+        "jobs": len({row.job_id for row in tasks}),
+        "attempts": len(tasks),
+        "started": len(started) + len(reused),
+        "reused_task_attempts": len(reused),
         "assigned": len(assigned),
         "allocation_requests": sum(
             row.allocation_requested_at is not None for row in counted
@@ -225,7 +233,9 @@ def _measure(rows, start, end):
         else 0,
         "notebook_pilots": sum(row.notebook_measurement is not None for row in counted),
         "tensor_pilots": sum(row.tensor_measurement is not None for row in counted),
-        "embedding_pilots": sum(row.embedding_measurement is not None for row in counted),
+        "embedding_pilots": sum(
+            row.embedding_measurement is not None for row in counted
+        ),
         "measured_cpu_core_hours": sum(cpu) / 3600 if cpu else None,
         "cpu_measurement_samples": len(cpu),
     }
@@ -403,6 +413,25 @@ def report(ledger, params):
         }
         for provider, account in sorted(accounts)
     ]
+    implementation_usage = []
+    if not truncated:
+        for (
+            source,
+            capability,
+            implementation,
+            revision,
+        ), group in implementations.items():
+            metrics = _measure(group, start, end)
+            implementation_usage.append(
+                {
+                    "source": source,
+                    "capability": capability,
+                    "implementation": implementation,
+                    "revision": revision,
+                    "attempts": metrics["attempts"],
+                    "p95_ms": metrics["p95_ms"],
+                }
+            )
     page = rows[offset : offset + limit]
     return {
         "schema_version": "1.0.0",
@@ -450,19 +479,7 @@ def report(ledger, params):
             if not truncated
             else []
         ),
-        "implementation_usage": [
-            {
-                "source": key[0],
-                "capability": key[1],
-                "implementation": key[2],
-                "revision": key[3],
-                "attempts": len(group),
-                "p95_ms": _measure(group, start, end)["p95_ms"],
-            }
-            for key, group in implementations.items()
-        ]
-        if not truncated
-        else [],
+        "implementation_usage": implementation_usage,
         "unresolved": len(unresolved),
         "unknown_allocations": len(unknown_allocations),
         "billing": billing,

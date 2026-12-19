@@ -369,6 +369,53 @@ class ColabMcpCall(Contract):
     outcome: Literal["completed", "error-reply", "failed", "interrupted"]
 
 
+class LeaseDecision(Contract):
+    policy_version: Literal["1.0.0"] = "1.0.0"
+    mode: Literal["ephemeral", "batch", "adaptive-warm"] = "ephemeral"
+    reason: Slug
+    successor_job_id: OpaqueId | None = None
+    estimated_saved_ms: Count | None = None
+    estimated_reserve_microusd: Count | None = None
+    idle_until: AwareDatetime | None = None
+
+    @model_validator(mode="after")
+    def check_mode(self):
+        estimates = (
+            self.successor_job_id,
+            self.estimated_saved_ms,
+            self.estimated_reserve_microusd,
+        )
+        if any(
+            (value is None) != (self.mode == "ephemeral") for value in estimates
+        ) or (self.idle_until is not None) != (self.mode == "adaptive-warm"):
+            raise ValueError("Lease decision evidence is inconsistent with its mode")
+        return self
+
+
+class LeaseTask(Contract):
+    request_id: OpaqueId
+    operation_index: Count
+    job_id: OpaqueId
+    attempt_id: OpaqueId
+    workload: Workload
+    ready_at: AwareDatetime
+    deadline: AwareDatetime
+    started_at: AwareDatetime
+    ended_at: AwareDatetime | None = None
+    outcome: (
+        Literal["completed", "failed", "timeout", "cancelled", "interrupted"] | None
+    ) = None
+
+    @model_validator(mode="after")
+    def check_outcome(self):
+        if not self.ready_at <= self.started_at < self.deadline or (
+            (self.ended_at is None) != (self.outcome is None)
+            or (self.ended_at is not None and self.ended_at < self.started_at)
+        ):
+            raise ValueError("Invalid lease task completion")
+        return self
+
+
 class Receipt(Contract):
     schema_version: Literal["1.0.0"] = "1.0.0"
     source: Literal["local-worker", "synthetic", "provider-pilot"]
@@ -434,9 +481,49 @@ class Receipt(Contract):
         tuple[ColabMcpCall, ...], Field(max_length=COLAB_MCP_CALL_LIMIT)
     ] = ()
     colab_mcp_calls_omitted: Count = 0
+    lease_primary_completed_at: AwareDatetime | None = None
+    lease_decisions: Annotated[tuple[LeaseDecision, ...], Field(max_length=17)] = ()
+    lease_tasks: Annotated[tuple[LeaseTask, ...], Field(max_length=16)] = ()
 
     @model_validator(mode="after")
     def check_invariants(self):
+        if self.lease_primary_completed_at or self.lease_decisions or self.lease_tasks:
+            primary = self.lease_primary_completed_at
+            if (
+                self.source != "synthetic"
+                or not self.owned
+                or self.execution_started_at is None
+                or primary is None
+                or primary < self.execution_started_at
+                or (self.ended_at is not None and primary != self.ended_at)
+            ):
+                raise ValueError(
+                    "Lease study entries require an owned synthetic assignment"
+                )
+            jobs = {self.job_id, *(task.job_id for task in self.lease_tasks)}
+            attempts = {
+                self.attempt_id,
+                *(task.attempt_id for task in self.lease_tasks),
+            }
+            if len(jobs) != len(self.lease_tasks) + 1 or len(jobs) != len(attempts):
+                raise ValueError("Repeated lease task identity")
+            if any(
+                task.started_at < primary
+                or (
+                    self.released_at is not None
+                    and (task.ended_at or task.started_at) > self.released_at
+                )
+                or (self.state == "final" and task.ended_at is None)
+                for task in self.lease_tasks
+            ):
+                raise ValueError("Task lies outside its lease")
+            successors = [
+                decision.successor_job_id
+                for decision in self.lease_decisions
+                if decision.mode == "batch"
+            ]
+            if successors != [task.job_id for task in self.lease_tasks]:
+                raise ValueError("Batch decisions must match their task records")
         if self.colab_mcp_calls or self.colab_mcp_calls_omitted:
             selection = self.decision.selection if self.decision else None
             provider = self.target or (selection.target if selection else None)

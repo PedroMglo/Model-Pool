@@ -34,6 +34,13 @@ def _stamp(value):
     return value.astimezone(timezone.utc).isoformat(timespec="microseconds")
 
 
+def _closed(receipt):
+    reused_end = receipt.lease_tasks[-1].ended_at if receipt.lease_tasks else None
+    return max(
+        filter(None, (receipt.ended_at, receipt.released_at, reused_end)), default=None
+    )
+
+
 class Ledger:
     def __init__(self, base: Path):
         self.directory = base.absolute() / ".compute"
@@ -87,9 +94,7 @@ class Ledger:
     ) -> bool:
         # Private handles and the corresponding public sequence commit together.
         receipt = Receipt.model_validate_json(receipt.model_dump_json())
-        closed = max(
-            filter(None, (receipt.ended_at, receipt.released_at)), default=None
-        )
+        closed = _closed(receipt)
         with self._open(write=True) as db:
             if guard is not None:
                 db.execute("BEGIN IMMEDIATE")
@@ -242,6 +247,14 @@ class Ledger:
                     f"COALESCE(json_extract(body, ?), json_extract(body, {selected} || ?)) = ?"
                 )
                 args.extend(("$." + _FILTERS[field], "." + _FILTERS[field]))
+            elif field in ("job", "request", "attempt"):
+                path = "$." + _FILTERS[field]
+                clauses.append(
+                    "(json_extract(body, ?) = ? OR EXISTS (SELECT 1 FROM "
+                    "json_each(body, '$.lease_tasks') AS task WHERE json_extract(task.value, ?) = ?))"
+                )
+                args.extend((path, value, path, value))
+                continue
             else:
                 clauses.append("json_extract(body, ?) = ?")
                 args.append("$." + _FILTERS[field])
@@ -335,7 +348,7 @@ class Ledger:
                 }
             ).model_dump_json()
         )
-        closed = max(filter(None, (updated.ended_at, updated.released_at)))
+        closed = _closed(updated)
         with self._open(write=True) as db:
             cursor = db.execute(
                 """UPDATE receipt SET sequence=?, closed=?, body=?
@@ -357,12 +370,29 @@ class Ledger:
     def reconcile_release(self, receipt, *, status, requested, released):
         if not receipt.owned:
             raise ValueError("Release requires an owned assignment")
+        tasks = tuple(
+            task
+            if task.outcome is not None
+            else task.model_copy(
+                update={
+                    "outcome": "interrupted",
+                    "ended_at": max(task.started_at, requested),
+                }
+            )
+            for task in receipt.lease_tasks
+        )
         return self._replace_unresolved(
             receipt,
             {
                 "state": "final",
-                "outcome": receipt.outcome or "interrupted",
-                "ended_at": receipt.ended_at or requested,
+                "outcome": receipt.outcome
+                or (
+                    "completed" if receipt.lease_primary_completed_at else "interrupted"
+                ),
+                "ended_at": receipt.ended_at
+                or receipt.lease_primary_completed_at
+                or requested,
+                "lease_tasks": tasks,
                 "release_status": status,
                 "release_requested_at": requested,
                 "released_at": released,

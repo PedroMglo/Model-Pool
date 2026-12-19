@@ -1,11 +1,13 @@
 """Ephemeral lifecycle study. This module has no provider transport or CLI entry point."""
 
-from asyncio import CancelledError
-from contextlib import contextmanager
 import fcntl
 import os
-from sqlite3 import Error as SQLiteError
+from asyncio import CancelledError
+from collections.abc import Callable
+from contextlib import contextmanager
+from dataclasses import dataclass
 from datetime import timedelta
+from sqlite3 import Error as SQLiteError
 from time import monotonic, sleep
 from typing import Literal, Protocol
 from uuid import uuid4
@@ -14,13 +16,16 @@ from pydantic import model_validator
 
 from .contracts import (
     Contract,
+    LeaseDecision,
+    LeaseTask,
     OpaqueId,
     QueueEvidence,
     QueueTransition,
     Target,
     utcnow,
 )
-from .ledger import Attempt, LOG
+from .leases import MAX_TASKS, LeaseJob, LeasePolicy, choose_reuse
+from .ledger import LOG, Attempt
 
 
 class Refused(Exception):
@@ -66,6 +71,14 @@ class Simulator(Protocol):
     def released(self, lease, deadline) -> bool: ...
 
 
+@dataclass(frozen=True)
+class BatchTask:
+    job: LeaseJob
+    request_id: str
+    operation_index: int
+    persist_result: Callable[[object], None]
+
+
 @contextmanager
 def external_slot(ledger):
     ledger.directory.mkdir(mode=0o700, exist_ok=True)
@@ -98,6 +111,15 @@ def _release(backend, lease):
 
 
 class DurableAttempt(Attempt):
+    def stamp(self):
+        observed = super().stamp()
+        if self.receipt.lease_primary_completed_at:
+            observed = max(observed, self.receipt.lease_primary_completed_at)
+        if self.receipt.lease_tasks:
+            task = self.receipt.lease_tasks[-1]
+            observed = max(observed, task.ended_at or task.started_at)
+        return observed
+
     def update(self, *, recovery=None, guard=None, previous=None, **changes):
         self.receipt = self.receipt.model_copy(
             update={"sequence": self.receipt.sequence + 1, **changes}
@@ -196,6 +218,106 @@ def _save_assignment(attempt, lease):
     )
 
 
+def _finish_lease_task(receipt, ended, outcome):
+    task = receipt.lease_tasks[-1]
+    return (
+        *receipt.lease_tasks[:-1],
+        task.model_copy(
+            update={"ended_at": max(ended, task.started_at), "outcome": outcome}
+        ),
+    )
+
+
+def _run_ready_batch(attempt, lease, backend, policy, ready, deadline, timeout):
+    remaining = {task.job.job_id: task for task in ready}
+    assigned = attempt.receipt.assigned_at
+    policy_deadline = min(
+        assigned + timedelta(milliseconds=policy.max_lease_ms), policy.valid_until
+    )
+    while True:
+        now = attempt.stamp()
+        limit = min(deadline, monotonic() + (policy_deadline - now).total_seconds())
+        limit -= policy.cleanup_ms / 1000
+        blockers = ()
+        if monotonic() >= limit:
+            blockers = ("lease-deadline",)
+        elif attempt.ledger.has_unresolved_provider_pilot(lease.target):
+            blockers = ("unresolved-release",)
+        decision = choose_reuse(
+            policy,
+            assigned_at=assigned,
+            completed_at=now,
+            now=now,
+            jobs=tuple(task.job for task in remaining.values()),
+            blockers=blockers,
+        )
+        decisions = (*attempt.receipt.lease_decisions, decision)
+        if decision.mode != "batch":
+            attempt.update(lease_decisions=decisions)
+            return
+        next_task = remaining.pop(decision.successor_job_id)
+        job = next_task.job
+        quota_deadline = job.option.evidence_observed_at + timedelta(
+            seconds=min(900, job.option.fixture_quota_remaining_seconds)
+        )
+        quota_seconds = (
+            quota_deadline - now
+        ).total_seconds() - policy.cleanup_ms / 1000
+        execution_deadline = min(
+            limit,
+            monotonic()
+            + min(timeout, quota_seconds, (job.deadline - now).total_seconds()),
+        )
+        if monotonic() + job.warm_ms / 1000 > execution_deadline:
+            attempt.update(
+                lease_decisions=(
+                    *attempt.receipt.lease_decisions,
+                    LeaseDecision(reason="successor-deadline-or-quota"),
+                )
+            )
+            return
+        task = LeaseTask(
+            request_id=next_task.request_id,
+            operation_index=next_task.operation_index,
+            job_id=job.job_id,
+            attempt_id=uuid4().hex,
+            workload=job.workload,
+            ready_at=job.ready_at,
+            deadline=job.deadline,
+            started_at=now,
+        )
+        attempt.update(
+            lease_decisions=decisions,
+            lease_tasks=(*attempt.receipt.lease_tasks, task),
+        )
+        try:
+            if monotonic() >= execution_deadline:
+                raise TimeoutError
+            result = backend.execute(lease, job.workload, execution_deadline)
+            if monotonic() >= execution_deadline:
+                raise TimeoutError
+            next_task.persist_result(result)
+            if monotonic() >= execution_deadline:
+                raise TimeoutError
+            outcome = "completed"
+        except TimeoutError:
+            outcome = "timeout"
+        except (KeyboardInterrupt, CancelledError):
+            outcome = "cancelled"
+        except Exception:  # noqa: BLE001 - any fixture or persistence error ends reuse
+            outcome = "failed"
+        ended = attempt.stamp()
+        changes = {"lease_tasks": _finish_lease_task(attempt.receipt, ended, outcome)}
+        if outcome != "completed":
+            changes["lease_decisions"] = (
+                *decisions,
+                LeaseDecision(reason="successor-" + outcome),
+            )
+        attempt.update(**changes)
+        if outcome != "completed":
+            return
+
+
 def exercise(
     ledger,
     decision,
@@ -206,6 +328,8 @@ def exercise(
     timeout=10,
     queue_timeout=120,
     overall_timeout=None,
+    lease_policy: LeasePolicy | None = None,
+    ready: tuple[BatchTask, ...] = (),
 ):
     """Exercise an admitted fixture in one remote slot, outside the local worker lock."""
     option = decision.selection
@@ -227,10 +351,24 @@ def exercise(
         raise ValueError(
             "An admitted synthetic external workload and bounded timeouts are required"
         )
+    if len(ready) > MAX_TASKS or len({task.job.job_id for task in ready}) != len(ready):
+        raise ValueError("Invalid ready batch")
+    if lease_policy is None and ready:
+        raise ValueError("Ready tasks require a lease policy")
+    if lease_policy is not None and (
+        (lease_policy.target, lease_policy.implementation)
+        != (option.target, option.implementation)
+        or lease_policy.max_microusd_per_second != 0
+    ):
+        raise ValueError("Mock batching requires an exact zero-rate lease policy")
 
     with external_slot(ledger):
         if ledger.pending_synthetic(option.target):
             raise RuntimeError("Outstanding release requires reconciliation")
+        if lease_policy is not None and ledger.has_unresolved_provider_pilot(
+            option.target
+        ):
+            raise RuntimeError("Outstanding provider release requires reconciliation")
         attempt = DurableAttempt(ledger, uuid4().hex, 0, workload, source="synthetic")
         start = monotonic()
         deadline = start + overall_timeout
@@ -238,6 +376,8 @@ def exercise(
         lease, ticket, outcome = None, None, "failed"
         unknown_assignment = True
         wait_started = None
+        primary_ended = None
+        primary_elapsed = None
         attempt.update(
             decision=decision,
             state="allocating",
@@ -286,14 +426,33 @@ def exercise(
             if monotonic() >= queue_deadline:
                 raise TimeoutError
             execution_deadline = min(deadline, monotonic() + timeout)
+            if lease_policy is not None:
+                # Reserve teardown time even when the primary task uses the whole budget.
+                deadline = min(deadline, monotonic() + lease_policy.max_lease_ms / 1000)
+                execution_deadline = min(
+                    execution_deadline, deadline - lease_policy.cleanup_ms / 1000
+                )
             attempt.update(state="running", execution_started_at=attempt.stamp())
+            if lease_policy is not None and monotonic() >= execution_deadline:
+                raise TimeoutError
             result = backend.execute(lease, workload, execution_deadline)
             if monotonic() >= execution_deadline:
                 raise TimeoutError
             persist_result(result)
-            if monotonic() >= deadline:
+            if monotonic() >= (
+                execution_deadline if lease_policy is not None else deadline
+            ):
                 raise TimeoutError
             outcome = "completed"
+            primary_ended = attempt.stamp()
+            primary_elapsed = (monotonic() - start) * 1000
+            if lease_policy is not None:
+                attempt.update(
+                    lease_primary_completed_at=primary_ended, elapsed_ms=primary_elapsed
+                )
+                _run_ready_batch(
+                    attempt, lease, backend, lease_policy, ready, deadline, timeout
+                )
         except Refused:
             if ticket is None and lease is None:
                 unknown_assignment, outcome = False, "refused"
@@ -310,6 +469,17 @@ def exercise(
             ended = attempt.stamp()
             elapsed = (monotonic() - start) * 1000
             updates = {}
+            if (
+                attempt.receipt.lease_tasks
+                and attempt.receipt.lease_tasks[-1].outcome is None
+            ):
+                updates["lease_tasks"] = _finish_lease_task(
+                    attempt.receipt, ended, "interrupted"
+                )
+                updates["lease_decisions"] = (
+                    *attempt.receipt.lease_decisions,
+                    LeaseDecision(reason="successor-interrupted"),
+                )
             if ticket is not None and lease is None:
                 try:
                     _queue(attempt, "cancel_requested", started=wait_started)
@@ -342,17 +512,18 @@ def exercise(
                         "Synthetic release marker unavailable (%s)", type(exc).__name__
                     )
                 status = _release(backend, lease)
-                updates = {
-                    "release_status": status,
-                    "release_requested_at": requested,
-                    "released_at": attempt.stamp() if status == "confirmed" else None,
-                    "teardown_ms": (monotonic() - teardown) * 1000,
-                }
+                updates.update(
+                    release_status=status,
+                    release_requested_at=requested,
+                    released_at=attempt.stamp() if status == "confirmed" else None,
+                    teardown_ms=(monotonic() - teardown) * 1000,
+                )
             attempt.update(
                 state="final",
-                outcome=outcome,
-                ended_at=max(ended, attempt.receipt.assigned_at or ended),
-                elapsed_ms=elapsed,
+                outcome="completed" if primary_ended is not None else outcome,
+                ended_at=primary_ended
+                or max(ended, attempt.receipt.assigned_at or ended),
+                elapsed_ms=primary_elapsed if primary_ended is not None else elapsed,
                 allocation_unknown=unknown_assignment,
                 **updates,
             )
@@ -403,6 +574,7 @@ def reconcile(ledger, target, backend: Simulator):
                 utcnow(),
                 receipt.assigned_at,
                 receipt.release_requested_at or receipt.assigned_at,
+                *(task.ended_at or task.started_at for task in receipt.lease_tasks),
             )
             status = _release(backend, lease)
             updated = ledger.reconcile_release(
