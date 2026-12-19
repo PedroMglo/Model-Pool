@@ -11,7 +11,8 @@ def phases(row):
     timed_provider_call = row.source == "provider-pilot" and (
         measured is None or measured.confirmation_source != "colab-notebook-ui"
     )
-    execution_call_ms = row.elapsed_ms if timed_provider_call else None
+    timed_fixture_call = timed_provider_call or tensor is not None
+    execution_call_ms = row.elapsed_ms if timed_fixture_call else None
     execution_unattributed_ms = None
     if (
         execution_call_ms is not None
@@ -23,7 +24,7 @@ def phases(row):
         "queue_ms": queue * 1000 if queue is not None else None,
         "preflight_observation_ms": (
             elapsed(row.created_at, row.allocation_requested_at)
-            if timed_provider_call
+            if timed_fixture_call
             else None
         ),
         "allocation_observation_ms": (
@@ -33,7 +34,7 @@ def phases(row):
         ),
         "post_assignment_observation_ms": (
             elapsed(row.assigned_at, row.execution_started_at)
-            if timed_provider_call
+            if timed_fixture_call
             else None
         ),
         "preparation_ms": measured.setup_ms if measured else None,

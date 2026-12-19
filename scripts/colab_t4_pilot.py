@@ -34,16 +34,14 @@ from scripts.t4_pilot_fixture import (
 LOG = logging.getLogger(__name__)
 
 
-def _measure(result, identity, assignment_ms, size, profile):
+def _measure(result, identity, assignment_ms, measure):
     if (
         result.get("executionId") != identity["executionId"]
         or result.get("executionError")
         or result.get("outputTruncated")
     ):
         raise ValueError("The provider did not return a complete successful execution")
-    if profile == "tpu-v5e1":
-        return colab_tensor_fixture.measure_fixture(result["stdout"])
-    return measure_fixture(result["stdout"], "colab-remote-mcp", assignment_ms, size)
+    return measure(result["stdout"], assignment_ms)
 
 
 async def run(session, ledger, account_ref, *, size=None, credential_scope=None):
@@ -64,20 +62,33 @@ async def run(session, ledger, account_ref, *, size=None, credential_scope=None)
         fixture_source(size),
         credential_scope,
         profile="t4",
-        size=size,
+        measure=lambda stdout, assignment: measure_fixture(
+            stdout, "colab-remote-mcp", assignment, size
+        ),
     )
 
 
-async def run_tensor_probe(session, ledger, account_ref, *, credential_scope):
-    """Run the fixed tensor probe with an approved Colab Free v5e-1 session."""
+async def run_tensor_probe(
+    session,
+    ledger,
+    account_ref,
+    *,
+    credential_scope,
+    profile: ColabProfile = "tpu-v5e1",
+):
+    """Run the fixed tensor probe with an approved Colab Free accelerator session."""
     if not credential_scope:
         raise ValueError("This pilot requires a credential scope for recovery")
+    backend, resource, hardware = {
+        "tpu-v5e1": ("tpu", "tpu-v5e-1", "tpu-v5e-1"),
+        "t4": ("gpu", "nvidia-t4", "tesla-t4"),
+    }[profile]
     target = Target(
         provider_id="google-colab",
         plan_id="free",
-        resource_id="tpu-v5e-1",
-        device_kind="tpu",
-        hardware="tpu-v5e-1",
+        resource_id=resource,
+        device_kind=backend,
+        hardware=hardware,
         account_ref=account_ref,
     )
     workload = colab_tensor_fixture.WORKLOAD
@@ -88,7 +99,7 @@ async def run_tensor_probe(session, ledger, account_ref, *, credential_scope):
                     implementation_id=colab_tensor_fixture.FIXTURE_ID,
                     capability=workload.capability,
                     engine="jax-xla",
-                    device_kind="tpu",
+                    device_kind=backend,
                     precision=workload.precision,
                 ),
                 target=target,
@@ -102,9 +113,12 @@ async def run_tensor_probe(session, ledger, account_ref, *, credential_scope):
         ledger,
         decision,
         workload,
-        colab_tensor_fixture.fixture_source(),
+        colab_tensor_fixture.fixture_source(backend),
         credential_scope,
-        profile="tpu-v5e1",
+        profile=profile,
+        measure=lambda stdout, _: colab_tensor_fixture.measure_fixture(
+            stdout, backend=backend
+        ),
     )
 
 
@@ -117,7 +131,7 @@ async def _run(
     credential_scope,
     *,
     profile: ColabProfile,
-    size=None,
+    measure,
 ):
     created_at = utcnow()
     target = decision.selection.target
@@ -155,10 +169,10 @@ async def _run(
             state="allocating",
             allocation_requested_at=attempt.stamp(),
         )
-        return await _execute(session, attempt, plan, target, code, size)
+        return await _execute(session, attempt, plan, target, code, measure)
 
 
-async def _execute(session, attempt, plan, target, code, size):
+async def _execute(session, attempt, plan, target, code, measure):
     requested = monotonic()
     assigned = None
     owned = None
@@ -193,7 +207,7 @@ async def _execute(session, attempt, plan, target, code, size):
         execution_started = monotonic()
         result = await _call(session, "execute_code", {**identity, "code": code}, 75)
         measurement, pipeline_ms = _measure(
-            result, identity, (assigned - requested) * 1000, size, plan.profile
+            result, identity, (assigned - requested) * 1000, measure
         )
         if isinstance(measurement, TensorProbeMeasurement):
             tensor_measurement = measurement

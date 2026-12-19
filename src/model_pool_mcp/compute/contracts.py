@@ -255,6 +255,7 @@ class NotebookMeasurement(Contract):
 class TensorProbeMeasurement(Contract):
     fixture_id: Slug
     jax_version: Slug
+    jaxlib_version: Slug | None = None
     numpy_version: Slug
     precision: Literal["fp32-highest"]
     input_sha256: Annotated[str, Field(pattern=r"^[a-f0-9]{64}$")]
@@ -385,9 +386,14 @@ class Receipt(Contract):
             raise ValueError(
                 "Embedding token profile must match a local embed workload"
             )
-        if (self.local_cuda_setup_ms is not None or self.local_cuda_embedding_ms is not None) and (
-            self.source != "local-worker" or self.target is None
-            or self.target.external or self.target.device_kind != "gpu"
+        if (
+            self.local_cuda_setup_ms is not None
+            or self.local_cuda_embedding_ms is not None
+        ) and (
+            self.source != "local-worker"
+            or self.target is None
+            or self.target.external
+            or self.target.device_kind != "gpu"
         ):
             raise ValueError("CUDA worker timings require an assigned local GPU")
         stamps = [
@@ -485,8 +491,8 @@ class Receipt(Contract):
         has_measurement = (
             self.notebook_measurement is not None or self.tensor_measurement is not None
         )
-        if has_measurement and self.source != "provider-pilot":
-            raise ValueError("Provider measurement requires a provider pilot receipt")
+        if self.notebook_measurement is not None and self.source != "provider-pilot":
+            raise ValueError("Notebook measurement requires a provider pilot receipt")
         if (
             self.notebook_measurement is not None
             and self.tensor_measurement is not None
@@ -516,21 +522,37 @@ class Receipt(Contract):
             raise ValueError(
                 "The measurement requires a completed T4 pilot with consistent provider and release evidence"
             )
-        if self.tensor_measurement is not None and (
-            self.target is None
-            or (
-                self.target.provider_id,
-                self.target.plan_id,
-                self.target.resource_id,
-                self.target.device_kind,
+        if self.tensor_measurement is not None:
+            target = self.target
+            local = (
+                target
+                and self.source == "local-worker"
+                and not target.external
+                and target.device_kind in ("cpu", "gpu")
             )
-            != ("google-colab", "free", "tpu-v5e-1", "tpu")
-            or not self.owned
-            or self.outcome != "completed"
-            or self.active_device_seconds is not None
-            or self.workload.visibility != "synthetic"
-        ):
-            raise ValueError(
-                "Tensor measurement requires a completed synthetic Colab TPU pilot"
+            colab = (
+                target
+                and self.source == "provider-pilot"
+                and (
+                    target.provider_id,
+                    target.plan_id,
+                    target.resource_id,
+                    target.device_kind,
+                )
+                in (
+                    ("google-colab", "free", "tpu-v5e-1", "tpu"),
+                    ("google-colab", "free", "nvidia-t4", "gpu"),
+                )
             )
+            if (
+                not (local or colab)
+                or not self.owned
+                or self.outcome != "completed"
+                or self.active_device_seconds is not None
+                or self.workload.visibility != "synthetic"
+                or self.workload.capability != "matrix-multiply"
+            ):
+                raise ValueError(
+                    "Tensor measurement requires a completed synthetic matrix run on a qualified target"
+                )
         return self

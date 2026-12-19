@@ -130,6 +130,36 @@ version matching, compute latency and end-to-end benefit remain to be tested
 under the authorized pilot scope. Each synchronized iteration is one timing
 within a single run. A complete ephemeral lease is one end-to-end sample.
 
+### Comparable matrix receipts
+
+The same reviewed JAX fixture can be used by the separately approved
+Colab Free T4 and v5e-1 profiles. Each profile requires current eligibility
+for its standard spec and still uses the shared runtime ownership and
+release verification. The existing PyTorch T4 classifier remains a separate
+benchmark. Modal has no comparable matrix receipt.
+
+`python -m scripts.tensor_benchmark --local cpu --local gpu --repeat 3`
+collects alternating local samples in the existing ledger. Each sample
+starts a new JAX process. The RTX process is reaped and independently checked
+through NVIDIA's compute process list. Pass `--receipt ATTEMPT_ID` for each
+existing receipt to produce a comparison without performing an execution.
+Use the same model home to collect and read the benchmark. The comparison
+checks the input fingerprint, shape, precision, iteration count, JAX,
+jaxlib and NumPy versions, reference error and confirmed release.
+
+| Backend | Comparable runs | Median synchronized computation | Median end-to-end |
+| --- | ---: | ---: | ---: |
+| Local CPU | 3 | 16.217 s | 19.923 s |
+| Local RTX 4060 Laptop GPU | 3 | 1.104 s | 11.386 s |
+
+These six launches used JAX and jaxlib 0.11.2, NumPy 2.5.5, the same
+4096 × 4096 FP32 inputs and 64 synchronized iterations. All six confirmed
+release. The table is screening evidence. The report keeps p95 absent until
+there are at least 20 comparable, independently released runs in a series.
+A faster local arm still under screening prevents the report from proposing
+a p95 comparison against a slower baseline. The latency gate supplies no
+quota, billing or authorization evidence for provider activation.
+
 ### Local E5 CUDA screen
 
 `scripts.e5_cuda_study` used ONNX Runtime 1.32.0 with the same verified

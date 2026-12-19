@@ -94,12 +94,16 @@ class FixtureSession:
                 ],
             }
             return report
+        return self.tensor_report()
+
+    def tensor_report(self):
         return {
             "fixture": "jax-fp32-matmul-v1",
             "backend": "tpu",
             "device": "TPU v5 lite",
             "backend_device_count": 1,
             "jax_version": "0.11.2",
+            "jaxlib_version": "0.11.2",
             "numpy_version": "2.5.5",
             "precision": "fp32-highest",
             "seed": 18,
@@ -241,6 +245,31 @@ class PilotTest(IsolatedAsyncioTestCase):
         self.assertEqual(receipt.outcome, "failed")
         self.assertEqual(receipt.release_status, "confirmed")
         self.assertIsNone(receipt.tensor_measurement)
+
+    async def test_t4_tensor_pilot_uses_the_same_probe_and_owned_release(self):
+        class TensorSession(FixtureSession):
+            def report(self):
+                return {**self.tensor_report(), "backend": "gpu", "device": "Tesla T4"}
+
+        provider = TensorSession()
+        receipt = await colab_t4_pilot.run_tensor_probe(
+            provider, self.ledger, "a" * 32, credential_scope="test", profile="t4"
+        )
+        self.assertEqual(receipt.outcome, "completed")
+        self.assertEqual(receipt.release_status, "confirmed")
+        self.assertEqual(receipt.target.resource_id, "nvidia-t4")
+        self.assertEqual(
+            receipt.tensor_measurement.input_sha256, colab_tensor_fixture.INPUT_SHA256
+        )
+        self.assertIsNone(receipt.notebook_measurement)
+        self.assertEqual(provider.calls[1][1]["runtime"]["runtimeSpec"], T4_KEY)
+        self.assertIn(
+            'main(["--backend", "gpu", "--size", "4096", "--iterations", "64"])',
+            provider.calls[3][1]["code"],
+        )
+        self.assertEqual(
+            [name for name, _ in provider.calls[-2:]], ["delete_runtime", "get_runtime"]
+        )
 
     async def test_lost_create_ack_releases_exact_late_assignment_without_execution(
         self,

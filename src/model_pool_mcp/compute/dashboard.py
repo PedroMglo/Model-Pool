@@ -513,6 +513,7 @@ def _receipt(row, view, phases):
             [
                 ("Tensor fixture", tensor["fixture_id"]),
                 ("JAX version", tensor["jax_version"]),
+                ("jaxlib version", tensor["jaxlib_version"]),
                 ("NumPy version", tensor["numpy_version"]),
                 ("Matrix side", tensor["size"]),
                 ("Synchronized iterations", len(tensor["computation_ms"])),

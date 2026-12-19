@@ -77,6 +77,7 @@ def main(argv=None):
     started = perf_counter()
     import jax
     import jax.numpy as jnp
+    import jaxlib
     import numpy as np
 
     devices = jax.devices(args.backend)
@@ -100,6 +101,7 @@ def main(argv=None):
                 "device": device.device_kind,
                 "backend_device_count": len(devices),
                 "jax_version": jax.__version__,
+                "jaxlib_version": jaxlib.__version__,
                 "numpy_version": np.__version__,
                 "precision": "fp32-highest",
                 "seed": SEED,
