@@ -4,15 +4,27 @@ from contextlib import redirect_stdout
 import resource
 import sys
 import traceback
+from time import monotonic
 from pathlib import Path
 from .contracts import PoolError
 from .code_analysis import inspect_python
 
+def _respond(payload, started):
+    usage = resource.getrusage(resource.RUSAGE_SELF)
+    children = resource.getrusage(resource.RUSAGE_CHILDREN)
+    print(json.dumps({**payload, "peak_worker_rss_kib": usage.ru_maxrss,
+                      "cpu_core_seconds": usage.ru_utime + usage.ru_stime + children.ru_utime + children.ru_stime,
+                      "worker_pipeline_ms": (monotonic() - started) * 1000 if started is not None else None},
+                     allow_nan=False))
+
+
 def main():
     diagnostics = False
+    started = None
     try:
         job = json.load(sys.stdin)
         diagnostics = job.get("diagnostics") is True
+        started = monotonic()
         with redirect_stdout(sys.stderr):
             if job["capability"] == "inspect_python":
                 result = inspect_python(job["inputs"]["code"])
@@ -26,21 +38,21 @@ def main():
                 from .onnx_adapter import Engine
                 result = Engine(Path(job["directory"]), job["threads"], job["artifacts"]).run(
                     job["capability"], job["inputs"], job["language"])
-        print(json.dumps({"result": result, "peak_worker_rss_kib": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss}, allow_nan=False))
+        _respond({"result": result}, started)
     except PoolError as exc:
         if diagnostics:
             traceback.print_exc(file=sys.stderr)
-        print(json.dumps({"error": {"code": exc.code, "message": str(exc)}}))
+        _respond({"error": {"code": exc.code, "message": str(exc)}}, started)
     except ImportError:
         if diagnostics:
             traceback.print_exc(file=sys.stderr)
-        print(json.dumps({"error": {"code": "dependency_missing", "message": "Install the relevant optional dependencies with repository setup"}}))
+        _respond({"error": {"code": "dependency_missing", "message": "Install the relevant optional dependencies with repository setup"}}, started)
     except Exception as exc:
         # Do not expose user inputs or paths in tool responses. Only the
         # explicitly enabled local admin CLI can receive the worker traceback.
         if diagnostics:
             traceback.print_exc(file=sys.stderr)
-        print(json.dumps({"error": {"code": "inference_failure", "message": type(exc).__name__}}))
+        _respond({"error": {"code": "inference_failure", "message": type(exc).__name__}}, started)
 
 if __name__ == "__main__":
     main()

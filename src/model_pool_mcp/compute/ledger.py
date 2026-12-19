@@ -1,0 +1,261 @@
+"""One private, versioned store for execution decisions and lifecycle receipts."""
+
+import logging
+import os
+import sqlite3
+from time import monotonic
+from contextlib import closing, contextmanager
+from datetime import datetime, timezone
+from pathlib import Path
+from uuid import uuid4
+
+from .capacity import CapacityEvidence
+from .contracts import Receipt, utcnow
+
+LOG = logging.getLogger(__name__)
+MAX_WINDOW_ROWS = 2500
+_FILTERS = {
+    "provider": "target.provider_id",
+    "account": "target.account_ref",
+    "resource": "target.resource_id",
+    "hardware": "target.hardware",
+    "capability": "workload.capability",
+    "workload": "workload.workload_class",
+    "outcome": "outcome",
+    "request": "request_id",
+    "job": "job_id",
+    "attempt": "attempt_id",
+}
+
+
+def _stamp(value):
+    return value.astimezone(timezone.utc).isoformat(timespec="microseconds")
+
+
+class Ledger:
+    def __init__(self, base: Path):
+        self.directory = base.absolute() / ".compute"
+        self.path = self.directory / "receipts-v1.sqlite3"
+
+    @contextmanager
+    def _open(self, *, write=False):
+        if write:
+            self.directory.mkdir(mode=0o700, exist_ok=True)
+        for path, mode in ((self.directory, 0o077), (self.path, 0o077)):
+            if path.is_symlink() or (
+                path.exists()
+                and (path.stat().st_uid != os.getuid() or path.stat().st_mode & mode)
+            ):
+                raise OSError("Unsafe compute receipt storage")
+        if write:
+            fd = os.open(self.path, os.O_CREAT | os.O_WRONLY | os.O_NOFOLLOW, 0o600)
+            os.close(fd)
+        connection = sqlite3.connect(
+            self.path.as_uri() + ("?mode=rw" if write else "?mode=ro"),
+            uri=True,
+            timeout=0.05,
+        )
+        with closing(connection), connection:
+            if not write:
+                deadline = monotonic() + 0.2
+                connection.set_progress_handler(
+                    lambda: int(monotonic() > deadline), 500
+                )
+            if (
+                write
+                and not connection.execute(
+                    "SELECT 1 FROM sqlite_master WHERE name='receipt'"
+                ).fetchone()
+            ):
+                connection.execute("""CREATE TABLE IF NOT EXISTS receipt (
+                    id TEXT PRIMARY KEY, incurred TEXT NOT NULL, closed TEXT,
+                    sequence INTEGER NOT NULL, body TEXT NOT NULL
+                )""")
+            if write:
+                connection.execute(
+                    "CREATE INDEX IF NOT EXISTS receipt_window ON receipt(incurred, id)"
+                )
+            yield connection
+
+    def save(self, receipt: Receipt) -> bool:
+        # Validate a full snapshot on every state transition, including model_copy updates.
+        receipt = Receipt.model_validate_json(receipt.model_dump_json())
+        closed = max(
+            filter(None, (receipt.ended_at, receipt.released_at)), default=None
+        )
+        with self._open(write=True) as db:
+            cursor = db.execute(
+                """INSERT INTO receipt(id, incurred, closed, sequence, body) VALUES (?, ?, ?, ?, ?)
+                   ON CONFLICT(id) DO UPDATE SET closed=excluded.closed, sequence=excluded.sequence,
+                   body=excluded.body WHERE excluded.sequence > receipt.sequence
+                   AND json_extract(receipt.body, '$.state') != 'final'""",
+                (
+                    receipt.attempt_id,
+                    _stamp(receipt.created_at),
+                    _stamp(closed) if closed else None,
+                    receipt.sequence,
+                    receipt.model_dump_json(),
+                ),
+            )
+            return cursor.rowcount == 1
+
+    def save_capacity(self, evidence: CapacityEvidence) -> bool:
+        evidence = CapacityEvidence.model_validate_json(evidence.model_dump_json())
+        with self._open(write=True) as db:
+            db.execute("""CREATE TABLE IF NOT EXISTS capacity (
+                id TEXT PRIMARY KEY, recorded TEXT NOT NULL, body TEXT NOT NULL
+            )""")
+            cursor = db.execute(
+                "INSERT OR IGNORE INTO capacity VALUES (?, ?, ?)",
+                (
+                    evidence.evidence_id,
+                    _stamp(evidence.recorded_at),
+                    evidence.model_dump_json(),
+                ),
+            )
+            return cursor.rowcount == 1
+
+    def capacity(self):
+        if not self.path.exists():
+            return []
+        with self._open() as db:
+            if not db.execute(
+                "SELECT 1 FROM sqlite_master WHERE name='capacity'"
+            ).fetchone():
+                return []
+            rows = db.execute(
+                "SELECT body FROM capacity ORDER BY recorded DESC, id LIMIT 100"
+            ).fetchall()
+        return [CapacityEvidence.model_validate_json(row[0]) for row in rows]
+
+    def read(
+        self, start: datetime, end: datetime, filters=None
+    ) -> tuple[list[Receipt], bool]:
+        if not self.path.exists():
+            return [], False
+        clauses = ["incurred < ?", "(closed IS NULL OR closed >= ?)"]
+        args = [_stamp(end), _stamp(start)]
+        for field, value in (filters or {}).items():
+            if field == "implementation":
+                clauses.append("""json_extract(body,
+                    '$.decision.alternatives[' || json_extract(body, '$.decision.selected_index')
+                    || '].implementation.implementation_id') = ?""")
+            else:
+                clauses.append("json_extract(body, ?) = ?")
+                args.append("$." + _FILTERS[field])
+            args.append(value)
+        with self._open() as db:
+            rows = db.execute(
+                "SELECT body FROM receipt WHERE "
+                + " AND ".join(clauses)
+                + " ORDER BY incurred DESC, id LIMIT ?",
+                (*args, MAX_WINDOW_ROWS + 1),
+            ).fetchall()
+        return [
+            Receipt.model_validate_json(row[0]) for row in rows[:MAX_WINDOW_ROWS]
+        ], len(rows) > MAX_WINDOW_ROWS
+
+    def pending_synthetic(self, target):
+        if not self.path.exists():
+            return []
+        with self._open() as db:
+            rows = db.execute(
+                """WITH pending AS (
+                    SELECT body, COALESCE(json_extract(body, '$.target'), json_extract(body,
+                        '$.decision.alternatives[' || json_extract(body, '$.decision.selected_index')
+                        || '].target')) AS scope
+                    FROM receipt WHERE json_extract(body, '$.source') = 'synthetic'
+                    AND ((json_extract(body, '$.owned') = 1
+                          AND json_extract(body, '$.release_status') IN ('pending', 'failed', 'unknown'))
+                         OR json_extract(body, '$.allocation_unknown') = 1
+                         OR json_extract(body, '$.state') = 'allocating')
+                   )
+                   SELECT body FROM pending
+                   WHERE json_extract(scope, '$.provider_id') = ?
+                   AND json_extract(scope, '$.plan_id') = ?
+                   AND json_extract(scope, '$.account_ref') = ?
+                   LIMIT 100""",
+                (target.provider_id, target.plan_id, target.account_ref),
+            ).fetchall()
+        return [Receipt.model_validate_json(row[0]) for row in rows]
+
+    def reconcile_release(self, receipt, *, status, requested, released):
+        updated = Receipt.model_validate_json(
+            receipt.model_copy(
+                update={
+                    "sequence": receipt.sequence + 1,
+                    "state": "final",
+                    "outcome": receipt.outcome or "interrupted",
+                    "ended_at": receipt.ended_at or requested,
+                    "release_status": status,
+                    "release_requested_at": requested,
+                    "released_at": released,
+                }
+            ).model_dump_json()
+        )
+        closed = max(filter(None, (updated.ended_at, updated.released_at)))
+        with self._open(write=True) as db:
+            cursor = db.execute(
+                """UPDATE receipt SET sequence=?, closed=?, body=?
+                   WHERE id=? AND sequence=? AND json_extract(body, '$.source')='synthetic'
+                   AND json_extract(body, '$.owned')=1
+                   AND json_extract(body, '$.release_status') IN ('pending','failed','unknown')""",
+                (
+                    updated.sequence,
+                    _stamp(closed),
+                    updated.model_dump_json(),
+                    receipt.attempt_id,
+                    receipt.sequence,
+                ),
+            )
+            return updated if cursor.rowcount == 1 else None
+
+
+def record(ledger, receipt):
+    """Report storage failures separately from the capability response."""
+    try:
+        if ledger is not None:
+            ledger.save(receipt)
+    except (OSError, sqlite3.Error, ValueError) as exc:
+        LOG.warning("Compute receipt unavailable (%s)", type(exc).__name__)
+
+
+class Attempt:
+    def __init__(
+        self, ledger, request_id, operation_index, workload, *, source="local-worker"
+    ):
+        self.ledger = ledger
+        self.receipt = Receipt(
+            source=source,
+            request_id=request_id,
+            job_id=uuid4().hex,
+            attempt_id=uuid4().hex,
+            operation_index=operation_index,
+            workload=workload,
+            created_at=utcnow(),
+        )
+        record(self.ledger, self.receipt)
+
+    def update(self, *, persist=True, **changes):
+        self.receipt = self.receipt.model_copy(
+            update={"sequence": self.receipt.sequence + 1, **changes}
+        )
+        if persist:
+            record(self.ledger, self.receipt)
+
+    def stamp(self):
+        # A backwards wall-clock adjustment cannot invert the recorded phase order.
+        receipt = self.receipt
+        return max(
+            filter(
+                None,
+                (
+                    utcnow(),
+                    receipt.created_at,
+                    receipt.assigned_at,
+                    receipt.ended_at,
+                    receipt.release_requested_at,
+                    receipt.released_at,
+                ),
+            )
+        )

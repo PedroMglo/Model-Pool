@@ -67,6 +67,10 @@ Default CPU-only, one isolated operation at a time per MODEL_POOL_HOME, one proc
 
 Inputs are bounded and models reject sequences over 512 tokens rather than silently truncating. NLI and reranking scores are not calibrated truth probabilities. Embedding representation identity includes model revision; rebuild indexes if identity changes.
 
+## Compute observability
+
+Use `model-pool compute-report` for the private local ledger and `model-pool compute-dashboard` for the optional read-only loopback dashboard. See [compute resource intelligence](docs/compute-intelligence.md) for measurements and the status of external compute research.
+
 ## Development
 
 ```bash

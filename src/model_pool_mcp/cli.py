@@ -4,7 +4,6 @@ import sys
 import os
 import base64
 from pathlib import Path
-from .catalog import catalog
 from .contracts import PoolError, Request
 from .provision import install_many, plan_install, verify_artifacts
 from .service import discover, execute, execution_slot
@@ -30,6 +29,12 @@ def main():
     sub.add_parser("run", help="Read a structured JSON request from stdin")
     bench = sub.add_parser("benchmark", help="Repeat a JSON request from stdin and report observed worker metrics")
     bench.add_argument("--repeat", type=int, default=3)
+    report = sub.add_parser("compute-report", help="Read private compute receipts and usage")
+    for option in ("start", "end", "provider", "account", "resource", "hardware", "capability",
+                   "implementation", "workload", "outcome", "request", "job", "attempt", "limit", "offset"):
+        report.add_argument("--" + option)
+    dashboard = sub.add_parser("compute-dashboard", help="Serve the read-only dashboard on loopback")
+    dashboard.add_argument("--port", type=int, default=8890)
     sub.add_parser("serve")
     args = parser.parse_args()
     if args.debug and args.command not in ("run", "file"):
@@ -66,6 +71,30 @@ def main():
             if not 1 <= args.repeat <= 30:
                 parser.error("--repeat must be between 1 and 30")
             response = benchmark(Request.model_validate_json(sys.stdin.read(24*1024**2)), args.repeat)
+        elif args.command in ("compute-report", "compute-dashboard"):
+            from .catalog import root
+            from .compute.ledger import Ledger
+            ledger = Ledger(root())
+            if args.command == "compute-report":
+                from sqlite3 import Error as SQLiteError
+                from .compute.reports import report
+                filters = {name: value for name, value in vars(args).items()
+                           if name not in ("command", "home", "debug") and value is not None}
+                try:
+                    response = report(ledger, filters)
+                except SQLiteError as exc:
+                    raise PoolError("compute_storage_unavailable", "Could not read the compute receipts") from exc
+            else:
+                from .compute.dashboard import make_server
+                if not 0 <= args.port <= 65535:
+                    parser.error("--port must be between 0 and 65535")
+                with make_server(ledger, args.port) as http:
+                    print(f"Model Pool dashboard: http://127.0.0.1:{http.server_port}", file=sys.stderr, flush=True)
+                    try:
+                        http.serve_forever()
+                    except KeyboardInterrupt:
+                        pass
+                return 0
         elif args.command == "run":
             response = execute(Request.model_validate_json(sys.stdin.read(24*1024**2)), diagnostics=args.debug)
         else:

@@ -1,0 +1,504 @@
+"""Opt-in loopback presentation for the same read model used by compute-report."""
+
+from datetime import datetime, timezone
+from html import escape
+from http.server import BaseHTTPRequestHandler, HTTPServer
+from sqlite3 import Error as SQLiteError
+from urllib.parse import parse_qsl, urlencode, urlsplit
+
+from .reports import report
+
+VIEWS = (
+    ("overview", "Compute Overview"),
+    ("capacity", "Compute Accounting & Capacity"),
+    ("execution", "Execution Analytics"),
+    ("routing", "Routing Intelligence"),
+    ("lifecycle", "Resource Lifecycle"),
+)
+
+STYLE = """
+:root{color-scheme:dark;--base:#0d141b;--panel:#15212b;--edge:#283a47;--ink:#eef3f6;
+--muted:#a9bbca;--accent:#a9ebc6;--alert:#ffd59c}
+*{box-sizing:border-box}body{margin:0;background:var(--base);color:var(--ink);
+font:15px/1.5 system-ui,sans-serif}a{color:var(--accent)}
+header,main{max-width:1320px;margin:auto;padding:24px clamp(16px,4vw,48px)}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;border-bottom:1px solid var(--edge)}
+header strong{letter-spacing:.035em}small,.muted{color:var(--muted)}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+nav a,.button,button{padding:7px 12px;border:1px solid var(--edge);text-decoration:none;border-radius:6px}
+nav a[aria-current]{background:var(--accent);color:#15251e;border-color:var(--accent)}
+h1{font-size:clamp(24px,4vw,42px);line-height:1.13;margin:0 0 8px;letter-spacing:-.03em}
+h2{font-size:18px;margin:26px 0 10px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.card,.table,details,form{background:var(--panel);border:1px solid var(--edge);border-radius:8px}
+.card{padding:16px}.card strong{display:block;font:600 27px ui-monospace,monospace;margin-top:6px}
+.table{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap}
+td,th{padding:11px 13px;border-bottom:1px solid var(--edge)}th{color:var(--muted);font-size:13px;font-weight:600}
+tr:last-child td{border-bottom:0}form{padding:13px;display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:18px 0}
+label{display:grid;gap:3px;color:var(--muted);font-size:12px}input{width:132px;color:var(--ink);background:var(--base);
+border:1px solid var(--edge);border-radius:6px;padding:7px}button{background:var(--accent);color:var(--base);cursor:pointer}
+details{padding:9px 13px;margin:8px 0}summary{cursor:pointer}dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px}dt{color:var(--muted)}dd{margin:0;overflow-wrap:anywhere}
+.alert{color:var(--alert)}.mono{font-family:ui-monospace,monospace}.pages{display:flex;gap:12px;margin:14px 0}
+"""
+
+
+def _value(value):
+    if value is None:
+        return '<span class="muted">Unknown</span>'
+    if isinstance(value, float):
+        value = f"{value:.5g}"
+    return escape(str(value))
+
+
+def _table(headers, rows, empty="No observations in this window."):
+    if not rows:
+        return f'<p class="muted">{escape(empty)}</p>'
+    head = "".join(f"<th scope=col>{escape(cell)}</th>" for cell in headers)
+    body = "".join(
+        "<tr>" + "".join(f"<td>{_value(value)}</td>" for value in row) + "</tr>"
+        for row in rows
+    )
+    return f'<div class="table"><table><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>'
+
+
+def _properties(fields):
+    return (
+        "<dl>"
+        + "".join(
+            f"<dt>{escape(label)}</dt><dd>{_value(value)}</dd>"
+            for label, value in fields
+        )
+        + "</dl>"
+    )
+
+
+def _stamp(value):
+    if value is None:
+        return value
+    return (
+        datetime.fromisoformat(value.replace("Z", "+00:00"))
+        .astimezone(timezone.utc)
+        .strftime("%Y-%m-%d %H:%M:%S UTC")
+    )
+
+
+def _duration(start, end):
+    return (
+        None
+        if start is None or end is None
+        else (
+            datetime.fromisoformat(end) - datetime.fromisoformat(start)
+        ).total_seconds()
+    )
+
+
+def _overview(data):
+    cards = []
+    for source, item in data["summary"].items():
+        for label, key in (
+            ("Requests", "requests"),
+            ("Attempts", "attempts"),
+            ("Workers started", "started"),
+        ):
+            cards.append(
+                f'<div class="card"><small>{escape(source)} · {label}</small><strong>{item[key]}</strong></div>'
+            )
+    return (
+        '<div class="cards">'
+        + "".join(cards)
+        + "</div><h2>Resource inventory</h2>"
+        + _table(
+            (
+                "Provider",
+                "Plan",
+                "Resource",
+                "Device",
+                "Host logical CPUs",
+                "Status",
+                "Source",
+                "As of",
+            ),
+            [
+                (
+                    r["target"]["provider_id"],
+                    r["target"]["plan_id"],
+                    r["target"]["resource_id"],
+                    r["target"]["device_kind"],
+                    r.get("host_logical_cpus"),
+                    r["status"],
+                    r["source"],
+                    r.get("as_of", data["as_of"][:10]),
+                )
+                for r in data["inventory"]
+            ],
+        )
+    )
+
+
+def _capacity(data):
+    return (
+        _table(
+            (
+                "Source",
+                "Provider",
+                "Account",
+                "Resource",
+                "Hardware",
+                "Started",
+                "CPU core-h measured",
+                "Accelerator-h confirmed",
+                "Accelerator-h active measured",
+            ),
+            [
+                (
+                    r["source"],
+                    r["provider"],
+                    r["account"],
+                    r["resource"],
+                    r["hardware"],
+                    r["started"],
+                    r["measured_cpu_core_hours"],
+                    r["confirmed_allocated_accelerator_hours"],
+                    r["measured_active_accelerator_hours"],
+                )
+                for r in data["resource_usage"]
+            ],
+        )
+        + "<h2>Future capacity evidence</h2>"
+        + _table(
+            (
+                "Source",
+                "Resource",
+                "Status",
+                "Horizon end",
+                "Ceiling h",
+                "Schedulable h",
+                "Projected h",
+                "p10 h",
+                "p90 h",
+                "Samples",
+                "Operator budget h",
+            ),
+            [
+                (
+                    r["source"],
+                    r["target"]["resource_id"],
+                    r["status"],
+                    _stamp(r["horizon"]["end"]),
+                    r["ceiling_device_hours"],
+                    r["schedulable_device_hours"],
+                    (r["projected_hours"] or {}).get("hours"),
+                    (r["projected_hours"] or {}).get("p10_hours"),
+                    (r["projected_hours"] or {}).get("p90_hours"),
+                    (r["projected_hours"] or {}).get("sample_count"),
+                    r["user_budget_hours"],
+                )
+                for r in data["capacity_evidence"]
+            ],
+            "No verified schedule or representative observations. Future available hours are unknown.",
+        )
+        + "<h2>Account quota and operator budgets</h2>"
+        + _table(
+            (
+                "Source",
+                "Provider",
+                "Plan",
+                "Account",
+                "Official remaining h",
+                "Operator budget h",
+                "Refusals",
+            ),
+            [
+                (
+                    r["source"],
+                    r["provider"],
+                    r["plan"],
+                    r["account"],
+                    r["official_remaining_hours"],
+                    r["user_budget_hours"],
+                    r["refusals"],
+                )
+                for r in data["account_quota"]
+            ],
+            "No account quota evidence. Colab Free remaining hours are unknown.",
+        )
+    )
+
+
+def _execution(data):
+    return (
+        _table(
+            (
+                "Source",
+                "Success samples",
+                "p50 wall ms",
+                "p95 wall ms",
+                "Longest wall ms",
+                "Peak worker KiB",
+            ),
+            [
+                (
+                    source,
+                    row["latency_samples"],
+                    row["p50_ms"],
+                    row["p95_ms"],
+                    row["longest_ms"],
+                    row["peak_worker_rss_kib"],
+                )
+                for source, row in data["summary"].items()
+            ],
+        )
+        + "<h2>Implementation usage</h2>"
+        + _table(
+            (
+                "Source",
+                "Capability",
+                "Implementation",
+                "Revision",
+                "Attempts",
+                "p95 ms",
+            ),
+            [
+                (
+                    r["source"],
+                    r["capability"],
+                    r["implementation"],
+                    r["revision"],
+                    r["attempts"],
+                    r["p95_ms"],
+                )
+                for r in data["implementation_usage"]
+            ],
+        )
+    )
+
+
+def _receipt(row, view):
+    workload, decision = row["workload"], row["decision"]
+    selected = (
+        None
+        if not decision or decision["selected_index"] is None
+        else decision["alternatives"][decision["selected_index"]]
+    )
+    selected_impl = (
+        selected["implementation"]["implementation_id"] if selected else None
+    )
+    target = row["target"] or {}
+    fields = [
+        ("Request", row["request_id"]),
+        ("Operation index", row["operation_index"]),
+        ("Job", row["job_id"]),
+        ("Attempt", row["attempt_id"]),
+        ("Actual provider", target.get("provider_id")),
+        ("Actual resource", target.get("resource_id")),
+        ("Actual hardware", target.get("hardware")),
+        ("Actual account", target.get("account_ref")),
+        ("Implementation", selected_impl),
+        ("Assignment", row["assignment_id"]),
+    ]
+    content = _properties(fields)
+    if view == "execution":
+        content += _properties(
+            [
+                ("Workload", workload["workload_class"]),
+                ("Size (" + workload["unit"] + ")", workload["size"]),
+                ("Wall ms", row["elapsed_ms"]),
+                ("Worker pipeline ms", row["worker_pipeline_ms"]),
+                ("Worker CPU core-s", row["cpu_core_seconds"]),
+                ("Peak worker KiB", row["peak_worker_rss_kib"]),
+                (
+                    "Input " + workload["unit"] + " per pipeline s",
+                    workload["size"] * 1000 / row["worker_pipeline_ms"]
+                    if row["worker_pipeline_ms"]
+                    else None,
+                ),
+                ("Error code", row["error_code"]),
+            ]
+        )
+    if view == "routing" and decision:
+        content += _properties(
+            [
+                ("Policy version", decision["policy_version"]),
+                ("Rationale", decision["rationale"]),
+            ]
+        )
+        content += _table(
+            (
+                "Implementation",
+                "Provider",
+                "Resource",
+                "Account",
+                "Policy result",
+                "Estimate p95 ms",
+                "Samples",
+                "Evidence",
+            ),
+            [
+                (
+                    opt["implementation"]["implementation_id"],
+                    opt["target"]["provider_id"],
+                    opt["target"]["resource_id"],
+                    opt["target"]["account_ref"],
+                    "selected"
+                    if index == decision["selected_index"]
+                    else (", ".join(opt["reasons"]) or "admitted"),
+                    (opt["estimate"] or {}).get("p95_ms"),
+                    (opt["estimate"] or {}).get("samples"),
+                    (opt["estimate"] or {}).get("source"),
+                )
+                for index, opt in enumerate(decision["alternatives"])
+            ],
+        )
+    if view == "lifecycle":
+        content += _properties(
+            [
+                ("Owned", "yes" if row["owned"] else "no"),
+                ("Lifecycle state", row["state"]),
+                (
+                    "Allocation acknowledgement",
+                    "unknown"
+                    if row["allocation_unknown"]
+                    else "recorded"
+                    if row["owned"]
+                    else None,
+                ),
+                ("Created", _stamp(row["created_at"])),
+                ("Assigned", _stamp(row["assigned_at"])),
+                ("Outcome recorded", _stamp(row["ended_at"])),
+                ("Release requested", _stamp(row["release_requested_at"])),
+                ("Release confirmed", _stamp(row["released_at"])),
+                ("Release status", row["release_status"]),
+                ("Measured teardown ms", row["teardown_ms"]),
+                (
+                    "Assignment → confirmed release s",
+                    _duration(row["assigned_at"], row["released_at"]),
+                ),
+            ]
+        )
+    return (
+        f"<details><summary>{_value(workload['capability'])} · {_value(row['source'])} · "
+        f"{_value(row['outcome'] or row['state'])} · {_value(_stamp(row['created_at']))}</summary>{content}</details>"
+    )
+
+
+def render(data, view, params):
+    title = escape(dict(VIEWS)[view])
+    links = []
+    for slug, label in VIEWS:
+        url = (
+            "/"
+            + slug
+            + "?"
+            + urlencode({k: v for k, v in params.items() if k != "offset"})
+        )
+        current = ' aria-current="page"' if slug == view else ""
+        links.append(
+            f'<a href="{escape(url, quote=True)}"{current}>{escape(label)}</a>'
+        )
+    filters = "".join(
+        f'<label>{label}<input name="{key}" value="{escape(params.get(key, ""), quote=True)}" maxlength="120"></label>'
+        for key, label in (
+            ("start", "Start UTC"),
+            ("end", "End UTC"),
+            ("provider", "Provider"),
+            ("resource", "Resource"),
+            ("hardware", "Hardware"),
+            ("account", "Account alias"),
+            ("capability", "Capability"),
+            ("implementation", "Implementation"),
+            ("workload", "Workload class"),
+            ("outcome", "Outcome"),
+            ("request", "Request"),
+            ("job", "Job"),
+            ("attempt", "Attempt"),
+        )
+    )
+    form = f'<form method="get" action="/{view}">{filters}<button>Apply</button></form>'
+    body = ""
+    if data["window_truncated"]:
+        body += '<p class="alert">Summary unavailable for this window. Narrow the date range or filters.</p>'
+    if data["unresolved"]:
+        body += f'<p class="alert">{data["unresolved"]} owned assignments with pending or unresolved release in this view.</p>'
+    if data["unknown_allocations"]:
+        body += f'<p class="alert">{data["unknown_allocations"]} allocation acknowledgements outstanding.</p>'
+    body += {"overview": _overview, "capacity": _capacity, "execution": _execution}.get(
+        view, lambda _: ""
+    )(data)
+    if view in {"execution", "routing", "lifecycle"}:
+        receipts = data["receipts"]
+        body += "<h2>Execution receipts</h2>" + (
+            "".join(_receipt(row, view) for row in receipts)
+            or '<p class="muted">No matching receipts.</p>'
+        )
+        pages = []
+        offset, limit = data["offset"], data["limit"]
+        for label, next_offset, show in (
+            ("Previous", max(0, offset - limit), offset > 0),
+            ("Next", offset + limit, offset + limit < data["matched"]),
+        ):
+            if show:
+                query = escape(
+                    urlencode({**params, "offset": next_offset, "limit": limit}),
+                    quote=True,
+                )
+                pages.append(f'<a class="button" href="/{view}?{query}">{label}</a>')
+        body += '<div class="pages">' + "".join(pages) + "</div>"
+    return f"""<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>{title} · Model Pool</title>
+<style>{STYLE}</style><header><strong>Model Pool MCP</strong><small>Local · Read-only</small></header>
+<main><nav aria-label="Compute views">{"".join(links)}</nav><h1>{title}</h1>
+<p class="muted">Window {_value(_stamp(data["start"]))} → {_value(_stamp(data["end"]))}
+ · As of {_value(_stamp(data["as_of"]))}</p>{form}{body}</main></html>"""
+
+
+def make_server(ledger, port=8890):
+    class Handler(BaseHTTPRequestHandler):
+        def setup(self):
+            self.request.settimeout(2)
+            super().setup()
+
+        def log_message(self, *_):
+            pass
+
+        def do_GET(self):
+            host = f"127.0.0.1:{self.server.server_port}"
+            if (
+                self.headers.get_all("Host") != [host]
+                or self.headers.get("Origin") not in (None, "http://" + host)
+                or self.headers.get("Sec-Fetch-Site") == "cross-site"
+            ):
+                self.send_error(403)
+                return
+            try:
+                if len(self.path) > 2048:
+                    raise ValueError
+                url = urlsplit(self.path)
+                view = url.path.removeprefix("/") or "overview"
+                if url.netloc or view not in dict(VIEWS):
+                    self.send_error(404)
+                    return
+                pairs = parse_qsl(url.query, max_num_fields=16, keep_blank_values=False)
+                params = dict(pairs)
+                if len(params) != len(pairs):
+                    raise ValueError
+                result = render(report(ledger, params), view, params).encode()
+            except ValueError:
+                self.send_error(400)
+                return
+            except (OSError, SQLiteError):
+                self.send_error(503)
+                return
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Content-Length", str(len(result)))
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("X-Content-Type-Options", "nosniff")
+            self.send_header("Referrer-Policy", "no-referrer")
+            self.send_header(
+                "Content-Security-Policy",
+                "default-src 'none'; style-src 'unsafe-inline'; "
+                "form-action 'self'; frame-ancestors 'none'; base-uri 'none'",
+            )
+            self.end_headers()
+            self.wfile.write(result)
+
+    return HTTPServer(("127.0.0.1", port), Handler)

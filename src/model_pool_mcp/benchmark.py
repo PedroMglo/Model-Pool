@@ -1,13 +1,10 @@
 """Local latency/RSS sample runner. Not a model-quality benchmark."""
-import math
 import platform
 import sys
 import time
 import psutil
 from .service import execute
-
-def percentile(values, p):
-    return sorted(values)[max(0, math.ceil(len(values) * p) - 1)]
+from .compute.capacity import percentile
 
 def benchmark(request, repeat):
     samples = []
