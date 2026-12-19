@@ -2,8 +2,6 @@
 
 from collections import Counter, defaultdict
 from datetime import datetime, timedelta, timezone
-from importlib.resources import files
-import json
 import os
 import re
 
@@ -11,6 +9,7 @@ from .capacity import percentile, seconds
 from .contracts import utcnow
 from .local import target
 from .ledger import MAX_WINDOW_ROWS
+from .provider_profiles import profiles
 
 
 def report_options(params):
@@ -67,9 +66,6 @@ def report_options(params):
 
 
 def inventory():
-    colab = json.loads(
-        files(__package__).joinpath("google-colab-free.json").read_text()
-    )
     return [
         {
             "target": target().model_dump(),
@@ -80,8 +76,8 @@ def inventory():
     ] + [
         {
             "target": {
-                "provider_id": colab["provider_id"],
-                "plan_id": colab["plan_id"],
+                "provider_id": profile["provider_id"],
+                "plan_id": profile["plan_id"],
                 "resource_id": item["resource_id"],
                 "device_kind": item["kind"],
                 "hardware": None,
@@ -89,10 +85,15 @@ def inventory():
             },
             "status": "unverified-for-routing",
             "source": "provider-declaration",
-            "as_of": colab["as_of"],
+            "as_of": profile["as_of"],
             "official_remaining_hours": None,
+            "historical_allocation_verified": item["initial_evidence"][
+                "allocation_verified"
+            ],
+            "published_quota": item.get("quota_policy"),
         }
-        for item in colab["resources"]
+        for profile in profiles()
+        for item in profile["resources"]
     ]
 
 
@@ -107,10 +108,24 @@ def _implementation(row):
 def _measure(rows, start, end):
     counted = [row for row in rows if start <= row.created_at < end]
     assigned = [row for row in counted if row.target is not None]
+    started = [
+        row
+        for row in assigned
+        if row.execution_started_at or row.allocation_requested_at is None
+    ]
+    queue_times = [
+        row.queue.wait_elapsed_seconds
+        for row in counted
+        if row.queue
+        and row.queue.state == "allocated"
+        and row.queue.wait_elapsed_seconds is not None
+    ]
     durations = [
         row.elapsed_ms
         for row in assigned
-        if row.outcome == "completed" and row.elapsed_ms is not None
+        if row.outcome == "completed"
+        and row.elapsed_ms is not None
+        and row.notebook_measurement is None
     ]
     outcomes = Counter(row.outcome or "pending" for row in counted)
     elapsed, accelerator = [], defaultdict(list)
@@ -122,8 +137,9 @@ def _measure(rows, start, end):
         interval = max(start, row.assigned_at), min(end, stop)
         if interval[0] >= interval[1]:
             continue
-        elapsed.append(interval)
-        if row.target.device_kind != "cpu":
+        if row.notebook_measurement is None:
+            elapsed.append(interval)
+        if row.target.device_kind != "cpu" and row.notebook_measurement is None:
             for device in row.device_refs:
                 accelerator[device].append(interval)
         if (
@@ -169,7 +185,19 @@ def _measure(rows, start, end):
         "operations": len({(row.request_id, row.operation_index) for row in counted}),
         "jobs": len({row.job_id for row in counted}),
         "attempts": len(counted),
-        "started": len(assigned),
+        "started": len(started),
+        "assigned": len(assigned),
+        "allocation_requests": sum(
+            row.allocation_requested_at is not None for row in counted
+        ),
+        "queue_states": dict(Counter(row.queue.state for row in counted if row.queue)),
+        "queue_assigned_samples": len(queue_times),
+        "queue_assigned_p95_seconds": percentile(queue_times, 0.95)
+        if queue_times
+        else None,
+        "queue_censored_samples": sum(
+            row.queue is not None and row.queue.state != "allocated" for row in counted
+        ),
         "outcomes": dict(outcomes),
         "latency_samples": len(durations),
         "p50_ms": percentile(durations, 0.50) if durations else None,
@@ -192,6 +220,7 @@ def _measure(rows, start, end):
         "active_measurement_samples": len(complete_activity)
         if active is not None
         else 0,
+        "notebook_pilots": sum(row.notebook_measurement is not None for row in counted),
         "measured_cpu_core_hours": sum(cpu) / 3600 if cpu else None,
         "cpu_measurement_samples": len(cpu),
     }
@@ -222,7 +251,7 @@ def report(ledger, params):
         scope_target = row.target
         if (
             scope_target is None
-            and row.outcome == "refused"
+            and (row.outcome == "refused" or row.allocation_requested_at is not None)
             and row.decision
             and row.decision.selection
         ):
@@ -287,6 +316,23 @@ def report(ledger, params):
             "valid_until": entry.valid_until.isoformat(),
             **metrics,
         }
+    account_checks, official_quota = [], []
+    for evidence in ledger.account_evidence():
+        if filters.get("provider", evidence.provider_id) != evidence.provider_id or (
+            filters.get("account", evidence.account_ref) != evidence.account_ref
+        ):
+            continue
+        observations, quotas = evidence.report(as_of)
+        account_checks.append(
+            {
+                "provider": evidence.provider_id,
+                "account": evidence.account_ref,
+                "source": evidence.source,
+                "access": evidence.access,
+                "observations": observations,
+            }
+        )
+        official_quota.extend(quotas)
     return {
         "schema_version": "1.0.0",
         "as_of": as_of.isoformat(),
@@ -315,20 +361,24 @@ def report(ledger, params):
         ]
         if not truncated
         else [],
-        "account_quota": [
-            {
-                "source": key[0],
-                "provider": key[1],
-                "plan": key[2],
-                "account": key[3],
-                "official_remaining_hours": None,
-                "user_budget_hours": None,
-                "refusals": sum(row.outcome == "refused" for row in group),
-            }
-            for key, group in scopes.items()
-        ]
-        if not truncated
-        else [],
+        "account_checks": account_checks,
+        "account_quota": official_quota
+        + (
+            [
+                {
+                    "source": key[0],
+                    "provider": key[1],
+                    "plan": key[2],
+                    "account": key[3],
+                    "official_remaining_hours": None,
+                    "user_budget_hours": None,
+                    "refusals": sum(row.outcome == "refused" for row in group),
+                }
+                for key, group in scopes.items()
+            ]
+            if not truncated
+            else []
+        ),
         "implementation_usage": [
             {
                 "source": key[0],

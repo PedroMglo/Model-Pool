@@ -1,0 +1,148 @@
+"""Private, read-only provider evidence scoped to an operator account alias."""
+
+from datetime import timedelta
+from typing import Annotated, Literal
+
+from pydantic import AwareDatetime, Field, model_validator
+
+from .contracts import Contract, OpaqueId, Slug
+
+QuotaSeconds = Annotated[int, Field(ge=0, strict=True)]
+
+
+class QuotaScope(Contract):
+    limit_seconds: QuotaSeconds | None = None
+    used_seconds: QuotaSeconds | None = None
+    remaining_seconds: QuotaSeconds | None = None
+
+    @model_validator(mode="after")
+    def check_limit(self):
+        if self.limit_seconds is not None and any(
+            value is not None and value > self.limit_seconds
+            for value in (self.used_seconds, self.remaining_seconds)
+        ):
+            raise ValueError("Quota observation outside provider limit")
+        return self
+
+
+class ColabT4Spec(Contract):
+    variant: Literal["VARIANT_GPU"]
+    accelerator: Literal["T4"]
+    shape: Literal["SHAPE_STANDARD", "SHAPE_HIGHMEM"]
+
+
+class RuntimeEligibility(Contract):
+    catalogued: QuotaSeconds
+    eligible: QuotaSeconds
+    ineligible: QuotaSeconds
+    eligible_t4: tuple[ColabT4Spec, ...] = ()
+
+    @model_validator(mode="after")
+    def check_counts(self):
+        if (
+            self.eligible + self.ineligible > self.catalogued
+            or len(self.eligible_t4) > self.eligible
+        ):
+            raise ValueError("Inconsistent runtime-spec counts")
+        return self
+
+
+class AccountObservation(Contract):
+    tool: Literal["get_accelerator_quota", "get_subscription", "list_runtime_specs"]
+    observed_at: AwareDatetime
+    status: Literal["observed", "unresolved", "failed", "tool-missing"]
+    stage: Slug | None = None
+    reason: Annotated[str, Field(pattern=r"^[a-zA-Z][a-zA-Z0-9._-]{0,119}$")] | None = (
+        None
+    )
+    status_code: Annotated[int, Field(ge=100, le=599)] | None = None
+    code: int | None = None
+    facts: (
+        dict[Literal["gpu-weekly", "tpu-weekly"], QuotaScope]
+        | RuntimeEligibility
+        | Literal["free", "pro", "pro-plus"]
+        | None
+    ) = None
+
+    @model_validator(mode="after")
+    def check_facts(self):
+        fact_types = {
+            "get_accelerator_quota": dict,
+            "get_subscription": str,
+            "list_runtime_specs": RuntimeEligibility,
+        }
+        if self.status == "observed":
+            if not isinstance(self.facts, fact_types[self.tool]) or self.facts == {}:
+                raise ValueError("Missing or incompatible provider facts")
+        elif self.facts is not None:
+            raise ValueError("Only successful provider observations contain facts")
+        return self
+
+
+class AccountEvidence(Contract):
+    schema_version: Literal["1.0.0"] = "1.0.0"
+    provider_id: Literal["kaggle", "google-colab"]
+    source: Literal["official_mcp"] = "official_mcp"
+    access: Literal["operator-oauth", "operator-existing-token"]
+    account_ref: OpaqueId
+    observations: Annotated[
+        tuple[AccountObservation, ...], Field(min_length=1, max_length=2)
+    ]
+
+    @model_validator(mode="after")
+    def check_scope(self):
+        expected = (
+            {"get_accelerator_quota"}
+            if self.provider_id == "kaggle"
+            else {"get_subscription", "list_runtime_specs"}
+        )
+        tools = tuple(observation.tool for observation in self.observations)
+        if set(tools) != expected or len(tools) != len(expected):
+            raise ValueError("Observation does not match the provider account scope")
+        if self.access == "operator-oauth" and self.provider_id != "kaggle":
+            raise ValueError("The interactive OAuth check is specific to Kaggle")
+        return self
+
+    @property
+    def observed_at(self):
+        return max(observation.observed_at for observation in self.observations)
+
+    def report(self, as_of):
+        observations = []
+        quota = []
+        for observation in self.observations:
+            fresh = (
+                observation.observed_at
+                <= as_of
+                < observation.observed_at + timedelta(minutes=15)
+            )
+            details = observation.model_dump(mode="json")
+            details["fresh"] = fresh
+            if not fresh:
+                details["facts"] = None
+            observations.append(details)
+            if observation.tool != "get_accelerator_quota" or not observation.facts:
+                continue
+            for scope, facts in observation.facts.items():
+                quota.append(
+                    {
+                        "scope": scope,
+                        "fresh": fresh,
+                        "provider": self.provider_id,
+                        "account": self.account_ref,
+                        "source": self.source,
+                        "plan": None,
+                        "refusals": None,
+                        "user_budget_hours": None,
+                        "official_remaining_hours": facts.remaining_seconds / 3600
+                        if fresh and facts.remaining_seconds is not None
+                        else None,
+                        "official_used_hours": facts.used_seconds / 3600
+                        if fresh and facts.used_seconds is not None
+                        else None,
+                        "official_limit_hours": facts.limit_seconds / 3600
+                        if fresh and facts.limit_seconds is not None
+                        else None,
+                    }
+                )
+        return observations, quota

@@ -196,6 +196,31 @@ def _capacity(data):
             ],
             "No verified schedule or representative observations. Future available hours are unknown.",
         )
+        + "<h2>Provider account checks</h2>"
+        + _table(
+            (
+                "Provider",
+                "Account",
+                "Verification",
+                "Status",
+                "Observed UTC",
+                "Freshness",
+                "Diagnostic",
+            ),
+            [
+                (
+                    check["provider"],
+                    check["account"],
+                    observation["tool"],
+                    observation["status"],
+                    _stamp(observation["observed_at"]),
+                    "fresh" if observation["fresh"] else "stale",
+                    observation["reason"] or observation["stage"],
+                )
+                for check in data["account_checks"]
+                for observation in check["observations"]
+            ],
+        )
         + "<h2>Account quota and operator budgets</h2>"
         + _table(
             (
@@ -203,6 +228,9 @@ def _capacity(data):
                 "Provider",
                 "Plan",
                 "Account",
+                "Quota scope",
+                "Official used h",
+                "Official limit h",
                 "Official remaining h",
                 "Operator budget h",
                 "Refusals",
@@ -213,6 +241,9 @@ def _capacity(data):
                     r["provider"],
                     r["plan"],
                     r["account"],
+                    r.get("scope"),
+                    r.get("official_used_hours"),
+                    r.get("official_limit_hours"),
                     r["official_remaining_hours"],
                     r["user_budget_hours"],
                     r["refusals"],
@@ -314,6 +345,56 @@ def _receipt(row, view):
                 ("Error code", row["error_code"]),
             ]
         )
+    if view in ("routing", "lifecycle") and row["queue"]:
+        queue = row["queue"]
+        content += _properties(
+            [
+                ("Queue state", queue["state"]),
+                ("Queue request", queue["request_ref"]),
+                ("Entered queue", _stamp(queue["entered_at"])),
+                ("Queue wait s", queue["wait_elapsed_seconds"]),
+                ("Queue budget s", queue["max_wait_seconds"]),
+                ("Queue deadline", _stamp(queue["deadline_at"])),
+                (
+                    "Estimated remaining wait s",
+                    queue["estimated_remaining_wait_seconds"],
+                ),
+            ]
+        )
+        content += _table(
+            ("Queue state", "Observed UTC"),
+            [
+                (event["state"], _stamp(event["observed_at"]))
+                for event in row["queue_transitions"]
+            ],
+        )
+    measurement = row["notebook_measurement"]
+    if measurement is not None:
+        content += _properties(
+            [
+                ("Measurement source", measurement["confirmation_source"]),
+                ("Held-out accuracy", measurement["held_out_accuracy"]),
+                ("Setup wall ms", measurement["setup_ms"]),
+                ("Computation wall ms", measurement["computation_wall_ms"]),
+                ("GPU stream elapsed ms", measurement["device_stream_elapsed_ms"]),
+                (
+                    "Peak measured PyTorch tensor bytes",
+                    measurement["peak_tensor_bytes"],
+                ),
+                (
+                    "Allocation request → first assigned observation ms",
+                    measurement["allocation_request_to_assignment_observation_ms"],
+                ),
+                (
+                    "Observed assigned → first release confirmation ms",
+                    measurement["observed_assignment_to_release_ms"],
+                ),
+                (
+                    "Allocation request → first release confirmation ms",
+                    measurement["allocation_request_to_release_observation_ms"],
+                ),
+            ]
+        )
     if view == "routing" and decision:
         content += _properties(
             [
@@ -328,6 +409,9 @@ def _receipt(row, view):
                 "Resource",
                 "Account",
                 "Policy result",
+                "Availability evidence",
+                "Queue state",
+                "Quota scope",
                 "Estimate p95 ms",
                 "Samples",
                 "Evidence",
@@ -341,6 +425,9 @@ def _receipt(row, view):
                     "selected"
                     if index == decision["selected_index"]
                     else (", ".join(opt["reasons"]) or "admitted"),
+                    opt["availability"],
+                    (opt["queue"] or {}).get("state"),
+                    opt["quota_scope_id"],
                     (opt["estimate"] or {}).get("p95_ms"),
                     (opt["estimate"] or {}).get("samples"),
                     (opt["estimate"] or {}).get("source"),
@@ -362,7 +449,9 @@ def _receipt(row, view):
                     else None,
                 ),
                 ("Created", _stamp(row["created_at"])),
+                ("Allocation requested", _stamp(row["allocation_requested_at"])),
                 ("Assigned", _stamp(row["assigned_at"])),
+                ("Execution started", _stamp(row["execution_started_at"])),
                 ("Outcome recorded", _stamp(row["ended_at"])),
                 ("Release requested", _stamp(row["release_requested_at"])),
                 ("Release confirmed", _stamp(row["released_at"])),
@@ -423,6 +512,31 @@ def render(data, view, params):
     body += {"overview": _overview, "capacity": _capacity, "execution": _execution}.get(
         view, lambda _: ""
     )(data)
+    if view == "lifecycle":
+        body += "<h2>Allocation queue measurements</h2>" + _table(
+            (
+                "Source",
+                "Allocation requests",
+                "Assigned",
+                "Execution started",
+                "Assigned queue samples",
+                "Assigned queue p95 s",
+                "Censored waits",
+            ),
+            [
+                (
+                    source,
+                    item["allocation_requests"],
+                    item["assigned"],
+                    item["started"],
+                    item["queue_assigned_samples"],
+                    item["queue_assigned_p95_seconds"],
+                    item["queue_censored_samples"],
+                )
+                for source, item in data["summary"].items()
+                if item["allocation_requests"]
+            ],
+        )
     if view in {"execution", "routing", "lifecycle"}:
         receipts = data["receipts"]
         body += "<h2>Execution receipts</h2>" + (

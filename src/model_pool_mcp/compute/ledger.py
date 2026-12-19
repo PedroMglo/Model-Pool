@@ -9,8 +9,9 @@ from datetime import datetime, timezone
 from pathlib import Path
 from uuid import uuid4
 
+from .account_evidence import AccountEvidence
 from .capacity import CapacityEvidence
-from .contracts import Receipt, utcnow
+from .contracts import QueueTransition, Receipt, utcnow
 
 LOG = logging.getLogger(__name__)
 MAX_WINDOW_ROWS = 2500
@@ -128,6 +129,39 @@ class Ledger:
             ).fetchall()
         return [CapacityEvidence.model_validate_json(row[0]) for row in rows]
 
+    def record_account_evidence(self, evidence: AccountEvidence) -> bool:
+        snapshot = AccountEvidence.model_validate_json(evidence.model_dump_json())
+        with self._open(write=True) as db:
+            db.execute("""CREATE TABLE IF NOT EXISTS account_evidence (
+                provider TEXT NOT NULL, account TEXT NOT NULL, observed TEXT NOT NULL, body TEXT NOT NULL,
+                PRIMARY KEY (provider, account)
+            )""")
+            cursor = db.execute(
+                """INSERT INTO account_evidence VALUES (?, ?, ?, ?)
+                   ON CONFLICT(provider, account) DO UPDATE SET observed=excluded.observed, body=excluded.body
+                   WHERE excluded.observed > account_evidence.observed""",
+                (
+                    snapshot.provider_id,
+                    snapshot.account_ref,
+                    _stamp(snapshot.observed_at),
+                    snapshot.model_dump_json(),
+                ),
+            )
+            return cursor.rowcount == 1
+
+    def account_evidence(self):
+        if not self.path.exists():
+            return []
+        with self._open() as db:
+            if not db.execute(
+                "SELECT 1 FROM sqlite_master WHERE name='account_evidence'"
+            ).fetchone():
+                return []
+            rows = db.execute(
+                "SELECT body FROM account_evidence ORDER BY observed DESC LIMIT 100"
+            ).fetchall()
+        return [AccountEvidence.model_validate_json(row[0]) for row in rows]
+
     def read(
         self, start: datetime, end: datetime, filters=None
     ) -> tuple[list[Receipt], bool]:
@@ -179,17 +213,12 @@ class Ledger:
             ).fetchall()
         return [Receipt.model_validate_json(row[0]) for row in rows]
 
-    def reconcile_release(self, receipt, *, status, requested, released):
+    def _replace_unresolved(self, receipt, changes):
         updated = Receipt.model_validate_json(
             receipt.model_copy(
                 update={
                     "sequence": receipt.sequence + 1,
-                    "state": "final",
-                    "outcome": receipt.outcome or "interrupted",
-                    "ended_at": receipt.ended_at or requested,
-                    "release_status": status,
-                    "release_requested_at": requested,
-                    "released_at": released,
+                    **changes,
                 }
             ).model_dump_json()
         )
@@ -198,8 +227,10 @@ class Ledger:
             cursor = db.execute(
                 """UPDATE receipt SET sequence=?, closed=?, body=?
                    WHERE id=? AND sequence=? AND json_extract(body, '$.source')='synthetic'
-                   AND json_extract(body, '$.owned')=1
-                   AND json_extract(body, '$.release_status') IN ('pending','failed','unknown')""",
+                   AND ((json_extract(body, '$.owned')=1
+                         AND json_extract(body, '$.release_status') IN ('pending','failed','unknown'))
+                        OR json_extract(body, '$.allocation_unknown')=1
+                        OR json_extract(body, '$.state')='allocating')""",
                 (
                     updated.sequence,
                     _stamp(closed),
@@ -209,6 +240,70 @@ class Ledger:
                 ),
             )
             return updated if cursor.rowcount == 1 else None
+
+    def reconcile_release(self, receipt, *, status, requested, released):
+        if not receipt.owned:
+            raise ValueError("Release requires an owned assignment")
+        return self._replace_unresolved(
+            receipt,
+            {
+                "state": "final",
+                "outcome": receipt.outcome or "interrupted",
+                "ended_at": receipt.ended_at or requested,
+                "release_status": status,
+                "release_requested_at": requested,
+                "released_at": released,
+            },
+        )
+
+    def reconcile_queue(self, receipt, *, status, observed):
+        queue = receipt.queue
+        if (
+            receipt.owned
+            or queue is None
+            or status.request_ref != queue.request_ref
+            or (status.lease is None and not status.no_runtime_confirmed)
+        ):
+            raise ValueError(
+                "Queue reconciliation requires exact terminal or assignment evidence"
+            )
+        stamps = [
+            queue.entered_at,
+            receipt.ended_at,
+            *[event.observed_at for event in receipt.queue_transitions],
+        ]
+        observed = max([observed, *filter(None, stamps)])
+        changes = {
+            "state": "final",
+            "outcome": receipt.outcome or "interrupted",
+            "ended_at": receipt.ended_at or observed,
+            "allocation_unknown": False,
+            "queue": queue.model_copy(update={"state": status.state}),
+            "queue_transitions": (
+                *receipt.queue_transitions,
+                QueueTransition(state=status.state, observed_at=observed),
+            ),
+        }
+        if status.lease is not None:
+            selection = receipt.decision.selection if receipt.decision else None
+            lease = status.lease
+            if (
+                selection is None
+                or lease.target != selection.target
+                or lease.attempt_id != receipt.attempt_id
+                or not lease.created_for_attempt
+            ):
+                raise ValueError("Late assignment ownership unverified")
+            changes.update(
+                target=lease.target,
+                assignment_id=lease.assignment_id,
+                device_refs=lease.device_refs,
+                owned=True,
+                assigned_at=observed,
+                ended_at=observed,
+                release_status="pending",
+            )
+        return self._replace_unresolved(receipt, changes)
 
 
 def record(ledger, receipt):

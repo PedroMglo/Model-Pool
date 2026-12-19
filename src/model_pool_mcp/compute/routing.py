@@ -7,11 +7,13 @@ from pydantic import AwareDatetime, Field, model_validator
 
 from .contracts import (
     Alternative,
+    Availability,
     Contract,
     Count,
     Implementation,
     NonNegative,
     OpaqueId,
+    QueueEvidence,
     RoutingDecision,
     Slug,
     Target,
@@ -32,13 +34,15 @@ class Account(Contract):
 class Observation(Contract):
     """Routing fields linked to an account-scoped PR #19 v1 observation."""
 
-    version: Literal["1.0.0"] = "1.0.0"
+    version: Literal["1.0.0", "1.1.0"] = "1.0.0"
     target: Target
     observed_at: AwareDatetime
     valid_until: AwareDatetime | None = None
     source: Literal["synthetic"] = "synthetic"
     eligibility: Literal["eligible", "ineligible", "unknown"]
-    availability: Literal["requestable", "allocated", "refused", "unknown"]
+    availability: Availability
+    queue: QueueEvidence | None = None
+    quota_scope_id: Slug | None = None
     host_memory_free_bytes: Count | None = None
     device_memory_free_bytes: Count | None = None
     device_memory_total_bytes: Count | None = None
@@ -67,8 +71,8 @@ class Observation(Contract):
         provider = (profile["provider_id"], profile["plan_id"])
         resource_id = observation["resource_id"]
         if (
-            profile["schema_version"] != "1.0.0"
-            or observation["schema_version"] != "1.0.0"
+            profile["schema_version"] not in ("1.0.0", "1.1.0")
+            or observation["schema_version"] not in ("1.0.0", "1.1.0")
             or provider != (observation["provider_id"], observation["plan_id"])
             or provider != (account.provider_id, account.plan_id)
         ):
@@ -81,11 +85,19 @@ class Observation(Contract):
         if len(resources) != 1:
             raise ValueError("Unknown or ambiguous resource")
         resource = resources[0]
-        price = observation["quota"]["current_price_per_hour"]
+        quota = observation["quota"]
+        price = quota["current_price_per_hour"]
+        queue = observation.get("queue")
+        quota_scope = quota.get("scope_id")
+        if quota_scope is not None and quota_scope != (
+            resource.get("quota_policy") or {}
+        ).get("scope_id"):
+            raise ValueError("Observation quota scope does not match resource policy")
         availability = observation["availability"]
         if availability == "unknown" and requestable:
             availability = "requestable"
         return cls(
+            version=observation["schema_version"],
             target=Target(
                 provider_id=provider[0],
                 plan_id=provider[1],
@@ -97,6 +109,10 @@ class Observation(Contract):
             valid_until=observation["valid_until"],
             eligibility=observation["eligibility"],
             availability=availability,
+            queue=QueueEvidence.model_validate({**queue, "request_ref": None})
+            if queue
+            else None,
+            quota_scope_id=quota_scope,
             host_memory_free_bytes=observation["host_memory_free_bytes"],
             device_memory_free_bytes=observation["device_memory_free_bytes"],
             device_memory_total_bytes=observation["device_memory_total_bytes"],
@@ -164,7 +180,7 @@ def _external_reasons(candidate, workload, policy, estimate):
         reasons.append("stale-observation")
     if observation.eligibility != "eligible":
         reasons.append("entitlement-" + observation.eligibility)
-    if observation.availability != "requestable":
+    if observation.availability not in ("requestable", "available"):
         reasons.append("availability-" + observation.availability)
     if observation.price_eur_per_hour != 0:
         reasons.append(
@@ -176,6 +192,11 @@ def _external_reasons(candidate, workload, policy, estimate):
         reasons.append("quota-unknown")
     elif observation.remaining_seconds == 0:
         reasons.append("quota-exhausted")
+    if observation.queue is not None and observation.queue.state in (
+        "queued",
+        "cancel_requested",
+    ):
+        reasons.append("outstanding-provider-queue")
     if (
         candidate.host_required_bytes is None
         or observation.host_memory_free_bytes is None
@@ -239,12 +260,25 @@ def decide(
                 reasons.append("deadline-unknown")
             elif estimate.p95_ms > policy.deadline_ms:
                 reasons.append("deadline-exceeded")
+        observation = candidate.observation
+        evidence = (
+            observation
+            if observation is not None and observation.target == candidate.target
+            else None
+        )
         alternatives.append(
             Alternative(
                 implementation=implementation,
                 target=candidate.target,
                 estimate=estimate,
                 reasons=tuple(reasons),
+                evidence_observed_at=evidence.observed_at if evidence else None,
+                availability=evidence.availability if evidence else None,
+                queue=evidence.queue if evidence else None,
+                quota_scope_id=evidence.quota_scope_id if evidence else None,
+                fixture_quota_remaining_seconds=evidence.remaining_seconds
+                if evidence
+                else None,
             )
         )
 

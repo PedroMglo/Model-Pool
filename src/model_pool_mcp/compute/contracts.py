@@ -81,11 +81,75 @@ class TimingEstimate(Contract):
         return self
 
 
+Availability = Literal[
+    "requestable",
+    "available",
+    "allocated",
+    "queued",
+    "unavailable",
+    "refused",
+    "cancel_pending",
+    "cancelled",
+    "unknown",
+]
+QueueState = Literal[
+    "queued",
+    "allocated",
+    "cancel_requested",
+    "cancelled",
+    "expired",
+    "refused",
+    "unknown",
+]
+
+
+class QueueEvidence(Contract):
+    """Sanitized projection of the PR #19 queue record."""
+
+    state: QueueState
+    request_ref: OpaqueId | None = None
+    entered_at: AwareDatetime | None = None
+    wait_elapsed_seconds: NonNegative | None = None
+    estimated_remaining_wait_seconds: NonNegative | None = None
+    estimated_wait_source: Literal["provider_reported", "empirical", "unknown"] = (
+        "unknown"
+    )
+    estimate_sample_count: Annotated[int, Field(gt=0)] | None = None
+    max_wait_seconds: Annotated[int, Field(gt=0)] | None = None
+    deadline_at: AwareDatetime | None = None
+
+    @model_validator(mode="after")
+    def check_estimate(self):
+        if (
+            self.estimated_wait_source == "unknown"
+            and self.estimated_remaining_wait_seconds is not None
+        ):
+            raise ValueError("An estimate needs evidence")
+        if (
+            self.estimated_wait_source == "empirical"
+            and self.estimate_sample_count is None
+        ):
+            raise ValueError("An empirical estimate needs a sample count")
+        if self.entered_at and self.deadline_at and self.deadline_at < self.entered_at:
+            raise ValueError("Queue deadline precedes entry")
+        return self
+
+
+class QueueTransition(Contract):
+    state: QueueState
+    observed_at: AwareDatetime
+
+
 class Alternative(Contract):
     implementation: Implementation
     target: Target
     reasons: tuple[Slug, ...] = ()
     estimate: TimingEstimate | None = None
+    evidence_observed_at: AwareDatetime | None = None
+    availability: Availability | None = None
+    queue: QueueEvidence | None = None
+    quota_scope_id: Slug | None = None
+    fixture_quota_remaining_seconds: Count | None = None
 
 
 class RoutingDecision(Contract):
@@ -112,9 +176,50 @@ class RoutingDecision(Contract):
         )
 
 
+class NotebookMeasurement(Contract):
+    fixture_id: Slug
+    engine_version: Slug
+    precision: Literal["fp32"]
+    confirmation_source: Literal["colab-notebook-ui"]
+    held_out_accuracy: Annotated[float, Field(ge=0, le=1, allow_inf_nan=False)]
+    training_samples: Annotated[int, Field(gt=0)]
+    held_out_samples: Annotated[int, Field(gt=0)]
+    setup_ms: NonNegative
+    computation_wall_ms: NonNegative
+    device_stream_elapsed_ms: NonNegative | None = None
+    peak_tensor_bytes: Count | None = None
+    free_device_bytes_before: Count | None = None
+    total_device_bytes: Count | None = None
+    # Reports must not sum observation bounds as exact allocated or active time.
+    allocation_request_to_assignment_observation_ms: NonNegative
+    observed_assignment_to_release_ms: NonNegative
+    allocation_request_to_release_observation_ms: NonNegative
+
+    @model_validator(mode="after")
+    def check_measurements(self):
+        if (
+            self.device_stream_elapsed_ms is not None
+            and self.device_stream_elapsed_ms > self.computation_wall_ms + 1
+        ):
+            raise ValueError(
+                "Measured stream time exceeds the synchronised computation wall time"
+            )
+        if self.total_device_bytes is not None and any(
+            size is not None and size > self.total_device_bytes
+            for size in (self.peak_tensor_bytes, self.free_device_bytes_before)
+        ):
+            raise ValueError("Observed device memory exceeds total")
+        if (
+            self.observed_assignment_to_release_ms
+            > self.allocation_request_to_release_observation_ms
+        ):
+            raise ValueError("Inconsistent observed allocation intervals")
+        return self
+
+
 class Receipt(Contract):
     schema_version: Literal["1.0.0"] = "1.0.0"
-    source: Literal["local-worker", "synthetic"]
+    source: Literal["local-worker", "synthetic", "provider-pilot"]
     request_id: OpaqueId
     job_id: OpaqueId
     attempt_id: OpaqueId
@@ -126,6 +231,9 @@ class Receipt(Contract):
     device_refs: Annotated[tuple[OpaqueId, ...], Field(max_length=16)] = ()
     owned: bool = False
     allocation_unknown: bool = False
+    allocation_requested_at: AwareDatetime | None = None
+    queue: QueueEvidence | None = None
+    queue_transitions: Annotated[tuple[QueueTransition, ...], Field(max_length=16)] = ()
     state: Literal[
         "planned", "allocating", "assigned", "running", "releasing", "final"
     ] = "planned"
@@ -145,6 +253,7 @@ class Receipt(Contract):
     error_code: Slug | None = None
     created_at: AwareDatetime
     assigned_at: AwareDatetime | None = None
+    execution_started_at: AwareDatetime | None = None
     ended_at: AwareDatetime | None = None
     release_requested_at: AwareDatetime | None = None
     released_at: AwareDatetime | None = None
@@ -158,9 +267,17 @@ class Receipt(Contract):
     active_device_seconds: NonNegative | None = None
     peak_worker_rss_kib: Count | None = None
 
+    notebook_measurement: NotebookMeasurement | None = None
+
     @model_validator(mode="after")
     def check_invariants(self):
-        stamps = [self.created_at, self.assigned_at, self.ended_at]
+        stamps = [
+            self.created_at,
+            self.allocation_requested_at,
+            self.assigned_at,
+            self.execution_started_at,
+            self.ended_at,
+        ]
         known = [stamp for stamp in stamps if stamp is not None]
         if known != sorted(known):
             raise ValueError("Unordered execution timestamps")
@@ -205,5 +322,39 @@ class Receipt(Contract):
         ):
             raise ValueError(
                 "Measured accelerator activity exceeds verified allocation"
+            )
+        if self.queue is not None and (
+            self.allocation_requested_at is None
+            or self.queue.request_ref is None
+            or self.queue.entered_at is None
+            or self.queue.entered_at < self.allocation_requested_at
+        ):
+            raise ValueError(
+                "A managed queue record needs an allocation request and entry time"
+            )
+        if self.queue_transitions and self.queue is None:
+            raise ValueError("Queue transitions need a managed queue record")
+        if self.queue_transitions and (
+            [item.observed_at for item in self.queue_transitions]
+            != sorted(item.observed_at for item in self.queue_transitions)
+            or self.queue_transitions[-1].state != self.queue.state
+        ):
+            raise ValueError(
+                "Queue transitions must be ordered and match the last state"
+            )
+        if (self.source == "provider-pilot") != (self.notebook_measurement is not None):
+            raise ValueError("Notebook measurement requires a provider pilot receipt")
+        if self.notebook_measurement is not None and (
+            self.target is None
+            or self.target.provider_id != "google-colab"
+            or self.target.plan_id != "free"
+            or self.target.resource_id != "nvidia-t4"
+            or self.release_status != "confirmed"
+            or not self.owned
+            or self.outcome != "completed"
+            or self.active_device_seconds is not None
+        ):
+            raise ValueError(
+                "The reviewed notebook receipt requires a completed, released Colab Free T4 pilot"
             )
         return self

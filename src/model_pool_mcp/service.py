@@ -113,8 +113,9 @@ def _run_worker(capability: str, req: Request, trace, *, diagnostics: bool = Fal
         stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True,env=env,start_new_session=True)
     try:
         selected = trace.receipt.decision.selection.target
+        stamp = trace.stamp()
         trace.update(state="running", target=selected, assignment_id=uuid4().hex,
-                     assigned_at=trace.stamp(), owned=True, release_status="pending")
+                     assigned_at=stamp, execution_started_at=stamp, owned=True, release_status="pending")
         stdout, stderr = response.communicate(json.dumps(job), timeout=timeout)
     except BaseException as exc:
         _release_worker(response, trace)
