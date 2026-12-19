@@ -419,6 +419,7 @@ class NotebookAccountingTest(TestCase):
             utcnow,
         )
         from model_pool_mcp.compute.ledger import Ledger
+        from model_pool_mcp.compute.phases import phases
         from model_pool_mcp.compute.reports import report
 
         start = utcnow() - timedelta(minutes=5)
@@ -492,6 +493,24 @@ class NotebookAccountingTest(TestCase):
                 323.26,
             )
             self.assertIsNone(data["account_quota"][0]["official_remaining_hours"])
+            self.assertIsNone(
+                data["receipt_phases"][receipt.attempt_id]["execution_call_ms"]
+            )
+
+        measured_call = receipt.model_copy(
+            update={
+                "created_at": start - timedelta(seconds=2),
+                "notebook_measurement": measurement.model_copy(
+                    update={"confirmation_source": "colab-remote-mcp"}
+                ),
+                "worker_pipeline_ms": 8000,
+            }
+        )
+        observed = phases(measured_call)
+        self.assertEqual(observed["preflight_observation_ms"], 2000)
+        self.assertEqual(observed["post_assignment_observation_ms"], 15400)
+        self.assertEqual(observed["execution_call_ms"], 28000)
+        self.assertEqual(observed["execution_unattributed_ms"], 20000)
 
 
 class HeadlessPlanTest(TestCase):

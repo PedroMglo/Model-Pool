@@ -64,6 +64,54 @@ and 2.157 s for sixteen. Peak worker RSS was 1,174 MiB across the three
 batches. These are local service timings for small inputs. They leave the
 accelerated adapter and its representation parity to a separate test.
 
+### Colab control path
+
+Five uncredentialed calls to the public Colab MCP catalogue returned HTTP
+200 in 0.807–0.934 s with a new connection per call. The median was 0.840 s.
+The DNS-to-TCP phase was 22–23 ms and TCP-to-TLS was 88–113 ms. The interval
+from TLS completion to the first response byte was 622–705 ms and includes
+provider work. Five calls after the first request with the same HTTP client
+took 173–205 ms, with a median of 175 ms. The control accessed only the
+public tool catalogue. It excludes runtime allocation or execution.
+[Colab MCP catalogue](https://developers.google.com/colab/api/reference/mcp#get_mcp_tool_specifications) · [curl timing definitions](https://curl.se/docs/manpage.html#-w)
+
+The three existing T4 receipts record 2.66–2.92 s before submitting the
+allocation, 3.76–4.14 s from the allocation request to observed assignment,
+and 0.53–0.78 s from assignment to execution submission. The execution call
+and result validation took 11.06–18.05 s, including 5.67–7.71 s measured in
+the fixture. The remaining 5.39–10.34 s can include kernel startup, imports,
+server handling, serialization and transport. The 2.5–4.6 ms fixture
+transfer was input staging to the device. Provider calls and unattributed
+time now appear separately in the CLI and dashboard. Neither the catalogue
+control nor the unattributed time establishes a network-only execution cost.
+
+### Local JAX tensor screen
+
+The optional `scripts.jax_tensor_study` probe requires JAX only in its
+qualification environment. It uses three fixed square FP32 matrix sizes,
+an explicit backend, seed 18 and the same XLA precision setting. It
+fingerprints the two inputs and validates 17 output cells against a host
+float64 reference. Compilation, synchronized iterations, input staging
+and output staging are separate. The GPU run reused the host CUDA 13.3
+installation with JAX 0.11.2, cuDNN and NCCL in a temporary environment.
+No project dependency or host configuration changed. [JAX benchmarking](https://docs.jax.dev/en/latest/benchmarking.html)
+
+| Matrix | CPU compile | RTX 4060 compile | CPU median compute | RTX 4060 median compute |
+| --- | ---: | ---: | ---: | ---: |
+| 512 × 512 | 87 ms | 4,522 ms | 0.95 ms | 0.14 ms |
+| 2048 × 2048 | 9 ms | 3,950 ms | 17.27 ms | 2.42 ms |
+| 4096 × 4096 | 9 ms | 5,465 ms | 189.06 ms | 18.75 ms |
+
+A separate cold process per backend ran `--size 4096 --iterations 64`.
+CPU wall time was 14.975 s and RTX 4060 wall time was 10.050 s, a 32.9%
+reduction including import, compile, staging, execution, validation and
+process exit. Input fingerprints matched and the sampled cells showed zero
+absolute error on both backends. The local GPU process exited and the NVIDIA
+compute process list returned empty. A single process per backend establishes
+screening evidence. The 64 iterations reuse device-resident inputs and do not
+count as independent end-to-end trials. This is a tensor probe. Colab TPU
+timings and CUDA parity for the E5 adapter remain unmeasured.
+
 ## Accounting and routing
 
 The read model exposes per-attempt phases, credit reservations and confirmed

@@ -393,13 +393,17 @@ def _receipt(row, view, phases):
         content += _properties(
             [
                 ("Queue ms", phases["queue_ms"]),
+                ("Attempt start → allocation request ms", phases["preflight_observation_ms"]),
                 (
                     "Allocation request → observed assignment ms",
                     phases["allocation_observation_ms"],
                 ),
+                ("Observed assignment → execution submission ms", phases["post_assignment_observation_ms"]),
                 ("Fixture preparation ms", phases["preparation_ms"]),
-                ("Fixture data transfer ms", phases["transfer_ms"]),
+                ("Fixture input staging ms", phases["transfer_ms"]),
                 ("Fixture computation ms", phases["computation_ms"]),
+                ("Execution call and result validation ms", phases["execution_call_ms"]),
+                ("Execution time outside the measured fixture ms", phases["execution_unattributed_ms"]),
                 ("Observed teardown ms", phases["release_observation_ms"]),
                 (
                     "Attempt start → confirmed release ms",
