@@ -1,13 +1,16 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:model-pool:compute-observation:1.0.0",
+  "$id": "urn:model-pool:compute-observation:1.1.0",
   "title": "Compute Resource Observation",
   "description": "Local runtime telemetry. Null means unknown; eligibility and allocation do not establish guaranteed quota.",
   "type": "object",
   "additionalProperties": false,
   "properties": {
     "schema_version": {
-      "const": "1.0.0"
+      "enum": [
+        "1.0.0",
+        "1.1.0"
+      ]
     },
     "provider_id": {
       "type": "string",
@@ -59,7 +62,12 @@
       "enum": [
         "allocated",
         "refused",
-        "unknown"
+        "unknown",
+        "available",
+        "queued",
+        "unavailable",
+        "cancel_pending",
+        "cancelled"
       ]
     },
     "assignment_id": {
@@ -234,6 +242,39 @@
               "type": "null"
             }
           ]
+        },
+        "scope_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9._-]*$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "limit_seconds": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "used_seconds": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
         }
       },
       "required": [
@@ -344,7 +385,8 @@
                 "refused",
                 "interrupted",
                 "failed",
-                "cancelled"
+                "cancelled",
+                "timed_out"
               ]
             },
             "failure_reason": {
@@ -522,6 +564,162 @@
           "type": "null"
         }
       ]
+    },
+    "queue": {
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "state": {
+              "enum": [
+                "queued",
+                "allocated",
+                "cancel_requested",
+                "cancelled",
+                "expired",
+                "refused",
+                "unknown"
+              ]
+            },
+            "request_ref": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "entered_at": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "wait_elapsed_seconds": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "estimated_remaining_wait_seconds": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "estimated_wait_source": {
+              "enum": [
+                "provider_reported",
+                "empirical",
+                "unknown"
+              ]
+            },
+            "estimate_sample_count": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "max_wait_seconds": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "deadline_at": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "state",
+            "request_ref",
+            "entered_at",
+            "wait_elapsed_seconds",
+            "estimated_remaining_wait_seconds",
+            "estimated_wait_source",
+            "estimate_sample_count",
+            "max_wait_seconds",
+            "deadline_at"
+          ],
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "estimated_wait_source": {
+                    "const": "unknown"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "estimated_remaining_wait_seconds": {
+                    "type": "null"
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "estimated_wait_source": {
+                    "const": "empirical"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "estimate_sample_count": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ]
     }
   },
   "required": [
@@ -543,5 +741,88 @@
     "quota",
     "execution",
     "benchmark"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "availability": {
+            "const": "queued"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "queue"
+        ],
+        "properties": {
+          "assignment_id": {
+            "type": "null"
+          },
+          "actual_hardware": {
+            "type": "null"
+          },
+          "actual_device_count": {
+            "type": "null"
+          },
+          "queue": {
+            "type": "object",
+            "properties": {
+              "state": {
+                "const": "queued"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "availability": {
+            "const": "cancel_pending"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "queue"
+        ],
+        "properties": {
+          "queue": {
+            "type": "object",
+            "properties": {
+              "state": {
+                "const": "cancel_requested"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "availability": {
+            "const": "cancelled"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "queue"
+        ],
+        "properties": {
+          "queue": {
+            "type": "object",
+            "properties": {
+              "state": {
+                "const": "cancelled"
+              }
+            }
+          }
+        }
+      }
+    }
   ]
 }

@@ -1,13 +1,16 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:model-pool:compute-provider:1.0.0",
+  "$id": "urn:model-pool:compute-provider:1.1.0",
   "title": "Compute Provider and Resource Declaration",
   "description": "Static declarative research catalogue. Never grants permission or reports live eligibility.",
   "type": "object",
   "additionalProperties": false,
   "properties": {
     "schema_version": {
-      "const": "1.0.0"
+      "enum": [
+        "1.0.0",
+        "1.1.0"
+      ]
     },
     "provider_id": {
       "type": "string",
@@ -51,7 +54,8 @@
               "mcp",
               "cli",
               "rest",
-              "local"
+              "local",
+              "web"
             ]
           },
           "reference": {
@@ -119,6 +123,23 @@
         },
         "release_owned_resources_only": {
           "type": "boolean"
+        },
+        "allowed_workload_domains": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "blocked_workload_domains": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
         }
       },
       "required": [
@@ -141,7 +162,8 @@
             "free_fixed_quota",
             "credits",
             "pay_as_you_go",
-            "local"
+            "local",
+            "free_resource_scoped_quota"
           ]
         },
         "currency": {
@@ -224,7 +246,8 @@
             "dynamic_unpublished",
             "fixed",
             "credit_balance",
-            "local"
+            "local",
+            "resource_scoped"
           ]
         },
         "quota_remaining_seconds": {
@@ -665,6 +688,72 @@
                 "type": "null"
               }
             ]
+          },
+          "quota_policy": {
+            "anyOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "scope_id": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9._-]*$"
+                  },
+                  "kind": {
+                    "enum": [
+                      "dynamic_published",
+                      "fixed",
+                      "dynamic_unpublished"
+                    ]
+                  },
+                  "period": {
+                    "enum": [
+                      "weekly",
+                      "daily",
+                      "monthly",
+                      "unknown"
+                    ]
+                  },
+                  "published_limit_seconds": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "metering_basis": {
+                    "enum": [
+                      "provider_reported_quota_seconds",
+                      "unknown"
+                    ]
+                  },
+                  "source_ids": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9._-]*$"
+                    },
+                    "minItems": 1,
+                    "uniqueItems": true
+                  }
+                },
+                "required": [
+                  "scope_id",
+                  "kind",
+                  "period",
+                  "published_limit_seconds",
+                  "metering_basis",
+                  "source_ids"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "required": [
@@ -772,6 +861,38 @@
         ]
       },
       "minItems": 1
+    },
+    "allocation_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "queue_possible": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "suggested_max_queue_wait_seconds": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "requires_confirmed_cancellation_before_fallback": {
+          "const": true
+        },
+        "automatic_dispatch_qualified": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "queue_possible",
+        "suggested_max_queue_wait_seconds",
+        "requires_confirmed_cancellation_before_fallback",
+        "automatic_dispatch_qualified"
+      ]
     }
   },
   "required": [
