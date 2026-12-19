@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import os
 import sys
 from pathlib import Path
 from resource import RUSAGE_SELF, getrusage
@@ -14,8 +15,10 @@ import bpy
 def main(argv):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--backend", choices=("cpu", "CUDA", "OPTIX"), default="cpu")
-    parser.add_argument("--samples", type=int, choices=(4, 16, 64), required=True)
-    parser.add_argument("--width", type=int, choices=(320, 640, 1280), default=320)
+    parser.add_argument("--samples", type=int, choices=(4, 16, 64, 128), required=True)
+    parser.add_argument(
+        "--width", type=int, choices=(320, 640, 1280, 2048, 2816), default=320
+    )
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args(argv)
     output = args.output.resolve()
@@ -79,6 +82,7 @@ def main(argv):
         "frame_seconds_through_png": elapsed,
         "samples_per_pixel_per_minute": args.samples * 60 / elapsed,
         "peak_process_rss_kib": getrusage(RUSAGE_SELF).ru_maxrss,
+        "cpu_affinity": sorted(os.sched_getaffinity(0)),
     }
     with output.with_suffix(".json").open("x") as file:
         json.dump(summary, file, indent=2)

@@ -488,6 +488,16 @@ def _portfolio_page(studies, study, params):
         content += '<nav aria-label="Strategies">' + "".join(
             link(name, study=identity, trace=trace, strategy=name) for name in strategies
         ) + "</nav>"
+        comparison = study["traces"][trace].get("automatic_against_best_scheduled_baseline", {})
+        if comparison.get("matched_task_ids"):
+            content += "<h3>Simulated comparison on matching tasks</h3>" + _table(
+                ("Strategy", "Matched tasks", "Elapsed ms", "p95 scheduled latency ms"),
+                [
+                    (label, comparison["matched_jobs"], comparison[f"{mode}_elapsed_ms"],
+                     comparison[f"{mode}_p95_scheduled_latency_ms"])
+                    for mode, label in (("automatic", "automatic"), ("baseline", comparison["baseline"]))
+                ],
+            )
         content += '<div class="pages">' + "".join(
             f'<a href="/portfolio-export?study={identity}&amp;format={kind}">{kind.upper()}</a>'
             for kind in ("json", "csv")
@@ -513,6 +523,27 @@ def _portfolio_page(studies, study, params):
             f'<text x="685" y="170" text-anchor="end" fill="#eef3f6">{horizon / 1000:g} s</text>'
             '<text x="28" y="38" text-anchor="end" fill="#eef3f6">100</text></svg></div>'
         )
+        if metrics.get("resource_usage_ms"):
+            phases = (
+                "queue", "setup", "transfer", "compute", "validation", "teardown",
+                "idle", "allocated",
+            )
+            content += "<h3>Simulated resource time</h3>" + _properties((
+                ("Cold starts", metrics.get("cold_starts")),
+                ("Deadline misses", metrics.get("deadline_misses")),
+                ("Estimated Modal µUSD per scheduled result", metrics.get("estimated_modal_microusd_per_scheduled_result")),
+            )) + _table(
+                ("Resource", "Queue s", "Setup s", "Transfer s", "Active compute s",
+                 "Validation s", "Teardown s", "Idle s", "Allocated s"),
+                [
+                    (name, *(usage.get(phase + "_ms", 0) / 1000 for phase in phases))
+                    for name, usage in metrics["resource_usage_ms"].items()
+                ],
+            )
+            if metrics.get("lease_decisions"):
+                content += _table(
+                    ("Simulated lease decision", "Count"), metrics["lease_decisions"].items(),
+                )
         rows = study["manifest"]
         family = params.get("family")
         resource = params.get("resource")
@@ -535,6 +566,7 @@ def _portfolio_page(studies, study, params):
                 ("Validation required", task["validation"]),
                 ("Scientific result", result.get("scientific_validation", "unavailable")),
                 ("Schedule status", result["status"]),
+                ("Lease policy decision", result.get("lease_reason")),
                 ("Measured result checksum", (study["calibrations"].get(task["family"]) or {}).get("sha256")),
             ))
             for title, field in (("Workload parameters", task["parameters"]),
@@ -554,6 +586,17 @@ def _portfolio_page(studies, study, params):
                     content += (
                         f'<img src="data:image/png;base64,{preview}" width="320" height="180" '
                         'alt="Measured CPU render of the Classroom scene">'
+                    )
+                if calibration.get("bands"):
+                    content += _table(
+                        ("CPU screen", "Width", "Height", "Samples", "Measured frame s", "Peak host RSS KiB"),
+                        [
+                            tuple(band[key] for key in (
+                                "band", "width", "height", "samples", "frame_seconds_through_png",
+                                "peak_process_rss_kib",
+                            ))
+                            for band in calibration["bands"]
+                        ],
                     )
                 parameters = output.get("parameters", {})
                 if parameters:

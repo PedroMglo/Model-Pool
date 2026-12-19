@@ -6,16 +6,26 @@ import hashlib
 import json
 from collections import Counter
 from dataclasses import asdict, dataclass
+from datetime import timedelta
 from pathlib import Path
 from random import Random
 from uuid import uuid4
 
 from model_pool_mcp.compute.capacity import percentile
+from model_pool_mcp.compute.contracts import (
+    Alternative,
+    Implementation,
+    Target,
+    TimingEstimate,
+    Workload,
+)
+from model_pool_mcp.compute.leases import LeaseJob, LeasePolicy, choose_reuse
 from model_pool_mcp.compute.ledger import Ledger
 from model_pool_mcp.compute.portfolio import export_portfolio_csv
 from scripts.lease_offline_study import predict, simultaneous_capacity
+from scripts.lease_replay import MS, ORIGIN
 
-VERSION = "scientific-portfolio-v1"
+VERSION = "scientific-portfolio-v2"
 SEED = 1818
 FAMILIES = ("monte-carlo", "tensor", "bayesian", "rendering")
 TRACES = ("regular", "sparse", "bursty", "sustained")
@@ -71,6 +81,7 @@ class Slot:
     lease_started: int | None = None
     fixture: tuple[str, str] | None = None
     idle_until: int | None = None
+    last_task: Arrival | None = None
 
     @property
     def external(self):
@@ -185,8 +196,37 @@ def calibration(store):
         "bayesian": read("posterior-radon.json"),
         "rendering": read("classroom-cpu-4.json"),
         "rendering-rtx": read("classroom-cuda-comparison.json"),
+        "rendering-m": read("classroom-cpu-1280-128.json"),
+        "rendering-l": read("classroom-L-cpu-2048-128.json"),
+        "rendering-xl": read("classroom-XL-cpu-2816-128.json"),
         "monte-carlo": read("mcx-cube60.json"),
     }
+
+
+def rendering_timing(task, reference, longer):
+    """Estimate using pixel-samples and a fixed setup term when two anchors agree."""
+
+    def pixel_samples(record):
+        return record["width"] * record["height"] * record["samples"]
+
+    reference_work = pixel_samples(reference)
+    work = pixel_samples(task.parameters)
+    runtime = reference["frame_seconds_through_png"] * 1000
+    predicted = runtime * work / reference_work
+    if longer and all(
+        reference.get(key) is not None and reference[key] == longer.get(key)
+        for key in ("scene_sha256", "camera", "frame", "seed", "backend", "blender")
+    ):
+        larger_work = pixel_samples(longer)
+        if larger_work > reference_work:
+            rate = (longer["frame_seconds_through_png"] * 1000 - runtime) / (
+                larger_work - reference_work
+            )
+            startup = runtime - rate * reference_work
+            if rate > 0 and startup >= 0:
+                # The renderer wall clock includes output. Model no separate startup here.
+                predicted = startup + work * rate
+    return predicted
 
 
 def phases(task, resource, known, trace, *, warm=False):
@@ -233,14 +273,12 @@ def phases(task, resource, known, trace, *, warm=False):
             / record["draws_per_chain"]
         )
     elif task.family == "rendering":
-        compute = (
-            record["frame_seconds_through_png"]
-            * 1000
-            * task.parameters["width"]
-            * task.parameters["height"]
-            / (320 * 180)
-            * task.parameters["samples"]
-            / 4
+        compute = rendering_timing(
+            task,
+            record,
+            (known.get("rendering-m") or {}).get("record")
+            if resource == "cpu"
+            else None,
         )
     else:
         compute = 1000 * task.parameters["photons"] / record["photons_per_second"]
@@ -260,6 +298,104 @@ def phases(task, resource, known, trace, *, warm=False):
     }, None
 
 
+def lease_decision(
+    lane, item, now, known, trace, remaining_credit, *, is_forecast=False
+):
+    """Apply the existing qualification lease contract to a simulated slot."""
+    cold, rejection = phases(item.task, lane.resource, known, trace)
+    if rejection or item.task.memory_mib > lane.free_mib:
+        return "ephemeral", rejection or "insufficient-per-device-headroom", None
+    warm, _ = phases(item.task, lane.resource, known, trace, warm=True)
+    if sum(warm.values()) > LEASE_LIMIT_MS:
+        return "ephemeral", "lease-deadline", None
+    provider = {
+        "colab-t4": "google-colab",
+        "colab-tpu": "google-colab",
+        "kaggle-t4": "kaggle",
+        "kaggle-tpu": "kaggle",
+        "modal-t4": "modal",
+    }.get(lane.resource, "local")
+    target = Target(
+        provider_id=provider,
+        plan_id="starter"
+        if provider == "modal"
+        else "free"
+        if lane.external
+        else "host",
+        resource_id=lane.resource,
+        account_ref=hashlib.sha256(provider.encode()).hexdigest()[:32]
+        if lane.external
+        else None,
+        device_kind="cpu"
+        if lane.resource == "cpu"
+        else "tpu"
+        if lane.resource.endswith("tpu")
+        else "gpu",
+    )
+    clock = ORIGIN + now * MS
+    implementation = Implementation(
+        implementation_id=item.task.fixture,
+        revision=item.task.revision,
+        capability=item.task.family,
+        engine="fixture",
+        device_kind=target.device_kind,
+    )
+    duration = sum(cold.values()) - cold["cleanup"]
+    job = LeaseJob(
+        job_id=hashlib.sha256(item.task.id.encode()).hexdigest()[:32],
+        workload=Workload(
+            capability=item.task.family,
+            workload_class=item.task.fixture,
+            size=1,
+            unit="items",
+            visibility="synthetic",
+        ),
+        option=Alternative(
+            implementation=implementation,
+            target=target,
+            estimate=TimingEstimate(
+                source="synthetic",
+                p50_ms=duration,
+                p95_ms=duration,
+                samples=1,
+                observed_from=clock,
+                observed_until=clock,
+            ),
+            availability="allocated" if not lane.external else "available",
+            evidence_observed_at=clock,
+            fixture_quota_remaining_seconds=60 if lane.external else None,
+        ),
+        ready_at=ORIGIN + item.at_ms * MS,
+        deadline=ORIGIN + item.deadline * MS,
+        warm_ms=sum(warm.values()) - warm["cleanup"],
+    )
+    rate = RATE_MICROUSD_S if provider == "modal" else 0
+    elapsed_credit = ((now - lane.lease_started) * rate + 999) // 1000
+    policy = LeasePolicy(
+        target=target,
+        implementation=implementation,
+        observed_at=clock,
+        valid_until=clock + timedelta(minutes=1),
+        max_lease_ms=LEASE_LIMIT_MS,
+        cleanup_ms=warm["cleanup"],
+        batch=True,
+        max_idle_ms=5_000 if provider == "modal" else 0,
+        remaining_covered_microusd=max(0, remaining_credit - elapsed_credit),
+        max_microusd_per_second=rate,
+    )
+    decision = choose_reuse(
+        policy,
+        assigned_at=ORIGIN + lane.lease_started * MS,
+        completed_at=ORIGIN + lane.completed_at * MS,
+        now=clock,
+        jobs=() if is_forecast else (job,),
+        warm_candidate=job if is_forecast else None,
+        after_idle=not is_forecast and now > lane.completed_at,
+    )
+    until = (decision.idle_until - ORIGIN) // MS if decision.idle_until else None
+    return decision.mode, decision.reason, until
+
+
 def evaluate(workload, strategy, trace, known, rtx_free_mib, host_mib):
     events = list(arrivals(workload, trace))
     slots = {
@@ -274,6 +410,8 @@ def evaluate(workload, strategy, trace, known, rtx_free_mib, host_mib):
     automatic = strategy == "automatic"
     now = cost = allocations = cold_starts = allocated = idle = 0
     waiting, history, results, intervals = [], [], {}, []
+    usage = {resource: Counter() for resource in slots}
+    reuse_decisions = Counter()
     no_option = {}
     fixed = {
         "tensor": "rtx",
@@ -289,12 +427,16 @@ def evaluate(workload, strategy, trace, known, rtx_free_mib, host_mib):
         nonlocal allocated, cost
         end = slot.completed_at + (1300 if slot.external else 40)
         intervals.append((slot.resource, slot.lease_started, end))
+        usage[slot.resource]["allocated_ms"] += end - slot.lease_started
+        usage[slot.resource]["teardown_ms"] += end - slot.completed_at
         if slot.external:
             allocated += end - slot.lease_started
         if slot.resource == "modal-t4":
             cost += ((end - slot.lease_started) * RATE_MICROUSD_S + 999) // 1000
         slot.free_at = end
-        slot.lease_started = slot.completed_at = slot.idle_until = slot.fixture = None
+        slot.lease_started = slot.completed_at = slot.idle_until = slot.fixture = (
+            slot.last_task
+        ) = None
 
     while now <= HORIZON_MS:
         while events and events[0].at_ms <= now:
@@ -352,6 +494,17 @@ def evaluate(workload, strategy, trace, known, rtx_free_mib, host_mib):
                         and now < lane.idle_until
                     )
                 )
+                reuse_reason = None
+                if warm:
+                    mode, reuse_reason, _ = lease_decision(
+                        lane,
+                        item,
+                        now,
+                        known,
+                        trace,
+                        MODAL_LIMIT_MICROUSD - cost,
+                    )
+                    warm = mode == "batch"
                 timing, reason = phases(task, name, known, trace, warm=warm)
                 if (
                     reason is None
@@ -380,7 +533,7 @@ def evaluate(workload, strategy, trace, known, rtx_free_mib, host_mib):
                         or lane.free_at > now
                         or (lane.lease_started is not None and not warm)
                     ):
-                        reason = "slot-occupied"
+                        reason = reuse_reason or "slot-occupied"
                     elif (
                         name == "modal-t4"
                         and not warm
@@ -390,14 +543,21 @@ def evaluate(workload, strategy, trace, known, rtx_free_mib, host_mib):
                         reason = "credit-ceiling"
                     else:
                         candidates.append(
-                            (result_time, lane.external, name, timing, warm)
+                            (
+                                result_time,
+                                lane.external,
+                                name,
+                                timing,
+                                warm,
+                                reuse_reason,
+                            )
                         )
                 if reason:
                     reasons[name] = reason
             if not candidates:
                 no_option[task.id] = reasons
                 continue
-            result_time, external, name, timing, warm = min(
+            result_time, external, name, timing, warm, reuse_reason = min(
                 candidates, key=lambda row: row[:3]
             )
             best_local = min(
@@ -412,13 +572,14 @@ def evaluate(workload, strategy, trace, known, rtx_free_mib, host_mib):
                 and (result_time - now > 0.8 * (best_local[0] - now))
             ):
                 reasons[name] = "local-preference-below-gain-threshold"
-                result_time, external, name, timing, warm = best_local
+                result_time, external, name, timing, warm, reuse_reason = best_local
             lane = slots[name]
             if (
                 item.cancel_at_ms is not None
                 and item.cancel_at_ms < now + timing["queue"]
             ):
                 lane.free_at = item.cancel_at_ms
+                usage[name]["queue_ms"] += item.cancel_at_ms - now
                 used.add(name)
                 waiting.remove(item)
                 finish(
@@ -430,18 +591,27 @@ def evaluate(workload, strategy, trace, known, rtx_free_mib, host_mib):
                 continue
             if warm:
                 idle += now - lane.completed_at
+                usage[name]["idle_ms"] += now - lane.completed_at
+                reuse_decisions[reuse_reason] += 1
             else:
                 lane.lease_started = now + timing["queue"]
                 if external:
                     allocations += 1
                 cold_starts += 1
+                usage[name]["cold_starts"] += 1
             completed = not (
                 item.cancel_at_ms is not None and item.cancel_at_ms <= result_time
             )
             lane.completed_at = result_time if completed else item.cancel_at_ms
             lane.free_at = lane.completed_at
             lane.fixture = (task.fixture, task.revision) if completed else None
+            lane.last_task = item if completed else None
             lane.idle_until = None
+            elapsed = lane.completed_at - now
+            for phase in ("queue", "setup", "transfer", "compute", "validation"):
+                spent = min(timing[phase], max(0, elapsed))
+                usage[name][phase + "_ms"] += spent
+                elapsed -= spent
             used.add(name)
             waiting.remove(item)
             finish(
@@ -452,6 +622,7 @@ def evaluate(workload, strategy, trace, known, rtx_free_mib, host_mib):
                 result_ms=lane.completed_at,
                 phases_ms=timing,
                 reused=warm,
+                lease_reason=reuse_reason if warm else None,
                 reasons=reasons,
                 scientific_validation="unobserved",
                 evidence_source="simulated-schedule",
@@ -464,6 +635,7 @@ def evaluate(workload, strategy, trace, known, rtx_free_mib, host_mib):
                 and lane.resource == "modal-t4"
                 and lane.fixture
                 and lane.idle_until is None
+                and now < HORIZON_MS
             ):
                 observed = tuple(
                     item
@@ -471,15 +643,24 @@ def evaluate(workload, strategy, trace, known, rtx_free_mib, host_mib):
                     if (item.task.fixture, item.task.revision) == lane.fixture
                 )
                 forecast, _ = predict((), observed, now, True)
-                if (
-                    forecast is not None
-                    and forecast < lane.lease_started + LEASE_LIMIT_MS - 1300
-                ):
-                    lane.idle_until = forecast
+                if forecast is not None:
+                    mode, reason, until = lease_decision(
+                        lane,
+                        Arrival(lane.last_task.task, forecast, None),
+                        now,
+                        known,
+                        trace,
+                        MODAL_LIMIT_MICROUSD - cost,
+                        is_forecast=True,
+                    )
+                    reuse_decisions[reason] += 1
+                    if mode == "adaptive-warm":
+                        lane.idle_until = min(until, HORIZON_MS)
             if lane.idle_until is not None and now < lane.idle_until:
                 continue
             if lane.idle_until is not None:
                 idle += now - lane.completed_at
+                usage[lane.resource]["idle_ms"] += now - lane.completed_at
                 lane.completed_at = now
             release(lane)
         if (
@@ -528,6 +709,10 @@ def evaluate(workload, strategy, trace, known, rtx_free_mib, host_mib):
         "outcomes": dict(Counter(row["status"] for row in results.values())),
         "tasks": results,
         "outcomes_by_family": by_family,
+        "deadline_misses": sum(row["status"] == "deferred" for row in results.values()),
+        "scheduled_compute_ms": sum(row["compute_ms"] for row in usage.values()),
+        "resource_usage_ms": {name: dict(row) for name, row in usage.items()},
+        "lease_decisions": dict(reuse_decisions),
         "full_makespan_ms": None,
         "scientifically_validated": 0,
         "valid_tasks_per_hour": None,
@@ -538,6 +723,13 @@ def evaluate(workload, strategy, trace, known, rtx_free_mib, host_mib):
         "allocated_remote_ms": allocated,
         "idle_remote_ms": idle,
         "estimated_modal_microusd": cost,
+        "estimated_modal_microusd_per_scheduled_result": cost / modal_completions
+        if (
+            modal_completions := sum(
+                row["resource"] == "modal-t4" for row in completion
+            )
+        )
+        else None,
         "simulated_last_release_ms": observed_release,
         "observed_verified_release_ms": None,
         "p50_scheduled_latency_ms": percentile(durations, 0.50) if durations else None,
@@ -551,6 +743,11 @@ def evaluate(workload, strategy, trace, known, rtx_free_mib, host_mib):
                 if resource in REMOTE
             ),
             "modal_uncovered_microusd": max(0, cost - MODAL_LIMIT_MICROUSD),
+            "prohibited_idle_ms": sum(
+                row["idle_ms"]
+                for name, row in usage.items()
+                if name.startswith(("colab-", "kaggle-"))
+            ),
         },
     }
 
@@ -588,8 +785,8 @@ def run(store, rtx_free_mib, host_mib):
         )
         baseline = strategies[baseline_name]["tasks"]
         automatic = strategies["automatic"]["tasks"]
-        pairs = [
-            (baseline[task.id], automatic[task.id])
+        matched_ids = [
+            task.id
             for task in tasks
             if baseline[task.id]["status"]
             == automatic[task.id]["status"]
@@ -597,18 +794,21 @@ def run(store, rtx_free_mib, host_mib):
         ]
         paired = {
             "baseline": baseline_name,
-            "matched_jobs": len(pairs),
-            "baseline_elapsed_ms": max(
-                (left["result_ms"] for left, _ in pairs), default=None
-            ),
-            "automatic_elapsed_ms": max(
-                (right["result_ms"] for _, right in pairs), default=None
-            ),
+            "matched_jobs": len(matched_ids),
+            "matched_task_ids": matched_ids,
         }
-        if pairs:
-            origin = min(left["arrival_ms"] for left, _ in pairs)
-            paired["baseline_elapsed_ms"] -= origin
-            paired["automatic_elapsed_ms"] -= origin
+        for mode, outcomes in (("baseline", baseline), ("automatic", automatic)):
+            matched = [outcomes[key] for key in matched_ids]
+            latencies = [row["result_ms"] - row["arrival_ms"] for row in matched]
+            paired[f"{mode}_elapsed_ms"] = (
+                max(row["result_ms"] for row in matched)
+                - min(row["arrival_ms"] for row in matched)
+                if matched
+                else None
+            )
+            paired[f"{mode}_p95_scheduled_latency_ms"] = (
+                percentile(latencies, 0.95) if len(latencies) >= 20 else None
+            )
         traces[trace] = {
             "common_completed_task_ids": sorted(common),
             "strategies": strategies,
@@ -669,6 +869,26 @@ def run(store, rtx_free_mib, host_mib):
             "image_sha256"
         ):
             render["preview_png"] = base64.b64encode(image).decode("ascii")
+    if render:
+        render["bands"] = [
+            {
+                "band": band.upper(),
+                "artifact": known[f"rendering-{band}"]["artifact"],
+                "sha256": known[f"rendering-{band}"]["sha256"],
+                **{
+                    field: known[f"rendering-{band}"]["record"][field]
+                    for field in (
+                        "width",
+                        "height",
+                        "samples",
+                        "frame_seconds_through_png",
+                        "peak_process_rss_kib",
+                    )
+                },
+            }
+            for band in ("m", "l", "xl")
+            if known[f"rendering-{band}"]
+        ]
     return {
         "version": VERSION,
         "seed": SEED,
