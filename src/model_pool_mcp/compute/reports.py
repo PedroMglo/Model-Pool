@@ -125,7 +125,7 @@ def _measure(rows, start, end):
         for row in assigned
         if row.outcome == "completed"
         and row.elapsed_ms is not None
-        and row.notebook_measurement is None
+        and row.source != "provider-pilot"
     ]
     outcomes = Counter(row.outcome or "pending" for row in counted)
     elapsed, accelerator = [], defaultdict(list)
@@ -137,9 +137,9 @@ def _measure(rows, start, end):
         interval = max(start, row.assigned_at), min(end, stop)
         if interval[0] >= interval[1]:
             continue
-        if row.notebook_measurement is None:
+        if row.source != "provider-pilot":
             elapsed.append(interval)
-        if row.target.device_kind != "cpu" and row.notebook_measurement is None:
+        if row.target.device_kind != "cpu" and row.source != "provider-pilot":
             for device in row.device_refs:
                 accelerator[device].append(interval)
         if (

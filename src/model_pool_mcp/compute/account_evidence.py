@@ -1,6 +1,6 @@
 """Private, read-only provider evidence scoped to an operator account alias."""
 
-from datetime import timedelta
+from datetime import date, timedelta
 from typing import Annotated, Literal
 
 from pydantic import AwareDatetime, Field, model_validator
@@ -8,6 +8,7 @@ from pydantic import AwareDatetime, Field, model_validator
 from .contracts import Contract, OpaqueId, Slug
 
 QuotaSeconds = Annotated[int, Field(ge=0, strict=True)]
+UsdCents = Annotated[int, Field(ge=0, strict=True)]
 
 
 class QuotaScope(Contract):
@@ -47,8 +48,27 @@ class RuntimeEligibility(Contract):
         return self
 
 
+class ModalStarterBilling(Contract):
+    plan: Literal["starter"]
+    currency: Literal["USD"]
+    cycle_start: date
+    cycle_end_inclusive: date
+    displayed_credits_cents: UsdCents
+    usage_cents: UsdCents
+    usage_limit_cents: UsdCents
+    net_spend_limit_cents: UsdCents
+
+    @model_validator(mode="after")
+    def check_cycle(self):
+        if self.cycle_start > self.cycle_end_inclusive:
+            raise ValueError("Invalid billing cycle")
+        return self
+
+
 class AccountObservation(Contract):
-    tool: Literal["get_accelerator_quota", "get_subscription", "list_runtime_specs"]
+    tool: Literal[
+        "get_accelerator_quota", "get_subscription", "list_runtime_specs", "usage-and-billing"
+    ]
     observed_at: AwareDatetime
     status: Literal["observed", "unresolved", "failed", "tool-missing"]
     stage: Slug | None = None
@@ -60,6 +80,7 @@ class AccountObservation(Contract):
     facts: (
         dict[Literal["gpu-weekly", "tpu-weekly"], QuotaScope]
         | RuntimeEligibility
+        | ModalStarterBilling
         | Literal["free", "pro", "pro-plus"]
         | None
     ) = None
@@ -70,6 +91,7 @@ class AccountObservation(Contract):
             "get_accelerator_quota": dict,
             "get_subscription": str,
             "list_runtime_specs": RuntimeEligibility,
+            "usage-and-billing": ModalStarterBilling,
         }
         if self.status == "observed":
             if not isinstance(self.facts, fact_types[self.tool]) or self.facts == {}:
@@ -81,9 +103,9 @@ class AccountObservation(Contract):
 
 class AccountEvidence(Contract):
     schema_version: Literal["1.0.0"] = "1.0.0"
-    provider_id: Literal["kaggle", "google-colab"]
-    source: Literal["official_mcp"] = "official_mcp"
-    access: Literal["operator-oauth", "operator-existing-token"]
+    provider_id: Literal["kaggle", "google-colab", "modal"]
+    source: Literal["official_mcp", "official-workspace-ui"] = "official_mcp"
+    access: Literal["operator-oauth", "operator-existing-token", "operator-supervised-ui"]
     account_ref: OpaqueId
     observations: Annotated[
         tuple[AccountObservation, ...], Field(min_length=1, max_length=2)
@@ -91,16 +113,21 @@ class AccountEvidence(Contract):
 
     @model_validator(mode="after")
     def check_scope(self):
-        expected = (
-            {"get_accelerator_quota"}
-            if self.provider_id == "kaggle"
-            else {"get_subscription", "list_runtime_specs"}
-        )
+        expected = {
+            "kaggle": {"get_accelerator_quota"},
+            "google-colab": {"get_subscription", "list_runtime_specs"},
+            "modal": {"usage-and-billing"},
+        }[self.provider_id]
         tools = tuple(observation.tool for observation in self.observations)
         if set(tools) != expected or len(tools) != len(expected):
             raise ValueError("Observation does not match the provider account scope")
         if self.access == "operator-oauth" and self.provider_id != "kaggle":
             raise ValueError("The interactive OAuth check is specific to Kaggle")
+        modal = self.provider_id == "modal"
+        if modal != (self.source == "official-workspace-ui") or modal != (
+            self.access == "operator-supervised-ui"
+        ):
+            raise ValueError("Modal workspace billing evidence requires supervised UI provenance")
         return self
 
     @property

@@ -67,7 +67,7 @@ class Simulator(Protocol):
 
 
 @contextmanager
-def _simulation_slot(ledger):
+def external_slot(ledger):
     ledger.directory.mkdir(mode=0o700, exist_ok=True)
     fd = os.open(
         ledger.directory / "simulation.lock",
@@ -96,13 +96,13 @@ def _release(backend, lease):
     return "unknown"
 
 
-class _DurableAttempt(Attempt):
+class DurableAttempt(Attempt):
     def update(self, **changes):
         self.receipt = self.receipt.model_copy(
             update={"sequence": self.receipt.sequence + 1, **changes}
         )
         if not self.ledger.save(self.receipt):
-            raise RuntimeError("Simulated attempt receipt was superseded")
+            raise RuntimeError("External attempt receipt was superseded")
 
 
 def _verify_owned(obj, target, attempt_id):
@@ -222,10 +222,10 @@ def exercise(
             "An admitted synthetic external workload and bounded timeouts are required"
         )
 
-    with _simulation_slot(ledger):
+    with external_slot(ledger):
         if ledger.pending_synthetic(option.target):
             raise RuntimeError("Outstanding release requires reconciliation")
-        attempt = _DurableAttempt(ledger, uuid4().hex, 0, workload, source="synthetic")
+        attempt = DurableAttempt(ledger, uuid4().hex, 0, workload, source="synthetic")
         start = monotonic()
         deadline = start + overall_timeout
         queue_deadline = min(deadline, start + queue_timeout)
@@ -355,7 +355,7 @@ def exercise(
 
 def reconcile(ledger, target, backend: Simulator):
     """Retry cleanup from stored synthetic ownership. Never enumerate provider sessions."""
-    with _simulation_slot(ledger):
+    with external_slot(ledger):
         resolved = []
         for receipt in ledger.pending_synthetic(target):
             if not receipt.owned:

@@ -180,7 +180,7 @@ class NotebookMeasurement(Contract):
     fixture_id: Slug
     engine_version: Slug
     precision: Literal["fp32"]
-    confirmation_source: Literal["colab-notebook-ui"]
+    confirmation_source: Literal["colab-notebook-ui", "colab-remote-mcp"]
     held_out_accuracy: Annotated[float, Field(ge=0, le=1, allow_inf_nan=False)]
     training_samples: Annotated[int, Field(gt=0)]
     held_out_samples: Annotated[int, Field(gt=0)]
@@ -192,8 +192,8 @@ class NotebookMeasurement(Contract):
     total_device_bytes: Count | None = None
     # Reports must not sum observation bounds as exact allocated or active time.
     allocation_request_to_assignment_observation_ms: NonNegative
-    observed_assignment_to_release_ms: NonNegative
-    allocation_request_to_release_observation_ms: NonNegative
+    observed_assignment_to_release_ms: NonNegative | None = None
+    allocation_request_to_release_observation_ms: NonNegative | None = None
 
     @model_validator(mode="after")
     def check_measurements(self):
@@ -209,9 +209,10 @@ class NotebookMeasurement(Contract):
             for size in (self.peak_tensor_bytes, self.free_device_bytes_before)
         ):
             raise ValueError("Observed device memory exceeds total")
-        if (
-            self.observed_assignment_to_release_ms
-            > self.allocation_request_to_release_observation_ms
+        assigned_to_release = self.observed_assignment_to_release_ms
+        request_to_release = self.allocation_request_to_release_observation_ms
+        if (assigned_to_release is None) != (request_to_release is None) or (
+            assigned_to_release is not None and assigned_to_release > request_to_release
         ):
             raise ValueError("Inconsistent observed allocation intervals")
         return self
@@ -342,19 +343,26 @@ class Receipt(Contract):
             raise ValueError(
                 "Queue transitions must be ordered and match the last state"
             )
-        if (self.source == "provider-pilot") != (self.notebook_measurement is not None):
+        if self.notebook_measurement is not None and self.source != "provider-pilot":
             raise ValueError("Notebook measurement requires a provider pilot receipt")
+        if (
+            self.source == "provider-pilot"
+            and self.outcome == "completed"
+            and self.notebook_measurement is None
+        ):
+            raise ValueError("A successful provider pilot requires its measurement")
         if self.notebook_measurement is not None and (
             self.target is None
             or self.target.provider_id != "google-colab"
             or self.target.plan_id != "free"
             or self.target.resource_id != "nvidia-t4"
-            or self.release_status != "confirmed"
             or not self.owned
             or self.outcome != "completed"
             or self.active_device_seconds is not None
+            or (self.release_status == "confirmed")
+            != (self.notebook_measurement.observed_assignment_to_release_ms is not None)
         ):
             raise ValueError(
-                "The reviewed notebook receipt requires a completed, released Colab Free T4 pilot"
+                "The notebook measurement requires a completed Colab Free T4 pilot with consistent release evidence"
             )
         return self

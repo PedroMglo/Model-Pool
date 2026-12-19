@@ -67,14 +67,18 @@ class OwnedColabT4(Contract):
 
     plan: ColabT4Plan
 
+    @property
+    def session_id(self):
+        return "model-pool-" + self.plan.request_id.hex
+
     def create_session_arguments(self):
         return {
-            "runtime": self.plan.runtime_name,
-            "sessionId": self.plan.request_id.hex,
+            "parent": self.plan.runtime_name,
+            "sessionId": self.session_id,
         }
 
     def execution_identity(self, session_result):
-        session = f"{self.plan.runtime_name}/sessions/{self.plan.request_id.hex}"
+        session = f"{self.plan.runtime_name}/sessions/{self.session_id}"
         if session_result.get("name") != session:
             raise ValueError("The kernel session does not match the owned runtime")
         return {"session": session, "executionId": str(self.plan.execution_id)}

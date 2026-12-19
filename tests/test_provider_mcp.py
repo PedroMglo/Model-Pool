@@ -305,6 +305,43 @@ class BridgeTest(IsolatedAsyncioTestCase):
 
 
 class AccountEvidenceTest(TestCase):
+    def test_modal_workspace_amounts_remain_separate_from_hardware_quota(self):
+        from datetime import timedelta
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+
+        from model_pool_mcp.compute.account_evidence import AccountEvidence
+        from model_pool_mcp.compute.contracts import utcnow
+        from model_pool_mcp.compute.dashboard import render
+        from model_pool_mcp.compute.ledger import Ledger
+        from model_pool_mcp.compute.reports import report
+
+        now = utcnow()
+        evidence = AccountEvidence(
+            provider_id="modal",
+            source="official-workspace-ui",
+            access="operator-supervised-ui",
+            account_ref="a" * 32,
+            observations=[{
+                "tool": "usage-and-billing", "observed_at": now, "status": "observed",
+                "facts": {
+                    "plan": "starter", "currency": "USD",
+                    "cycle_start": "2026-12-01", "cycle_end_inclusive": "2026-12-31",
+                    "displayed_credits_cents": 3000, "usage_cents": 0,
+                    "usage_limit_cents": 3000, "net_spend_limit_cents": 0,
+                },
+            }],
+        )
+        with TemporaryDirectory() as directory:
+            ledger = Ledger(Path(directory))
+            self.assertTrue(ledger.record_account_evidence(evidence))
+            data = report(ledger, {"provider": "modal"})
+            self.assertEqual(data["account_quota"], [])
+            self.assertIn("30.00", render(data, "capacity", {"provider": "modal"}))
+            observations, quotas = evidence.report(now + timedelta(minutes=15))
+            self.assertIsNone(observations[0]["facts"])
+            self.assertEqual(quotas, [])
+
     def test_quota_snapshots_are_private_fresh_and_never_derive_availability(self):
         from datetime import timedelta
         from pathlib import Path
@@ -481,7 +518,7 @@ class HeadlessPlanTest(TestCase):
         self.assertEqual(
             owned.delete_arguments(), {"name": plan.runtime_name, "allowMissing": True}
         )
-        expected_session = f"{plan.runtime_name}/sessions/{plan.request_id.hex}"
+        expected_session = f"{plan.runtime_name}/sessions/model-pool-{plan.request_id.hex}"
         self.assertEqual(
             owned.execution_identity({"name": expected_session})["session"],
             expected_session,

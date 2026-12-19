@@ -213,6 +213,18 @@ class Ledger:
             ).fetchall()
         return [Receipt.model_validate_json(row[0]) for row in rows]
 
+    def has_unresolved_provider_pilot(self):
+        if not self.path.exists():
+            return False
+        with self._open() as db:
+            return db.execute(
+                """SELECT 1 FROM receipt WHERE json_extract(body, '$.source') = 'provider-pilot'
+                   AND (json_extract(body, '$.release_status') IN ('pending', 'failed', 'unknown')
+                        OR json_extract(body, '$.allocation_unknown') = 1
+                        OR json_extract(body, '$.state') = 'allocating')
+                   LIMIT 1"""
+            ).fetchone() is not None
+
     def _replace_unresolved(self, receipt, changes):
         updated = Receipt.model_validate_json(
             receipt.model_copy(

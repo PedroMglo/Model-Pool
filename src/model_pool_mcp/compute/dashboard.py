@@ -252,6 +252,26 @@ def _capacity(data):
             ],
             "No account quota evidence. Colab Free remaining hours are unknown.",
         )
+        + "<h2>Workspace billing observations</h2>"
+        + _table(
+            ("Provider", "Account", "Plan", "Displayed credits USD", "Usage USD",
+             "Usage limit USD", "Net spend limit USD", "Cycle ends"),
+            [
+                (
+                    check["provider"], check["account"], facts["plan"],
+                    f'{facts["displayed_credits_cents"] / 100:.2f}',
+                    f'{facts["usage_cents"] / 100:.2f}',
+                    f'{facts["usage_limit_cents"] / 100:.2f}',
+                    f'{facts["net_spend_limit_cents"] / 100:.2f}',
+                    facts["cycle_end_inclusive"],
+                )
+                for check in data["account_checks"]
+                for observation in check["observations"]
+                if observation["tool"] == "usage-and-billing"
+                if (facts := observation["facts"]) is not None
+            ],
+            "No fresh workspace billing observations.",
+        )
     )
 
 
