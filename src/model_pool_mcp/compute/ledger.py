@@ -1,5 +1,6 @@
 """One private, versioned store for execution decisions and lifecycle receipts."""
 
+import json
 import logging
 import os
 import sqlite3
@@ -38,16 +39,19 @@ class Ledger:
         self.directory = base.absolute() / ".compute"
         self.path = self.directory / "receipts-v1.sqlite3"
 
+    def _check_storage(self):
+        for path in (self.directory, self.path):
+            if path.is_symlink() or (
+                path.exists()
+                and (path.stat().st_uid != os.getuid() or path.stat().st_mode & 0o077)
+            ):
+                raise OSError("Unsafe compute receipt storage")
+
     @contextmanager
     def _open(self, *, write=False):
         if write:
             self.directory.mkdir(mode=0o700, exist_ok=True)
-        for path, mode in ((self.directory, 0o077), (self.path, 0o077)):
-            if path.is_symlink() or (
-                path.exists()
-                and (path.stat().st_uid != os.getuid() or path.stat().st_mode & mode)
-            ):
-                raise OSError("Unsafe compute receipt storage")
+        self._check_storage()
         if write:
             fd = os.open(self.path, os.O_CREAT | os.O_WRONLY | os.O_NOFOLLOW, 0o600)
             os.close(fd)
@@ -78,27 +82,68 @@ class Ledger:
                 )
             yield connection
 
-    def save(self, receipt: Receipt) -> bool:
-        # Validate a full snapshot on every state transition, including model_copy updates.
+    def save(
+        self, receipt: Receipt, *, recovery=None, guard=None, previous=None
+    ) -> bool:
+        # Private handles and the corresponding public sequence commit together.
         receipt = Receipt.model_validate_json(receipt.model_dump_json())
         closed = max(
             filter(None, (receipt.ended_at, receipt.released_at)), default=None
         )
         with self._open(write=True) as db:
-            cursor = db.execute(
-                """INSERT INTO receipt(id, incurred, closed, sequence, body) VALUES (?, ?, ?, ?, ?)
-                   ON CONFLICT(id) DO UPDATE SET closed=excluded.closed, sequence=excluded.sequence,
-                   body=excluded.body WHERE excluded.sequence > receipt.sequence
-                   AND json_extract(receipt.body, '$.state') != 'final'""",
-                (
-                    receipt.attempt_id,
-                    _stamp(receipt.created_at),
-                    _stamp(closed) if closed else None,
-                    receipt.sequence,
-                    receipt.model_dump_json(),
-                ),
+            if guard is not None:
+                db.execute("BEGIN IMMEDIATE")
+                guard(db)
+            args = (
+                receipt.attempt_id,
+                _stamp(receipt.created_at),
+                _stamp(closed) if closed else None,
+                receipt.sequence,
+                receipt.model_dump_json(),
             )
+            if previous is None:
+                cursor = db.execute(
+                    """INSERT INTO receipt(id, incurred, closed, sequence, body) VALUES (?, ?, ?, ?, ?)
+                       ON CONFLICT(id) DO UPDATE SET closed=excluded.closed, sequence=excluded.sequence,
+                       body=excluded.body WHERE excluded.sequence > receipt.sequence
+                       AND json_extract(receipt.body, '$.state') != 'final'""",
+                    args,
+                )
+            else:
+                cursor = db.execute(
+                    """UPDATE receipt SET closed=?, sequence=?, body=?
+                       WHERE id=? AND sequence=?""",
+                    (*args[2:], receipt.attempt_id, previous),
+                )
+            if cursor.rowcount == 1 and recovery is not None:
+                db.execute("""CREATE TABLE IF NOT EXISTS provider_recovery (
+                    id TEXT PRIMARY KEY, body TEXT NOT NULL
+                )""")
+                db.execute(
+                    "INSERT OR REPLACE INTO provider_recovery VALUES (?, ?)",
+                    (receipt.attempt_id, json.dumps(recovery)),
+                )
             return cursor.rowcount == 1
+
+    def attempt(self, attempt_id):
+        if not self.path.exists():
+            return None, None
+        with self._open() as db:
+            row = db.execute(
+                "SELECT body FROM receipt WHERE id=?", (attempt_id,)
+            ).fetchone()
+            if row is None:
+                return None, None
+            recovery = None
+            if db.execute(
+                "SELECT 1 FROM sqlite_master WHERE name='provider_recovery'"
+            ).fetchone():
+                recovery = db.execute(
+                    "SELECT body FROM provider_recovery WHERE id=?", (attempt_id,)
+                ).fetchone()
+        return Receipt.model_validate_json(row[0]), json.loads(
+            recovery[0]
+        ) if recovery else None
 
     def save_capacity(self, evidence: CapacityEvidence) -> bool:
         evidence = CapacityEvidence.model_validate_json(evidence.model_dump_json())
@@ -169,15 +214,51 @@ class Ledger:
             return [], False
         clauses = ["incurred < ?", "(closed IS NULL OR closed >= ?)"]
         args = [_stamp(end), _stamp(start)]
-        for field, value in (filters or {}).items():
+        filter_clauses, filter_args = self._filters(filters or {})
+        clauses.extend(filter_clauses)
+        args.extend(filter_args)
+        with self._open() as db:
+            rows = db.execute(
+                "SELECT body FROM receipt WHERE "
+                + " AND ".join(clauses)
+                + " ORDER BY incurred DESC, id LIMIT ?",
+                (*args, MAX_WINDOW_ROWS + 1),
+            ).fetchall()
+        return [
+            Receipt.model_validate_json(row[0]) for row in rows[:MAX_WINDOW_ROWS]
+        ], len(rows) > MAX_WINDOW_ROWS
+
+    @staticmethod
+    def _filters(filters):
+        clauses, args = [], []
+        for field, value in filters.items():
+            selected = "'$.decision.alternatives[' || json_extract(body, '$.decision.selected_index') || ']'"
             if field == "implementation":
-                clauses.append("""json_extract(body,
-                    '$.decision.alternatives[' || json_extract(body, '$.decision.selected_index')
-                    || '].implementation.implementation_id') = ?""")
+                clauses.append(
+                    f"json_extract(body, {selected} || '.implementation.implementation_id') = ?"
+                )
+            elif _FILTERS[field].startswith("target."):
+                clauses.append(
+                    f"COALESCE(json_extract(body, ?), json_extract(body, {selected} || ?)) = ?"
+                )
+                args.extend(("$." + _FILTERS[field], "." + _FILTERS[field]))
             else:
                 clauses.append("json_extract(body, ?) = ?")
                 args.append("$." + _FILTERS[field])
             args.append(value)
+        return clauses, args
+
+    def operational(self, filters):
+        """Read pending provider attempts and credit reservations regardless of age."""
+        if not self.path.exists():
+            return [], False
+        clauses, args = self._filters(filters)
+        clauses.append("""json_extract(body, '$.source') = 'provider-pilot' AND (
+                json_extract(body, '$.credit.status') = 'pending'
+                OR json_extract(body, '$.state') = 'allocating'
+                OR json_extract(body, '$.allocation_unknown') = 1
+                OR json_extract(body, '$.release_status') IN ('pending', 'failed', 'unknown')
+            )""")
         with self._open() as db:
             rows = db.execute(
                 "SELECT body FROM receipt WHERE "
@@ -213,17 +294,37 @@ class Ledger:
             ).fetchall()
         return [Receipt.model_validate_json(row[0]) for row in rows]
 
-    def has_unresolved_provider_pilot(self):
+    def has_unresolved_provider_pilot(self, target=None):
         if not self.path.exists():
             return False
         with self._open() as db:
-            return db.execute(
-                """SELECT 1 FROM receipt WHERE json_extract(body, '$.source') = 'provider-pilot'
-                   AND (json_extract(body, '$.release_status') IN ('pending', 'failed', 'unknown')
-                        OR json_extract(body, '$.allocation_unknown') = 1
-                        OR json_extract(body, '$.state') = 'allocating')
-                   LIMIT 1"""
-            ).fetchone() is not None
+            return self.unresolved_provider_pilot(db, target)
+
+    @staticmethod
+    def unresolved_provider_pilot(db, target):
+        scope = """COALESCE(json_extract(body, '$.target'), json_extract(body,
+                  '$.decision.alternatives[' || json_extract(body, '$.decision.selected_index')
+                  || '].target'))"""
+        return (
+            db.execute(
+                f"""WITH pending AS (
+                SELECT {scope} AS scope FROM receipt
+                WHERE json_extract(body, '$.source') = 'provider-pilot'
+                AND (json_extract(body, '$.release_status') IN ('pending', 'failed', 'unknown')
+                     OR json_extract(body, '$.allocation_unknown') = 1
+                     OR json_extract(body, '$.state') = 'allocating')
+            )
+            SELECT 1 FROM pending
+            WHERE ? IS NULL OR scope IS NULL OR (
+                json_extract(scope, '$.provider_id') = ?
+                AND json_extract(scope, '$.account_ref') = ?
+            ) LIMIT 1""",
+                (target.provider_id, target.provider_id, target.account_ref)
+                if target
+                else (None, None, None),
+            ).fetchone()
+            is not None
+        )
 
     def _replace_unresolved(self, receipt, changes):
         updated = Receipt.model_validate_json(
@@ -329,7 +430,14 @@ def record(ledger, receipt):
 
 class Attempt:
     def __init__(
-        self, ledger, request_id, operation_index, workload, *, source="local-worker"
+        self,
+        ledger,
+        request_id,
+        operation_index,
+        workload,
+        *,
+        source="local-worker",
+        created_at=None,
     ):
         self.ledger = ledger
         self.receipt = Receipt(
@@ -339,7 +447,7 @@ class Attempt:
             attempt_id=uuid4().hex,
             operation_index=operation_index,
             workload=workload,
-            created_at=utcnow(),
+            created_at=created_at or utcnow(),
         )
         record(self.ledger, self.receipt)
 

@@ -35,6 +35,15 @@ def main():
         report.add_argument("--" + option)
     dashboard = sub.add_parser("compute-dashboard", help="Serve the read-only dashboard on loopback")
     dashboard.add_argument("--port", type=int, default=8890)
+    reconcile = sub.add_parser("compute-reconcile", help="Inspect or reconcile an external pilot")
+    reconcile.add_argument("--attempt", required=True)
+    reconcile.add_argument("--account", help="Recorded account alias for an authenticated provider check")
+    reconcile.add_argument("--colab-quota-project")
+    reconcile.add_argument("--release", action="store_true", help="Release an exact owned resource")
+    billing = sub.add_parser("compute-confirm-billing", help="Record operator-verified Modal billing")
+    billing.add_argument("--attempt", required=True)
+    billing.add_argument("--usage-usd-cents", required=True, type=int)
+    billing.add_argument("--observed-at", required=True, help="Billing observation timestamp with timezone")
     sub.add_parser("serve")
     args = parser.parse_args()
     if args.debug and args.command not in ("run", "file"):
@@ -71,6 +80,48 @@ def main():
             if not 1 <= args.repeat <= 30:
                 parser.error("--repeat must be between 1 and 30")
             response = benchmark(Request.model_validate_json(sys.stdin.read(24*1024**2)), args.repeat)
+        elif args.command in ("compute-reconcile", "compute-confirm-billing"):
+            from datetime import datetime
+            from sqlite3 import Error as SQLiteError
+            from .catalog import root
+            from .compute.ledger import Ledger
+            from .compute.recovery import inspect
+            ledger = Ledger(root())
+            try:
+                response = inspect(ledger, args.attempt)
+                if args.command == "compute-confirm-billing":
+                    from .compute.credits import confirm_billing
+                    from .compute.lifecycle import external_slot
+                    observed = datetime.fromisoformat(args.observed_at)
+                    if observed.utcoffset() is None or args.usage_usd_cents < 0:
+                        raise ValueError("Provide a timezone-aware observation and non-negative USD cents")
+                    with external_slot(ledger):
+                        receipt, _ = ledger.attempt(args.attempt)
+                        response = confirm_billing(
+                            ledger, receipt, args.usage_usd_cents, observed,
+                        ).model_dump(mode="json")
+                elif args.account:
+                    import asyncio
+                    from .compute.recovery import connected_reconcile
+                    async def check_provider():
+                        async with asyncio.timeout(110):
+                            return await connected_reconcile(
+                                ledger, args.attempt, args.account, release=args.release,
+                                quota_project=args.colab_quota_project,
+                            )
+                    try:
+                        response = asyncio.run(check_provider())
+                    except Exception as error:
+                        # Provider SDK errors can include private handles or credentials.
+                        raise PoolError("compute_recovery_failed",
+                                        f"Provider check failed ({type(error).__name__})") from None
+                elif args.release or args.colab_quota_project:
+                    raise ValueError("Select the recorded account alias for a provider check")
+                if args.command == "compute-reconcile" and args.release:
+                    if response["resource_status"] not in ("confirmed", "unassigned"):
+                        response["status"] = "error"
+            except SQLiteError as error:
+                raise PoolError("compute_storage_unavailable", "Could not access the compute ledger") from error
         elif args.command in ("compute-report", "compute-dashboard"):
             from .catalog import root
             from .compute.ledger import Ledger

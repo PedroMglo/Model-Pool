@@ -10,6 +10,9 @@ from unittest.mock import AsyncMock, Mock
 from model_pool_mcp.compute.account_evidence import AccountEvidence
 from model_pool_mcp.compute.contracts import utcnow
 from model_pool_mcp.compute.ledger import Ledger
+from model_pool_mcp.compute.credits import confirm_billing, pilot_reserve_cents
+from model_pool_mcp.compute.recovery import reconcile
+from model_pool_mcp.compute.reports import report
 from scripts import modal_t4_pilot, t4_pilot_fixture
 
 
@@ -19,7 +22,7 @@ class ModalPilotTest(IsolatedAsyncioTestCase):
         self.ledger = Ledger(Path(directory))
         self.alias = "a" * 32
 
-    def billing(self, *, minutes_ago=0, spend_cap=0):
+    def billing(self, *, minutes_ago=0, spend_cap=0, usage=0, limit=3000):
         now = utcnow()
         self.ledger.record_account_evidence(
             AccountEvidence(
@@ -38,8 +41,8 @@ class ModalPilotTest(IsolatedAsyncioTestCase):
                             "cycle_start": now.date(),
                             "cycle_end_inclusive": now.date(),
                             "displayed_credits_cents": 3000,
-                            "usage_cents": 0,
-                            "usage_limit_cents": 3000,
+                            "usage_cents": usage,
+                            "usage_limit_cents": limit,
                             "net_spend_limit_cents": spend_cap,
                         },
                     }
@@ -128,12 +131,82 @@ class ModalPilotTest(IsolatedAsyncioTestCase):
     async def test_wrong_termination_identity_remains_unresolved(self):
         self.billing()
         modal, _ = self.sdk()
-        modal.Sandbox.from_id.return_value = SimpleNamespace(
-            object_id="sb-unrelated"
-        )
+        modal.Sandbox.from_id.return_value = SimpleNamespace(object_id="sb-unrelated")
         receipt = await modal_t4_pilot.run(modal, self.ledger, self.alias)
         self.assertEqual(receipt.release_status, "unknown")
         self.assertTrue(self.ledger.has_unresolved_provider_pilot())
         with self.assertRaises(RuntimeError):
             await modal_t4_pilot.run(modal, self.ledger, self.alias)
         modal.Sandbox.create.aio.assert_awaited_once()
+
+    async def test_reservation_survives_release_and_consumes_headroom(self):
+        amount = pilot_reserve_cents()
+        self.billing(usage=2700 - amount)
+        modal, _ = self.sdk()
+        receipt = await modal_t4_pilot.run(modal, self.ledger, self.alias)
+        self.assertEqual(receipt.credit.reserved_cents, amount)
+        self.assertEqual(receipt.credit.status, "pending")
+        with self.assertRaisesRegex(ValueError, "Insufficient"):
+            await modal_t4_pilot.run(modal, self.ledger, self.alias)
+        (billing,) = report(self.ledger, {"provider": "modal"})["billing"]
+        self.assertEqual(billing["pending_reserved_cents"], amount)
+        self.assertIsNone(billing["confirmed_usage_cents"])
+        billed = confirm_billing(self.ledger, receipt, 2, utcnow())
+        self.assertEqual(billed.credit.confirmed_usage_cents, 2)
+        # A previous aggregate observation may still omit the now-confirmed cost.
+        with self.assertRaisesRegex(ValueError, "Insufficient"):
+            await modal_t4_pilot.run(modal, self.ledger, self.alias)
+        self.billing(usage=2700 - amount)
+        self.assertEqual(
+            (await modal_t4_pilot.run(modal, self.ledger, self.alias)).outcome,
+            "completed",
+        )
+        (billing,) = report(self.ledger, {"provider": "modal"})["billing"]
+        self.assertEqual(billing["pending_reserved_cents"], amount)
+        self.assertEqual(billing["confirmed_usage_cents"], 2)
+
+    async def test_above_spending_cap_is_refused_before_app(self):
+        self.billing(limit=3001)
+        modal, _ = self.sdk()
+        with self.assertRaises(ValueError):
+            await modal_t4_pilot.run(modal, self.ledger, self.alias)
+        modal.App.assert_not_called()
+
+    async def test_restarts_with_exact_modal_identity(self):
+        self.billing()
+        modal, sandbox = self.sdk()
+        sandbox.poll.aio.return_value = None
+        receipt = await modal_t4_pilot.run(modal, self.ledger, self.alias)
+        self.assertEqual(receipt.release_status, "unknown")
+        self.assertEqual(receipt.outcome, "completed")
+        sandbox.poll.aio.return_value = 0
+        count = sandbox.terminate.aio.await_count
+        ledger = Ledger(self.ledger.directory.parent)
+        checked = await reconcile(ledger, receipt.attempt_id, modal)
+        self.assertEqual(checked["receipt"]["release_status"], "confirmed")
+        self.assertEqual(checked["receipt"]["outcome"], "completed")
+        self.assertEqual(sandbox.terminate.aio.await_count, count)
+        self.assertEqual(checked["receipt"]["credit"]["status"], "pending")
+
+    async def test_modal_empty_list_keeps_account_blocked_until_late_assignment(self):
+        self.billing()
+        modal, sandbox = self.sdk()
+        delayed = []
+
+        async def list_sandboxes(*, app_id, tags):
+            self.assertEqual(app_id, "ap-test")
+            self.assertEqual(set(tags), {"model-pool-pilot"})
+            for item in delayed:
+                yield item
+
+        modal.Sandbox.list = SimpleNamespace(aio=list_sandboxes)
+        modal.Sandbox.create.aio.side_effect = TimeoutError
+        receipt = await modal_t4_pilot.run(modal, self.ledger, self.alias)
+        self.assertTrue(receipt.allocation_unknown)
+        ledger = Ledger(self.ledger.directory.parent)
+        self.assertTrue(ledger.has_unresolved_provider_pilot())
+        delayed.append(sandbox)
+        checked = await reconcile(ledger, receipt.attempt_id, modal, release=True)
+        self.assertEqual(checked["receipt"]["release_status"], "confirmed")
+        self.assertEqual(checked["receipt"]["outcome"], "timeout")
+        self.assertFalse(ledger.has_unresolved_provider_pilot())

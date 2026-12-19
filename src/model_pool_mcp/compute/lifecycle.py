@@ -69,6 +69,7 @@ class Simulator(Protocol):
 @contextmanager
 def external_slot(ledger):
     ledger.directory.mkdir(mode=0o700, exist_ok=True)
+    ledger._check_storage()
     fd = os.open(
         ledger.directory / "simulation.lock",
         os.O_CREAT | os.O_RDWR | os.O_NOFOLLOW,
@@ -97,11 +98,16 @@ def _release(backend, lease):
 
 
 class DurableAttempt(Attempt):
-    def update(self, **changes):
+    def update(self, *, recovery=None, guard=None, previous=None, **changes):
         self.receipt = self.receipt.model_copy(
             update={"sequence": self.receipt.sequence + 1, **changes}
         )
-        if not self.ledger.save(self.receipt):
+        if not self.ledger.save(
+            self.receipt,
+            recovery=recovery,
+            guard=guard,
+            previous=previous,
+        ):
             raise RuntimeError("External attempt receipt was superseded")
 
 

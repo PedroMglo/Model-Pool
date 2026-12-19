@@ -10,6 +10,7 @@ from mcp import types
 from model_pool_mcp.compute import provider_mcp
 from model_pool_mcp.compute.colab_headless import T4_KEY, lifecycle_tools
 from model_pool_mcp.compute.ledger import Ledger
+from model_pool_mcp.compute.recovery import inspect, reconcile
 from scripts import colab_t4_pilot, t4_pilot_fixture
 
 
@@ -157,6 +158,116 @@ class PilotTest(IsolatedAsyncioTestCase):
         self.assertEqual(
             [tool for tool, _ in provider.calls].count("create_runtime"), 1
         )
+
+    async def test_restart_recovers_late_assignment_then_releases_once(self):
+        class LateSession(FixtureSession):
+            async def call_tool(self, name, args):
+                if name == "create_runtime":
+                    self.calls.append((name, args))
+                    self.late = {
+                        "name": "runtimes/" + args["runtimeId"],
+                        "runtimeSpec": T4_KEY,
+                    }
+                    raise TimeoutError
+                return await super().call_tool(name, args)
+
+        provider = LateSession()
+        receipt = await colab_t4_pilot.run(provider, self.ledger, "a" * 32)
+        ledger = Ledger(self.ledger.directory.parent)
+        self.assertTrue(receipt.allocation_unknown)
+        self.assertNotIn(
+            provider.late["name"], json.dumps(inspect(ledger, receipt.attempt_id))
+        )
+        with self.assertRaises(RuntimeError):
+            await colab_t4_pilot.run(FixtureSession(), ledger, "a" * 32)
+        empty = await reconcile(ledger, receipt.attempt_id, provider, release=True)
+        self.assertEqual(empty["resource_status"], "allocation-uncertain")
+        self.assertTrue(ledger.has_unresolved_provider_pilot())
+        provider.runtime = {
+            **provider.late,
+            "runtimeSpec": {**T4_KEY, "shape": "SHAPE_HIGHMEM"},
+        }
+        with self.assertRaises(ValueError):
+            await reconcile(ledger, receipt.attempt_id, provider, release=True)
+        self.assertFalse(any(name == "delete_runtime" for name, _ in provider.calls))
+        provider.runtime = provider.late
+        observed = await reconcile(ledger, receipt.attempt_id, provider)
+        self.assertEqual(observed["resource_status"], "present")
+        self.assertEqual(
+            observed["receipt"]["ended_at"], receipt.model_dump(mode="json")["ended_at"]
+        )
+        self.assertFalse(any(name == "delete_runtime" for name, _ in provider.calls))
+        for _ in range(2):
+            released = await reconcile(
+                ledger, receipt.attempt_id, provider, release=True
+            )
+            self.assertEqual(released["receipt"]["release_status"], "confirmed")
+            self.assertEqual(released["receipt"]["outcome"], "timeout")
+        self.assertEqual(
+            [name for name, _ in provider.calls].count("delete_runtime"), 1
+        )
+        self.assertFalse(ledger.has_unresolved_provider_pilot())
+
+    async def test_result_checkpoint_survives_interrupted_cleanup(self):
+        provider = FixtureSession()
+        with patch.object(
+            colab_t4_pilot, "_release", side_effect=asyncio.CancelledError
+        ):
+            with self.assertRaises(asyncio.CancelledError):
+                await colab_t4_pilot.run(provider, self.ledger, "a" * 32)
+        from model_pool_mcp.compute.reports import report
+
+        (row,) = report(self.ledger, {})["receipts"]
+        self.assertEqual(row["outcome"], "completed")
+        self.assertEqual(row["release_status"], "pending")
+        recovered = await reconcile(
+            self.ledger, row["attempt_id"], provider, release=True
+        )
+        self.assertEqual(recovered["receipt"]["outcome"], "completed")
+        self.assertEqual(
+            recovered["receipt"]["notebook_measurement"]["computation_wall_ms"], 500
+        )
+
+    async def test_absence_from_another_credential_cannot_confirm_release(self):
+        provider = FixtureSession(confirmed=False)
+        receipt = await colab_t4_pilot.run(
+            provider,
+            self.ledger,
+            "a" * 32,
+            credential_scope="original-credential",
+        )
+        provider.runtime = None
+        unknown = await reconcile(
+            self.ledger,
+            receipt.attempt_id,
+            provider,
+            credential_scope="other-credential",
+        )
+        self.assertEqual(unknown["resource_status"], "release-uncertain")
+        self.assertTrue(self.ledger.has_unresolved_provider_pilot())
+        confirmed = await reconcile(
+            self.ledger,
+            receipt.attempt_id,
+            provider,
+            credential_scope="original-credential",
+        )
+        self.assertEqual(confirmed["resource_status"], "confirmed")
+        self.assertFalse(self.ledger.has_unresolved_provider_pilot())
+
+    async def test_checkpoint_write_failure_still_releases(self):
+        provider = FixtureSession()
+        save = self.ledger.save
+
+        def fail_once(receipt, **kwargs):
+            if receipt.outcome == "completed" and receipt.release_status == "pending":
+                raise OSError("storage failure")
+            return save(receipt, **kwargs)
+
+        with patch.object(self.ledger, "save", side_effect=fail_once):
+            receipt = await colab_t4_pilot.run(provider, self.ledger, "a" * 32)
+        self.assertEqual(receipt.release_status, "confirmed")
+        self.assertEqual(receipt.outcome, "completed")
+        self.assertIsNone(provider.runtime)
 
     async def test_cancelled_execution_releases_its_runtime(self):
         provider = FixtureSession(cancelled=True)

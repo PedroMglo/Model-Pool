@@ -30,13 +30,64 @@ WORKLOAD = Workload(
 )
 
 
-def fixture_source():
+SIZES = {"small": (2048, 512), "medium": (8192, 2048), "large": (32768, 8192)}
+
+
+def workload_for(size):
+    if size is None:
+        return WORKLOAD
+    return WORKLOAD.model_copy(
+        update={"size": sum(SIZES[size]), "workload_class": "t4-benchmark-" + size}
+    )
+
+
+def fixture_source(size=None, *, cpu=False):
     raw = FIXTURE.read_bytes()
     if hashlib.sha256(raw).hexdigest() != FIXTURE_SHA256:
         raise ValueError("The reviewed notebook changed")
     (cell,) = [cell for cell in json.loads(raw)["cells"] if cell["cell_type"] == "code"]
-    return "".join(cell["source"]).replace(
-        'PROFILE = "kaggle-t4-x2"', 'PROFILE = "colab-t4"', 1
+    profile = "cpu-reference" if cpu else "colab-t4"
+    source = "".join(cell["source"]).replace(
+        'PROFILE = "kaggle-t4-x2"', f'PROFILE = "{profile}"', 1
+    )
+    if size is None:
+        return source
+    train, test = SIZES[size]
+    return (
+        source.replace("import json", "import hashlib\nimport json", 1)
+        .replace("2048, 512, 16, 40", f"{train}, {test}, 16, 40", 1)
+        .replace(
+            "    x, y = samples.to(device), labels.to(device)",
+            """    prepared = perf_counter()
+    x, y = samples.to(device), labels.to(device)
+    if on_gpu:
+        torch.cuda.synchronize(device)
+    transferred = perf_counter()""",
+            1,
+        )
+        .replace(
+            "accuracy_tensor = (model(x[TRAIN_SIZE:]).argmax(dim=1) == y[TRAIN_SIZE:]).float().mean()",
+            "predictions = model(x[TRAIN_SIZE:]).argmax(dim=1)\n"
+            "        accuracy_tensor = (predictions == y[TRAIN_SIZE:]).float().mean()",
+            1,
+        )
+        .replace(
+            "    accuracy = accuracy_tensor.item()",
+            """    transfer_output = perf_counter()
+    accuracy = accuracy_tensor.item()
+    prediction_bytes = predictions.cpu().numpy().astype("uint8").tobytes()
+    transfer_end = perf_counter()
+    digest = hashlib.sha256(prediction_bytes).hexdigest()
+    data_digest = hashlib.sha256(samples.numpy().tobytes() + labels.numpy().astype("uint8").tobytes()).hexdigest()""",
+            1,
+        )
+        .replace(
+            '"setup_wall_seconds": computing - started,',
+            '"setup_wall_seconds": prepared - started + computing - transferred,\n'
+            '            "transfer_wall_seconds": (transferred - prepared) + (transfer_end - transfer_output),\n'
+            '            "prediction_digest": digest, "data_digest": data_digest,',
+            1,
+        )
     )
 
 
@@ -59,14 +110,15 @@ def pilot_decision(target):
     )
 
 
-def measure_fixture(stdout, confirmation_source, assignment_ms):
+def measure_fixture(stdout, confirmation_source, assignment_ms, size=None):
     report = json.loads(stdout)
     (row,) = report["results"]
     if (
         report["fixture"] != IMPLEMENTATION
         or report["profile"] != "colab-t4"
         or report["data"] != "synthetic"
-        or (report["train_samples"], report["test_samples"]) != (2048, 512)
+        or (report["train_samples"], report["test_samples"])
+        != (SIZES[size] if size else (2048, 512))
         or row["device"] != "cuda:0"
         or "T4" not in row["hardware"]
         or row["held_out_accuracy"] < 0.90
@@ -78,6 +130,10 @@ def measure_fixture(stdout, confirmation_source, assignment_ms):
         precision=report["precision"],
         confirmation_source=confirmation_source,
         held_out_accuracy=row["held_out_accuracy"],
+        benchmark_size=size,
+        prediction_digest=row["prediction_digest"] if size else None,
+        data_digest=row["data_digest"] if size else None,
+        transfer_ms=row["transfer_wall_seconds"] * 1000 if size else None,
         training_samples=report["train_samples"],
         held_out_samples=report["test_samples"],
         setup_ms=row["setup_wall_seconds"] * 1000,

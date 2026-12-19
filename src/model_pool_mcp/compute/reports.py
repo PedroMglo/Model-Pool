@@ -10,6 +10,9 @@ from .contracts import utcnow
 from .local import target
 from .ledger import MAX_WINDOW_ROWS
 from .provider_profiles import profiles
+from .credits import PRICING_SOURCE, USABLE_CENTS
+from .phases import phases
+from .recovery import scope as attempt_target, unresolved as needs_reconciliation
 
 
 def report_options(params):
@@ -333,6 +336,72 @@ def report(ledger, params):
             }
         )
         official_quota.extend(quotas)
+    operational, operational_truncated = ledger.operational(filters)
+    pending = defaultdict(int)
+    backlog = []
+    for row in operational:
+        selected = attempt_target(row)
+        provider = selected.provider_id if selected else None
+        account = selected.account_ref if selected else None
+        if row.credit and row.credit.status == "pending":
+            pending[provider, account] += row.credit.reserved_cents
+        if needs_reconciliation(row):
+            backlog.append(
+                {
+                    "attempt": row.attempt_id,
+                    "provider": provider,
+                    "account": account,
+                    "created_at": row.created_at.isoformat(),
+                    "state": row.state,
+                    "allocation_unknown": row.allocation_unknown
+                    or row.state == "allocating",
+                    "release_status": row.release_status,
+                }
+            )
+    confirmed = defaultdict(list)
+    if not truncated:
+        for row in rows:
+            if (
+                row.credit
+                and row.credit.status == "covered"
+                and start <= row.created_at < end
+            ):
+                selected = attempt_target(row)
+                confirmed[selected.provider_id, selected.account_ref].append(
+                    row.credit.confirmed_usage_cents
+                )
+    accounts = (
+        {
+            (check["provider"], check["account"])
+            for check in account_checks
+            if check["provider"] == "modal"
+        }
+        | pending.keys()
+        | confirmed.keys()
+    )
+    billing = [
+        {
+            "provider": provider,
+            "account": account,
+            "currency": "USD",
+            "usable_monthly_cents": USABLE_CENTS,
+            "pending_reserved_cents": None
+            if operational_truncated
+            else pending.get((provider, account), 0),
+            "confirmed_usage_cents": sum(confirmed[provider, account])
+            if (provider, account) in confirmed
+            else None,
+            "confirmed_attempts": len(confirmed[provider, account])
+            if not truncated
+            else None,
+            "reservation_source": PRICING_SOURCE,
+            "confirmed_source": "operator-verified-modal-billing"
+            if (provider, account) in confirmed
+            else None,
+        }
+        for provider, account in sorted(accounts)
+    ]
+    page = rows[offset : offset + limit]
     return {
         "schema_version": "1.0.0",
         "as_of": as_of.isoformat(),
@@ -394,7 +463,12 @@ def report(ledger, params):
         else [],
         "unresolved": len(unresolved),
         "unknown_allocations": len(unknown_allocations),
-        "receipts": [
-            row.model_dump(mode="json") for row in rows[offset : offset + limit]
-        ],
+        "billing": billing,
+        "operational_truncated": operational_truncated,
+        "provider_reconciliation": backlog[:100],
+        "provider_reconciliation_count": len(backlog)
+        if not operational_truncated
+        else None,
+        "receipt_phases": {row.attempt_id: phases(row) for row in page},
+        "receipts": [row.model_dump(mode="json") for row in page],
     }

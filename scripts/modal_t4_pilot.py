@@ -6,10 +6,19 @@ import logging
 from time import monotonic
 from uuid import uuid4
 
-from model_pool_mcp.compute.contracts import Target, utcnow
+from model_pool_mcp.compute.contracts import CreditReservation, Target, utcnow
+from model_pool_mcp.compute.credits import (
+    CPU_CORES,
+    CREATE_SECONDS,
+    MEMORY_MIB,
+    SANDBOX_SECONDS,
+    check_budget,
+    pilot_reserve_cents,
+)
+from model_pool_mcp.compute.modal_transport import _recover, _release, workspace_name
 from model_pool_mcp.compute.lifecycle import DurableAttempt, external_slot
 from scripts.t4_pilot_fixture import (
-    WORKLOAD,
+    workload_for,
     fixture_source,
     measure_fixture,
     pilot_decision,
@@ -22,81 +31,9 @@ IMAGE = (
 LOG = logging.getLogger(__name__)
 
 
-def _check_budget(ledger, account_ref):
-    evidence = next(
-        (
-            row
-            for row in ledger.account_evidence()
-            if row.provider_id == "modal" and row.account_ref == account_ref
-        ),
-        None,
-    )
-    if evidence is None:
-        raise ValueError("The approved workspace has no billing observation")
-    (observation,) = evidence.report(utcnow())[0]
-    facts = observation["facts"]
-    # Reserve 25 cents of credits for a 180 s maximum Sandbox. The provider-side
-    # net spend cap must independently be zero. No persistent storage is attached.
-    if (
-        facts is None
-        or facts["net_spend_limit_cents"] != 0
-        or min(
-            facts["displayed_credits_cents"],
-            facts["usage_limit_cents"] - facts["usage_cents"],
-        )
-        < 25
-        or not facts["cycle_start"]
-        <= utcnow().date().isoformat()
-        <= facts["cycle_end_inclusive"]
-    ):
-        raise ValueError(
-            "A fresh zero net spend limit and credit headroom are required"
-        )
-
-
-async def _release(modal, sandbox):
-    for _ in range(2):
-        try:
-            async with asyncio.timeout(20):
-                await sandbox.terminate.aio(wait=True)
-        except Exception as error:  # noqa: BLE001 - verify independently after any lost acknowledgement
-            LOG.warning(
-                "Modal termination acknowledgement unavailable (%s)",
-                type(error).__name__,
-            )
-        try:
-            async with asyncio.timeout(15):
-                check = modal.Sandbox.from_id(sandbox.object_id)
-                if (
-                    check.object_id == sandbox.object_id
-                    and await check.poll.aio() is not None
-                ):
-                    return True
-        except Exception as error:  # noqa: BLE001 - retain unresolved state if the status cannot be verified
-            LOG.warning(
-                "Modal termination lookup unavailable (%s)", type(error).__name__
-            )
-    return False
-
-
-async def _recover(modal, app, tags):
-    try:
-        async with asyncio.timeout(10):
-            matches = [
-                candidate
-                async for candidate in modal.Sandbox.list.aio(
-                    app_id=app.app_id, tags=tags
-                )
-            ]
-            return matches[0] if len(matches) == 1 else None
-    except Exception as error:  # noqa: BLE001 - keep the unconfirmed allocation visible and block further pilots
-        LOG.warning("Modal allocation lookup unavailable (%s)", type(error).__name__)
-        return None
-
-
-async def run(modal, ledger, account_ref):
+async def run(modal, ledger, account_ref, *, size=None, workspace=None):
     """Run the pinned fixture in a single non-detached, operator-approved App."""
-    code = fixture_source()
+    code = fixture_source(size)
     target = Target(
         provider_id="modal",
         plan_id="starter",
@@ -106,30 +43,75 @@ async def run(modal, ledger, account_ref):
         account_ref=account_ref,
     )
     request_id = uuid4().hex
-    name = "model-pool-hpc-" + request_id
+    tag = uuid4().hex
+    name = "model-pool-hpc-" + tag
     with external_slot(ledger):
-        if ledger.has_unresolved_provider_pilot():
-            raise RuntimeError(
-                "An unresolved pilot needs reconciliation before allocating again"
+        attempt = DurableAttempt(
+            ledger, request_id, 0, workload_for(size), source="provider-pilot"
+        )
+        amount = pilot_reserve_cents()
+
+        def reserve(db):
+            if ledger.unresolved_provider_pilot(db, target):
+                raise RuntimeError(
+                    "An unresolved pilot needs reconciliation before allocating again"
+                )
+            check_budget(db, account_ref, amount)
+
+        decision = pilot_decision(target)
+        try:
+            attempt.update(
+                decision=decision,
+                recovery={"app_id": None, "tag": tag, "workspace": workspace},
+                credit=CreditReservation(reserved_cents=amount, reserved_at=utcnow()),
+                guard=reserve,
             )
-        _check_budget(ledger, account_ref)
-        async with modal.App(name).run.aio(detach=False) as app:
-            _check_budget(ledger, account_ref)
-            attempt = DurableAttempt(
-                ledger, request_id, 0, WORKLOAD, source="provider-pilot"
+        except (RuntimeError, ValueError):
+            attempt.update(
+                decision=decision,
+                credit=None,
+                state="final",
+                outcome="refused",
+                error_code="admission-gate",
+                ended_at=attempt.stamp(),
             )
-            image = modal.Image.from_registry(IMAGE)
-            return await _execute(modal, app, attempt, target, image, code)
+            raise
+        try:
+            if workspace is not None and await workspace_name(modal) != workspace:
+                raise ValueError(
+                    "Authenticated Modal workspace differs from approved billing scope"
+                )
+            async with modal.App(name).run.aio(detach=False) as app:
+                image = modal.Image.from_registry(IMAGE)
+                attempt.update(
+                    recovery={"app_id": app.app_id, "tag": tag, "workspace": workspace},
+                    state="allocating",
+                    allocation_requested_at=attempt.stamp(),
+                    guard=lambda db: check_budget(
+                        db,
+                        account_ref,
+                        amount,
+                        exclude_attempt=attempt.receipt.attempt_id,
+                    ),
+                )
+                return await _execute(
+                    modal, app, attempt, target, image, code, size, tag, workspace
+                )
+        finally:
+            # A failed App connection or budget recheck did not send Sandbox.create.
+            saved, _ = ledger.attempt(attempt.receipt.attempt_id)
+            if saved.state == "planned":
+                attempt.update(
+                    state="final",
+                    outcome="refused",
+                    ended_at=attempt.stamp(),
+                    credit=saved.credit.model_copy(update={"status": "not-submitted"}),
+                )
 
 
-async def _execute(modal, app, attempt, target, image, code):
-    attempt.update(
-        decision=pilot_decision(target),
-        state="allocating",
-        allocation_requested_at=attempt.stamp(),
-    )
+async def _execute(modal, app, attempt, target, image, code, size, tag, workspace):
     requested = monotonic()
-    tags = {"model-pool-pilot": attempt.receipt.request_id}
+    tags = {"model-pool-pilot": tag}
     sandbox = None
     assigned = started = None
     outcome, error_code = "failed", None
@@ -137,6 +119,12 @@ async def _execute(modal, app, attempt, target, image, code):
 
     def record_assignment():
         attempt.update(
+            recovery={
+                "app_id": app.app_id,
+                "tag": tag,
+                "workspace": workspace,
+                "sandbox_id": sandbox.object_id,
+            },
             state="assigned",
             target=target,
             assignment_id=hashlib.sha256(sandbox.object_id.encode()).hexdigest()[:32],
@@ -147,14 +135,14 @@ async def _execute(modal, app, attempt, target, image, code):
 
     try:
         LOG.info("Requesting one Modal Starter T4 Sandbox")
-        async with asyncio.timeout(160):
+        async with asyncio.timeout(CREATE_SECONDS):
             sandbox = await modal.Sandbox.create.aio(
                 app=app,
                 image=image,
                 gpu="T4",
-                cpu=(1, 1),
-                memory=(4096, 4096),
-                timeout=180,
+                cpu=(CPU_CORES, CPU_CORES),
+                memory=(MEMORY_MIB, MEMORY_MIB),
+                timeout=SANDBOX_SECONDS,
                 idle_timeout=60,
                 block_network=True,
                 tags=tags,
@@ -172,7 +160,7 @@ async def _execute(modal, app, attempt, target, image, code):
         if status != 0:
             raise ValueError("Modal returned a failed fixture")
         measurement, pipeline_ms = measure_fixture(
-            stdout, "modal-sandbox", (assigned - requested) * 1000
+            stdout, "modal-sandbox", (assigned - requested) * 1000, size
         )
         outcome = "completed"
     except TimeoutError:
@@ -186,7 +174,7 @@ async def _execute(modal, app, attempt, target, image, code):
     finally:
         elapsed_ms = (monotonic() - started) * 1000 if started is not None else None
         if sandbox is None:
-            sandbox = await _recover(modal, app, tags)
+            sandbox = await _recover(modal, app.app_id, tags)
             if sandbox is not None:
                 assigned = monotonic()
                 try:
@@ -196,6 +184,24 @@ async def _execute(modal, app, attempt, target, image, code):
                         "Modal allocation receipt unavailable (%s)",
                         type(error).__name__,
                     )
+        ended_at = attempt.stamp()
+        checkpoint = None
+        try:
+            attempt.update(
+                state="final",
+                outcome=outcome,
+                error_code=error_code,
+                ended_at=ended_at,
+                allocation_unknown=sandbox is None,
+                elapsed_ms=elapsed_ms,
+                worker_pipeline_ms=pipeline_ms,
+                notebook_measurement=measurement,
+            )
+            checkpoint = attempt.receipt.sequence
+        except Exception as error:  # noqa: BLE001 - cleanup still runs after storage failure
+            LOG.warning(
+                "Pilot outcome checkpoint unavailable (%s)", type(error).__name__
+            )
         release_requested_at = released_at = teardown_ms = None
         release_status = "unassigned"
         if sandbox is not None:
@@ -220,10 +226,11 @@ async def _execute(modal, app, attempt, target, image, code):
                         }
                     )
         attempt.update(
+            previous=checkpoint,
             state="final",
             outcome=outcome,
             error_code=error_code,
-            ended_at=attempt.stamp(),
+            ended_at=ended_at,
             allocation_unknown=sandbox is None,
             release_status=release_status,
             release_requested_at=release_requested_at,

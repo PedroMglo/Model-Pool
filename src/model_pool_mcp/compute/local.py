@@ -121,6 +121,12 @@ def local_attempt(request_id, index, capability, inputs):
         )
 
 
+def shadow(trace, language):
+    from .shadow import project
+
+    project(trace, language)
+
+
 def builtin_revision(capability):
     from importlib.metadata import PackageNotFoundError, version
     import sys

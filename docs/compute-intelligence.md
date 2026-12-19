@@ -48,7 +48,99 @@ Single-operation routing is deterministic with hard gates for capability, exact 
 
 The bounded CP-SAT study runs on the local CPU with one solver worker. It compares with deterministic greedy on identical already-admitted options, models deadlines, dependencies, memory, capacity windows, serial resource and shared scope usage, and supports deferral. It retains solver status, objective and bound. Import and solving overhead matter for tiny batches, so the public single-job path uses deterministic filtering. Z3 remains the existing integer solver and simple admission uses direct comparisons. Regression and anomaly research use sklearn and timestamped held-out synthetic data. Those scores do not change eligibility.
 
-The simulator records allocation intent and then verified ownership before processing. It attempts release on successful completion, failed result persistence, exceptions, interruption, cancellation and timeout. It confirms release independently of the release acknowledgement and retries cleanup at most twice. A refusal ends that attempt. Lost allocation acknowledgements and unresolved cleanup visibly block further activity in the same scope. A restart can reconcile only a recorded owned assignment. Simulator deadlines depend on cooperative test doubles, and there is no live transport. Local cleanup targets only the subprocess group created for the operation and confirms observed worker exit.
+The simulator records allocation intent and then verified ownership before processing. It attempts release on successful completion, failed result persistence, exceptions, interruption, cancellation and timeout. It confirms release independently of the release acknowledgement and retries cleanup at most twice. A refusal ends that attempt. Lost allocation acknowledgements and unresolved cleanup visibly block further activity in the same scope. A restart can reconcile an exact recorded assignment or queue ticket. Simulator deadlines depend on cooperative test doubles, and there is no live transport. Local cleanup targets only the subprocess group created for the operation and confirms observed worker exit.
+
+## Restart recovery and Modal credits
+
+```sh
+model-pool compute-reconcile --attempt ATTEMPT_ID
+model-pool compute-reconcile --attempt ATTEMPT_ID --account ACCOUNT_ALIAS
+model-pool compute-reconcile --attempt ATTEMPT_ID --account ACCOUNT_ALIAS --release
+model-pool compute-confirm-billing --attempt ATTEMPT_ID --usage-usd-cents 5 --observed-at UTC_TIMESTAMP
+```
+
+The first command reads the private ledger locally. An account alias requests an
+authenticated check and may update the ledger with observed ownership or release
+evidence. Only `--release` permits a provider teardown call. For Colab, supply the
+approved `--colab-quota-project` and an existing access token. For Modal, use the
+same approved SDK workspace. Exact runtime and Sandbox handles are kept in a
+private table in the receipts database. Reports expose opaque attempt IDs.
+Historical receipts created before this change can be inspected locally.
+
+A lost creation response remains unresolved when lookup returns no resource.
+The corresponding provider account stays blocked until a late exact assignment
+is found and released or its termination is verified. For Colab, the authenticated
+lookup is scoped to the requesting user. An empty lookup after restart confirms
+release only with the credential scope recorded on the attempt. When the original
+token has expired, a fresh credential can still look up and release a present,
+exactly matching runtime. An unidentified or absent runtime remains pending
+when the original credential scope cannot be verified. [Colab runtime lookup](https://developers.google.com/colab/api/reference/rest/v1beta/runtimes/get)
+
+Modal requires a fresh Starter billing observation, a configured USD 30.00 or
+lower usage cap and a USD 0.00 net spend cap. The usable ceiling is USD 27.00.
+Admission deducts observed usage and pending reservations before starting an App,
+then rechecks before sending Sandbox creation. The T4 reservation rounds up the
+estimated GPU, CPU and memory cost across the entire creation, lifetime and
+cleanup budgets. A reservation remains pending after confirmed release until the
+operator records billing evidence that covers the exact attempt. Usage remains
+reserved against aggregate observations that predate billing confirmation.
+Use the billing command only with verified, attributable provider usage. An
+unavailable itemized value stays unknown. [Modal pricing](https://modal.com/pricing)
+
+The capacity view uses the same ledger as `compute-report` for credit
+reservations, confirmed usage and expired account observations. Confirmed
+usage follows the receipt's reporting window. Pending reservations and provider
+reconciliation include older attempts. Colab Free remaining quota stays
+unknown. Device and CPU hours, provider quotas and monetary values retain
+their own units. Allocation and phase times are observations. Queue time can
+fall within allocation latency, and observed release time can include delay
+before a restart check.
+
+## Fixed benchmark and shadow mode
+
+```sh
+python -m scripts.t4_benchmark --repeat 5
+python scripts/compute_study.py --repeat 5 --shadow
+MODEL_POOL_SHADOW_ROUTING=1 model-pool run < examples/extended/math.json
+```
+
+The T4 study uses the checked-in notebook as its fixture source. Small, medium
+and large cases use 2,048/512, 8,192/2,048 and 32,768/8,192 training/held-out
+examples with seed 18 and FP32. Data and prediction digests check that each
+measured GPU result matches the CPU reference. Incomplete runs and refusals
+remain visible. Medians support screening. Comparative p95 requires at
+least twenty comparable samples per configuration. An external alternative
+with a local comparator must clear the 20% p95 gain threshold for activation
+review. The older supervised T4 pilots used the small workload before the
+digest instrumentation and remain historical screening evidence.
+
+The study reads existing benchmark receipts. Supervised live collection is
+opt-in via `--live google-colab --account ACCOUNT_ALIAS
+--colab-billing-disabled-project PROJECT` or `--live modal --account ACCOUNT_ALIAS
+--modal-workspace WORKSPACE`. Colab uses the approved billing-disabled project
+and a Free T4 specification. Modal verifies the authenticated workspace and
+uses the reserved-credit gate. A failed gate stops further samples of that size.
+The study uses synthetic inputs and ephemeral resources.
+
+Shadow mode is enabled only with `MODEL_POOL_SHADOW_ROUTING=1`. Every operation
+still follows its actual local decision. The Routing view displays the shadow
+decision alongside it, including refusals. By default the shadow projection
+lists the declared GPU resources with missing evidence. For supervised replay,
+place a mode-0600 `shadow-v1.json` in the selected store's `.compute` directory.
+Provide a JSON array of `ShadowSnapshot` records defined in
+`model_pool_mcp.compute.shadow`. Each snapshot binds a workload and language to
+its local implementation and candidate alternatives. Each alternative can carry
+dated fixture parity evidence and an account-scoped availability observation.
+`MODEL_POOL_SHADOW_ACCOUNT` selects the one account evaluated by the existing
+external admission policy. The worker keeps caller content private.
+
+Embedding parity checks the artifact revision, 384 dimensions, masked-mean L2
+normalization, representation and vectors. Classification compares ranked
+labels and scores in English and Portuguese. Exact linear solves compare
+unique, inconsistent, underdetermined and fractional solutions. Shadow
+observations never authorize a live external operation. Each capability,
+implementation and provider combination requires owner review of parity,
+comparable latency, covered cost and verified teardown.
 
 ## Colab readiness
 

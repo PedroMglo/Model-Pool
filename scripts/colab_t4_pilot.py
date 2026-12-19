@@ -1,19 +1,23 @@
 """Operator-supervised qualification of the fixed Colab Free T4 fixture."""
 
 import asyncio
-import json
 import logging
-import re
 from time import monotonic
-
-from mcp.shared.exceptions import McpError
+from uuid import uuid4
 
 from model_pool_mcp.compute import provider_mcp
 from model_pool_mcp.compute.colab_headless import ColabT4Plan
-from model_pool_mcp.compute.contracts import Target
+from model_pool_mcp.compute.colab_transport import (
+    ProviderFailure,
+    _call,
+    _lookup,
+    _release,
+)
+from model_pool_mcp.compute.contracts import Target, utcnow
+from model_pool_mcp.compute.recovery import colab_assignment_id
 from model_pool_mcp.compute.lifecycle import DurableAttempt, external_slot
 from scripts.t4_pilot_fixture import (
-    WORKLOAD,
+    workload_for,
     fixture_source,
     measure_fixture,
     pilot_decision,
@@ -22,85 +26,20 @@ from scripts.t4_pilot_fixture import (
 LOG = logging.getLogger(__name__)
 
 
-class ProviderFailure(Exception):
-    """A stable provider status that excludes raw responses and credentials."""
-
-
-def _failure(payload):
-    if (
-        isinstance(payload, str)
-        and payload.strip() == "Requested entity was not found."
-    ):
-        return ProviderFailure("not-found")
-    text = json.dumps(payload, default=str)[:16000]
-    match = re.search(
-        r"\b(NOT_FOUND|FAILED_PRECONDITION|RESOURCE_EXHAUSTED|PERMISSION_DENIED|"
-        r"UNAUTHENTICATED|INVALID_ARGUMENT|ALREADY_EXISTS|DEADLINE_EXCEEDED)\b",
-        text,
-        re.IGNORECASE,
-    )
-    if match:
-        return ProviderFailure(match[1].lower().replace("_", "-"))
-    if re.search(
-        r'\b404\s*[: -]?\s*(?:runtime\b[^"\n]*?\s)?not found\b', text, re.IGNORECASE
-    ):
-        return ProviderFailure("not-found")
-    return ProviderFailure("provider-error")
-
-
-async def _call(session, tool, args, timeout):
-    try:
-        async with asyncio.timeout(timeout):
-            result = await session.call_tool(tool, args)
-    except McpError as error:
-        raise _failure(error.error.model_dump()) from None
-    payload = provider_mcp._tool_payload(result)
-    if result.isError:
-        raise _failure(payload)
-    return payload
-
-
-async def _lookup(session, plan):
-    try:
-        runtime = await _call(session, "get_runtime", {"name": plan.runtime_name}, 10)
-    except ProviderFailure as error:
-        if str(error) == "not-found":
-            return None
-        raise
-    if not isinstance(runtime, dict) or runtime.get("name") != plan.runtime_name:
-        raise ValueError("The lookup did not identify the exact requested runtime")
-    return runtime
-
-
-async def _release(session, owned):
-    for _ in range(2):
-        try:
-            await _call(session, "delete_runtime", owned.delete_arguments(), 15)
-        except Exception as error:  # noqa: BLE001 - verify independently after any lost acknowledgement
-            LOG.warning(
-                "Colab deletion acknowledgement unavailable (%s)", type(error).__name__
-            )
-        try:
-            if await _lookup(session, owned.plan) is None:
-                return True
-        except Exception as error:  # noqa: BLE001 - preserve unresolved state on any lookup failure
-            LOG.warning("Colab release lookup unavailable (%s)", type(error).__name__)
-    return False
-
-
-def _measure(result, identity, assignment_ms):
+def _measure(result, identity, assignment_ms, size):
     if (
         result.get("executionId") != identity["executionId"]
         or result.get("executionError")
         or result.get("outputTruncated")
     ):
         raise ValueError("The provider did not return a complete successful execution")
-    return measure_fixture(result["stdout"], "colab-remote-mcp", assignment_ms)
+    return measure_fixture(result["stdout"], "colab-remote-mcp", assignment_ms, size)
 
 
-async def run(session, ledger, account_ref):
+async def run(session, ledger, account_ref, *, size=None, credential_scope=None):
     """Run one reviewed fixture with an authenticated, operator-approved MCP session."""
-    code = fixture_source()
+    created_at = utcnow()
+    code = fixture_source(size)
     target = Target(
         provider_id="google-colab",
         plan_id="free",
@@ -116,24 +55,34 @@ async def run(session, ledger, account_ref):
     )
     plan = ColabT4Plan.from_readiness(provider_mcp.colab_remote_readiness(summary))
     with external_slot(ledger):
-        if ledger.has_unresolved_provider_pilot():
+        if ledger.has_unresolved_provider_pilot(target):
             raise RuntimeError(
                 "An unresolved pilot needs reconciliation before allocating again"
             )
         if await _lookup(session, plan) is not None:
             raise ValueError("The generated runtime name is already in use")
         attempt = DurableAttempt(
-            ledger, plan.request_id.hex, 0, WORKLOAD, source="provider-pilot"
+            ledger,
+            uuid4().hex,
+            0,
+            workload_for(size),
+            source="provider-pilot",
+            created_at=created_at,
         )
         attempt.update(
             decision=decision,
+            recovery={
+                "plan": plan.model_dump(mode="json"),
+                "request": attempt.receipt.request_id,
+                "credential_scope": credential_scope,
+            },
             state="allocating",
             allocation_requested_at=attempt.stamp(),
         )
-        return await _execute(session, attempt, plan, target, code)
+        return await _execute(session, attempt, plan, target, code, size)
 
 
-async def _execute(session, attempt, plan, target, code):
+async def _execute(session, attempt, plan, target, code, size):
     requested = monotonic()
     assigned = None
     owned = None
@@ -146,7 +95,7 @@ async def _execute(session, attempt, plan, target, code):
         attempt.update(
             state="assigned",
             target=target,
-            assignment_id=plan.request_id.hex,
+            assignment_id=colab_assignment_id(plan),
             owned=True,
             assigned_at=attempt.stamp(),
             release_status="pending",
@@ -168,7 +117,7 @@ async def _execute(session, attempt, plan, target, code):
         execution_started = monotonic()
         result = await _call(session, "execute_code", {**identity, "code": code}, 75)
         measurement, pipeline_ms = _measure(
-            result, identity, (assigned - requested) * 1000
+            result, identity, (assigned - requested) * 1000, size
         )
         outcome = "completed"
     except ProviderFailure as error:
@@ -208,6 +157,24 @@ async def _execute(session, attempt, plan, target, code):
                 LOG.warning(
                     "Colab allocation recovery unavailable (%s)", type(error).__name__
                 )
+        ended_at = attempt.stamp()
+        checkpoint = None
+        try:
+            attempt.update(
+                state="final",
+                outcome=outcome,
+                error_code=error_code,
+                ended_at=ended_at,
+                allocation_unknown=unknown_allocation,
+                elapsed_ms=elapsed_ms,
+                worker_pipeline_ms=pipeline_ms,
+                notebook_measurement=measurement,
+            )
+            checkpoint = attempt.receipt.sequence
+        except Exception as error:  # noqa: BLE001 - cleanup still runs after storage failure
+            LOG.warning(
+                "Pilot outcome checkpoint unavailable (%s)", type(error).__name__
+            )
         release_requested_at = released_at = teardown_ms = None
         release_status = "unassigned"
         if owned is not None:
@@ -232,10 +199,11 @@ async def _execute(session, attempt, plan, target, code):
                         }
                     )
         attempt.update(
+            previous=checkpoint,
             state="final",
             outcome=outcome,
             error_code=error_code,
-            ended_at=attempt.stamp(),
+            ended_at=ended_at,
             allocation_unknown=unknown_allocation,
             release_status=release_status,
             release_requested_at=release_requested_at,

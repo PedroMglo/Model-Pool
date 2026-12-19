@@ -4,6 +4,7 @@ import argparse
 from datetime import datetime, timedelta, timezone
 from functools import partial
 import json
+from math import isclose, sqrt
 import os
 from pathlib import Path
 from statistics import median
@@ -15,6 +16,8 @@ from unittest.mock import patch
 
 import psutil
 
+from model_pool_mcp.catalog import root
+from model_pool_mcp.compute.reports import report
 from model_pool_mcp.benchmark import benchmark, percentile
 from model_pool_mcp.compute.dashboard import make_server
 from model_pool_mcp.compute.ledger import Ledger
@@ -128,10 +131,140 @@ def study_dashboard(ledger, repeat):
     }
 
 
+def study_shadow(ledger):
+    fixtures = {
+        "embed": [
+            (
+                "en",
+                {"texts": ["A train departs from Lisbon."], "embedding_role": "query"},
+                None,
+            ),
+            (
+                "pt",
+                {"texts": ["O comboio parte de Lisboa."], "embedding_role": "passage"},
+                None,
+            ),
+        ],
+        "classify": [
+            (
+                "en",
+                {
+                    "text": "The goalkeeper stopped the penalty in the football match.",
+                    "labels": ["sport", "cooking"],
+                },
+                "sport",
+            ),
+            (
+                "pt",
+                {
+                    "text": "O guarda-redes defendeu o penálti no jogo de futebol.",
+                    "labels": ["desporto", "culinária"],
+                },
+                "desporto",
+            ),
+            (
+                "pt",
+                {
+                    "text": "Misture os ovos com farinha, açúcar e manteiga. Leve o bolo ao forno.",
+                    "labels": ["desporto", "culinária"],
+                },
+                "culinária",
+            ),
+        ],
+        "solve_linear": [
+            ("en", FIXTURES["solve_linear"][0], "{(3, 1)}"),
+            ("en", {"matrix": [[2]], "values": [1]}, "{(1/2,)}"),
+            ("en", {"matrix": [[1], [1]], "values": [1, 2]}, "EmptySet"),
+            ("en", {"matrix": [[1, 1]], "values": [2]}, "{(2 - tau0, tau0)}"),
+        ],
+    }
+    evidence = {}
+    for capability, cases in fixtures.items():
+        evidence[capability] = []
+        for language, inputs, expected in cases:
+            req = Request(capabilities=[capability], language=language, inputs=inputs)
+            with patch.dict(os.environ, {"MODEL_POOL_SHADOW_ROUTING": "0"}):
+                baseline = execute(req)
+            with patch.dict(os.environ, {"MODEL_POOL_SHADOW_ROUTING": "1"}):
+                observed = execute(req)
+            data = report(ledger, {"capability": capability, "limit": "2"})
+            current, previous = data["receipts"]
+            passed = baseline["status"] == observed["status"] == "ok"
+            passed = (
+                passed
+                and bool(current["shadow_decision"])
+                and previous["shadow_decision"] is None
+                and current["decision"] == previous["decision"]
+                and current["target"]["provider_id"]
+                == previous["target"]["provider_id"]
+                == "local"
+            )
+            quality = None
+            if passed:
+                base, actual = baseline["operations"][0], observed["operations"][0]
+                before, after = base["result"], actual["result"]
+                passed = base["provenance"] == actual["provenance"]
+                if capability == "embed":
+                    passed = passed and (
+                        before["representation_id"] == after["representation_id"]
+                        and base["provenance"]["revision"] in after["representation_id"]
+                        and before["dimension"] == after["dimension"] == 384
+                        and after["pooling"] == "masked_mean_l2"
+                        and before["role"] == after["role"]
+                        and before["vectors"] == after["vectors"]
+                        and all(
+                            isclose(sqrt(sum(x * x for x in v)), 1.0, abs_tol=1e-6)
+                            for v in after["vectors"]
+                        )
+                    )
+                elif capability == "classify":
+                    observed_label = after["labels"][0]["label"]
+                    quality = {
+                        "expected_label": expected,
+                        "baseline_label": before["labels"][0]["label"],
+                        "shadow_label": observed_label,
+                        "matched_expected": observed_label == expected,
+                    }
+                    passed = passed and before == after
+                else:
+                    passed = (
+                        passed and before == after and after["solution"] == expected
+                    )
+            alternatives = (
+                current["shadow_decision"]["alternatives"]
+                if current["shadow_decision"]
+                else []
+            )
+            evidence[capability].append(
+                {
+                    "language": language,
+                    "passed": passed,
+                    "semantic_fixture": quality,
+                    "reference_revision": observed["operations"][0]["provenance"][
+                        "revision"
+                    ]
+                    if observed["status"] == "ok"
+                    else None,
+                    "external_alternatives": {
+                        item["target"]["provider_id"]: item["reasons"]
+                        for item in alternatives
+                        if item["target"]["provider_id"] != "local"
+                    },
+                }
+            )
+    return evidence
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repeat", type=int, default=5)
+    parser.add_argument(
+        "--shadow",
+        action="store_true",
+        help="Also test shadow parity with installed weights",
+    )
     args = parser.parse_args()
+    weights = root() / "models" if args.shadow else None
     if not 1 <= args.repeat <= 30:
         parser.error("--repeat must be between 1 and 30")
     with (
@@ -147,6 +280,9 @@ def main():
         ),
     ):
         local = {}
+        ledger = Ledger(Path(directory))
+        if weights is not None:
+            (Path(directory) / "models").symlink_to(weights, target_is_directory=True)
         for capability, (inputs, check) in FIXTURES.items():
             request = Request(capabilities=[capability], inputs=inputs)
             result = execute(request)
@@ -162,13 +298,15 @@ def main():
             [Slot("cpu", "host", 0, 8, 0)],
             {"host": 8},
         )
+        shadow = study_shadow(ledger) if args.shadow else {}
         print(
             json.dumps(
                 {
                     "local_cpu": local,
                     "placement": solver,
                     "statistics": study_stats(),
-                    "dashboard": study_dashboard(Ledger(Path(directory)), args.repeat),
+                    "dashboard": study_dashboard(ledger, args.repeat),
+                    "shadow": shadow,
                 },
                 indent=2,
             )
@@ -179,6 +317,7 @@ def main():
             item["correctness_fixture_passed"] and item["status"] == "ok"
             for item in local.values()
         )
+        and all(row["passed"] for rows in shadow.values() for row in rows)
         else 1
     )
 

@@ -180,8 +180,14 @@ class NotebookMeasurement(Contract):
     fixture_id: Slug
     engine_version: Slug
     precision: Literal["fp32"]
-    confirmation_source: Literal["colab-notebook-ui", "colab-remote-mcp", "modal-sandbox"]
+    confirmation_source: Literal[
+        "colab-notebook-ui", "colab-remote-mcp", "modal-sandbox"
+    ]
     held_out_accuracy: Annotated[float, Field(ge=0, le=1, allow_inf_nan=False)]
+    benchmark_size: Literal["small", "medium", "large"] | None = None
+    prediction_digest: Annotated[str, Field(pattern=r"^[a-f0-9]{64}$")] | None = None
+    data_digest: Annotated[str, Field(pattern=r"^[a-f0-9]{64}$")] | None = None
+    transfer_ms: NonNegative | None = None
     training_samples: Annotated[int, Field(gt=0)]
     held_out_samples: Annotated[int, Field(gt=0)]
     setup_ms: NonNegative
@@ -197,6 +203,13 @@ class NotebookMeasurement(Contract):
 
     @model_validator(mode="after")
     def check_measurements(self):
+        if any(
+            (value is None) != (self.benchmark_size is None)
+            for value in (self.prediction_digest, self.data_digest, self.transfer_ms)
+        ):
+            raise ValueError(
+                "Benchmark evidence requires size, fingerprints and transfer timing"
+            )
         if (
             self.device_stream_elapsed_ms is not None
             and self.device_stream_elapsed_ms > self.computation_wall_ms + 1
@@ -218,6 +231,35 @@ class NotebookMeasurement(Contract):
         return self
 
 
+class CreditReservation(Contract):
+    currency: Literal["USD"] = "USD"
+    reserved_cents: Count
+    reserved_at: AwareDatetime
+    status: Literal["pending", "covered", "not-submitted"] = "pending"
+    confirmed_usage_cents: Count | None = None
+    confirmed_at: AwareDatetime | None = None
+    confirmation_source: Literal["operator-verified-modal-billing"] | None = None
+
+    @model_validator(mode="after")
+    def check_confirmation(self):
+        confirmation = (
+            self.confirmed_usage_cents,
+            self.confirmed_at,
+            self.confirmation_source,
+        )
+        if self.status == "covered":
+            if (
+                any(value is None for value in confirmation)
+                or self.confirmed_at < self.reserved_at
+            ):
+                raise ValueError(
+                    "Covered credits require dated provider billing evidence"
+                )
+        elif any(value is not None for value in confirmation):
+            raise ValueError("Only covered credits may include billed usage")
+        return self
+
+
 class Receipt(Contract):
     schema_version: Literal["1.0.0"] = "1.0.0"
     source: Literal["local-worker", "synthetic", "provider-pilot"]
@@ -227,6 +269,7 @@ class Receipt(Contract):
     operation_index: Count
     workload: Workload
     decision: RoutingDecision | None = None
+    shadow_decision: RoutingDecision | None = None
     target: Target | None = None
     assignment_id: OpaqueId | None = None
     device_refs: Annotated[tuple[OpaqueId, ...], Field(max_length=16)] = ()
@@ -269,6 +312,7 @@ class Receipt(Contract):
     peak_worker_rss_kib: Count | None = None
 
     notebook_measurement: NotebookMeasurement | None = None
+    credit: CreditReservation | None = None
 
     @model_validator(mode="after")
     def check_invariants(self):
@@ -343,6 +387,27 @@ class Receipt(Contract):
             raise ValueError(
                 "Queue transitions must be ordered and match the last state"
             )
+        if self.credit is not None:
+            selection = self.decision.selection if self.decision else None
+            if (
+                self.source != "provider-pilot"
+                or selection is None
+                or (selection.target.provider_id, selection.target.plan_id)
+                != ("modal", "starter")
+                or selection.target.account_ref is None
+            ):
+                raise ValueError(
+                    "Credit reservations require an exact Modal Starter account"
+                )
+            if self.credit.status == "covered" and (
+                self.released_at is None or self.credit.confirmed_at < self.released_at
+            ):
+                raise ValueError("Billing evidence must cover the released attempt")
+            if (
+                self.credit.status == "not-submitted"
+                and self.allocation_requested_at is not None
+            ):
+                raise ValueError("Only an unsent allocation can cancel a reservation")
         if self.notebook_measurement is not None and self.source != "provider-pilot":
             raise ValueError("Notebook measurement requires a provider pilot receipt")
         if (

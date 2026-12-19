@@ -96,7 +96,11 @@ def _run_worker(capability: str, req: Request, trace, *, diagnostics: bool = Fal
         trace.update(persist=False, decision=compute.place(trace.receipt.workload, [(implementation, ())]))
         provenance = {"engine": BUILTINS[capability], "revision": sys.version.split()[0]}
     else:
-        model, lock = resolve(capability, req.language, trace=trace)
+        try:
+            model, lock = resolve(capability, req.language, trace=trace)
+        except PoolError:
+            compute.shadow(trace, req.language)
+            raise
         job["directory"] = str((root() / "models" / model["id"] / "snapshot").resolve())
         job["engine"] = model["engine"]
         job["dependencies"] = {dep:str((root()/"models"/dep/"snapshot").resolve()) for dep in model.get("requires",[])}
@@ -106,6 +110,7 @@ def _run_worker(capability: str, req: Request, trace, *, diagnostics: bool = Fal
         provenance = {"model": model["id"], "source": model["source"], "engine": model["engine"],
                       "revision": lock["revision"], "qualification": "experimental",
                       "dependencies": {dep:installed(candidate(dep))["revision"] for dep in model.get("requires",[])}}
+    compute.shadow(trace, req.language)
     timeout = get_int("MODEL_POOL_TIMEOUT_SECONDS", 180 if capability in ("analyze_document","transcribe","extract_entities") else 60, 1, 600)
     env = {**os.environ,"HF_HUB_OFFLINE":"1","TRANSFORMERS_OFFLINE":"1","CUDA_VISIBLE_DEVICES":"",
            "OMP_NUM_THREADS":str(job["threads"])}

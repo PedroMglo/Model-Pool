@@ -377,6 +377,34 @@ async def account_evidence(session, provider_id, advertised):
     return observations
 
 
+def kaggle_t4_readiness(summary):
+    """Project the official quota and exact-session gaps without a mutation."""
+    quota = next(
+        (
+            row
+            for row in summary.get("observations", ())
+            if row["tool"] == "get_accelerator_quota"
+        ),
+        {},
+    )
+    remaining = ((quota.get("facts") or {}).get("gpu-weekly") or {}).get(
+        "remaining_seconds"
+    )
+    return {
+        "resource": "nvidia-t4-x2",
+        "gpu_quota_status": quota.get("status", "authentication-required"),
+        "gpu_remaining_seconds": remaining,
+        "exact_request_session_correlation": "unverified",
+        "terminal_release_confirmation": "unverified",
+        "pilot_ready": False,
+        "pending": [
+            *(["positive-authenticated-gpu-quota"] if not remaining else []),
+            "exact-request-to-session-correlation",
+            "queue-and-terminal-release-evidence",
+        ],
+    }
+
+
 def colab_remote_readiness(summary):
     from .colab_headless import T4_KEY, lifecycle_tools
 
@@ -456,6 +484,7 @@ async def discover(provider_id="kaggle", *, credential="public", quota_project=N
                 summary["observations"] = await account_evidence(
                     session, provider_id, summary["tools"]
                 )
+                summary["t4_readiness"] = kaggle_t4_readiness(summary)
                 return summary
 
     headers = None
@@ -475,6 +504,8 @@ async def discover(provider_id="kaggle", *, credential="public", quota_project=N
             )
         if provider_id == "google-colab":
             summary["headless_readiness"] = colab_remote_readiness(summary)
+        else:
+            summary["t4_readiness"] = kaggle_t4_readiness(summary)
         return summary
 
 

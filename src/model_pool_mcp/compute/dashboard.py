@@ -134,6 +134,36 @@ def _overview(data):
     )
 
 
+def _billing(data):
+    def usd(cents):
+        return f"{cents / 100:.2f}" if cents is not None else None
+
+    return _table(
+        (
+            "Provider",
+            "Account",
+            "Monthly ceiling USD",
+            "Reserved USD",
+            "Confirmed usage USD in window",
+            "Confirmed attempts",
+            "Billing evidence",
+        ),
+        [
+            (
+                r["provider"],
+                r["account"],
+                usd(r["usable_monthly_cents"]),
+                usd(r["pending_reserved_cents"]),
+                usd(r["confirmed_usage_cents"]),
+                r["confirmed_attempts"],
+                r["confirmed_source"],
+            )
+            for r in data["billing"]
+        ],
+        "No recorded credit reservations or confirmed usage.",
+    )
+
+
 def _capacity(data):
     return (
         _table(
@@ -252,17 +282,29 @@ def _capacity(data):
             ],
             "No account quota evidence. Colab Free remaining hours are unknown.",
         )
+        + "<h2>Credit reservations and confirmed usage</h2>"
+        + _billing(data)
         + "<h2>Workspace billing observations</h2>"
         + _table(
-            ("Provider", "Account", "Plan", "Displayed credits USD", "Usage USD",
-             "Usage limit USD", "Net spend limit USD", "Cycle ends"),
+            (
+                "Provider",
+                "Account",
+                "Plan",
+                "Displayed credits USD",
+                "Usage USD",
+                "Usage limit USD",
+                "Net spend limit USD",
+                "Cycle ends",
+            ),
             [
                 (
-                    check["provider"], check["account"], facts["plan"],
-                    f'{facts["displayed_credits_cents"] / 100:.2f}',
-                    f'{facts["usage_cents"] / 100:.2f}',
-                    f'{facts["usage_limit_cents"] / 100:.2f}',
-                    f'{facts["net_spend_limit_cents"] / 100:.2f}',
+                    check["provider"],
+                    check["account"],
+                    facts["plan"],
+                    f"{facts['displayed_credits_cents'] / 100:.2f}",
+                    f"{facts['usage_cents'] / 100:.2f}",
+                    f"{facts['usage_limit_cents'] / 100:.2f}",
+                    f"{facts['net_spend_limit_cents'] / 100:.2f}",
                     facts["cycle_end_inclusive"],
                 )
                 for check in data["account_checks"]
@@ -323,7 +365,7 @@ def _execution(data):
     )
 
 
-def _receipt(row, view):
+def _receipt(row, view, phases):
     workload, decision = row["workload"], row["decision"]
     selected = (
         None
@@ -347,6 +389,34 @@ def _receipt(row, view):
         ("Assignment", row["assignment_id"]),
     ]
     content = _properties(fields)
+    if view in ("execution", "lifecycle"):
+        content += _properties(
+            [
+                ("Queue ms", phases["queue_ms"]),
+                (
+                    "Allocation request → observed assignment ms",
+                    phases["allocation_observation_ms"],
+                ),
+                ("Fixture preparation ms", phases["preparation_ms"]),
+                ("Fixture data transfer ms", phases["transfer_ms"]),
+                ("Fixture computation ms", phases["computation_ms"]),
+                ("Observed teardown ms", phases["release_observation_ms"]),
+                (
+                    "Attempt start → confirmed release ms",
+                    phases["request_to_release_ms"],
+                ),
+            ]
+        )
+        if row["credit"]:
+            credit = row["credit"]
+            content += _properties(
+                [
+                    ("Credit reservation status", credit["status"]),
+                    ("Reserved USD cents", credit["reserved_cents"]),
+                    ("Confirmed usage USD cents", credit["confirmed_usage_cents"]),
+                    ("Billing verification", credit["confirmation_source"]),
+                ]
+            )
     if view == "execution":
         content += _properties(
             [
@@ -415,11 +485,21 @@ def _receipt(row, view):
                 ),
             ]
         )
-    if view == "routing" and decision:
+    for label, recorded in (
+        (
+            ("Execution decision", decision),
+            ("Shadow decision", row["shadow_decision"]),
+        )
+        if view == "routing"
+        else ()
+    ):
+        if not recorded:
+            continue
+        content += f"<h3>{label}</h3>"
         content += _properties(
             [
-                ("Policy version", decision["policy_version"]),
-                ("Rationale", decision["rationale"]),
+                ("Policy version", recorded["policy_version"]),
+                ("Rationale", recorded["rationale"]),
             ]
         )
         content += _table(
@@ -443,7 +523,7 @@ def _receipt(row, view):
                     opt["target"]["resource_id"],
                     opt["target"]["account_ref"],
                     "selected"
-                    if index == decision["selected_index"]
+                    if index == recorded["selected_index"]
                     else (", ".join(opt["reasons"]) or "admitted"),
                     opt["availability"],
                     (opt["queue"] or {}).get("state"),
@@ -452,7 +532,7 @@ def _receipt(row, view):
                     (opt["estimate"] or {}).get("samples"),
                     (opt["estimate"] or {}).get("source"),
                 )
-                for index, opt in enumerate(decision["alternatives"])
+                for index, opt in enumerate(recorded["alternatives"])
             ],
         )
     if view == "lifecycle":
@@ -533,6 +613,27 @@ def render(data, view, params):
         view, lambda _: ""
     )(data)
     if view == "lifecycle":
+        body += "<h2>Provider attempts awaiting reconciliation</h2>" + _table(
+            (
+                "Attempt",
+                "Provider",
+                "Account",
+                "Created",
+                "Allocation uncertain",
+                "Release status",
+            ),
+            [
+                (
+                    r["attempt"],
+                    r["provider"],
+                    r["account"],
+                    _stamp(r["created_at"]),
+                    r["allocation_unknown"],
+                    r["release_status"],
+                )
+                for r in data["provider_reconciliation"]
+            ],
+        )
         body += "<h2>Allocation queue measurements</h2>" + _table(
             (
                 "Source",
@@ -560,7 +661,10 @@ def render(data, view, params):
     if view in {"execution", "routing", "lifecycle"}:
         receipts = data["receipts"]
         body += "<h2>Execution receipts</h2>" + (
-            "".join(_receipt(row, view) for row in receipts)
+            "".join(
+                _receipt(row, view, data["receipt_phases"][row["attempt_id"]])
+                for row in receipts
+            )
             or '<p class="muted">No matching receipts.</p>'
         )
         pages = []
