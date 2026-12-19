@@ -1,4 +1,4 @@
-"""Operator-supervised qualification of the fixed Colab Free T4 fixture."""
+"""Operator-supervised qualification of fixed Colab Free fixtures."""
 
 import asyncio
 import logging
@@ -6,40 +6,48 @@ from time import monotonic
 from uuid import uuid4
 
 from model_pool_mcp.compute import provider_mcp
-from model_pool_mcp.compute.colab_headless import ColabT4Plan
+from model_pool_mcp.compute.colab_headless import ColabPilotPlan, ColabProfile
 from model_pool_mcp.compute.colab_transport import (
     ProviderFailure,
     _call,
     _lookup,
     _release,
 )
-from model_pool_mcp.compute.contracts import Target, utcnow
-from model_pool_mcp.compute.recovery import colab_assignment_id
+from model_pool_mcp.compute.contracts import (
+    Alternative,
+    Implementation,
+    RoutingDecision,
+    Target,
+    TensorProbeMeasurement,
+    utcnow,
+)
 from model_pool_mcp.compute.lifecycle import DurableAttempt, external_slot
+from model_pool_mcp.compute.recovery import colab_assignment_id
+from scripts import colab_tensor_fixture
 from scripts.t4_pilot_fixture import (
-    workload_for,
     fixture_source,
     measure_fixture,
     pilot_decision,
+    workload_for,
 )
 
 LOG = logging.getLogger(__name__)
 
 
-def _measure(result, identity, assignment_ms, size):
+def _measure(result, identity, assignment_ms, size, profile):
     if (
         result.get("executionId") != identity["executionId"]
         or result.get("executionError")
         or result.get("outputTruncated")
     ):
         raise ValueError("The provider did not return a complete successful execution")
+    if profile == "tpu-v5e1":
+        return colab_tensor_fixture.measure_fixture(result["stdout"])
     return measure_fixture(result["stdout"], "colab-remote-mcp", assignment_ms, size)
 
 
 async def run(session, ledger, account_ref, *, size=None, credential_scope=None):
     """Run one reviewed fixture with an authenticated, operator-approved MCP session."""
-    created_at = utcnow()
-    code = fixture_source(size)
     target = Target(
         provider_id="google-colab",
         plan_id="free",
@@ -48,12 +56,80 @@ async def run(session, ledger, account_ref, *, size=None, credential_scope=None)
         hardware="tesla-t4",
         account_ref=account_ref,
     )
-    decision = pilot_decision(target)
+    return await _run(
+        session,
+        ledger,
+        pilot_decision(target),
+        workload_for(size),
+        fixture_source(size),
+        credential_scope,
+        profile="t4",
+        size=size,
+    )
+
+
+async def run_tensor_probe(session, ledger, account_ref, *, credential_scope):
+    """Run the fixed tensor probe with an approved Colab Free v5e-1 session."""
+    if not credential_scope:
+        raise ValueError("This pilot requires a credential scope for recovery")
+    target = Target(
+        provider_id="google-colab",
+        plan_id="free",
+        resource_id="tpu-v5e-1",
+        device_kind="tpu",
+        hardware="tpu-v5e-1",
+        account_ref=account_ref,
+    )
+    workload = colab_tensor_fixture.WORKLOAD
+    decision = RoutingDecision(
+        alternatives=(
+            Alternative(
+                implementation=Implementation(
+                    implementation_id=colab_tensor_fixture.FIXTURE_ID,
+                    capability=workload.capability,
+                    engine="jax-xla",
+                    device_kind="tpu",
+                    precision=workload.precision,
+                ),
+                target=target,
+            ),
+        ),
+        selected_index=0,
+        rationale="operator-approved-provider-pilot",
+    )
+    return await _run(
+        session,
+        ledger,
+        decision,
+        workload,
+        colab_tensor_fixture.fixture_source(),
+        credential_scope,
+        profile="tpu-v5e1",
+    )
+
+
+async def _run(
+    session,
+    ledger,
+    decision,
+    workload,
+    code,
+    credential_scope,
+    *,
+    profile: ColabProfile,
+    size=None,
+):
+    created_at = utcnow()
+    target = decision.selection.target
+    if target.account_ref is None:
+        raise ValueError("A provider pilot requires an account reference")
     summary = await provider_mcp.describe_tools(session, "google-colab")
     summary["observations"] = await provider_mcp.account_evidence(
         session, "google-colab", summary["tools"]
     )
-    plan = ColabT4Plan.from_readiness(provider_mcp.colab_remote_readiness(summary))
+    plan = ColabPilotPlan.from_readiness(
+        provider_mcp.colab_remote_readiness(summary, profile=profile), profile=profile
+    )
     with external_slot(ledger):
         if ledger.has_unresolved_provider_pilot(target):
             raise RuntimeError(
@@ -65,7 +141,7 @@ async def run(session, ledger, account_ref, *, size=None, credential_scope=None)
             ledger,
             uuid4().hex,
             0,
-            workload_for(size),
+            workload,
             source="provider-pilot",
             created_at=created_at,
         )
@@ -88,7 +164,7 @@ async def _execute(session, attempt, plan, target, code, size):
     owned = None
     outcome, error_code = "failed", None
     unknown_allocation = True
-    measurement, pipeline_ms = None, None
+    notebook_measurement = tensor_measurement = pipeline_ms = None
     execution_started = None
 
     def record_assignment():
@@ -102,7 +178,7 @@ async def _execute(session, attempt, plan, target, code, size):
         )
 
     try:
-        LOG.info("Requesting one verified Colab Free T4 specification")
+        LOG.info("Requesting one verified Colab Free %s specification", plan.profile)
         created = await _call(session, "create_runtime", plan.create_arguments(), 100)
         owned = plan.owned_assignment(created)
         unknown_allocation = False
@@ -117,8 +193,12 @@ async def _execute(session, attempt, plan, target, code, size):
         execution_started = monotonic()
         result = await _call(session, "execute_code", {**identity, "code": code}, 75)
         measurement, pipeline_ms = _measure(
-            result, identity, (assigned - requested) * 1000, size
+            result, identity, (assigned - requested) * 1000, size, plan.profile
         )
+        if isinstance(measurement, TensorProbeMeasurement):
+            tensor_measurement = measurement
+        else:
+            notebook_measurement = measurement
         outcome = "completed"
     except ProviderFailure as error:
         error_code = str(error)
@@ -168,7 +248,8 @@ async def _execute(session, attempt, plan, target, code, size):
                 allocation_unknown=unknown_allocation,
                 elapsed_ms=elapsed_ms,
                 worker_pipeline_ms=pipeline_ms,
-                notebook_measurement=measurement,
+                notebook_measurement=notebook_measurement,
+                tensor_measurement=tensor_measurement,
             )
             checkpoint = attempt.receipt.sequence
         except Exception as error:  # noqa: BLE001 - cleanup still runs after storage failure
@@ -186,9 +267,9 @@ async def _execute(session, attempt, plan, target, code, size):
             release_status = "confirmed" if confirmed else "unknown"
             if confirmed:
                 released_at = attempt.stamp()
-                if measurement is not None:
+                if notebook_measurement is not None:
                     released = monotonic()
-                    measurement = measurement.model_copy(
+                    notebook_measurement = notebook_measurement.model_copy(
                         update={
                             "observed_assignment_to_release_ms": (released - assigned)
                             * 1000,
@@ -211,6 +292,7 @@ async def _execute(session, attempt, plan, target, code, size):
             teardown_ms=teardown_ms,
             elapsed_ms=elapsed_ms,
             worker_pipeline_ms=pipeline_ms,
-            notebook_measurement=measurement,
+            notebook_measurement=notebook_measurement,
+            tensor_measurement=tensor_measurement,
         )
     return attempt.receipt

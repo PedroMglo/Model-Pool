@@ -65,21 +65,22 @@ def _case(jax, np, device, compiled_matmul, size, iterations):
     }
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--backend", choices=("cpu", "gpu", "tpu"), required=True)
     parser.add_argument("--size", type=int, choices=SIZES)
     parser.add_argument(
         "--iterations", type=int, choices=(5, 64), default=DEFAULT_ITERATIONS
     )
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
 
     started = perf_counter()
     import jax
     import jax.numpy as jnp
     import numpy as np
 
-    device = jax.devices(args.backend)[0]
+    devices = jax.devices(args.backend)
+    device = devices[0]
     initialization_ms = _ms(started)
     if device.platform != args.backend:
         raise RuntimeError("The requested backend was not assigned")
@@ -97,6 +98,7 @@ def main():
                 "fixture": "jax-fp32-matmul-v1",
                 "backend": device.platform,
                 "device": device.device_kind,
+                "backend_device_count": len(devices),
                 "jax_version": jax.__version__,
                 "numpy_version": np.__version__,
                 "precision": "fp32-highest",

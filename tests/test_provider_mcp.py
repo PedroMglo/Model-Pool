@@ -523,6 +523,10 @@ class HeadlessPlanTest(TestCase):
             {"status": "eligible-t4-observed", "standard_t4_spec": T4_KEY}
         )
         self.assertEqual(plan.create_arguments(), plan.create_arguments())
+        self.assertEqual(
+            ColabT4Plan.model_validate(plan.model_dump(exclude={"profile"})),
+            plan,
+        )
         self.assertEqual(plan.create_arguments()["runtime"]["runtimeSpec"], T4_KEY)
         with self.assertRaises(ValueError):
             plan.owned_assignment({"name": "runtimes/unrelated", "runtimeSpec": T4_KEY})

@@ -1,4 +1,4 @@
-"""Reviewed dry-run request shapes for a single owned Colab Free T4 lease."""
+"""Reviewed request shapes for one owned Colab Free pilot lease."""
 
 from typing import Literal
 from uuid import uuid4
@@ -8,6 +8,12 @@ from pydantic import UUID4
 from .contracts import Contract
 
 T4_KEY = {"variant": "VARIANT_GPU", "accelerator": "T4", "shape": "SHAPE_STANDARD"}
+TPU_V5E1_KEY = {
+    "variant": "VARIANT_TPU",
+    "accelerator": "V5E1",
+    "shape": "SHAPE_STANDARD",
+}
+ColabProfile = Literal["t4", "tpu-v5e1"]
 
 
 def lifecycle_tools():
@@ -20,20 +26,33 @@ def lifecycle_tools():
     )
 
 
-class ColabT4Plan(Contract):
+class ColabPilotPlan(Contract):
     """Stable intent IDs for a fixture. The plan itself cannot invoke a provider."""
 
     request_id: UUID4
     execution_id: UUID4
+    profile: ColabProfile = "t4"
 
     @classmethod
-    def from_readiness(cls, readiness):
+    def from_readiness(cls, readiness, *, profile: ColabProfile = "t4"):
+        plan = cls(request_id=uuid4(), execution_id=uuid4(), profile=profile)
+        expected_spec = (
+            "standard_t4_spec" if profile == "t4" else "standard_tpu_v5e1_spec"
+        )
         if (
-            readiness.get("status") != "eligible-t4-observed"
-            or readiness.get("standard_t4_spec") != T4_KEY
+            readiness.get("status") != f"eligible-{profile}-observed"
+            or readiness.get(expected_spec) != plan.runtime_spec
         ):
-            raise ValueError("Current standard T4 eligibility was not verified")
-        return cls(request_id=uuid4(), execution_id=uuid4())
+            raise ValueError(f"Current standard {profile} eligibility was not verified")
+        return plan
+
+    @property
+    def runtime_spec(self):
+        return T4_KEY if self.profile == "t4" else TPU_V5E1_KEY
+
+    @property
+    def resource_id(self):
+        return "nvidia-t4" if self.profile == "t4" else "tpu-v5e-1"
 
     @property
     def runtime_id(self):
@@ -47,25 +66,28 @@ class ColabT4Plan(Contract):
         return {
             "runtimeId": self.runtime_id,
             "requestId": str(self.request_id),
-            "runtime": {"runtimeSpec": T4_KEY.copy()},
+            "runtime": {"runtimeSpec": self.runtime_spec.copy()},
         }
 
     def owned_assignment(self, create_result):
         """Accept evidence from this plan's own successful create response."""
         if (
             create_result.get("name") != self.runtime_name
-            or create_result.get("runtimeSpec") != T4_KEY
+            or create_result.get("runtimeSpec") != self.runtime_spec
         ):
             raise ValueError(
                 "Provider response did not confirm the planned runtime and spec"
             )
-        return OwnedColabT4(plan=self)
+        return OwnedColabRuntime(plan=self)
 
 
-class OwnedColabT4(Contract):
+ColabT4Plan = ColabPilotPlan
+
+
+class OwnedColabRuntime(Contract):
     """Requests derived from one verified, job-owned assignment."""
 
-    plan: ColabT4Plan
+    plan: ColabPilotPlan
 
     @property
     def session_id(self):

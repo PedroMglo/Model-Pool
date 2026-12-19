@@ -6,6 +6,7 @@ def phases(row):
         return (end - start).total_seconds() * 1000 if start and end else None
 
     measured = row.notebook_measurement
+    tensor = row.tensor_measurement
     queue = row.queue.wait_elapsed_seconds if row.queue else None
     timed_provider_call = row.source == "provider-pilot" and (
         measured is None or measured.confirmation_source != "colab-notebook-ui"
@@ -18,7 +19,7 @@ def phases(row):
         and execution_call_ms >= row.worker_pipeline_ms
     ):
         execution_unattributed_ms = execution_call_ms - row.worker_pipeline_ms
-    return {
+    timings = {
         "queue_ms": queue * 1000 if queue is not None else None,
         "preflight_observation_ms": (
             elapsed(row.created_at, row.allocation_requested_at)
@@ -36,10 +37,23 @@ def phases(row):
             else None
         ),
         "preparation_ms": measured.setup_ms if measured else None,
+        "initialization_ms": None,
+        "compilation_ms": None,
         "transfer_ms": measured.transfer_ms if measured else None,
+        "result_staging_ms": None,
         "computation_ms": measured.computation_wall_ms if measured else None,
         "execution_call_ms": execution_call_ms,
         "execution_unattributed_ms": execution_unattributed_ms,
         "release_observation_ms": row.teardown_ms,
         "request_to_release_ms": elapsed(row.created_at, row.released_at),
     }
+    if tensor:
+        timings.update(
+            preparation_ms=tensor.generation_ms,
+            initialization_ms=tensor.initialization_ms,
+            compilation_ms=tensor.compilation_ms,
+            transfer_ms=tensor.input_staging_ms,
+            result_staging_ms=tensor.result_staging_ms,
+            computation_ms=sum(tensor.computation_ms),
+        )
+    return timings

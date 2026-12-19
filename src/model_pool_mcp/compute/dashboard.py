@@ -400,8 +400,11 @@ def _receipt(row, view, phases):
                 ),
                 ("Observed assignment → execution submission ms", phases["post_assignment_observation_ms"]),
                 ("Fixture preparation ms", phases["preparation_ms"]),
+                ("Fixture initialization ms", phases["initialization_ms"]),
+                ("Fixture compilation ms", phases["compilation_ms"]),
                 ("Fixture input staging ms", phases["transfer_ms"]),
                 ("Fixture computation ms", phases["computation_ms"]),
+                ("Fixture result staging ms", phases["result_staging_ms"]),
                 ("Execution call and result validation ms", phases["execution_call_ms"]),
                 ("Execution time outside the measured fixture ms", phases["execution_unattributed_ms"]),
                 ("Observed teardown ms", phases["release_observation_ms"]),
@@ -487,6 +490,19 @@ def _receipt(row, view, phases):
                     "Allocation request → first release confirmation ms",
                     measurement["allocation_request_to_release_observation_ms"],
                 ),
+            ]
+        )
+    tensor = row["tensor_measurement"]
+    if tensor is not None and view == "execution":
+        content += _properties(
+            [
+                ("Tensor fixture", tensor["fixture_id"]),
+                ("JAX version", tensor["jax_version"]),
+                ("NumPy version", tensor["numpy_version"]),
+                ("Matrix side", tensor["size"]),
+                ("Synchronized iterations", len(tensor["computation_ms"])),
+                ("Validated cells", tensor["validated_cells"]),
+                ("Maximum absolute error", tensor["max_absolute_error"]),
             ]
         )
     for label, recorded in (

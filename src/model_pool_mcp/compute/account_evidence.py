@@ -32,17 +32,25 @@ class ColabT4Spec(Contract):
     shape: Literal["SHAPE_STANDARD", "SHAPE_HIGHMEM"]
 
 
+class ColabTPUV5e1Spec(Contract):
+    variant: Literal["VARIANT_TPU"]
+    accelerator: Literal["V5E1"]
+    shape: Literal["SHAPE_STANDARD"]
+
+
 class RuntimeEligibility(Contract):
     catalogued: QuotaSeconds
     eligible: QuotaSeconds
     ineligible: QuotaSeconds
     eligible_t4: tuple[ColabT4Spec, ...] = ()
+    eligible_tpu_v5e1: ColabTPUV5e1Spec | None = None
 
     @model_validator(mode="after")
     def check_counts(self):
         if (
             self.eligible + self.ineligible > self.catalogued
-            or len(self.eligible_t4) > self.eligible
+            or len(self.eligible_t4) + (self.eligible_tpu_v5e1 is not None)
+            > self.eligible
         ):
             raise ValueError("Inconsistent runtime-spec counts")
         return self

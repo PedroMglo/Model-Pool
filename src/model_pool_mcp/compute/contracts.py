@@ -231,6 +231,39 @@ class NotebookMeasurement(Contract):
         return self
 
 
+class TensorProbeMeasurement(Contract):
+    fixture_id: Slug
+    jax_version: Slug
+    numpy_version: Slug
+    precision: Literal["fp32-highest"]
+    input_sha256: Annotated[str, Field(pattern=r"^[a-f0-9]{64}$")]
+    size: Annotated[int, Field(gt=0)]
+    initialization_ms: NonNegative
+    generation_ms: NonNegative
+    input_staging_ms: NonNegative
+    compilation_ms: NonNegative
+    computation_ms: Annotated[
+        tuple[NonNegative, ...], Field(min_length=1, max_length=256)
+    ]
+    result_staging_ms: NonNegative
+    cases_wall_ms: NonNegative
+    validated_cells: Annotated[int, Field(gt=0)]
+    max_absolute_error: NonNegative
+
+    @model_validator(mode="after")
+    def check_phase_bounds(self):
+        serial_ms = (
+            self.generation_ms
+            + self.input_staging_ms
+            + self.compilation_ms
+            + sum(self.computation_ms)
+            + self.result_staging_ms
+        )
+        if serial_ms > self.cases_wall_ms + 1:
+            raise ValueError("Serial tensor probe phases exceed its wall time")
+        return self
+
+
 class CreditReservation(Contract):
     currency: Literal["USD"] = "USD"
     reserved_cents: Count
@@ -312,6 +345,7 @@ class Receipt(Contract):
     peak_worker_rss_kib: Count | None = None
 
     notebook_measurement: NotebookMeasurement | None = None
+    tensor_measurement: TensorProbeMeasurement | None = None
     credit: CreditReservation | None = None
 
     @model_validator(mode="after")
@@ -408,12 +442,20 @@ class Receipt(Contract):
                 and self.allocation_requested_at is not None
             ):
                 raise ValueError("Only an unsent allocation can cancel a reservation")
-        if self.notebook_measurement is not None and self.source != "provider-pilot":
-            raise ValueError("Notebook measurement requires a provider pilot receipt")
+        has_measurement = (
+            self.notebook_measurement is not None or self.tensor_measurement is not None
+        )
+        if has_measurement and self.source != "provider-pilot":
+            raise ValueError("Provider measurement requires a provider pilot receipt")
+        if (
+            self.notebook_measurement is not None
+            and self.tensor_measurement is not None
+        ):
+            raise ValueError("A provider pilot can record only one fixture measurement")
         if (
             self.source == "provider-pilot"
             and self.outcome == "completed"
-            and self.notebook_measurement is None
+            and not has_measurement
         ):
             raise ValueError("A successful provider pilot requires its measurement")
         if self.notebook_measurement is not None and (
@@ -433,5 +475,22 @@ class Receipt(Contract):
         ):
             raise ValueError(
                 "The measurement requires a completed T4 pilot with consistent provider and release evidence"
+            )
+        if self.tensor_measurement is not None and (
+            self.target is None
+            or (
+                self.target.provider_id,
+                self.target.plan_id,
+                self.target.resource_id,
+                self.target.device_kind,
+            )
+            != ("google-colab", "free", "tpu-v5e-1", "tpu")
+            or not self.owned
+            or self.outcome != "completed"
+            or self.active_device_seconds is not None
+            or self.workload.visibility != "synthetic"
+        ):
+            raise ValueError(
+                "Tensor measurement requires a completed synthetic Colab TPU pilot"
             )
         return self

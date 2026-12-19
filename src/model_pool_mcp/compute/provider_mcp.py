@@ -14,6 +14,7 @@ from mcp.client.streamable_http import streamablehttp_client
 from mcp.shared.exceptions import McpError
 from pydantic import ValidationError
 
+from .colab_headless import T4_KEY, TPU_V5E1_KEY, ColabProfile, lifecycle_tools
 from .contracts import utcnow
 from .provider_profiles import profile_for
 
@@ -295,10 +296,13 @@ def _specs(payload):
     if not isinstance(entries, list):
         return None
     eligible_t4 = {}
+    eligible_tpu = False
     for item in entries:
         if not isinstance(item, dict) or item.get("eligible") is not True:
             continue
         key = item.get("key")
+        if key == TPU_V5E1_KEY:
+            eligible_tpu = True
         if (
             isinstance(key, dict)
             and key.get("variant") == "VARIANT_GPU"
@@ -317,6 +321,7 @@ def _specs(payload):
             item.get("eligible") is False for item in entries if isinstance(item, dict)
         ),
         "eligible_t4": [eligible_t4[shape] for shape in sorted(eligible_t4)],
+        **({"eligible_tpu_v5e1": TPU_V5E1_KEY.copy()} if eligible_tpu else {}),
     }
 
 
@@ -405,16 +410,21 @@ def kaggle_t4_readiness(summary):
     }
 
 
-def colab_remote_readiness(summary):
-    from .colab_headless import T4_KEY, lifecycle_tools
-
+def colab_remote_readiness(summary, *, profile: ColabProfile = "t4"):
     names = set(lifecycle_tools())
     advertised = set(summary["tools"])
     observations = {item["tool"]: item for item in summary.get("observations", [])}
     subscription = observations.get("get_subscription", {})
     specs = observations.get("list_runtime_specs", {})
-    shapes = (specs.get("facts") or {}).get("eligible_t4", [])
-    standard = next((item for item in shapes if item == T4_KEY), None)
+    facts = specs.get("facts") or {}
+    if profile == "t4":
+        standard = T4_KEY if T4_KEY in facts.get("eligible_t4", []) else None
+        spec_field = "standard_t4_spec"
+    else:
+        standard = (
+            TPU_V5E1_KEY if facts.get("eligible_tpu_v5e1") == TPU_V5E1_KEY else None
+        )
+        spec_field = "standard_tpu_v5e1_spec"
     if names - advertised:
         status = "lifecycle-tool-missing"
     elif subscription.get("status") != "observed" or specs.get("status") != "observed":
@@ -422,13 +432,13 @@ def colab_remote_readiness(summary):
     elif subscription.get("facts") != "free":
         status = "free-plan-unverified"
     elif standard is None:
-        status = "standard-t4-not-eligible"
+        status = f"standard-{profile}-not-eligible"
     else:
-        status = "eligible-t4-observed"
+        status = f"eligible-{profile}-observed"
     return {
         "status": status,
         "missing_lifecycle_tools": sorted(names - advertised),
-        "standard_t4_spec": standard if status == "eligible-t4-observed" else None,
+        spec_field: standard if status == f"eligible-{profile}-observed" else None,
         "official_remaining_free_quota": None,
         "headless_dispatch_enabled": False,
     }

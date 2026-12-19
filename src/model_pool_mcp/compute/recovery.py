@@ -6,7 +6,7 @@ import os
 import re
 from importlib import import_module
 
-from .colab_headless import ColabT4Plan
+from .colab_headless import ColabPilotPlan
 from .contracts import utcnow
 from .lifecycle import external_slot
 
@@ -62,8 +62,11 @@ def colab_credential_scope(quota_project, token):
 async def _colab(client, receipt, handle, credential_scope):
     from .colab_transport import _lookup, _release
 
-    plan = ColabT4Plan.model_validate(handle["plan"])
-    if handle["request"] != receipt.request_id:
+    plan = ColabPilotPlan.model_validate(handle["plan"])
+    if (
+        handle["request"] != receipt.request_id
+        or scope(receipt).resource_id != plan.resource_id
+    ):
         raise ValueError("Colab recovery intent does not match the attempt")
     runtime = await _lookup(client, plan)
     if runtime is None:

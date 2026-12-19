@@ -112,6 +112,24 @@ screening evidence. The 64 iterations reuse device-resident inputs and do not
 count as independent end-to-end trials. This is a tensor probe. Colab TPU
 timings remain unmeasured.
 
+### Colab TPU qualification
+
+The operator probe reuses the fixed 4096 × 4096, 64-iteration JAX fixture
+and the Colab runtime lifecycle used by the T4 pilot. It requires a fresh
+Free subscription observation, an eligible standard V5E1 spec and all five
+lifecycle tools. The ledger records initialization, compilation, synchronized
+computation and input/result staging separately from the MCP call. The same
+runtime identity is used for deletion and for the independent absence check.
+Elapsed time outside the timed fixture includes remote and local handling.
+The host/device timings come from inside the runtime. Neither interval measures
+network transfer alone.
+
+Simulated MCP replies cover eligibility, receipt persistence, the dashboard
+projection and verified cleanup after rejected parity. Live readiness,
+version matching, compute latency and end-to-end benefit remain to be tested
+under the authorized pilot scope. Each synchronized iteration is one timing
+within a single run. A complete ephemeral lease is one end-to-end sample.
+
 ### Local E5 CUDA screen
 
 `scripts.e5_cuda_study` used ONNX Runtime 1.32.0 with the same verified

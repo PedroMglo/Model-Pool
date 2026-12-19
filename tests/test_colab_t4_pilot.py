@@ -8,10 +8,14 @@ from unittest.mock import patch
 from mcp import types
 
 from model_pool_mcp.compute import provider_mcp
-from model_pool_mcp.compute.colab_headless import T4_KEY, lifecycle_tools
+from model_pool_mcp.compute.account_evidence import RuntimeEligibility
+from model_pool_mcp.compute.colab_headless import T4_KEY, TPU_V5E1_KEY, lifecycle_tools
+from model_pool_mcp.compute.dashboard import render
 from model_pool_mcp.compute.ledger import Ledger
+from model_pool_mcp.compute.phases import phases
 from model_pool_mcp.compute.recovery import inspect, reconcile
-from scripts import colab_t4_pilot, t4_pilot_fixture
+from model_pool_mcp.compute.reports import report
+from scripts import colab_t4_pilot, colab_tensor_fixture, t4_pilot_fixture
 
 
 class FixtureSession:
@@ -39,7 +43,7 @@ class FixtureSession:
         elif name == "create_runtime":
             self.runtime = {
                 "name": "runtimes/" + args["runtimeId"],
-                "runtimeSpec": T4_KEY,
+                "runtimeSpec": args["runtime"]["runtimeSpec"],
                 "connectionInfo": {"token": "private-runtime-token"},
             }
             if self.lost_create:
@@ -50,6 +54,22 @@ class FixtureSession:
         elif name == "execute_code":
             if self.cancelled:
                 raise asyncio.CancelledError
+            result = {
+                "executionId": args["executionId"],
+                "stdout": json.dumps(self.report()),
+            }
+        elif name == "delete_runtime":
+            if args["name"] != self.runtime["name"]:
+                raise AssertionError("Wrong deletion target")
+            if self.confirmed:
+                self.runtime = None
+            result = {}
+        else:
+            raise AssertionError("Unexpected provider tool")
+        return types.CallToolResult(content=[], structuredContent=result)
+
+    def report(self):
+        if self.runtime["runtimeSpec"] == T4_KEY:
             report = {
                 "fixture": t4_pilot_fixture.IMPLEMENTATION,
                 "profile": "colab-t4",
@@ -73,16 +93,33 @@ class FixtureSession:
                     }
                 ],
             }
-            result = {"executionId": args["executionId"], "stdout": json.dumps(report)}
-        elif name == "delete_runtime":
-            if args["name"] != self.runtime["name"]:
-                raise AssertionError("Wrong deletion target")
-            if self.confirmed:
-                self.runtime = None
-            result = {}
-        else:
-            raise AssertionError("Unexpected provider tool")
-        return types.CallToolResult(content=[], structuredContent=result)
+            return report
+        return {
+            "fixture": "jax-fp32-matmul-v1",
+            "backend": "tpu",
+            "device": "TPU v5 lite",
+            "backend_device_count": 1,
+            "jax_version": "0.11.2",
+            "numpy_version": "2.5.5",
+            "precision": "fp32-highest",
+            "seed": 18,
+            "iterations": 64,
+            "initialization_ms": 100,
+            "cases_wall_ms": 400,
+            "cases": [
+                {
+                    "size": 4096,
+                    "input_sha256": colab_tensor_fixture.INPUT_SHA256,
+                    "generation_ms": 30,
+                    "input_staging_ms": 10,
+                    "compilation_ms": 150,
+                    "computation_ms": [2] * 64,
+                    "result_staging_ms": 5,
+                    "validated_cells": 17,
+                    "max_absolute_error": 0.00001,
+                }
+            ],
+        }
 
 
 class PilotTest(IsolatedAsyncioTestCase):
@@ -132,6 +169,78 @@ class PilotTest(IsolatedAsyncioTestCase):
                 "get_runtime",
             ],
         )
+
+    def tpu_evidence(self, eligible):
+        facts = provider_mcp._specs(
+            {
+                "runtimeSpecs": [
+                    {"key": TPU_V5E1_KEY, "eligible": eligible},
+                    {
+                        "key": {**TPU_V5E1_KEY, "shape": "SHAPE_HIGHMEM"},
+                        "eligible": True,
+                    },
+                ]
+            }
+        )
+        RuntimeEligibility.model_validate(facts)
+        provider_mcp.account_evidence.return_value[1]["facts"] = facts
+
+    async def test_tpu_requires_exact_eligible_spec_before_allocation(self):
+        self.tpu_evidence(False)
+        provider = FixtureSession()
+        with self.assertRaisesRegex(ValueError, "eligibility"):
+            await colab_t4_pilot.run_tensor_probe(
+                provider, self.ledger, "a" * 32, credential_scope="test"
+            )
+        self.assertEqual(provider.calls, [])
+
+    async def test_tpu_receipt_preserves_measured_phases_and_release(self):
+        self.tpu_evidence(True)
+        provider = FixtureSession()
+        receipt = await colab_t4_pilot.run_tensor_probe(
+            provider, self.ledger, "a" * 32, credential_scope="test"
+        )
+        stored, _ = self.ledger.attempt(receipt.attempt_id)
+        self.assertEqual(stored, receipt)
+        self.assertEqual(receipt.outcome, "completed")
+        self.assertEqual(receipt.release_status, "confirmed")
+        self.assertEqual(receipt.target.resource_id, "tpu-v5e-1")
+        self.assertIsNone(receipt.notebook_measurement)
+        self.assertIsNone(receipt.active_device_seconds)
+        self.assertEqual(receipt.worker_pipeline_ms, 500)
+        times = phases(receipt)
+        self.assertEqual(times["computation_ms"], 128)
+        self.assertEqual(times["compilation_ms"], 150)
+        self.assertEqual(times["transfer_ms"], 10)
+        self.assertEqual(times["result_staging_ms"], 5)
+        self.assertEqual(provider.calls[1][1]["runtime"]["runtimeSpec"], TPU_V5E1_KEY)
+        code = provider.calls[3][1]["code"]
+        compile(code, "<colab-tensor-fixture>", "exec")
+        self.assertIn(
+            'main(["--backend", "tpu", "--size", "4096", "--iterations", "64"])', code
+        )
+        self.assertEqual(
+            [name for name, _ in provider.calls[-2:]], ["delete_runtime", "get_runtime"]
+        )
+        data = report(self.ledger, {})
+        self.assertEqual(data["summary"]["provider-pilot"]["tensor_pilots"], 1)
+        self.assertIn("Fixture compilation ms", render(data, "execution", {}))
+
+    async def test_tpu_wrong_data_fingerprint_still_verifies_release(self):
+        class WrongInputSession(FixtureSession):
+            def report(self):
+                result = super().report()
+                result["cases"][0]["input_sha256"] = "0" * 64
+                return result
+
+        self.tpu_evidence(True)
+        provider = WrongInputSession()
+        receipt = await colab_t4_pilot.run_tensor_probe(
+            provider, self.ledger, "a" * 32, credential_scope="test"
+        )
+        self.assertEqual(receipt.outcome, "failed")
+        self.assertEqual(receipt.release_status, "confirmed")
+        self.assertIsNone(receipt.tensor_measurement)
 
     async def test_lost_create_ack_releases_exact_late_assignment_without_execution(
         self,
