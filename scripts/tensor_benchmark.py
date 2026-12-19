@@ -27,6 +27,7 @@ from scripts.colab_tensor_fixture import (
     FIXTURE_ID,
     INPUT_SHA256,
     ITERATIONS,
+    JAX_VERSIONS,
     SIZE,
     WORKLOAD,
     fixture_source,
@@ -156,7 +157,8 @@ def _signature(measurement):
         and measurement.input_sha256 == INPUT_SHA256
         and measurement.size == SIZE
         and len(measurement.computation_ms) == ITERATIONS
-        and measurement.jax_version == measurement.jaxlib_version == "0.11.2"
+        and measurement.jax_version in JAX_VERSIONS
+        and measurement.jax_version == measurement.jaxlib_version
         and measurement.validated_cells == 17
         and measurement.max_absolute_error <= 1e-4
     ):

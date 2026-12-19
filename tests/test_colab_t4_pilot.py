@@ -334,6 +334,31 @@ class PilotTest(IsolatedAsyncioTestCase):
         self.assertEqual(data["summary"]["provider-pilot"]["tensor_pilots"], 1)
         self.assertIn("Fixture compilation ms", render(data, "execution", {}))
 
+    async def test_tpu_executes_after_timeout_only_with_exact_runtime_connection_evidence(
+        self,
+    ):
+        class LateReadySession(FixtureSession):
+            async def call_tool(self, name, args):
+                if name == "get_runtime" and self.runtime:
+                    self.runtime["connectionInfo"]["url"] = (
+                        "https://runtime.example.test/"
+                    )
+                return await super().call_tool(name, args)
+
+        self.tpu_evidence(True)
+        provider = LateReadySession(lost_create=True)
+        receipt = await colab_t4_pilot.run_tensor_probe(
+            provider, self.ledger, "a" * 32, credential_scope="test"
+        )
+        self.assertEqual(receipt.outcome, "completed")
+        self.assertEqual(receipt.release_status, "confirmed")
+        operations = [name for name, _ in provider.calls]
+        self.assertEqual(operations.count("create_runtime"), 1)
+        self.assertEqual(
+            operations[2:5], ["get_runtime", "create_session", "execute_code"]
+        )
+        self.assertNotIn("runtime.example.test", receipt.model_dump_json())
+
     async def test_tpu_wrong_data_fingerprint_still_verifies_release(self):
         class WrongInputSession(FixtureSession):
             def report(self):
@@ -353,7 +378,14 @@ class PilotTest(IsolatedAsyncioTestCase):
     async def test_t4_tensor_pilot_uses_the_same_probe_and_owned_release(self):
         class TensorSession(FixtureSession):
             def report(self):
-                return {**self.tensor_report(), "backend": "gpu", "device": "Tesla T4"}
+                return {
+                    **self.tensor_report(),
+                    "backend": "gpu",
+                    "device": "Tesla T4",
+                    "jax_version": "0.11.1",
+                    "jaxlib_version": "0.11.1",
+                    "numpy_version": "2.4.6",
+                }
 
         provider = TensorSession()
         receipt = await colab_t4_pilot.run_tensor_probe(
@@ -362,6 +394,7 @@ class PilotTest(IsolatedAsyncioTestCase):
         self.assertEqual(receipt.outcome, "completed")
         self.assertEqual(receipt.release_status, "confirmed")
         self.assertEqual(receipt.target.resource_id, "nvidia-t4")
+        self.assertEqual(receipt.tensor_measurement.jax_version, "0.11.1")
         self.assertEqual(
             receipt.tensor_measurement.input_sha256, colab_tensor_fixture.INPUT_SHA256
         )

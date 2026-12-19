@@ -251,6 +251,30 @@ async def _run(
         raise
 
 
+async def _create_or_observe_tpu(session, plan):
+    try:
+        return await _call(
+            session, "create_runtime", plan.create_arguments(), plan.allocation_timeout
+        )
+    except (TimeoutError, ProviderFailure) as error:
+        timed_out = isinstance(error, TimeoutError) or str(error) == "deadline-exceeded"
+        if plan.profile != "tpu-v5e1" or not timed_out:
+            raise
+        # A timed-out create can leave an allocated runtime. Resolve only the
+        # exact name and spec from the durable intent before opening a kernel.
+        late = await _lookup(session, plan)
+        if late is None:
+            raise
+        plan.owned_assignment(late)
+        connection = late.get("connectionInfo")
+        if not isinstance(connection, dict) or not all(
+            isinstance(connection.get(key), str) and connection[key]
+            for key in ("url", "token")
+        ):
+            raise
+        return late
+
+
 async def _execute(session, attempt, plan, target, code, measure):
     requested = monotonic()
     assigned = None
@@ -276,7 +300,7 @@ async def _execute(session, attempt, plan, target, code, measure):
     try:
         session.phase = "allocation"
         LOG.info("Requesting one verified Colab Free %s specification", plan.profile)
-        created = await _call(session, "create_runtime", plan.create_arguments(), 100)
+        created = await _create_or_observe_tpu(session, plan)
         owned = plan.owned_assignment(created)
         unknown_allocation = False
         assigned = monotonic()

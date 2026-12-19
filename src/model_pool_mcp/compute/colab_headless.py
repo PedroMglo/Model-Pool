@@ -55,6 +55,10 @@ class ColabPilotPlan(Contract):
         return "nvidia-t4" if self.profile == "t4" else "tpu-v5e-1"
 
     @property
+    def allocation_timeout(self):
+        return 150 if self.profile == "tpu-v5e1" else 100
+
+    @property
     def runtime_id(self):
         return "model-pool-" + self.request_id.hex
 

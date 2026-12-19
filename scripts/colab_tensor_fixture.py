@@ -13,6 +13,7 @@ INPUT_SHA256 = "d7c780bb9a640646b1a5e126579c6aea97288d0e2ab17963d1e612c42a131358
 FIXTURE_ID = "jax-fp32-matmul-v1"
 SIZE = 4096
 ITERATIONS = 64
+JAX_VERSIONS = frozenset(("0.11.1", "0.11.2"))
 DEVICE_NAMES = {
     "cpu": {"cpu"},
     "gpu": {"tesla-t4", "nvidia-t4"},
@@ -50,7 +51,7 @@ def measure_fixture(stdout, *, backend="tpu", hardware=None):
         or report["backend"] != backend
         or device not in ({hardware} if hardware else DEVICE_NAMES[backend])
         or report["backend_device_count"] != 1
-        or report["jax_version"] != "0.11.2"
+        or report["jax_version"] not in JAX_VERSIONS
         or report["jaxlib_version"] != report["jax_version"]
         or report["seed"] != 18
         or report["iterations"] != ITERATIONS

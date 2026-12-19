@@ -54,8 +54,16 @@ PyTorch versions were 2.9.1+cpu and 2.14.1+cu130. All three Colab
 runtimes were independently confirmed released and Google Cloud reported
 billing disabled before and after the pass. The measured result supports
 keeping this fixture on the CPU. The series has one remote sample per size
-and leaves p95 and current Colab quota unknown. Modal has yet to supply
-digest-qualified samples for these sizes.
+and leaves p95 and current Colab quota unknown.
+
+A supervised Modal Starter T4 pilot completed the large workload in
+10.958 s, including 343 ms of computation and 1.327 s to terminate the
+sandbox and confirm its exit. Input and prediction digests matched the five
+CPU samples and held-out accuracy was 99.69%. The CPU median was 3.246 s
+end to end with 133 ms of computation. Modal used PyTorch 2.14.1+cu130.
+The pilot used included credits under a verified USD 0 spend limit. The
+workspace reported USD 0 billed and the reservation stays pending until
+the provider report identifies the amount attributable to this sandbox.
 
 The local `embed` baseline used the installed E5 model, short synthetic
 passages and a cold worker per request. All five calls per batch size
@@ -144,8 +152,7 @@ process exit. Input fingerprints matched and the sampled cells showed zero
 absolute error on both backends. The local GPU process exited and the NVIDIA
 compute process list returned empty. A single process per backend establishes
 screening evidence. The 64 iterations reuse device-resident inputs and do not
-count as independent end-to-end trials. This is a tensor probe. Colab TPU
-timings remain unmeasured.
+count as independent end-to-end trials.
 
 ### Colab TPU qualification
 
@@ -159,11 +166,16 @@ Elapsed time outside the timed fixture includes remote and local handling.
 The host/device timings come from inside the runtime. Neither interval measures
 network transfer alone.
 
-Simulated MCP replies cover eligibility, receipt persistence, the dashboard
-projection and verified cleanup after rejected parity. Live readiness,
-version matching, compute latency and end-to-end benefit remain to be tested
-under the authorized pilot scope. Each synchronized iteration is one timing
-within a single run. A complete ephemeral lease is one end-to-end sample.
+Three supervised Colab Free attempts confirmed eligibility for the standard
+V5E1 spec. Each create call reached its deadline. Exact runtime lookup or
+reconciliation identified the owned instances after 101.035 s, 151.080 s
+and 151.677 s from the allocation request. The final recovery used a fresh
+MCP connection after a transport timeout. All three releases were confirmed
+independently. No kernel executed, so TPU compute time, version parity and
+effective available hours remain unknown. Google Cloud billing stayed
+disabled. The observed provisioning time alone exceeded the complete local
+execution time for this fixture.
+[Colab runtime creation](https://developers.google.com/colab/api/reference/mcp/tools_list/create_runtime)
 
 ### Comparable matrix receipts
 
@@ -194,6 +206,26 @@ there are at least 20 comparable, independently released runs in a series.
 A faster local arm still under screening prevents the report from proposing
 a p95 comparison against a slower baseline. The latency gate supplies no
 quota, billing or authorization evidence for provider activation.
+
+A second comparison used the exact Colab T4 software versions on all three
+backends (JAX and jaxlib 0.11.1, NumPy 2.4.6). Input fingerprints matched,
+the 17 reference cells had zero absolute error, and all releases were
+confirmed. The local values are medians. Colab has one comparable run.
+
+| Backend | Comparable runs | Synchronized computation | End-to-end |
+| --- | ---: | ---: | ---: |
+| Local CPU | 3 | 14.807 s | 19.379 s |
+| Local RTX 4060 Laptop GPU | 3 | 1.260 s | 10.406 s |
+| Colab Free T4 | 1 | 1.805 s | 18.057 s |
+
+The Colab run took 2.672 s for preflight, 4.037 s for provisioning,
+0.595 s for session creation and 1.400 s for release. Within its 9.326 s
+execution call, measured initialization took 4.261 s, compilation 0.631 s
+and input staging 0.236 s. The remaining 1.747 s of the execution call is
+unattributed and may include client, service and transport work. The T4
+accelerated computation relative to the CPU, but the complete run took
+73.5% longer than the best local baseline. The screen does not warrant a
+20-run remote qualification campaign for this workload.
 
 ### Local E5 CUDA screen
 
@@ -379,9 +411,13 @@ The bundled source was exercised offline on the local RTX using the
 installed public snapshot. All 16 vectors matched the local CPU bin
 reference, and profiling observed CUDA MatMul and FusedMatMul. Simulated
 Colab replies covered accepted parity, rejected output order and verified
-release in both cases. This result leaves the Colab package availability,
-public artifact download and real end-to-end performance unmeasured.
-The supervised trial still requires approval and the live zero-cost gate.
+release in both cases. The supervised Free T4 run used the official MCP and
+confirmed release in 9.620 s after a missing dependency interrupted the
+fixture before artifact acquisition. Preflight, allocation, session and
+verified release already totalled 8.155 s, above the local CPU and RTX p95
+of 5.236 s and 2.960 s for this workload. Remote E5 compute time and
+numerical parity remain unmeasured. The observed overhead does not warrant
+installing the dependencies and downloading the artifacts for this shape.
 
 ## Accounting and routing
 
@@ -416,9 +452,10 @@ T4 ×2 fixture. The TPU remains deferred.
 | E5 near-limit 16-passage fixture, active local RTX 4060 | Qualified for explicit local CUDA opt-in | 43.5% lower MCP p95 across 20 pairs, with embedding parity and confirmed release |
 | E5 other tested shapes or runtime-suspended local RTX | CPU | Smaller shapes showed insufficient benefit. Suspended-device screening favored CPU in two of three pairs. |
 | Fixed classifier at all three tested sizes, Colab T4 | CPU | Comparable prediction fingerprints and confirmed release. The Colab run was slower at every size. |
-| E5 embeddings on external providers | Pending | The Colab T4 fixture passed offline parity and simulated cleanup. Comparable provider timings and Modal qualification remain unmeasured. |
-| JAX tensor workload, Colab TPU v5e-1 | Pending | Offline fixture and lifecycle checks passed. The supervised provider benchmark awaits specific approval. |
-| Fixed classifier, Modal T4 | Pending | The historical run lacks comparable digests and exact per-execution cost evidence. |
+| E5 near-limit 16-passage fixture, Colab T4 | Local | Missing hosted dependency. Remote control operations alone exceeded both local p95 values. |
+| JAX 4096 × 4096 matrix workload, Colab T4 | Local | Matched versions and validated results. The T4 end-to-end sample was 73.5% slower than the local RTX median. |
+| JAX 4096 × 4096 matrix workload, Colab TPU v5e-1 | Local | Three allocation deadlines and confirmed release. TPU compute remains unknown. |
+| Large fixed classifier, Modal T4 | CPU | Matching predictions and confirmed release. Modal took 10.958 s versus a local median of 3.246 s. |
 | Kaggle accelerators | GPU pending, TPU deferred | The authenticated GPU quota check is unresolved. |
 
 Public execution uses local resources. Issue #18 remains open for external
