@@ -230,16 +230,18 @@
       },
       "initial_evidence": {
         "eligible_hint": true,
-        "allocation_verified": false,
+        "allocation_verified": true,
         "as_of": "2026-12-19",
         "source_ids": [
-          "owner-ui"
+          "owner-ui",
+          "owner-tpu-smoke"
         ]
       },
       "source_ids": [
         "runtime-specs",
         "owner-ui",
-        "tpu-spec"
+        "tpu-spec",
+        "owner-tpu-smoke"
       ],
       "pricing_override": null,
       "session_ceiling_seconds_override": null
@@ -326,6 +328,13 @@
     {
       "id": "owner-ui",
       "label": "Owner reported Colab accelerator selector and successful T4 connection; not an authenticated API snapshot",
+      "url": null,
+      "kind": "owner_observation",
+      "as_of": "2026-12-19"
+    },
+    {
+      "id": "owner-tpu-smoke",
+      "label": "Owner supplied JAX 0.11.2 output: backend=tpu, 1 TpuDevice(id=0, process_index=0); owner confirmed BF16 matrix computation succeeded. No numeric result or timing supplied; smoke only, not a benchmark.",
       "url": null,
       "kind": "owner_observation",
       "as_of": "2026-12-19"
