@@ -559,6 +559,90 @@ or interference measurement. The previously qualified RTX runs are the
 historical comparator. Local rendering could not be screened because no
 supported renderer was found in the existing environment.
 
+## Scientific workload qualification, initial CPU controls
+
+The first tests address the [scientific workload milestone](https://github.com/PedroMglo/Model-Pool-MCP-/issues/18#issuecomment-7875853218).
+Both fixtures generate their inputs locally and check results against
+independently specified references. They exercise the XS band on the local
+Fedora host. The larger duration bands and the 100-task portfolio still need
+calibration. The study makes no requests to external compute services.
+
+### Monte Carlo transmission through an absorbing slab
+
+The control samples independent unit-rate exponential free paths with
+NumPy 2.5.5, PCG64 and FP64. A photon is counted as transmitted when its path
+is at least one optical-depth unit. The analytical transmitted fraction is
+exp(−1) = 0.367879441171. The reported uncertainty is a pointwise 95%
+Wilson binomial interval. The predeclared validation threshold is six
+theoretical binomial standard errors at the final checkpoint of one million
+photons, an absolute error of at most 0.002893370. The reference can fall
+outside an intermediate 95% interval by chance, as it did at 10,000 photons
+in the seed 18 run. [NIST Wilson interval reference](https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm)
+
+| Seed | Transmitted / simulated | Measured fraction | Pointwise 95% interval | Absolute error |
+| --- | ---: | ---: | --- | ---: |
+| 18 | 368,546 / 1,000,000 | 0.368546 | [0.367601, 0.369492] | 0.000667 |
+| 19 | 367,596 / 1,000,000 | 0.367596 | [0.366652, 0.368542] | 0.000283 |
+| 20 | 367,984 / 1,000,000 | 0.367984 | [0.367039, 0.368930] | 0.000105 |
+
+All three runs passed the threshold. The sample standard deviation across
+the three estimates was 0.000478. Seed 18 sampled about 33.1 million
+photons/s, used approximately 59.3 MiB peak worker RSS and took about 0.50 s
+through verified worker exit. This is a purely absorbing slab control with
+dimensionless output. An MCX cube60 fluence result requires the matching
+scattering scene and reference.
+
+```sh
+export PYTHONPATH=src HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
+store=$(mktemp -d)
+python -m scripts.scientific_study --home "$store" --seed 18
+python -m model_pool_mcp.cli --home "$store" compute-dashboard --port 8890
+```
+
+In **Execution Analytics → Benchmark Results**, open the slab attempt to
+inspect the estimate, analytical reference, convergence chart, all five
+cumulative checkpoints and the routing receipt. The **Evidence source**
+filter accepts `local-worker`. The JSON, CSV and SVG exports read the same
+stored counts and identify the attempt and checksum. The chart and exports
+were checked against two separate dashboard instances reading the same
+ledger. To export without the dashboard, use the attempt ID printed by the
+study.
+
+```sh
+python -m scripts.scientific_study --home "$store" --attempt "$attempt" --export json
+python -m scripts.scientific_study --home "$store" --attempt "$attempt" --export csv
+python -m scripts.scientific_study --home "$store" --attempt "$attempt" --export svg
+```
+
+### Tensor contraction CPU screen
+
+The synthetic `ab,bc,cd->ad` control uses axis sizes (32, 256, 4096, 256),
+seed 18, FP32 inputs, a single BLAS thread and five synchronous repeats per
+path. Both paths use identical input bytes and passed the predeclared
+relative residual limit of 5 × 10⁻⁶ against the FP64 reference.
+
+| Path objective | Median compute | Planning | Logical intermediate | Peak process RSS before reference | Relative residual |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Fewer arithmetic operations | 3.885 ms | 0.212 ms | 512 KiB | 60.75 MiB | 4.669 × 10⁻⁷ |
+| Smaller logical intermediate | 9.775 ms | 0.215 ms | 256 KiB | 60.94 MiB | 4.658 × 10⁻⁷ |
+
+The smaller intermediate did not produce a lower process RSS in this
+screen. Initialization, input preparation, planning and verification are
+available separately in the JSON record. This CPU fixture has no device
+transfer or explicit compilation phase.
+
+```sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m scripts.tensor_contraction_study --home "$store" --path compute
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m scripts.tensor_contraction_study --home "$store" --path memory
+```
+
+The Einsum Benchmark contraction cases and verified PosteriorDB artifacts
+have yet to be selected and pinned. The installed project environment lacks
+MCX/PMCX, a PosteriorDB-compatible Stan or PyMC installation, and Blender.
+The RTX was passively observed suspended. The initial result records
+therefore cover the local slab and synthetic tensor controls. The MCX,
+PosteriorDB, Cycles and 100-task comparisons remain open.
+
 Public execution uses local resources. Issue #18 remains open for external
 measurements, cost and availability evidence, and workload-specific
 provider review. [Issue #18](https://github.com/PedroMglo/Model-Pool-MCP-/issues/18)

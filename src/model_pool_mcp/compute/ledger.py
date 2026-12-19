@@ -17,6 +17,7 @@ from .contracts import QueueTransition, Receipt, utcnow
 LOG = logging.getLogger(__name__)
 MAX_WINDOW_ROWS = 2500
 _FILTERS = {
+    "source": "source",
     "provider": "target.provider_id",
     "account": "target.account_ref",
     "resource": "target.resource_id",

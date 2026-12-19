@@ -1,6 +1,7 @@
 """Private, versioned compute contracts. The public Request stays unchanged."""
 
 from datetime import datetime, timezone
+from math import exp, sqrt
 from typing import Annotated, Literal
 
 from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, model_validator
@@ -416,6 +417,51 @@ class LeaseTask(Contract):
         return self
 
 
+SLAB_FIXTURE = "absorbing-slab-tau1-v1"
+SLAB_CHECKPOINTS = (100, 1_000, 10_000, 100_000, 1_000_000)
+SLAB_REFERENCE = exp(-1)
+SLAB_VALIDATION_STANDARD_ERRORS = 6
+
+
+class PhotonCounts(Contract):
+    samples: Annotated[int, Field(gt=0, le=SLAB_CHECKPOINTS[-1], strict=True)]
+    transmitted: Annotated[int, Field(ge=0, le=SLAB_CHECKPOINTS[-1], strict=True)]
+
+
+class SlabMeasurement(Contract):
+    fixture: Literal["absorbing-slab-tau1-v1"] = SLAB_FIXTURE
+    seed: Annotated[int, Field(ge=0, le=2**32 - 1, strict=True)]
+    numpy_version: Annotated[str, Field(pattern=r"^[a-zA-Z0-9.+_-]{1,60}$")]
+    checkpoints: Annotated[tuple[PhotonCounts, ...], Field(min_length=5, max_length=5)]
+    sample_compute_ms: NonNegative
+
+    @model_validator(mode="after")
+    def check_counts(self):
+        if tuple(point.samples for point in self.checkpoints) != SLAB_CHECKPOINTS:
+            raise ValueError("The slab must use the declared sample checkpoints")
+        previous_samples = previous_transmitted = 0
+        for point in self.checkpoints:
+            if (
+                not 0
+                <= point.transmitted - previous_transmitted
+                <= point.samples - previous_samples
+            ):
+                raise ValueError("Invalid cumulative transmitted count")
+            previous_samples, previous_transmitted = point.samples, point.transmitted
+        return self
+
+    @property
+    def tolerance(self):
+        return SLAB_VALIDATION_STANDARD_ERRORS * sqrt(
+            SLAB_REFERENCE * (1 - SLAB_REFERENCE) / self.checkpoints[-1].samples
+        )
+
+    @property
+    def passed(self):
+        final = self.checkpoints[-1]
+        return abs(final.transmitted / final.samples - SLAB_REFERENCE) <= self.tolerance
+
+
 class Receipt(Contract):
     schema_version: Literal["1.0.0"] = "1.0.0"
     source: Literal["local-worker", "synthetic", "provider-pilot"]
@@ -476,6 +522,7 @@ class Receipt(Contract):
     notebook_measurement: NotebookMeasurement | None = None
     tensor_measurement: TensorProbeMeasurement | None = None
     embedding_measurement: EmbeddingProbeMeasurement | None = None
+    slab_measurement: SlabMeasurement | None = None
     credit: CreditReservation | None = None
     colab_mcp_calls: Annotated[
         tuple[ColabMcpCall, ...], Field(max_length=COLAB_MCP_CALL_LIMIT)
@@ -487,6 +534,20 @@ class Receipt(Contract):
 
     @model_validator(mode="after")
     def check_invariants(self):
+        if self.slab_measurement is not None and (
+            self.source != "local-worker"
+            or self.target is None
+            or self.target.external
+            or self.target.device_kind != "cpu"
+            or not self.owned
+            or self.workload.visibility != "synthetic"
+            or self.workload.capability != "monte-carlo"
+            or self.workload.workload_class != SLAB_FIXTURE
+            or self.workload.size != self.slab_measurement.checkpoints[-1].samples
+            or (self.outcome == "completed") != self.slab_measurement.passed
+            or self.outcome not in ("completed", "failed")
+        ):
+            raise ValueError("Slab results require a matching terminal local CPU study")
         if self.lease_primary_completed_at or self.lease_decisions or self.lease_tasks:
             primary = self.lease_primary_completed_at
             if (

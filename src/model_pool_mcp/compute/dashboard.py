@@ -3,10 +3,13 @@
 from datetime import datetime, timezone
 from html import escape
 from http.server import BaseHTTPRequestHandler, HTTPServer
+from re import fullmatch
 from sqlite3 import Error as SQLiteError
 from urllib.parse import parse_qsl, urlencode, urlsplit
 
+from .contracts import SLAB_FIXTURE
 from .reports import report
+from .scientific import export_slab, slab_plot
 
 VIEWS = (
     ("overview", "Compute Overview"),
@@ -38,6 +41,7 @@ label{display:grid;gap:3px;color:var(--muted);font-size:12px}input{width:132px;c
 border:1px solid var(--edge);border-radius:6px;padding:7px}button{background:var(--accent);color:var(--base);cursor:pointer}
 details{padding:9px 13px;margin:8px 0}summary{cursor:pointer}dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px}dt{color:var(--muted)}dd{margin:0;overflow-wrap:anywhere}
 .alert{color:var(--alert)}.mono{font-family:ui-monospace,monospace}.pages{display:flex;gap:12px;margin:14px 0}
+.benchmark-plot svg{display:block;max-width:100%;height:auto;margin:14px auto}
 """
 
 
@@ -365,6 +369,88 @@ def _execution(data):
     )
 
 
+def _benchmark_results(data, params):
+    rows = [
+        row
+        for row in data["receipts"]
+        if row["workload"]["workload_class"] == SLAB_FIXTURE
+    ]
+    heading = '<h2 id="benchmark-results">Benchmark Results</h2>'
+    if not rows:
+        return (
+            heading
+            + '<p class="muted">No matching scientific attempts in this page.</p>'
+        )
+    sections = []
+    for row in rows:
+        attempt = row["attempt_id"]
+        result = data["benchmark_results"].get(attempt)
+        if result is None:
+            sections.append(
+                f"<details><summary>Absorbing slab · {_value(row['outcome'] or row['state'])}</summary>"
+                f"<p>Scientific result unavailable · {_value(row['error_code'])}</p>"
+                f'<a href="#receipt-{attempt}">Execution receipt</a></details>'
+            )
+            continue
+        status = "Passed" if result["validation"]["passed"] else "Failed"
+        final = result["convergence"][-1]
+        summary = (
+            f"Monte Carlo absorbing slab · {final['estimate']:.9f} · {status} · "
+            f"{_value(_stamp(row['created_at']))}"
+        )
+        attributes = " open" if params.get("attempt") == attempt else ""
+        fields = _properties(
+            (
+                ("Evidence", "Measured local CPU"),
+                ("Seed", result["fixture"]["seed"]),
+                ("NumPy", result["numpy_version"]),
+                ("Precision", result["fixture"]["precision"]),
+                ("Analytical reference", f"{result['reference']['value']:.12f}"),
+                (
+                    "Absolute error limit",
+                    f"{result['validation']['absolute_error_limit']:.9f}",
+                ),
+                ("Photons/s", result["photons_per_second"]),
+                ("Peak worker RSS KiB", result["peak_worker_rss_kib"]),
+                ("Through process exit ms", result["elapsed_ms"]),
+                ("Fixture SHA-256", result["fixture_sha256"]),
+                ("Counts SHA-256", result["counts_sha256"]),
+            )
+        )
+        counts = _table(
+            (
+                "Cumulative photons",
+                "Transmitted",
+                "Estimate",
+                "Wilson 95% lower",
+                "Wilson 95% upper",
+                "Absolute error",
+            ),
+            [
+                (
+                    point["samples"],
+                    point["transmitted"],
+                    f"{point['estimate']:.9f}",
+                    f"{point['lower']:.9f}",
+                    f"{point['upper']:.9f}",
+                    f"{point['absolute_error']:.9f}",
+                )
+                for point in result["convergence"]
+            ],
+        )
+        links = "".join(
+            f'<a href="/benchmark-export?attempt={attempt}&amp;format={kind}">{kind.upper()}</a>'
+            for kind in ("json", "csv", "svg")
+        )
+        sections.append(
+            f"<details{attributes}><summary>{summary}</summary>{fields}"
+            f'<div class="benchmark-plot">{slab_plot(result)}</div>{counts}'
+            f'<div class="pages">{links}<a href="/routing?attempt={attempt}#receipt-{attempt}">'
+            f'Routing receipt</a><a href="#receipt-{attempt}">Execution receipt</a></div></details>'
+        )
+    return heading + "".join(sections)
+
+
 def _receipt(row, view, phases):
     workload, decision = row["workload"], row["decision"]
     selected = (
@@ -670,7 +756,7 @@ def _receipt(row, view, phases):
             ]
         )
     return (
-        f"<details><summary>{_value(workload['capability'])} · {_value(row['source'])} · "
+        f'<details id="receipt-{row["attempt_id"]}"><summary>{_value(workload["capability"])} · {_value(row["source"])} · '
         f"{_value(row['outcome'] or row['state'])} · {_value(_stamp(row['created_at']))}</summary>{content}</details>"
     )
 
@@ -696,6 +782,7 @@ def render(data, view, params):
             ("end", "End UTC"),
             ("provider", "Provider"),
             ("resource", "Resource"),
+            ("source", "Evidence source"),
             ("hardware", "Hardware"),
             ("account", "Account alias"),
             ("capability", "Capability"),
@@ -718,6 +805,8 @@ def render(data, view, params):
     body += {"overview": _overview, "capacity": _capacity, "execution": _execution}.get(
         view, lambda _: ""
     )(data)
+    if view == "execution":
+        body += _benchmark_results(data, params)
     if view == "lifecycle":
         body += "<h2>Provider attempts awaiting reconciliation</h2>" + _table(
             (
@@ -817,14 +906,34 @@ def make_server(ledger, port=8890):
                     raise ValueError
                 url = urlsplit(self.path)
                 view = url.path.removeprefix("/") or "overview"
-                if url.netloc or view not in dict(VIEWS):
+                if url.netloc or view not in (*dict(VIEWS), "benchmark-export"):
                     self.send_error(404)
                     return
-                pairs = parse_qsl(url.query, max_num_fields=16, keep_blank_values=False)
+                pairs = parse_qsl(url.query, max_num_fields=17, keep_blank_values=False)
                 params = dict(pairs)
                 if len(params) != len(pairs):
                     raise ValueError
-                result = render(report(ledger, params), view, params).encode()
+                filename = None
+                if view == "benchmark-export":
+                    if params.keys() != {"attempt", "format"} or not fullmatch(
+                        r"[a-f0-9]{32}", params["attempt"]
+                    ):
+                        raise ValueError
+                    kind = params["format"]
+                    if kind not in ("json", "csv", "svg"):
+                        raise ValueError
+                    receipt, _ = ledger.attempt(params["attempt"])
+                    if not receipt or not receipt.slab_measurement:
+                        self.send_error(404)
+                        return
+                    body, mime = export_slab(receipt, kind)
+                    filename = f"absorbing-slab-{receipt.attempt_id}.{kind}"
+                else:
+                    body, mime = (
+                        render(report(ledger, params), view, params),
+                        "text/html",
+                    )
+                result = body.encode()
             except ValueError:
                 self.send_error(400)
                 return
@@ -832,7 +941,11 @@ def make_server(ledger, port=8890):
                 self.send_error(503)
                 return
             self.send_response(200)
-            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Content-Type", mime + "; charset=utf-8")
+            if filename:
+                self.send_header(
+                    "Content-Disposition", f'attachment; filename="{filename}"'
+                )
             self.send_header("Content-Length", str(len(result)))
             self.send_header("Cache-Control", "no-store")
             self.send_header("X-Content-Type-Options", "nosniff")

@@ -30,7 +30,7 @@ def main():
     bench = sub.add_parser("benchmark", help="Repeat a JSON request from stdin and report observed worker metrics")
     bench.add_argument("--repeat", type=int, default=3)
     report = sub.add_parser("compute-report", help="Read private compute receipts and usage")
-    for option in ("start", "end", "provider", "account", "resource", "hardware", "capability",
+    for option in ("start", "end", "source", "provider", "account", "resource", "hardware", "capability",
                    "implementation", "workload", "outcome", "request", "job", "attempt", "limit", "offset"):
         report.add_argument("--" + option)
     dashboard = sub.add_parser("compute-dashboard", help="Serve the read-only dashboard on loopback")

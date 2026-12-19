@@ -13,10 +13,12 @@ from .provider_profiles import profiles
 from .credits import PRICING_SOURCE, USABLE_CENTS
 from .phases import phases
 from .recovery import scope as attempt_target, unresolved as needs_reconciliation
+from .scientific import slab_result
 
 
 def report_options(params):
     allowed = {
+        "source",
         "start",
         "end",
         "limit",
@@ -489,5 +491,8 @@ def report(ledger, params):
         if not operational_truncated
         else None,
         "receipt_phases": {row.attempt_id: phases(row) for row in page},
+        "benchmark_results": {
+            row.attempt_id: slab_result(row) for row in page if row.slab_measurement
+        },
         "receipts": [row.model_dump(mode="json") for row in page],
     }
