@@ -151,6 +151,45 @@ class Ledger:
             recovery[0]
         ) if recovery else None
 
+    def save_portfolio(self, study_id, result):
+        body = json.dumps(result, separators=(",", ":"), allow_nan=False)
+        if len(body.encode()) > 4 * 2**20:
+            raise ValueError("Portfolio output exceeds the ledger record limit")
+        with self._open(write=True) as db:
+            db.execute(
+                "CREATE TABLE IF NOT EXISTS scientific_portfolio "
+                "(id TEXT PRIMARY KEY, created TEXT NOT NULL, body TEXT NOT NULL)"
+            )
+            db.execute(
+                "INSERT INTO scientific_portfolio VALUES (?, ?, ?)",
+                (study_id, _stamp(utcnow()), body),
+            )
+
+    def portfolios(self):
+        if not self.path.exists():
+            return []
+        with self._open() as db:
+            if not db.execute(
+                "SELECT 1 FROM sqlite_master WHERE name='scientific_portfolio'"
+            ).fetchone():
+                return []
+            return db.execute(
+                "SELECT id, created FROM scientific_portfolio ORDER BY created DESC LIMIT 20"
+            ).fetchall()
+
+    def portfolio(self, study_id):
+        if not self.path.exists():
+            return None
+        with self._open() as db:
+            if not db.execute(
+                "SELECT 1 FROM sqlite_master WHERE name='scientific_portfolio'"
+            ).fetchone():
+                return None
+            row = db.execute(
+                "SELECT body FROM scientific_portfolio WHERE id=?", (study_id,)
+            ).fetchone()
+        return json.loads(row[0]) if row else None
+
     def save_capacity(self, evidence: CapacityEvidence) -> bool:
         evidence = CapacityEvidence.model_validate_json(evidence.model_dump_json())
         with self._open(write=True) as db:

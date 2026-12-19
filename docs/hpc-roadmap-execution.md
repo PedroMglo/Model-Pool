@@ -641,7 +641,97 @@ have yet to be selected and pinned. The installed project environment lacks
 MCX/PMCX, a PosteriorDB-compatible Stan or PyMC installation, and Blender.
 The RTX was passively observed suspended. The initial result records
 therefore cover the local slab and synthetic tensor controls. The MCX,
-PosteriorDB, Cycles and 100-task comparisons remain open.
+PosteriorDB, Cycles and 100-task comparisons were still open after the
+initial controls.
+
+## RTX resume and first 100-task scientific portfolio
+
+The RTX 4060 was passively observed active before qualifying work. The
+initial observation showed 7,856 MiB free and no CUDA compute process.
+The portfolio deducted 2,048 MiB from that preflight value. The sustained
+trace separately models a resident workload leaving 1 GiB available.
+There was no deliberate eviction or device wake.
+
+| Measured fixture | Local result | Validation |
+| --- | --- | --- |
+| E5, 16 passages of 477–499 tokens | 6.528 s CPU and 4.487 s CUDA in one paired run | Maximum component difference 5.38 × 10⁻⁸ |
+| JAX 4096 matrix FP32, 64 iterations, JAX/jaxlib 0.11.1 | 21.743 s CPU and 14.997 s RTX through verified release. Synchronized work totaled 17.387 s and 0.986 s, respectively. | Same input digest, zero error at 17 reference cells, both owned processes released |
+| Published Einsum instance `qc_maxcut_n28_r3_p3` | 1.811 s median for the FLOP-oriented path and 0.298 s for the smaller-intermediate path, five kernel repeats per path | Complex64 relative residuals 2.32 × 10⁻⁶ and 3.80 × 10⁻⁶ against Complex128. Both sums matched the published result within 7.19 × 10⁻¹² relative error. |
+| PosteriorDB `radon_mn-radon_pooled` | Four independent chains of 5,000 direct conditional draws from a model-specific numerical marginal | Measured posterior means (1.36250, −0.58655, 0.79091), reference means (1.36277, −0.58704, 0.79098), max split R-hat 1.00003. The intervals met the predeclared comparison. |
+| Classroom, 320 × 180, frame 1, 4 spp | 1.856 s CPU, 1.360 s CUDA and 2.487 s OptiX, through PNG write. Sampled renderer VRAM peaked at 618 MiB CUDA and 590 MiB OptiX. | Same scene and camera. Normalized RGB RMSE against the matching CPU frame was 0.01666 for CUDA and 0.01617 for OptiX. Both GPU contexts were confirmed released. |
+| Classroom, 640 × 360, 64 spp | 58.258 s CPU, near the lower edge of the S band. Peak process RSS 793 MiB. | Actual PNG from the same scene, camera and seed. Larger-band schedules are projections. |
+
+The Einsum instance was obtained through ranged reads of the official
+552 MB archive. Its SHA-256 is
+`78dafff81d0a6ed54c4f7c35c9f678a45f784aa86aa41fdd3aae62573072e3a3`.
+The pinned instance accepts only the NumPy array constructors required by
+its file. Candidate paths that exceeded the local memory or operation bounds
+were screened out. [Einsum Benchmark dataset](https://zenodo.org/records/11477304)
+
+The pooled radon model, data and reference draws use PosteriorDB commit
+`91027f9cdd13b7e76283fec3f2898f59d4b83ec4`. Its conditional Gaussian and
+numerically integrated scale marginal give independent draws with no
+Markov-chain warm-up. Divergence diagnostics do not apply to this sampler.
+The posterior report includes the reference intervals and four downsampled
+traces for each parameter. [Pinned PosteriorDB](https://github.com/stan-dev/posteriordb/tree/91027f9cdd13b7e76283fec3f2898f59d4b83ec4)
+
+Classroom uses the CC0 scene distributed by Blender and the verified
+portable Blender 4.5.3 archive. The project extracted the archive locally.
+The standard Open Data launcher score remains pending.
+[Classroom scene and licence](https://www.blender.org/download/demo-files/)
+
+The two PMCX 0.7.1 attempts timed out before returning cube60 fluence.
+PMCX 0.8.1 was downloaded and verified in the project directory. Its
+bounded passive admission window ended with the GPU suspended. The
+slab result remains a separate CPU control. A cube60 measurement and
+calibration are still unavailable.
+
+### Portfolio replay and result access
+
+`scripts.scientific_portfolio` generates 25 tasks for each of the four
+scientific families. Four arrival traces share the same 100 IDs, versions,
+parameters and seeds across nine strategy configurations. The variants
+cover CPU, CPU and RTX, individual simulated T4/TPU resources, fixed and
+automatic placement. The replay records unsupported adapters, competing
+requests, deadlines, cancellation, single-device headroom and the last
+simulated release. The simulated scheduling result is separate from the
+measured calibration embedded for each workload family. The 10–14 GiB
+working sets were evaluated in simulation.
+
+| Trace | Automatic scheduled completions / 100 | Best other strategy | Common subset elapsed, automatic / baseline |
+| --- | ---: | --- | --- |
+| Regular | 56 | CPU + RTX, 56 | 173.068 s / 173.068 s across 56 IDs |
+| Sparse | 48 | CPU, 48 | 353.432 s / 353.432 s across 48 IDs |
+| Burst | 53 | CPU + RTX, 52 | 100.463 s / 97.068 s across 50 IDs |
+| Sustained | 45 | CPU + RTX, 47 | 69.618 s / 81.305 s across 42 IDs |
+
+Every configuration reconciles all 100 tasks. None produced 100 validated
+scientific results, so full makespan is absent. Simulated release timing is
+available separately. CUDA benefits the measured E5, JAX and Classroom
+cases locally. CPU remains suitable for the direct radon sampler.
+The replay supports keeping latency routing local. Real interference with
+a resident model, M–XL bands and comparable qualified provider timings
+still need evidence.
+
+```sh
+export PYTHONPATH=src HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
+store=benchmark-results/scientific-20261219
+python -m scripts.posterior_study --fixtures "$store/research-dependencies/posteriordb-radon"
+OPENBLAS_NUM_THREADS=4 python -m scripts.einsum_public_study --fixture "$store/research-dependencies/qc_maxcut_n28_r3_p3.pkl" --strategy memory
+python -m scripts.scientific_portfolio --store "$store" --rtx-free-mib 5808 --host-available-mib 17612 --record --csv "$store/replay.csv"
+python -m model_pool_mcp.cli --home "$store" compute-dashboard --port 8890
+```
+
+In the dashboard use **Execution Analytics → Benchmark Results →
+Scientific portfolios** and choose a trace and strategy. Select a task to
+inspect its inputs, expected validation, placement exclusions and the tagged
+measured calibration for its family. The PNG preview and Bayesian traces
+are read-only views of bounded data in the existing SQLite ledger. Two
+dashboard instances read the same stored portfolio and reproduced the JSON
+and CSV exports. The generated benchmark files and portable dependencies
+are project-local and stay outside Git. Their owner is the scientific
+research study. Review the portable artefacts after 14 days. The source
+commit and stored receipts are the recovery reference.
 
 Public execution uses local resources. Issue #18 remains open for external
 measurements, cost and availability evidence, and workload-specific

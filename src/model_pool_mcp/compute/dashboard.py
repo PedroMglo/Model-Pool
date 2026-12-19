@@ -1,5 +1,6 @@
 """Opt-in loopback presentation for the same read model used by compute-report."""
 
+import json
 from datetime import datetime, timezone
 from html import escape
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -8,6 +9,7 @@ from sqlite3 import Error as SQLiteError
 from urllib.parse import parse_qsl, urlencode, urlsplit
 
 from .contracts import SLAB_FIXTURE
+from .portfolio import export_portfolio_csv
 from .reports import report
 from .scientific import export_slab, slab_plot
 
@@ -375,7 +377,10 @@ def _benchmark_results(data, params):
         for row in data["receipts"]
         if row["workload"]["workload_class"] == SLAB_FIXTURE
     ]
-    heading = '<h2 id="benchmark-results">Benchmark Results</h2>'
+    heading = (
+        '<h2 id="benchmark-results">Benchmark Results</h2>'
+        '<p><a href="/portfolio">Scientific portfolios</a></p>'
+    )
     if not rows:
         return (
             heading
@@ -449,6 +454,157 @@ def _benchmark_results(data, params):
             f'Routing receipt</a><a href="#receipt-{attempt}">Execution receipt</a></div></details>'
         )
     return heading + "".join(sections)
+
+
+def _portfolio_page(studies, study, params):
+    def link(label, **query):
+        return f'<a href="/portfolio?{escape(urlencode(query), quote=True)}">{escape(label)}</a>'
+
+    content = "<h1>Scientific portfolios</h1>"
+    if not study:
+        content += '<p class="muted">No stored scientific portfolio.</p>'
+    else:
+        identity = study["study_id"]
+        trace = params.get("trace", next(iter(study["traces"])))
+        strategies = study["traces"][trace]["strategies"]
+        selected = params.get("strategy", next(iter(strategies)))
+        metrics = strategies[selected]
+        content += '<p>Simulated schedules. Scientific outputs require separate measured evidence.</p>'
+        content += '<nav aria-label="Studies">' + "".join(
+            link(created, study=study_id) for study_id, created in studies
+        ) + "</nav>"
+        content += '<nav aria-label="Arrival traces">' + "".join(
+            link(name, study=identity, trace=name, strategy=selected) for name in study["traces"]
+        ) + "</nav>"
+        content += _table(
+            ("Strategy", "Scheduled", "Scientifically validated", "Allocated remote ms", "Idle ms", "p95 scheduled ms", "Full makespan"),
+            [
+                (strategy, row["scheduled_completions"], row["scientifically_validated"],
+                 row["allocated_remote_ms"], row["idle_remote_ms"], row["p95_scheduled_latency_ms"],
+                 row["full_makespan_ms"])
+                for strategy, row in strategies.items()
+            ],
+        )
+        content += '<nav aria-label="Strategies">' + "".join(
+            link(name, study=identity, trace=trace, strategy=name) for name in strategies
+        ) + "</nav>"
+        content += '<div class="pages">' + "".join(
+            f'<a href="/portfolio-export?study={identity}&amp;format={kind}">{kind.upper()}</a>'
+            for kind in ("json", "csv")
+        ) + "</div>"
+        horizon = max(1, study["horizon_ms"])
+        completion = sorted(
+            row["result_ms"] for row in metrics["tasks"].values()
+            if row["status"] == "scheduled-completion"
+        )
+        points = ["35,149"]
+        for index, timestamp in enumerate(completion):
+            x = 35 + min(horizon, timestamp) * 650 / horizon
+            points.extend((f"{x:.2f},{149 - index * 1.15:.2f}", f"{x:.2f},{149 - (index + 1) * 1.15:.2f}"))
+        points.append(f"685,{149 - len(completion) * 1.15:.2f}")
+        content += (
+            f"<h2>{escape(trace)} · {escape(selected)}</h2>"
+            '<div class="benchmark-plot"><svg xmlns="http://www.w3.org/2000/svg" '
+            'viewBox="0 0 720 185" width="720" height="185" role="img">'
+            '<title>Cumulative simulated task completions</title>'
+            '<path d="M35 32V149H685" stroke="#90a4ae" fill="none"/>'
+            f'<polyline points="{" ".join(points)}" stroke="#a9ebc6" stroke-width="2" fill="none"/>'
+            '<text x="35" y="170" fill="#eef3f6">0 s</text>'
+            f'<text x="685" y="170" text-anchor="end" fill="#eef3f6">{horizon / 1000:g} s</text>'
+            '<text x="28" y="38" text-anchor="end" fill="#eef3f6">100</text></svg></div>'
+        )
+        rows = study["manifest"]
+        family = params.get("family")
+        resource = params.get("resource")
+        memory = params.get("memory")
+        common = dict(study=identity, trace=trace, strategy=selected)
+        content += '<nav aria-label="Families">' + link("All families", **common) + "".join(
+            link(name, **common, family=name) for name in sorted({task["family"] for task in rows})
+        ) + "</nav>"
+        content += '<nav aria-label="Resources">' + "".join(
+            link(name, **common, resource=name)
+            for name in sorted({row["resource"] for row in metrics["tasks"].values() if row.get("resource")})
+        ) + "</nav>"
+        if params.get("task"):
+            task_id = params["task"]
+            task = next(item for item in rows if item["id"] == task_id)
+            result = metrics["tasks"][task_id]
+            content += f"<h2>{escape(task_id)}</h2>" + _properties((
+                ("Fixture", task["fixture"]),
+                ("Output expected", task["output"]),
+                ("Validation required", task["validation"]),
+                ("Scientific result", result.get("scientific_validation", "unavailable")),
+                ("Schedule status", result["status"]),
+                ("Measured result checksum", (study["calibrations"].get(task["family"]) or {}).get("sha256")),
+            ))
+            for title, field in (("Workload parameters", task["parameters"]),
+                                 ("Simulated phases in ms", result.get("phases_ms", {})),
+                                 ("Rejected alternatives", result.get("reasons", {}))):
+                content += f"<h3>{title}</h3>" + _properties(field.items())
+            calibration = study["calibrations"].get(task["family"])
+            if calibration:
+                content += "<h3>Measured calibration for this workload family</h3>"
+                output = calibration.get("scientific_summary", {})
+                content += _properties(
+                    (key.replace("_", " "), value)
+                    for key, value in output.items() if not isinstance(value, (dict, list))
+                )
+                preview = calibration.get("preview_png")
+                if preview and len(preview) <= 350_000 and fullmatch(r"[a-zA-Z0-9+/=]+", preview):
+                    content += (
+                        f'<img src="data:image/png;base64,{preview}" width="320" height="180" '
+                        'alt="Measured CPU render of the Classroom scene">'
+                    )
+                parameters = output.get("parameters", {})
+                if parameters:
+                    content += _table(
+                        ("Parameter", "Mean", "Reference mean", "95% credible interval", "Split R-hat"),
+                        [(parameter, value["mean"], value["reference_mean"],
+                          value["credible_interval_95"], value["split_rhat"])
+                         for parameter, value in parameters.items()],
+                    )
+                    for parameter, value in parameters.items():
+                        traces = value.get("trace_samples", [])
+                        if not traces:
+                            continue
+                        low, high = min(map(min, traces)), max(map(max, traces))
+                        if low == high:
+                            continue
+                        content += (
+                            '<div class="benchmark-plot"><svg xmlns="http://www.w3.org/2000/svg" '
+                            'viewBox="0 0 720 130" width="720" height="130" role="img">'
+                            f'<title>Measured {escape(parameter)} trace</title>'
+                            f'<text x="35" y="20" fill="#eef3f6">{escape(parameter)} · four chains</text>'
+                        )
+                        for trace_values, color in zip(traces, ("#a9ebc6", "#7dd3fc", "#ffd59c", "#e9abf9"), strict=True):
+                            coords = " ".join(
+                                f"{35 + index * 650 / max(1, len(trace_values) - 1):.2f},"
+                                f"{115 - 80 * (sample - low) / (high - low):.2f}"
+                                for index, sample in enumerate(trace_values)
+                            )
+                            content += f'<polyline points="{coords}" fill="none" stroke="{color}" opacity=".72"/>'
+                        content += "</svg></div>"
+            content += '<p><a href="/execution#benchmark-results">Measured CPU slab results and routing receipts</a></p>'
+        else:
+            for task in rows:
+                task_id = task["id"]
+                result = metrics["tasks"][task_id]
+                if family and family != task["family"] or resource and resource != result.get("resource"):
+                    continue
+                if memory is not None and task["memory_mib"] != int(memory):
+                    continue
+                content += (
+                    '<p class="table" style="padding:8px">'
+                    + link(task_id, **common, task=task_id)
+                    + f' · {_value(result["status"])} · {_value(result.get("resource"))}'
+                    + " · " + link(f'{task["memory_mib"]} MiB', **common, memory=task["memory_mib"])
+                    + f' · {_value(result.get("result_ms"))} ms</p>'
+                )
+    return (
+        '<!doctype html><html lang="en"><meta charset="utf-8"><title>Scientific portfolios</title>'
+        f'<style>{STYLE}</style><main><p><a href="/execution#benchmark-results">Execution Analytics</a></p>'
+        f"{content}</main></html>"
+    )
 
 
 def _receipt(row, view, phases):
@@ -906,7 +1062,7 @@ def make_server(ledger, port=8890):
                     raise ValueError
                 url = urlsplit(self.path)
                 view = url.path.removeprefix("/") or "overview"
-                if url.netloc or view not in (*dict(VIEWS), "benchmark-export"):
+                if url.netloc or view not in (*dict(VIEWS), "benchmark-export", "portfolio", "portfolio-export"):
                     self.send_error(404)
                     return
                 pairs = parse_qsl(url.query, max_num_fields=17, keep_blank_values=False)
@@ -914,7 +1070,33 @@ def make_server(ledger, port=8890):
                 if len(params) != len(pairs):
                     raise ValueError
                 filename = None
-                if view == "benchmark-export":
+                if view in ("portfolio", "portfolio-export"):
+                    studies = ledger.portfolios()
+                    identity = params.get("study", studies[0][0] if studies else None)
+                    if identity is not None and not fullmatch(r"[a-f0-9]{32}", identity):
+                        raise ValueError
+                    study = ledger.portfolio(identity) if identity else None
+                    if (identity and not study) or (view == "portfolio-export" and not study):
+                        self.send_error(404)
+                        return
+                    if view == "portfolio-export":
+                        kind = params.get("format")
+                        if kind not in ("json", "csv"):
+                            raise ValueError
+                        body, mime = (
+                            (json.dumps(study, indent=2) + "\n", "application/json")
+                            if kind == "json" else (export_portfolio_csv(study), "text/csv")
+                        )
+                        filename = f"scientific-portfolio-{identity}.{kind}"
+                    else:
+                        if params.keys() - {"study", "trace", "strategy", "task", "family", "resource", "memory"}:
+                            raise ValueError
+                        try:
+                            body, mime = _portfolio_page(studies, study, params), "text/html"
+                        except (KeyError, StopIteration):
+                            self.send_error(404)
+                            return
+                elif view == "benchmark-export":
                     if params.keys() != {"attempt", "format"} or not fullmatch(
                         r"[a-f0-9]{32}", params["attempt"]
                     ):
@@ -952,7 +1134,7 @@ def make_server(ledger, port=8890):
             self.send_header("Referrer-Policy", "no-referrer")
             self.send_header(
                 "Content-Security-Policy",
-                "default-src 'none'; style-src 'unsafe-inline'; "
+                "default-src 'none'; style-src 'unsafe-inline'; img-src data:; "
                 "form-action 'self'; frame-ancestors 'none'; base-uri 'none'",
             )
             self.end_headers()
