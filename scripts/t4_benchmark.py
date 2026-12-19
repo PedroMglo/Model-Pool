@@ -175,6 +175,7 @@ def comparison(samples, expected):
 async def run_live(provider, size, ledger, args):
     if provider == "modal":
         import modal
+
         from scripts.modal_t4_pilot import run
 
         return await run(
@@ -191,7 +192,7 @@ async def run_live(provider, size, ledger, args):
     if not project or not provider_mcp.GOOGLE_PROJECT.fullmatch(project):
         raise ValueError("Select the approved billing-disabled Colab project")
     headers = {"Authorization": f"Bearer {token}", "x-goog-user-project": project}
-    async with provider_mcp._session(provider, headers=headers) as session:
+    async with provider_mcp._session(provider, headers=headers, timeout=105) as session:
         return await run(
             session,
             ledger,
@@ -220,10 +221,14 @@ def main():
     ledger = Ledger(root())
     data = {"fixture_seed": SEED, "precision": "fp32", "sizes": {}}
     now = utcnow()
+    live_stopped = False
     for size, (train, test) in SIZES.items():
         rows = {provider: [] for provider in PROVIDERS}
         rows[CPU] = [local_sample(size) for _ in range(args.repeat)]
-        if args.live:
+        if args.live and not live_stopped:
+            baseline = comparison(rows, args.repeat)[CPU]
+            live_stopped = baseline["comparable_samples"] != args.repeat
+        if args.live and not live_stopped:
             for _ in range(args.repeat):
                 try:
                     receipt = asyncio.run(run_live(args.live, size, ledger, args))
@@ -236,9 +241,12 @@ def main():
                             "reason": type(error).__name__,
                         }
                     )
+                    live_stopped = True
                     break
                 rows[args.live].append(provider_sample(receipt))
-                if receipt.release_status != "confirmed":
+                live = comparison(rows, args.repeat)[args.live]
+                if live["comparable_samples"] != len(rows[args.live]):
+                    live_stopped = True
                     break
         for provider in PROVIDERS[1:]:
             if provider == args.live:
@@ -264,7 +272,7 @@ def main():
         }
     print(json.dumps(data, indent=2))
     return int(
-        any(
+        live_stopped or any(
             row["providers"][CPU]["comparable_samples"] != args.repeat
             for row in data["sizes"].values()
         )

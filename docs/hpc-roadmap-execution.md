@@ -14,8 +14,12 @@ Modal admits a bounded pilot only against current USD billing evidence.
 Reservations account for pending credits and survive confirmed termination.
 They are closed by attributable billing evidence or proof that Sandbox creation
 was never submitted. A simulated stale observation, oversize usage cap and
-insufficient unreserved balance all prevented Sandbox creation. Real Modal
-billing ingestion for the historical pilot remains unconfirmed.
+insufficient unreserved balance all prevented Sandbox creation. A later
+read-only Starter workspace check showed USD 30.00 in credits, USD 0.00
+in displayed aggregate usage and a USD 0.00 net spend limit. Usage and
+resource breakdowns supplied no exact cost for the historical sandbox.
+The ledger therefore retains the workspace observation and leaves the
+cost of that execution unknown.
 
 ## Benchmark evidence
 
@@ -32,10 +36,33 @@ fixture process. The computation column is the timed fixture computation.
 
 The earlier headless Colab observations for the small workload were 18.611 s
 and 16.853 s through confirmed release. The earlier Modal observation was
-70.047 s. These receipts predate the digest checks and provide screening
-context. They do not establish three-size benefit or comparable p95.
-The present session has no supplied Colab, Modal or Kaggle token and the
-Modal observation is stale. No new cloud resources were requested.
+70.047 s. Those receipts predate the digest checks and provide screening
+context.
+
+A subsequent pass measured one cold CPU worker and one independent Colab
+runtime per size with the current fixture. All input and prediction digests
+matched the corresponding CPU result. The request-to-release measurement
+includes the provider preflight for Colab and process exit for the CPU.
+
+| Size | Held-out accuracy | CPU compute | Colab compute | CPU end-to-end | Colab end-to-end |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Small | 98.44% | 16 ms | 311 ms | 2.423 s | 19.888 s |
+| Medium | 99.61% | 17 ms | 476 ms | 2.044 s | 26.861 s |
+| Large | 99.69% | 95 ms | 387 ms | 2.377 s | 21.326 s |
+
+PyTorch versions were 2.9.1+cpu and 2.14.1+cu130. All three Colab
+runtimes were independently confirmed released and Google Cloud reported
+billing disabled before and after the pass. The measured result supports
+keeping this fixture on the CPU. The series has one remote sample per size
+and leaves p95 and current Colab quota unknown. Modal has yet to supply
+digest-qualified samples for these sizes.
+
+The local `embed` baseline used the installed E5 model, short synthetic
+passages and a cold worker per request. All five calls per batch size
+completed. Median wall times were 1.865 s for one passage, 2.340 s for four
+and 2.157 s for sixteen. Peak worker RSS was 1,174 MiB across the three
+batches. These are local service timings for small inputs. They leave the
+accelerated adapter and its representation parity to a separate test.
 
 ## Accounting and routing
 

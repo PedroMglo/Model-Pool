@@ -119,8 +119,11 @@ opt-in via `--live google-colab --account ACCOUNT_ALIAS
 --colab-billing-disabled-project PROJECT` or `--live modal --account ACCOUNT_ALIAS
 --modal-workspace WORKSPACE`. Colab uses the approved billing-disabled project
 and a Free T4 specification. Modal verifies the authenticated workspace and
-uses the reserved-credit gate. A failed gate stops further samples of that size.
-The study uses synthetic inputs and ephemeral resources.
+uses the reserved-credit gate. The live sweep stops with a nonzero exit status
+after a failed CPU reference, a failed admission check, an incomplete result,
+a parity mismatch or unconfirmed release. The report retains the attempted
+sizes and the local reference for the rest. The study uses synthetic inputs
+and ephemeral resources.
 
 Shadow mode is enabled only with `MODEL_POOL_SHADOW_ROUTING=1`. Every operation
 still follows its actual local decision. The Routing view displays the shadow
