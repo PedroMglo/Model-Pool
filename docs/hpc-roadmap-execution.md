@@ -61,9 +61,11 @@ A supervised Modal Starter T4 pilot completed the large workload in
 sandbox and confirm its exit. Input and prediction digests matched the five
 CPU samples and held-out accuracy was 99.69%. The CPU median was 3.246 s
 end to end with 133 ms of computation. Modal used PyTorch 2.14.1+cu130.
-The pilot used included credits under a verified USD 0 spend limit. The
-workspace reported USD 0 billed and the reservation stays pending until
-the provider report identifies the amount attributable to this sandbox.
+The pilot used included credits under a verified USD 0 spend limit. After
+the hourly window closed, the provider matched a metered charge of
+USD 0.00068820 to the pilot and reported USD 0 billed for the workspace.
+The ledger closed the reservation as covered. The temporary token was
+revoked and a fresh client confirmed it could no longer authenticate.
 
 The local `embed` baseline used the installed E5 model, short synthetic
 passages and a cold worker per request. All five calls per batch size
