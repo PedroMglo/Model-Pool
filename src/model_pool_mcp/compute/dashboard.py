@@ -389,6 +389,16 @@ def _receipt(row, view, phases):
         ("Assignment", row["assignment_id"]),
     ]
     content = _properties(fields)
+    shape = row.get("embedding_shape")
+    if view == "routing" and shape:
+        counts = shape["token_counts"]
+        content += _properties([
+            ("Embedding role", shape["role"]),
+            ("Tokens per input", f"{min(counts)}–{max(counts)}"),
+            ("ONNX Runtime", shape["runtime_version"]),
+            ("CPU threads", shape["threads"]),
+            ("Shadow device check ms", row["shadow_device_check_ms"]),
+        ])
     if view in ("execution", "lifecycle"):
         content += _properties(
             [

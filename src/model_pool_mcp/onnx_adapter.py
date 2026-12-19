@@ -65,7 +65,7 @@ class Engine:
         exp = self.np.exp(logits - logits.max())
         return {labels[i]: float(exp[i] / exp.sum()) for i in labels}
 
-    def run(self, capability: str, data: dict, language: str) -> dict:
+    def run(self, capability: str, data: dict, language: str, *, token_counts=None) -> dict:
         if capability == "verify_claim":
             scores = self.nli(data["evidence"], data["claim"])
             return {"relation": max(scores, key=scores.get), "scores": scores,
@@ -106,6 +106,8 @@ class Engine:
                 text = data["embedding_role"] + ": " + item if capability == "embed" else item
                 hidden, mask = self.infer(text, output="last_hidden_state")
                 vectors.append(self._embedding_vector(hidden, mask, expected_dim))
+                if token_counts is not None:
+                    token_counts.append(len(mask))
             return {"vectors": vectors, "dimension": expected_dim, "role": data["embedding_role"],
                     "pooling": "masked_mean_l2", "limitations": ["Use same representation ID for all indexed vectors."]}
         raise PoolError("unsupported_capability", capability)

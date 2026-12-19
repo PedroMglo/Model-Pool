@@ -24,6 +24,7 @@ def main():
     try:
         job = json.load(sys.stdin)
         diagnostics = job.get("diagnostics") is True
+        token_counts = [] if job.get("embedding_shape") is True else None
         started = monotonic()
         with redirect_stdout(sys.stderr):
             if job["capability"] == "inspect_python":
@@ -37,8 +38,17 @@ def main():
             else:
                 from .onnx_adapter import Engine
                 result = Engine(Path(job["directory"]), job["threads"], job["artifacts"]).run(
-                    job["capability"], job["inputs"], job["language"])
-        _respond({"result": result}, started)
+                    job["capability"], job["inputs"], job["language"], token_counts=token_counts)
+        payload = {"result": result}
+        if token_counts:
+            from onnxruntime import __version__
+            payload["embedding_shape"] = {
+                "role": result["role"],
+                "token_counts": sorted(token_counts),
+                "runtime_version": __version__,
+                "threads": job["threads"],
+            }
+        _respond(payload, started)
     except PoolError as exc:
         if diagnostics:
             traceback.print_exc(file=sys.stderr)

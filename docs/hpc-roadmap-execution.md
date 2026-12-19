@@ -184,9 +184,41 @@ took 44 ms at the median and 1.962 s at the maximum. All timed processes
 exited, and the final NVIDIA compute process list was empty. These measurements
 justify a local CUDA candidate for this near-limit input shape. Batch count
 alone is insufficient to identify it because the short and medium 16-item
-fixtures have different costs. Admission will need measured token shape and
-device availability. The reported intervals cover the study harness. They
-leave full MCP delivery latency, device memory peaks and energy unmeasured.
+fixtures have different costs. The reported intervals cover the study harness.
+They leave full MCP delivery latency, device memory peaks and energy unmeasured.
+
+### Local CUDA shadow recommendation
+
+A separate set of 20 paired cold processes compared the per-input CPU worker
+algorithm with padded CUDA using the same near-limit fixture. End-to-end p95
+was **5.038 s on CPU and 2.975 s on the RTX**, a **41.0% reduction** including
+the CUDA availability check. The largest absolute vector difference was
+5.38e-8. Before each CUDA run the single RTX 4060 Laptop GPU was idle and
+reported 7,856 MiB free with NVIDIA driver 620.85.02.
+
+With `MODEL_POOL_SHADOW_ROUTING=1`, the existing CPU worker reports the
+embedding role, sorted input token counts, runtime version and thread count
+in its private receipt. The shadow router requires a matching profile and
+model revision, paired timing and parity evidence, the qualified hardware
+and driver, and an idle GPU with at least the free memory observed during
+qualification. This is a read-only device probe. The CUDA recommendation
+appears in Routing Intelligence with the timing evidence and the separately
+measured device check. Reported free memory is an admission observation.
+[NVIDIA device query reference](https://docs.nvidia.com/deploy/nvidia-smi/index.html)
+
+To produce an evidence entry, run `python -m scripts.e5_cuda_study --size 16
+--batch --cpu-per-input --text-repetitions 11 --repeat 20`, then pass the
+result JSON to `python -m scripts.e5_cuda_study --shadow-report <study.json>`.
+The converter prints the existing snapshot format for operator review. Store
+the reviewed entry in `$MODEL_POOL_HOME/.compute/shadow-v1.json` with mode
+0600, preserving other snapshot entries.
+
+Two actual local MCP calls exercised the same shadow path in an isolated
+model home. The 477–499-token fixture recorded a GPU shadow recommendation
+and a 1.983 s availability check. The 47–49-token fixture recorded a CPU
+recommendation and skipped the device query. Both executed on the CPU and
+their workers exited. The shadow comparison leaves live CUDA delivery
+through the MCP production path unqualified.
 
 ## Accounting and routing
 

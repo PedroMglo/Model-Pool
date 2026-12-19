@@ -121,10 +121,10 @@ def local_attempt(request_id, index, capability, inputs):
         )
 
 
-def shadow(trace, language):
+def shadow(trace, language, *, embedding_shape=None):
     from .shadow import project
 
-    project(trace, language)
+    project(trace, language, embedding_shape=embedding_shape)
 
 
 def builtin_revision(capability):

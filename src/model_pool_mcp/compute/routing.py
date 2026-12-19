@@ -38,7 +38,7 @@ class Observation(Contract):
     target: Target
     observed_at: AwareDatetime
     valid_until: AwareDatetime | None = None
-    source: Literal["synthetic"] = "synthetic"
+    source: Literal["synthetic", "local-device-probe"] = "synthetic"
     eligibility: Literal["eligible", "ineligible", "unknown"]
     availability: Availability
     queue: QueueEvidence | None = None
@@ -51,6 +51,8 @@ class Observation(Contract):
 
     @model_validator(mode="after")
     def check_values(self):
+        if self.source == "local-device-probe" and self.target.external:
+            raise ValueError("A local device probe cannot observe a provider resource")
         if self.valid_until is not None and self.valid_until <= self.observed_at:
             raise ValueError("Observation expiry must follow its timestamp")
         if (
@@ -145,6 +147,16 @@ class PlacementPolicy(Contract):
     allow_local_fallback: bool = False
     deadline_ms: Annotated[int, Field(gt=0)] | None = None
     minimum_gain: Annotated[float, Field(ge=0, lt=1)] = 0.20
+    compare_local_accelerators: bool = False
+
+
+def has_comparable_measurements(estimate, as_of):
+    return (
+        estimate is not None
+        and estimate.source == "measured-history"
+        and estimate.samples >= 20
+        and as_of - timedelta(days=30) <= estimate.observed_until <= as_of
+    )
 
 
 def _external_reasons(candidate, workload, policy, estimate):
@@ -295,6 +307,23 @@ def decide(
     # Catalogue order is the existing deterministic local priority, including when evidence is absent.
     selected = local[0] if local else None
     rationale = "local-catalogue-priority" if local else "no-admissible-placement"
+    if policy.compare_local_accelerators and selected is not None:
+        baseline = alternatives[selected].estimate
+        if has_comparable_measurements(baseline, policy.as_of):
+            qualified = [
+                i
+                for i in local
+                if alternatives[i].target.device_kind != "cpu"
+                and alternatives[i].availability == "available"
+                and candidates[i].observation.source == "local-device-probe"
+                and has_comparable_measurements(alternatives[i].estimate, policy.as_of)
+                and alternatives[i].estimate.p95_ms
+                <= baseline.p95_ms * (1 - policy.minimum_gain)
+                and alternatives[i].estimate.p95_ms < baseline.p95_ms
+            ]
+            if qualified:
+                selected = min(qualified, key=lambda i: alternatives[i].estimate.p95_ms)
+                rationale = "measured-local-accelerator-gain"
     if remote:
         best = min(
             remote,

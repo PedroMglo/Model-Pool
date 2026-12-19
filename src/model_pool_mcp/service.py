@@ -110,7 +110,10 @@ def _run_worker(capability: str, req: Request, trace, *, diagnostics: bool = Fal
         provenance = {"model": model["id"], "source": model["source"], "engine": model["engine"],
                       "revision": lock["revision"], "qualification": "experimental",
                       "dependencies": {dep:installed(candidate(dep))["revision"] for dep in model.get("requires",[])}}
-    compute.shadow(trace, req.language)
+    if capability == "embed" and provenance.get("model") == "e5-small":
+        job["embedding_shape"] = os.getenv("MODEL_POOL_SHADOW_ROUTING") == "1"
+    if not job.get("embedding_shape"):
+        compute.shadow(trace, req.language)
     timeout = get_int("MODEL_POOL_TIMEOUT_SECONDS", 180 if capability in ("analyze_document","transcribe","extract_entities") else 60, 1, 600)
     env = {**os.environ,"HF_HUB_OFFLINE":"1","TRANSFORMERS_OFFLINE":"1","CUDA_VISIBLE_DEVICES":"",
            "OMP_NUM_THREADS":str(job["threads"])}
@@ -145,7 +148,11 @@ def _run_worker(capability: str, req: Request, trace, *, diagnostics: bool = Fal
         "worker_pipeline_ms", "cpu_core_seconds", "peak_worker_rss_kib",
     )})
     if "error" in payload:
+        if job.get("embedding_shape"):
+            compute.shadow(trace, req.language)
         raise PoolError(payload["error"]["code"], payload["error"]["message"])
+    if job.get("embedding_shape"):
+        compute.shadow(trace, req.language, embedding_shape=payload.get("embedding_shape"))
     result = payload["result"]
     if capability in ("embed","embed_code"):
         suffix = "onnx-fp32:e5-mean-l2-v1" if capability == "embed" else "onnx-int8:jina-code-mean-l2-v1"

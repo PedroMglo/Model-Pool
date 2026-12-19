@@ -66,6 +66,24 @@ class Workload(Contract):
     representation: Slug | None = None
 
 
+EmbeddingTokenCount = Annotated[int, Field(ge=1, le=512, strict=True)]
+
+
+class EmbeddingShape(Contract):
+    role: Literal["query", "passage"]
+    token_counts: Annotated[
+        tuple[EmbeddingTokenCount, ...], Field(min_length=1, max_length=16)
+    ]
+    runtime_version: Slug
+    threads: Annotated[int, Field(ge=1, le=16)]
+
+    @model_validator(mode="after")
+    def check_order(self):
+        if self.token_counts != tuple(sorted(self.token_counts)):
+            raise ValueError("Token counts must be sorted")
+        return self
+
+
 class TimingEstimate(Contract):
     source: Literal["measured-history", "synthetic"]
     p50_ms: NonNegative
@@ -303,6 +321,8 @@ class Receipt(Contract):
     workload: Workload
     decision: RoutingDecision | None = None
     shadow_decision: RoutingDecision | None = None
+    embedding_shape: EmbeddingShape | None = None
+    shadow_device_check_ms: NonNegative | None = None
     target: Target | None = None
     assignment_id: OpaqueId | None = None
     device_refs: Annotated[tuple[OpaqueId, ...], Field(max_length=16)] = ()
@@ -350,6 +370,14 @@ class Receipt(Contract):
 
     @model_validator(mode="after")
     def check_invariants(self):
+        if self.embedding_shape is not None and (
+            self.source != "local-worker"
+            or self.workload.capability != "embed"
+            or len(self.embedding_shape.token_counts) != self.workload.size
+        ):
+            raise ValueError(
+                "Embedding token profile must match a local embed workload"
+            )
         stamps = [
             self.created_at,
             self.allocation_requested_at,

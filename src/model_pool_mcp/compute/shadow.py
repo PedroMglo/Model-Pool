@@ -4,14 +4,24 @@ import os
 import sqlite3
 import stat
 from datetime import timedelta
+from subprocess import SubprocessError
+from time import monotonic
 from typing import Annotated, Literal
 
-from pydantic import AwareDatetime, Field
+from pydantic import AwareDatetime, Field, model_validator
 
-from .contracts import Contract, Implementation, Slug, Target, utcnow
+from .contracts import Contract, EmbeddingShape, Implementation, Slug, Target, utcnow
 from .ledger import LOG
+from .local_cuda import probe_cuda
 from .provider_profiles import profiles
-from .routing import Candidate, PlacementPolicy, Workload, decide
+from .routing import (
+    Candidate,
+    Observation,
+    PlacementPolicy,
+    Workload,
+    decide,
+    has_comparable_measurements,
+)
 
 CAPABILITIES = ("embed", "classify", "solve_linear")
 
@@ -52,9 +62,15 @@ class ParityEvidence(Contract):
         }
 
 
+class CudaQualification(Contract):
+    driver_version: Slug
+    observed_free_mib: Annotated[int, Field(gt=0)]
+
+
 class ShadowEntry(Contract):
     candidate: Candidate
     parity: ParityEvidence | None = None
+    cuda: CudaQualification | None = None
 
 
 class ShadowSnapshot(Contract):
@@ -63,6 +79,23 @@ class ShadowSnapshot(Contract):
     language: Literal["pt", "en", "multilingual"]
     local_candidate: Candidate
     alternatives: Annotated[tuple[ShadowEntry, ...], Field(max_length=8)]
+    embedding_shape: EmbeddingShape | None = None
+
+    @model_validator(mode="after")
+    def check_cuda_scope(self):
+        cuda = [entry for entry in self.alternatives if entry.cuda is not None]
+        if cuda and (
+            len(cuda) != 1
+            or self.embedding_shape is None
+            or self.workload.capability != "embed"
+            or len(self.embedding_shape.token_counts) != self.workload.size
+            or cuda[0].candidate.target.external
+            or cuda[0].candidate.target.device_kind != "gpu"
+        ):
+            raise ValueError(
+                "CUDA shadow evidence requires one local GPU and its measured embedding shape"
+            )
+        return self
 
 
 def _snapshots(ledger):
@@ -121,7 +154,83 @@ def _local_contract(implementation):
     return implementation.model_copy(update=fields)
 
 
-def project(trace, language):
+def _cuda_candidate(trace, entry, snapshot, workload, selected, now):
+    candidate = entry.candidate
+    parity_ok = entry.parity and entry.parity.matches(
+        selected, candidate.implementation, now
+    )
+    if not parity_ok or not candidate.qualified:
+        return candidate.model_copy(
+            update={
+                "local_admission": (*candidate.local_admission, "parity-unverified")
+            }
+        )
+    baseline = snapshot.local_candidate
+    if (
+        baseline.estimate_workload != workload
+        or candidate.estimate_workload != workload
+        or not has_comparable_measurements(baseline.estimate, now)
+        or not has_comparable_measurements(candidate.estimate, now)
+        or (
+            candidate.estimate.samples,
+            candidate.estimate.observed_from,
+            candidate.estimate.observed_until,
+        )
+        != (
+            baseline.estimate.samples,
+            baseline.estimate.observed_from,
+            baseline.estimate.observed_until,
+        )
+    ):
+        return candidate.model_copy(
+            update={
+                "local_admission": (
+                    *candidate.local_admission,
+                    "comparable-timing-missing",
+                )
+            }
+        )
+    started = monotonic()
+    observation = None
+    try:
+        device = probe_cuda()
+        if (
+            device.target != candidate.target
+            or device.driver_version != entry.cuda.driver_version
+        ):
+            reason = "device-identity-changed"
+        elif device.busy:
+            reason = "device-in-use"
+        elif device.free_mib < entry.cuda.observed_free_mib:
+            reason = "device-headroom-below-qualification"
+        else:
+            reason = None
+        if device.target == candidate.target:
+            observation = Observation(
+                target=device.target,
+                source="local-device-probe",
+                observed_at=utcnow(),
+                eligibility="eligible" if reason is None else "unknown",
+                availability="available" if reason is None else "unknown",
+                device_memory_free_bytes=device.free_mib * 1024**2,
+            )
+    except (OSError, SubprocessError, ValueError):
+        reason = "device-observation-unavailable"
+    finally:
+        trace.update(
+            persist=False, shadow_device_check_ms=(monotonic() - started) * 1000
+        )
+    return candidate.model_copy(
+        update={
+            "local_admission": (*candidate.local_admission, reason)
+            if reason
+            else candidate.local_admission,
+            "observation": observation,
+        }
+    )
+
+
+def project(trace, language, *, embedding_shape=None):
     if os.getenv("MODEL_POOL_SHADOW_ROUTING") != "1":
         return
     receipt = trace.receipt
@@ -139,6 +248,12 @@ def project(trace, language):
             else None
         )
         workload = receipt.workload
+        shape = None
+        if selected and selected.capability == "embed" and embedding_shape is not None:
+            shape = EmbeddingShape.model_validate(embedding_shape)
+            if len(shape.token_counts) != workload.size:
+                raise ValueError("Worker token counts do not match request size")
+            trace.update(persist=False, embedding_shape=shape)
         if selected:
             workload = workload.model_copy(
                 update={
@@ -147,17 +262,18 @@ def project(trace, language):
                 }
             )
         now = utcnow()
-        snapshot = next(
-            (
-                entry
-                for entry in _snapshots(trace.ledger)
-                if selected is not None
-                and entry.workload == workload
-                and entry.language == language
-                and entry.local_candidate.implementation == selected
-                and entry.local_candidate.target == actual.selection.target
-            ),
-            None,
+        matches = (
+            entry
+            for entry in _snapshots(trace.ledger)
+            if selected is not None
+            and entry.workload == workload
+            and entry.language == language
+            and entry.local_candidate.implementation == selected
+            and entry.local_candidate.target == actual.selection.target
+            and entry.embedding_shape in (None, shape)
+        )
+        snapshot = max(
+            matches, key=lambda entry: entry.embedding_shape is not None, default=None
         )
         candidates = []
         for option in actual.alternatives:
@@ -199,6 +315,10 @@ def project(trace, language):
                         }
                     )
                 )
+            elif entry.cuda:
+                candidates.append(
+                    _cuda_candidate(trace, entry, snapshot, workload, selected, now)
+                )
         represented = {
             (entry.target.provider_id, entry.target.resource_id) for entry in external
         }
@@ -222,8 +342,9 @@ def project(trace, language):
             workload,
             tuple(candidates),
             PlacementPolicy(
-                as_of=now,
+                as_of=utcnow(),
                 experimental_account=os.getenv("MODEL_POOL_SHADOW_ACCOUNT") or None,
+                compare_local_accelerators=True,
             ),
         )
         trace.update(persist=False, shadow_decision=decision)

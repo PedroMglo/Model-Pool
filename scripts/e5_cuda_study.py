@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import math
 import os
 import statistics
 import subprocess
@@ -12,6 +13,23 @@ from time import perf_counter
 
 from model_pool_mcp.catalog import candidate, root
 from model_pool_mcp.compute.capacity import percentile
+from model_pool_mcp.compute.contracts import (
+    EmbeddingShape,
+    Target,
+    TimingEstimate,
+    Workload,
+    utcnow,
+)
+from model_pool_mcp.compute.local import implementation, target
+from model_pool_mcp.compute.local_cuda import CudaDevice, probe_cuda
+from model_pool_mcp.compute.routing import Candidate
+from model_pool_mcp.compute.shadow import (
+    CudaQualification,
+    ParityEvidence,
+    ShadowEntry,
+    ShadowSnapshot,
+    _local_contract,
+)
 from model_pool_mcp.onnx_adapter import Engine
 from model_pool_mcp.provision import verify_artifacts
 
@@ -165,27 +183,10 @@ def _worker(backend, size, role, profile_prefix, batch, repetitions):
 def _sample(backend, size, role, profile_prefix=None, *, batch=False, repetitions=1):
     sample_started = perf_counter()
     device_preflight_ms = None
+    device = None
     if backend == "cuda":
-        subprocess.run(
-            ["nvidia-smi", "--query-gpu=memory.used", "--format=csv,noheader"],
-            check=True,
-            capture_output=True,
-            timeout=10,
-        )
-        active = subprocess.run(
-            [
-                "nvidia-smi",
-                "--query-compute-apps=used_gpu_memory",
-                "--format=csv,noheader",
-            ],
-            check=False,
-            capture_output=True,
-            text=True,
-            timeout=10,
-        )
-        if active.returncode:
-            raise RuntimeError("The GPU state could not be verified")
-        if active.stdout.strip():
+        device = probe_cuda()
+        if device.busy:
             raise RuntimeError("The GPU already has an active compute process")
         device_preflight_ms = (perf_counter() - sample_started) * 1000
     command = [
@@ -220,6 +221,7 @@ def _sample(backend, size, role, profile_prefix=None, *, batch=False, repetition
     payload = json.loads(proc.stdout)
     return {
         **payload,
+        "device": device,
         "device_preflight_ms": device_preflight_ms,
         "process_wall_ms": wall_ms,
         "end_to_end_ms": (perf_counter() - sample_started) * 1000,
@@ -247,11 +249,113 @@ def _compare(cpu, gpu, size):
     return {"max_absolute_error": max_error, "min_cosine": min_cosine}
 
 
+def shadow_snapshot(report):
+    """Translate a paired study into the existing operator evidence format."""
+    if (
+        report["model"] != MODEL_ID
+        or not report["padded_batch"]
+        or report["cpu_padded_batch"]
+    ):
+        raise ValueError("Shadow evidence requires per-input E5 CPU and padded CUDA")
+    (case,) = report["passages"]
+    runs = case["samples"]
+    if len(runs) < 20 or not all(
+        0 <= row["max_absolute_error"] <= 1e-4
+        and 0.99999 <= row["min_cosine"] <= 1.000001
+        for row in [report["query_parity"], *runs]
+    ):
+        raise ValueError("Shadow evidence requires at least 20 parity-checked pairs")
+    cpu = _local_contract(
+        implementation("embed", "onnx-cpu", model=MODEL_ID, revision=report["revision"])
+    )
+    workload = Workload(
+        capability="embed",
+        workload_class="texts",
+        size=case["size"],
+        unit="items",
+        semantics=cpu.semantics,
+        precision=cpu.precision,
+        representation=cpu.representation,
+    )
+    shape = EmbeddingShape(
+        role="passage",
+        token_counts=tuple(sorted(case["tokens_per_passage"])),
+        runtime_version=report["runtime_version"],
+        threads=report["threads"],
+    )
+    cpu_target = Target.model_validate(report["cpu_target"])
+    device = CudaDevice.model_validate(report["device"])
+    if cpu_target.external or cpu_target.device_kind != "cpu" or device.busy:
+        raise ValueError(
+            "Study targets must identify the local CPU and idle CUDA device"
+        )
+
+    def measured(backend):
+        samples = [row[backend]["end_to_end_ms"] for row in runs]
+        if not all(math.isfinite(value) and value > 0 for value in samples):
+            raise ValueError("A paired sample needs a positive measured duration")
+        return TimingEstimate(
+            source="measured-history",
+            p50_ms=percentile(samples, 0.50),
+            p95_ms=percentile(samples, 0.95),
+            samples=len(samples),
+            observed_from=report["observed_from"],
+            observed_until=report["observed_until"],
+        )
+
+    return ShadowSnapshot(
+        workload=workload,
+        language="multilingual",
+        embedding_shape=shape,
+        local_candidate=Candidate(
+            implementation=cpu,
+            target=cpu_target,
+            qualified=True,
+            estimate=measured("cpu"),
+            estimate_workload=workload,
+        ),
+        alternatives=(
+            ShadowEntry(
+                candidate=Candidate(
+                    implementation=cpu.model_copy(
+                        update={
+                            "implementation_id": "e5-small.embed.cuda-padded",
+                            "engine": "onnx-cuda",
+                            "device_kind": "gpu",
+                        }
+                    ),
+                    target=device.target,
+                    qualified=True,
+                    estimate=measured("cuda"),
+                    estimate_workload=workload,
+                ),
+                parity=ParityEvidence(
+                    fixture="e5-cuda-padded",
+                    observed_at=report["observed_until"],
+                    local_implementation=cpu,
+                    embedding_dimension=384,
+                    masked_mean_l2_verified=True,
+                    matching_vectors=True,
+                ),
+                cuda=CudaQualification(
+                    driver_version=device.driver_version,
+                    observed_free_mib=min(row["cuda_free_mib"] for row in runs),
+                ),
+            ),
+        ),
+    )
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repeat", type=int, choices=(1, 3, 5, 20), default=3)
     parser.add_argument(
         "--batch", action="store_true", help="Screen a single padded ONNX batch"
+    )
+    parser.add_argument(
+        "--cpu-per-input",
+        action="store_true",
+        help="Compare the ordinary per-input CPU worker with padded CUDA",
     )
     parser.add_argument("--worker", choices=("cpu", "cuda"), help=argparse.SUPPRESS)
     parser.add_argument(
@@ -279,7 +383,18 @@ def main():
         help=argparse.SUPPRESS,
     )
     parser.add_argument("--profile-prefix", type=Path, help=argparse.SUPPRESS)
+    parser.add_argument(
+        "--shadow-report",
+        type=Path,
+        help="Convert one paired E5 study to shadow evidence",
+    )
     args = parser.parse_args()
+    if args.shadow_report:
+        snapshot = shadow_snapshot(json.loads(args.shadow_report.read_text()))
+        print(json.dumps([snapshot.model_dump(mode="json")], indent=2))
+        return
+    if args.cpu_per_input and not args.batch:
+        parser.error("--cpu-per-input requires --batch")
     if args.worker:
         print(
             json.dumps(
@@ -294,6 +409,7 @@ def main():
             )
         )
         return
+    observed_from = utcnow()
     verified = verify_artifacts(MODEL_ID)
     if verified["status"] != "ok":
         raise ValueError("E5 artifact hashes failed verification")
@@ -334,12 +450,17 @@ def main():
         "revision": verified["revision"],
         "runtime_version": proof["runtime_version"],
         "padded_batch": args.batch,
+        "cpu_padded_batch": args.batch and not args.cpu_per_input,
+        "cpu_target": target().model_dump(mode="json"),
+        "threads": THREADS,
+        "observed_from": observed_from.isoformat(),
         "long_inputs": args.text_repetitions > 1,
         "text_repetitions": args.text_repetitions,
         "query_parity": _compare(
             _sample("cpu", 4, "query", repetitions=args.text_repetitions), proof, 4
         ),
         "profile_ops_by_provider": proof["provider_ops"],
+        "device": proof["device"].model_dump(mode="json"),
         "passages": [],
     }
     for size in (args.size,) if args.size else SIZES:
@@ -356,18 +477,25 @@ def main():
                     backend,
                     size,
                     "passage",
-                    batch=args.batch,
+                    batch=args.batch and (backend == "cuda" or not args.cpu_per_input),
                     repetitions=args.text_repetitions,
                 )
                 for backend in backends
             }
             parity = _compare(pair["cpu"], pair["cuda"], size)
+            device = pair["cuda"]["device"]
+            if (device.hardware, device.driver_version) != (
+                proof["device"].hardware,
+                proof["device"].driver_version,
+            ):
+                raise ValueError("CUDA hardware or driver changed during the study")
             if reference is not None:
                 _compare(reference, pair["cpu"], size)
                 _compare(reference, pair["cuda"], size)
             runs.append(
                 {
                     **parity,
+                    "cuda_free_mib": device.free_mib,
                     **{
                         backend: {
                             key: pair[backend][key]
@@ -411,6 +539,7 @@ def main():
                 "samples": runs,
             }
         )
+    result["observed_until"] = utcnow().isoformat()
     print(json.dumps(result, indent=2))
 
 
