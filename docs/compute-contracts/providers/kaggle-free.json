@@ -9,14 +9,19 @@
   "as_of": "2026-12-19",
   "interfaces": [
     {
-      "kind": "web",
-      "reference": "https://www.kaggle.com/docs/notebooks",
-      "role": "Owner-approved interactive ML/data-science notebooks; verify official cancellation and session release before automation."
+      "kind": "mcp",
+      "reference": "https://www.kaggle.com/mcp",
+      "role": "Primary official remote MCP (HTTP; prefer OAuth 2.0, token authentication only with approved least-privilege local secret handling). Discover authenticated tools/list and validate get_notebook_info, create_notebook_session, get_notebook_session_status, cancel_notebook_session, list_notebook_session_output and download_notebook_output before opt-in. Tool documentation is not proof of Free entitlement, queue cancellation or runtime release."
     },
     {
       "kind": "cli",
       "reference": "https://github.com/Kaggle/kaggle-cli/blob/main/skills/references/kernels.md",
-      "role": "Research only: documented notebook run status; no authorization for headless dispatch, preallocation or assumption of supported cancellation/queue ETA."
+      "role": "Fallback only for a documented and qualified capability unavailable or insufficient through MCP (e.g. versioned run status if exact session correlation cannot be achieved through MCP). Record rationale; never bypass access, policy, quota denial or an unresolved mutation. No automatic headless dispatch."
+    },
+    {
+      "kind": "web",
+      "reference": "https://www.kaggle.com/docs/notebooks",
+      "role": "Owner-approved interactive ML/data-science notebooks and manual discovery/cancellation/release when required; no unattended browser automation."
     }
   ],
   "policy": {
@@ -85,10 +90,10 @@
     "automatic_dispatch_qualified": false
   },
   "discovery": {
-    "capability_operation": "Notebook Settings > Accelerator (manual owner observation; no verified live discovery endpoint)",
+    "capability_operation": "Official MCP tools/list (authenticated capability discovery); Notebook Settings > Accelerator for owner-observed eligible selectors until an actual official live eligibility/shape discovery is qualified.",
     "subscription_operation": null,
-    "allocation_operation": "kaggle kernels status (documented versioned run status only; validate interactive support separately)",
-    "usage_operation": "Account Quotas and notebook session controls (manual; authenticated automated quota discovery unverified)",
+    "allocation_operation": "Prefer MCP get_notebook_session_status + exact owned session/operation correlation (QUEUED, RUNNING, COMPLETE, ERROR, CANCEL_REQUESTED, CANCEL_ACKNOWLEDGED, NEW_SCRIPT); discover/verify live schema and status/release semantics. CLI kaggle kernels status is qualified fallback only if MCP has a proven gap; never infer release or a live assignment from ambiguous notebook status.",
+    "usage_operation": "Investigate authenticated official MCP quota/usage capability; if missing, qualified official CLI only where supported, otherwise Account Quotas and notebook session controls (manual). No verified automated quota discovery; unknown stays null.",
     "runtime_selector_must_be_discovered": true
   },
   "resources": [
@@ -282,6 +287,20 @@
   "excluded_options": [],
   "sources": [
     {
+      "id": "mcp-docs",
+      "label": "Official Kaggle MCP documentation: HTTP endpoint, OAuth/token, notebook creation, status, cancellation and outputs; authenticated live account capabilities and exact session release still unverified",
+      "url": "https://www.kaggle.com/docs/mcp",
+      "kind": "official_documentation",
+      "as_of": "2026-12-19"
+    },
+    {
+      "id": "mcp-announcement",
+      "label": "Official Kaggle MCP launch announcement and remote endpoint",
+      "url": "https://www.kaggle.com/blog/kaggles-official-mcp-server",
+      "kind": "official_documentation",
+      "as_of": "2026-12-19"
+    },
+    {
       "id": "notebooks",
       "label": "Kaggle notebook resource specifications and session ceilings",
       "url": "https://www.kaggle.com/docs/notebooks",
@@ -346,7 +365,7 @@
     },
     {
       "id": "owner-tpu-queue",
-      "label": "Owner requested TPU v5e-8 after GPU test and reports request queued; no TPU assignment, runtime output, waiting duration or eventual outcome provided. Historical queue observation; not current availability.",
+      "label": "Owner requested TPU v5e-8 after GPU test and reports request queued; no TPU assignment, runtime output, waiting duration or eventual outcome provided. Historical queue observation; not current availability. Owner deferred the TPU smoke until hardware availability; no cancellation or later execution confirmation.",
       "url": null,
       "kind": "owner_observation",
       "as_of": "2026-12-19"
