@@ -286,6 +286,36 @@ class TensorProbeMeasurement(Contract):
         return self
 
 
+class EmbeddingProbeMeasurement(Contract):
+    fixture_id: Slug
+    revision: Annotated[str, Field(pattern=r"^[a-f0-9]{40}$")]
+    representation: Annotated[str, Field(min_length=1, max_length=200)]
+    input_sha256: Annotated[str, Field(pattern=r"^[a-f0-9]{64}$")]
+    cpu_reference_sha256: Annotated[str, Field(pattern=r"^[a-f0-9]{64}$")]
+    runtime_version: Slug
+    tokenizers_version: Slug
+    numpy_version: Slug
+    dimension: Literal[384]
+    token_counts: Annotated[
+        tuple[EmbeddingTokenCount, ...], Field(min_length=16, max_length=16)
+    ]
+    parity_bin_width: Literal[0.00006103515625]
+    dependency_ms: NonNegative
+    artifact_ms: NonNegative
+    setup_ms: NonNegative
+    embedding_ms: NonNegative
+    pipeline_ms: NonNegative
+
+    @model_validator(mode="after")
+    def check_phase_bounds(self):
+        serial_ms = (
+            self.dependency_ms + self.artifact_ms + self.setup_ms + self.embedding_ms
+        )
+        if serial_ms > self.pipeline_ms + 1:
+            raise ValueError("Serial embedding phases exceed fixture wall time")
+        return self
+
+
 class CreditReservation(Contract):
     currency: Literal["USD"] = "USD"
     reserved_cents: Count
@@ -398,6 +428,7 @@ class Receipt(Contract):
 
     notebook_measurement: NotebookMeasurement | None = None
     tensor_measurement: TensorProbeMeasurement | None = None
+    embedding_measurement: EmbeddingProbeMeasurement | None = None
     credit: CreditReservation | None = None
     colab_mcp_calls: Annotated[
         tuple[ColabMcpCall, ...], Field(max_length=COLAB_MCP_CALL_LIMIT)
@@ -525,20 +556,22 @@ class Receipt(Contract):
                 and self.allocation_requested_at is not None
             ):
                 raise ValueError("Only an unsent allocation can cancel a reservation")
-        has_measurement = (
-            self.notebook_measurement is not None or self.tensor_measurement is not None
+        measurement_count = sum(
+            row is not None
+            for row in (
+                self.notebook_measurement,
+                self.tensor_measurement,
+                self.embedding_measurement,
+            )
         )
         if self.notebook_measurement is not None and self.source != "provider-pilot":
             raise ValueError("Notebook measurement requires a provider pilot receipt")
-        if (
-            self.notebook_measurement is not None
-            and self.tensor_measurement is not None
-        ):
+        if measurement_count > 1:
             raise ValueError("A provider pilot can record only one fixture measurement")
         if (
             self.source == "provider-pilot"
             and self.outcome == "completed"
-            and not has_measurement
+            and not measurement_count
         ):
             raise ValueError("A successful provider pilot requires its measurement")
         if self.notebook_measurement is not None and (
@@ -592,4 +625,24 @@ class Receipt(Contract):
                 raise ValueError(
                     "Tensor measurement requires a completed synthetic matrix run on a qualified target"
                 )
+        if self.embedding_measurement is not None and (
+            self.source != "provider-pilot"
+            or self.target is None
+            or (
+                self.target.provider_id,
+                self.target.plan_id,
+                self.target.resource_id,
+                self.target.device_kind,
+            )
+            != ("google-colab", "free", "nvidia-t4", "gpu")
+            or self.workload.capability != "embed"
+            or self.workload.visibility != "synthetic"
+            or self.workload.size != len(self.embedding_measurement.token_counts)
+            or not self.owned
+            or self.outcome != "completed"
+            or self.active_device_seconds is not None
+        ):
+            raise ValueError(
+                "Embedding measurement requires a completed synthetic Colab T4 pilot"
+            )
         return self

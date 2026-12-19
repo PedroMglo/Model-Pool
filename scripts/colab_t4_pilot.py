@@ -16,6 +16,7 @@ from model_pool_mcp.compute.colab_transport import (
 )
 from model_pool_mcp.compute.contracts import (
     Alternative,
+    EmbeddingProbeMeasurement,
     Implementation,
     RoutingDecision,
     Target,
@@ -24,7 +25,7 @@ from model_pool_mcp.compute.contracts import (
 )
 from model_pool_mcp.compute.lifecycle import DurableAttempt, external_slot
 from model_pool_mcp.compute.recovery import colab_assignment_id
-from scripts import colab_tensor_fixture
+from scripts import colab_tensor_fixture, e5_pilot_fixture
 from scripts.t4_pilot_fixture import (
     fixture_source,
     measure_fixture,
@@ -123,6 +124,52 @@ async def run_tensor_probe(
     )
 
 
+async def run_e5_probe(session, ledger, account_ref, *, credential_scope):
+    """Run the fixed public E5 workload on one approved Colab Free T4."""
+    if not credential_scope:
+        raise ValueError("This pilot requires a credential scope for recovery")
+    code = e5_pilot_fixture.fixture_source()
+    reference = await asyncio.to_thread(e5_pilot_fixture.local_reference)
+    target = Target(
+        provider_id="google-colab",
+        plan_id="free",
+        resource_id="nvidia-t4",
+        device_kind="gpu",
+        hardware="tesla-t4",
+        account_ref=account_ref,
+    )
+    workload = e5_pilot_fixture.WORKLOAD
+    decision = RoutingDecision(
+        alternatives=(
+            Alternative(
+                implementation=Implementation(
+                    implementation_id=e5_pilot_fixture.FIXTURE_ID,
+                    capability=workload.capability,
+                    revision=e5_pilot_fixture.MODEL_REVISION,
+                    engine="onnx-cuda",
+                    device_kind="gpu",
+                    semantics=workload.semantics,
+                    precision=workload.precision,
+                    representation=workload.representation,
+                ),
+                target=target,
+            ),
+        ),
+        selected_index=0,
+        rationale="operator-approved-provider-pilot",
+    )
+    return await _run(
+        session,
+        ledger,
+        decision,
+        workload,
+        code,
+        credential_scope,
+        profile="t4",
+        measure=lambda stdout, _: e5_pilot_fixture.measure_fixture(stdout, reference),
+    )
+
+
 async def _run(
     session,
     ledger,
@@ -210,7 +257,9 @@ async def _execute(session, attempt, plan, target, code, measure):
     owned = None
     outcome, error_code = "failed", None
     unknown_allocation = True
-    notebook_measurement = tensor_measurement = pipeline_ms = None
+    notebook_measurement = tensor_measurement = embedding_measurement = pipeline_ms = (
+        None
+    )
     execution_started = None
 
     def record_assignment():
@@ -249,6 +298,8 @@ async def _execute(session, attempt, plan, target, code, measure):
         )
         if isinstance(measurement, TensorProbeMeasurement):
             tensor_measurement = measurement
+        elif isinstance(measurement, EmbeddingProbeMeasurement):
+            embedding_measurement = measurement
         else:
             notebook_measurement = measurement
         outcome = "completed"
@@ -303,6 +354,7 @@ async def _execute(session, attempt, plan, target, code, measure):
                 worker_pipeline_ms=pipeline_ms,
                 notebook_measurement=notebook_measurement,
                 tensor_measurement=tensor_measurement,
+                embedding_measurement=embedding_measurement,
                 **session.timings(),
             )
             checkpoint = attempt.receipt.sequence
@@ -349,6 +401,7 @@ async def _execute(session, attempt, plan, target, code, measure):
             worker_pipeline_ms=pipeline_ms,
             notebook_measurement=notebook_measurement,
             tensor_measurement=tensor_measurement,
+            embedding_measurement=embedding_measurement,
             **session.timings(),
         )
     return attempt.receipt

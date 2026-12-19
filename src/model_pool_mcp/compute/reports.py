@@ -225,6 +225,7 @@ def _measure(rows, start, end):
         else 0,
         "notebook_pilots": sum(row.notebook_measurement is not None for row in counted),
         "tensor_pilots": sum(row.tensor_measurement is not None for row in counted),
+        "embedding_pilots": sum(row.embedding_measurement is not None for row in counted),
         "measured_cpu_core_hours": sum(cpu) / 3600 if cpu else None,
         "cpu_measurement_samples": len(cpu),
     }

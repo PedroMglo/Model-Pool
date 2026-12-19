@@ -532,6 +532,15 @@ def _receipt(row, view, phases):
                 ("Maximum absolute error", tensor["max_absolute_error"]),
             ]
         )
+    embedding = row.get("embedding_measurement")
+    if embedding and view == "execution":
+        content += _properties([
+            ("E5 revision", embedding["revision"]),
+            ("E5 representation", embedding["representation"]),
+            ("Public artifact acquisition ms", phases["public_artifact_acquisition_ms"]),
+            ("E5 embedding pass ms", phases["embedding_pass_ms"]),
+            ("E5 component parity bound", embedding["parity_bin_width"]),
+        ])
     for label, recorded in (
         (
             ("Execution decision", decision),

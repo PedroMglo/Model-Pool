@@ -32,12 +32,13 @@ from model_pool_mcp.compute.shadow import (
 )
 from model_pool_mcp.onnx_adapter import Engine
 from model_pool_mcp.onnx_cuda import (
-    CUDA,
     CudaEngine,
     encode_passages,
     padded_embeddings,
+    profiled_cuda_operations,
 )
 from model_pool_mcp.provision import verify_artifacts
+from scripts.e5_inputs import fixture_texts as _fixture_texts
 
 MODEL_ID = "e5-small"
 SIZES = (1, 4, 16)
@@ -48,35 +49,6 @@ TIMING_FIELDS = (
     "process_wall_ms",
     "end_to_end_ms",
 )
-TEXTS = tuple(
-    text
-    for pt, en in (
-        ("gestão de memória", "memory management"),
-        ("planeamento de tarefas", "task scheduling"),
-        ("monitorização de processos", "process monitoring"),
-        ("validação de entradas", "input validation"),
-        ("auditoria de custos", "cost accounting"),
-        ("processamento numérico", "numerical processing"),
-        ("análise de resultados", "result analysis"),
-        ("recuperação de falhas", "failure recovery"),
-    )
-    for text in (
-        (
-            "O relatório técnico aborda " + pt + " em pedidos de computação. "
-            "O estudo descreve os dados de entrada e compara os resultados repetidos. "
-            "O operador regista também os recursos usados e os limites das medições."
-        ),
-        (
-            "The technical report covers " + en + " for compute requests. "
-            "The study describes the inputs and compares the repeated results. "
-            "The operator also records resource use and the limits of the measurements."
-        ),
-    )
-)
-
-
-def _fixture_texts(size, repetitions):
-    return tuple(" ".join([text] * repetitions) for text in TEXTS[:size])
 
 
 def _worker(backend, size, role, profile_prefix, batch, repetitions):
@@ -94,40 +66,30 @@ def _worker(backend, size, role, profile_prefix, batch, repetitions):
     )
     model_setup_ms = (perf_counter() - started) * 1000
     started = perf_counter()
-    result = (
-        padded_embeddings(engine, encode_passages(engine.tokenizer, texts, role), role)
-        if batch
-        else engine.run(
-            "embed", {"texts": texts, "embedding_role": role}, "multilingual"
+    if batch:
+        tokens = encode_passages(engine.tokenizer, texts, role)
+        result = padded_embeddings(engine, tokens, role)
+        token_counts = [len(row) for row in tokens["input_ids"]]
+    else:
+        token_counts = []
+        result = engine.run(
+            "embed",
+            {"texts": texts, "embedding_role": role},
+            "multilingual",
+            token_counts=token_counts,
         )
-    )
     request_ms = (perf_counter() - started) * 1000
-    provider_ops = {}
-    if profile_prefix:
-        trace = json.loads(Path(engine.session.end_profiling()).read_text())
-        for event in trace:
-            args = event.get("args", {})
-            provider, operation = args.get("provider"), args.get("op_name")
-            if event.get("cat") == "Node" and provider and operation:
-                provider_ops.setdefault(provider, set()).add(operation)
-        cuda_ops = provider_ops.get(CUDA, ())
-        if not any(
-            term in name.lower()
-            for name in cuda_ops
-            for term in ("matmul", "gemm", "attention")
-        ):
-            raise RuntimeError("No CUDA matrix or attention operator was observed")
+    provider_ops = profiled_cuda_operations(engine.session) if profile_prefix else {}
     return {
         "runtime_version": onnxruntime.__version__,
         "model_setup_ms": model_setup_ms,
         "request_ms": request_ms,
         "dimension": result["dimension"],
         "role": result["role"],
+        "token_counts": token_counts,
         "pooling": result["pooling"],
         "vectors": result["vectors"],
-        "provider_ops": {
-            provider: sorted(ops) for provider, ops in provider_ops.items()
-        },
+        "provider_ops": provider_ops,
     }
 
 

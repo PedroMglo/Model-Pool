@@ -1,5 +1,8 @@
 """The qualified padded E5 CUDA implementation used by the worker and study."""
 
+import json
+from pathlib import Path
+
 from .contracts import PoolError
 from .onnx_adapter import Engine
 
@@ -82,3 +85,22 @@ def padded_embeddings(engine, tokens, role):
         "pooling": "masked_mean_l2",
         "limitations": ["Use same representation ID for all indexed vectors."],
     }
+
+
+def profiled_cuda_operations(session):
+    trace = json.loads(Path(session.end_profiling()).read_text())
+    operations = {}
+    for event in trace:
+        args = event.get("args", {})
+        provider, operation = args.get("provider"), args.get("op_name")
+        if event.get("cat") == "Node" and provider and operation:
+            operations.setdefault(provider, set()).add(operation)
+    if not any(
+        term in name.lower()
+        for name in operations.get(CUDA, ())
+        for term in ("matmul", "gemm", "attention")
+    ):
+        raise PoolError(
+            "cuda_unverified", "No CUDA matrix or attention operator was observed"
+        )
+    return {provider: sorted(ops) for provider, ops in operations.items()}

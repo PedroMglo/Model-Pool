@@ -352,6 +352,37 @@ A separate request starting with the GPU active still executed through CUDA
 with verified release and a maximum absolute CPU–CUDA vector difference of
 5.38e-8.
 
+### External E5 qualification fixture
+
+A supervised Colab Free T4 probe now prepares the same 16 synthetic
+passages used by the near-limit local fixture. Its reviewed code includes
+the existing E5 adapter, padded CUDA implementation and profiling helpers.
+It requires the qualified ONNX Runtime, NumPy and tokenizer versions before
+fetching the public model assets. The three artifacts total 487,351,893 bytes.
+The fixture pulls the pinned revision into a temporary directory, verifies
+each byte count and digest, and removes the files with the fixture's directory.
+The existing pilot lifecycle owns and verifies release of the runtime.
+[Multilingual E5 small model card](https://huggingface.co/intfloat/multilingual-e5-small)
+
+The client computes a fresh CPU reference. For each of the 16 vectors, the
+provider returns four ordered fingerprints of shifted component bins. A
+matching fingerprint for each vector bounds the component differences by
+1/16,384. This preserves order, shape and the FP32 representation ID without
+returning the full vectors. The probe checks vector normalization and profiles
+at least one CUDA matrix or attention operator. The ledger records the CPU
+reference fingerprint, artifact acquisition, session setup, embedding pass,
+client calls and verified release. The embedding pass includes tokenization,
+the ONNX call, copies and pooling. Artifact acquisition includes response
+handling and file verification.
+
+The bundled source was exercised offline on the local RTX using the
+installed public snapshot. All 16 vectors matched the local CPU bin
+reference, and profiling observed CUDA MatMul and FusedMatMul. Simulated
+Colab replies covered accepted parity, rejected output order and verified
+release in both cases. This result leaves the Colab package availability,
+public artifact download and real end-to-end performance unmeasured.
+The supervised trial still requires approval and the live zero-cost gate.
+
 ## Accounting and routing
 
 The read model exposes per-attempt phases, credit reservations and confirmed
@@ -385,7 +416,7 @@ T4 ×2 fixture. The TPU remains deferred.
 | E5 near-limit 16-passage fixture, active local RTX 4060 | Qualified for explicit local CUDA opt-in | 43.5% lower MCP p95 across 20 pairs, with embedding parity and confirmed release |
 | E5 other tested shapes or runtime-suspended local RTX | CPU | Smaller shapes showed insufficient benefit. Suspended-device screening favored CPU in two of three pairs. |
 | Fixed classifier at all three tested sizes, Colab T4 | CPU | Comparable prediction fingerprints and confirmed release. The Colab run was slower at every size. |
-| E5 embeddings on external providers | Pending | Comparable external E5 predictions and timings remain unmeasured. |
+| E5 embeddings on external providers | Pending | The Colab T4 fixture passed offline parity and simulated cleanup. Comparable provider timings and Modal qualification remain unmeasured. |
 | JAX tensor workload, Colab TPU v5e-1 | Pending | Offline fixture and lifecycle checks passed. The supervised provider benchmark awaits specific approval. |
 | Fixed classifier, Modal T4 | Pending | The historical run lacks comparable digests and exact per-execution cost evidence. |
 | Kaggle accelerators | GPU pending, TPU deferred | The authenticated GPU quota check is unresolved. |

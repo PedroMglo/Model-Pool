@@ -7,6 +7,7 @@ def phases(row):
 
     measured = row.notebook_measurement
     tensor = row.tensor_measurement
+    embedding = row.embedding_measurement
     queue = row.queue.wait_elapsed_seconds if row.queue else None
     timed_provider_call = row.source == "provider-pilot" and (
         measured is None or measured.confirmation_source != "colab-notebook-ui"
@@ -72,5 +73,12 @@ def phases(row):
             transfer_ms=tensor.input_staging_ms,
             result_staging_ms=tensor.result_staging_ms,
             computation_ms=sum(tensor.computation_ms),
+        )
+    if embedding:
+        timings.update(
+            initialization_ms=embedding.dependency_ms,
+            preparation_ms=embedding.setup_ms,
+            public_artifact_acquisition_ms=embedding.artifact_ms,
+            embedding_pass_ms=embedding.embedding_ms,
         )
     return timings

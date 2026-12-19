@@ -16,7 +16,27 @@ from model_pool_mcp.compute.ledger import Ledger
 from model_pool_mcp.compute.phases import phases
 from model_pool_mcp.compute.recovery import inspect, reconcile
 from model_pool_mcp.compute.reports import report
-from scripts import colab_t4_pilot, colab_tensor_fixture, t4_pilot_fixture
+from scripts import (
+    colab_t4_pilot,
+    colab_tensor_fixture,
+    e5_pilot_fixture,
+    t4_pilot_fixture,
+)
+from scripts.e5_inputs import fixture_texts
+from scripts.e5_pilot_workload import (
+    DIMENSION,
+    FIXTURE_ID,
+    MODEL_REVISION,
+    NUMPY_VERSION,
+    OFFSETS,
+    REPETITIONS,
+    REPRESENTATION,
+    ROLE,
+    RUNTIME_VERSION,
+    SIZE,
+    TOKENIZERS_VERSION,
+    input_digest,
+)
 
 
 class FixtureSession:
@@ -354,6 +374,79 @@ class PilotTest(IsolatedAsyncioTestCase):
         self.assertEqual(
             [name for name, _ in provider.calls[-2:]], ["delete_runtime", "get_runtime"]
         )
+
+    async def test_e5_pilot_reuses_owned_colab_lifecycle_and_validates_cpu_reference(
+        self,
+    ):
+        reference = {
+            "token_counts": [499] * SIZE,
+            "fingerprints": [[f"{index:064x}"] * len(OFFSETS) for index in range(SIZE)],
+        }
+        payload = {
+            "fixture": FIXTURE_ID,
+            "revision": MODEL_REVISION,
+            "representation": REPRESENTATION,
+            "input_sha256": input_digest(fixture_texts(SIZE, REPETITIONS)),
+            "role": ROLE,
+            "dimension": DIMENSION,
+            "hardware": "Tesla T4",
+            "runtime_version": RUNTIME_VERSION,
+            "tokenizers_version": TOKENIZERS_VERSION,
+            "numpy_version": NUMPY_VERSION,
+            "cuda_operators": ["MatMul"],
+            "dependency_ms": 10,
+            "artifact_ms": 2000,
+            "setup_ms": 150,
+            "embedding_ms": 120,
+            "pipeline_ms": 2400,
+            **reference,
+        }
+        for matched in (True, False):
+            with self.subTest(matched=matched):
+                result = (
+                    payload
+                    if matched
+                    else {
+                        **payload,
+                        "fingerprints": list(reversed(reference["fingerprints"])),
+                    }
+                )
+
+                class E5Session(FixtureSession):
+                    def report(self):
+                        return result
+
+                provider = E5Session()
+                with patch.object(
+                    e5_pilot_fixture, "local_reference", return_value=reference
+                ):
+                    receipt = await colab_t4_pilot.run_e5_probe(
+                        provider, self.ledger, "a" * 32, credential_scope="test"
+                    )
+                self.assertEqual(receipt.release_status, "confirmed")
+                self.assertEqual(provider.calls[1][1]["runtime"]["runtimeSpec"], T4_KEY)
+                self.assertEqual(
+                    [name for name, _ in provider.calls[-2:]],
+                    ["delete_runtime", "get_runtime"],
+                )
+                compile(provider.calls[3][1]["code"], "<colab-e5-fixture>", "exec")
+                timings = phases(receipt)
+                if matched:
+                    self.assertEqual(receipt.outcome, "completed")
+                    self.assertEqual(
+                        receipt.embedding_measurement.representation, REPRESENTATION
+                    )
+                    self.assertEqual(timings["public_artifact_acquisition_ms"], 2000)
+                    self.assertEqual(timings["embedding_pass_ms"], 120)
+                    self.assertIsNone(timings["computation_ms"])
+                    self.assertNotIn("fingerprints", receipt.model_dump_json())
+                    self.assertIn(
+                        "Public artifact acquisition ms",
+                        render(report(self.ledger, {}), "execution", {}),
+                    )
+                else:
+                    self.assertEqual(receipt.outcome, "failed")
+                    self.assertIsNone(receipt.embedding_measurement)
 
     async def test_lost_create_ack_releases_exact_late_assignment_without_execution(
         self,
