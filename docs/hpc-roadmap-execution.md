@@ -736,3 +736,157 @@ commit and stored receipts are the recovery reference.
 Public execution uses local resources. Issue #18 remains open for external
 measurements, cost and availability evidence, and workload-specific
 provider review. [Issue #18](https://github.com/PedroMglo/Model-Pool-MCP-/issues/18)
+
+## Longer local runs and portfolio phase accounting
+
+### Measured results
+
+The fixed-frame Classroom study uses Blender Cycles 4.5.3, the same
+CC0 scene, `renderCam`, frame 1, seed 18, four CPU render threads and
+adaptive sampling and denoising disabled. Times include PNG write.
+Peak process RSS includes the renderer and its scene data.
+
+| Band | Image | Spp | Frame time | Peak process RSS | Samples per pixel per minute |
+| --- | --- | ---: | ---: | ---: | ---: |
+| M | 1280 × 720 | 128 | 436.051 s | 1,160,900 KiB | 17.613 |
+| L | 2048 × 1152 | 128 | 954.403 s | 1,799,160 KiB | 8.047 |
+| XL | 2816 × 1584 | 128 | 1,880.544 s | 2,890,352 KiB | 4.084 |
+
+The PNGs were checked for their expected dimensions, RGB variation and
+receipt digests. Both use the same scene checksum, camera, frame, seed
+and quality settings. The M render overlapped the bounded PMCX retry.
+The L and XL renders started together on the same host, pinned to
+distinct physical core groups (0–3 and 4–7, respectively).
+
+| Receipt | PNG SHA-256 |
+| --- | --- |
+| `classroom-cpu-1280-128.json` | `5dbb9df16f433a8be8ccb52582b3ca832d123cbd9832ad834b6db2896bf24d01` |
+| `classroom-L-cpu-2048-128.json` | `d10c690837d3a49e697fa9e21a271d8f4bc066e7db6f30c5020b4a3548b649e9` |
+| `classroom-XL-cpu-2816-128.json` | `ee24a6c5e9f31457a5fd745ac220779b588b0f0fdd4cfc47163db76c87a23fd4` |
+
+The official Open Data launcher 3.3.0 with Blender 4.5.0 and benchmark
+script 3.1.2 scored **25.0473 samples/minute** for the Classroom CPU
+scene. It measured 13 samples in 31.141 s and reported 648.57 MB of device
+memory for the render. This is the single-scene score from
+`classroom-open-data-cpu.json`. The benchmark ran from the verified
+local cache without submission. The RTX was suspended at the admission
+check for the official GPU run and that score is unavailable. The fixed
+scene CPU, CUDA and OptiX image comparison above is separate.
+[Blender Open Data](https://opendata.blender.org/about/)
+
+The launcher archive SHA-256 is
+`a15e062179e7bf5cd20d58081f3c84cf87d56df3f596ffb0a11383638139324a`.
+The launcher's output records these official checksums.
+
+| Artifact | SHA-256 |
+| --- | --- |
+| Launcher 3.3.0 | `c52cd088936d7cd8fac9b72f0d14055744e5d4ddd40f85ba299892350c494515` |
+| Benchmark script 3.1.2 | `2881a9f160a24ccd4282e43b861bd727e33562a4a230401343b590d10e890272` |
+| Open Data Classroom scene | `936f0a528f03eba291c67ea87743a0ebde58938fb87471b262721b89b46b875d` |
+| Official Blender 4.5.0 | `1188b95cc12321c770b631939f7c25a096910b6f884a990bf9c0f62d52b38aec` |
+
+The small CPU classifier took **4.476 s isolated** and **5.889 s** with
+an owned E5 CUDA session active, a 1.412 s increase (31.6%) in one pair.
+The 36 E5 batches ran in 5.290 s, with 5.208 s overlapping the classifier.
+The data and prediction digests agreed. The check during the burst found
+6,713 MiB free and the CUDA context was confirmed released. This was one
+pair with the concurrent condition first. Its free-memory sample is a
+point observation. `e5-resident-interference-pair.json` holds the phases
+and validation.
+
+PMCX 0.8.1 enumerated the local RTX 4060 and started the one-million-photon
+`cube60` case. The bounded worker timed out after 25 s without returning
+a fluence field. Its exit and context release were confirmed. The trace
+is `pmcx-v081/gpuinfo-and-cube60.log` and the separate CPU slab control
+remains available as a measured result. The portfolio leaves `cube60`
+unsupported without a usable calibration. [MCX upstream](https://github.com/fangq/mcx)
+
+Run the bounded resident test only when the RTX is already active. The
+Open Data command below expects the official launcher and its cached
+scene and Blender package in the project store.
+
+```sh
+store="$PWD/benchmark-results/scientific-20261219"
+deps="$store/research-dependencies"
+blender="$deps/blender-4.5.3-linux-x64/blender"
+scene="$deps/classroom/classroom.blend"
+timeout -k 5s 30m taskset -c 0-3 "$blender" -b "$scene" --python-exit-code 1 \
+  --python scripts/cycles_classroom_study.py -- --backend cpu --width 2048 \
+  --samples 128 --output "$store/classroom-L-repeat.png"
+timeout -k 5s 60m taskset -c 4-7 "$blender" -b "$scene" --python-exit-code 1 \
+  --python scripts/cycles_classroom_study.py -- --backend cpu --width 2816 \
+  --samples 128 --output "$store/classroom-XL-repeat.png"
+PYTHONPATH=src python -m scripts.resident_interference_study --store "$store" \
+  --output "$store/e5-resident-interference-repeat.json"
+XDG_CACHE_HOME="$deps/open-data-cache" XDG_CONFIG_HOME="$deps/open-data-config" \
+  XDG_DATA_HOME="$deps/open-data-data" \
+  "$deps/open-data-cli/benchmark-launcher-cli" benchmark classroom \
+  --blender-version 4.5.0 --device-type CPU --json
+```
+
+### Offline comparison and provider decision
+
+The v2 portfolio uses the same manifest and arrival trace for every
+strategy. It fits the CPU rendering estimate to the measured XS and M
+renders. The timing model has a fixed component and a per-pixel-sample
+component. The larger CPU runs belong to the measured calibration
+table. Their timings include concurrent work on the same host.
+The automatic simulation evaluates ready batching and Modal retention
+through the existing lease policy. The forecast sees only arrivals
+already observed at the decision time. Queue, setup, staging, active
+compute, validation, teardown and idle time are reported by resource.
+Allocated time excludes the queue. The simulated cost per scheduled
+Modal result uses the configured rate. Cost per validated result is
+unavailable because the replay creates no scientific output.
+
+| Trace | Automatic scheduled / 100 | Baseline scheduled / 100 | Shared task IDs | Shared elapsed, automatic / baseline | Shared p95, automatic / baseline |
+| --- | ---: | --- | ---: | --- | --- |
+| Regular | 56 | CPU only, 55 | 55 | 173.068 s / 176.647 s | 14.777 s / 20.739 s |
+| Sparse | 48 | CPU only, 48 | 48 | 353.432 s / 353.432 s | 14.777 s / 14.777 s |
+| Burst | 53 | CPU + RTX, 50 | 49 | 98.500 s / 104.245 s | 14.903 s / 28.554 s |
+| Sustained | 44 | CPU + RTX, 47 | 42 | 69.618 s / 108.188 s | 46.764 s / 78.225 s |
+
+The baseline is selected by scheduled completions in each trace. The
+matched columns use its intersection with the automatic schedule. The
+automatic strategy matched the sparse baseline with no warm holds and
+scheduled fewer sustained tasks despite faster results on the shared
+subset. Across the 36 combinations, all 3,600 logical task entries
+reconcile. Modeled lease expiry, uncovered credit and prohibited idle
+violations were zero. Full validated makespan is unavailable.
+
+The local exports are `portfolio-v2-calibrated.json` and
+`portfolio-v2-calibrated.csv`. The dashboard exposes the calibrated
+study under **Execution Analytics → Benchmark Results → Scientific
+portfolios**. Select a rendering task for the CPU preview and M–XL
+measurements, or a Bayesian task for the measured traces. A fresh seed-18
+CPU slab run reproduced 368,546 transmitted photons out of 1,000,000.
+Its estimate was 0.368546 and its 95% Wilson interval was
+[0.367601, 0.369492], against the analytical reference 0.367879441.
+Two dashboard instances reproduced the same exports and convergence
+plot. The full offline suite passed all 128 tests with installed
+weights enabled.
+
+Reproduce the v2 replay from the same artifacts with
+`PYTHONPATH=src python -m scripts.scientific_portfolio --store "$store" --rtx-free-mib 5808 --host-available-mib 17612 --record`.
+
+Under the regular cold-path assumptions for the tensor fixture, Modal
+has 7.515 s of modeled overhead to result versus 0.175 s on CPU. With the
+assumed T4 compute time of 45% of CPU compute, equal response time occurs
+at about 13.35 s of CPU compute. The modeled 20% gain starts at about
+21.07 s. These estimates assume both slots are available, exclude
+teardown and have no claim on observed p95. The small classifier, local
+E5 and local JAX results continue to support the qualified local routes.
+The direct radon sampler stays on CPU, and Cycles and `cube60` have no
+validated provider path in this portfolio.
+
+The modeled oversized tensor cases suggest a capacity experiment for
+a single T4 while an independent workload runs locally. The declared
+10–14 GiB footprint and T4 timing ratios are scenario inputs. The
+published fixtures have yet to demonstrate that actual working set,
+provider headroom or a bounded request through confirmed release. A
+capacity pilot needs a fixed validated shape, a deadline, and a covered
+cost ceiling before owner review. The separate latency criterion
+requires at least 20 clean matched samples and a 20% p95 improvement
+against the best eligible baseline. The current issue milestone
+allows only offline provider evaluation.
+[Issue #18 scientific milestone](https://github.com/PedroMglo/Model-Pool-MCP-/issues/18#issuecomment-7875853218)
