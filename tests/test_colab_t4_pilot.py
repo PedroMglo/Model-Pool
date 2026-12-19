@@ -10,7 +10,7 @@ from mcp import types
 from model_pool_mcp.compute import provider_mcp
 from model_pool_mcp.compute.colab_headless import T4_KEY, lifecycle_tools
 from model_pool_mcp.compute.ledger import Ledger
-from scripts import colab_t4_pilot
+from scripts import colab_t4_pilot, t4_pilot_fixture
 
 
 class FixtureSession:
@@ -50,7 +50,7 @@ class FixtureSession:
             if self.cancelled:
                 raise asyncio.CancelledError
             report = {
-                "fixture": colab_t4_pilot.IMPLEMENTATION,
+                "fixture": t4_pilot_fixture.IMPLEMENTATION,
                 "profile": "colab-t4",
                 "data": "synthetic",
                 "pytorch": "2.14.1+cu130",

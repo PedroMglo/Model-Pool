@@ -180,7 +180,7 @@ class NotebookMeasurement(Contract):
     fixture_id: Slug
     engine_version: Slug
     precision: Literal["fp32"]
-    confirmation_source: Literal["colab-notebook-ui", "colab-remote-mcp"]
+    confirmation_source: Literal["colab-notebook-ui", "colab-remote-mcp", "modal-sandbox"]
     held_out_accuracy: Annotated[float, Field(ge=0, le=1, allow_inf_nan=False)]
     training_samples: Annotated[int, Field(gt=0)]
     held_out_samples: Annotated[int, Field(gt=0)]
@@ -353,8 +353,12 @@ class Receipt(Contract):
             raise ValueError("A successful provider pilot requires its measurement")
         if self.notebook_measurement is not None and (
             self.target is None
-            or self.target.provider_id != "google-colab"
-            or self.target.plan_id != "free"
+            or (self.target.provider_id, self.target.plan_id)
+            != (
+                ("modal", "starter")
+                if self.notebook_measurement.confirmation_source == "modal-sandbox"
+                else ("google-colab", "free")
+            )
             or self.target.resource_id != "nvidia-t4"
             or not self.owned
             or self.outcome != "completed"
@@ -363,6 +367,6 @@ class Receipt(Contract):
             != (self.notebook_measurement.observed_assignment_to_release_ms is not None)
         ):
             raise ValueError(
-                "The notebook measurement requires a completed Colab Free T4 pilot with consistent release evidence"
+                "The measurement requires a completed T4 pilot with consistent provider and release evidence"
             )
         return self

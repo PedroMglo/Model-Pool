@@ -1,0 +1,139 @@
+import json
+from contextlib import asynccontextmanager
+from datetime import timedelta
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from types import SimpleNamespace
+from unittest import IsolatedAsyncioTestCase
+from unittest.mock import AsyncMock, Mock
+
+from model_pool_mcp.compute.account_evidence import AccountEvidence
+from model_pool_mcp.compute.contracts import utcnow
+from model_pool_mcp.compute.ledger import Ledger
+from scripts import modal_t4_pilot, t4_pilot_fixture
+
+
+class ModalPilotTest(IsolatedAsyncioTestCase):
+    async def asyncSetUp(self):
+        directory = self.enterContext(TemporaryDirectory())
+        self.ledger = Ledger(Path(directory))
+        self.alias = "a" * 32
+
+    def billing(self, *, minutes_ago=0, spend_cap=0):
+        now = utcnow()
+        self.ledger.record_account_evidence(
+            AccountEvidence(
+                provider_id="modal",
+                source="official-workspace-ui",
+                access="operator-supervised-ui",
+                account_ref=self.alias,
+                observations=[
+                    {
+                        "tool": "usage-and-billing",
+                        "status": "observed",
+                        "observed_at": now - timedelta(minutes=minutes_ago),
+                        "facts": {
+                            "plan": "starter",
+                            "currency": "USD",
+                            "cycle_start": now.date(),
+                            "cycle_end_inclusive": now.date(),
+                            "displayed_credits_cents": 3000,
+                            "usage_cents": 0,
+                            "usage_limit_cents": 3000,
+                            "net_spend_limit_cents": spend_cap,
+                        },
+                    }
+                ],
+            )
+        )
+
+    def sdk(self):
+        @asynccontextmanager
+        async def open_app(*, detach):
+            self.assertFalse(detach)
+            yield SimpleNamespace(app_id="ap-test")
+
+        report = {
+            "fixture": t4_pilot_fixture.IMPLEMENTATION,
+            "profile": "colab-t4",
+            "data": "synthetic",
+            "pytorch": "2.14.1+cu130",
+            "precision": "fp32",
+            "train_samples": 2048,
+            "test_samples": 512,
+            "results": [
+                {
+                    "device": "cuda:0",
+                    "hardware": "Tesla T4",
+                    "held_out_accuracy": 0.984375,
+                    "setup_wall_seconds": 4.0,
+                    "computation_wall_seconds": 0.5,
+                    "pipeline_wall_seconds": 4.6,
+                    "gpu_stream_elapsed_seconds": 0.49,
+                    "peak_pytorch_tensor_bytes": 17500000,
+                    "free_before_bytes": 15500000000,
+                    "total_device_bytes": 15600000000,
+                }
+            ],
+        }
+        process = SimpleNamespace(
+            stdout=SimpleNamespace(
+                read=SimpleNamespace(aio=AsyncMock(return_value=json.dumps(report)))
+            ),
+            wait=SimpleNamespace(aio=AsyncMock(return_value=0)),
+        )
+        sandbox = SimpleNamespace(
+            object_id="sb-test-only",
+            exec=SimpleNamespace(aio=AsyncMock(return_value=process)),
+            terminate=SimpleNamespace(aio=AsyncMock(return_value=0)),
+            poll=SimpleNamespace(aio=AsyncMock(return_value=0)),
+        )
+        modal = SimpleNamespace(
+            App=Mock(return_value=SimpleNamespace(run=SimpleNamespace(aio=open_app))),
+            Image=SimpleNamespace(from_registry=Mock(return_value="fixed-image")),
+            Sandbox=SimpleNamespace(
+                create=SimpleNamespace(aio=AsyncMock(return_value=sandbox)),
+                from_id=Mock(return_value=sandbox),
+            ),
+        )
+        return modal, sandbox
+
+    async def test_only_exact_sandbox_is_terminated_and_verified(self):
+        self.billing()
+        modal, sandbox = self.sdk()
+        receipt = await modal_t4_pilot.run(modal, self.ledger, self.alias)
+        self.assertEqual(receipt.release_status, "confirmed")
+        self.assertEqual(receipt.outcome, "completed")
+        self.assertEqual(receipt.notebook_measurement.computation_wall_ms, 500)
+        self.assertEqual(
+            receipt.notebook_measurement.confirmation_source, "modal-sandbox"
+        )
+        self.assertIsNone(receipt.active_device_seconds)
+        expected = modal.Sandbox.create.aio.call_args.kwargs
+        self.assertEqual(expected["gpu"], "T4")
+        self.assertTrue(expected["block_network"])
+        self.assertNotIn("volumes", expected)
+        self.assertNotIn("sb-test-only", receipt.model_dump_json())
+        sandbox.terminate.aio.assert_awaited_once_with(wait=True)
+        modal.Sandbox.from_id.assert_called_once_with(sandbox.object_id)
+
+    async def test_stale_or_positive_net_spend_limit_keeps_app_uncreated(self):
+        modal, _ = self.sdk()
+        for data in ({"minutes_ago": 17}, {"spend_cap": 1}):
+            self.billing(**data)
+            with self.assertRaises(ValueError):
+                await modal_t4_pilot.run(modal, self.ledger, self.alias)
+        modal.App.assert_not_called()
+
+    async def test_wrong_termination_identity_remains_unresolved(self):
+        self.billing()
+        modal, _ = self.sdk()
+        modal.Sandbox.from_id.return_value = SimpleNamespace(
+            object_id="sb-unrelated"
+        )
+        receipt = await modal_t4_pilot.run(modal, self.ledger, self.alias)
+        self.assertEqual(receipt.release_status, "unknown")
+        self.assertTrue(self.ledger.has_unresolved_provider_pilot())
+        with self.assertRaises(RuntimeError):
+            await modal_t4_pilot.run(modal, self.ledger, self.alias)
+        modal.Sandbox.create.aio.assert_awaited_once()
