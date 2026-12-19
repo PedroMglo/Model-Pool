@@ -16,27 +16,45 @@ class Engine:
         opts = ort.SessionOptions()
         opts.intra_op_num_threads = threads
         opts.inter_op_num_threads = 1
-        self.session = ort.InferenceSession(str(directory / artifacts["model.onnx"]),
-                                            sess_options=opts, providers=["CPUExecutionProvider"])
+        self.session = self._open_session(ort, directory / artifacts["model.onnx"], opts)
+
+    @staticmethod
+    def _open_session(ort, model_path, options):
+        return ort.InferenceSession(
+            str(model_path), sess_options=options, providers=["CPUExecutionProvider"]
+        )
 
     def infer(self, first: str, second: str | None = None, output: str = "logits"):
         enc = self.tokenizer.encode(first, second)
         if len(enc.ids) > 512:
             raise PoolError("token_limit", "Input exceeds 512 tokens; split explicitly")
+        data = {"input_ids": [enc.ids], "attention_mask": [enc.attention_mask],
+                "token_type_ids": [enc.type_ids]}
+        return self._run_tokens(data, output), self.np.asarray(enc.attention_mask)
+
+    def _run_tokens(self, data, output):
         np = self.np
-        data = {"input_ids": enc.ids, "attention_mask": enc.attention_mask,
-                "token_type_ids": enc.type_ids}
         inputs = {}
         for spec in self.session.get_inputs():
             if spec.name not in data or spec.type not in ("tensor(int64)", "tensor(int32)"):
                 raise PoolError("incompatible_model", f"Unsupported ONNX input: {spec.name}")
-            inputs[spec.name] = np.asarray([data[spec.name]], dtype=np.int64 if spec.type.endswith("64)") else np.int32)
+            inputs[spec.name] = np.asarray(data[spec.name], dtype=np.int64 if spec.type.endswith("64)") else np.int32)
         if output not in [x.name for x in self.session.get_outputs()]:
             raise PoolError("incompatible_model", f"Missing ONNX output {output}")
         result = self.session.run([output], inputs)[0]
         if not np.isfinite(result).all():
             raise PoolError("invalid_output", "Non-finite ONNX output")
-        return result, np.asarray(enc.attention_mask)
+        return result
+
+    def _embedding_vector(self, hidden, mask, expected_dim):
+        np = self.np
+        if hidden.shape != (1, len(mask), expected_dim):
+            raise PoolError("incompatible_model", "Unexpected embedding hidden shape")
+        vec = (hidden[0] * mask[:, None]).sum(axis=0) / max(1, mask.sum())
+        norm = np.linalg.norm(vec)
+        if not np.isfinite(norm) or norm == 0:
+            raise PoolError("invalid_output", "Invalid embedding norm")
+        return (vec / norm).tolist()
 
     def nli(self, premise: str, hypothesis: str) -> dict:
         logits, _ = self.infer(premise, hypothesis)
@@ -48,7 +66,6 @@ class Engine:
         return {labels[i]: float(exp[i] / exp.sum()) for i in labels}
 
     def run(self, capability: str, data: dict, language: str) -> dict:
-        np = self.np
         if capability == "verify_claim":
             scores = self.nli(data["evidence"], data["claim"])
             return {"relation": max(scores, key=scores.get), "scores": scores,
@@ -88,13 +105,7 @@ class Engine:
                 expected_dim = 384 if capability == "embed" else 768
                 text = data["embedding_role"] + ": " + item if capability == "embed" else item
                 hidden, mask = self.infer(text, output="last_hidden_state")
-                if hidden.shape != (1, len(mask), expected_dim):
-                    raise PoolError("incompatible_model", "Unexpected embedding hidden shape")
-                vec = (hidden[0] * mask[:, None]).sum(axis=0) / max(1, mask.sum())
-                norm = np.linalg.norm(vec)
-                if not np.isfinite(norm) or norm == 0:
-                    raise PoolError("invalid_output", "Invalid embedding norm")
-                vectors.append((vec / norm).tolist())
+                vectors.append(self._embedding_vector(hidden, mask, expected_dim))
             return {"vectors": vectors, "dimension": expected_dim, "role": data["embedding_role"],
                     "pooling": "masked_mean_l2", "limitations": ["Use same representation ID for all indexed vectors."]}
         raise PoolError("unsupported_capability", capability)

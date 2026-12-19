@@ -1,0 +1,357 @@
+"""Screen the installed, revision-pinned E5 model on local CPU and CUDA."""
+
+import argparse
+import json
+import os
+import statistics
+import subprocess
+import sys
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from time import perf_counter
+
+from model_pool_mcp.catalog import candidate, root
+from model_pool_mcp.onnx_adapter import Engine
+from model_pool_mcp.provision import verify_artifacts
+
+MODEL_ID = "e5-small"
+SIZES = (1, 4, 16)
+THREADS = 2
+CUDA = "CUDAExecutionProvider"
+CPU = "CPUExecutionProvider"
+TEXTS = tuple(
+    text
+    for pt, en in (
+        ("gestão de memória", "memory management"),
+        ("planeamento de tarefas", "task scheduling"),
+        ("monitorização de processos", "process monitoring"),
+        ("validação de entradas", "input validation"),
+        ("auditoria de custos", "cost accounting"),
+        ("processamento numérico", "numerical processing"),
+        ("análise de resultados", "result analysis"),
+        ("recuperação de falhas", "failure recovery"),
+    )
+    for text in (
+        (
+            "O relatório técnico aborda " + pt + " em pedidos de computação. "
+            "O estudo descreve os dados de entrada e compara os resultados repetidos. "
+            "O operador regista também os recursos usados e os limites das medições."
+        ),
+        (
+            "The technical report covers " + en + " for compute requests. "
+            "The study describes the inputs and compares the repeated results. "
+            "The operator also records resource use and the limits of the measurements."
+        ),
+    )
+)
+
+
+class CudaQualificationEngine(Engine):
+    def __init__(self, directory, artifacts, profile_prefix):
+        self.profile_prefix = profile_prefix
+        super().__init__(directory, THREADS, artifacts)
+
+    def _open_session(self, ort, model_path, options):
+        if CUDA not in ort.get_available_providers():
+            raise RuntimeError("CUDA execution provider is unavailable")
+        if self.profile_prefix:
+            options.enable_profiling = True
+            options.profile_file_prefix = str(self.profile_prefix)
+        session = ort.InferenceSession(
+            str(model_path),
+            sess_options=options,
+            providers=[
+                (CUDA, {"use_tf32": "0", "gpu_mem_limit": str(2 * 1024**3)}),
+                CPU,
+            ],
+        )
+        if session.get_providers()[0] != CUDA:
+            raise RuntimeError("ONNX Runtime did not initialize CUDA")
+        session.disable_fallback()
+        return session
+
+
+def _batched_embeddings(engine, texts, role):
+    encodings = engine.tokenizer.encode_batch([f"{role}: {text}" for text in texts])
+    width = max(len(row.ids) for row in encodings)
+    if width > 512:
+        raise ValueError("E5 fixture input exceeds the worker token limit")
+    data = {"input_ids": [], "attention_mask": [], "token_type_ids": []}
+    for row in encodings:
+        missing = width - len(row.ids)
+        data["input_ids"].append(row.ids + [engine.config["pad_token_id"]] * missing)
+        data["attention_mask"].append(row.attention_mask + [0] * missing)
+        data["token_type_ids"].append(row.type_ids + [0] * missing)
+    hidden = engine._run_tokens(data, "last_hidden_state")
+    if hidden.shape != (len(texts), width, 384):
+        raise ValueError("Unexpected batched E5 output shape")
+    vectors = [
+        engine._embedding_vector(
+            hidden[index : index + 1], engine.np.asarray(mask), 384
+        )
+        for index, mask in enumerate(data["attention_mask"])
+    ]
+    return {
+        "vectors": vectors,
+        "dimension": 384,
+        "role": role,
+        "pooling": "masked_mean_l2",
+    }
+
+
+def _worker(backend, size, role, profile_prefix, batch, long_inputs):
+    import onnxruntime
+
+    model = candidate(MODEL_ID)
+    directory = root() / "models" / MODEL_ID / "snapshot"
+    artifacts = {Path(name).name: name for name in model["files"]}
+    texts = TEXTS[:size]
+    if long_inputs:
+        texts = tuple(" ".join([text] * 6) for text in texts)
+    started = perf_counter()
+    engine = (
+        CudaQualificationEngine(directory, artifacts, profile_prefix)
+        if backend == "cuda"
+        else Engine(directory, THREADS, artifacts)
+    )
+    model_setup_ms = (perf_counter() - started) * 1000
+    started = perf_counter()
+    result = (
+        _batched_embeddings(engine, texts, role)
+        if batch
+        else engine.run(
+            "embed", {"texts": texts, "embedding_role": role}, "multilingual"
+        )
+    )
+    request_ms = (perf_counter() - started) * 1000
+    provider_ops = {}
+    if profile_prefix:
+        trace = json.loads(Path(engine.session.end_profiling()).read_text())
+        for event in trace:
+            args = event.get("args", {})
+            provider, operation = args.get("provider"), args.get("op_name")
+            if event.get("cat") == "Node" and provider and operation:
+                provider_ops.setdefault(provider, set()).add(operation)
+        cuda_ops = provider_ops.get(CUDA, ())
+        if not any(
+            term in name.lower()
+            for name in cuda_ops
+            for term in ("matmul", "gemm", "attention")
+        ):
+            raise RuntimeError("No CUDA matrix or attention operator was observed")
+    return {
+        "runtime_version": onnxruntime.__version__,
+        "model_setup_ms": model_setup_ms,
+        "request_ms": request_ms,
+        "dimension": result["dimension"],
+        "role": result["role"],
+        "pooling": result["pooling"],
+        "vectors": result["vectors"],
+        "provider_ops": {
+            provider: sorted(ops) for provider, ops in provider_ops.items()
+        },
+    }
+
+
+def _sample(
+    backend, size, role, profile_prefix=None, *, batch=False, long_inputs=False
+):
+    if backend == "cuda":
+        subprocess.run(
+            ["nvidia-smi", "--query-gpu=memory.used", "--format=csv,noheader"],
+            check=True,
+            capture_output=True,
+            timeout=10,
+        )
+        active = subprocess.run(
+            [
+                "nvidia-smi",
+                "--query-compute-apps=used_gpu_memory",
+                "--format=csv,noheader",
+            ],
+            check=False,
+            capture_output=True,
+            text=True,
+            timeout=10,
+        )
+        if active.returncode:
+            raise RuntimeError("The GPU state could not be verified")
+        if active.stdout.strip():
+            raise RuntimeError("The GPU already has an active compute process")
+    command = [
+        sys.executable,
+        "-m",
+        "scripts.e5_cuda_study",
+        "--worker",
+        backend,
+        "--size",
+        str(size),
+        "--role",
+        role,
+    ]
+    if profile_prefix:
+        command.extend(("--profile-prefix", str(profile_prefix)))
+    if batch:
+        command.append("--batch")
+    if long_inputs:
+        command.append("--long")
+    started = perf_counter()
+    proc = subprocess.run(
+        command,
+        check=False,
+        env={**os.environ, "OMP_NUM_THREADS": str(THREADS)},
+        capture_output=True,
+        text=True,
+        timeout=60,
+    )
+    if proc.returncode:
+        raise RuntimeError(proc.stderr[-2000:] or f"{backend} worker failed")
+    wall_ms = (perf_counter() - started) * 1000
+    return {**json.loads(proc.stdout), "process_wall_ms": wall_ms}
+
+
+def _compare(cpu, gpu, size):
+    import numpy as np
+
+    expected = cpu["dimension"], cpu["role"], cpu["pooling"], cpu["runtime_version"]
+    actual = gpu["dimension"], gpu["role"], gpu["pooling"], gpu["runtime_version"]
+    if actual != expected or actual[0] != 384:
+        raise ValueError("E5 output metadata or ONNX Runtime version diverged")
+    left, right = np.asarray(cpu["vectors"]), np.asarray(gpu["vectors"])
+    if left.shape != (size, 384) or right.shape != left.shape:
+        raise ValueError("Unexpected embedding shape")
+    norms = np.linalg.norm(left, axis=1), np.linalg.norm(right, axis=1)
+    cosine = np.sum(left * right, axis=1) / (norms[0] * norms[1])
+    max_error = float(np.max(np.abs(left - right)))
+    min_cosine = float(np.min(cosine))
+    if not np.allclose(norms, 1, atol=1e-6, rtol=0) or not (
+        max_error <= 1e-4 and min_cosine >= 0.99999
+    ):
+        raise ValueError("E5 CUDA vector parity failed")
+    return {"max_absolute_error": max_error, "min_cosine": min_cosine}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--repeat", type=int, choices=(1, 3, 5, 20), default=3)
+    parser.add_argument(
+        "--batch", action="store_true", help="Screen a single padded ONNX batch"
+    )
+    parser.add_argument("--worker", choices=("cpu", "cuda"), help=argparse.SUPPRESS)
+    parser.add_argument(
+        "--size", type=int, choices=SIZES, help="Restrict the study to one batch size"
+    )
+    parser.add_argument(
+        "--long", action="store_true", help="Use longer passages within the token limit"
+    )
+    parser.add_argument(
+        "--role",
+        choices=("passage", "query"),
+        default="passage",
+        help=argparse.SUPPRESS,
+    )
+    parser.add_argument("--profile-prefix", type=Path, help=argparse.SUPPRESS)
+    args = parser.parse_args()
+    if args.worker:
+        print(
+            json.dumps(
+                _worker(
+                    args.worker,
+                    args.size or 16,
+                    args.role,
+                    args.profile_prefix,
+                    args.batch,
+                    args.long,
+                )
+            )
+        )
+        return
+    verified = verify_artifacts(MODEL_ID)
+    if verified["status"] != "ok":
+        raise ValueError("E5 artifact hashes failed verification")
+
+    with TemporaryDirectory(prefix="model-pool-ort-profile-") as directory:
+        proof = _sample(
+            "cuda",
+            4,
+            "query",
+            Path(directory) / "e5",
+            batch=args.batch,
+            long_inputs=args.long,
+        )
+    result = {
+        "model": MODEL_ID,
+        "revision": verified["revision"],
+        "runtime_version": proof["runtime_version"],
+        "padded_batch": args.batch,
+        "long_inputs": args.long,
+        "query_parity": _compare(
+            _sample("cpu", 4, "query", long_inputs=args.long), proof, 4
+        ),
+        "profile_ops_by_provider": proof["provider_ops"],
+        "passages": [],
+    }
+    for size in (args.size,) if args.size else SIZES:
+        reference = (
+            _sample("cpu", size, "passage", long_inputs=args.long)
+            if args.batch
+            else None
+        )
+        runs = []
+        for index in range(args.repeat):
+            backends = ("cpu", "cuda") if index % 2 == 0 else ("cuda", "cpu")
+            pair = {
+                backend: _sample(
+                    backend, size, "passage", batch=args.batch, long_inputs=args.long
+                )
+                for backend in backends
+            }
+            parity = _compare(pair["cpu"], pair["cuda"], size)
+            if reference is not None:
+                _compare(reference, pair["cpu"], size)
+                _compare(reference, pair["cuda"], size)
+            runs.append(
+                {
+                    **parity,
+                    **{
+                        backend: {
+                            key: pair[backend][key]
+                            for key in (
+                                "model_setup_ms",
+                                "request_ms",
+                                "process_wall_ms",
+                            )
+                        }
+                        for backend in backends
+                    },
+                }
+            )
+        summary = {
+            backend: {
+                key: statistics.median(row[backend][key] for row in runs)
+                for key in ("model_setup_ms", "request_ms", "process_wall_ms")
+            }
+            for backend in ("cpu", "cuda")
+        }
+        result["passages"].append(
+            {
+                "size": size,
+                "medians_ms": summary,
+                "p95_process_wall_ms": {
+                    backend: statistics.quantiles(
+                        [row[backend]["process_wall_ms"] for row in runs],
+                        n=20,
+                        method="inclusive",
+                    )[-1]
+                    for backend in ("cpu", "cuda")
+                }
+                if len(runs) >= 20
+                else None,
+                "samples": runs,
+            }
+        )
+    print(json.dumps(result, indent=2))
+
+
+if __name__ == "__main__":
+    main()

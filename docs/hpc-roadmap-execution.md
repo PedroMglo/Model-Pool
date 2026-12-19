@@ -110,7 +110,37 @@ absolute error on both backends. The local GPU process exited and the NVIDIA
 compute process list returned empty. A single process per backend establishes
 screening evidence. The 64 iterations reuse device-resident inputs and do not
 count as independent end-to-end trials. This is a tensor probe. Colab TPU
-timings and CUDA parity for the E5 adapter remain unmeasured.
+timings remain unmeasured.
+
+### Local E5 CUDA screen
+
+`scripts.e5_cuda_study` used ONNX Runtime 1.32.0 with the same verified
+E5 revision `614241f622f53c4eeff9890bdc4f31cfecc418b3`, FP32 arithmetic,
+tokenizer, ordered inputs and masked mean plus L2 normalization on both
+providers. The CUDA session disabled TF32 and confirmed MatMul, FusedMatMul,
+and other nodes on the RTX 4060 through a separate profile. Query and passage
+vectors preserved their 384 dimensions. Across the tested shapes, the maximum
+absolute CPU–CUDA vector difference was 8.15e-8. Both padded implementations
+also passed parity against ordinary per-input CPU execution. The release
+worker still uses its default CPU provider and per-input path.
+[ONNX Runtime CUDA provider](https://onnxruntime.ai/docs/execution-providers/CUDA-ExecutionProvider)
+
+| Input and worker strategy | CPU request | CUDA request | CPU process | CUDA process |
+| --- | ---: | ---: | ---: | ---: |
+| 1 short passage, per-input | 12.7 ms | 81.4 ms | 1.390 s | 1.892 s |
+| 4 short passages, per-input | 53.8 ms | 87.9 ms | 1.379 s | 2.046 s |
+| 16 short passages, per-input | 197.7 ms | 125.9 ms | 1.702 s | 2.463 s |
+| 16 short passages, padded batch | 178.5 ms | 79.5 ms | 1.621 s | 1.917 s |
+| 16 longer passages, padded batch | 1,425.2 ms | 170.5 ms | 3.190 s | 2.734 s |
+
+These are medians of three independent cold processes per backend and shape.
+Process time includes import, model and provider initialization, prediction,
+response serialization and exit. The long batch was 14.3% faster end to end
+on CUDA. That screening estimate falls short of the 20% decision threshold.
+Comparative p95 remains unmeasured. Keep these E5 requests on the CPU and
+preserve the local CUDA candidate for workload sizes that justify a new
+screen. The CUDA provider was installed only in the temporary qualification
+environment. Model files were reused from the local verified snapshot.
 
 ## Accounting and routing
 
