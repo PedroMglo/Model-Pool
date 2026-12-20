@@ -1,10 +1,11 @@
 import asyncio
+import hashlib
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 from unittest import IsolatedAsyncioTestCase
-from unittest.mock import patch
+from unittest.mock import AsyncMock, patch
 
 from mcp import types
 
@@ -20,6 +21,8 @@ from scripts import (
     colab_t4_pilot,
     colab_tensor_fixture,
     e5_pilot_fixture,
+    t4_capacity_fixture,
+    t4_capacity_probe,
     t4_pilot_fixture,
 )
 from scripts.e5_inputs import fixture_texts
@@ -374,6 +377,35 @@ class PilotTest(IsolatedAsyncioTestCase):
         self.assertEqual(receipt.outcome, "failed")
         self.assertEqual(receipt.release_status, "confirmed")
         self.assertIsNone(receipt.tensor_measurement)
+
+    async def test_capacity_pilot_uses_the_same_pinned_source_and_free_t4(self):
+        provider = FixtureSession()
+        with (
+            patch.object(
+                t4_capacity_fixture, "reference", return_value=("a" * 64, "b" * 64)
+            ),
+            patch.object(colab_t4_pilot, "_run", new_callable=AsyncMock) as runner,
+        ):
+            await colab_t4_pilot.run_capacity(
+                provider, self.ledger, "a" * 32, credential_scope="test"
+            )
+        runner.assert_awaited_once()
+        session, ledger, decision, workload, source, credential_scope = (
+            runner.await_args.args
+        )
+        self.assertIs(session, provider)
+        self.assertIs(ledger, self.ledger)
+        self.assertEqual(credential_scope, "test")
+        self.assertEqual(runner.await_args.kwargs["profile"], "t4")
+        target = decision.selection.target
+        self.assertEqual(
+            (target.provider_id, target.plan_id, target.resource_id),
+            ("google-colab", "free", "nvidia-t4"),
+        )
+        self.assertEqual(workload.size, 54)
+        self.assertEqual(
+            hashlib.sha256(source.encode()).hexdigest(), t4_capacity_probe.SOURCE_SHA256
+        )
 
     async def test_t4_tensor_pilot_uses_the_same_probe_and_owned_release(self):
         class TensorSession(FixtureSession):

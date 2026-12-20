@@ -20,12 +20,13 @@ from model_pool_mcp.compute.contracts import (
     Implementation,
     RoutingDecision,
     Target,
+    TensorCapacityMeasurement,
     TensorProbeMeasurement,
     utcnow,
 )
 from model_pool_mcp.compute.lifecycle import DurableAttempt, external_slot
 from model_pool_mcp.compute.recovery import colab_assignment_id
-from scripts import colab_tensor_fixture, e5_pilot_fixture
+from scripts import colab_tensor_fixture, e5_pilot_fixture, t4_capacity_probe
 from scripts.t4_pilot_fixture import (
     fixture_source,
     measure_fixture,
@@ -67,6 +68,31 @@ async def run(session, ledger, account_ref, *, size=None, credential_scope=None)
         measure=lambda stdout, assignment: measure_fixture(
             stdout, "colab-remote-mcp", assignment, size
         ),
+    )
+
+
+async def run_capacity(session, ledger, account_ref, *, credential_scope):
+    """Run the same reviewed capacity fixture on one Colab Free T4."""
+    if not credential_scope:
+        raise ValueError("This pilot requires a credential scope for recovery")
+    target = Target(
+        provider_id="google-colab",
+        plan_id="free",
+        resource_id="nvidia-t4",
+        device_kind="gpu",
+        hardware="tesla-t4",
+        account_ref=account_ref,
+    )
+    workload, source, decide, measure = await asyncio.to_thread(t4_capacity_probe.prepare)
+    return await _run(
+        session,
+        ledger,
+        decide(target),
+        workload,
+        source,
+        credential_scope,
+        profile="t4",
+        measure=measure,
     )
 
 
@@ -284,6 +310,7 @@ async def _execute(session, attempt, plan, target, code, measure):
     notebook_measurement = tensor_measurement = embedding_measurement = pipeline_ms = (
         None
     )
+    capacity_measurement = None
     execution_started = None
 
     def record_assignment():
@@ -322,6 +349,8 @@ async def _execute(session, attempt, plan, target, code, measure):
         )
         if isinstance(measurement, TensorProbeMeasurement):
             tensor_measurement = measurement
+        elif isinstance(measurement, TensorCapacityMeasurement):
+            capacity_measurement = measurement
         elif isinstance(measurement, EmbeddingProbeMeasurement):
             embedding_measurement = measurement
         else:
@@ -378,6 +407,7 @@ async def _execute(session, attempt, plan, target, code, measure):
                 worker_pipeline_ms=pipeline_ms,
                 notebook_measurement=notebook_measurement,
                 tensor_measurement=tensor_measurement,
+                tensor_capacity_measurement=capacity_measurement,
                 embedding_measurement=embedding_measurement,
                 **session.timings(),
             )
@@ -425,6 +455,7 @@ async def _execute(session, attempt, plan, target, code, measure):
             worker_pipeline_ms=pipeline_ms,
             notebook_measurement=notebook_measurement,
             tensor_measurement=tensor_measurement,
+            tensor_capacity_measurement=capacity_measurement,
             embedding_measurement=embedding_measurement,
             **session.timings(),
         )

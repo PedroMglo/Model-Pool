@@ -5,15 +5,15 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 from unittest import IsolatedAsyncioTestCase
-from unittest.mock import AsyncMock, Mock
+from unittest.mock import AsyncMock, Mock, patch
 
 from model_pool_mcp.compute.account_evidence import AccountEvidence
 from model_pool_mcp.compute.contracts import utcnow
-from model_pool_mcp.compute.ledger import Ledger
 from model_pool_mcp.compute.credits import confirm_billing, pilot_reserve_cents
+from model_pool_mcp.compute.ledger import Ledger
 from model_pool_mcp.compute.recovery import reconcile
 from model_pool_mcp.compute.reports import report
-from scripts import modal_t4_pilot, t4_pilot_fixture
+from scripts import modal_t4_pilot, t4_capacity_fixture, t4_pilot_fixture
 
 
 class ModalPilotTest(IsolatedAsyncioTestCase):
@@ -119,6 +119,62 @@ class ModalPilotTest(IsolatedAsyncioTestCase):
         self.assertNotIn("sb-test-only", receipt.model_dump_json())
         sandbox.terminate.aio.assert_awaited_once_with(wait=True)
         modal.Sandbox.from_id.assert_called_once_with(sandbox.object_id)
+
+    async def test_capacity_measurement_is_reconciled_with_the_reference_and_release(
+        self,
+    ):
+        self.billing()
+        modal, sandbox = self.sdk()
+        working = t4_capacity_fixture.WORKING_BYTES
+        measurement = {
+            "fixture": t4_capacity_fixture.FIXTURE,
+            "backend": "cuda",
+            "hardware": "Tesla T4",
+            "pytorch": "2.14.1+cu130",
+            "numpy": "2.5.0",
+            "cuda": "13.0",
+            "batch": 54,
+            "size": 4096,
+            "repetitions": 8,
+            "seed": 18,
+            "precision": "fp32",
+            "input_sha256": "a" * 64,
+            "sample_sha256": "b" * 64,
+            "validated_cells": 918,
+            "max_absolute_error": 0.0,
+            "working_bytes": working,
+            "free_before_bytes": 14 * 2**30,
+            "total_device_bytes": 15 * 2**30,
+            "peak_tensor_bytes": working,
+            "peak_reserved_bytes": working + 2**20,
+            "init_ms": 1000,
+            "staging_ms": 5000,
+            "generation_ms": 3000,
+            "transfer_ms": 1700,
+            "compute_ms": [1000] * 8,
+            "device_ms": [980] * 8,
+            "verification_ms": 30,
+            "pipeline_ms": 14100,
+        }
+        sandbox.exec.aio.return_value.stdout.read.aio.return_value = json.dumps(
+            measurement
+        )
+        with (
+            patch.object(
+                t4_capacity_fixture, "reference", return_value=("a" * 64, "b" * 64)
+            ),
+            patch.object(
+                modal_t4_pilot, "workspace_name", AsyncMock(return_value="test")
+            ),
+        ):
+            receipt = await modal_t4_pilot.run_capacity(
+                modal, self.ledger, self.alias, workspace="test"
+            )
+        self.assertEqual(receipt.outcome, "completed")
+        self.assertEqual(receipt.release_status, "confirmed")
+        self.assertEqual(receipt.tensor_capacity_measurement.validated_cells, 918)
+        saved, _ = self.ledger.attempt(receipt.attempt_id)
+        self.assertEqual(saved.tensor_capacity_measurement.sample_sha256, "b" * 64)
 
     async def test_stale_or_positive_net_spend_limit_keeps_app_uncreated(self):
         modal, _ = self.sdk()

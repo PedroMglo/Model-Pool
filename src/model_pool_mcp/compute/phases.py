@@ -7,6 +7,7 @@ def phases(row):
 
     measured = row.notebook_measurement
     tensor = row.tensor_measurement
+    capacity = row.tensor_capacity_measurement
     embedding = row.embedding_measurement
     queue = row.queue.wait_elapsed_seconds if row.queue else None
     timed_provider_call = row.source == "provider-pilot" and (
@@ -73,6 +74,15 @@ def phases(row):
             transfer_ms=tensor.input_staging_ms,
             result_staging_ms=tensor.result_staging_ms,
             computation_ms=sum(tensor.computation_ms),
+        )
+    if capacity:
+        timings.update(
+            initialization_ms=capacity.init_ms,
+            preparation_ms=capacity.generation_ms,
+            transfer_ms=capacity.transfer_ms,
+            computation_ms=sum(capacity.compute_ms),
+            device_stream_elapsed_ms=sum(capacity.device_ms),
+            validation_ms=capacity.verification_ms,
         )
     if embedding:
         timings.update(

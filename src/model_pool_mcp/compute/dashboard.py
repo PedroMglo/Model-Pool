@@ -867,6 +867,20 @@ def _receipt(row, view, phases):
                 ("Maximum absolute error", tensor["max_absolute_error"]),
             ]
         )
+    capacity = row.get("tensor_capacity_measurement")
+    if capacity and view == "execution":
+        content += _properties([
+            ("Capacity fixture", capacity["fixture"]),
+            ("Batch × rows × columns", f'{capacity["batch"]} × {capacity["size"]} × {capacity["size"]}'),
+            ("PyTorch version", capacity["pytorch"]),
+            ("CUDA version", capacity["cuda"]),
+            ("Free device GiB before allocation", round(capacity["free_before_bytes"] / 2**30, 3)),
+            ("Peak tensor GiB", round(capacity["peak_tensor_bytes"] / 2**30, 3)),
+            ("Peak allocator GiB", round(capacity["peak_reserved_bytes"] / 2**30, 3)),
+            ("CUDA event total ms", round(sum(capacity["device_ms"]), 3)),
+            ("Validated cells", capacity["validated_cells"]),
+            ("Maximum absolute error", capacity["max_absolute_error"]),
+        ])
     embedding = row.get("embedding_measurement")
     if embedding and view == "execution":
         content += _properties([

@@ -6,7 +6,12 @@ import logging
 from time import monotonic
 from uuid import uuid4
 
-from model_pool_mcp.compute.contracts import CreditReservation, Target, utcnow
+from model_pool_mcp.compute.contracts import (
+    CreditReservation,
+    Target,
+    TensorCapacityMeasurement,
+    utcnow,
+)
 from model_pool_mcp.compute.credits import (
     CPU_CORES,
     CREATE_SECONDS,
@@ -15,13 +20,14 @@ from model_pool_mcp.compute.credits import (
     check_budget,
     pilot_reserve_cents,
 )
-from model_pool_mcp.compute.modal_transport import _recover, _release, workspace_name
 from model_pool_mcp.compute.lifecycle import DurableAttempt, external_slot
+from model_pool_mcp.compute.modal_transport import _recover, _release, workspace_name
+from scripts import t4_capacity_probe
 from scripts.t4_pilot_fixture import (
-    workload_for,
     fixture_source,
     measure_fixture,
     pilot_decision,
+    workload_for,
 )
 
 IMAGE = (
@@ -33,7 +39,30 @@ LOG = logging.getLogger(__name__)
 
 async def run(modal, ledger, account_ref, *, size=None, workspace=None):
     """Run the pinned fixture in a single non-detached, operator-approved App."""
-    code = fixture_source(size)
+    return await _run(
+        modal,
+        ledger,
+        account_ref,
+        workspace,
+        workload_for(size),
+        fixture_source(size),
+        pilot_decision,
+        lambda stdout, assigned: measure_fixture(
+            stdout, "modal-sandbox", assigned, size
+        ),
+    )
+
+
+async def run_capacity(modal, ledger, account_ref, *, workspace):
+    """Run the one fixed, operator-approved capacity experiment."""
+    if not workspace:
+        raise ValueError("A capacity pilot requires a verified billing workspace")
+    return await _run(
+        modal, ledger, account_ref, workspace, *t4_capacity_probe.prepare()
+    )
+
+
+async def _run(modal, ledger, account_ref, workspace, workload, code, decide, measure):
     target = Target(
         provider_id="modal",
         plan_id="starter",
@@ -47,7 +76,7 @@ async def run(modal, ledger, account_ref, *, size=None, workspace=None):
     name = "model-pool-hpc-" + tag
     with external_slot(ledger):
         attempt = DurableAttempt(
-            ledger, request_id, 0, workload_for(size), source="provider-pilot"
+            ledger, request_id, 0, workload, source="provider-pilot"
         )
         amount = pilot_reserve_cents()
 
@@ -58,7 +87,7 @@ async def run(modal, ledger, account_ref, *, size=None, workspace=None):
                 )
             check_budget(db, account_ref, amount)
 
-        decision = pilot_decision(target)
+        decision = decide(target)
         try:
             attempt.update(
                 decision=decision,
@@ -95,7 +124,7 @@ async def run(modal, ledger, account_ref, *, size=None, workspace=None):
                     ),
                 )
                 return await _execute(
-                    modal, app, attempt, target, image, code, size, tag, workspace
+                    modal, app, attempt, target, image, code, measure, tag, workspace
                 )
         finally:
             # A failed App connection or budget recheck did not send Sandbox.create.
@@ -109,13 +138,13 @@ async def run(modal, ledger, account_ref, *, size=None, workspace=None):
                 )
 
 
-async def _execute(modal, app, attempt, target, image, code, size, tag, workspace):
+async def _execute(modal, app, attempt, target, image, code, measure, tag, workspace):
     requested = monotonic()
     tags = {"model-pool-pilot": tag}
     sandbox = None
     assigned = started = None
     outcome, error_code = "failed", None
-    measurement, pipeline_ms = None, None
+    measurement = capacity_measurement = pipeline_ms = None
 
     def record_assignment():
         attempt.update(
@@ -159,9 +188,11 @@ async def _execute(modal, app, attempt, target, image, code, size, tag, workspac
             )
         if status != 0:
             raise ValueError("Modal returned a failed fixture")
-        measurement, pipeline_ms = measure_fixture(
-            stdout, "modal-sandbox", (assigned - requested) * 1000, size
-        )
+        result, pipeline_ms = measure(stdout, (assigned - requested) * 1000)
+        if isinstance(result, TensorCapacityMeasurement):
+            capacity_measurement = result
+        else:
+            measurement = result
         outcome = "completed"
     except TimeoutError:
         outcome, error_code = "timeout", "tool-timeout"
@@ -196,6 +227,7 @@ async def _execute(modal, app, attempt, target, image, code, size, tag, workspac
                 elapsed_ms=elapsed_ms,
                 worker_pipeline_ms=pipeline_ms,
                 notebook_measurement=measurement,
+                tensor_capacity_measurement=capacity_measurement,
             )
             checkpoint = attempt.receipt.sequence
         except Exception as error:  # noqa: BLE001 - cleanup still runs after storage failure
@@ -239,5 +271,6 @@ async def _execute(modal, app, attempt, target, image, code, size, tag, workspac
             elapsed_ms=elapsed_ms,
             worker_pipeline_ms=pipeline_ms,
             notebook_measurement=measurement,
+            tensor_capacity_measurement=capacity_measurement,
         )
     return attempt.receipt

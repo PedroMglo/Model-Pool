@@ -287,6 +287,61 @@ class TensorProbeMeasurement(Contract):
         return self
 
 
+class TensorCapacityMeasurement(Contract):
+    fixture: Literal["torch-fp32-bmm-capacity-v1"]
+    backend: Literal["cuda"]
+    hardware: Literal["Tesla T4", "NVIDIA T4"]
+    pytorch: Annotated[str, Field(pattern=r"^[a-z0-9.+-]{1,60}$")]
+    numpy: Slug
+    cuda: Slug
+    batch: Literal[54]
+    size: Literal[4096]
+    repetitions: Literal[8]
+    seed: Literal[18]
+    precision: Literal["fp32"]
+    input_sha256: Annotated[str, Field(pattern=r"^[a-f0-9]{64}$")]
+    sample_sha256: Annotated[str, Field(pattern=r"^[a-f0-9]{64}$")]
+    validated_cells: Literal[918]
+    max_absolute_error: Literal[0.0]
+    working_bytes: Count
+    free_before_bytes: Count
+    total_device_bytes: Count
+    peak_tensor_bytes: Count
+    peak_reserved_bytes: Count
+    init_ms: NonNegative
+    staging_ms: NonNegative
+    generation_ms: NonNegative
+    transfer_ms: NonNegative
+    compute_ms: Annotated[tuple[NonNegative, ...], Field(min_length=8, max_length=8)]
+    device_ms: Annotated[tuple[NonNegative, ...], Field(min_length=8, max_length=8)]
+    verification_ms: NonNegative
+    pipeline_ms: NonNegative
+
+    @model_validator(mode="after")
+    def check_capacity_and_phases(self):
+        serial_ms = (
+            self.init_ms + self.staging_ms + sum(self.compute_ms) + self.verification_ms
+        )
+        if not (
+            self.working_bytes == 3 * self.batch * self.size**2 * 4
+            and self.working_bytes + 2 * 2**30
+            <= self.free_before_bytes
+            <= self.total_device_bytes
+            and self.working_bytes
+            <= self.peak_tensor_bytes
+            <= self.peak_reserved_bytes
+            <= self.free_before_bytes
+            and self.generation_ms + self.transfer_ms <= self.staging_ms + 1
+            and serial_ms <= self.pipeline_ms + 1
+            and all(
+                0 < device <= wall + 5
+                for device, wall in zip(self.device_ms, self.compute_ms, strict=True)
+            )
+        ):
+            raise ValueError("Invalid tensor capacity memory or timings")
+        return self
+
+
 class EmbeddingProbeMeasurement(Contract):
     fixture_id: Slug
     revision: Annotated[str, Field(pattern=r"^[a-f0-9]{40}$")]
@@ -521,6 +576,7 @@ class Receipt(Contract):
 
     notebook_measurement: NotebookMeasurement | None = None
     tensor_measurement: TensorProbeMeasurement | None = None
+    tensor_capacity_measurement: TensorCapacityMeasurement | None = None
     embedding_measurement: EmbeddingProbeMeasurement | None = None
     slab_measurement: SlabMeasurement | None = None
     credit: CreditReservation | None = None
@@ -709,6 +765,7 @@ class Receipt(Contract):
             for row in (
                 self.notebook_measurement,
                 self.tensor_measurement,
+                self.tensor_capacity_measurement,
                 self.embedding_measurement,
             )
         )
@@ -773,6 +830,27 @@ class Receipt(Contract):
                 raise ValueError(
                     "Tensor measurement requires a completed synthetic matrix run on a qualified target"
                 )
+        if self.tensor_capacity_measurement is not None and (
+            self.source != "provider-pilot"
+            or self.target is None
+            or (
+                self.target.provider_id,
+                self.target.plan_id,
+                self.target.resource_id,
+                self.target.device_kind,
+            )
+            not in (
+                ("modal", "starter", "nvidia-t4", "gpu"),
+                ("google-colab", "free", "nvidia-t4", "gpu"),
+            )
+            or self.workload.capability != "matrix-multiply"
+            or self.workload.visibility != "synthetic"
+            or self.workload.size != self.tensor_capacity_measurement.batch
+            or not self.owned
+            or self.outcome != "completed"
+            or self.active_device_seconds is not None
+        ):
+            raise ValueError("Capacity measurement requires an owned synthetic T4 pilot")
         if self.embedding_measurement is not None and (
             self.source != "provider-pilot"
             or self.target is None

@@ -890,3 +890,65 @@ requires at least 20 clean matched samples and a 20% p95 improvement
 against the best eligible baseline. The current issue milestone
 allows only offline provider evaluation.
 [Issue #18 scientific milestone](https://github.com/PedroMglo/Model-Pool-MCP-/issues/18#issuecomment-7875853218)
+
+## Supervised Modal T4 capacity pilot
+
+The owner approved a live measurement of the heavy synthetic tensor
+fixture. The pilot used one ephemeral Modal Starter Sandbox, one T4,
+one CPU core, 4 GiB host RAM, a 180 s lifetime, a 60 s execution limit
+and a USD 0.10 credit reservation. The workspace showed USD 30.00 of
+credits and a USD 0.00 net spend limit before submission. The previously
+verified PyTorch image digest was reused. The Sandbox had no mounted
+volume and blocked outbound traffic.
+
+The fixed fixture ran eight FP32 products over a batch of 54 pairs of
+4096 × 4096 matrices. Seed 18 generated synthetic inputs. PyTorch reused
+the same preallocated output buffer. The matrices and result occupy
+10.125 GiB across three buffers. The T4 admission check required a
+further 2 GiB free before allocation. The initial free-memory reading
+was 14.473 GiB on a device with 14.576 GiB reported in total. A 14 GiB
+working set would have failed that guard on this device.
+
+| Metric | Measurement |
+| --- | ---: |
+| Peak live PyTorch tensors | 10.133 GiB |
+| Peak PyTorch allocator reservation | 10.146 GiB |
+| CUDA events, eight products | 12.405 s |
+| Median CUDA event per batched product | 1.556 s |
+| Approximate FP32 throughput from CUDA events | 4.786 TFLOP/s |
+| Initialization | 3.935 s |
+| Input staging, including generation and CPU checks | 20.585 s |
+| Host-to-device copies, within staging | 1.313 s |
+| Verification of the final result | 0.054 s |
+| Provider execution call | 39.323 s |
+| Allocation request to observed assignment | 0.967 s |
+| Teardown and independent release verification | 1.503 s |
+| Request to confirmed release | 43.077 s |
+| Metered cost for the exact Sandbox tag | USD 0.00619425, covered by credits |
+
+PyTorch was 2.14.1+cu130 with CUDA 13.0 and NumPy 2.5.3. The final result
+matched all 918 independently calculated reference cells exactly.
+The host validated both input and output-sample SHA-256 digests, and
+the smaller CPU control checked the same implementation. The full
+working set exceeds the local RTX 4060's physical memory, so there is no
+local GPU timing for this shape. This one allocation establishes
+feasibility on the observed Modal T4. Request p95 and cross-provider
+timings remain unavailable.
+
+The fixture is `scripts/t4_capacity_fixture.py`. The supervised entry
+point is `scripts.modal_t4_pilot.run_capacity`, using the existing
+workspace credit gate and receipt store. The local copies are
+`benchmark-results/scientific-20261219/cloud-capacity-20261220/modal-t4-capacity.json`
+and `modal-t4-capacity-billing.json` in the same directory. The private
+Execution Analytics receipt keeps the measured phases and exact release
+status. The temporary Modal credential was revoked and a fresh
+authentication attempt confirmed the revocation.
+[Modal Sandbox pricing and cost attribution](https://modal.com/docs/guide/sandbox-resources)
+
+The Colab entry point `scripts.colab_t4_pilot.run_capacity` shares the
+same checked payload and local reference. A Colab comparison requires
+the `colaboratory` OAuth scope and a fresh eligible Free T4 specification
+on the billing-disabled project. The existing `cloud-platform` credential
+was insufficient for the protected Colab tools. No Colab runtime was
+allocated during this preflight.
+[Colab runtime authorization](https://developers.google.com/colab/api/reference/rest/v1beta/runtimes/create)
