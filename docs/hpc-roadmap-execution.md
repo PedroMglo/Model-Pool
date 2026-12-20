@@ -946,9 +946,43 @@ authentication attempt confirmed the revocation.
 [Modal Sandbox pricing and cost attribution](https://modal.com/docs/guide/sandbox-resources)
 
 The Colab entry point `scripts.colab_t4_pilot.run_capacity` shares the
-same checked payload and local reference. A Colab comparison requires
-the `colaboratory` OAuth scope and a fresh eligible Free T4 specification
-on the billing-disabled project. The existing `cloud-platform` credential
-was insufficient for the protected Colab tools. No Colab runtime was
-allocated during this preflight.
+same checked payload and local reference. The initial `cloud-platform`
+credential was insufficient for the protected Colab tools. After the
+owner approved `colaboratory`, the temporary credential and a fresh
+eligible Free T4 specification passed preflight. The approved quota
+project had billing disabled before and after the pilot.
 [Colab runtime authorization](https://developers.google.com/colab/api/reference/rest/v1beta/runtimes/create)
+
+### Matched live T4 capacity comparison
+
+Colab ran one ephemeral Free T4 on the identical 54 × 4096 × 4096 FP32
+fixture and eight repetitions. Both providers used PyTorch 2.14.1+cu130
+and CUDA 13.0. NumPy was 2.4.6 in Colab and 2.5.3 in Modal. Both input
+and sampled-output fingerprints matched across providers. All 918
+sampled cells matched the local reference exactly on both runs.
+
+| Metric | Modal Starter T4 | Colab Free T4 |
+| --- | ---: | ---: |
+| Peak live tensors | 10.133 GiB | 10.133 GiB |
+| Peak PyTorch allocator reservation | 10.146 GiB | 10.146 GiB |
+| Free device memory before the workload | 14.473 GiB | 14.461 GiB |
+| CUDA events, eight products | 12.405 s | 12.692 s |
+| Median CUDA event per batched product | 1.556 s | 1.581 s |
+| Input staging, including host generation | 20.585 s | 23.839 s |
+| Provider preflight to allocation request | 1.261 s | 19.195 s |
+| Allocation request to observed assignment | 0.967 s | 5.674 s |
+| Provider execution call | 39.323 s | 41.889 s |
+| Teardown and independent release verification | 1.503 s | 1.345 s |
+| Request to confirmed release | 43.077 s | 68.822 s |
+| Metering | USD 0.00619425, covered | Billing disabled, quota use unavailable |
+
+The Colab GPU took 0.287 s more across the eight products. The request
+through verified release took 25.745 s longer in the Colab observation,
+including 17.933 s more in preflight. Each provider contributed one
+allocation. These observations establish capacity on both T4s. A
+provider latency distribution requires further matched requests.
+
+Both receipts show confirmed release and were independently read back
+through the local dashboard. The pilot's isolated local OAuth credential
+was removed after release. The Colab copy is
+`benchmark-results/scientific-20261219/cloud-capacity-20261220/colab-t4-capacity.json`.
