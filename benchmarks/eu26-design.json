@@ -1,0 +1,58 @@
+{
+  "cohort": [
+    "AT",
+    "BE",
+    "BG",
+    "CY",
+    "CZ",
+    "DE",
+    "DK",
+    "EE",
+    "EL",
+    "ES",
+    "FI",
+    "FR",
+    "HR",
+    "HU",
+    "IE",
+    "IT",
+    "LT",
+    "LU",
+    "LV",
+    "MT",
+    "NL",
+    "PL",
+    "RO",
+    "SE",
+    "SI",
+    "SK"
+  ],
+  "urls": [
+    "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/apro_mk_colm?lang=en&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=RO&geo=SE&geo=SI&geo=SK&unit=THS_T&milkitem=PRD&dairyprod=D1110D",
+    "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/namq_10_gdp?lang=en&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=RO&geo=SE&geo=SI&geo=SK&na_item=P31_S14_S15&s_adj=NSA&unit=CLV20_MEUR",
+    "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/une_rt_m?lang=en&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=RO&geo=SE&geo=SI&geo=SK&sex=T&unit=THS_PER&s_adj=NSA&age=TOTAL"
+  ],
+  "donor": "Portugal, only 2000-17. Score every individual rule and all six equally weighted pairs on 12 non-overlapping half-years of 2012-17. Lowest MAE per type, ties follow member order. Use the same frozen choices in all recipient countries, assess the lower-error of these two candidates as the donor policy.",
+  "fixed": {
+    "milk": [
+      "level_transfer",
+      "seasonal_median+level_transfer"
+    ],
+    "labour": [
+      "level_transfer",
+      "last+level_transfer"
+    ],
+    "consumption": [
+      "level_transfer",
+      "seasonal_naive+level_transfer"
+    ]
+  },
+  "donor_policy": {
+    "milk": "fixed_pair",
+    "labour": "fixed_pair",
+    "consumption": "fixed_single"
+  },
+  "inclusion": "All 26 country codes specified for all three datasets. Complete consecutive unadjusted monthly or quarterly observations from 2000 through 2025, no imputation, exclude missing, confidential or negligible entries. Retain provisional, estimated and break flags with counts. No country selection on scores.",
+  "schedule": "Every half-year from 2018 to 2025 with 18 years of trailing history. Isolate targets until all models emit predictions. Dataset editions may include revisions. Retain contemporaneous country shocks as limitations.",
+  "comparisons": "MCP rolling, phase, prequential, seasonal_single and seasonal_pair plus two seasonal_fixed calls with Portuguese choices. Reference controls for four individuals, local initial choice, four omissions and best pair in hindsight. Compare static to static, adaptive to adaptive, policy transfer and cost by source. Per-country MAE and equal votes, relative error improvements with country bootstrap and per-year sensitivity. No aggregate across domains. No automatic promotion."
+}

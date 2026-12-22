@@ -1,0 +1,367 @@
+{
+  "arms": {
+    "balanced-e5": {
+      "models": [
+        "e5-small"
+      ],
+      "params": {
+        "balanced": true,
+        "first_weight": 1,
+        "null": 0.3,
+        "support": 0.3,
+        "temperature": 0.06,
+        "threshold": 0.65
+      }
+    },
+    "balanced-mini": {
+      "models": [
+        "paraphrase-minilm"
+      ],
+      "params": {
+        "balanced": true,
+        "first_weight": 1,
+        "null": 0.3,
+        "support": 0.3,
+        "temperature": 0.06,
+        "threshold": 0.75
+      }
+    },
+    "balanced-team": {
+      "models": [
+        "e5-small",
+        "paraphrase-minilm"
+      ],
+      "params": {
+        "balanced": true,
+        "first_weight": 0.75,
+        "null": 0.4,
+        "support": 0.3,
+        "temperature": 0.06,
+        "threshold": 0.55
+      }
+    },
+    "balanced-team-equal": {
+      "models": [
+        "e5-small",
+        "paraphrase-minilm"
+      ],
+      "params": {
+        "balanced": true,
+        "first_weight": 0.5,
+        "null": 0.5,
+        "support": 0.4,
+        "temperature": 0.025,
+        "threshold": 0.55
+      }
+    },
+    "fixed-e5": {
+      "models": [
+        "e5-small"
+      ],
+      "params": {
+        "balanced": true,
+        "first_weight": 1,
+        "null": 0.4,
+        "support": 0.3,
+        "temperature": 0.06,
+        "threshold": 0.55
+      }
+    },
+    "fixed-local": {
+      "models": [
+        "e5-small",
+        "paraphrase-minilm"
+      ],
+      "params": {
+        "balanced": false,
+        "first_weight": 0.75,
+        "null": 0.4,
+        "support": 0.3,
+        "temperature": 0.06,
+        "threshold": 0.55
+      }
+    },
+    "fixed-mini": {
+      "models": [
+        "paraphrase-minilm"
+      ],
+      "params": {
+        "balanced": true,
+        "first_weight": 1,
+        "null": 0.4,
+        "support": 0.3,
+        "temperature": 0.06,
+        "threshold": 0.55
+      }
+    },
+    "local-e5": {
+      "models": [
+        "e5-small"
+      ],
+      "params": {
+        "balanced": false,
+        "first_weight": 1,
+        "null": 0.4,
+        "support": 0.4,
+        "temperature": 0.025,
+        "threshold": 0.8
+      }
+    },
+    "local-mini": {
+      "models": [
+        "paraphrase-minilm"
+      ],
+      "params": {
+        "balanced": false,
+        "first_weight": 1,
+        "null": 0.4,
+        "support": 0.3,
+        "temperature": 0.06,
+        "threshold": 0.75
+      }
+    },
+    "local-team": {
+      "models": [
+        "e5-small",
+        "paraphrase-minilm"
+      ],
+      "params": {
+        "balanced": false,
+        "first_weight": 0.75,
+        "null": 0.2,
+        "support": 0.3,
+        "temperature": 0.09,
+        "threshold": 0.51
+      }
+    },
+    "local-team-equal": {
+      "models": [
+        "e5-small",
+        "paraphrase-minilm"
+      ],
+      "params": {
+        "balanced": false,
+        "first_weight": 0.5,
+        "null": 0.5,
+        "support": 0.4,
+        "temperature": 0.04,
+        "threshold": 0.6
+      }
+    },
+    "matched-e5": {
+      "models": [
+        "e5-small"
+      ],
+      "params": {
+        "balanced": false,
+        "first_weight": 1,
+        "null": 0.4,
+        "support": 0.3,
+        "temperature": 0.06,
+        "threshold": 0.55
+      }
+    },
+    "matched-mini": {
+      "models": [
+        "paraphrase-minilm"
+      ],
+      "params": {
+        "balanced": false,
+        "first_weight": 1,
+        "null": 0.4,
+        "support": 0.3,
+        "temperature": 0.06,
+        "threshold": 0.55
+      }
+    }
+  },
+  "baselines": {
+    "coverage-e5-context": {
+      "models": [
+        "e5-small"
+      ],
+      "params": {
+        "bonus": 2,
+        "floor": 0.05,
+        "threshold": 1.325,
+        "weight": 0.125
+      }
+    },
+    "coverage-e5-plain": {
+      "models": [
+        "e5-small"
+      ],
+      "params": {
+        "bonus": 1.5,
+        "floor": 0.05,
+        "threshold": 1.05,
+        "weight": 0
+      }
+    },
+    "coverage-mini-context": {
+      "models": [
+        "paraphrase-minilm"
+      ],
+      "params": {
+        "bonus": 1.5,
+        "floor": 0,
+        "threshold": 1.475,
+        "weight": 0.125
+      }
+    },
+    "coverage-mini-plain": {
+      "models": [
+        "paraphrase-minilm"
+      ],
+      "params": {
+        "bonus": 2,
+        "floor": 0,
+        "threshold": 1.925,
+        "weight": 0
+      }
+    },
+    "coverage-team-context": {
+      "models": [
+        "e5-small",
+        "paraphrase-minilm"
+      ],
+      "params": {
+        "bonus": 2,
+        "floor": 0.1,
+        "threshold": 1.475,
+        "weight": 0.25
+      }
+    },
+    "coverage-team-plain": {
+      "models": [
+        "e5-small",
+        "paraphrase-minilm"
+      ],
+      "params": {
+        "bonus": 2,
+        "floor": 0.1,
+        "threshold": 1.6,
+        "weight": 0
+      }
+    },
+    "e5-supported": {
+      "models": [
+        "e5-small"
+      ],
+      "params": {
+        "bonus": 1.5,
+        "floor": 0.05,
+        "threshold": 1.05,
+        "weight": 0
+      }
+    },
+    "sparse-e5-context": {
+      "models": [
+        "e5-small"
+      ],
+      "params": {
+        "bonus": 1,
+        "floor": 0,
+        "threshold": 1.075,
+        "weight": 0.125
+      }
+    },
+    "sparse-e5-plain": {
+      "models": [
+        "e5-small"
+      ],
+      "params": {
+        "bonus": 0.5,
+        "floor": 0,
+        "threshold": 0.825,
+        "weight": 0
+      }
+    },
+    "sparse-mini-context": {
+      "models": [
+        "paraphrase-minilm"
+      ],
+      "params": {
+        "bonus": 0.5,
+        "floor": 0,
+        "threshold": 1.075,
+        "weight": 0.25
+      }
+    },
+    "sparse-mini-plain": {
+      "models": [
+        "paraphrase-minilm"
+      ],
+      "params": {
+        "bonus": 0,
+        "floor": 0,
+        "threshold": 0.875,
+        "weight": 0
+      }
+    },
+    "sparse-team-context": {
+      "models": [
+        "e5-small",
+        "paraphrase-minilm"
+      ],
+      "params": {
+        "bonus": 0.5,
+        "floor": 0,
+        "threshold": 0.975,
+        "weight": 0.125
+      }
+    },
+    "sparse-team-plain": {
+      "models": [
+        "e5-small",
+        "paraphrase-minilm"
+      ],
+      "params": {
+        "bonus": 1.5,
+        "floor": 0,
+        "threshold": 1.475,
+        "weight": 0
+      }
+    }
+  },
+  "budget": "One shared MCP vector build up to 1200s. Maximum 20 batches of 16 per 80x80 panel per method. Each up to 60s, 3500 MiB, one worker thread and one step. At most ten seconds per matching method per panel. No model re-inference. Shared cost reported separately.",
+  "controls": [
+    "defer",
+    "lexical",
+    "raw-e5",
+    "raw-mini",
+    "consensus",
+    "cascade",
+    "margin"
+  ],
+  "decision": "Primary fixed-local, previously best aggregate partial loss. For each of six origins require strictly lower loss than every other choice, >=98% precision, >=50% coverage and loss <=0.5/source in complete and partial. Require zero disjoint proposals. Same 10:1 cost. Report sparse stress separately. No promotion or tuning.",
+  "design": "One block per application. Identical 31 controls and methods from the original study, plus the two single encoders with the same local gate as the primary. No hidden keys, reference or overlap given to consumer.",
+  "development": "b6f43928a640e5c27f32e3d9f85520463b949938dcd9f0040eb572512b723271",
+  "earlier": "d111f18e828ae171c57077d31508d3497e95a6888721f0398d864640bf55df58",
+  "first": "2d124a68fe0d0722576d10063ba95b86d03c8be0068fe5829515f56b550391fc",
+  "index": "98c73493dee571cc36231c5c88b29b0babcd449b5e73e359fba711c9059a740b",
+  "partition": "a6a477b59d5c6aac4d9c3b563e0c303b5099e98ab4c4646ba43a49deb6690106",
+  "primary": "fixed-local",
+  "programs": {
+    "../examples/anchor_pairs.py": "0b70a82796365b56eb1ced4b325641f8dad473ba01525d5035a0145b78d45230",
+    "../examples/balanced_pairs.py": "3a91bbf7ee573e573c97db7cc7f4c6ac3ca4c074453bcceab4b17d2d7ae5f2b7",
+    "../examples/centered_pairs.py": "fb87d53b2ea24e430548666253fbf322f8e77758b78e59aa8727b97e0cc82e65",
+    "anchor_score.py": "229538256d28208f0ad3fe7ad3a32a0bd56751b044921ddffa56ec96f4883319",
+    "anchor_trial.py": "14f1692b4eb09893c84de1ede77a171361c7af334efcc069b65f87417dba0e91",
+    "balance_dev.py": "6c1f4ad0b152b0459a023b81e1c916b9946e58212611344358b972e39a089f3c",
+    "balance_score.py": "55ead88b25df18ab325f7fed77abd5ee63432759cf23f7d3604d6375816142dd",
+    "balance_transfer.py": "08fbfdbac4d663ba4229ece3899026c247596f845f9ff095f2dfe86df8bd3afa",
+    "balance_trial.py": "815f6217cca3714c7dde3d7a163557695c04c0a92754a2849f3e549705a8b0ff",
+    "balance_vectors.py": "d98468849e65ef6900e1573cf0798c71f0a7ec64c32ee40806639bea5a0ba985",
+    "center_audit.py": "ec06d71f95fa61adf69e3d214ac99e88f705f7731e9fd52921f94806d179de68",
+    "reciprocal_score.py": "1a9d3f6e7f298d6b788a7fa81044ff1ce4ee6050ea342b88436389afbb8d7bb1",
+    "reciprocal_trial.py": "3918b4b258ae723be36a1312b8a3af654b59d71b0d9897db1c0416ee072ba1ce"
+  },
+  "vectors": "e7234d0e44ee3d62c11f4c8497b757cb2bc4a2492b5782f65ec8042baf4df941",
+  "views": {
+    "complete": 80,
+    "disjoint": 0,
+    "partial": 64,
+    "sparse": 16
+  }
+}

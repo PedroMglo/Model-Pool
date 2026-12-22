@@ -1,0 +1,57 @@
+{
+  "arms": [
+    "prior",
+    "guard"
+  ],
+  "cases": 48,
+  "code": {
+    "bitext.py": "5086f4555add6872f75efa2f24ff61c3d6386e2e8e3fdc6e629716dfea6134e0",
+    "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+    "cqa_trial.py": "7128f13f6c99a290befe74b18c71f4dda4a51a8ad7c6fa6e01956ff090fe826e",
+    "delivery.py": "06ab2c9727b7c3846c3221c542baf79835f334df91221da8a9a28727eb98235b",
+    "disconnected_trial.py": "18ed05971ff11b4a8f7e2cee97759c37c1d5014a044ba06bf9c381dc67f3299b",
+    "entity_validation.py": "5f9d534b102ff66fa8899bcf85ec971ee860a12bd334714c55bd7384a2f5c1da",
+    "horizon_trial.py": "ee6ecf12a09179ec96192abd9e2ccca4a44a953bb4bbc184da49025f294ea1e4",
+    "isolation_probe.py": "baef16422f7bd164c8f02a5336391f901839c1f31cd77c6bbf5c66bc3d551c55",
+    "literal_score.py": "859b05adcf1e2e153eba06bdb852696e074ea0ce28e33fd2c5ba5267cfee9a0b",
+    "literal_trial.py": "aa0431f43fb164047a025e6a80727f62a8fea7fdd8fb41c1de1bf873d3c7324d",
+    "observation/sitecustomize.py": "26a6d6947dd04ee680b497ec7c1fb10d3ef3a7e7a5737e3db4ec78085bd0c235",
+    "route_matrix.py": "851044544bdaa7c9981b5eecfc6c58a8ec8327b72311ec01db91ca79349c4433"
+  },
+  "design": "Same query and eight passages, support limit 1. Alternate prior and mandatory literals. Compare post-filter of prior winner and single unambiguous literal match in client. No redirect, no missing reference on success. Report wrong, correct, withheld, loads, decision time including preview, process peak and parity on first topic in each track and language.",
+  "engine": "9b977535dbe9323ed6b5587cb0eb0370866d8bce3e8b8a953395669e33e26c0d",
+  "model": {
+    "e5-small": "614241f622f53c4eeff9890bdc4f31cfecc418b3"
+  },
+  "network": {
+    "external_ipv6_routes": 0,
+    "interfaces": [
+      "lo"
+    ],
+    "ipv4_routes": 0
+  },
+  "package": "901c420da694a182c03ca3a297b2eb150ad184d34be0362922f75bca0fe2545a",
+  "policy": {
+    "max_mib": 3500,
+    "max_seconds": 60,
+    "max_steps": 2,
+    "max_threads": 1
+  },
+  "population": "26d3913fe21ff41cb40e4183c95a6c70e19ea0557c3391a0d68a3b22685b3305",
+  "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "scope": "Diagnostic only. man-db 2.13.1. Eight paired questions per language. Local rendered man(1), apropos(1), whatis(1) descriptions. Constructed lists with the requested manual and a namesake, no switch, or two namesakes only. Known command and option. Exact section lookup is a structural control. No transfer or promotion.",
+  "sources": {
+    "en-apropos": "0a1eff797d9214a563368e8cb7969a481ee4a8f3c4163a2cbb7ffd19747f4a59",
+    "en-man": "8fcc61972082e49e4d188612812029658cbc9148c55551fc42ecfd9dab690ab6",
+    "en-whatis": "eb9ff45c7f0bd02026f8008688d9ac9546f05047cc4da3f7e6906c360c2b7e70",
+    "pt-apropos": "69960c9ffb2bacf050abff19b6d1085cc63ecb031f15fddd59ff9b6efd19be52",
+    "pt-man": "011565d1c974fc0e3852c1c2b74504e745de778cc5737f142f09060de1d091ca",
+    "pt-whatis": "48f859723539b4625b964d8e2a120cdcb2a8afa2fe9102dbf280f751bb5fdd9a"
+  },
+  "tracks": [
+    "present",
+    "missing",
+    "other"
+  ],
+  "wheel": "548a151820e5c4d00bcb4c62f1cb5d800223cc6cfbdfb9abc46d6b774bd057eb"
+}

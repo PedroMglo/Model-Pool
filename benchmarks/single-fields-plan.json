@@ -1,0 +1,62 @@
+{
+  "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "engine": "7db3eafd739132871df4aa5c43b263f5f5da69fc4a1ba18ed663859f0670a89d",
+  "network": {
+    "interfaces": [
+      "lo"
+    ],
+    "ipv4_routes": 0,
+    "external_ipv6_routes": 0
+  },
+  "control": "c36f797479584731e5ee2d7700e50ede577616c71a267b4c4fcac58fc5d508d0",
+  "proposals": "09a19f731c5497ab0c79c26b5a5ee77944bc5bcf74efc6aa9664d621b045ce25",
+  "helpers": {
+    "single_fields.py": "ad334c02352458cf02c3decf2b0ad3923fb6da51d63ba713f604f99f162a3e49",
+    "single_fields_score.py": "d152ae5adc425a8c62b75e5e1defb4c5b6395dc354312b7f5c9e6e1eda506162",
+    "option_fields.py": "86e13c0fb6e25e36f07066942728b9da1b420b501fbf23c9d102d610dfe4230c",
+    "record_probe.py": "4094673a87236b9de39fccd5ab7a108a22859aaf654b1f27176d1736d25d9803",
+    "record_probe_score.py": "03e0a8f1a5cff7990189309711cee2d8810f82c05c9c51a9254048d0e9c8a493",
+    "belebele_score.py": "9507212798b62c586f7636c913c23ab7dbc8a83cd1ffa8ed9eaa09ca9944840b",
+    "paired.py": "ee9014bfa4bc4918b30dd8bed73a5e658c404b1938ca7122a8039216bfe34516"
+  },
+  "rule": {
+    "size": 4,
+    "minimum": 4
+  },
+  "jobs": 3,
+  "max_steps_per_view": 64,
+  "arms": {
+    "e5-small": {
+      "inputs": {
+        "alignment_mode": "reciprocal",
+        "alignment_overflow": "pool"
+      },
+      "policy": {
+        "max_seconds": 120,
+        "max_mib": 3500,
+        "max_threads": 2,
+        "max_steps": 36,
+        "exclude_models": [
+          "paraphrase-minilm"
+        ]
+      }
+    },
+    "paraphrase-minilm": {
+      "inputs": {
+        "alignment_mode": "reciprocal",
+        "alignment_overflow": "pool"
+      },
+      "policy": {
+        "max_seconds": 120,
+        "max_mib": 3500,
+        "max_threads": 2,
+        "max_steps": 36,
+        "exclude_models": [
+          "e5-small"
+        ]
+      }
+    }
+  },
+  "design": "Known questions and controls. For each encoder use its own sealed proposals, then the same encoder to check all four fields with direct grouped MCP. Keep only links present in both stages. Same balanced chunking by ordered proposals as before. Rotate providers. No retries. Seal before joining labels.",
+  "primary": "Compare consensus proposals then strict E5 against E5 at both stages. Also compare consensus then strict MiniLM against MiniLM twice and all four policies on each view. Limit 64 steps per policy per block and view including both stages. Cost 10 per wrong and one per omitted available source. Report recovered and lost correct pairs, changed errors, paired loss interval, coverage and loads. Require lower partial loss than both single pipelines, >=98% precision with decisions in every partial block, and zero disjoint links. No promotion. Different batches and candidate sets can change reciprocal competition. Times from separate runs."
+}

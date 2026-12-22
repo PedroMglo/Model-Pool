@@ -1,0 +1,79 @@
+{
+  "case_seconds": 300,
+  "cases": "2018 through 2025 in 16 disjoint semesters. Previous 216 months only. Same origins, methods, calibration, order and controls as duo. Capacity at maximum of first 216 values only for dependency validation. No retries. Seal before scoring.",
+  "comparison": "Primary MAE seasonal_pair versus seasonal_single. Also rolling, phase, prequential, four fixed rules, each omission, development-best fixed single and pair by 12 windows immediately preceding evaluation, and trailing 18-year median for each calendar month. Equal region weights per variable. Count per-region wins and times. Descriptive 95% resampling by year and by region separately, 2000 draws. No promotion.",
+  "consumer": "regional-series",
+  "credit": "NOAA National Centers for Environmental Information, nClimDiv, 20261207. Regional selection and forecasts by Model Pool. US public domain per NCEI Open Data Policy section on federal information.",
+  "criteria": "Require positive lower bounds on savings by year AND region against dynamic single, rolling, best initial single and calendar median separately for BOTH variables. No credit for ties. Report band coverage, cost and failures.",
+  "dictionary": "b77187cdddfa6ef87c5a5c8eeee2321cbda85e03c0aa6318e547c05236428416",
+  "engine": "9c455a018370e1d8d357c837a8a5781c89efaea9fc1f003417c0b12ad9c331b1",
+  "helpers": {
+    "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+    "climate_score.py": "2d526096884b752d3b43cef82dbbf37c02f9d35883e1db0afbfef18c9107900b",
+    "climate_trial.py": "0c3efb3d2377dd5c25b37bf093503f8d50353277ad0a9c58c202d5f12c8f1f70",
+    "disconnected_trial.py": "18ed05971ff11b4a8f7e2cee97759c37c1d5014a044ba06bf9c381dc67f3299b",
+    "duo_score.py": "7d7322a13fd38991536e889dfe0c2ba418b451dfb5f5cb9e185dcb82ec72aff7",
+    "duo_trial.py": "2e745b0c02b8d029ee408039cedd90d14235a8cb941abed6546ee7b550ef5a88",
+    "horizon_score.py": "9c726b139522d7022d9ab2c60298ce8b047239c7389e89caecf9c5b98d8e8fd9",
+    "horizon_trial.py": "ee6ecf12a09179ec96192abd9e2ccca4a44a953bb4bbc184da49025f294ea1e4",
+    "isolation_probe.py": "baef16422f7bd164c8f02a5336391f901839c1f31cd77c6bbf5c66bc3d551c55",
+    "mobility.py": "ac71d7ff199f8d3af8a21e0f41f68bd8773e7aebdd14cee12fcdcd8d17f48752",
+    "olm_review.py": "98690e3d0dcd8bcf43acbe21e33c7c2f72818ac4308ee40ba89f040860118780",
+    "paired.py": "ee9014bfa4bc4918b30dd8bed73a5e658c404b1938ca7122a8039216bfe34516"
+  },
+  "lock": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "machine": "3feb91f27b39e662f5237114074f96b78a6dc97572fdea34a559e6d62920a464",
+  "modes": [
+    "rolling",
+    "phase",
+    "prequential",
+    "seasonal_single",
+    "seasonal_pair"
+  ],
+  "network": {
+    "external_ipv6_routes": 0,
+    "interfaces": [
+      "lo"
+    ],
+    "ipv4_routes": 0
+  },
+  "partition": "5a57fd36d0abde8ce99732bbd8222c38c23cba67f50c92355198957e2c13e51f",
+  "policy": {
+    "max_mib": 1024,
+    "max_seconds": 60,
+    "max_steps": 2,
+    "max_threads": 1
+  },
+  "population": "All nine US climate regions, both series, all months Jan 2000 through Dec 2025, one published vintage, no imputation. These are correlated regions, one new agency. Do not mix units.",
+  "prompts": [
+    "Previs\u00e3o e folga de capacidade",
+    "Forecast and headroom"
+  ],
+  "regions": [
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109
+  ],
+  "source": "https://www.ncei.noaa.gov/pub/data/cirs/climdiv/",
+  "sources": {
+    "rain": {
+      "element": "01",
+      "file": "climdiv-pcpnst-v1.0.0-20261207",
+      "sha256": "5582e0217f1895a82b77768544262f1ec55742ddd40b87da7bf3bf20cf0ab608",
+      "unit": "inch"
+    },
+    "temperature": {
+      "element": "02",
+      "file": "climdiv-tmpcst-v1.0.0-20261207",
+      "sha256": "62b2209aefdc21b555bb40f4e51ae27147432099b330fb3493fe378f13d37ed5",
+      "unit": "degF"
+    }
+  },
+  "workers": 4
+}

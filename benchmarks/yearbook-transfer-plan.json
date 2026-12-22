@@ -1,0 +1,104 @@
+{
+  "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "publisher": "U.S. Bureau of Economic Analysis",
+  "terms": "https://www.bea.gov/help/faq/145",
+  "article": "https://www.bea.gov/news/2023/personal-income-and-outlays-june-2023",
+  "pdf": "https://www.bea.gov/sites/default/files/2023-07/pi0623.pdf",
+  "xlsx": "https://www.bea.gov/sites/default/files/2023-07/pi0623_0.xlsx",
+  "files": {
+    "prior.html": "1f15562ed41c9937cd13bbd4a740a87996e6a8d1de3d2b8ba6b2ebcbe4033b22",
+    "prior.pdf": "d297ff2741cde8d9fb111bbe0454a80a9443299c68241d53e79e0c5de36c2c43",
+    "prior.xlsx": "de82ae1b04dd13390fe1f36b4bf8e637a7433383973466aae38d7b8b54ba13f4"
+  },
+  "helpers": {
+    "yearbook.py": "fe3801d6a6bec54388c5dca5bcab73c4e6e274d1f7496a573c9f45482a884a04",
+    "yearbook_score.py": "7491b35c843885f94c6eece6da71c911461cfd8a0b401394c1a0c437f2acc3aa",
+    "bulletin.py": "a951e8c29594a8eb5cd7e507cc9fcc364590f59fd0ee1f7a5473abbb9fc50575",
+    "bulletin_audit.py": "a4f4f19b626067a2d1ea920b8cf981bf7994356b2f58f50fc47f5d8f63616a1e",
+    "bulletin_score.py": "34ccae52bbea5ba95d87b438e9b92c31f6d0c8ee4cb104006475a619161b9d0f",
+    "isolation_probe.py": "baef16422f7bd164c8f02a5336391f901839c1f31cd77c6bbf5c66bc3d551c55",
+    "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+    "disconnected_trial.py": "18ed05971ff11b4a8f7e2cee97759c37c1d5014a044ba06bf9c381dc67f3299b",
+    "olm_review.py": "98690e3d0dcd8bcf43acbe21e33c7c2f72818ac4308ee40ba89f040860118780",
+    "yearbook_groups.py": "c148f7dee9d98ee6d663c22ff492cafc96d85dbcbd4a2b3ecbac953d1506c11f",
+    "yearbook_audit.py": "8f5fae321b1676401a161cea09c14610c32f6b8da916e4b4a9e2d3f97c4e4eb3",
+    "yearbook_transfer.py": "e5e4ae7a4c9298380f6fa8df3df5d8ed9333fa168030078ee91da3be04754a02",
+    "page_capture.py": "1e635fae0a7826899883ebfdedc71350beac7a18fc87590a2ff8800794d56fc4"
+  },
+  "previous": "6528cc218264c34d226a50f9056a596e66f219dc3a0e6fedbe9ec1896ec4cb65",
+  "engine": "6093e3bc622d220c60162a9e7b166935e719ed78a8b1d8e6e37db5070c31ed9b",
+  "hardware": "b078f061d1ed280272af558b93dc7cc4d228cc19f3b5f96227f49dd222c991ad",
+  "isolation": {
+    "interfaces": [
+      "lo"
+    ],
+    "ipv4_routes": 0,
+    "external_ipv6_routes": 0
+  },
+  "policy": {
+    "max_seconds": 60,
+    "max_mib": 2048,
+    "max_threads": 1,
+    "max_steps": 2,
+    "exclude": [
+      "ocr"
+    ]
+  },
+  "case_seconds": 1200,
+  "pages": 12,
+  "tables": {
+    "1": [
+      49,
+      8
+    ],
+    "2": [
+      49,
+      8
+    ],
+    "3": [
+      45,
+      8
+    ],
+    "4": [
+      45,
+      8
+    ],
+    "5": [
+      20,
+      8
+    ],
+    "6": [
+      20,
+      8
+    ],
+    "7": [
+      15,
+      8
+    ],
+    "8": [
+      15,
+      8
+    ],
+    "9": [
+      20,
+      8
+    ],
+    "10": [
+      6,
+      8
+    ],
+    "11": [
+      10,
+      8
+    ]
+  },
+  "modes": [
+    "native",
+    "single",
+    "wrapped"
+  ],
+  "primary": "wrapped",
+  "scope": "One earlier release. Same publisher, 11 tables instead of 7. All numbered rows. Only layout and types checked. Unseen values. No OCR. Not C01.",
+  "method": "Keep the original reader, extend identifiers to two digits in all arms. Reuse sealed native page text. Compare single-title baseline, additional complete uniquely sized groups with one line per row, then with up to two continuation lines. Score by exact numeric equality to XLSX after sealing. Count failures, coverage, precision and marginal recall. No promotion.",
+  "budget": "One document including scoring. Preview and analyze page count once and each native page once without retries. Both grouping arms pay the same shared reads. No imputed costs."
+}

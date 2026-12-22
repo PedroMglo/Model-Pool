@@ -1,0 +1,209 @@
+{
+  "receipt": {
+    "adapter": "6cace546f31671892eb38b591f983ae260ff9a944e490994a84be647e1b40295",
+    "case_seconds": 4800,
+    "engine": "6034575910fd9592efd940b18a2013f060993f58543087c668fb0b9b31d0b188",
+    "helpers": {
+      "ami_clock.py": "3cca3138a711ad20c5978d3046e89c3147a956476d0f9e4d3b68d19736229132",
+      "ami_download.py": "d0a3bd6ebc77a992713e127e290e39a571918ed21af915f9bc3a9c16d12b46c9",
+      "ami_mirror.py": "d175ffea2c86ddda4dc76b81724b80b79193c3b4b0435305ace93aa9665756aa",
+      "ami_retrieval.py": "e7786a4d4d2c3ac6c95e5a37a9c8541ea06e2933fe13af31fac2d3b8e6c71562",
+      "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+      "media_inventory.py": "f14a7de71e8161c669aec9a10817ba5c49e627bdedde5b9d8ee1140dcf355148",
+      "mmlong_inventory.py": "e5e15a0ebffb4e96501c7c4b71e180a9f7af3deb7fe646caaca548bedef9cd7d",
+      "mmlong_rank.py": "fd47c9f8e890b2f40492ec9fd6d9b11c9548d0a6ec41859c674bdede94011aff",
+      "paired.py": "ee9014bfa4bc4918b30dd8bed73a5e658c404b1938ca7122a8039216bfe34516",
+      "qmsum_rank.py": "2bf2244c7edd2242b489c672a98c5c9d8c2a25b15116f376c7d515c2687ad686",
+      "qmsum_score.py": "207b1b0108de575f36532ccf366905b89ea034adb321ec769f7243c9ab7fcb69",
+      "results/m05-clock.json": "0706f5ea6557ab6d8cc1e597e8ed0cc3b758feecdac4c83d4f4e2749a22d7f10",
+      "scifact.py": "e77b8b2555a51b2ba1f8d0e12f400697cf4ba899133e5fa9775b88b6ea748fbb",
+      "scifact_score.py": "da5f1a68c02e84a8c9025c536933893e5a18b6db93d458f6f17b707ea9a3bdea"
+    },
+    "inputs": "5c5a9238c4ee71f1b69977f1fd0e19ef3dd5e54c9c8626d4de19a61a05cf8d6d",
+    "joint": "Retrospective lexical comparison only. Assign supplied turns and ASR segments to 30-second bins by midpoint. BM25 first three nonempty bins per question. Map bins onto timed turn midpoints in evaluation. Unmapped relevant turns remain misses. Group by shared meeting participants, official splits. No use of turn boundaries at ASR time.",
+    "mix": "Preserve mono. For stereo, floor the arithmetic mean of both signed PCM samples using int32. Unchanged clock.",
+    "model": "ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66",
+    "policy": {
+      "max_mib": 2600,
+      "max_seconds": 240,
+      "max_steps": 1,
+      "max_threads": 3
+    },
+    "prompts": {
+      "en": "Transcribe the English audio.",
+      "pt": "Transcreve o \u00e1udio em ingl\u00eas."
+    },
+    "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+    "scope": "One English mixed headset per meeting. Consecutive windows of at most 300 seconds. Discovery, preview and analyze. Ask PT, EN and CLI on first clip of every 20th meeting, sorted by ID. Independent of question text. Errors kept as unobserved intervals. No retry.",
+    "workers": 3
+  },
+  "sealed": "a17f3d614c74fe26bc314e857806b3d48f9b16f276083e7f300b7dfef642c90c",
+  "clock": "0706f5ea6557ab6d8cc1e597e8ed0cc3b758feecdac4c83d4f4e2749a22d7f10",
+  "clips": 935,
+  "audio_seconds": 258640.32275,
+  "missing_seconds": 37.415875,
+  "max_meeting_seconds": 324.1236515020137,
+  "statuses": {
+    "ok": 930,
+    "empty_result": 5
+  },
+  "seconds": 24229.36831773247,
+  "p50": 26.85314391698921,
+  "p95": 36.688720219011884,
+  "first_clip_seconds": 3667.747724198387,
+  "first_clips": 137,
+  "peak_kib": 619028,
+  "audits": 7,
+  "parity": {
+    "pt": 4,
+    "en": 4,
+    "cli": 4
+  },
+  "timed_seal": "2f6892ce1de048c23a76772283441f9b36e27e676fef266c133c2af41335f432",
+  "splits": {
+    "train": {
+      "invalid_labels": 0,
+      "missing_reference_turns": 6258,
+      "scores": {
+        "asr": {
+          "queries": 593,
+          "macro_f1": 0.14852009519387685,
+          "interval": [
+            0.12900454728869523,
+            0.16824237152075502
+          ],
+          "micro_f1": 0.11455108359133127,
+          "intervals": 687,
+          "intersected": 380,
+          "contained": 7,
+          "predicted": 10317,
+          "relevant": 41363,
+          "correct": 2960
+        },
+        "supplied": {
+          "queries": 593,
+          "macro_f1": 0.16675692081059187,
+          "interval": [
+            0.14585573979595165,
+            0.18690244216189397
+          ],
+          "micro_f1": 0.11832517253344643,
+          "intervals": 687,
+          "intersected": 411,
+          "contained": 12,
+          "predicted": 10511,
+          "relevant": 41363,
+          "correct": 3069
+        }
+      },
+      "asr_minus_supplied": {
+        "n": 593,
+        "units": 25,
+        "improved": 167,
+        "worse": 197,
+        "unchanged": 229,
+        "delta": -0.018236825616715042,
+        "interval": [
+          -0.03170009968803269,
+          -0.004866384114879306
+        ]
+      }
+    },
+    "val": {
+      "invalid_labels": 0,
+      "missing_reference_turns": 1798,
+      "scores": {
+        "asr": {
+          "queries": 125,
+          "macro_f1": 0.11000856162445602,
+          "interval": [
+            0.07950621667310603,
+            0.1395371018953802
+          ],
+          "micro_f1": 0.08817891373801917,
+          "intervals": 132,
+          "intersected": 61,
+          "contained": 2,
+          "predicted": 2475,
+          "relevant": 10045,
+          "correct": 552
+        },
+        "supplied": {
+          "queries": 125,
+          "macro_f1": 0.11604299438227134,
+          "interval": [
+            0.09301382072510608,
+            0.14222145674468992
+          ],
+          "micro_f1": 0.09439949230525146,
+          "intervals": 132,
+          "intersected": 67,
+          "contained": 2,
+          "predicted": 2561,
+          "relevant": 10045,
+          "correct": 595
+        }
+      },
+      "asr_minus_supplied": {
+        "n": 125,
+        "units": 5,
+        "improved": 25,
+        "worse": 36,
+        "unchanged": 64,
+        "delta": -0.006034432757815304,
+        "interval": [
+          -0.01916636397129746,
+          0.004858275253022711
+        ]
+      }
+    },
+    "test": {
+      "invalid_labels": 0,
+      "missing_reference_turns": 1386,
+      "scores": {
+        "asr": {
+          "queries": 129,
+          "macro_f1": 0.17632947848963415,
+          "interval": [
+            0.14593970510329343,
+            0.2131560902263949
+          ],
+          "micro_f1": 0.12354205033763045,
+          "intervals": 162,
+          "intersected": 99,
+          "contained": 2,
+          "predicted": 2826,
+          "relevant": 10206,
+          "correct": 805
+        },
+        "supplied": {
+          "queries": 129,
+          "macro_f1": 0.17297677001115463,
+          "interval": [
+            0.13640699729542957,
+            0.20549032141597542
+          ],
+          "micro_f1": 0.12546802170092458,
+          "intervals": 162,
+          "intersected": 101,
+          "contained": 2,
+          "predicted": 2881,
+          "relevant": 10206,
+          "correct": 821
+        }
+      },
+      "asr_minus_supplied": {
+        "n": 129,
+        "units": 5,
+        "improved": 45,
+        "worse": 37,
+        "unchanged": 47,
+        "delta": 0.0033527084784795306,
+        "interval": [
+          -0.019286772074910943,
+          0.03403582712436709
+        ]
+      }
+    }
+  }
+}

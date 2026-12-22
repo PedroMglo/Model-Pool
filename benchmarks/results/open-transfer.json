@@ -1,0 +1,1729 @@
+{
+  "adapter": "8173b2aabf3e2455c92a32a519fc862ea193d21ab7968baf1fa8f1da1cae7ac7",
+  "all_above_threshold": [
+    "bm25-e5-small.unanimous"
+  ],
+  "inputs": {
+    "banking-missing.json": "52aeccbfab696bf593e91b7e92b76069829b170e280737e2ecd0d16fee7130e3",
+    "clinc.json": "31ea31641679edc78830fa29e9c3aef4ab036fce973a14a6d93f5a3d365acc25",
+    "minds.json": "99bb7c76c13386b531bdcebc4cc7874656675a277db63aeee7bb0de33579b637"
+  },
+  "pair_savings_vs": {
+    "bm25-e5-small-paraphrase-minilm.majority": {
+      "banking77.en": 1965,
+      "clinc.en": 2191,
+      "minds14.en-US": 296,
+      "minds14.pt-PT": 626
+    },
+    "bm25-e5-small-paraphrase-minilm.unanimous": {
+      "banking77.en": 12,
+      "clinc.en": -25,
+      "minds14.en-US": -43,
+      "minds14.pt-PT": 69
+    },
+    "bm25-e5-small.majority": {
+      "banking77.en": 1071,
+      "clinc.en": 936,
+      "minds14.en-US": 144,
+      "minds14.pt-PT": 415
+    },
+    "bm25-paraphrase-minilm.majority": {
+      "banking77.en": 1125,
+      "clinc.en": 952,
+      "minds14.en-US": 175,
+      "minds14.pt-PT": 573
+    },
+    "bm25-paraphrase-minilm.unanimous": {
+      "banking77.en": -54,
+      "clinc.en": 107,
+      "minds14.en-US": 24,
+      "minds14.pt-PT": 19
+    },
+    "bm25.majority": {
+      "banking77.en": 1421,
+      "clinc.en": 2479,
+      "minds14.en-US": 198,
+      "minds14.pt-PT": 249
+    },
+    "bm25.unanimous": {
+      "banking77.en": 319,
+      "clinc.en": 525,
+      "minds14.en-US": 90,
+      "minds14.pt-PT": 78
+    },
+    "cascade": {
+      "banking77.en": 568,
+      "clinc.en": 684,
+      "minds14.en-US": -92,
+      "minds14.pt-PT": 123
+    },
+    "consensus": {
+      "banking77.en": -159,
+      "clinc.en": -239,
+      "minds14.en-US": 6,
+      "minds14.pt-PT": 38
+    },
+    "e5-small-paraphrase-minilm.majority": {
+      "banking77.en": 2405,
+      "clinc.en": 3017,
+      "minds14.en-US": 346,
+      "minds14.pt-PT": 741
+    },
+    "e5-small-paraphrase-minilm.unanimous": {
+      "banking77.en": 162,
+      "clinc.en": 137,
+      "minds14.en-US": -65,
+      "minds14.pt-PT": 151
+    },
+    "e5-small.majority": {
+      "banking77.en": 2537,
+      "clinc.en": 3784,
+      "minds14.en-US": 197,
+      "minds14.pt-PT": 512
+    },
+    "e5-small.unanimous": {
+      "banking77.en": 124,
+      "clinc.en": 403,
+      "minds14.en-US": -96,
+      "minds14.pt-PT": 30
+    },
+    "paraphrase-minilm.majority": {
+      "banking77.en": 3308,
+      "clinc.en": 5279,
+      "minds14.en-US": 463,
+      "minds14.pt-PT": 828
+    },
+    "paraphrase-minilm.unanimous": {
+      "banking77.en": 574,
+      "clinc.en": 738,
+      "minds14.en-US": 7,
+      "minds14.pt-PT": 119
+    },
+    "reserved.majority": {
+      "banking77.en": 1641,
+      "clinc.en": 1381,
+      "minds14.en-US": 246,
+      "minds14.pt-PT": 523
+    },
+    "reserved.unanimous": {
+      "banking77.en": -99,
+      "clinc.en": 41,
+      "minds14.en-US": -24,
+      "minds14.pt-PT": 11
+    },
+    "withhold": {
+      "banking77.en": 1015,
+      "clinc.en": 2089,
+      "minds14.en-US": 189,
+      "minds14.pt-PT": 183
+    }
+  },
+  "populations": {
+    "banking77.en": {
+      "bm25-e5-small-paraphrase-minilm.majority": {
+        "cases": 3080,
+        "correct": 2202,
+        "coverage": 0.8194805194805195,
+        "loss": {
+          "1": 532,
+          "10": 3430,
+          "50": 16310
+        },
+        "observed_precision_ge_98": false,
+        "precision": 0.8724247226624405,
+        "proposed": 2524,
+        "records": [
+          "ebb53dbc3901f86200c83fa1c9a727d9b4b1a07a4005baef8173c3417810f130",
+          "83a5934442ceb89a95c926d14a6bfd97b3acc7f12cc5f6300355c5b17cac1f53"
+        ],
+        "unsupported_false": 254,
+        "unsupported_share_supremum_at_98": null,
+        "withheld_supported": 210,
+        "wrong": 322
+      },
+      "bm25-e5-small-paraphrase-minilm.unanimous": {
+        "cases": 3080,
+        "correct": 1561,
+        "coverage": 0.5253246753246753,
+        "loss": {
+          "1": 964,
+          "10": 1477,
+          "50": 3757
+        },
+        "observed_precision_ge_98": false,
+        "precision": 0.9647713226205191,
+        "proposed": 1618,
+        "records": [
+          "3c7849ba346d2674f67c0b47c2e8f694bb6f5bf2e85934979f4562e23fe96aec",
+          "1b6a7f5a080faf96e13b637dbdd2c4534464993a87cabc54c0bd1c82396b1afc"
+        ],
+        "unsupported_false": 45,
+        "unsupported_share_supremum_at_98": 0.09646079111727966,
+        "withheld_supported": 907,
+        "wrong": 57
+      },
+      "bm25-e5-small.majority": {
+        "cases": 3080,
+        "correct": 2053,
+        "coverage": 0.737012987012987,
+        "loss": {
+          "1": 583,
+          "10": 2536,
+          "50": 11216
+        },
+        "observed_precision_ge_98": false,
+        "precision": 0.9044052863436123,
+        "proposed": 2270,
+        "records": [
+          "496fcebab19382be6ab973f17019fe9816e06323da5c6c7d000d02ab54a9d032",
+          "06b6212c5f81c62caa4580e377cb8fe1042183e93da3d2b471c8c607e6cd7e6c"
+        ],
+        "unsupported_false": 156,
+        "unsupported_share_supremum_at_98": null,
+        "withheld_supported": 366,
+        "wrong": 217
+      },
+      "bm25-e5-small.unanimous": {
+        "cases": 3080,
+        "correct": 1158,
+        "coverage": 0.3808441558441558,
+        "loss": {
+          "1": 1330,
+          "10": 1465,
+          "50": 2065
+        },
+        "observed_precision_ge_98": true,
+        "precision": 0.9872122762148338,
+        "proposed": 1173,
+        "records": [
+          "88217bf2c0b11377dbd6adc545d4727c6c2c363a75bea745bea6857500b3a44d",
+          "4f5584bbd5a06e4a71b789ce13ce8bc7c29427a0ee40d8db26e4ed8cfb1db6bb"
+        ],
+        "unsupported_false": 8,
+        "unsupported_share_supremum_at_98": 0.33466560814695173,
+        "withheld_supported": 1315,
+        "wrong": 15
+      },
+      "bm25-paraphrase-minilm.majority": {
+        "cases": 3080,
+        "correct": 2117,
+        "coverage": 0.7613636363636364,
+        "loss": {
+          "1": 538,
+          "10": 2590,
+          "50": 11710
+        },
+        "observed_precision_ge_98": false,
+        "precision": 0.9027718550106609,
+        "proposed": 2345,
+        "records": [
+          "bc436b4af1db4711491945986533b6b318f1f8b1906ab1e3b1ad57601191283c",
+          "5866944268be58ea104e169bfb910cc57905794d36a5fa0743498289d1c00b34"
+        ],
+        "unsupported_false": 175,
+        "unsupported_share_supremum_at_98": null,
+        "withheld_supported": 310,
+        "wrong": 228
+      },
+      "bm25-paraphrase-minilm.unanimous": {
+        "cases": 3080,
+        "correct": 1215,
+        "coverage": 0.39935064935064934,
+        "loss": {
+          "1": 1276,
+          "10": 1411,
+          "50": 2011
+        },
+        "observed_precision_ge_98": true,
+        "precision": 0.9878048780487805,
+        "proposed": 1230,
+        "records": [
+          "4255688b2ad66413498e18cfcc56b3ec9669d8b5b8457483c6f653918cc0fdcc",
+          "10d0da916e5c8566a4a36ba12375c538f8f47f46c22321ea6e3ceced57681121"
+        ],
+        "unsupported_false": 11,
+        "unsupported_share_supremum_at_98": 0.3138410364864587,
+        "withheld_supported": 1261,
+        "wrong": 15
+      },
+      "bm25.majority": {
+        "cases": 3080,
+        "correct": 1722,
+        "coverage": 0.6305194805194805,
+        "loss": {
+          "1": 906,
+          "10": 2886,
+          "50": 11686
+        },
+        "observed_precision_ge_98": false,
+        "precision": 0.8867147270854789,
+        "proposed": 1942,
+        "records": [
+          "5744309299f5162d9cd7a94fa42a596fd33dcf97563b141998ce98745627c85e",
+          "96f019edf5e1710401c898f1f9946614e0f3d4027678663fc5456cca8e90246c"
+        ],
+        "unsupported_false": 148,
+        "unsupported_share_supremum_at_98": null,
+        "withheld_supported": 686,
+        "wrong": 220
+      },
+      "bm25.unanimous": {
+        "cases": 3080,
+        "correct": 783,
+        "coverage": 0.2571428571428571,
+        "loss": {
+          "1": 1703,
+          "10": 1784,
+          "50": 2144
+        },
+        "observed_precision_ge_98": true,
+        "precision": 0.9886363636363636,
+        "proposed": 792,
+        "records": [
+          "9d45c6c7baf65cc1f2e23e149b1ceca5ccb74c9934402b521a2591f7d0a24de9",
+          "65a6be3ad8ea3f76706b6e9113a8a0dfaa478b2c565c21f6fdf622c870b389b2"
+        ],
+        "unsupported_false": 6,
+        "unsupported_share_supremum_at_98": 0.3435609334485739,
+        "withheld_supported": 1694,
+        "wrong": 9
+      },
+      "cascade": {
+        "cases": 3080,
+        "correct": 1837,
+        "coverage": 0.6422077922077922,
+        "loss": {
+          "1": 764,
+          "10": 2033,
+          "50": 7673
+        },
+        "observed_precision_ge_98": false,
+        "precision": 0.9287158746208292,
+        "proposed": 1978,
+        "records": [
+          "f21c9eb2a3c0f2728add6ae4e4a7707ccd0298faeb2ac52fbd40f6725eb0481b",
+          "b2144a7d5beffa7cc134235c52361a0ecc1a2cd50fa81c9036035310e43b0950"
+        ],
+        "unsupported_false": 121,
+        "unsupported_share_supremum_at_98": 0.03378866771979719,
+        "withheld_supported": 623,
+        "wrong": 141
+      },
+      "consensus": {
+        "cases": 3080,
+        "correct": 1587,
+        "coverage": 0.5292207792207793,
+        "loss": {
+          "1": 919,
+          "10": 1306,
+          "50": 3026
+        },
+        "observed_precision_ge_98": false,
+        "precision": 0.9736196319018405,
+        "proposed": 1630,
+        "records": [
+          "b05492b9aa3e4bcd4894507d5d9ae9a86a3cdec9577b3113f2d6a8e527aa451e",
+          "d6dd19af7d6f2c4dc1be63b4814065b42411ea3635b1a67f2a946955a721cdbd"
+        ],
+        "unsupported_false": 26,
+        "unsupported_share_supremum_at_98": 0.12525194356464153,
+        "withheld_supported": 876,
+        "wrong": 43
+      },
+      "e5-small-paraphrase-minilm.majority": {
+        "cases": 3080,
+        "correct": 2173,
+        "coverage": 0.8237012987012987,
+        "loss": {
+          "1": 594,
+          "10": 3870,
+          "50": 18430
+        },
+        "observed_precision_ge_98": false,
+        "precision": 0.8565234528971226,
+        "proposed": 2537,
+        "records": [
+          "5dde1429bba5239f23dc4326e40271afd2cfe2dd266a91db9ee550480da2c266",
+          "ef459dbfe1dbf3de6bda0ab866a0f4f147933bdc15ccd58ab845c57b0c73159f"
+        ],
+        "unsupported_false": 287,
+        "unsupported_share_supremum_at_98": null,
+        "withheld_supported": 230,
+        "wrong": 364
+      },
+      "e5-small-paraphrase-minilm.unanimous": {
+        "cases": 3080,
+        "correct": 1610,
+        "coverage": 0.5477272727272727,
+        "loss": {
+          "1": 934,
+          "10": 1627,
+          "50": 4707
+        },
+        "observed_precision_ge_98": false,
+        "precision": 0.9543568464730291,
+        "proposed": 1687,
+        "records": [
+          "dcbc90fa51aa74e7078aa7e884429f73bd797279fa7201655f4904c51ecd6c65",
+          "17bb122170bfbd65a9184b2a30a08801eafdf3f45399d9b22f0a32a96f32888b"
+        ],
+        "unsupported_false": 64,
+        "unsupported_share_supremum_at_98": 0.06982351562238372,
+        "withheld_supported": 857,
+        "wrong": 77
+      },
+      "e5-small.majority": {
+        "cases": 3080,
+        "correct": 2109,
+        "coverage": 0.8055194805194805,
+        "loss": {
+          "1": 654,
+          "10": 4002,
+          "50": 18882
+        },
+        "observed_precision_ge_98": false,
+        "precision": 0.8500604594921403,
+        "proposed": 2481,
+        "records": [
+          "54bf04b2ff56186e02c28f030ab40ade7ca5d823375f4866a8b9f1e2b16bb097",
+          "1a0120991b325d82af92e2406cc1319a65edd5ab1477b9aed8e0b37061761d28"
+        ],
+        "unsupported_false": 283,
+        "unsupported_share_supremum_at_98": null,
+        "withheld_supported": 282,
+        "wrong": 372
+      },
+      "e5-small.unanimous": {
+        "cases": 3080,
+        "correct": 1508,
+        "coverage": 0.5100649350649351,
+        "loss": {
+          "1": 1022,
+          "10": 1589,
+          "50": 4109
+        },
+        "observed_precision_ge_98": false,
+        "precision": 0.9598981540420115,
+        "proposed": 1571,
+        "records": [
+          "18dd66919d0198aa860caa08928861f3a2ba547f61eead712e91a6bd4f284d43",
+          "4f8f3c482faa122ac0a14b6fd607be219610275a9b26f5f3f4df934aef999903"
+        ],
+        "unsupported_false": 50,
+        "unsupported_share_supremum_at_98": 0.07919861788864305,
+        "withheld_supported": 959,
+        "wrong": 63
+      },
+      "paraphrase-minilm.majority": {
+        "cases": 3080,
+        "correct": 2179,
+        "coverage": 0.8564935064935065,
+        "loss": {
+          "1": 642,
+          "10": 4773,
+          "50": 23133
+        },
+        "observed_precision_ge_98": false,
+        "precision": 0.8260045489006823,
+        "proposed": 2638,
+        "records": [
+          "a10fcc76542e2b36dfc2507bd27466bc341d6404c6fc0f5f98fba4b023b53750",
+          "a521f295b4b75d6de831edea459d96bc4f9ba231cbc4cbb6118f86535df33fbd"
+        ],
+        "unsupported_false": 341,
+        "unsupported_share_supremum_at_98": null,
+        "withheld_supported": 183,
+        "wrong": 459
+      },
+      "paraphrase-minilm.unanimous": {
+        "cases": 3080,
+        "correct": 1646,
+        "coverage": 0.574025974025974,
+        "loss": {
+          "1": 941,
+          "10": 2039,
+          "50": 6919
+        },
+        "observed_precision_ge_98": false,
+        "precision": 0.9309954751131222,
+        "proposed": 1768,
+        "records": [
+          "047bf0255d9e83261b517a5f0c9fd01bd6f4592587cac80bddc8a8f97829a247",
+          "fb298c1532122c64f49f02e7bf4ac16c095f3839b97c3401e0ae80e145b66152"
+        ],
+        "unsupported_false": 107,
+        "unsupported_share_supremum_at_98": 0.04034174610531661,
+        "withheld_supported": 819,
+        "wrong": 122
+      },
+      "reserved.majority": {
+        "cases": 3080,
+        "correct": 2195,
+        "coverage": 0.8061688311688312,
+        "loss": {
+          "1": 514,
+          "10": 3106,
+          "50": 14626
+        },
+        "observed_precision_ge_98": false,
+        "precision": 0.8840112766814338,
+        "proposed": 2483,
+        "records": [
+          "a8c79f190eaa10a1d16eda4d058f8f04e44a18e89503bd72a818c98f25f4bacf",
+          "196b9f94fa30c444e4623329263b208feb5e4175b8154e9c995b4f07b4c3b796"
+        ],
+        "unsupported_false": 229,
+        "unsupported_share_supremum_at_98": null,
+        "withheld_supported": 226,
+        "wrong": 288
+      },
+      "reserved.unanimous": {
+        "cases": 3080,
+        "correct": 1327,
+        "coverage": 0.437987012987013,
+        "loss": {
+          "1": 1168,
+          "10": 1366,
+          "50": 2246
+        },
+        "observed_precision_ge_98": true,
+        "precision": 0.9836916234247591,
+        "proposed": 1349,
+        "records": [
+          "916180a444f7652781a2a3caacf2bd915cdf8593d15feb59ad661c38459e201e",
+          "21637fd6ea04875da6fd6ee8e24eba407a1e6c7e855453da8cdce8837fce860a"
+        ],
+        "unsupported_false": 15,
+        "unsupported_share_supremum_at_98": 0.24465440079562406,
+        "withheld_supported": 1146,
+        "wrong": 22
+      },
+      "withhold": {
+        "cases": 3080,
+        "correct": 0,
+        "coverage": 0.0,
+        "loss": {
+          "1": 2480,
+          "10": 2480,
+          "50": 2480
+        },
+        "observed_precision_ge_98": false,
+        "precision": null,
+        "proposed": 0,
+        "records": [
+          "1bf5544bd5c6e398366ed0e4d1a88058b0068626f0a30085d9b37c745aa460df",
+          "dff9a75c940814c01658202ae5a5d4ddb6374787b78a0329c31b985f6428d139"
+        ],
+        "unsupported_false": 0,
+        "unsupported_share_supremum_at_98": null,
+        "withheld_supported": 2480,
+        "wrong": 0
+      }
+    },
+    "clinc.en": {
+      "bm25-e5-small-paraphrase-minilm.majority": {
+        "cases": 5500,
+        "correct": 3907,
+        "coverage": 0.7858181818181819,
+        "loss": {
+          "1": 867,
+          "10": 4602,
+          "50": 21202
+        },
+        "observed_precision_ge_98": false,
+        "precision": 0.9039796390559925,
+        "proposed": 4322,
+        "records": [
+          "1659e57b438fd18026c4aaaef9e0ce139b56c1a895e0609ff6bc1eec2bbc8765",
+          "544c77e655070664c998123fc121c6f9693bb704126a1893ec90a5b4cd9095f4"
+        ],
+        "unsupported_false": 274,
+        "unsupported_share_supremum_at_98": null,
+        "withheld_supported": 452,
+        "wrong": 415
+      },
+      "bm25-e5-small-paraphrase-minilm.unanimous": {
+        "cases": 5500,
+        "correct": 2784,
+        "coverage": 0.5187272727272727,
+        "loss": {
+          "1": 1765,
+          "10": 2386,
+          "50": 5146
+        },
+        "observed_precision_ge_98": false,
+        "precision": 0.9758149316508938,
+        "proposed": 2853,
+        "records": [
+          "4085cc6c9338b46fac2da3f92250beb7b347f7023de63c544cc7236aaa89bc37",
+          "d535d4e8d6485ff6863090aff8434040089d315e06ed7821800604f021eb4505"
+        ],
+        "unsupported_false": 49,
+        "unsupported_share_supremum_at_98": 0.14307808224610383,
+        "withheld_supported": 1696,
+        "wrong": 69
+      },
+      "bm25-e5-small.majority": {
+        "cases": 5500,
+        "correct": 3796,
+        "coverage": 0.7403636363636363,
+        "loss": {
+          "1": 863,
+          "10": 3347,
+          "50": 14387
+        },
+        "observed_precision_ge_98": false,
+        "precision": 0.9322200392927309,
+        "proposed": 4072,
+        "records": [
+          "5d23bca2843ce4a1558b4be2bb88fb7602e1547cde47da3df085a61a8f577993",
+          "15e3eccd022ca25dd35cd56fd44dbda9c4b4f2e8e7010b2840033e491a1572ed"
+        ],
+        "unsupported_false": 159,
+        "unsupported_share_supremum_at_98": null,
+        "withheld_supported": 587,
+        "wrong": 276
+      },
+      "bm25-e5-small.unanimous": {
+        "cases": 5500,
+        "correct": 2376,
+        "coverage": 0.43745454545454543,
+        "loss": {
+          "1": 2141,
+          "10": 2411,
+          "50": 3611
+        },
+        "observed_precision_ge_98": true,
+        "precision": 0.9875311720698254,
+        "proposed": 2406,
+        "records": [
+          "cda8c7975ead2583ea549ea7dd5d34dd4254c62479702ac2e401abe0e7a068b5",
+          "be9ef7ff110adf348b0480f6ddf734114e767cdf6afcf88eb4ca5afb9beba648"
+        ],
+        "unsupported_false": 17,
+        "unsupported_share_supremum_at_98": 0.3169020501138952,
+        "withheld_supported": 2111,
+        "wrong": 30
+      },
+      "bm25-paraphrase-minilm.majority": {
+        "cases": 5500,
+        "correct": 3801,
+        "coverage": 0.7418181818181818,
+        "loss": {
+          "1": 852,
+          "10": 3363,
+          "50": 14523
+        },
+        "observed_precision_ge_98": false,
+        "precision": 0.9316176470588236,
+        "proposed": 4080,
+        "records": [
+          "e09427bd93add13df70b94ddcfa2f4d66a82b9afc9fd1b17cd297ef1b681c0d3",
+          "5219add35f84e9507cf0977c917e49c69f6774912b6ef64ec1d310e3927c295f"
+        ],
+        "unsupported_false": 153,
+        "unsupported_share_supremum_at_98": null,
+        "withheld_supported": 573,
+        "wrong": 279
+      },
+      "bm25-paraphrase-minilm.unanimous": {
+        "cases": 5500,
+        "correct": 2375,
+        "coverage": 0.43927272727272726,
+        "loss": {
+          "1": 2149,
+          "10": 2518,
+          "50": 4158
+        },
+        "observed_precision_ge_98": true,
+        "precision": 0.9830298013245033,
+        "proposed": 2416,
+        "records": [
+          "2b96f12b348e3176b99c73f1b1171a5ae2ddae013645649254ce32166554bbd6",
+          "e0d1395e0330849183eaca400cbea601bf5bc63b698a7b310c43030cd50bf30b"
+        ],
+        "unsupported_false": 24,
+        "unsupported_share_supremum_at_98": 0.22563652326602282,
+        "withheld_supported": 2108,
+        "wrong": 41
+      },
+      "bm25.majority": {
+        "cases": 5500,
+        "correct": 3406,
+        "coverage": 0.6918181818181818,
+        "loss": {
+          "1": 1299,
+          "10": 4890,
+          "50": 20850
+        },
+        "observed_precision_ge_98": false,
+        "precision": 0.895137976346912,
+        "proposed": 3805,
+        "records": [
+          "6640fe0769653d190b711beeec22174b4a3b045f9090f5174c49fe17bb86cfb5",
+          "48420d75c89a0946ee043b0a3a1d584fafcba5179b97157374d180bfb8c595c3"
+        ],
+        "unsupported_false": 205,
+        "unsupported_share_supremum_at_98": null,
+        "withheld_supported": 900,
+        "wrong": 399
+      },
+      "bm25.unanimous": {
+        "cases": 5500,
+        "correct": 2007,
+        "coverage": 0.37327272727272726,
+        "loss": {
+          "1": 2522,
+          "10": 2936,
+          "50": 4776
+        },
+        "observed_precision_ge_98": false,
+        "precision": 0.9775937652216269,
+        "proposed": 2053,
+        "records": [
+          "348f373f4e0ac6dc440ce8e1e54fd3050174a9d158aea8a43a3ab5808cbad930",
+          "9ec7066da04d1742f6f392d2b458446b907e2ee50644e0d883d69a3efcdd2cb7"
+        ],
+        "unsupported_false": 29,
+        "unsupported_share_supremum_at_98": 0.15511660170443284,
+        "withheld_supported": 2476,
+        "wrong": 46
+      },
+      "cascade": {
+        "cases": 5500,
+        "correct": 3327,
+        "coverage": 0.6407272727272727,
+        "loss": {
+          "1": 1322,
+          "10": 3095,
+          "50": 10975
+        },
+        "observed_precision_ge_98": false,
+        "precision": 0.9440976163450624,
+        "proposed": 3524,
+        "records": [
+          "8811623702463778e5152cf75aea920aa2e381c4b0b7033c88b9fd13b2d161d0",
+          "b1d47355a5e73adfd78d3d55687b353fdd4b9d6460a8171319dadec25f5d49ee"
+        ],
+        "unsupported_false": 149,
+        "unsupported_share_supremum_at_98": 0.02882099942358001,
+        "withheld_supported": 1125,
+        "wrong": 197
+      },
+      "consensus": {
+        "cases": 5500,
+        "correct": 2968,
+        "coverage": 0.5518181818181818,
+        "loss": {
+          "1": 1569,
+          "10": 2172,
+          "50": 4852
+        },
+        "observed_precision_ge_98": false,
+        "precision": 0.9779242174629325,
+        "proposed": 3035,
+        "records": [
+          "97d3bf3b9e26ccfa3ad22c5c0495d59ada7497052039579a491dcd11543ca142",
+          "4759274bece0a7f5bd0bc3ed1f3384c640738bce376d3b5cdcd22b5b44971b03"
+        ],
+        "unsupported_false": 37,
+        "unsupported_share_supremum_at_98": 0.1551286698079014,
+        "withheld_supported": 1502,
+        "wrong": 67
+      },
+      "e5-small-paraphrase-minilm.majority": {
+        "cases": 5500,
+        "correct": 3854,
+        "coverage": 0.7909090909090909,
+        "loss": {
+          "1": 964,
+          "10": 5428,
+          "50": 25268
+        },
+        "observed_precision_ge_98": false,
+        "precision": 0.8859770114942529,
+        "proposed": 4350,
+        "records": [
+          "f7719708be96cfdfa6c84cff0aba24ca3d5d3833525a6ba20a86f0eb143f1c3e",
+          "02cdbf9d972f3510334f13f34f8572b593d6934443e749eeaae547972b1727a7"
+        ],
+        "unsupported_false": 318,
+        "unsupported_share_supremum_at_98": null,
+        "withheld_supported": 468,
+        "wrong": 496
+      },
+      "e5-small-paraphrase-minilm.unanimous": {
+        "cases": 5500,
+        "correct": 2800,
+        "coverage": 0.5249090909090909,
+        "loss": {
+          "1": 1765,
+          "10": 2548,
+          "50": 6028
+        },
+        "observed_precision_ge_98": false,
+        "precision": 0.969864911673017,
+        "proposed": 2887,
+        "records": [
+          "c151a397536b56ddab07962fe94d0b635fe6c896c121ffc393993658c98c02c1",
+          "ecf02986e7e4172ca28826f377c70f479f5255011286f1bcd3358477ecf7ad96"
+        ],
+        "unsupported_false": 65,
+        "unsupported_share_supremum_at_98": 0.10725964682799215,
+        "withheld_supported": 1678,
+        "wrong": 87
+      },
+      "e5-small.majority": {
+        "cases": 5500,
+        "correct": 3802,
+        "coverage": 0.7949090909090909,
+        "loss": {
+          "1": 1065,
+          "10": 6195,
+          "50": 28995
+        },
+        "observed_precision_ge_98": false,
+        "precision": 0.8696248856358646,
+        "proposed": 4372,
+        "records": [
+          "9fefbe2f66ff74e71362a97e955f7c26187a5d67cd792f801ddb1a403c296a31",
+          "52de0731d3786885d381ae08d38a048e2aa2b2c010da64fa68bb71aaf6e7402f"
+        ],
+        "unsupported_false": 367,
+        "unsupported_share_supremum_at_98": null,
+        "withheld_supported": 495,
+        "wrong": 570
+      },
+      "e5-small.unanimous": {
+        "cases": 5500,
+        "correct": 2649,
+        "coverage": 0.49963636363636366,
+        "loss": {
+          "1": 1923,
+          "10": 2814,
+          "50": 6774
+        },
+        "observed_precision_ge_98": false,
+        "precision": 0.9639737991266376,
+        "proposed": 2748,
+        "records": [
+          "c9143034eadf2e073d6bd00b0943121989fd0c91b9061575c34a56d35768c473",
+          "0a6896dfe0d0e0d4edbde6f6ad5a361d4055d8729b89ddabe60b4cb63ab10177"
+        ],
+        "unsupported_false": 72,
+        "unsupported_share_supremum_at_98": 0.07708405999302406,
+        "withheld_supported": 1824,
+        "wrong": 99
+      },
+      "paraphrase-minilm.majority": {
+        "cases": 5500,
+        "correct": 3772,
+        "coverage": 0.8169090909090909,
+        "loss": {
+          "1": 1201,
+          "10": 7690,
+          "50": 36530
+        },
+        "observed_precision_ge_98": false,
+        "precision": 0.8395281549076341,
+        "proposed": 4493,
+        "records": [
+          "040870818ecd45c97828ea2e6e053f3e4b47d1453d37d759820af48b4a02965d",
+          "8cc2143cda408a575a20357eb649ea1a917238b413da76588643908a9d29754f"
+        ],
+        "unsupported_false": 473,
+        "unsupported_share_supremum_at_98": null,
+        "withheld_supported": 480,
+        "wrong": 721
+      },
+      "paraphrase-minilm.unanimous": {
+        "cases": 5500,
+        "correct": 2868,
+        "coverage": 0.5498181818181819,
+        "loss": {
+          "1": 1745,
+          "10": 3149,
+          "50": 9389
+        },
+        "observed_precision_ge_98": false,
+        "precision": 0.9484126984126984,
+        "proposed": 3024,
+        "records": [
+          "36882a6381e478ce3a658501bc3dd92ad9f88a3f53af726096b1f887827935d8",
+          "0480d5833e88eb42fb914ab2a2838e946ab1781bec1057f0847f1ba1693588e3"
+        ],
+        "unsupported_false": 113,
+        "unsupported_share_supremum_at_98": 0.029636841592834192,
+        "withheld_supported": 1589,
+        "wrong": 156
+      },
+      "reserved.majority": {
+        "cases": 5500,
+        "correct": 3894,
+        "coverage": 0.768,
+        "loss": {
+          "1": 822,
+          "10": 3792,
+          "50": 16992
+        },
+        "observed_precision_ge_98": false,
+        "precision": 0.921875,
+        "proposed": 4224,
+        "records": [
+          "0d3944311bacfbdc692a59d7d1243d3c49177bc6dcb1ab6143ffd4de87b82565",
+          "abb455b17690b380192bef5ea0abee0e01cc28ff56323fb428b0a31a043c4ae4"
+        ],
+        "unsupported_false": 216,
+        "unsupported_share_supremum_at_98": null,
+        "withheld_supported": 492,
+        "wrong": 330
+      },
+      "reserved.unanimous": {
+        "cases": 5500,
+        "correct": 2434,
+        "coverage": 0.44981818181818184,
+        "loss": {
+          "1": 2092,
+          "10": 2452,
+          "50": 4052
+        },
+        "observed_precision_ge_98": true,
+        "precision": 0.9838318512530315,
+        "proposed": 2474,
+        "records": [
+          "dd8759a452133668aefe002b28405ad8c09ec23870255499436845166e3c7dbc",
+          "bc411789a68b01aa30396fd5904b166acc852c81de360f186dfac20d62371645"
+        ],
+        "unsupported_false": 26,
+        "unsupported_share_supremum_at_98": 0.23365860179120437,
+        "withheld_supported": 2052,
+        "wrong": 40
+      },
+      "withhold": {
+        "cases": 5500,
+        "correct": 0,
+        "coverage": 0.0,
+        "loss": {
+          "1": 4500,
+          "10": 4500,
+          "50": 4500
+        },
+        "observed_precision_ge_98": false,
+        "precision": null,
+        "proposed": 0,
+        "records": [
+          "3b9ca80515b13d20f46ad9b5888e364cd58ad94baaa40cdef203a94bd95e6a9e",
+          "4b01c15794e20c5784eb72b21fb08839880002db9e0f81bbd496bd012a49dafd"
+        ],
+        "unsupported_false": 0,
+        "unsupported_share_supremum_at_98": null,
+        "withheld_supported": 4500,
+        "wrong": 0
+      }
+    },
+    "minds14.en-US": {
+      "bm25-e5-small-paraphrase-minilm.majority": {
+        "cases": 563,
+        "correct": 297,
+        "coverage": 0.6003552397868561,
+        "loss": {
+          "1": 179,
+          "10": 548,
+          "50": 2188
+        },
+        "observed_precision_ge_98": false,
+        "precision": 0.878698224852071,
+        "proposed": 338,
+        "records": [
+          "6a3fefc0fd314e8d609365de29eab69b41ada2982aab4792395dfc2372f046cc",
+          "a3cf8b2b1ad562ed9a109c29700b5282c99d38155ae3c1ebe1aa3b5840b49d71"
+        ],
+        "unsupported_false": 35,
+        "unsupported_share_supremum_at_98": 0.00048369127809473215,
+        "withheld_supported": 138,
+        "wrong": 41
+      },
+      "bm25-e5-small-paraphrase-minilm.unanimous": {
+        "cases": 563,
+        "correct": 242,
+        "coverage": 0.43161634103019536,
+        "loss": {
+          "1": 200,
+          "10": 209,
+          "50": 249
+        },
+        "observed_precision_ge_98": true,
+        "precision": 0.9958847736625515,
+        "proposed": 243,
+        "records": [
+          "8009b3b019f196e66bdbf818dc5d1edfeafd022c6528c7c514b347ff8023d800",
+          "015a71fa4417e4d67d0220bf0e7bd6d6b6ab95dde775da75d9c17fd4feef9b34"
+        ],
+        "unsupported_false": 1,
+        "unsupported_share_supremum_at_98": 0.5773962020612912,
+        "withheld_supported": 199,
+        "wrong": 1
+      },
+      "bm25-e5-small.majority": {
+        "cases": 563,
+        "correct": 303,
+        "coverage": 0.5843694493783304,
+        "loss": {
+          "1": 162,
+          "10": 396,
+          "50": 1436
+        },
+        "observed_precision_ge_98": false,
+        "precision": 0.9209726443768997,
+        "proposed": 329,
+        "records": [
+          "449fd284b25c0144446e22fb3ffaa786dbbc8400c0c1dd96fc0c35eefc5ce4ae",
+          "6fd167767394bba151ef1c453fbd6d82821119f533f4309482ada18d5d9f2505"
+        ],
+        "unsupported_false": 24,
+        "unsupported_share_supremum_at_98": 0.046005893757840866,
+        "withheld_supported": 136,
+        "wrong": 26
+      },
+      "bm25-e5-small.unanimous": {
+        "cases": 563,
+        "correct": 199,
+        "coverage": 0.3552397868561279,
+        "loss": {
+          "1": 243,
+          "10": 252,
+          "50": 292
+        },
+        "observed_precision_ge_98": true,
+        "precision": 0.995,
+        "proposed": 200,
+        "records": [
+          "1dc70b807d20c592a469edc19c01ad0f7ceaf50072d2072a8113b31bb66b557e",
+          "b5a42d6c041172d77c68646c2e9729c71c360143ec286fd8d29ca1df1c1a15e4"
+        ],
+        "unsupported_false": 1,
+        "unsupported_share_supremum_at_98": 0.529082310894153,
+        "withheld_supported": 242,
+        "wrong": 1
+      },
+      "bm25-paraphrase-minilm.majority": {
+        "cases": 563,
+        "correct": 290,
+        "coverage": 0.5648312611012434,
+        "loss": {
+          "1": 175,
+          "10": 427,
+          "50": 1547
+        },
+        "observed_precision_ge_98": false,
+        "precision": 0.9119496855345912,
+        "proposed": 318,
+        "records": [
+          "49406010f8e4cff4ab96c91d9179e8556044f458cfb6e7aa025766465abfdd9c",
+          "a1e4be51d81a48e8c584f568a23bdf61d77b436655c2a25d62473dccdbc43b25"
+        ],
+        "unsupported_false": 24,
+        "unsupported_share_supremum_at_98": 0.021634307015491884,
+        "withheld_supported": 147,
+        "wrong": 28
+      },
+      "bm25-paraphrase-minilm.unanimous": {
+        "cases": 563,
+        "correct": 205,
+        "coverage": 0.37122557726465366,
+        "loss": {
+          "1": 240,
+          "10": 276,
+          "50": 436
+        },
+        "observed_precision_ge_98": true,
+        "precision": 0.9808612440191388,
+        "proposed": 209,
+        "records": [
+          "4daf1fd839b45aae63b81dca6d9dbf00ed0ef5eb619c1c607d3939316ff432dc",
+          "b217547803158f8210bf1d1c1eb9788000d8244655e63ac569c6315faa7d7af5"
+        ],
+        "unsupported_false": 4,
+        "unsupported_share_supremum_at_98": 0.22441361735728516,
+        "withheld_supported": 236,
+        "wrong": 4
+      },
+      "bm25.majority": {
+        "cases": 563,
+        "correct": 253,
+        "coverage": 0.49733570159857904,
+        "loss": {
+          "1": 207,
+          "10": 450,
+          "50": 1530
+        },
+        "observed_precision_ge_98": false,
+        "precision": 0.9035714285714286,
+        "proposed": 280,
+        "records": [
+          "733cdea9d7fff1835fa6660e51aa77b1298c57f9e8bb0d00edff59c98d92435f",
+          "0c59c581781fb1797c1ff1556e5ae6aca1f15c6e35485ec2f8b09e5b32a6dcab"
+        ],
+        "unsupported_false": 19,
+        "unsupported_share_supremum_at_98": null,
+        "withheld_supported": 180,
+        "wrong": 27
+      },
+      "bm25.unanimous": {
+        "cases": 563,
+        "correct": 109,
+        "coverage": 0.19538188277087035,
+        "loss": {
+          "1": 333,
+          "10": 342,
+          "50": 382
+        },
+        "observed_precision_ge_98": true,
+        "precision": 0.990909090909091,
+        "proposed": 110,
+        "records": [
+          "557a9ddc4e18d46bb1baa881e8678f541779251abf8f500de295f3b1f81969b4",
+          "ec64fca3f0685e2aa935c665e9f109ce5a27279bc097680c003eca5e9ca48853"
+        ],
+        "unsupported_false": 1,
+        "unsupported_share_supremum_at_98": 0.3809551092904002,
+        "withheld_supported": 332,
+        "wrong": 1
+      },
+      "cascade": {
+        "cases": 563,
+        "correct": 321,
+        "coverage": 0.5772646536412078,
+        "loss": {
+          "1": 124,
+          "10": 160,
+          "50": 320
+        },
+        "observed_precision_ge_98": true,
+        "precision": 0.9876923076923076,
+        "proposed": 325,
+        "records": [
+          "cbf1460708b5721d6b25cc56968d8fa43e19d21d0e3cf1b61cb2888ff6eb7d6c",
+          "b319f7cb92b60bdd8466096aa95bc6ac474bf160f6ff68291586e6cb8e974201"
+        ],
+        "unsupported_false": 4,
+        "unsupported_share_supremum_at_98": 0.3118043280943964,
+        "withheld_supported": 120,
+        "wrong": 4
+      },
+      "consensus": {
+        "cases": 563,
+        "correct": 202,
+        "coverage": 0.3623445825932504,
+        "loss": {
+          "1": 240,
+          "10": 258,
+          "50": 338
+        },
+        "observed_precision_ge_98": true,
+        "precision": 0.9901960784313726,
+        "proposed": 204,
+        "records": [
+          "517ec54e990f8f38578a023529df5cc561c3202038b5523ad6c07b0957ba957e",
+          "89e2b94f0cd62a0436b11b0468bbded7f12397442c8dda67a0a18b505cf8cae5"
+        ],
+        "unsupported_false": 1,
+        "unsupported_share_supremum_at_98": 0.46346368715083797,
+        "withheld_supported": 238,
+        "wrong": 2
+      },
+      "e5-small-paraphrase-minilm.majority": {
+        "cases": 563,
+        "correct": 306,
+        "coverage": 0.6269982238010657,
+        "loss": {
+          "1": 175,
+          "10": 598,
+          "50": 2478
+        },
+        "observed_precision_ge_98": false,
+        "precision": 0.8668555240793201,
+        "proposed": 353,
+        "records": [
+          "b0515b2c87f4c41fb1059395827826374c71fc340c480c13174fc66bb13adeba",
+          "c864ef198e753d28f127c1b0d862f669a9441ede8410cb54c5edd89185c9d5b3"
+        ],
+        "unsupported_false": 40,
+        "unsupported_share_supremum_at_98": null,
+        "withheld_supported": 128,
+        "wrong": 47
+      },
+      "e5-small-paraphrase-minilm.unanimous": {
+        "cases": 563,
+        "correct": 264,
+        "coverage": 0.4706927175843694,
+        "loss": {
+          "1": 178,
+          "10": 187,
+          "50": 227
+        },
+        "observed_precision_ge_98": true,
+        "precision": 0.9962264150943396,
+        "proposed": 265,
+        "records": [
+          "2d01703b7084fcd3ffee80e48824586662942feadb4087d6d1e1ce71055aeea4",
+          "5409eb72a6bca611dd8a10b4975dd8ac394da6579eb32fc2ac55603dee0097fc"
+        ],
+        "unsupported_false": 1,
+        "unsupported_share_supremum_at_98": 0.5984726015942917,
+        "withheld_supported": 177,
+        "wrong": 1
+      },
+      "e5-small.majority": {
+        "cases": 563,
+        "correct": 348,
+        "coverage": 0.6820603907637656,
+        "loss": {
+          "1": 125,
+          "10": 449,
+          "50": 1889
+        },
+        "observed_precision_ge_98": false,
+        "precision": 0.90625,
+        "proposed": 384,
+        "records": [
+          "fab32db8b80073e2c2d3640de5a176f50846c5783c77a283365fb30c23fe9a62",
+          "91d1bf038ad06dc398a22dd2caffce04b07ea01e94a11bc621d907dc4dc34d6c"
+        ],
+        "unsupported_false": 32,
+        "unsupported_share_supremum_at_98": 0.026117132748946528,
+        "withheld_supported": 89,
+        "wrong": 36
+      },
+      "e5-small.unanimous": {
+        "cases": 563,
+        "correct": 285,
+        "coverage": 0.5062166962699822,
+        "loss": {
+          "1": 156,
+          "10": 156,
+          "50": 156
+        },
+        "observed_precision_ge_98": true,
+        "precision": 1.0,
+        "proposed": 285,
+        "records": [
+          "726104908e12e9e5a52a02cd591b79305045887d6601401347a45bc5ef9a9f6a",
+          "2ca8ff68fb28cc80db4486177448f6f47fdf3889fceb5587e91c502bad74b431"
+        ],
+        "unsupported_false": 0,
+        "unsupported_share_supremum_at_98": 1.0,
+        "withheld_supported": 156,
+        "wrong": 0
+      },
+      "paraphrase-minilm.majority": {
+        "cases": 563,
+        "correct": 276,
+        "coverage": 0.5896980461811723,
+        "loss": {
+          "1": 211,
+          "10": 715,
+          "50": 2955
+        },
+        "observed_precision_ge_98": false,
+        "precision": 0.8313253012048193,
+        "proposed": 332,
+        "records": [
+          "4fe00d428ea21866cd454b5d42b89d5fb30b1914e90ea0d698455e25d2d5bb13",
+          "c3d73dd254d4a33cd486b21947bad26eb21871fffe4df065c2eb067607165fd2"
+        ],
+        "unsupported_false": 46,
+        "unsupported_share_supremum_at_98": null,
+        "withheld_supported": 155,
+        "wrong": 56
+      },
+      "paraphrase-minilm.unanimous": {
+        "cases": 563,
+        "correct": 232,
+        "coverage": 0.42095914742451157,
+        "loss": {
+          "1": 214,
+          "10": 259,
+          "50": 459
+        },
+        "observed_precision_ge_98": false,
+        "precision": 0.9789029535864979,
+        "proposed": 237,
+        "records": [
+          "943b95f1412c090ef74d226f19c7146a7bd4fe7940911076e65a59b5fb0b0eef",
+          "5d2fc8f672a0df7e9127ccef5ca10511c8f471e98a18677623e85b39618fbd19"
+        ],
+        "unsupported_false": 5,
+        "unsupported_share_supremum_at_98": 0.2075849474510264,
+        "withheld_supported": 209,
+        "wrong": 5
+      },
+      "reserved.majority": {
+        "cases": 563,
+        "correct": 310,
+        "coverage": 0.6163410301953819,
+        "loss": {
+          "1": 165,
+          "10": 498,
+          "50": 1978
+        },
+        "observed_precision_ge_98": false,
+        "precision": 0.8933717579250721,
+        "proposed": 347,
+        "records": [
+          "755fb69f7b5e78ac63850cd87ba9db26af90f99be140c6bb394ca22a43b41fdc",
+          "fbfd2a39a70e35962dcbdd682ff380a055a576d3d3870fa30489dff19a81dd50"
+        ],
+        "unsupported_false": 34,
+        "unsupported_share_supremum_at_98": 0.02635331410881642,
+        "withheld_supported": 128,
+        "wrong": 37
+      },
+      "reserved.unanimous": {
+        "cases": 563,
+        "correct": 213,
+        "coverage": 0.3783303730017762,
+        "loss": {
+          "1": 228,
+          "10": 228,
+          "50": 228
+        },
+        "observed_precision_ge_98": true,
+        "precision": 1.0,
+        "proposed": 213,
+        "records": [
+          "081fe7dd9ce1bb9e47d588e18e45afaf416f010eea4bbb7d1da6954c3c9ee18f",
+          "822add941cb5b150a7ff9035d5acb69ddedc8422da091a2b1495920b03c6ac1f"
+        ],
+        "unsupported_false": 0,
+        "unsupported_share_supremum_at_98": 1.0,
+        "withheld_supported": 228,
+        "wrong": 0
+      },
+      "withhold": {
+        "cases": 563,
+        "correct": 0,
+        "coverage": 0.0,
+        "loss": {
+          "1": 441,
+          "10": 441,
+          "50": 441
+        },
+        "observed_precision_ge_98": false,
+        "precision": null,
+        "proposed": 0,
+        "records": [
+          "c52217348b36155ba6a93181b058dd257fcc94f2070ed3fe6dc2df978e1ed6ef",
+          "48609b967f11539cfb121fe5d36080ddcff5885c5f910d61cc7d83bb241f725c"
+        ],
+        "unsupported_false": 0,
+        "unsupported_share_supremum_at_98": null,
+        "withheld_supported": 441,
+        "wrong": 0
+      }
+    },
+    "minds14.pt-PT": {
+      "bm25-e5-small-paraphrase-minilm.majority": {
+        "cases": 604,
+        "correct": 340,
+        "coverage": 0.6937086092715232,
+        "loss": {
+          "1": 169,
+          "10": 880,
+          "50": 4040
+        },
+        "observed_precision_ge_98": false,
+        "precision": 0.8114558472553699,
+        "proposed": 419,
+        "records": [
+          "5178d23ab183928ad85ffb67e7b98316bae9a637e4762eaa219c85094da96a86",
+          "f1d5d1a90ff5bf79ab37d903ecbe1252157554b8b4eed26a79d88b102a925a5a"
+        ],
+        "unsupported_false": 72,
+        "unsupported_share_supremum_at_98": null,
+        "withheld_supported": 90,
+        "wrong": 79
+      },
+      "bm25-e5-small-paraphrase-minilm.unanimous": {
+        "cases": 604,
+        "correct": 253,
+        "coverage": 0.4420529801324503,
+        "loss": {
+          "1": 197,
+          "10": 323,
+          "50": 883
+        },
+        "observed_precision_ge_98": false,
+        "precision": 0.947565543071161,
+        "proposed": 267,
+        "records": [
+          "5b1d62d41b0592708a72f843261349115775d1967ad17eb74d79c18351f6217f",
+          "a4a7bae9d5afd9de5649e15e98e0587117d96b0fc42f0342a5e79b62077bc898"
+        ],
+        "unsupported_false": 13,
+        "unsupported_share_supremum_at_98": 0.10903958237980776,
+        "withheld_supported": 183,
+        "wrong": 14
+      },
+      "bm25-e5-small.majority": {
+        "cases": 604,
+        "correct": 341,
+        "coverage": 0.6605960264900662,
+        "loss": {
+          "1": 147,
+          "10": 669,
+          "50": 2989
+        },
+        "observed_precision_ge_98": false,
+        "precision": 0.8546365914786967,
+        "proposed": 399,
+        "records": [
+          "8d8dabc40a4ce52b3ad841baf36b51d76ddaa1b9aa19de92c73693d7830d92ca",
+          "060a2c0cfbb2b2dbb1b30d7d938a022579b51c3b4ba7acb74b5e6cb31e3be42d"
+        ],
+        "unsupported_false": 51,
+        "unsupported_share_supremum_at_98": null,
+        "withheld_supported": 89,
+        "wrong": 58
+      },
+      "bm25-e5-small.unanimous": {
+        "cases": 604,
+        "correct": 212,
+        "coverage": 0.35596026490066224,
+        "loss": {
+          "1": 227,
+          "10": 254,
+          "50": 374
+        },
+        "observed_precision_ge_98": true,
+        "precision": 0.986046511627907,
+        "proposed": 215,
+        "records": [
+          "8240bff149c4f161cae6b4dffebe6c64a1af2a47da58679ae669f559a33e8211",
+          "0b3784ab0d9365833ce16971d65321711a336a927188edf1f24d164a5140e991"
+        ],
+        "unsupported_false": 2,
+        "unsupported_share_supremum_at_98": 0.3886105043756335,
+        "withheld_supported": 224,
+        "wrong": 3
+      },
+      "bm25-paraphrase-minilm.majority": {
+        "cases": 604,
+        "correct": 344,
+        "coverage": 0.6920529801324503,
+        "loss": {
+          "1": 161,
+          "10": 827,
+          "50": 3787
+        },
+        "observed_precision_ge_98": false,
+        "precision": 0.8229665071770335,
+        "proposed": 418,
+        "records": [
+          "30c7f93fee91ba9b688b80556e620d3662fa30177db98f3f242635549e7597a5",
+          "9c12f5ff3256752fbf990387062fe38b8b4cf814b6efa5d5b5a40becd44899a2"
+        ],
+        "unsupported_false": 68,
+        "unsupported_share_supremum_at_98": 0.005701861606600229,
+        "withheld_supported": 87,
+        "wrong": 74
+      },
+      "bm25-paraphrase-minilm.unanimous": {
+        "cases": 604,
+        "correct": 242,
+        "coverage": 0.4139072847682119,
+        "loss": {
+          "1": 201,
+          "10": 273,
+          "50": 593
+        },
+        "observed_precision_ge_98": false,
+        "precision": 0.968,
+        "proposed": 250,
+        "records": [
+          "05835875bc0558353e4b13a6f530b24e4c36c4400574ba9bc1d1d10d14d496a8",
+          "aa803b116f79494ca71b7c433dbd4c98a656dc4646c65b288e4d9fb7a955b943"
+        ],
+        "unsupported_false": 6,
+        "unsupported_share_supremum_at_98": 0.15766492270170332,
+        "withheld_supported": 193,
+        "wrong": 8
+      },
+      "bm25.majority": {
+        "cases": 604,
+        "correct": 326,
+        "coverage": 0.6059602649006622,
+        "loss": {
+          "1": 143,
+          "10": 503,
+          "50": 2103
+        },
+        "observed_precision_ge_98": false,
+        "precision": 0.8907103825136612,
+        "proposed": 366,
+        "records": [
+          "feb101c7340c5dd93702ec789a54d6bdd7f196dd79dea21d688ba5775c0139ba",
+          "4df124dc7c875a3cb21ed410951ca5cd1edf8e2e2c13df1b80cbb9e7f05415b4"
+        ],
+        "unsupported_false": 32,
+        "unsupported_share_supremum_at_98": null,
+        "withheld_supported": 103,
+        "wrong": 40
+      },
+      "bm25.unanimous": {
+        "cases": 604,
+        "correct": 174,
+        "coverage": 0.2996688741721854,
+        "loss": {
+          "1": 269,
+          "10": 332,
+          "50": 612
+        },
+        "observed_precision_ge_98": false,
+        "precision": 0.9613259668508287,
+        "proposed": 181,
+        "records": [
+          "ab0eee8a9330761eda94b449d9d4c3984423457ff187675072e2a0ae4d98caea",
+          "e1f088829ec6dab01a94a6d8472175299a526a4a4141767ba0bd971af4f61c61"
+        ],
+        "unsupported_false": 6,
+        "unsupported_share_supremum_at_98": 0.13976953927942526,
+        "withheld_supported": 262,
+        "wrong": 7
+      },
+      "cascade": {
+        "cases": 604,
+        "correct": 298,
+        "coverage": 0.5331125827814569,
+        "loss": {
+          "1": 161,
+          "10": 377,
+          "50": 1337
+        },
+        "observed_precision_ge_98": false,
+        "precision": 0.9254658385093167,
+        "proposed": 322,
+        "records": [
+          "e0121ec6b71b445fb6859d6dd8634953549d4ba2c1813105f967332e7e40c12f",
+          "99b83b1d3be663f3f73fb9c29570b5f2a0ac1df3203f2cd7ee737e167f778db6"
+        ],
+        "unsupported_false": 22,
+        "unsupported_share_supremum_at_98": 0.066205999770063,
+        "withheld_supported": 137,
+        "wrong": 24
+      },
+      "consensus": {
+        "cases": 604,
+        "correct": 252,
+        "coverage": 0.43543046357615894,
+        "loss": {
+          "1": 193,
+          "10": 292,
+          "50": 732
+        },
+        "observed_precision_ge_98": false,
+        "precision": 0.9581749049429658,
+        "proposed": 263,
+        "records": [
+          "25150c6d9b70d2254eefc1a9f09744c8d7d0448b8f6abe75c16e5e945911e833",
+          "a3e94d54b89cbbb5a03e41caf8d9d14a1ff9cca1c30d62f79839efed04d15411"
+        ],
+        "unsupported_false": 8,
+        "unsupported_share_supremum_at_98": 0.09285687808132854,
+        "withheld_supported": 182,
+        "wrong": 11
+      },
+      "e5-small-paraphrase-minilm.majority": {
+        "cases": 604,
+        "correct": 331,
+        "coverage": 0.6970198675496688,
+        "loss": {
+          "1": 185,
+          "10": 995,
+          "50": 4595
+        },
+        "observed_precision_ge_98": false,
+        "precision": 0.7862232779097387,
+        "proposed": 421,
+        "records": [
+          "4ba037da5e210b03a97f7966a39512d0278353452938ba0911f2a444ba76b04a",
+          "31078362ebb49344ba329847157ec10c9dbc75265d6419d74dba9c5d03699f52"
+        ],
+        "unsupported_false": 79,
+        "unsupported_share_supremum_at_98": null,
+        "withheld_supported": 95,
+        "wrong": 90
+      },
+      "e5-small-paraphrase-minilm.unanimous": {
+        "cases": 604,
+        "correct": 250,
+        "coverage": 0.4503311258278146,
+        "loss": {
+          "1": 207,
+          "10": 405,
+          "50": 1285
+        },
+        "observed_precision_ge_98": false,
+        "precision": 0.9191176470588235,
+        "proposed": 272,
+        "records": [
+          "908be53db1ed5f791876f5c707566c74379e062aa21515cb318ee7f0ffb55fc7",
+          "d72dccccec12fb5fa5a013c23b59dfc8abe7fb0ab356b14fa72e99fef5685bc0"
+        ],
+        "unsupported_false": 20,
+        "unsupported_share_supremum_at_98": 0.05595577148601106,
+        "withheld_supported": 185,
+        "wrong": 22
+      },
+      "e5-small.majority": {
+        "cases": 604,
+        "correct": 325,
+        "coverage": 0.6473509933774835,
+        "loss": {
+          "1": 172,
+          "10": 766,
+          "50": 3406
+        },
+        "observed_precision_ge_98": false,
+        "precision": 0.8312020460358056,
+        "proposed": 391,
+        "records": [
+          "1538fb39b2da01b6103f5f25618465684d4113e8225409ce8e3f1cf4a6d7aafa",
+          "5a09499c0e6fc8b3114c4ca2ad5e2726fab759e64d1ac896a8e6ff7bc7d5cf60"
+        ],
+        "unsupported_false": 60,
+        "unsupported_share_supremum_at_98": 0.0040133120716426985,
+        "withheld_supported": 106,
+        "wrong": 66
+      },
+      "e5-small.unanimous": {
+        "cases": 604,
+        "correct": 202,
+        "coverage": 0.34271523178807944,
+        "loss": {
+          "1": 239,
+          "10": 284,
+          "50": 484
+        },
+        "observed_precision_ge_98": false,
+        "precision": 0.9758454106280193,
+        "proposed": 207,
+        "records": [
+          "a0d202566e6a9831a0426bc07428c27bf83b6c196f3e6b7d7456935fd1e123d8",
+          "9fdc6b85f555157cd58d30235b2ecd72509dff140da325ee6dc17a7fa7e5ad53"
+        ],
+        "unsupported_false": 4,
+        "unsupported_share_supremum_at_98": 0.22976898105266944,
+        "withheld_supported": 234,
+        "wrong": 5
+      },
+      "paraphrase-minilm.majority": {
+        "cases": 604,
+        "correct": 312,
+        "coverage": 0.6771523178807947,
+        "loss": {
+          "1": 209,
+          "10": 1082,
+          "50": 4962
+        },
+        "observed_precision_ge_98": false,
+        "precision": 0.7628361858190709,
+        "proposed": 409,
+        "records": [
+          "b08eba8a933bc48183af93c13fc23ec3df521765899dddab67747b78f82b3a3c",
+          "aa326cb0f0a3f92c871c6a12b65deeb616f81517c5152a5e6cae525a818102c9"
+        ],
+        "unsupported_false": 84,
+        "unsupported_share_supremum_at_98": null,
+        "withheld_supported": 112,
+        "wrong": 97
+      },
+      "paraphrase-minilm.unanimous": {
+        "cases": 604,
+        "correct": 232,
+        "coverage": 0.41225165562913907,
+        "loss": {
+          "1": 220,
+          "10": 373,
+          "50": 1053
+        },
+        "observed_precision_ge_98": false,
+        "precision": 0.9317269076305221,
+        "proposed": 249,
+        "records": [
+          "e9cecab6ce8e2bb04b9bedb652268b74a798f3fadc868ead8733ce74498615bb",
+          "7cf7fabaed6a442ca9502e6d4802d08c0ec3ee3c9e924b905b7ca2a76ea18f67"
+        ],
+        "unsupported_false": 15,
+        "unsupported_share_supremum_at_98": 0.06513317402706266,
+        "withheld_supported": 203,
+        "wrong": 17
+      },
+      "reserved.majority": {
+        "cases": 604,
+        "correct": 344,
+        "coverage": 0.6837748344370861,
+        "loss": {
+          "1": 156,
+          "10": 777,
+          "50": 3537
+        },
+        "observed_precision_ge_98": false,
+        "precision": 0.8329297820823245,
+        "proposed": 413,
+        "records": [
+          "a499fe0fc27334c5dea23657510bde5e476f401a0855d85d5f09ff356375c0c2",
+          "52843fd9e7c83a45dde2c19fe1326787331bf51cc2f5259fdf73220532ffec31"
+        ],
+        "unsupported_false": 63,
+        "unsupported_share_supremum_at_98": 0.006151606527038705,
+        "withheld_supported": 87,
+        "wrong": 69
+      },
+      "reserved.unanimous": {
+        "cases": 604,
+        "correct": 241,
+        "coverage": 0.4105960264900662,
+        "loss": {
+          "1": 202,
+          "10": 265,
+          "50": 545
+        },
+        "observed_precision_ge_98": false,
+        "precision": 0.9717741935483871,
+        "proposed": 248,
+        "records": [
+          "4525e10e091960724fc16f67c5a18e87ac1d0dfd55a906605b4b3a7fb8924ee7",
+          "16f0bac82a91010ce2f1b653d4d655e27122de4168abbf151db88cb60aae017d"
+        ],
+        "unsupported_false": 6,
+        "unsupported_share_supremum_at_98": 0.19972343685764474,
+        "withheld_supported": 195,
+        "wrong": 7
+      },
+      "withhold": {
+        "cases": 604,
+        "correct": 0,
+        "coverage": 0.0,
+        "loss": {
+          "1": 437,
+          "10": 437,
+          "50": 437
+        },
+        "observed_precision_ge_98": false,
+        "precision": null,
+        "proposed": 0,
+        "records": [
+          "01f37a6f35171760cb8053d8c8883a916314b0f9888b692984f0c445ff7c9036",
+          "cd111bb0e412572062a78c15340af745f64ae5ce13f09958a6f64ec9a14fb2d1"
+        ],
+        "unsupported_false": 0,
+        "unsupported_share_supremum_at_98": null,
+        "withheld_supported": 437,
+        "wrong": 0
+      }
+    }
+  },
+  "promotion": false,
+  "scope": "Post hoc. Open catalogues only. CLINC uses the known arm. Two MInDS languages count as one source. No data pooled. Different engines and consumers, common price, no measured inference savings or automatic qualification."
+}

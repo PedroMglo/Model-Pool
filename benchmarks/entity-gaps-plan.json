@@ -1,0 +1,24 @@
+{
+  "alternatives": {
+    "agreement": "Only unambiguous exact matches from both sources",
+    "fill": "Keep all model spans and fill every unoccupied dictionary span",
+    "supported": "Fill only gaps proposed correctly on at least two distinct training texts of the same domain, without contrary labels or incorrect training proposals"
+  },
+  "controls": [
+    "model",
+    "dictionary",
+    "joint"
+  ],
+  "cost": "Reuses existing model and dictionary calls. Consumer preparation and review cost excluded. No speed credit.",
+  "files": {
+    "benchmarks/crossner-files.json": "cf3542229685cfb9fd40e195248e247ed23c040c9cc2507a2f283a7f7f6305c9",
+    "benchmarks/crossner.py": "bfa9ea68353881dcbbacc8cb339e0b1fc65a82d1c04237013605113200d67f94",
+    "benchmarks/entity_gaps.py": "6b12679b917f10df3904ee5e5fdc39106583d2e2cfce7bab3ad0239f3ef42622",
+    "benchmarks/results/r02-crossner.json": "97637b5c2241fdb17fd0b9837c4d692487faf071d0a99d5773cc44052baeac99",
+    "benchmarks/results/r02-delta.json": "4b11e12ac90d72e44ec615d3f77ee3d643f17c71deb7b7cd72aff89852f2bceb",
+    "examples/entity_review.py": "f646c09f0ddf3c4489426801432926e2a7763f062e74ff24d8875d1be742c2db"
+  },
+  "metrics": "Exact span and class. Micro precision, recall and F1, sentence coverage and nonempty exact answers, changes vs model. Count complete answers unique to a team against both individual controls. Report conflicts separately.",
+  "population": "All five domains. Exclude exact sentences from any training split for primary comparison. Keep repeats within test.",
+  "scope": "Post-hoc attribution. One previously examined English source. No promotion or independent gain."
+}

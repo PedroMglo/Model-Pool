@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "capabilities": ["forecast", "capacity_plan"],
+  "inputs": {
+    "period": 4,
+    "horizon": 2,
+    "forecast_mode": "capacity_cost",
+    "values": [5, 7, 12, 9, 2, 9, 12, 0, 9, 8, 3, 7, 11, 11, 7, 12, 2, 9, 7, 5, 3, 5, 3, 4, 12, 9, 11, 9],
+    "capacity": 10,
+    "alert_costs": {"false_alarm": 1, "miss": 8}
+  },
+  "policy": {"version": 1, "max_steps": 2, "max_seconds": 30, "max_mib": 1024}
+}

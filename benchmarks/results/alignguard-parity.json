@@ -1,0 +1,149 @@
+{
+  "cases": {
+    "budget": {
+      "analyze": {
+        "code": "step_budget",
+        "loads": 0,
+        "status": "error",
+        "steps": 1
+      },
+      "cli": {
+        "code": "step_budget",
+        "loads": 0,
+        "status": "error",
+        "steps": 1
+      },
+      "en": {
+        "code": "step_budget",
+        "loads": 0,
+        "status": "error",
+        "steps": 1
+      },
+      "pt": {
+        "code": "step_budget",
+        "loads": 0,
+        "status": "error",
+        "steps": 1
+      }
+    },
+    "mixed": {
+      "analyze": {
+        "code": "token_limit",
+        "loads": 2,
+        "status": "partial",
+        "steps": 4
+      },
+      "cli": {
+        "code": "token_limit",
+        "loads": 2,
+        "status": "partial",
+        "steps": 4
+      }
+    },
+    "overflow": {
+      "analyze": {
+        "code": "token_limit",
+        "loads": 2,
+        "status": "error",
+        "steps": 3
+      },
+      "cli": {
+        "code": "token_limit",
+        "loads": 2,
+        "status": "error",
+        "steps": 3
+      },
+      "en": {
+        "code": "token_limit",
+        "loads": 2,
+        "status": "error",
+        "steps": 3
+      },
+      "pt": {
+        "code": "token_limit",
+        "loads": 2,
+        "status": "error",
+        "steps": 3
+      }
+    },
+    "recovered": {
+      "analyze": {
+        "code": null,
+        "loads": 2,
+        "status": "ok",
+        "steps": 3
+      },
+      "cli": {
+        "code": null,
+        "loads": 2,
+        "status": "ok",
+        "steps": 3
+      },
+      "en": {
+        "code": null,
+        "loads": 2,
+        "status": "ok",
+        "steps": 3
+      },
+      "pt": {
+        "code": null,
+        "loads": 2,
+        "status": "ok",
+        "steps": 3
+      }
+    },
+    "support": {
+      "analyze": {
+        "code": "insufficient_alignment_support",
+        "loads": 0,
+        "status": "abstain",
+        "steps": 1
+      },
+      "cli": {
+        "code": "insufficient_alignment_support",
+        "loads": 0,
+        "status": "abstain",
+        "steps": 1
+      },
+      "en": {
+        "code": "insufficient_alignment_support",
+        "loads": 0,
+        "status": "abstain",
+        "steps": 1
+      },
+      "pt": {
+        "code": "insufficient_alignment_support",
+        "loads": 0,
+        "status": "abstain",
+        "steps": 1
+      }
+    }
+  },
+  "engine": "1e7fc806258ef8034daf540ceb88222d86a0187255dc0020b94bc771e326776f",
+  "helpers": {
+    "alignment_failure.py": "b380f4c366d38651c827aad2c40b167a800791c364c6347851fe50a46046510a",
+    "audited_pairs.py": "b9be25d5b47f1234538b3b86f6258d9f8d82f09f976ef40e0a520da63a8e6fbf",
+    "bitext.py": "5086f4555add6872f75efa2f24ff61c3d6386e2e8e3fdc6e629716dfea6134e0",
+    "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+    "context_migration.py": "1eb64558a732ccbcd448c2e835911bfb0ddd84bd9fbf2e90b524cd063e57e007",
+    "disconnected_trial.py": "18ed05971ff11b4a8f7e2cee97759c37c1d5014a044ba06bf9c381dc67f3299b",
+    "isolation_probe.py": "baef16422f7bd164c8f02a5336391f901839c1f31cd77c6bbf5c66bc3d551c55",
+    "observation/sitecustomize.py": "26a6d6947dd04ee680b497ec7c1fb10d3ef3a7e7a5737e3db4ec78085bd0c235"
+  },
+  "network": {
+    "external_ipv6_routes": 0,
+    "interfaces": [
+      "lo"
+    ],
+    "ipv4_routes": 0
+  },
+  "observed": {
+    "cli": 5,
+    "server": 1,
+    "started": 26,
+    "worker": 20
+  },
+  "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "scope": "Synthetic failure and recovery, local weights. No promotion or accuracy claim.",
+  "wheel": "340c81cc9173b2e72b687fe14efb764dc1a9018070d9f96545fdaac3cbd2f522"
+}

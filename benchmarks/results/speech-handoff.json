@@ -1,0 +1,89 @@
+{
+  "receipt": {
+    "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+    "adapter": "86c1c0303aac3f7d480008174fc283d5985338f73785834faec6e1056484c5a1",
+    "engine": "ee437cd9538dbf6201d694b7fe5529efdf4b17b15f1fd8abc70d3b526a56acdd",
+    "isolation": {
+      "interfaces": [
+        "lo"
+      ],
+      "ipv4_routes": 0,
+      "external_ipv6_routes": 0
+    },
+    "models": {
+      "whisper-base": "ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66",
+      "whisper-small": "536b0662742c02347bc0e980a01041f333bce120"
+    },
+    "archive": "64013d1c7e1e5571e3896872abcff93f4f29da9a7bf79d57592c1f2e037f1ff4",
+    "policy_per_call": {
+      "max_seconds": 45,
+      "max_threads": 2,
+      "max_steps": 1,
+      "max_mib": 3072
+    },
+    "partition": "436527565c952e0fba9b1449008ec9fa86e6041385c4d012649a4d4f8da73647",
+    "scope": "Known CORAA clips only. All eight prior fixed Base repetition flags and first eight nonempty unflagged controls by sorted key. Separate client requests, at most two steps and 90 seconds of inference. Only speech_repetition permits escalation. Simulated full-corpus costs sum archived analysis durations. No activation or independent accuracy claim."
+  },
+  "sealed": "c817bd69cc2086e83e19c171eb8cb2c6a3dc4a6505c61769c3a4a460c08cf529",
+  "live": {
+    "cases": 16,
+    "requests": 24,
+    "seconds": 76.60586470600083,
+    "escalated": 8,
+    "remained_abstained": 0,
+    "same_as_archived": 16,
+    "words": 298,
+    "edits": 97,
+    "rescue_words": 145,
+    "rescue_edits": 56,
+    "improved_over_silence": 8,
+    "worse_than_silence": 0
+  },
+  "replay": {
+    "base": {
+      "accepted": 325,
+      "words": 5731,
+      "edits": 3376,
+      "calls": 326,
+      "seconds": 748.6535652919556,
+      "over_budget": 0,
+      "wer": 0.5890769499214796
+    },
+    "guarded": {
+      "accepted": 317,
+      "words": 5731,
+      "edits": 2203,
+      "calls": 326,
+      "seconds": 748.6535652919556,
+      "over_budget": 0,
+      "wer": 0.3844006281626243
+    },
+    "escalation": {
+      "accepted": 325,
+      "words": 5731,
+      "edits": 2114,
+      "calls": 334,
+      "seconds": 786.8488667270285,
+      "over_budget": 0,
+      "wer": 0.36887105217239574
+    },
+    "small": {
+      "accepted": 325,
+      "words": 5731,
+      "edits": 1767,
+      "calls": 326,
+      "seconds": 1522.8056497810758,
+      "over_budget": 0,
+      "wer": 0.30832315477229105
+    },
+    "adaptive": {
+      "accepted": 325,
+      "words": 5731,
+      "edits": 2076,
+      "calls": 326,
+      "seconds": 822.5470311532845,
+      "over_budget": 0,
+      "wer": 0.36224044669342176
+    }
+  }
+}

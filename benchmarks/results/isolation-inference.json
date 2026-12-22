@@ -1,0 +1,57 @@
+{
+  "adapter": "cf8990ad38585288a98a0e40ccd1a70f936d3343c7df2f8c29c26aaddcd3b5ed",
+  "helpers": {
+    "isolation_soak.py": "1d05d0068b5ebee3ff20c1b43defb981e3256e8e3b9df7fde89e470feb4a008a",
+    "isolation_probe.py": "baef16422f7bd164c8f02a5336391f901839c1f31cd77c6bbf5c66bc3d551c55"
+  },
+  "engines": [
+    "bd0b8197b456e8d9ee696f57a367e8dc42fa789f9b400bb4b05983d681cba97a",
+    "0a1648c4676a7928d2fc9074346cf6f40b79791b37a724e8f12a045868c7a117",
+    "e891e62516cb85383735359f50a7217170127c4b1c38e32d30dce34b87dc2f04"
+  ],
+  "protocol": "2025-11-25",
+  "model": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+  "blocks": 45,
+  "interval": 20,
+  "seconds": 900.0585483500035,
+  "deadline_seconds": 40,
+  "wait_ms": 1000,
+  "cross_denied": 135,
+  "revoked_denied": 135,
+  "excluded_denied": 45,
+  "private_markers_disclosed": 0,
+  "stderr_bytes_checked": 136728,
+  "clients": [
+    {
+      "served": 45,
+      "first_attempt": 19,
+      "busy": 69,
+      "max_busy": 3,
+      "p95_seconds": 6.89519604400266,
+      "p50_seconds": 5.952846714004409,
+      "max_seconds": 7.730778496945277,
+      "peak_kib": 1202768
+    },
+    {
+      "served": 45,
+      "first_attempt": 26,
+      "busy": 48,
+      "max_busy": 3,
+      "p95_seconds": 6.834522788005415,
+      "p50_seconds": 3.4710993689950556,
+      "max_seconds": 7.547285352018662,
+      "peak_kib": 1202776
+    },
+    {
+      "served": 45,
+      "first_attempt": 12,
+      "busy": 133,
+      "max_busy": 7,
+      "p95_seconds": 6.739386683970224,
+      "p50_seconds": 3.3919104280066676,
+      "max_seconds": 7.547760868037585,
+      "peak_kib": 0
+    }
+  ],
+  "scope": "Two E5 clients and one count-only client. Independent warm-up controls, rotating simultaneous order, consumer retries only uncharged busy after 50 ms, original deadline retained. Synthetic markers on stdout and stderr. No FIFO guarantee."
+}

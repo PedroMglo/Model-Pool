@@ -1,0 +1,80 @@
+{
+  "access": "fb9a62602d69873a476eccbc9667cb0adfe3afeacfc2febbba041521c4f6cf39",
+  "archive": "abc54cfbf3af5679a86f836d27ae95f4447c87c67bbb581cdde439a812428b94",
+  "budget": "One shared build including both query matrices, audit and parity up to 3600 s wall. 7 concurrent single-thread CPU requests. 1200 s for all 1595 searches and fusion. Charge full build and search to every case, report amortized figures separately.",
+  "card": "fed31ba043da3c19d38ee13ed1d92d5a75328b3d169155ded7a4a7d499614fa5",
+  "consumer": "math-titles",
+  "delivery": "81dbb111ade210ec465523136ca558eb3375efc6e0cd368e10fffcb6d1b78673",
+  "engine": "97c15ad30321e5e9b07e7d8597276ce74edd7d20231de8b56dbf966cf5799383",
+  "execution": "MCP preview and analyze each batch of up to 16. Force each encoder by exclusion. First and last of each role/provider also via CLI and PT/EN ask. No retries. Seal ranking code before ranking and all ranks before obtaining judgments.",
+  "files": {
+    "corpus/gaming/corpus/corpus-00000-of-00001.parquet": "ef92a072759e33f928359eb8effe78b8f9974f5f56773d61b644cec6fa9c1809",
+    "corpus/gaming/queries/queries-00000-of-00001.parquet": "f1b84faced354806826860e6a16d93ecf0bd3225841ab2242dcea33d84c935f7"
+  },
+  "hardware": "1ef47d20f0211de6ea03a85c8100c358aff2a4c8af851ab6080a75660a178166",
+  "helpers": {
+    "bitext.py": "5086f4555add6872f75efa2f24ff61c3d6386e2e8e3fdc6e629716dfea6134e0",
+    "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+    "context_migration.py": "1eb64558a732ccbcd448c2e835911bfb0ddd84bd9fbf2e90b524cd063e57e007",
+    "cqa_trial.py": "7128f13f6c99a290befe74b18c71f4dda4a51a8ad7c6fa6e01956ff090fe826e",
+    "disconnected_trial.py": "18ed05971ff11b4a8f7e2cee97759c37c1d5014a044ba06bf9c381dc67f3299b",
+    "entity_validation.py": "5f9d534b102ff66fa8899bcf85ec971ee860a12bd334714c55bd7384a2f5c1da",
+    "gaming_read.py": "46e08d0750b6febfc720f01e68a1af30aedf04bc70d6dee1ca394547fef48cee",
+    "gaming_titles.py": "7089da11ea18e51e326a38885e35e605cdded0265cd017241d33933f51a25812",
+    "horizon_trial.py": "ee6ecf12a09179ec96192abd9e2ccca4a44a953bb4bbc184da49025f294ea1e4",
+    "math_titles.py": "136b6b62c6a21fb3a9ee69d6f309470b4e49e4604f0dec2062c78d394e054a1b",
+    "math_titles_read.py": "9d9692b55480b7c9e72b5e1f4b40353f1424e0bce05a384942acc80a10ca0ca4",
+    "observation/sitecustomize.py": "26a6d6947dd04ee680b497ec7c1fb10d3ef3a7e7a5737e3db4ec78085bd0c235",
+    "retrieval_diagnostic.py": "6a0fb6d17b0e251ddd34afc5804bddab14dbec630474582d7b60989852fc87f7",
+    "squad_context.py": "d4abc48ff869805537ed151fafa7b5f400dac7a16ddb95d5ad4cf0b434986170",
+    "title_vectors.py": "5601c10124cd046a5ed0b5648792e8a1cbefab6ba69c1f2329df2bb4bb55553f"
+  },
+  "ids": {
+    "passage": "2570cdd51f936ac0dc15b4e49f490dd0fbbe398ee013f8a6d83abb904ebccbd0",
+    "query": "227290394eb3eeb2467dfaa1c5e025dbe641d374aa0ceca37534de2218017664"
+  },
+  "jobs": 7,
+  "judgments": {
+    "blob": "dbbea2813ab5c6531a90d74e1a6568d6196ca5f4",
+    "bytes": 35653,
+    "path": "gaming/test.tsv"
+  },
+  "models": {
+    "e5-small": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "paraphrase-minilm": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42"
+  },
+  "network": {
+    "external_ipv6_routes": 0,
+    "interfaces": [
+      "lo"
+    ],
+    "ipv4_routes": 0
+  },
+  "numpy": "2.5.5",
+  "partition": "9deee9b7d1d204cff72d375e2978c22fb664f1a0b5a907fad32164300a625770",
+  "policy": {
+    "max_mib": 3500,
+    "max_seconds": 60,
+    "max_steps": 1,
+    "max_threads": 1
+  },
+  "primary": "Hit at eight over all queries. Protected E5 and MiniLM pair must beat E5, MiniLM and BM25, each with strictly positive lower bound of a paired 95% interval. 2000 bootstrap draws seed 20261218 over components linked by shared positive judgments. Human review only.",
+  "prompts": [
+    "Vetoriza os textos",
+    "Embed the texts"
+  ],
+  "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "pyarrow": "26.0.1",
+  "python": "3.12.13 (main, Aug  7 2026, 02:25:39) [Clang 22.1.3 ]",
+  "ranking": "English titles only. Top 16 BM25 positive hits and 16 per encoder by cosine. Stable order by seal of ID. Equal weights, reciprocal rank fusion k=60. Protect four from each encoder then fill from fusion. MCP fusion for ordinary and protected encoder pair.",
+  "revisions": {
+    "cqadupstack": "e84b7220ce5a4e6c49aeb568983b0ec5a7584c2c",
+    "cqadupstack-qrels": "13595a9f221256a9a21e91c8b0fed3563382b6a7"
+  },
+  "secondary": "Effect of reservation versus ordinary pair evaluated separately. Report exclusive wins, losses, cost per model, overlap with Android, English and Mathematica. No exclusions. Same dataset family, no qualification.",
+  "sizes": {
+    "passage": 45301,
+    "query": 1595
+  },
+  "source": "BEIR CQADupStack Gaming, Hoogeveen, Verspoor and Baldwin. Cards CC BY-SA 4.0, Stack Exchange contributions licensed by revision. Private evaluation."
+}

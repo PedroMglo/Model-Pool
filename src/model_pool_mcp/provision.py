@@ -4,10 +4,10 @@ import json
 import os
 import re
 import shutil
-import tempfile
 import urllib.request
 from pathlib import Path
-from .catalog import candidate, catalog, installed, root
+
+from .catalog import candidate, catalog, dependency_order, installed, root
 from .contracts import PoolError
 
 GIB = 1024**3
@@ -21,32 +21,37 @@ PROFILES = {
 }
 
 def expand(ids):
-    result = []
-    def add(mid):
-        m = candidate(mid)
-        for dependency in m.get("requires", []):
-            add(dependency)
-        if mid not in result:
-            result.append(mid)
+    models = {m["id"]: m for m in catalog()}
+    full = [k for k, m in models.items() if m["installable"] and not m.get("opt_in_env")]
+    result = {}
     for name in ids:
-        for mid in ([m["id"] for m in catalog() if m["installable"]] if name == "full" else PROFILES.get(name, (name,))):
-            add(mid)
-    return result
+        for mid in (full if name == "full" else PROFILES.get(name, (name,))):
+            if mid not in models:
+                raise PoolError("unknown_model", "Unknown catalog model")
+            result.update(dependency_order(models[mid], models))
+            result[mid] = models[mid]
+    return list(result)
 
-def digest(path: Path) -> str:
+def digest(path: Path, *, check=None) -> str:
     sha = hashlib.sha256()
     with path.open("rb") as stream:
         for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+            if check:
+                check()
             sha.update(chunk)
     return sha.hexdigest()
 
-def verify_artifacts(model_id: str) -> dict:
+def verify_artifacts(model_id: str, *, check=None) -> dict:
     model = candidate(model_id)
     record = installed(model)
     if not record:
         raise PoolError("model_unavailable", "No complete installation")
     base = root() / "models" / model_id / "snapshot"
-    checks = {name: digest(base / name) == record.get("sha256", {}).get(name) for name in model["files"]}
+    hashes = record.get("sha256")
+    checks = {
+        name: isinstance(hashes, dict) and digest(base / name, check=check) == hashes.get(name)
+        for name in model["files"]
+    }
     return {"model": model_id, "revision": record["revision"], "checks": checks,
             "status": "ok" if all(checks.values()) else "error"}
 
@@ -69,6 +74,8 @@ def github_json(url):
 def metadata(model, revision=None):
     if revision and not re.fullmatch(r"[a-f0-9]{40}", revision):
         raise PoolError("invalid_revision", "Use a full immutable commit SHA")
+    if model.get("pinned_files") and revision == model.get("pinned_revision"):
+        return {"revision": revision, "sizes": {name:model["pinned_files"][name][0] for name in model["files"]}}
     if model.get("source_type") == "github":
         repo = model["source"]
         info = github_json(f"https://api.github.com/repos/{repo}/commits/{revision or 'main'}")
@@ -130,6 +137,9 @@ def plan_install(ids, revision=None):
         model = candidate(mid)
         if not model["installable"]:
             raise PoolError("research_only", f"{mid} has no provisioning adapter")
+        pinned = model.get("pinned_revision")
+        if pinned and revision and revision != pinned:
+            raise PoolError("invalid_revision", "Use the reviewed provider revision")
         old = installed(model)
         if old:
             if revision and old["revision"] != revision:
@@ -138,7 +148,7 @@ def plan_install(ids, revision=None):
         else:
             if (root() / "models" / mid).exists():
                 raise PoolError("invalid_installation", f"{mid}: incomplete installation; inspect manually")
-            plans.append({"id": mid, "installed": False, **metadata(model, revision)})
+            plans.append({"id": mid, "installed": False, **metadata(model, pinned or revision)})
     return {"models": plans, "storage": check_space(plans)}
 
 def _download(model, plan, snap):
@@ -158,7 +168,7 @@ def _download(model, plan, snap):
                 if remaining or reply.read(1):
                     raise PoolError("artifact_size_mismatch", f"{model['id']}: {name}")
     else:
-        from huggingface_hub import snapshot_download, get_token
+        from huggingface_hub import get_token, snapshot_download
         snapshot_download(repo_id=model["source"], revision=plan["revision"], local_dir=snap,
                           allow_patterns=model["files"], token=get_token() or False)
 
@@ -179,23 +189,37 @@ def install_many(ids, revision=None):
         if check_space(pending[i:])["status"] != "ok":
             raise PoolError("insufficient_disk", f"Free space changed before {mid}; stopped safely")
         target = parent / mid
-        temp = Path(tempfile.mkdtemp(prefix=f".{mid}-", dir=parent))
-        try:
-            snap = temp / "snapshot"
-            snap.mkdir()
+        # Keep interrupted downloads separate from usable installations.
+        # The admin execution slot serializes writers. Reuse only a staging
+        # directory belonging to this user and the exact same revision.
+        temp = parent / f".{mid}-{item['revision']}.pending"
+        temp.mkdir(mode=0o700, exist_ok=True)
+        snap = temp / "snapshot"
+        for path in (temp, snap):
+            if path.is_symlink() or (path.exists() and path.stat().st_uid != os.getuid()):
+                raise PoolError("invalid_storage", "Untrusted staging directory")
+        snap.mkdir(mode=0o700, exist_ok=True)
+        if any(path.is_symlink() for path in temp.rglob("*")):
+            raise PoolError("invalid_storage", "Unexpected link in staging directory")
+        expected = model.get("pinned_files", {})
+        complete = expected and all(
+            (snap/name).is_file() and (snap/name).stat().st_size == size
+            for name,size in item["sizes"].items()
+        )
+        if not complete:
             _download(model, item, snap)
-            for name, size in item["sizes"].items():
-                file = snap / name
-                if not file.is_file() or file.stat().st_size != size:
-                    raise PoolError("artifact_size_mismatch", f"{mid}: missing or wrong size: {name}")
-            record = {"source": model["source"], "revision": item["revision"], "engine": model["engine"],
-                      "files": model["files"], "sha256": {name: digest(snap / name) for name in model["files"]}}
-            (temp / "manifest.json").write_text(json.dumps(record, indent=2) + "\n")
-            temp.rename(target)
-            results[mid] = record
-        finally:
-            if temp.exists():
-                shutil.rmtree(temp)
+        for name, size in item["sizes"].items():
+            file = snap / name
+            if not file.is_file() or file.stat().st_size != size:
+                raise PoolError("artifact_size_mismatch", f"{mid}: missing or wrong size: {name}")
+        hashes = {name: digest(snap/name) for name in model["files"]}
+        if expected and any(hashes[name] != expected[name][1] for name in model["files"]):
+            raise PoolError("artifact_digest_mismatch", f"{mid}: unexpected model digest")
+        record = {"source": model["source"], "revision": item["revision"], "engine": model["engine"],
+                  "files": model["files"], "sha256": hashes}
+        (temp / "manifest.json").write_text(json.dumps(record, indent=2) + "\n")
+        temp.rename(target)
+        results[mid] = record
     return results
 
 def install(model_id, revision=None):

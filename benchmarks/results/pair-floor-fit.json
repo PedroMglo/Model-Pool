@@ -1,0 +1,75 @@
+{
+  "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "adapter": "c21f54d3132a0f35959e4a1dc6265cff8ce68db8df778d9d43834ec7f5036f84",
+  "seal": "9e039bf227574feade98b514fde6dd42c831fc8ab7e979c6723e2a9650963843",
+  "capture": {
+    "capture": "54dbc02ef9e265ffb7b64b516ad989dbef1f4e4f61fb71c6068bbe62179e68c3",
+    "engine": "da8418eb250733058c349182a0aa3108d6f8c81b155f1989ed647376ccf61370",
+    "files": {
+      "0": "df556779edb6cdd9ec9f68c47e49694cc18f830421c375a6394ade57cd46508e",
+      "1": "8ed5c6eb3e1a3554f3d10862141b55c6682dc1051bd1372dd452eed35aef423e",
+      "2": "a7aba216bda7c330a0bb717d3a29a9ae98f04289ba5416da4f592dce73f4f2c1",
+      "3": "093354f10e5faaf23030d78506dfd7db5aec63741053b4372988b28c0644d0db",
+      "4": "9b078f75d7875ff1ae91ae2530e5e154ffd9bcc7fb28d673876155d211691a15",
+      "5": "92c5ca056799202a9ec6d3486606d9fc1db3fb130643f3ccafe92bb529e709e5",
+      "6": "36b4983287c83ca7b66be209a74cbe8837162e52a2adbf000fd8f381ee032f3a",
+      "7": "eb9521522f0cb96fb4b1d534f6edf104816493d3ad8c2ee0daa0a48d27379e07"
+    },
+    "isolation": {
+      "interfaces": [
+        "lo"
+      ],
+      "ipv4_routes": 0,
+      "external_ipv6_routes": 0
+    },
+    "pins": {
+      "e5-small": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+      "paraphrase-minilm": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42"
+    },
+    "control": "e208e2452d832426b66cd8045c43d06409a9055d7cb73979c45f6e9aee074268"
+  },
+  "order": [
+    "e5-small",
+    "paraphrase-minilm"
+  ],
+  "arms": {
+    "first": null,
+    "second": {
+      "minimum": [
+        50,
+        93
+      ],
+      "correct": 93,
+      "by_block": [
+        16,
+        14,
+        11,
+        11,
+        11,
+        12,
+        6,
+        12
+      ],
+      "feasible": 5
+    },
+    "both": {
+      "minimum": [
+        50,
+        93
+      ],
+      "correct": 93,
+      "by_block": [
+        16,
+        14,
+        11,
+        11,
+        11,
+        12,
+        6,
+        12
+      ],
+      "feasible": 217
+    }
+  },
+  "scope": "Development only. Previously observed Belebele questions, no options or passages. Filter the two scores already returned by consensus. Integer thresholds in hundredths, 50 to 100 inclusive. No partial errors, no disjoint links and some coverage in all eight partial blocks. Maximize correct links, then worst block hits, then minimize sum of floors then first floor. Single floors still depend on both models for consensus. No independent quality claim."
+}

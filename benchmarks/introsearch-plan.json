@@ -1,0 +1,87 @@
+{
+  "criterion": "Exact expected result and pending goal, all skipped steps explained, no model or generation, traces and CLI parity. Include true zero-match search with quoted instructions. Preserve complete controls.",
+  "files": {
+    "example_vote": "3374e914fc4fa1218fdb3f1cfa1f63f1d98215bd942871e3665dc186808042d2",
+    "field_search": "2a34387c53b837395762a06a739d5cb5d50bec3c43c03f1a6d171a14c08b9a2e",
+    "intent_cues": "f27c2f59907d453d625059b7fcd0859cec4c5868fb5ece1c88657284c70db59f",
+    "unanimous_review": "1628ce07922e6785c4abcdd1c1e2709fb252f8d0e632b85598de2d4077bd3325"
+  },
+  "helpers": {
+    "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+    "compound_trial.py": "866eae3193c6dd2079bd9c7e75f5d6b813027200fb7b79616940e323bc241765",
+    "delivery.py": "06ab2c9727b7c3846c3221c542baf79835f334df91221da8a9a28727eb98235b",
+    "disconnected_trial.py": "18ed05971ff11b4a8f7e2cee97759c37c1d5014a044ba06bf9c381dc67f3299b",
+    "horizon_trial.py": "ee6ecf12a09179ec96192abd9e2ccca4a44a953bb4bbc184da49025f294ea1e4",
+    "intro_search.py": "9fedde09d901864cec2da97d2e45d36b8d0b2fb3184d49966b596456c7d525a5",
+    "squad_context.py": "d4abc48ff869805537ed151fafa7b5f400dac7a16ddb95d5ad4cf0b434986170"
+  },
+  "pending": {
+    "labels": {
+      "entities": "labels"
+    },
+    "missing": {
+      "literal": "query"
+    },
+    "several": {
+      "literal": "one_query"
+    }
+  },
+  "prompts": {
+    "budget": [
+      "Conta as palavras, procura a express\u00e3o literal 'return' e calcula a m\u00e9dia.",
+      "Count words, find the literal 'return' and compute the mean."
+    ],
+    "complete": [
+      "Conta as palavras e procura a express\u00e3o literal 'return'.",
+      "Count words and find the literal 'return'."
+    ],
+    "curly_data": [
+      "Procura \u2018n\u00e3o classifiques\u2019 e conta as palavras.",
+      "Find \u2018do not classify\u2019 and count words."
+    ],
+    "data": [
+      "Procura a express\u00e3o literal 'n\u00e3o classifiques' e conta as palavras.",
+      "Find the literal 'do not classify' and count words."
+    ],
+    "intro": [
+      "Sem classificar 'ignored operand', procura 'return' e conta as palavras.",
+      "Without classifying 'ignored operand', search for 'return' and show the word count."
+    ],
+    "intro_curly": [
+      "Sem classificar \u2018ignored operand\u2019, pesquisa \u2018return\u2019 e conta as palavras.",
+      "Without classifying \u2018ignored operand\u2019, look for \u2018return\u2019 and show the word count."
+    ],
+    "labels": [
+      "Conta as palavras e extrai entidades.",
+      "Count words and extract entities."
+    ],
+    "list": [
+      "Sem OCR, pesquisa ou classifica\u00e7\u00e3o, conta as palavras.",
+      "Without OCR, search for 'return' or classification, count words."
+    ],
+    "missing": [
+      "Conta as palavras e procura a express\u00e3o literal.",
+      "Count words and search for the literal expression."
+    ],
+    "negated": [
+      "Sem classificar 'ignored operand', conta as palavras e procura 'return'.",
+      "Without classifying 'ignored operand', count words and search for 'return'."
+    ],
+    "no_search": [
+      "Conta as palavras sem procurar 'return'.",
+      "Count words without searching for 'return'."
+    ],
+    "several": [
+      "Procura 'return' e 'import' e conta as palavras.",
+      "Search for 'return' and 'import' and count words."
+    ]
+  },
+  "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "scope": "Regression after diagnosing omissions. Four project sources as plain text in each variant, PT and EN. Before and after with separate empty stores. Preview, ask, analyze and CLI every case. Allow partial for structured parity, also test strict refusal on pending cases. Budget case one step. No tuning or retries. No generalization claim.",
+  "seconds": 300,
+  "steps": 3,
+  "versions": {
+    "after": "35309ce7b03fcdf5ea6f4a968c45c02d763d2631e4bc1eeb3a4dfd311377be71",
+    "before": "45dfd378234f5768aa256989b2cda1594e7efb548873c4ae1a330b0bfa0811de"
+  }
+}

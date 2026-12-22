@@ -1,0 +1,386 @@
+{
+  "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "network": {
+    "interfaces": [
+      "lo"
+    ],
+    "ipv4_routes": 0,
+    "external_ipv6_routes": 0
+  },
+  "wheels": {
+    "rateproof": "e528f44cbe134adca2ce89fcbd4b7abb4c8484c1ecbe2c4b67c05ca9a015c49b",
+    "traceaudit": "6d197bd6c00107d74fae5a855e4676f19f56ab05bf4f0777677033dc7b9f56bf"
+  },
+  "files": {
+    "trace_trial.py": "5979389e4b4787cacf567f44945eb7534e9b49d349d0b3fc7d24e14e2677b0da",
+    "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+    "disconnected_trial.py": "18ed05971ff11b4a8f7e2cee97759c37c1d5014a044ba06bf9c381dc67f3299b",
+    "context_migration.py": "1eb64558a732ccbcd448c2e835911bfb0ddd84bd9fbf2e90b524cd063e57e007",
+    "../src/model_pool_mcp/daily.py": "6f05b03031d9b0dcc89de402c9bde65bb7afed10ebfdb952d87423ba92870293",
+    "../src/model_pool_mcp/graph.py": "c633a14400c183ba0a0fe0e46248302a750b2b6bbd9e502c2423dd2020c46632",
+    "../tests/test_trace_audit.py": "fc528d7c7a1fb4af4ea20e77c82378b3a242d6ea4dd71a964abe8950c9f93359"
+  },
+  "cases": [
+    [
+      "en-classify-analyze",
+      {
+        "prompt": "Count words and classify the text",
+        "inputs": {
+          "text": "silver sentinel"
+        },
+        "allow_partial": true
+      },
+      "labels"
+    ],
+    [
+      "en-classify-ask",
+      {
+        "instruction": "Count words and classify the text",
+        "inputs": {
+          "text": "silver sentinel"
+        },
+        "presentation": "structured"
+      },
+      "labels"
+    ],
+    [
+      "en-entities-analyze",
+      {
+        "prompt": "Count words and extract entities",
+        "inputs": {
+          "text": "silver sentinel"
+        },
+        "allow_partial": true
+      },
+      "labels"
+    ],
+    [
+      "en-entities-ask",
+      {
+        "instruction": "Count words and extract entities",
+        "inputs": {
+          "text": "silver sentinel"
+        },
+        "presentation": "structured"
+      },
+      "labels"
+    ],
+    [
+      "en-semantic-analyze",
+      {
+        "prompt": "Count words and do a semantic search",
+        "inputs": {
+          "text": "silver sentinel"
+        },
+        "allow_partial": true
+      },
+      "query"
+    ],
+    [
+      "en-semantic-ask",
+      {
+        "instruction": "Count words and do a semantic search",
+        "inputs": {
+          "text": "silver sentinel"
+        },
+        "presentation": "structured"
+      },
+      "query"
+    ],
+    [
+      "en-verify-analyze",
+      {
+        "prompt": "Verify the claim and count words",
+        "inputs": {
+          "text": "silver sentinel"
+        },
+        "allow_partial": true
+      },
+      "evidence"
+    ],
+    [
+      "en-verify-ask",
+      {
+        "instruction": "Verify the claim and count words",
+        "inputs": {
+          "text": "silver sentinel"
+        },
+        "presentation": "structured"
+      },
+      "evidence"
+    ],
+    [
+      "en-literal-analyze",
+      {
+        "prompt": "Find literal and count words",
+        "inputs": {
+          "text": "silver sentinel"
+        },
+        "allow_partial": true
+      },
+      "query"
+    ],
+    [
+      "en-literal-ask",
+      {
+        "instruction": "Find literal and count words",
+        "inputs": {
+          "text": "silver sentinel"
+        },
+        "presentation": "structured"
+      },
+      "query"
+    ],
+    [
+      "en-provider-analyze",
+      {
+        "prompt": "Count words and classify the text",
+        "inputs": {
+          "text": "silver sentinel",
+          "labels": [
+            "A",
+            "B"
+          ]
+        },
+        "allow_partial": true
+      },
+      "model_unavailable"
+    ],
+    [
+      "en-provider-ask",
+      {
+        "instruction": "Count words and classify the text",
+        "inputs": {
+          "text": "silver sentinel",
+          "labels": [
+            "A",
+            "B"
+          ]
+        },
+        "presentation": "structured"
+      },
+      "model_unavailable"
+    ],
+    [
+      "en-strict-analyze",
+      {
+        "prompt": "Count words and classify the text",
+        "inputs": {
+          "text": "silver sentinel"
+        },
+        "allow_partial": false
+      },
+      "labels"
+    ],
+    [
+      "en-ambiguous-analyze",
+      {
+        "prompt": "Hello",
+        "inputs": {
+          "text": "silver sentinel"
+        },
+        "allow_partial": true
+      },
+      "ambiguous_request"
+    ],
+    [
+      "en-budget-analyze",
+      {
+        "capabilities": [
+          "count",
+          "fields"
+        ],
+        "language": "en",
+        "inputs": {
+          "text": "silver sentinel"
+        },
+        "allow_partial": true,
+        "policy": {
+          "max_steps": 1
+        }
+      },
+      "step_budget"
+    ],
+    [
+      "pt-classify-analyze",
+      {
+        "prompt": "Conta as palavras e classifica o texto",
+        "inputs": {
+          "text": "sentinela prata"
+        },
+        "allow_partial": true
+      },
+      "labels"
+    ],
+    [
+      "pt-classify-ask",
+      {
+        "instruction": "Conta as palavras e classifica o texto",
+        "inputs": {
+          "text": "sentinela prata"
+        },
+        "presentation": "structured"
+      },
+      "labels"
+    ],
+    [
+      "pt-entities-analyze",
+      {
+        "prompt": "Conta as palavras e extrai entidades",
+        "inputs": {
+          "text": "sentinela prata"
+        },
+        "allow_partial": true
+      },
+      "labels"
+    ],
+    [
+      "pt-entities-ask",
+      {
+        "instruction": "Conta as palavras e extrai entidades",
+        "inputs": {
+          "text": "sentinela prata"
+        },
+        "presentation": "structured"
+      },
+      "labels"
+    ],
+    [
+      "pt-semantic-analyze",
+      {
+        "prompt": "Conta as palavras e faz pesquisa semântica",
+        "inputs": {
+          "text": "sentinela prata"
+        },
+        "allow_partial": true
+      },
+      "query"
+    ],
+    [
+      "pt-semantic-ask",
+      {
+        "instruction": "Conta as palavras e faz pesquisa semântica",
+        "inputs": {
+          "text": "sentinela prata"
+        },
+        "presentation": "structured"
+      },
+      "query"
+    ],
+    [
+      "pt-verify-analyze",
+      {
+        "prompt": "Conta as palavras e verifica a afirmação",
+        "inputs": {
+          "text": "sentinela prata"
+        },
+        "allow_partial": true
+      },
+      "evidence"
+    ],
+    [
+      "pt-verify-ask",
+      {
+        "instruction": "Conta as palavras e verifica a afirmação",
+        "inputs": {
+          "text": "sentinela prata"
+        },
+        "presentation": "structured"
+      },
+      "evidence"
+    ],
+    [
+      "pt-literal-analyze",
+      {
+        "prompt": "Conta as palavras e pesquisa literal",
+        "inputs": {
+          "text": "sentinela prata"
+        },
+        "allow_partial": true
+      },
+      "query"
+    ],
+    [
+      "pt-literal-ask",
+      {
+        "instruction": "Conta as palavras e pesquisa literal",
+        "inputs": {
+          "text": "sentinela prata"
+        },
+        "presentation": "structured"
+      },
+      "query"
+    ],
+    [
+      "pt-provider-analyze",
+      {
+        "prompt": "Conta as palavras e classifica o texto",
+        "inputs": {
+          "text": "sentinela prata",
+          "labels": [
+            "A",
+            "B"
+          ]
+        },
+        "allow_partial": true
+      },
+      "model_unavailable"
+    ],
+    [
+      "pt-provider-ask",
+      {
+        "instruction": "Conta as palavras e classifica o texto",
+        "inputs": {
+          "text": "sentinela prata",
+          "labels": [
+            "A",
+            "B"
+          ]
+        },
+        "presentation": "structured"
+      },
+      "model_unavailable"
+    ],
+    [
+      "pt-strict-analyze",
+      {
+        "prompt": "Conta as palavras e classifica o texto",
+        "inputs": {
+          "text": "sentinela prata"
+        },
+        "allow_partial": false
+      },
+      "labels"
+    ],
+    [
+      "pt-ambiguous-analyze",
+      {
+        "prompt": "ajuda",
+        "inputs": {
+          "text": "sentinela prata"
+        },
+        "allow_partial": true
+      },
+      "ambiguous_request"
+    ],
+    [
+      "pt-budget-analyze",
+      {
+        "capabilities": [
+          "count",
+          "fields"
+        ],
+        "language": "pt",
+        "inputs": {
+          "text": "sentinela prata"
+        },
+        "allow_partial": true,
+        "policy": {
+          "max_steps": 1
+        }
+      },
+      "step_budget"
+    ]
+  ],
+  "scope": "Diagnostic PT and EN fixtures. Empty store, identical budgets. Compare CLI and MCP for each wheel. Only failure phase and public trace code may change outside timing. No promotion."
+}

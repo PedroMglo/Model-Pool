@@ -1,0 +1,517 @@
+{
+  "receipt": {
+    "consumer": "horizon-pt",
+    "credit": "Eurostat, tour_occ_nim and sts_inpr_m. Retrieved 2026-12-19. Subset and analysis by Model Pool. https://ec.europa.eu/eurostat/help/copyright-notice",
+    "decision": "Each candidate receives the latest 72 values. Prequential gets 144 to replay 24 prior quarters. Pick best by 12-quarter MAE, restrict rolling and phase to at least eight strict wins over better of last and seasonal. Ties in order last, seasonal, rolling, phase. Replay all ablations. Quantile rank 11 of 12 previous realized policy errors per lead.",
+    "engine": "21f0a90ab1294261addb50998c6a9be834c329aa5edc379f13553797e8d66b37",
+    "hashes": {
+      "industry": "39fa6f73077bfa9f48b3781bdcea3014d3c1f7521872b6c0ed19dcfa37159dde",
+      "tour": "e89cdada7c348ae0ea8a9de9e9a74263c1d2fb36502b7eac31599cf716453c68"
+    },
+    "helpers": {
+      "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+      "disconnected_trial.py": "18ed05971ff11b4a8f7e2cee97759c37c1d5014a044ba06bf9c381dc67f3299b",
+      "horizon_score.py": "9c726b139522d7022d9ab2c60298ce8b047239c7389e89caecf9c5b98d8e8fd9",
+      "horizon_trial.py": "ee6ecf12a09179ec96192abd9e2ccca4a44a953bb4bbc184da49025f294ea1e4",
+      "isolation_probe.py": "baef16422f7bd164c8f02a5336391f901839c1f31cd77c6bbf5c66bc3d551c55",
+      "mobility.py": "ac71d7ff199f8d3af8a21e0f41f68bd8773e7aebdd14cee12fcdcd8d17f48752",
+      "olm_review.py": "98690e3d0dcd8bcf43acbe21e33c7c2f72818ac4308ee40ba89f040860118780",
+      "paired.py": "ee9014bfa4bc4918b30dd8bed73a5e658c404b1938ca7122a8039216bfe34516"
+    },
+    "lock": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+    "machine": "3feb91f27b39e662f5237114074f96b78a6dc97572fdea34a559e6d62920a464",
+    "metrics": "MAE per source, paired improvement and descriptive bootstrap by calendar year. Empirical band hits, width, width plus twenty times distance outside, per lead and simultaneous coverage. No pooling units or promotions. Time and peak memory of analyze, including warm-up separately.",
+    "plan": "8fc7d2c90307df922d8b7fcc26acd94f091ad0b663f812657be32a86820a61c5",
+    "population": "Supplement only. Portugal Jan 2000 to Dec 2025, published vintage, unadjusted monthly observations. Two series with potential common shocks. No interpolation. 2000-05 initial history, 2006-11 warm-up, score 56 disjoint quarters per series in 2012-25.",
+    "requests": {
+      "capacity": "max first 72, only to check downstream arithmetic",
+      "checks": "Rotate modes per quarter, preview, analyze and both ask every time. CLI and critical refusal at first and last scored origin. No network. 300s per quarter including setup and scoring.",
+      "horizon": 3,
+      "modes": [
+        "rolling",
+        "phase",
+        "prequential"
+      ],
+      "period": 12,
+      "policy": {
+        "max_mib": 1024,
+        "max_seconds": 60,
+        "max_steps": 2,
+        "max_threads": 1
+      },
+      "prompts": [
+        "Previs\u00e3o e folga de capacidade",
+        "Forecast and headroom"
+      ]
+    },
+    "sources": {
+      "industry": {
+        "dimensions": {
+          "freq": "M",
+          "geo": "PT",
+          "indic_bt": "PRD",
+          "nace_r2": "C",
+          "s_adj": "NSA",
+          "unit": "I21"
+        },
+        "sha256": "9a05614fd551523563c21ae61792dd83bf5e7cb3bf92e075db7f83c5c547e60b",
+        "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_inpr_m?lang=en&geo=PT&unit=I21&s_adj=NSA&indic_bt=PRD&nace_r2=C"
+      },
+      "tour": {
+        "dimensions": {
+          "c_resid": "TOTAL",
+          "freq": "M",
+          "geo": "PT",
+          "nace_r2": "I551-I553",
+          "unit": "NR"
+        },
+        "sha256": "75652d74ae4bf902962cb64d36cef145a57d5909a30dea0c0a6a1a2487df8a1a",
+        "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/tour_occ_nim?lang=en&geo=PT&c_resid=TOTAL&unit=NR&nace_r2=I551-I553"
+      }
+    }
+  },
+  "results": {
+    "industry": {
+      "methods": {
+        "last": {
+          "mae": 9.726190476190476,
+          "mae_saved_by_policy": {
+            "delta": 5.317796868195929,
+            "improved": 48,
+            "interval": [
+              4.146368296767359,
+              6.201915615411153
+            ],
+            "n": 56,
+            "unchanged": 1,
+            "units": 14,
+            "worse": 7
+          }
+        },
+        "phase": {
+          "band": {
+            "covered": 118,
+            "n": 168,
+            "score": 31.722874754028492,
+            "width": 12.429222511805785
+          },
+          "by_lead": [
+            {
+              "covered": 39,
+              "n": 56,
+              "score": 42.56704171292193,
+              "width": 15.467572955446746
+            },
+            {
+              "covered": 40,
+              "n": 56,
+              "score": 27.007294722205973,
+              "width": 10.440156419492311
+            },
+            {
+              "covered": 39,
+              "n": 56,
+              "score": 25.594287826957576,
+              "width": 11.379938160478291
+            }
+          ],
+          "mae": 4.125386371216263,
+          "mae_saved_by_policy": {
+            "delta": -0.2830072367782853,
+            "improved": 18,
+            "interval": [
+              -1.0362826530303955,
+              0.3595972367147148
+            ],
+            "n": 56,
+            "unchanged": 12,
+            "units": 14,
+            "worse": 26
+          },
+          "peak_kib": 64384,
+          "seconds": 16.29137092802921,
+          "simultaneous": 21,
+          "warmup_seconds": 7.045825238001271
+        },
+        "prequential": {
+          "band": {
+            "covered": 145,
+            "n": 168,
+            "score": 36.955127954061886,
+            "width": 19.205290866285942
+          },
+          "by_lead": [
+            {
+              "covered": 47,
+              "n": 56,
+              "score": 48.30265558965881,
+              "width": 23.041275511974607
+            },
+            {
+              "covered": 50,
+              "n": 56,
+              "score": 40.35344848721963,
+              "width": 17.746305630076773
+            },
+            {
+              "covered": 48,
+              "n": 56,
+              "score": 22.209279785307224,
+              "width": 16.828291456806447
+            }
+          ],
+          "choices": {
+            "phase": 5,
+            "seasonal_naive": 51
+          },
+          "mae": 4.408393607994547,
+          "peak_kib": 64384,
+          "seconds": 18.229855432004115,
+          "simultaneous": 38,
+          "warmup_seconds": 0.0
+        },
+        "rolling": {
+          "band": {
+            "covered": 147,
+            "n": 168,
+            "score": 28.858532126096033,
+            "width": 17.115950843784272
+          },
+          "by_lead": [
+            {
+              "covered": 48,
+              "n": 56,
+              "score": 32.01944769280224,
+              "width": 17.52218851732341
+            },
+            {
+              "covered": 48,
+              "n": 56,
+              "score": 31.27494495481259,
+              "width": 16.315677601098344
+            },
+            {
+              "covered": 51,
+              "n": 56,
+              "score": 23.281203730673262,
+              "width": 17.509986412931063
+            }
+          ],
+          "mae": 4.457658751136435,
+          "mae_saved_by_policy": {
+            "delta": 0.04926514314188744,
+            "improved": 31,
+            "interval": [
+              -0.6417697492084511,
+              0.6532393575484721
+            ],
+            "n": 56,
+            "unchanged": 0,
+            "units": 14,
+            "worse": 25
+          },
+          "peak_kib": 64384,
+          "seconds": 4.000956434010732,
+          "simultaneous": 38,
+          "warmup_seconds": 1.7304166020003322
+        },
+        "seasonal_naive": {
+          "mae": 4.3875,
+          "mae_saved_by_policy": {
+            "delta": -0.020893607994547665,
+            "improved": 1,
+            "interval": [
+              -0.06130017200651222,
+              0.0
+            ],
+            "n": 56,
+            "unchanged": 51,
+            "units": 14,
+            "worse": 4
+          }
+        },
+        "simple": {
+          "choices": {
+            "seasonal_naive": 56
+          },
+          "mae": 4.3875,
+          "mae_saved_by_policy": {
+            "delta": -0.020893607994547665,
+            "improved": 1,
+            "interval": [
+              -0.06130017200651222,
+              0.0
+            ],
+            "n": 56,
+            "unchanged": 51,
+            "units": 14,
+            "worse": 4
+          }
+        },
+        "without_phase": {
+          "choices": {
+            "seasonal_naive": 56
+          },
+          "mae": 4.3875,
+          "mae_saved_by_policy": {
+            "delta": -0.020893607994547665,
+            "improved": 1,
+            "interval": [
+              -0.06130017200651222,
+              0.0
+            ],
+            "n": 56,
+            "unchanged": 51,
+            "units": 14,
+            "worse": 4
+          }
+        },
+        "without_rolling": {
+          "choices": {
+            "phase": 5,
+            "seasonal_naive": 51
+          },
+          "mae": 4.408393607994547,
+          "mae_saved_by_policy": {
+            "delta": 0.0,
+            "improved": 0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "n": 56,
+            "unchanged": 56,
+            "units": 14,
+            "worse": 0
+          }
+        }
+      },
+      "quarters": 56,
+      "slowest_case": 3.7844454199985194
+    },
+    "tour": {
+      "methods": {
+        "last": {
+          "mae": 1967608.4583333335,
+          "mae_saved_by_policy": {
+            "delta": 1226533.5929241271,
+            "improved": 45,
+            "interval": [
+              827923.7512591796,
+              1575951.394161772
+            ],
+            "n": 56,
+            "unchanged": 6,
+            "units": 14,
+            "worse": 5
+          }
+        },
+        "phase": {
+          "band": {
+            "covered": 112,
+            "n": 168,
+            "score": 5415874.330616479,
+            "width": 1354032.9052232439
+          },
+          "by_lead": [
+            {
+              "covered": 36,
+              "n": 56,
+              "score": 4890780.389682569,
+              "width": 1253466.0979662987
+            },
+            {
+              "covered": 37,
+              "n": 56,
+              "score": 5300386.668290026,
+              "width": 1130049.6448152633
+            },
+            {
+              "covered": 39,
+              "n": 56,
+              "score": 6056455.933876842,
+              "width": 1678582.9728881696
+            }
+          ],
+          "mae": 602829.9923692466,
+          "mae_saved_by_policy": {
+            "delta": -138244.87303995955,
+            "improved": 5,
+            "interval": [
+              -350095.80456440285,
+              8378.112796397394
+            ],
+            "n": 56,
+            "unchanged": 35,
+            "units": 14,
+            "worse": 16
+          },
+          "peak_kib": 64624,
+          "seconds": 15.48185147501863,
+          "simultaneous": 27,
+          "warmup_seconds": 7.009243872991647
+        },
+        "prequential": {
+          "band": {
+            "covered": 137,
+            "n": 168,
+            "score": 6728692.200814798,
+            "width": 3083392.247211308
+          },
+          "by_lead": [
+            {
+              "covered": 47,
+              "n": 56,
+              "score": 5976193.745089538,
+              "width": 2582996.0933749685
+            },
+            {
+              "covered": 43,
+              "n": 56,
+              "score": 7073368.91467601,
+              "width": 3195661.7898265994
+            },
+            {
+              "covered": 47,
+              "n": 56,
+              "score": 7136513.942678844,
+              "width": 3471518.858432357
+            }
+          ],
+          "choices": {
+            "last": 5,
+            "phase": 30,
+            "rolling": 3,
+            "seasonal_naive": 18
+          },
+          "mae": 741074.865409206,
+          "peak_kib": 64624,
+          "seconds": 17.928995055997802,
+          "simultaneous": 36,
+          "warmup_seconds": 0.0
+        },
+        "rolling": {
+          "band": {
+            "covered": 140,
+            "n": 168,
+            "score": 6928433.116325338,
+            "width": 3261604.5489124428
+          },
+          "by_lead": [
+            {
+              "covered": 47,
+              "n": 56,
+              "score": 6928317.473818322,
+              "width": 2938274.997653681
+            },
+            {
+              "covered": 45,
+              "n": 56,
+              "score": 7379043.664866722,
+              "width": 3257253.410836597
+            },
+            {
+              "covered": 48,
+              "n": 56,
+              "score": 6477938.21029097,
+              "width": 3589285.238247051
+            }
+          ],
+          "mae": 928524.5918483168,
+          "mae_saved_by_policy": {
+            "delta": 187449.72643911076,
+            "improved": 34,
+            "interval": [
+              45303.189257582475,
+              375393.632589609
+            ],
+            "n": 56,
+            "unchanged": 3,
+            "units": 14,
+            "worse": 19
+          },
+          "peak_kib": 64624,
+          "seconds": 3.9490805490131606,
+          "simultaneous": 41,
+          "warmup_seconds": 1.7610559899949294
+        },
+        "seasonal_naive": {
+          "mae": 942592.6964285715,
+          "mae_saved_by_policy": {
+            "delta": 201517.83101936532,
+            "improved": 24,
+            "interval": [
+              -87773.33789787313,
+              540584.1024224424
+            ],
+            "n": 56,
+            "unchanged": 19,
+            "units": 14,
+            "worse": 13
+          }
+        },
+        "simple": {
+          "choices": {
+            "last": 8,
+            "seasonal_naive": 48
+          },
+          "mae": 1007445.6547619047,
+          "mae_saved_by_policy": {
+            "delta": 266370.78935269866,
+            "improved": 21,
+            "interval": [
+              35778.67771594799,
+              577941.6006902453
+            ],
+            "n": 56,
+            "unchanged": 25,
+            "units": 14,
+            "worse": 10
+          }
+        },
+        "without_phase": {
+          "choices": {
+            "last": 5,
+            "rolling": 10,
+            "seasonal_naive": 41
+          },
+          "mae": 877104.8598918796,
+          "mae_saved_by_policy": {
+            "delta": 136029.9944826735,
+            "improved": 20,
+            "interval": [
+              17965.398227828427,
+              317962.525326782
+            ],
+            "n": 56,
+            "unchanged": 27,
+            "units": 14,
+            "worse": 9
+          }
+        },
+        "without_rolling": {
+          "choices": {
+            "last": 7,
+            "phase": 30,
+            "seasonal_naive": 19
+          },
+          "mae": 765630.7969333729,
+          "mae_saved_by_policy": {
+            "delta": 24555.93152416682,
+            "improved": 1,
+            "interval": [
+              -41450.27352731164,
+              116900.60073517918
+            ],
+            "n": 56,
+            "unchanged": 53,
+            "units": 14,
+            "worse": 2
+          }
+        }
+      },
+      "quarters": 56,
+      "slowest_case": 3.674522397999681
+    }
+  }
+}

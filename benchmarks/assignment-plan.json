@@ -1,0 +1,131 @@
+{
+  "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "helpers": {
+    "cascade_trial.py": "53702ba598401a6923da8543ed53b1f772a9d7b4396929b6313a08031006f551",
+    "localization.py": "1dac23da873e2839d43070b45ab4d58efec3bc018b1e01864bd165ac1188f215",
+    "localization-plan.json": "a5236032f7dda5641a63931613eb17f352e8abf7ba5e0f70134f4131be5d6509",
+    "bitext.py": "5086f4555add6872f75efa2f24ff61c3d6386e2e8e3fdc6e629716dfea6134e0",
+    "bitext_score.py": "a612b0ef0e0d0a971a2e3e0993b1f3f81ed3c153534cd6640dd3edc83de82614",
+    "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+    "retrieval_diagnostic.py": "6a0fb6d17b0e251ddd34afc5804bddab14dbec630474582d7b60989852fc87f7",
+    "olm_review.py": "98690e3d0dcd8bcf43acbe21e33c7c2f72818ac4308ee40ba89f040860118780",
+    "isolation_probe.py": "baef16422f7bd164c8f02a5336391f901839c1f31cd77c6bbf5c66bc3d551c55",
+    "disconnected_trial.py": "18ed05971ff11b4a8f7e2cee97759c37c1d5014a044ba06bf9c381dc67f3299b",
+    "assignment_trial.py": "85758760afaee4b6ef4c61815026dc27b596351820cf788eb69d07fffa08297e",
+    "assignment_dev.py": "f157e1e661673609b43eb9d8c1301f29d5eb48e12b9fd059c8384e873dd3b7d4",
+    "assignment_calibrate.py": "bdb3f2f50c866f0d6e5211d0a573551421f86c1336674cc9bfcfee581d763466",
+    "results/assignment-calibration.json": "9f21728d9b01a92f07e0237fc21dee2bb90b13e193fd4fd7b648076a94af49e2",
+    "cascade-plan.json": "aa458f664dbe5e10e412fa1e426fd09cc538977dd6f331b59ce863df7493527f"
+  },
+  "sources": {
+    "gnome-contacts": {
+      "package": "gnome-contacts 50.0-1.fc44 GPL-2.0-or-later AND CC0-1.0 AND CC-BY-SA-4.0",
+      "dataset": "fb8139c5adf2098a39f4b9d1dbd094013fd3848d101ecd5d80b475fbb33575b6",
+      "universe": 221,
+      "counts": {
+        "plural_forms": 12,
+        "identical": 30,
+        "ambiguous": 7,
+        "eligible": 150,
+        "seen": 22
+      },
+      "partition": "98bd9a08472957142691539ccd0b51c8610a15f486a3827726b901674e147604"
+    },
+    "diffutils": {
+      "package": "diffutils 3.12-5.fc44 GPL-3.0-or-later",
+      "dataset": "15e85f4ba65be9ae8019dafb379be668f6643528e465c49dfecab2ea90d33d8c",
+      "universe": 270,
+      "counts": {
+        "identical": 15,
+        "ambiguous": 39,
+        "eligible": 139,
+        "seen": 77
+      },
+      "partition": "49e1732119470b7d8a5dbefeec4eb3725adc22f803c4444403766282100b6e81"
+    },
+    "konsole": {
+      "package": "konsole 26.12.0-1.fc44 CC0-1.0 AND GPL-2.0-only AND GPL-2.0-or-later AND GPL-3.0-only AND LGPL-2.0-only AND LGPL-2.1-only AND LGPL-3.0-only AND (GPL-2.0-only OR GPL-3.0-only) AND (LGPL-2.1-only OR LGPL-3.0-only)",
+      "dataset": "5a9424ebb7481c5cf6de44ff8611ce9d26ee0b46a5ccfd91a3ba38bd8a635102",
+      "universe": 811,
+      "counts": {
+        "identical": 54,
+        "plural_forms": 6,
+        "ambiguous": 57,
+        "eligible": 667,
+        "seen": 27
+      },
+      "partition": "b52a8aa3ca34a9b9e61c7d65d88c840c8292f3ad915cddef615d81abce30e5cb"
+    }
+  },
+  "hardware": "9eb1cfbbda615065bf03003a804b4a22738e5358ad142ed6187afd41d85c4972",
+  "engines": {
+    "e5-small": "b39d6e70bd52c4b19ad77b61155edf211b2fb487f26fa98aa48597c4c7741ea8",
+    "paraphrase-minilm": "b39d6e70bd52c4b19ad77b61155edf211b2fb487f26fa98aa48597c4c7741ea8",
+    "dual_cosine": "b39d6e70bd52c4b19ad77b61155edf211b2fb487f26fa98aa48597c4c7741ea8",
+    "consensus": "b39d6e70bd52c4b19ad77b61155edf211b2fb487f26fa98aa48597c4c7741ea8",
+    "cascade": "b39d6e70bd52c4b19ad77b61155edf211b2fb487f26fa98aa48597c4c7741ea8",
+    "assignment": "b39d6e70bd52c4b19ad77b61155edf211b2fb487f26fa98aa48597c4c7741ea8"
+  },
+  "models": {
+    "e5-small": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "paraphrase-minilm": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42"
+  },
+  "policy": {
+    "max_seconds": 120,
+    "max_mib": 3500,
+    "max_threads": 2,
+    "max_steps": 36
+  },
+  "case_seconds": 1200,
+  "prompts": [
+    "Alinha as passagens",
+    "Align the passages"
+  ],
+  "configurations": {
+    "e5-small": {
+      "max_seconds": 120,
+      "max_mib": 3500,
+      "max_threads": 2,
+      "max_steps": 36,
+      "exclude_models": [
+        "paraphrase-minilm"
+      ]
+    },
+    "paraphrase-minilm": {
+      "max_seconds": 120,
+      "max_mib": 3500,
+      "max_threads": 2,
+      "max_steps": 36,
+      "exclude_models": [
+        "e5-small"
+      ]
+    },
+    "dual_cosine": {
+      "max_seconds": 120,
+      "max_mib": 3500,
+      "max_threads": 2,
+      "max_steps": 36
+    },
+    "consensus": {
+      "max_seconds": 120,
+      "max_mib": 3500,
+      "max_threads": 2,
+      "max_steps": 36
+    },
+    "cascade": {
+      "max_seconds": 120,
+      "max_mib": 3500,
+      "max_threads": 2,
+      "max_steps": 36
+    },
+    "assignment": {
+      "max_seconds": 120,
+      "max_mib": 3500,
+      "max_threads": 2,
+      "max_steps": 36
+    }
+  },
+  "scope": "Supplement. Installed public UI catalogues, English to Portuguese. One group per application. Exclude prior text on either side, plurals, identical, overlong, nonprintable and ambiguous pairs. All eligible pairs, no training or tuning. No redistribution of text.",
+  "method": "Balanced blocks up to 128, sorted by hash independently on each side. Rotate per block. Jaccard reference, E5, MiniLM, mean cosine, strict consensus, conditional cascade. Pool overflow. Same installation, E5 or MiniLM ablated via request policy. Link F1, precision and coverage. Compare each against all alternatives per application. Add assignment (four neighbours, minimum loss 40000 millionths or any positive loss with reciprocal agreement). Exclude six earlier catalogues. Repeat each block without targets at zero-based indices divisible by five. Stress is paired with complete, never an independent replication.",
+  "audit": "Preview, deny both encoders and analyze each model arm. First block of each source and method also via ask PT/EN and CLI. Charge end-to-end to the block. Check steps, memory, coordinates, identity, provenance, execution markers and parity. One session, external network disabled."
+}

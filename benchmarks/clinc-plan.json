@@ -1,0 +1,47 @@
+{
+  "arms": {
+    "known": 15000,
+    "plus": 15250
+  },
+  "build": "84ac678bb5851f92097cfa6b2261800d770e2fe857fb0ff8a062e747485786cb",
+  "controls": [
+    "bm25.unanimous",
+    "e5-small.unanimous",
+    "paraphrase-minilm.unanimous",
+    "bm25-e5-small-paraphrase-minilm.unanimous",
+    "bm25-paraphrase-minilm.unanimous",
+    "consensus",
+    "cascade"
+  ],
+  "deciders": [
+    "bm25.majority",
+    "bm25.unanimous",
+    "e5-small.majority",
+    "e5-small.unanimous",
+    "paraphrase-minilm.majority",
+    "paraphrase-minilm.unanimous",
+    "bm25-e5-small.majority",
+    "bm25-e5-small.unanimous",
+    "bm25-paraphrase-minilm.majority",
+    "bm25-paraphrase-minilm.unanimous",
+    "e5-small-paraphrase-minilm.majority",
+    "e5-small-paraphrase-minilm.unanimous",
+    "bm25-e5-small-paraphrase-minilm.majority",
+    "bm25-e5-small-paraphrase-minilm.unanimous",
+    "reserved.majority",
+    "reserved.unanimous",
+    "consensus",
+    "cascade",
+    "withhold"
+  ],
+  "evaluation": "Follow vector plan. Report costs 1,10,50 and paired loss reductions at 10 with descriptive 95% bootstrap, 2000 draws over true intentions. All outside requests form one cluster. Repeat excluding both overlaps with full train. Only flag replication for main if pooled precision >=98%, fewer unsupported errors than cascade and strictly positive lower bounds against a nonempty set of all qualifying unanimous singles on both views. No automatic promotion.",
+  "helpers": {
+    "banking_missing.py": "adcb9c78ffbb09246fe36953cf41a1be7334f729477da3dd9304c1401164518b",
+    "clinc_score.py": "6acc268dc8fd8887b50e55a41a7437ab15f6e06f206cc1c0778c212372e53174",
+    "clinc_trial.py": "8885a65132c0fd9c6c3b9133e01165846d448985255a7e2061bc7652e9d1ecc6"
+  },
+  "max_seconds": 1200,
+  "previous": "30a5b678513b934aab6ad9b2f4802c03b1f051f88cd773e85789b1fd4f02494c",
+  "primary": "reserved.unanimous",
+  "procedure": "Run all 19 fixed ballots twice. Main known arm excludes outside examples. Plus includes them and maps a final outside vote to abstention. Same training conflict and duplicate checks. No change to weights. Seal both before opening test targets."
+}

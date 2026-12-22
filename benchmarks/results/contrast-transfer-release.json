@@ -1,0 +1,348 @@
+{
+  "engine": "97aebea802bf084c1ced330002e027d1d82ca24ce5c1fdb4a61d0b8a5f320967",
+  "evaluator": "a29576be0f90be41cb55f2e02cbae1cc1cfd5e5bf1d7e5d0af807e60c39a5968",
+  "cases": [
+    {
+      "id": 0,
+      "language": "pt",
+      "case": "support",
+      "expected": "entailment",
+      "observed": "entailment",
+      "correct": true,
+      "execution": {
+        "engine": "onnx-cpu",
+        "models_loaded": 2,
+        "generative_calls": 0,
+        "steps_used": 2,
+        "elapsed_ms": 4101,
+        "peak_tree_rss_kib": 1201800,
+        "steps": [
+          "rerank",
+          "verify_claim"
+        ]
+      },
+      "reviews": [
+        {
+          "passage_index": 0,
+          "relation": "entailment",
+          "margin": 0.5125753581523895,
+          "review_only": false
+        }
+      ]
+    },
+    {
+      "id": 0,
+      "language": "pt",
+      "case": "conflict",
+      "expected": "conflict",
+      "observed": "conflict",
+      "correct": true,
+      "execution": {
+        "engine": "onnx-cpu",
+        "models_loaded": 3,
+        "generative_calls": 0,
+        "steps_used": 3,
+        "elapsed_ms": 6426,
+        "peak_tree_rss_kib": 1202608,
+        "steps": [
+          "embed",
+          "rerank",
+          "verify_claim"
+        ]
+      },
+      "reviews": [
+        {
+          "passage_index": 0,
+          "relation": "entailment",
+          "margin": 0.5125753581523895,
+          "review_only": false,
+          "page": null,
+          "line": 1,
+          "column": 1
+        },
+        {
+          "passage_index": 1,
+          "relation": "entailment",
+          "margin": 0.9482046309858561,
+          "review_only": false,
+          "page": null,
+          "line": 2,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "id": 0,
+      "language": "pt",
+      "case": "unrelated",
+      "expected": "insufficient_evidence",
+      "observed": "insufficient_evidence",
+      "correct": true,
+      "execution": {
+        "engine": "onnx-cpu",
+        "models_loaded": 1,
+        "generative_calls": 0,
+        "steps_used": 1,
+        "elapsed_ms": 2242,
+        "peak_tree_rss_kib": 1202720,
+        "steps": [
+          "rerank"
+        ]
+      },
+      "reviews": []
+    },
+    {
+      "id": 1,
+      "language": "en",
+      "case": "support",
+      "expected": "entailment",
+      "observed": "insufficient_evidence",
+      "correct": false,
+      "execution": {
+        "engine": "onnx-cpu",
+        "models_loaded": 1,
+        "generative_calls": 0,
+        "steps_used": 1,
+        "elapsed_ms": 2083,
+        "peak_tree_rss_kib": 1201584,
+        "steps": [
+          "rerank"
+        ]
+      },
+      "reviews": []
+    },
+    {
+      "id": 1,
+      "language": "en",
+      "case": "conflict",
+      "expected": "conflict",
+      "observed": "conflict",
+      "correct": true,
+      "execution": {
+        "engine": "onnx-cpu",
+        "models_loaded": 3,
+        "generative_calls": 0,
+        "steps_used": 3,
+        "elapsed_ms": 6171,
+        "peak_tree_rss_kib": 1201136,
+        "steps": [
+          "embed",
+          "rerank",
+          "verify_claim"
+        ]
+      },
+      "reviews": [
+        {
+          "passage_index": 1,
+          "relation": "contradiction",
+          "margin": 0.586365208029747,
+          "review_only": false,
+          "page": null,
+          "line": 2,
+          "column": 1
+        },
+        {
+          "passage_index": 0,
+          "relation": "contradiction",
+          "margin": 0.4078673720359802,
+          "review_only": true,
+          "page": null,
+          "line": 1,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "language": "en",
+      "case": "unrelated",
+      "expected": "insufficient_evidence",
+      "observed": "insufficient_evidence",
+      "correct": true,
+      "execution": {
+        "engine": "onnx-cpu",
+        "models_loaded": 1,
+        "generative_calls": 0,
+        "steps_used": 1,
+        "elapsed_ms": 1902,
+        "peak_tree_rss_kib": 1202376,
+        "steps": [
+          "rerank"
+        ]
+      },
+      "reviews": []
+    },
+    {
+      "id": 2,
+      "language": "pt",
+      "case": "support",
+      "expected": "entailment",
+      "observed": "insufficient_evidence",
+      "correct": false,
+      "execution": {
+        "engine": "onnx-cpu",
+        "models_loaded": 1,
+        "generative_calls": 0,
+        "steps_used": 1,
+        "elapsed_ms": 2043,
+        "peak_tree_rss_kib": 1202088,
+        "steps": [
+          "rerank"
+        ]
+      },
+      "reviews": []
+    },
+    {
+      "id": 2,
+      "language": "pt",
+      "case": "conflict",
+      "expected": "conflict",
+      "observed": "conflict",
+      "correct": true,
+      "execution": {
+        "engine": "onnx-cpu",
+        "models_loaded": 3,
+        "generative_calls": 0,
+        "steps_used": 3,
+        "elapsed_ms": 5913,
+        "peak_tree_rss_kib": 1201228,
+        "steps": [
+          "embed",
+          "rerank",
+          "verify_claim"
+        ]
+      },
+      "reviews": [
+        {
+          "passage_index": 1,
+          "relation": "contradiction",
+          "margin": 0.9895780656952411,
+          "review_only": false,
+          "page": null,
+          "line": 2,
+          "column": 1
+        },
+        {
+          "passage_index": 0,
+          "relation": "entailment",
+          "margin": 0.14561232924461365,
+          "review_only": true,
+          "page": null,
+          "line": 1,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "language": "pt",
+      "case": "unrelated",
+      "expected": "insufficient_evidence",
+      "observed": "insufficient_evidence",
+      "correct": true,
+      "execution": {
+        "engine": "onnx-cpu",
+        "models_loaded": 1,
+        "generative_calls": 0,
+        "steps_used": 1,
+        "elapsed_ms": 2029,
+        "peak_tree_rss_kib": 1201596,
+        "steps": [
+          "rerank"
+        ]
+      },
+      "reviews": []
+    },
+    {
+      "id": 3,
+      "language": "en",
+      "case": "support",
+      "expected": "entailment",
+      "observed": "entailment",
+      "correct": true,
+      "execution": {
+        "engine": "onnx-cpu",
+        "models_loaded": 2,
+        "generative_calls": 0,
+        "steps_used": 2,
+        "elapsed_ms": 3940,
+        "peak_tree_rss_kib": 1201228,
+        "steps": [
+          "rerank",
+          "verify_claim"
+        ]
+      },
+      "reviews": [
+        {
+          "passage_index": 0,
+          "relation": "entailment",
+          "margin": 0.6250983774662018,
+          "review_only": false
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "language": "en",
+      "case": "conflict",
+      "expected": "conflict",
+      "observed": "conflict",
+      "correct": true,
+      "execution": {
+        "engine": "onnx-cpu",
+        "models_loaded": 3,
+        "generative_calls": 0,
+        "steps_used": 3,
+        "elapsed_ms": 6442,
+        "peak_tree_rss_kib": 1202280,
+        "steps": [
+          "embed",
+          "rerank",
+          "verify_claim"
+        ]
+      },
+      "reviews": [
+        {
+          "passage_index": 0,
+          "relation": "entailment",
+          "margin": 0.6250983774662018,
+          "review_only": false,
+          "page": null,
+          "line": 1,
+          "column": 1
+        },
+        {
+          "passage_index": 1,
+          "relation": "contradiction",
+          "margin": 0.6613246724009514,
+          "review_only": false,
+          "page": null,
+          "line": 2,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "language": "en",
+      "case": "unrelated",
+      "expected": "insufficient_evidence",
+      "observed": "insufficient_evidence",
+      "correct": true,
+      "execution": {
+        "engine": "onnx-cpu",
+        "models_loaded": 1,
+        "generative_calls": 0,
+        "steps_used": 1,
+        "elapsed_ms": 1961,
+        "peak_tree_rss_kib": 1201232,
+        "steps": [
+          "rerank"
+        ]
+      },
+      "reviews": []
+    }
+  ],
+  "protocol": "2025-11-25",
+  "transfer_sha256": "7ab4be0a5b1b70a99d975c4513a30d1f48c053c500535615b865ef82df2bd252"
+}

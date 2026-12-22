@@ -1,0 +1,76 @@
+{
+  "arms": [
+    "single",
+    "team"
+  ],
+  "batches": 238,
+  "budget": "Both arms each charged one full build up to 1800 seconds, and all search, voting and transport up to 600 seconds. Five single-thread requests concurrently. First batch per lane reported separately. Total ceiling per arm 2400s. Account service batch times separately. No speed claim from sequential runs.",
+  "delivery": "f2c0b19b3693ec381156a99788930ff731607ef2d47cb1901eb3f3a6c7917388",
+  "engine": "4f7341f0b95c751a34397fa86f4ee47b03e15c1a3f5a502757ba24a49e145f78",
+  "execution": "Two fresh, sequential embeddings builds with the same E5 revision. Stable hash order, single-store E5 only, no research encoders. Both paths use MCP preview and analyze for every batch and PT/EN ask and CLI at endpoints in each service and role. No substitutions or retries. No test label for choices.",
+  "files": {
+    "LICENSE.md": "a5df081ff80f725f7bcada010abb9fc76ccb72afe7416c7a2665af022b300940",
+    "curekart_test.csv": "47bf651cafa8b8f476ca4bea3052ee9a29c5bc6a4d841f2162f12ad16064f5a0",
+    "curekart_train.csv": "99620b357d20801cbbebe2823d606d1afecd9414074d97a7386aaf2493f8911f",
+    "powerplay11_test.csv": "a2d5d03202e8ca116444162560647d0a7633c622fa782c09fe5cb7e196d462a9",
+    "powerplay11_train.csv": "16847d06e62244ef902fe62a61261e8daec61d14335e535fcddf1752a8c8449b",
+    "sofmattress_test.csv": "9c4746f7cf445b5db276260e1c05b9e7b102fa2bca0ce1ace20f51df0ba53aae",
+    "sofmattress_train.csv": "0addf4dc4b9df1e71509da5318d5a9f6e9a5d6eb98b9584d55cab3da7badf4b1"
+  },
+  "hardware": "ff9ecd8e2b9b9e25400caadb9cb748448d61d369f5d72f30ef46746c46d0cf22",
+  "helpers": {
+    "bitext.py": "5086f4555add6872f75efa2f24ff61c3d6386e2e8e3fdc6e629716dfea6134e0",
+    "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+    "disconnected_trial.py": "18ed05971ff11b4a8f7e2cee97759c37c1d5014a044ba06bf9c381dc67f3299b",
+    "entity_validation.py": "5f9d534b102ff66fa8899bcf85ec971ee860a12bd334714c55bd7384a2f5c1da",
+    "faquad_score.py": "b37f127d42be7e205c2d9073c0169b9226e374ec4a5e17657f976f377ed54058",
+    "hint_vectors.py": "43b3c0451479f9d34114a4bbb3360f24665987140a352b2077dab94012c3f4c9",
+    "horizon_trial.py": "ee6ecf12a09179ec96192abd9e2ccca4a44a953bb4bbc184da49025f294ea1e4",
+    "squad_context.py": "d4abc48ff869805537ed151fafa7b5f400dac7a16ddb95d5ad4cf0b434986170",
+    "title_rank.py": "e4ca1e5d81ededaa780b84edf75f553c3a889c1c928d6173dd5cd2254d8e38f9",
+    "title_vectors.py": "5601c10124cd046a5ed0b5648792e8a1cbefab6ba69c1f2329df2bb4bb55553f"
+  },
+  "jobs": 5,
+  "model": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+  "network": {
+    "external_ipv6_routes": 0,
+    "interfaces": [
+      "lo"
+    ],
+    "ipv4_routes": 0
+  },
+  "partition": "d85ede9beabce2c30068cd32804bf7092de81e5af67b1a322bc150054a07eef9",
+  "policy": {
+    "max_mib": 3500,
+    "max_seconds": 60,
+    "max_steps": 1,
+    "max_threads": 1
+  },
+  "primary": "Compare installed MCP rank_fusion BM25 + E5 and E5 alone, each unanimous over eight examples. Keep all test rows. Require >=98% pooled precision and >=30% coverage on each service, positive paired 95% lower bounds on savings against E5 and BM25 at error price 10 with omission cost 1, plus same result on queries disjoint from training. No automatic promotion.",
+  "prior": "5c159a71f5a5f2524fc7a0777968a07b5bc18655403d94e7df6cd32361768bea",
+  "prompts": [
+    "Vetoriza os textos",
+    "Embed the texts"
+  ],
+  "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "provider": "e5-small",
+  "python": "3.12.13 (main, Aug  7 2026, 02:25:39) [Clang 22.1.3 ]",
+  "revision": "99965c892ea9a6801a87083d3861b0b04c91a4e7",
+  "secondary": "Compare a limited-support rule requiring both rankings to agree on all examples up to eight, with at least three distinct uncontested examples. Report label scarcity, exact overlaps, refusals, coverage, loss at 1,10,50 and resource costs. Same test services are one study. Pin evaluator before ranking.",
+  "sizes": {
+    "curekart": [
+      599,
+      991
+    ],
+    "powerplay11": [
+      471,
+      983
+    ],
+    "sofmattress": [
+      328,
+      397
+    ]
+  },
+  "source": "Arora et al., HINT3 v2, hellohaptik/HINT3, ODbL 1.0 and DbCL 1.0. Private research. Ignore optional author notes. No chat actions.",
+  "tasks": "76fb0a0b87d47ad725f12db0b31388dd35405d98c7805fcc688cf22e81fbb5f5"
+}

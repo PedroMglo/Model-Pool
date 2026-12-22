@@ -1,0 +1,329 @@
+{
+  "source": "6269f95531552cb8c5e88350cfac315e54731c1fdb454aa1824ef2d5e6623615",
+  "evaluator": "e13564b8697d1867087f33b47493f97ce8b62555634b7633629c3ae4775e4e8d",
+  "dev": {
+    "series": 1,
+    "components": {
+      "mad": {
+        "false_alarms": 30,
+        "missed": 0,
+        "delay_hours": 7.416666666666667
+      },
+      "online": {
+        "false_alarms": 0,
+        "missed": 0,
+        "delay_hours": 16.666666666666668
+      },
+      "shift": {
+        "false_alarms": 0,
+        "missed": 1,
+        "delay_hours": 11.75
+      },
+      "spike": {
+        "false_alarms": 0,
+        "missed": 0,
+        "delay_hours": 16.666666666666668
+      },
+      "tukey": {
+        "false_alarms": 54,
+        "missed": 0,
+        "delay_hours": 7.416666666666667
+      }
+    },
+    "scenarios": [
+      {
+        "per_missed": 10,
+        "per_hour": 0,
+        "cost": {
+          "mad": 30.0,
+          "online": 0.0,
+          "shift": 10.0,
+          "spike": 0.0,
+          "tukey": 54.0
+        },
+        "online_minus_tukey": -54.0,
+        "paired_95": null
+      },
+      {
+        "per_missed": 10,
+        "per_hour": 1,
+        "cost": {
+          "mad": 37.416666666666664,
+          "online": 16.666666666666668,
+          "shift": 21.75,
+          "spike": 16.666666666666668,
+          "tukey": 61.416666666666664
+        },
+        "online_minus_tukey": -44.75,
+        "paired_95": null
+      },
+      {
+        "per_missed": 10,
+        "per_hour": 10,
+        "cost": {
+          "mad": 104.16666666666667,
+          "online": 166.66666666666669,
+          "shift": 127.5,
+          "spike": 166.66666666666669,
+          "tukey": 128.16666666666666
+        },
+        "online_minus_tukey": 38.50000000000003,
+        "paired_95": null
+      },
+      {
+        "per_missed": 100,
+        "per_hour": 0,
+        "cost": {
+          "mad": 30.0,
+          "online": 0.0,
+          "shift": 100.0,
+          "spike": 0.0,
+          "tukey": 54.0
+        },
+        "online_minus_tukey": -54.0,
+        "paired_95": null
+      },
+      {
+        "per_missed": 100,
+        "per_hour": 1,
+        "cost": {
+          "mad": 37.416666666666664,
+          "online": 16.666666666666668,
+          "shift": 111.75,
+          "spike": 16.666666666666668,
+          "tukey": 61.416666666666664
+        },
+        "online_minus_tukey": -44.75,
+        "paired_95": null
+      },
+      {
+        "per_missed": 100,
+        "per_hour": 10,
+        "cost": {
+          "mad": 104.16666666666667,
+          "online": 166.66666666666669,
+          "shift": 217.5,
+          "spike": 166.66666666666669,
+          "tukey": 128.16666666666666
+        },
+        "online_minus_tukey": 38.50000000000003,
+        "paired_95": null
+      },
+      {
+        "per_missed": 500,
+        "per_hour": 0,
+        "cost": {
+          "mad": 30.0,
+          "online": 0.0,
+          "shift": 500.0,
+          "spike": 0.0,
+          "tukey": 54.0
+        },
+        "online_minus_tukey": -54.0,
+        "paired_95": null
+      },
+      {
+        "per_missed": 500,
+        "per_hour": 1,
+        "cost": {
+          "mad": 37.416666666666664,
+          "online": 16.666666666666668,
+          "shift": 511.75,
+          "spike": 16.666666666666668,
+          "tukey": 61.416666666666664
+        },
+        "online_minus_tukey": -44.75,
+        "paired_95": null
+      },
+      {
+        "per_missed": 500,
+        "per_hour": 10,
+        "cost": {
+          "mad": 104.16666666666667,
+          "online": 166.66666666666669,
+          "shift": 617.5,
+          "spike": 166.66666666666669,
+          "tukey": 128.16666666666666
+        },
+        "online_minus_tukey": 38.50000000000003,
+        "paired_95": null
+      }
+    ]
+  },
+  "evaluation": {
+    "series": 23,
+    "components": {
+      "mad": {
+        "false_alarms": 3760,
+        "missed": 5,
+        "delay_hours": 704.1666666666666
+      },
+      "online": {
+        "false_alarms": 396,
+        "missed": 15,
+        "delay_hours": 410.1666666666667
+      },
+      "shift": {
+        "false_alarms": 151,
+        "missed": 27,
+        "delay_hours": 315.16666666666663
+      },
+      "spike": {
+        "false_alarms": 351,
+        "missed": 16,
+        "delay_hours": 252.0
+      },
+      "tukey": {
+        "false_alarms": 3295,
+        "missed": 6,
+        "delay_hours": 581.0833333333333
+      }
+    },
+    "scenarios": [
+      {
+        "per_missed": 10,
+        "per_hour": 0,
+        "cost": {
+          "mad": 3810.0,
+          "online": 546.0,
+          "shift": 421.0,
+          "spike": 511.0,
+          "tukey": 3355.0
+        },
+        "online_minus_tukey": -2809.0,
+        "paired_95": [
+          -5660.025,
+          -1145.0
+        ]
+      },
+      {
+        "per_missed": 10,
+        "per_hour": 1,
+        "cost": {
+          "mad": 4514.166666666667,
+          "online": 956.1666666666667,
+          "shift": 736.1666666666667,
+          "spike": 763.0,
+          "tukey": 3936.083333333334
+        },
+        "online_minus_tukey": -2979.9166666666665,
+        "paired_95": [
+          -5857.9312500000015,
+          -1295.2479166666672
+        ]
+      },
+      {
+        "per_missed": 10,
+        "per_hour": 10,
+        "cost": {
+          "mad": 10851.666666666666,
+          "online": 4647.666666666666,
+          "shift": 3572.666666666667,
+          "spike": 3030.9999999999995,
+          "tukey": 9165.833333333334
+        },
+        "online_minus_tukey": -4518.166666666666,
+        "paired_95": [
+          -9831.583333333332,
+          -618.9125000000004
+        ]
+      },
+      {
+        "per_missed": 100,
+        "per_hour": 0,
+        "cost": {
+          "mad": 4260.0,
+          "online": 1896.0,
+          "shift": 2851.0,
+          "spike": 1951.0,
+          "tukey": 3895.0
+        },
+        "online_minus_tukey": -1999.0,
+        "paired_95": [
+          -4836.075,
+          -210.85000000000082
+        ]
+      },
+      {
+        "per_missed": 100,
+        "per_hour": 1,
+        "cost": {
+          "mad": 4964.166666666667,
+          "online": 2306.166666666667,
+          "shift": 3166.166666666667,
+          "spike": 2203.0000000000005,
+          "tukey": 4476.083333333334
+        },
+        "online_minus_tukey": -2169.9166666666665,
+        "paired_95": [
+          -4961.756250000002,
+          -448.52291666666696
+        ]
+      },
+      {
+        "per_missed": 100,
+        "per_hour": 10,
+        "cost": {
+          "mad": 11301.666666666666,
+          "online": 5997.666666666666,
+          "shift": 6002.666666666666,
+          "spike": 4471.0,
+          "tukey": 9705.833333333334
+        },
+        "online_minus_tukey": -3708.1666666666665,
+        "paired_95": [
+          -8840.18333333333,
+          -1.9708333333343266
+        ]
+      },
+      {
+        "per_missed": 500,
+        "per_hour": 0,
+        "cost": {
+          "mad": 6260.0,
+          "online": 7896.0,
+          "shift": 13651.0,
+          "spike": 8351.0,
+          "tukey": 6295.0
+        },
+        "online_minus_tukey": 1601.0,
+        "paired_95": [
+          -1792.45,
+          5218.174999999999
+        ]
+      },
+      {
+        "per_missed": 500,
+        "per_hour": 1,
+        "cost": {
+          "mad": 6964.166666666667,
+          "online": 8306.166666666668,
+          "shift": 13966.166666666668,
+          "spike": 8603.000000000002,
+          "tukey": 6876.083333333333
+        },
+        "online_minus_tukey": 1430.083333333333,
+        "paired_95": [
+          -1821.8062500000003,
+          4843.639583333331
+        ]
+      },
+      {
+        "per_missed": 500,
+        "per_hour": 10,
+        "cost": {
+          "mad": 13301.666666666666,
+          "online": 11997.666666666666,
+          "shift": 16802.666666666668,
+          "spike": 10871.0,
+          "tukey": 12105.833333333332
+        },
+        "online_minus_tukey": -108.16666666666697,
+        "paired_95": [
+          -4883.570833333333,
+          3846.004166666662
+        ]
+      }
+    ]
+  }
+}

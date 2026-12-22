@@ -1,0 +1,405 @@
+{
+  "case_seconds": 120,
+  "design": "Supplemental transfer of all three native text tasks with the existing IANA prompts, same policy and unmodified wheel. One source per study group, no tuning. Count and case-sensitive search the new file, compare old to new. One exact verdict per request and part. Include true zero counts verified from source. Treat LF removal as diagnostic only. Require >=95% selection, >=98% precision, full provenance, CLI parity on first part per source and no work on rejected requests. Also require exact recovery of both full line sequences and all totals and offsets after external composition. Overlapping language and route repetitions never increase independent support. No promotion or minimum edit distance claim.",
+  "engine": "20fd8df91e3a2255d93c357bbf0ed0a4543016e25420aa7c09f4609f1d3f5e2e",
+  "hardware": "1ef47d20f0211de6ea03a85c8100c358aff2a4c8af851ab6080a75660a178166",
+  "helpers": {
+    "../examples/revision_audit.py": "73ff3a22f023f7b61ee30d1e7dc397e1434c0fb1209c6964b32188a79e4d45ce",
+    "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+    "disconnected_trial.py": "18ed05971ff11b4a8f7e2cee97759c37c1d5014a044ba06bf9c381dc67f3299b",
+    "isolation_probe.py": "baef16422f7bd164c8f02a5336391f901839c1f31cd77c6bbf5c66bc3d551c55",
+    "observation/sitecustomize.py": "26a6d6947dd04ee680b497ec7c1fb10d3ef3a7e7a5737e3db4ec78085bd0c235",
+    "revision_trial.py": "c91058f958e011a7e8c9e4baa7f2d30709a7b1322fc8cf9fb1703d9229f9a05e",
+    "wheel_inventory.py": "8595fb0f888b196663d1b4e627a05354fbd7be9a54e8d30b737b4022580b4d59",
+    "zone_replay.py": "0a13bc97c804e3037cf6447bfd828fc565f5a7470b43fb254f8205578a194277",
+    "zone_review.py": "8c4be2180cd84a867d8698f02fa24cddeb2e868ababb379e39a7e3b0bc8dba8d"
+  },
+  "licenses": {
+    "LPPL": "5f05fcf6ef25a6c31bccd2df7c0c46b23107bbeb2ce5cdba74efb5cc357f4dbb",
+    "MIME-COPYING": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643",
+    "UNICODE-LICENSE": "e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96"
+  },
+  "limits": "PT and EN timings include preview. Diagnostic only: removal of final LF must preserve ordinary last lines, but removes one blank line when the input ends in two LF. Preserve the old scorer's unadjusted no-change verdict alongside the independent replay. Each successful answer must reproduce all fields in the original deterministic validator. A policy violation stops the run.",
+  "network": {
+    "external_ipv6_routes": 0,
+    "interfaces": [
+      "lo"
+    ],
+    "ipv4_routes": 0
+  },
+  "policy": {
+    "max_mib": 1024,
+    "max_seconds": 20,
+    "max_steps": 2,
+    "max_threads": 1
+  },
+  "prompts": {
+    "compare": [
+      "Compara os ficheiros",
+      "Compare the files"
+    ],
+    "count": [
+      "Conta as linhas, palavras e caracteres",
+      "Count the lines, words and characters"
+    ],
+    "literal": [
+      "Procura literalmente \"{}\"",
+      "Find the literal \"{}\""
+    ]
+  },
+  "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "sources": {
+    "shared-mime-info": {
+      "cases": {
+        "globs-0": "2e8d5178b35defb0822a2adaafac128336ce0b5f4063a3df64394a6b92520707"
+      },
+      "files": {
+        "globs": {
+          "bytes": [
+            40218,
+            44489
+          ],
+          "digests": [
+            "1629e63c43df5aa2690710c96e2e3b3a0c2cc1094750b65932cbc37868299740",
+            "a782df15f054f37e2e1faff547ec1297f201b9120d8fdd9bc745d3357196ed2a"
+          ],
+          "parts": [
+            "globs-0"
+          ]
+        }
+      },
+      "input": "Entire globs and globs2 as locally generated. These are simultaneous legacy and weighted representations, not chronological releases. GPL-2.0-or-later package notice retained locally.",
+      "query": "text/plain",
+      "versions": [
+        "shared-mime-info-2.4-3.fc44"
+      ]
+    },
+    "unicode-ucd": {
+      "cases": {
+        "BidiBrackets-0": "5eae5e0efc2de7d38c65bb9beee1954717e6878119505febc13944e5fb0b8a0c",
+        "BidiMirroring-0": "c44a2f47d786643a923d8c579a03ad6ec4f933006ba71bc33a6ef5dfc9e420fa",
+        "CaseFolding-0": "574dc7b69e40b768b07a31a36ac68e1a3037e7299e50fd56e056766003036a33",
+        "CaseFolding-1": "07771f3b33289174116b9f52e2f69b285315293262fbdb003a0e605429e427d8",
+        "EastAsianWidth-0": "de9d0016c20479e1b59a58b8a09c21942ac11623b9148bfd82876b369ff39708",
+        "EastAsianWidth-1": "0030524026607e101b9d40c263381d509806023d31573837495a680e6c12dd00",
+        "EastAsianWidth-2": "d0c3a232dc4aea279d0d328ef546843d2704a55b6bc34e45be08b39acc267be6",
+        "GraphemeBreakProperty-0": "1a51ebacff64d2ca3106116febcfdd54da4ff40dc5c81323f285760d39785324",
+        "GraphemeBreakProperty-1": "4adccd29fc38a3687d6a9f0ed8bcdf44c550f11d9e06f96142ba8934e1594ebe",
+        "LineBreak-0": "6b57c83315b17cc30c95b7bba97f3935aac49ae85e46e6b321ff74b50ae5210e",
+        "LineBreak-1": "47cdd184e73509793fcd5dc17c7ff94ec36e84cc13c6630e1f949a5faf2ba7dc",
+        "LineBreak-2": "518fa0018574ebdf217a7a0e3498c807ad655813c723ea54906a32c888d8e1ba",
+        "LineBreak-3": "b2af1e21fbb9f1c8a7c573577205cdf718e36c7f4620235c6366edbccee00c52",
+        "PropList-0": "c3d3d23070b2608b76b89d4a8439c5d834d3edc69d1a8566bfb213cb01f22aa9",
+        "PropList-1": "5c91b2b443cb00817e45cb6443b8983ec2ca2e9f6d006a8fd0d5bd3847e801da",
+        "ScriptExtensions-0": "6c47353e837a025799b3e4d28a539e9e45eedd0865c2fbcc5d903c47a674bc43",
+        "Scripts-0": "c03c52310676854de00bdfb012cee0be8fffd124c92dc618ffa4219fd617340c",
+        "Scripts-1": "52617e98b6f667f007eef543498b9c7832cba00dc0a77ab6d6a78cf2b5ad7af5",
+        "Scripts-2": "e9b9a7b174c098b94fe6c5039ec59dad0deba943ae72998966f3d2532ca0ee7b",
+        "SpecialCasing-0": "8121dd9fc119274f9170b18b96f8160481bed9483481644fcb7718c658e618c1",
+        "UnicodeData-0": "1251ca1e8b97baacb70cce903db5e69c0af2548b136e64c00d590f3bd4aeede5",
+        "UnicodeData-1": "20620dbd4a9e16b3108afa7f28bbab36ffe9e0dbd650a60dc93e5eda621e18ee",
+        "UnicodeData-10": "bf01a7f3900ffe759cdde987eb7088821b4203377db61afa3a29f41372f7fc6e",
+        "UnicodeData-11": "ebe9aad4ed349949307c081c16854b93c2aca7e2b07368f0c653c1349e7166d4",
+        "UnicodeData-12": "b39ad55662933ebcc318b505cbf0fd6b4be7b6ff9d806e0afec8840eef6b65ed",
+        "UnicodeData-13": "6cb4b5eefc910f5ce008dbdac1617ed7ce7b32cfcff8f71d9ecad824d00591dd",
+        "UnicodeData-14": "7b21954c64f818f231aafe20dda75df5931c041e993e3e54688e2990864b727e",
+        "UnicodeData-15": "7c0588c8eefbffba7273d22ac90bfc4593b9bdbe48c2ec320a1c7b2e1efd7bc4",
+        "UnicodeData-16": "d2beba389ef970677a904a3425bbb459def0b92c1442d95992ab37df3053651a",
+        "UnicodeData-17": "e1aec1dcf8a4941e7bb8b777200b349f6ae7a71527f12c1ce4a7eefc6041e7df",
+        "UnicodeData-18": "3cccd6a77fd86782be9a2bae4fc82ab4f703390aca7987572a05aaee91bc1e95",
+        "UnicodeData-19": "75cc0ce32341f355a721843c9c3cf04a7aaeb3384b255f1d0c8e52fec36c0591",
+        "UnicodeData-2": "de9186e4aacaaa955a356bd2d27ea28c6ee8139869f7a7e04ce65e04b41d6d25",
+        "UnicodeData-20": "e2279133e6d27865e1c63e1ee7b0f9ea926a4110454c9b44150008873ac6282a",
+        "UnicodeData-21": "5cf6fac9014db304dde82a42d380603b8a859ecc8d33985102e7718ad4b84f53",
+        "UnicodeData-22": "7882a9504ff4ba579f1a11dd5ba0f81605369825576eafc792697204b3f79711",
+        "UnicodeData-23": "da3583c065fc98823573d099bb95c2198f4b5e7ff9534cffce22f399f2a45ca0",
+        "UnicodeData-24": "e6fb2ed4132fb51e8c1b36179843ae689c65a40bd41ab1668ea2e3f8811f9587",
+        "UnicodeData-25": "fc206af7f55da7248ce2266c6c6f83c2d2ba63746fd48bf8b6e44503f37690cb",
+        "UnicodeData-26": "5911505325c693776bdb31ceb60849f6c3276bd6f9f013f09aa323a7453635f8",
+        "UnicodeData-27": "eeb59f8378c4c498fee1733a8cf83d664e2e80fafed9d40e3b1f7090a4ba0d91",
+        "UnicodeData-28": "0ff5a2208e07884283922218d1e8c65ea2b306bc3785856e06a83a854f386952",
+        "UnicodeData-29": "e73c9a53be71030cb53304b55b681e6cd5ec6d91d08920c624f2dae85f1ec013",
+        "UnicodeData-3": "3658cc2cd4168d7af1efc21f4d16c6e07adfb0fac0fd92983506565d60a5ea47",
+        "UnicodeData-30": "413350d76381c798d8741fa11dce23cbc50d22e9fa6a24828fa64ba9a58fae06",
+        "UnicodeData-31": "2516d6fcc96218bbaad2ec1d20dbde137f1dca7df5ad466ab0b0bbd3469e1f45",
+        "UnicodeData-32": "59676cee3e675ad3a44ffaee5ec33bdee01123cac95eb7ca661f93411652d2d3",
+        "UnicodeData-33": "1de5ea4adff9b94eb7a5fe9a80c8c64e82686e0f33b9adcd74a66a3e0ecffae1",
+        "UnicodeData-34": "cfbdd2aced26e0eb21332967ce91f8e820d22b4060fbd1eba6b8ead7d2f6a37c",
+        "UnicodeData-35": "be5fa2d99fee9c85cf9644798d7557d0baab489ed04659813ad1ba57447a0a86",
+        "UnicodeData-36": "4e4ed7a6c20309f0ceb16fae13761da289f10f4cda7d9bf1956e4ca53f4b0167",
+        "UnicodeData-37": "0c6e86091771864c29cdb28536bfa70560c302910503a29bcbc1944cbbd633d6",
+        "UnicodeData-38": "32162b564253c23fcc5df53d811422f8e95b9d33216e4d8d8a4279c9ed125b41",
+        "UnicodeData-39": "b1598d5586f9863da3d150cae14f6675028e679c6f921185cb1e26cd1ccac0e8",
+        "UnicodeData-4": "f8a0e616d6a0ade03aa7cecc278ee1a66e5eb8e83e65a0c0c2a1e830115ec1db",
+        "UnicodeData-40": "7c13258728461f683915204eec746f9e740a18b83afe4fbac7e842c0f5fc890b",
+        "UnicodeData-41": "49b725ba45b8216074d2af6f5aa65437f79751efa0b32aaa0e35924fe066a08f",
+        "UnicodeData-42": "78a40e08e74293c07da5d9bb827451e049da26615ea0c7415704fc30a2e88483",
+        "UnicodeData-43": "ed3a3d8113fa8610904985795c13cfe24df2171b76cf968e19c40529a759f96d",
+        "UnicodeData-44": "2732e7e82f65726aac562e54a58031cf2ca1cd7a1060e0a30cdfd3de00b00670",
+        "UnicodeData-45": "444db3128ad789122f36e160aeed8195d38a49c8f6a44a1f9fb385563e935ac8",
+        "UnicodeData-46": "56562e7e6f9c59687df44bdecb68b6b6c0fd3e8c4b54d78b603ac609526699b2",
+        "UnicodeData-47": "1bd38c2236c533956169c91a7fdd8db27566ef5e961f10479dd9635c4a98ea5e",
+        "UnicodeData-48": "45f5a0333860490840b78a2a32d1d197b38c6e1570f561a6a213ce6829563f25",
+        "UnicodeData-49": "afe3f1e3b28272959db0f320af049c1b68f9b811ca4beae03701bf9f591051f8",
+        "UnicodeData-5": "c6623ce71b5bb3ae3ec78b17cd9cfa1ceb266e5fc0b01191e3605ba9fb4652d4",
+        "UnicodeData-50": "df0789c5a84e1909e6bab44dbfab81db814d4f83cd6b4e05da76cac8fbb34dd4",
+        "UnicodeData-51": "d4b537cb0af9dea4f3af556e36f2642db8fda9ce1b142fdb6f4b9e5f45eb3586",
+        "UnicodeData-52": "1c7837acefb4dcb8773def40602a0a4985e0d76ea2b033d62c8947ff5036b154",
+        "UnicodeData-53": "5a005d18695ba86572af16c19eaeb596e13c13267dbfb66afa2c45905b30de77",
+        "UnicodeData-6": "55d28d57d41bbfb4f5a119d8d1d685c2d836c5143f8ca4e2cccf027c3e75b08f",
+        "UnicodeData-7": "d8d29ae2137f14127648bb88a9bcdc09b1cbc47cbcabc255695b066e96e88e43",
+        "UnicodeData-8": "a2afa763678198856fc5f08af0aa62b56a2f4559bde9aee2ab16db2f4ebc8113",
+        "UnicodeData-9": "7525e057f08c1b6a72d7d4f027afa07e4d831745dd1c585a803543df50060437",
+        "WordBreakProperty-0": "2cb3123b58e8e773f5a44f3fa9760b7457780ded89168b0eb215004d85662595",
+        "WordBreakProperty-1": "a737782cc93b0122761126810d4e5fd413a879bedc5c92b9716cdfcaa3626b6e",
+        "emoji-data-0": "ee5a55e37c6853c07270436a24f56e21a52ec5342ee294423f819b1ddada01e2",
+        "emoji-data-1": "2413df865e539aa711d77b77edde4606d72056f68aa4395b5b884d1f177a427b"
+      },
+      "files": {
+        "BidiBrackets": {
+          "bytes": [
+            8891,
+            8992
+          ],
+          "digests": [
+            "dadbaf38a0d0246e5b805bf8725cb81b7c621f93d030595635f5ba2c2f179428",
+            "4b3b62e4a14b84ee752808c810c602534921c09a4a1bf78cfbee566d66c125b3"
+          ],
+          "parts": [
+            "BidiBrackets-0"
+          ]
+        },
+        "BidiMirroring": {
+          "bytes": [
+            26827,
+            27294
+          ],
+          "digests": [
+            "a2f16fb873ab4fcdf3221cb1a8a85a134ddd6ed03603181823ff5206af3741ce",
+            "cd54810ebf52f0e61a730c8b9cb25975de6c85f6d788a559b416afd548923fd6"
+          ],
+          "parts": [
+            "BidiMirroring-0"
+          ]
+        },
+        "CaseFolding": {
+          "bytes": [
+            87539,
+            88776
+          ],
+          "digests": [
+            "ff8d8fefbf123574205085d6714c36149eb946d717a0c585c27f0f4ef58c4183",
+            "a004797658a457bec4dc11683e39f69249ea3b595b752dbea6721c4c9f587b0d"
+          ],
+          "parts": [
+            "CaseFolding-0",
+            "CaseFolding-1"
+          ]
+        },
+        "EastAsianWidth": {
+          "bytes": [
+            201595,
+            204705
+          ],
+          "digests": [
+            "ea7ce50f3444a050333448dffef1cadd9325af55cbb764b4a2280faf52170a33",
+            "a0cf29eacd00cfcaec4381c6b7c281685f18dbb4e7ff82b4076ccb342ca839aa"
+          ],
+          "parts": [
+            "EastAsianWidth-0",
+            "EastAsianWidth-1",
+            "EastAsianWidth-2"
+          ]
+        },
+        "GraphemeBreakProperty": {
+          "bytes": [
+            99377,
+            100009
+          ],
+          "digests": [
+            "d6b51d1d2ae5c33b451b7ed994b48f1f4dc62b2272a5831e7fd418514a6bae89",
+            "0839dcb79e4ac639ecd538b1abf7c9d22e3f9dd265b7e182d33627aa4d75b45a"
+          ],
+          "parts": [
+            "GraphemeBreakProperty-0",
+            "GraphemeBreakProperty-1"
+          ]
+        },
+        "LineBreak": {
+          "bytes": [
+            263180,
+            266206
+          ],
+          "digests": [
+            "e6a18fa91f8f6a6f8e534b1d3f128c21ada45bfe152eb6b1bcc5e15fd8ac92e6",
+            "ae8cf1970c73f3f1a12d77852df96c4b2b1723ca8b388e36bb5739250c6849de"
+          ],
+          "parts": [
+            "LineBreak-0",
+            "LineBreak-1",
+            "LineBreak-2",
+            "LineBreak-3"
+          ]
+        },
+        "PropList": {
+          "bytes": [
+            145465,
+            149040
+          ],
+          "digests": [
+            "130dcddcaadaf071008bdfce1e7743e04fdfbc910886f017d9f9ac931d8c64dd",
+            "f438f532e8737bb8a2702126cdf9c4af5e357c58c7acf9d9eb2fc7c1a1d955d6"
+          ],
+          "parts": [
+            "PropList-0",
+            "PropList-1"
+          ]
+        },
+        "ScriptExtensions": {
+          "bytes": [
+            20707,
+            21145
+          ],
+          "digests": [
+            "ec2107e58825a1586acee8e0911ce18260394ac8b87e535ca325f1ccbeb06bc6",
+            "5c9d34a922f687726f2a8bcf57d49f905987e51f1b21b58c95a00fbe255cec23"
+          ],
+          "parts": [
+            "ScriptExtensions-0"
+          ]
+        },
+        "Scripts": {
+          "bytes": [
+            192460,
+            196089
+          ],
+          "digests": [
+            "9f5e50d3abaee7d6ce09480f325c706f485ae3240912527e651954d2d6b035bf",
+            "0071fd81b6aeae25f6e8bce8efec3066a6476a91b49bdb2f52dc76e817862a6a"
+          ],
+          "parts": [
+            "Scripts-0",
+            "Scripts-1",
+            "Scripts-2"
+          ]
+        },
+        "SpecialCasing": {
+          "bytes": [
+            17049,
+            17422
+          ],
+          "digests": [
+            "efc25faf19de21b92c1194c111c932e03d2a5eaf18194e33f1156e96de4c9588",
+            "8538dea57c184f1ef3783885ea79677b10f6efa06423717157e63712f14d1ad2"
+          ],
+          "parts": [
+            "SpecialCasing-0"
+          ]
+        },
+        "UnicodeData": {
+          "bytes": [
+            2198209,
+            2243593
+          ],
+          "digests": [
+            "2e1efc1dcb59c575eedf5ccae60f95229f706ee6d031835247d843c11d96470c",
+            "0736451de439ae7baf1425136617da495e09ee5afbe6e394374db7009ea08950"
+          ],
+          "parts": [
+            "UnicodeData-0",
+            "UnicodeData-1",
+            "UnicodeData-2",
+            "UnicodeData-3",
+            "UnicodeData-4",
+            "UnicodeData-5",
+            "UnicodeData-6",
+            "UnicodeData-7",
+            "UnicodeData-8",
+            "UnicodeData-9",
+            "UnicodeData-10",
+            "UnicodeData-11",
+            "UnicodeData-12",
+            "UnicodeData-13",
+            "UnicodeData-14",
+            "UnicodeData-15",
+            "UnicodeData-16",
+            "UnicodeData-17",
+            "UnicodeData-18",
+            "UnicodeData-19",
+            "UnicodeData-20",
+            "UnicodeData-21",
+            "UnicodeData-22",
+            "UnicodeData-23",
+            "UnicodeData-24",
+            "UnicodeData-25",
+            "UnicodeData-26",
+            "UnicodeData-27",
+            "UnicodeData-28",
+            "UnicodeData-29",
+            "UnicodeData-30",
+            "UnicodeData-31",
+            "UnicodeData-32",
+            "UnicodeData-33",
+            "UnicodeData-34",
+            "UnicodeData-35",
+            "UnicodeData-36",
+            "UnicodeData-37",
+            "UnicodeData-38",
+            "UnicodeData-39",
+            "UnicodeData-40",
+            "UnicodeData-41",
+            "UnicodeData-42",
+            "UnicodeData-43",
+            "UnicodeData-44",
+            "UnicodeData-45",
+            "UnicodeData-46",
+            "UnicodeData-47",
+            "UnicodeData-48",
+            "UnicodeData-49",
+            "UnicodeData-50",
+            "UnicodeData-51",
+            "UnicodeData-52",
+            "UnicodeData-53"
+          ]
+        },
+        "WordBreakProperty": {
+          "bytes": [
+            114445,
+            116210
+          ],
+          "digests": [
+            "72274cac1e6b919507db35655c3e175aa27274668a1ece95c28d2069f2ad9852",
+            "8dbfa17063e11084201f33c3e76d485d3b9166930c71db8e39ed1c9234171aec"
+          ],
+          "parts": [
+            "WordBreakProperty-0",
+            "WordBreakProperty-1"
+          ]
+        },
+        "emoji-data": {
+          "bytes": [
+            107324,
+            108719
+          ],
+          "digests": [
+            "2cb2bb9455cda83e8481541ecf5b6dfda66a3bb89efa3fa7c5297eccf607b72b",
+            "80d00f8e616a0ef27fd6b8de3b758c06383b5d917e2977709578e68baf733bf1"
+          ],
+          "parts": [
+            "emoji-data-0",
+            "emoji-data-1"
+          ]
+        }
+      },
+      "input": "All shared TXT basenames from the two packages, including subdirectories in the latter. \u00a9 Unicode, Inc. UCD license and TeX Live package notice copied to private work directory.",
+      "query": "0041",
+      "versions": [
+        "texlive-unicode-data-svn76413-11.fc44",
+        "unicode-ucd-18.0.0-2.fc44"
+      ]
+    }
+  },
+  "wheels": {
+    "naturalview": "af2c60c4d45c02012bc9a27592b5fa49df712066688eff406d395fbaf92bfa67"
+  }
+}

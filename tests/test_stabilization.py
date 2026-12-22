@@ -71,6 +71,16 @@ class Live(unittest.TestCase):
                 )
                 self.assertEqual(page["method"], "pdfium_text" if name == "native.pdf" else "tesseract")
                 self.assertIn("123.45", page["text"])
+                if name == "native.pdf":
+                    spatial = run(
+                        "read_page", page_order="rows", file_type="pdf",
+                        file_b64=base64.b64encode((path / name).read_bytes()).decode(),
+                    )
+                    self.assertEqual(spatial["method"], "pdfium_rows")
+                    self.assertEqual(
+                        [spatial["text"][r["start"]:r["end"]] for r in spatial["rows"]],
+                        ["MODEL POOL TEST", "Total: 123.45 EUR"],
+                    )
             wav = subprocess.check_output(
                 [
                     "espeak-ng",

@@ -13,18 +13,32 @@ from .contracts import PoolError
 MIB = 1024**2
 
 
+class WorkerBudget(PoolError):
+    """A running worker breached a limit. Never retry as provider admission."""
+
+    def __init__(self, cause, budget, peak):
+        super().__init__(
+            "resource_budget", "Worker memory limit or RAM reserve breached"
+        )
+        self.details = {"cause": cause, "budget_mib": budget, "peak_tree_rss_kib": peak}
+
+
 def available_mib():
     available = psutil.virtual_memory().available
     root = Path("/sys/fs/cgroup")
     try:
         group = next(
-            line[3:] for line in Path("/proc/self/cgroup").read_text().splitlines() if line.startswith("0::")
+            line[3:]
+            for line in Path("/proc/self/cgroup").read_text().splitlines()
+            if line.startswith("0::")
         )
         path = (root / group.lstrip("/")).resolve()
         while path == root or root in path.parents:
             limit = path / "memory.max"
             if limit.exists() and (value := limit.read_text().strip()) != "max":
-                available = min(available, int(value) - int((path / "memory.current").read_text()))
+                available = min(
+                    available, int(value) - int((path / "memory.current").read_text())
+                )
             path = path.parent
     except (OSError, StopIteration, ValueError):
         pass
@@ -34,7 +48,11 @@ def available_mib():
 def gpu():
     try:
         row = subprocess.check_output(
-            ["nvidia-smi", "--query-gpu=memory.total,memory.free", "--format=csv,noheader,nounits"],
+            [
+                "nvidia-smi",
+                "--query-gpu=memory.total,memory.free",
+                "--format=csv,noheader,nounits",
+            ],
             text=True,
             timeout=2,
             stderr=subprocess.DEVNULL,
@@ -60,20 +78,36 @@ def tree_kib(pid):
     return rss // 1024
 
 
-def supervise(proc, data, timeout, budget, reserve):
+def supervise(
+    proc, data, timeout, budget, reserve, *, cancelled=None, check_access=None
+):
     peak = 0
     exceeded = False
+    access_lost = False
     done = threading.Event()
 
     def terminate():
+        if done.is_set():
+            return
         try:
             os.killpg(proc.pid, signal.SIGKILL)
         except ProcessLookupError:
             pass
 
     def monitor():
-        nonlocal peak, exceeded
+        nonlocal peak, exceeded, access_lost
         while not done.wait(0.08):
+            if cancelled and cancelled.is_set():
+                terminate()
+                break
+            if check_access is not None:
+                try:
+                    check_access()
+                except Exception:  # noqa: BLE001
+                    # A failed check must stop the worker, not just the monitor.
+                    access_lost = True
+                    terminate()
+                    break
             peak = max(peak, tree_kib(proc.pid))
             if peak > budget * 1024 or available_mib() < reserve:
                 exceeded = True
@@ -95,6 +129,10 @@ def supervise(proc, data, timeout, budget, reserve):
     finally:
         done.set()
         thread.join()
+    if access_lost:
+        raise PoolError("invalid_reference", "Grant no longer valid")
+    if cancelled and cancelled.is_set():
+        raise PoolError("cancelled", "Request cancelled")
     if exceeded:
-        raise PoolError("resource_budget", "Worker tree exceeded budget or RAM reserve")
+        raise WorkerBudget("tree" if peak > budget * 1024 else "reserve", budget, peak)
     return stdout, stderr, peak

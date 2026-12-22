@@ -1,0 +1,4367 @@
+{
+  "receipt": {
+    "adapter": "fe9bcd7dd885b865aa2dae825c74b325e435404086322cd06f1511bf450e521c",
+    "case_seconds": 3600,
+    "engine": "c061efe820725d48d52c20aa2b339f0f38807ceae80f981cad45b4a4992c1d80",
+    "fusion": "Evaluator minimum of negative isolation score / 0.1 and negative temporal score / 6. Robust reference maximum absolute MAD deviation. Alert above 0 for detectors and fusion or 3 for reference.",
+    "helpers": {
+      "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+      "m4_weekly.py": "7113847163b4a81f3375dc7a84e59fd88e416abbf64ca0721be888e72fda5dfc",
+      "olm_review.py": "98690e3d0dcd8bcf43acbe21e33c7c2f72818ac4308ee40ba89f040860118780",
+      "tsb_channel_review.py": "4db127233da5abff5d873cceb0049c7feff077accfdce491c4823193ef37f243",
+      "tsb_channels.py": "dc0e66d838993e68417f29e203743625fa4da0465e4accda75b8e3ff79785256",
+      "tsb_inventory.py": "9a8b9355008a68dc56a597d2d08381ae051810f36ad8a0a9ba7f5ff4f21ba8b2",
+      "tsb_review.py": "67fc055267827766a0dd8063ffeb131c747cbc8dd81ed57a2f06cb90270deb0d",
+      "tsb_score.py": "09f3b67b59b054cb4dd75fd7f36f91a3e49dd344cec2ad492f7a8bec92d92676",
+      "tsb_signals.py": "6adff6d2c2213bd912e6114118377cb2b57859cf68a263bb32ff7a61b92ad1ab",
+      "tsb_sources.py": "a8a892bae5bfe45bfc5bbc07425d6b0500990e81941955194e995e24f8212ac9",
+      "tsb_transfer.py": "ac61f63b637d6e2aeec7552f86dc1e425c726da281f8879e051f57ca4f052457"
+    },
+    "inputs": "Any channel exceeding 1e9 in absolute value within a window is divided by a power of two until in range. Same input for all methods. No labels or tuning.",
+    "interfaces": "Batch at most 16 windows and 32768 scalars per MCP request, one step per window. Preview and analyze all batches. PT, EN and CLI on first batch per series. Costs and latency per batch, no charge allocated to individual windows. No partial batches under 32 rows.",
+    "inventory": "2ab8c1b5c3b3014cf0311b90ab3412d2eb8be01d002ecbddcaa12e96484b69ad",
+    "metric": {
+      "mad_threshold": 3.0,
+      "thresholds": 250,
+      "version": "opt",
+      "window": 100
+    },
+    "metric_sha256": "1fcddedf5ada1d5221f39ee568c7fddb9e7181bd7e1c19636c2cbecf40c97707",
+    "policy": {
+      "max_mib": 1024,
+      "max_seconds": 60,
+      "max_steps": 16,
+      "max_threads": 1
+    },
+    "prompts": [
+      "Deteta anomalias",
+      "Detect anomalies"
+    ],
+    "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+    "scope": "SVDB U and M. Official splits. Blocks of 1024 consecutive rows. Signals may be related. Retrospective event detection only."
+  },
+  "sealed": "14e050bb075412f2c55764c7eba828fbf866eff6917b1217939feb7f2dcaff25",
+  "series": {
+    "TSB-AD-M/084_SVDB_id_1_Medical_tr_12973_1st_13073.csv": {
+      "source": "SVDB",
+      "split": "evaluation",
+      "kind": "M",
+      "n": 230400,
+      "channels": 2,
+      "missing": 0,
+      "scaled_channels": 0,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.02341233827925503,
+          "events": 23,
+          "detected": 23,
+          "alerts": 5090,
+          "matched": 92,
+          "event_precision": 0.01807465618860511,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.04644841145686123,
+          "events": 23,
+          "detected": 23,
+          "alerts": 5152,
+          "matched": 118,
+          "event_precision": 0.022903726708074536,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.024181395149061116,
+          "events": 23,
+          "detected": 23,
+          "alerts": 4419,
+          "matched": 95,
+          "event_precision": 0.02149807648789319,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.035742859566369044,
+          "events": 23,
+          "detected": 23,
+          "alerts": 3142,
+          "matched": 73,
+          "event_precision": 0.023233609166136218,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 54.57627948507434,
+        "temporal": 42.30900901200948,
+        "robust": 0.05802347796270624,
+        "agreement": 96.93389714008663
+      },
+      "windows": 225,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "elapsed": 124.93072945898166,
+      "peak_kib": 137096,
+      "latency": {
+        "retrospective": {
+          "first": 3.6303643850260414,
+          "p50": 3.741537456982769,
+          "p95": 4.696147087030113
+        },
+        "temporal": {
+          "first": 3.1233998099924065,
+          "p50": 2.9795339590054937,
+          "p95": 3.30175101099303
+        }
+      },
+      "batches": 15
+    },
+    "TSB-AD-M/085_SVDB_id_2_Medical_tr_50000_1st_54982.csv": {
+      "source": "SVDB",
+      "split": "evaluation",
+      "kind": "M",
+      "n": 230400,
+      "channels": 2,
+      "missing": 0,
+      "scaled_channels": 0,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.048294042821704825,
+          "events": 57,
+          "detected": 57,
+          "alerts": 5168,
+          "matched": 137,
+          "event_precision": 0.026509287925696595,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.09173644640757482,
+          "events": 57,
+          "detected": 57,
+          "alerts": 3468,
+          "matched": 245,
+          "event_precision": 0.07064590542099193,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.04716128714534995,
+          "events": 57,
+          "detected": 57,
+          "alerts": 3397,
+          "matched": 119,
+          "event_precision": 0.035030909626140715,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.07410364952028334,
+          "events": 57,
+          "detected": 57,
+          "alerts": 2568,
+          "matched": 176,
+          "event_precision": 0.06853582554517133,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 52.28553342295345,
+        "temporal": 39.50137216190342,
+        "robust": 0.057746033067815006,
+        "agreement": 91.83494469284778
+      },
+      "windows": 225,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "elapsed": 116.13049334299285,
+      "peak_kib": 137068,
+      "latency": {
+        "retrospective": {
+          "first": 3.9479457960114814,
+          "p50": 3.45967206597561,
+          "p95": 4.600000210979488
+        },
+        "temporal": {
+          "first": 2.7684355849632993,
+          "p50": 2.7943146459874697,
+          "p95": 3.104251059994567
+        }
+      },
+      "batches": 15
+    },
+    "TSB-AD-M/086_SVDB_id_3_Medical_tr_533_1st_633.csv": {
+      "source": "SVDB",
+      "split": "evaluation",
+      "kind": "M",
+      "n": 230400,
+      "channels": 2,
+      "missing": 0,
+      "scaled_channels": 0,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.10528678165936638,
+          "events": 117,
+          "detected": 117,
+          "alerts": 4092,
+          "matched": 319,
+          "event_precision": 0.07795698924731183,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.23725484967327612,
+          "events": 117,
+          "detected": 107,
+          "alerts": 3834,
+          "matched": 417,
+          "event_precision": 0.10876369327073553,
+          "event_coverage": 0.9145299145299145
+        },
+        "robust": {
+          "vus_pr": 0.10650972307284526,
+          "events": 117,
+          "detected": 117,
+          "alerts": 4146,
+          "matched": 357,
+          "event_precision": 0.08610709117221418,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.18727451898594066,
+          "events": 117,
+          "detected": 106,
+          "alerts": 2658,
+          "matched": 328,
+          "event_precision": 0.12340105342362678,
+          "event_coverage": 0.905982905982906
+        }
+      },
+      "seconds": {
+        "retrospective": 52.3373164619552,
+        "temporal": 40.266897991881706,
+        "robust": 0.0542166149825789,
+        "agreement": 92.65083316987148
+      },
+      "windows": 225,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "elapsed": 117.03110590903088,
+      "peak_kib": 137272,
+      "latency": {
+        "retrospective": {
+          "first": 3.251465707027819,
+          "p50": 3.3761810649884865,
+          "p95": 4.48849388002418
+        },
+        "temporal": {
+          "first": 2.7746038869954646,
+          "p50": 2.7746038869954646,
+          "p95": 3.312866802967619
+        }
+      },
+      "batches": 15
+    },
+    "TSB-AD-M/087_SVDB_id_4_Medical_tr_5421_1st_5521.csv": {
+      "source": "SVDB",
+      "split": "evaluation",
+      "kind": "M",
+      "n": 230400,
+      "channels": 2,
+      "missing": 0,
+      "scaled_channels": 0,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.10291198695276273,
+          "events": 83,
+          "detected": 83,
+          "alerts": 4459,
+          "matched": 229,
+          "event_precision": 0.05135680645884728,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.09348392841103065,
+          "events": 83,
+          "detected": 83,
+          "alerts": 31886,
+          "matched": 1033,
+          "event_precision": 0.0323966631123377,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.11239825885863995,
+          "events": 83,
+          "detected": 83,
+          "alerts": 3995,
+          "matched": 231,
+          "event_precision": 0.05782227784730914,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.11964714202433362,
+          "events": 83,
+          "detected": 83,
+          "alerts": 5912,
+          "matched": 286,
+          "event_precision": 0.048376184032476316,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 54.09859354206128,
+        "temporal": 43.72887962392997,
+        "robust": 0.055490773054771125,
+        "agreement": 97.88405552506447
+      },
+      "windows": 225,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "elapsed": 122.65294988499954,
+      "peak_kib": 136920,
+      "latency": {
+        "retrospective": {
+          "first": 3.5648849990102462,
+          "p50": 3.8609300979878753,
+          "p95": 4.216593089979142
+        },
+        "temporal": {
+          "first": 2.9643947599688545,
+          "p50": 3.078894053993281,
+          "p95": 3.5776548989815637
+        }
+      },
+      "batches": 15
+    },
+    "TSB-AD-M/088_SVDB_id_5_Medical_tr_500_1st_168.csv": {
+      "source": "SVDB",
+      "split": "evaluation",
+      "kind": "M",
+      "n": 230400,
+      "channels": 2,
+      "missing": 0,
+      "scaled_channels": 0,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.14188230717781963,
+          "events": 191,
+          "detected": 191,
+          "alerts": 10376,
+          "matched": 1243,
+          "event_precision": 0.11979568234387047,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.15352145118738939,
+          "events": 191,
+          "detected": 79,
+          "alerts": 925,
+          "matched": 133,
+          "event_precision": 0.1437837837837838,
+          "event_coverage": 0.41361256544502617
+        },
+        "robust": {
+          "vus_pr": 0.1386900369366202,
+          "events": 191,
+          "detected": 191,
+          "alerts": 3919,
+          "matched": 352,
+          "event_precision": 0.08981883133452412,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.1557870895040301,
+          "events": 191,
+          "detected": 75,
+          "alerts": 876,
+          "matched": 120,
+          "event_precision": 0.136986301369863,
+          "event_coverage": 0.39267015706806285
+        }
+      },
+      "seconds": {
+        "retrospective": 58.636610000103246,
+        "temporal": 49.86476698407205,
+        "robust": 0.06426852504955605,
+        "agreement": 108.56517950916896
+      },
+      "windows": 225,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "elapsed": 136.4325160329463,
+      "peak_kib": 137656,
+      "latency": {
+        "retrospective": {
+          "first": 4.121745123004075,
+          "p50": 4.064129796985071,
+          "p95": 4.682330042007379
+        },
+        "temporal": {
+          "first": 3.0205932750250213,
+          "p50": 3.368217638984788,
+          "p95": 4.519024793000426
+        }
+      },
+      "batches": 15
+    },
+    "TSB-AD-M/089_SVDB_id_6_Medical_tr_50000_1st_83083.csv": {
+      "source": "SVDB",
+      "split": "evaluation",
+      "kind": "M",
+      "n": 230400,
+      "channels": 2,
+      "missing": 0,
+      "scaled_channels": 0,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.016260232778091174,
+          "events": 8,
+          "detected": 8,
+          "alerts": 4913,
+          "matched": 95,
+          "event_precision": 0.019336454304905354,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.02042418999394345,
+          "events": 8,
+          "detected": 8,
+          "alerts": 4695,
+          "matched": 95,
+          "event_precision": 0.02023429179978701,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.016509844121941668,
+          "events": 8,
+          "detected": 8,
+          "alerts": 5477,
+          "matched": 98,
+          "event_precision": 0.01789300712068651,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.01971177417962525,
+          "events": 8,
+          "detected": 8,
+          "alerts": 3250,
+          "matched": 81,
+          "event_precision": 0.024923076923076923,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 55.395655303960666,
+        "temporal": 44.6269224549178,
+        "robust": 0.06088850705418736,
+        "agreement": 100.06726674985839
+      },
+      "windows": 225,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "elapsed": 127.40963981102686,
+      "peak_kib": 137516,
+      "latency": {
+        "retrospective": {
+          "first": 3.9622365449904464,
+          "p50": 3.5688837399939075,
+          "p95": 4.7228755399701186
+        },
+        "temporal": {
+          "first": 3.8668620039825328,
+          "p50": 3.075528757995926,
+          "p95": 3.8668620039825328
+        }
+      },
+      "batches": 15
+    },
+    "TSB-AD-M/090_SVDB_id_7_Medical_tr_12157_1st_12257.csv": {
+      "source": "SVDB",
+      "split": "dev",
+      "kind": "M",
+      "n": 50000,
+      "channels": 2,
+      "missing": 0,
+      "scaled_channels": 0,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.0884537183792069,
+          "events": 17,
+          "detected": 17,
+          "alerts": 992,
+          "matched": 47,
+          "event_precision": 0.047379032258064516,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.2943495724992092,
+          "events": 17,
+          "detected": 17,
+          "alerts": 1047,
+          "matched": 83,
+          "event_precision": 0.07927411652340019,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.08055807387554716,
+          "events": 17,
+          "detected": 17,
+          "alerts": 927,
+          "matched": 56,
+          "event_precision": 0.06040992448759439,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.19266396742372374,
+          "events": 17,
+          "detected": 17,
+          "alerts": 658,
+          "matched": 61,
+          "event_precision": 0.09270516717325228,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 17.191143462026957,
+        "temporal": 11.823647314042319,
+        "robust": 0.03185071295592934,
+        "agreement": 29.02939948416315
+      },
+      "windows": 49,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "elapsed": 56.20722488698084,
+      "peak_kib": 136888,
+      "latency": {
+        "retrospective": {
+          "first": 4.804357765999157,
+          "p50": 4.804357765999157,
+          "p95": 5.251855054986663
+        },
+        "temporal": {
+          "first": 3.79767515003914,
+          "p50": 3.79767515003914,
+          "p95": 3.8622607230208814
+        }
+      },
+      "batches": 4
+    },
+    "TSB-AD-M/091_SVDB_id_8_Medical_tr_500_1st_126.csv": {
+      "source": "SVDB",
+      "split": "evaluation",
+      "kind": "M",
+      "n": 230400,
+      "channels": 2,
+      "missing": 0,
+      "scaled_channels": 0,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.11678311856835524,
+          "events": 83,
+          "detected": 83,
+          "alerts": 6063,
+          "matched": 772,
+          "event_precision": 0.12732970476661717,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.1966712277523966,
+          "events": 83,
+          "detected": 81,
+          "alerts": 3905,
+          "matched": 687,
+          "event_precision": 0.1759282970550576,
+          "event_coverage": 0.9759036144578314
+        },
+        "robust": {
+          "vus_pr": 0.11354583615949637,
+          "events": 83,
+          "detected": 83,
+          "alerts": 4421,
+          "matched": 548,
+          "event_precision": 0.12395385659353088,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.1607050304936993,
+          "events": 83,
+          "detected": 80,
+          "alerts": 2890,
+          "matched": 520,
+          "event_precision": 0.17993079584775087,
+          "event_coverage": 0.963855421686747
+        }
+      },
+      "seconds": {
+        "retrospective": 62.267861843982246,
+        "temporal": 46.64685129793361,
+        "robust": 0.06264837289927527,
+        "agreement": 108.97633644100279
+      },
+      "windows": 225,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "elapsed": 137.05748019501334,
+      "peak_kib": 137656,
+      "latency": {
+        "retrospective": {
+          "first": 3.931669488956686,
+          "p50": 4.304419406049419,
+          "p95": 4.928485322976485
+        },
+        "temporal": {
+          "first": 3.0635305200121365,
+          "p50": 3.2496426880243234,
+          "p95": 3.8617960209958255
+        }
+      },
+      "batches": 15
+    },
+    "TSB-AD-M/092_SVDB_id_9_Medical_tr_2674_1st_2774.csv": {
+      "source": "SVDB",
+      "split": "evaluation",
+      "kind": "M",
+      "n": 230400,
+      "channels": 2,
+      "missing": 0,
+      "scaled_channels": 0,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.08655427581306312,
+          "events": 26,
+          "detected": 26,
+          "alerts": 4390,
+          "matched": 267,
+          "event_precision": 0.06082004555808656,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.10179160978752953,
+          "events": 26,
+          "detected": 26,
+          "alerts": 5357,
+          "matched": 374,
+          "event_precision": 0.06981519507186858,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.08347134000840584,
+          "events": 26,
+          "detected": 26,
+          "alerts": 4488,
+          "matched": 253,
+          "event_precision": 0.056372549019607844,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.09795653527790538,
+          "events": 26,
+          "detected": 26,
+          "alerts": 3584,
+          "matched": 318,
+          "event_precision": 0.08872767857142858,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 64.79123835713835,
+        "temporal": 44.577372665924486,
+        "robust": 0.06188940204447135,
+        "agreement": 109.42789230914786
+      },
+      "windows": 225,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "elapsed": 139.95605868904386,
+      "peak_kib": 136992,
+      "latency": {
+        "retrospective": {
+          "first": 3.7535525190178305,
+          "p50": 4.539576386043336,
+          "p95": 5.46877731900895
+        },
+        "temporal": {
+          "first": 3.427226973057259,
+          "p50": 3.130724835966248,
+          "p95": 3.6004670989932492
+        }
+      },
+      "batches": 15
+    },
+    "TSB-AD-M/093_SVDB_id_10_Medical_tr_500_1st_37.csv": {
+      "source": "SVDB",
+      "split": "evaluation",
+      "kind": "M",
+      "n": 230400,
+      "channels": 2,
+      "missing": 0,
+      "scaled_channels": 0,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.17113108822230821,
+          "events": 152,
+          "detected": 152,
+          "alerts": 5785,
+          "matched": 724,
+          "event_precision": 0.12515125324114088,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.33044873294643184,
+          "events": 152,
+          "detected": 148,
+          "alerts": 5168,
+          "matched": 786,
+          "event_precision": 0.15208978328173375,
+          "event_coverage": 0.9736842105263158
+        },
+        "robust": {
+          "vus_pr": 0.1613958876277236,
+          "events": 152,
+          "detected": 152,
+          "alerts": 4948,
+          "matched": 473,
+          "event_precision": 0.09559417946645109,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.2670217327387312,
+          "events": 152,
+          "detected": 144,
+          "alerts": 3744,
+          "matched": 644,
+          "event_precision": 0.172008547008547,
+          "event_coverage": 0.9473684210526315
+        }
+      },
+      "seconds": {
+        "retrospective": 53.651747839991,
+        "temporal": 44.83422041987069,
+        "robust": 0.06101114611374214,
+        "agreement": 98.5424968447187
+      },
+      "windows": 225,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "elapsed": 129.3415743970545,
+      "peak_kib": 137216,
+      "latency": {
+        "retrospective": {
+          "first": 4.405750845035072,
+          "p50": 3.6019586509792134,
+          "p95": 4.852275696001016
+        },
+        "temporal": {
+          "first": 3.5448227809974924,
+          "p50": 3.204981089977082,
+          "p95": 3.8384194009704515
+        }
+      },
+      "batches": 15
+    },
+    "TSB-AD-M/094_SVDB_id_11_Medical_tr_20100_1st_23611.csv": {
+      "source": "SVDB",
+      "split": "evaluation",
+      "kind": "M",
+      "n": 80400,
+      "channels": 2,
+      "missing": 0,
+      "scaled_channels": 0,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.017114908663142126,
+          "events": 8,
+          "detected": 8,
+          "alerts": 3711,
+          "matched": 25,
+          "event_precision": 0.006736728644570197,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.019207359239717475,
+          "events": 8,
+          "detected": 8,
+          "alerts": 1685,
+          "matched": 30,
+          "event_precision": 0.017804154302670624,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.01901936460150858,
+          "events": 8,
+          "detected": 8,
+          "alerts": 2756,
+          "matched": 26,
+          "event_precision": 0.009433962264150943,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.017237238478935452,
+          "events": 8,
+          "detected": 7,
+          "alerts": 1161,
+          "matched": 22,
+          "event_precision": 0.018949181739879414,
+          "event_coverage": 0.875
+        }
+      },
+      "seconds": {
+        "retrospective": 23.592959692061413,
+        "temporal": 18.172654062043875,
+        "robust": 0.02343930205097422,
+        "agreement": 41.787928335077595
+      },
+      "windows": 79,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "elapsed": 70.45403250004165,
+      "peak_kib": 136988,
+      "latency": {
+        "retrospective": {
+          "first": 4.310430360026658,
+          "p50": 4.416347807040438,
+          "p95": 5.701661808998324
+        },
+        "temporal": {
+          "first": 3.7363755220430903,
+          "p50": 3.7268231990165077,
+          "p95": 4.200264932005666
+        }
+      },
+      "batches": 5
+    },
+    "TSB-AD-M/095_SVDB_id_12_Medical_tr_6264_1st_6364.csv": {
+      "source": "SVDB",
+      "split": "evaluation",
+      "kind": "M",
+      "n": 230400,
+      "channels": 2,
+      "missing": 0,
+      "scaled_channels": 0,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.04164447066091754,
+          "events": 45,
+          "detected": 45,
+          "alerts": 4350,
+          "matched": 149,
+          "event_precision": 0.03425287356321839,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.05083304655200059,
+          "events": 45,
+          "detected": 45,
+          "alerts": 4859,
+          "matched": 208,
+          "event_precision": 0.04280716196748302,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.0458965901279344,
+          "events": 45,
+          "detected": 45,
+          "alerts": 3497,
+          "matched": 112,
+          "event_precision": 0.032027452101801544,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.046860499758658004,
+          "events": 45,
+          "detected": 45,
+          "alerts": 3340,
+          "matched": 120,
+          "event_precision": 0.03592814371257485,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 45.62588907108875,
+        "temporal": 39.19632059393916,
+        "robust": 0.05038022197550163,
+        "agreement": 84.87477652914822
+      },
+      "windows": 225,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "elapsed": 106.4572030089912,
+      "peak_kib": 136876,
+      "latency": {
+        "retrospective": {
+          "first": 2.820054172014352,
+          "p50": 3.1148533080122434,
+          "p95": 3.5133684489992447
+        },
+        "temporal": {
+          "first": 2.7479091599816456,
+          "p50": 2.7448432089877315,
+          "p95": 3.2825803870218806
+        }
+      },
+      "batches": 15
+    },
+    "TSB-AD-M/096_SVDB_id_13_Medical_tr_500_1st_444.csv": {
+      "source": "SVDB",
+      "split": "evaluation",
+      "kind": "M",
+      "n": 230400,
+      "channels": 2,
+      "missing": 0,
+      "scaled_channels": 0,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.042314886282051094,
+          "events": 43,
+          "detected": 43,
+          "alerts": 4299,
+          "matched": 156,
+          "event_precision": 0.03628750872295883,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.05288415014199412,
+          "events": 43,
+          "detected": 43,
+          "alerts": 4594,
+          "matched": 210,
+          "event_precision": 0.0457117979973879,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.046956226231661354,
+          "events": 43,
+          "detected": 43,
+          "alerts": 3382,
+          "matched": 125,
+          "event_precision": 0.03696037847427558,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.04903943165376827,
+          "events": 43,
+          "detected": 43,
+          "alerts": 3146,
+          "matched": 121,
+          "event_precision": 0.038461538461538464,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 43.86027825000929,
+        "temporal": 36.961041777045466,
+        "robust": 0.049768968019634485,
+        "agreement": 80.86213423212757
+      },
+      "windows": 225,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "elapsed": 102.25247555901296,
+      "peak_kib": 137460,
+      "latency": {
+        "retrospective": {
+          "first": 2.992422853014432,
+          "p50": 2.992422853014432,
+          "p95": 3.307685537962243
+        },
+        "temporal": {
+          "first": 2.8831259150174446,
+          "p50": 2.59276387601858,
+          "p95": 2.900970053044148
+        }
+      },
+      "batches": 15
+    },
+    "TSB-AD-M/097_SVDB_id_14_Medical_tr_1031_1st_1131.csv": {
+      "source": "SVDB",
+      "split": "evaluation",
+      "kind": "M",
+      "n": 230400,
+      "channels": 2,
+      "missing": 0,
+      "scaled_channels": 0,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.3360308782780807,
+          "events": 208,
+          "detected": 208,
+          "alerts": 6215,
+          "matched": 1221,
+          "event_precision": 0.19646017699115045,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.5102027974684492,
+          "events": 208,
+          "detected": 208,
+          "alerts": 5169,
+          "matched": 1310,
+          "event_precision": 0.2534339330624879,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.45107168118663205,
+          "events": 208,
+          "detected": 208,
+          "alerts": 5797,
+          "matched": 1184,
+          "event_precision": 0.2042435742625496,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.4395868602106452,
+          "events": 208,
+          "detected": 208,
+          "alerts": 3732,
+          "matched": 1230,
+          "event_precision": 0.3295819935691318,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 43.10403832717566,
+        "temporal": 37.970422209007666,
+        "robust": 0.05098378495313227,
+        "agreement": 81.11368277616566
+      },
+      "windows": 225,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "elapsed": 102.2999751479947,
+      "peak_kib": 137044,
+      "latency": {
+        "retrospective": {
+          "first": 3.126902479038108,
+          "p50": 2.90728940005647,
+          "p95": 3.415810957958456
+        },
+        "temporal": {
+          "first": 2.819184302003123,
+          "p50": 2.6662742730113678,
+          "p95": 2.851825341989752
+        }
+      },
+      "batches": 15
+    },
+    "TSB-AD-M/098_SVDB_id_15_Medical_tr_500_1st_303.csv": {
+      "source": "SVDB",
+      "split": "evaluation",
+      "kind": "M",
+      "n": 230400,
+      "channels": 2,
+      "missing": 0,
+      "scaled_channels": 0,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.09942703538662773,
+          "events": 121,
+          "detected": 121,
+          "alerts": 7161,
+          "matched": 503,
+          "event_precision": 0.07024158637061863,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.1551438199391557,
+          "events": 121,
+          "detected": 120,
+          "alerts": 4342,
+          "matched": 430,
+          "event_precision": 0.09903270382312299,
+          "event_coverage": 0.9917355371900827
+        },
+        "robust": {
+          "vus_pr": 0.11554544585047805,
+          "events": 121,
+          "detected": 121,
+          "alerts": 4772,
+          "matched": 352,
+          "event_precision": 0.07376362112321877,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.14208374206105945,
+          "events": 121,
+          "detected": 120,
+          "alerts": 3112,
+          "matched": 345,
+          "event_precision": 0.1108611825192802,
+          "event_coverage": 0.9917355371900827
+        }
+      },
+      "seconds": {
+        "retrospective": 44.48020864702994,
+        "temporal": 40.302611686929595,
+        "robust": 0.055236327927559614,
+        "agreement": 84.82976378290914
+      },
+      "windows": 225,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "elapsed": 106.63115299097262,
+      "peak_kib": 137504,
+      "latency": {
+        "retrospective": {
+          "first": 2.837390132015571,
+          "p50": 3.0114549919962883,
+          "p95": 3.545294751995243
+        },
+        "temporal": {
+          "first": 2.7993247629492544,
+          "p50": 2.819819730008021,
+          "p95": 3.0461163130239584
+        }
+      },
+      "batches": 15
+    },
+    "TSB-AD-M/099_SVDB_id_16_Medical_tr_1115_1st_1215.csv": {
+      "source": "SVDB",
+      "split": "evaluation",
+      "kind": "M",
+      "n": 230400,
+      "channels": 2,
+      "missing": 0,
+      "scaled_channels": 0,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.16669697375634943,
+          "events": 164,
+          "detected": 164,
+          "alerts": 5257,
+          "matched": 539,
+          "event_precision": 0.10252996005326231,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.28739536134292926,
+          "events": 164,
+          "detected": 162,
+          "alerts": 4606,
+          "matched": 738,
+          "event_precision": 0.16022579244463742,
+          "event_coverage": 0.9878048780487805
+        },
+        "robust": {
+          "vus_pr": 0.17258197478059445,
+          "events": 164,
+          "detected": 164,
+          "alerts": 4500,
+          "matched": 530,
+          "event_precision": 0.11777777777777777,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.2642892094939465,
+          "events": 164,
+          "detected": 162,
+          "alerts": 3378,
+          "matched": 576,
+          "event_precision": 0.1705150976909414,
+          "event_coverage": 0.9878048780487805
+        }
+      },
+      "seconds": {
+        "retrospective": 42.407919238030445,
+        "temporal": 40.21667753200745,
+        "robust": 0.05260341189568862,
+        "agreement": 82.66500778199406
+      },
+      "windows": 225,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "elapsed": 103.7435690400307,
+      "peak_kib": 137504,
+      "latency": {
+        "retrospective": {
+          "first": 2.925661963992752,
+          "p50": 2.928409415006172,
+          "p95": 3.0386538410093635
+        },
+        "temporal": {
+          "first": 2.7881135120405816,
+          "p50": 2.825610088009853,
+          "p95": 3.02323362295283
+        }
+      },
+      "batches": 15
+    },
+    "TSB-AD-M/100_SVDB_id_17_Medical_tr_17803_1st_17903.csv": {
+      "source": "SVDB",
+      "split": "evaluation",
+      "kind": "M",
+      "n": 130400,
+      "channels": 2,
+      "missing": 0,
+      "scaled_channels": 0,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.04400363948317602,
+          "events": 25,
+          "detected": 25,
+          "alerts": 2677,
+          "matched": 77,
+          "event_precision": 0.028763541277549497,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.1978131081937979,
+          "events": 25,
+          "detected": 25,
+          "alerts": 2534,
+          "matched": 114,
+          "event_precision": 0.04498816101026046,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.04770479862618643,
+          "events": 25,
+          "detected": 25,
+          "alerts": 2346,
+          "matched": 80,
+          "event_precision": 0.03410059676044331,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.10152859801778043,
+          "events": 25,
+          "detected": 25,
+          "alerts": 1673,
+          "matched": 80,
+          "event_precision": 0.04781829049611477,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 33.76447376498254,
+        "temporal": 24.531602508039214,
+        "robust": 0.036408487998414785,
+        "agreement": 58.32820112496847
+      },
+      "windows": 128,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "elapsed": 82.2860187930055,
+      "peak_kib": 136932,
+      "latency": {
+        "retrospective": {
+          "first": 4.736157062987331,
+          "p50": 4.3468520769965835,
+          "p95": 4.736157062987331
+        },
+        "temporal": {
+          "first": 3.016201574006118,
+          "p50": 3.067397619015537,
+          "p95": 3.2225044069928117
+        }
+      },
+      "batches": 8
+    },
+    "TSB-AD-M/101_SVDB_id_18_Medical_tr_1851_1st_1951.csv": {
+      "source": "SVDB",
+      "split": "evaluation",
+      "kind": "M",
+      "n": 230400,
+      "channels": 2,
+      "missing": 0,
+      "scaled_channels": 0,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.11841038214870998,
+          "events": 81,
+          "detected": 81,
+          "alerts": 7948,
+          "matched": 578,
+          "event_precision": 0.07272269753397081,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.2869007009167719,
+          "events": 81,
+          "detected": 81,
+          "alerts": 3244,
+          "matched": 664,
+          "event_precision": 0.20468557336621454,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.14742893265939785,
+          "events": 81,
+          "detected": 81,
+          "alerts": 5304,
+          "matched": 629,
+          "event_precision": 0.11858974358974358,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.24079079613944923,
+          "events": 81,
+          "detected": 81,
+          "alerts": 2668,
+          "matched": 561,
+          "event_precision": 0.21026986506746626,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 42.35475569299888,
+        "temporal": 38.92416955309454,
+        "robust": 0.0516507460270077,
+        "agreement": 81.31939201412024
+      },
+      "windows": 225,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "elapsed": 103.028429900005,
+      "peak_kib": 137028,
+      "latency": {
+        "retrospective": {
+          "first": 2.8288939320482314,
+          "p50": 2.8682630690163933,
+          "p95": 3.0862552319886163
+        },
+        "temporal": {
+          "first": 2.7975114539731294,
+          "p50": 2.7693058370496146,
+          "p95": 2.8491105629946105
+        }
+      },
+      "batches": 15
+    },
+    "TSB-AD-M/102_SVDB_id_19_Medical_tr_50000_1st_107354.csv": {
+      "source": "SVDB",
+      "split": "evaluation",
+      "kind": "M",
+      "n": 230400,
+      "channels": 2,
+      "missing": 0,
+      "scaled_channels": 0,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.08212477677515918,
+          "events": 6,
+          "detected": 6,
+          "alerts": 7644,
+          "matched": 628,
+          "event_precision": 0.08215593929879644,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.060266715020030975,
+          "events": 6,
+          "detected": 6,
+          "alerts": 4667,
+          "matched": 282,
+          "event_precision": 0.06042425541032783,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.06158275895395305,
+          "events": 6,
+          "detected": 6,
+          "alerts": 7610,
+          "matched": 457,
+          "event_precision": 0.06005256241787122,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.08234629915140061,
+          "events": 6,
+          "detected": 6,
+          "alerts": 3449,
+          "matched": 210,
+          "event_precision": 0.060887213685126125,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 41.24314251996111,
+        "temporal": 40.17248422012199,
+        "robust": 0.050562700896989554,
+        "agreement": 81.45570198295172
+      },
+      "windows": 225,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "elapsed": 103.00752180896234,
+      "peak_kib": 137128,
+      "latency": {
+        "retrospective": {
+          "first": 2.8393575599766336,
+          "p50": 2.8393575599766336,
+          "p95": 2.9541223099804483
+        },
+        "temporal": {
+          "first": 3.1488059670082293,
+          "p50": 2.8123169819591567,
+          "p95": 3.1488059670082293
+        }
+      },
+      "batches": 15
+    },
+    "TSB-AD-M/103_SVDB_id_20_Medical_tr_12167_1st_12267.csv": {
+      "source": "SVDB",
+      "split": "evaluation",
+      "kind": "M",
+      "n": 230400,
+      "channels": 2,
+      "missing": 0,
+      "scaled_channels": 0,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.041255661714763935,
+          "events": 61,
+          "detected": 61,
+          "alerts": 4860,
+          "matched": 165,
+          "event_precision": 0.033950617283950615,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.04334393907389477,
+          "events": 61,
+          "detected": 55,
+          "alerts": 33993,
+          "matched": 745,
+          "event_precision": 0.021916276880534227,
+          "event_coverage": 0.9016393442622951
+        },
+        "robust": {
+          "vus_pr": 0.04228817755792452,
+          "events": 61,
+          "detected": 61,
+          "alerts": 5742,
+          "matched": 180,
+          "event_precision": 0.03134796238244514,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.04429227254620132,
+          "events": 61,
+          "detected": 55,
+          "alerts": 4987,
+          "matched": 158,
+          "event_precision": 0.03168237417284941,
+          "event_coverage": 0.9016393442622951
+        }
+      },
+      "seconds": {
+        "retrospective": 40.481805953138974,
+        "temporal": 38.66631858894834,
+        "robust": 0.04788929596543312,
+        "agreement": 79.18585160805378
+      },
+      "windows": 225,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "elapsed": 99.43010345002403,
+      "peak_kib": 137260,
+      "latency": {
+        "retrospective": {
+          "first": 2.687104305019602,
+          "p50": 2.7266035710345022,
+          "p95": 3.003087231016252
+        },
+        "temporal": {
+          "first": 2.829639148025308,
+          "p50": 2.7438476490206085,
+          "p95": 2.829639148025308
+        }
+      },
+      "batches": 15
+    },
+    "TSB-AD-M/104_SVDB_id_21_Medical_tr_50000_1st_106634.csv": {
+      "source": "SVDB",
+      "split": "evaluation",
+      "kind": "M",
+      "n": 230400,
+      "channels": 2,
+      "missing": 0,
+      "scaled_channels": 0,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.022856451019332077,
+          "events": 13,
+          "detected": 13,
+          "alerts": 4039,
+          "matched": 110,
+          "event_precision": 0.02723446397623174,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.06548953058218002,
+          "events": 13,
+          "detected": 13,
+          "alerts": 4384,
+          "matched": 121,
+          "event_precision": 0.02760036496350365,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.023476092562881894,
+          "events": 13,
+          "detected": 13,
+          "alerts": 4150,
+          "matched": 107,
+          "event_precision": 0.025783132530120483,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.04158504584488407,
+          "events": 13,
+          "detected": 13,
+          "alerts": 2823,
+          "matched": 95,
+          "event_precision": 0.03365214311016649,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 41.091739675961435,
+        "temporal": 35.42026546911802,
+        "robust": 0.049537121900357306,
+        "agreement": 76.5527613312006
+      },
+      "windows": 225,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "elapsed": 96.72274646395817,
+      "peak_kib": 137476,
+      "latency": {
+        "retrospective": {
+          "first": 2.7605805650237016,
+          "p50": 2.790200265997555,
+          "p95": 3.0462474889936857
+        },
+        "temporal": {
+          "first": 2.4028484710142948,
+          "p50": 2.507231950003188,
+          "p95": 2.5994386219535954
+        }
+      },
+      "batches": 15
+    },
+    "TSB-AD-M/105_SVDB_id_22_Medical_tr_500_1st_417.csv": {
+      "source": "SVDB",
+      "split": "evaluation",
+      "kind": "M",
+      "n": 150000,
+      "channels": 2,
+      "missing": 0,
+      "scaled_channels": 0,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.12500126820690893,
+          "events": 68,
+          "detected": 68,
+          "alerts": 3876,
+          "matched": 434,
+          "event_precision": 0.11197110423116616,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.2448602059766241,
+          "events": 68,
+          "detected": 68,
+          "alerts": 2622,
+          "matched": 462,
+          "event_precision": 0.17620137299771166,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.15099186773849635,
+          "events": 68,
+          "detected": 68,
+          "alerts": 2622,
+          "matched": 329,
+          "event_precision": 0.12547673531655226,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.19042049073754208,
+          "events": 68,
+          "detected": 68,
+          "alerts": 1744,
+          "matched": 348,
+          "event_precision": 0.19954128440366972,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 34.78422513901023,
+        "temporal": 25.72320583619876,
+        "robust": 0.03824961098143831,
+        "agreement": 60.54571078112349
+      },
+      "windows": 147,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "elapsed": 82.9122809189721,
+      "peak_kib": 137148,
+      "latency": {
+        "retrospective": {
+          "first": 3.7667356010060757,
+          "p50": 3.5031702729756944,
+          "p95": 4.3621817249804735
+        },
+        "temporal": {
+          "first": 3.1800151410279796,
+          "p50": 2.761582206003368,
+          "p95": 3.1800151410279796
+        }
+      },
+      "batches": 10
+    },
+    "TSB-AD-M/106_SVDB_id_23_Medical_tr_37500_1st_121963.csv": {
+      "source": "SVDB",
+      "split": "evaluation",
+      "kind": "M",
+      "n": 150000,
+      "channels": 2,
+      "missing": 0,
+      "scaled_channels": 0,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.006000663016415462,
+          "events": 1,
+          "detected": 1,
+          "alerts": 7671,
+          "matched": 22,
+          "event_precision": 0.002867944205449094,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.005863654736145098,
+          "events": 1,
+          "detected": 1,
+          "alerts": 3664,
+          "matched": 16,
+          "event_precision": 0.004366812227074236,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.006208811701009467,
+          "events": 1,
+          "detected": 1,
+          "alerts": 2794,
+          "matched": 13,
+          "event_precision": 0.0046528274874731565,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.006561874666835434,
+          "events": 1,
+          "detected": 1,
+          "alerts": 2143,
+          "matched": 12,
+          "event_precision": 0.0055996266915538965,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 28.75242311396869,
+        "temporal": 25.314403380907606,
+        "robust": 0.03509205603040755,
+        "agreement": 54.09363597189076
+      },
+      "windows": 147,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "elapsed": 74.49724873097148,
+      "peak_kib": 137084,
+      "latency": {
+        "retrospective": {
+          "first": 3.1688079070299864,
+          "p50": 2.951263303984888,
+          "p95": 3.357768987014424
+        },
+        "temporal": {
+          "first": 2.668639636016451,
+          "p50": 2.7677961940062232,
+          "p95": 2.879622364009265
+        }
+      },
+      "batches": 10
+    },
+    "TSB-AD-M/107_SVDB_id_24_Medical_tr_32805_1st_32905.csv": {
+      "source": "SVDB",
+      "split": "dev",
+      "kind": "M",
+      "n": 230400,
+      "channels": 2,
+      "missing": 0,
+      "scaled_channels": 0,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.04459030044766816,
+          "events": 53,
+          "detected": 53,
+          "alerts": 5944,
+          "matched": 197,
+          "event_precision": 0.033142664872139974,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.08611177333591917,
+          "events": 53,
+          "detected": 50,
+          "alerts": 3836,
+          "matched": 192,
+          "event_precision": 0.05005213764337852,
+          "event_coverage": 0.9433962264150944
+        },
+        "robust": {
+          "vus_pr": 0.040763421536449254,
+          "events": 53,
+          "detected": 50,
+          "alerts": 2338,
+          "matched": 78,
+          "event_precision": 0.033361847733105215,
+          "event_coverage": 0.9433962264150944
+        },
+        "agreement": {
+          "vus_pr": 0.07789835705909734,
+          "events": 53,
+          "detected": 48,
+          "alerts": 2814,
+          "matched": 150,
+          "event_precision": 0.053304904051172705,
+          "event_coverage": 0.9056603773584906
+        }
+      },
+      "seconds": {
+        "retrospective": 41.319785319967195,
+        "temporal": 35.96616403205553,
+        "robust": 0.045518724888097495,
+        "agreement": 77.32181754196063
+      },
+      "windows": 225,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "elapsed": 97.65092690702295,
+      "peak_kib": 137268,
+      "latency": {
+        "retrospective": {
+          "first": 2.7720970869995654,
+          "p50": 2.8305397059884854,
+          "p95": 3.0169580610236153
+        },
+        "temporal": {
+          "first": 2.4810450010118075,
+          "p50": 2.544221024028957,
+          "p95": 2.6237093990202993
+        }
+      },
+      "batches": 15
+    },
+    "TSB-AD-M/108_SVDB_id_25_Medical_tr_1238_1st_1338.csv": {
+      "source": "SVDB",
+      "split": "evaluation",
+      "kind": "M",
+      "n": 230400,
+      "channels": 2,
+      "missing": 0,
+      "scaled_channels": 0,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.06091616793140696,
+          "events": 32,
+          "detected": 32,
+          "alerts": 5836,
+          "matched": 242,
+          "event_precision": 0.041466758053461276,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.14281625193192335,
+          "events": 32,
+          "detected": 32,
+          "alerts": 4229,
+          "matched": 258,
+          "event_precision": 0.0610073303381414,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.05680725657329834,
+          "events": 32,
+          "detected": 32,
+          "alerts": 4951,
+          "matched": 170,
+          "event_precision": 0.03433649767723692,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.11505848679194178,
+          "events": 32,
+          "detected": 32,
+          "alerts": 3442,
+          "matched": 193,
+          "event_precision": 0.05607205113306217,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 41.229359172983095,
+        "temporal": 40.985342995030805,
+        "robust": 0.05096136394422501,
+        "agreement": 82.25952969113132
+      },
+      "windows": 225,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "elapsed": 103.98781670001335,
+      "peak_kib": 136952,
+      "latency": {
+        "retrospective": {
+          "first": 2.756679580954369,
+          "p50": 2.8085309650050476,
+          "p95": 2.977595953969285
+        },
+        "temporal": {
+          "first": 2.9309906410053372,
+          "p50": 2.8568050430039875,
+          "p95": 3.186405101965647
+        }
+      },
+      "batches": 15
+    },
+    "TSB-AD-M/109_SVDB_id_26_Medical_tr_1038_1st_1138.csv": {
+      "source": "SVDB",
+      "split": "evaluation",
+      "kind": "M",
+      "n": 230400,
+      "channels": 2,
+      "missing": 0,
+      "scaled_channels": 0,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.1430958774793064,
+          "events": 167,
+          "detected": 167,
+          "alerts": 6123,
+          "matched": 518,
+          "event_precision": 0.084599052751919,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.20238830140766992,
+          "events": 167,
+          "detected": 159,
+          "alerts": 4000,
+          "matched": 523,
+          "event_precision": 0.13075,
+          "event_coverage": 0.9520958083832335
+        },
+        "robust": {
+          "vus_pr": 0.13951859599833052,
+          "events": 167,
+          "detected": 164,
+          "alerts": 4429,
+          "matched": 426,
+          "event_precision": 0.09618424023481599,
+          "event_coverage": 0.9820359281437125
+        },
+        "agreement": {
+          "vus_pr": 0.1837583956486919,
+          "events": 167,
+          "detected": 158,
+          "alerts": 3181,
+          "matched": 402,
+          "event_precision": 0.12637535366237032,
+          "event_coverage": 0.9461077844311377
+        }
+      },
+      "seconds": {
+        "retrospective": 43.22002652817173,
+        "temporal": 39.11249547509942,
+        "robust": 0.04880151298129931,
+        "agreement": 82.37320418620948
+      },
+      "windows": 225,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "elapsed": 103.87268435704755,
+      "peak_kib": 137568,
+      "latency": {
+        "retrospective": {
+          "first": 2.845433975046035,
+          "p50": 2.9249566750368103,
+          "p95": 3.4434730790089816
+        },
+        "temporal": {
+          "first": 2.7732112369849347,
+          "p50": 2.6975230360403657,
+          "p95": 3.063049524964299
+        }
+      },
+      "batches": 15
+    },
+    "TSB-AD-M/110_SVDB_id_27_Medical_tr_30824_1st_30924.csv": {
+      "source": "SVDB",
+      "split": "evaluation",
+      "kind": "M",
+      "n": 230400,
+      "channels": 2,
+      "missing": 0,
+      "scaled_channels": 0,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.043878778791172704,
+          "events": 42,
+          "detected": 42,
+          "alerts": 5810,
+          "matched": 247,
+          "event_precision": 0.04251290877796902,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.05373496174658601,
+          "events": 42,
+          "detected": 42,
+          "alerts": 3683,
+          "matched": 245,
+          "event_precision": 0.0665218571816454,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.042937687211096684,
+          "events": 42,
+          "detected": 42,
+          "alerts": 3236,
+          "matched": 155,
+          "event_precision": 0.04789864029666255,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.049918361226127896,
+          "events": 42,
+          "detected": 42,
+          "alerts": 2929,
+          "matched": 196,
+          "event_precision": 0.06691703653123933,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 44.83620688592782,
+        "temporal": 38.74879211495863,
+        "robust": 0.051119640993420035,
+        "agreement": 83.62815280875657
+      },
+      "windows": 225,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "elapsed": 104.77748789801262,
+      "peak_kib": 137664,
+      "latency": {
+        "retrospective": {
+          "first": 2.8400839989772066,
+          "p50": 2.985001314955298,
+          "p95": 3.4052411129814573
+        },
+        "temporal": {
+          "first": 2.635949695017189,
+          "p50": 2.6311207709950395,
+          "p95": 3.2838825010112487
+        }
+      },
+      "batches": 15
+    },
+    "TSB-AD-M/111_SVDB_id_28_Medical_tr_1791_1st_1891.csv": {
+      "source": "SVDB",
+      "split": "evaluation",
+      "kind": "M",
+      "n": 230400,
+      "channels": 2,
+      "missing": 0,
+      "scaled_channels": 0,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.17599979520002187,
+          "events": 145,
+          "detected": 145,
+          "alerts": 4804,
+          "matched": 500,
+          "event_precision": 0.10407993338884262,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.2025925371738061,
+          "events": 145,
+          "detected": 145,
+          "alerts": 38864,
+          "matched": 2506,
+          "event_precision": 0.06448126801152737,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.1837711624353468,
+          "events": 145,
+          "detected": 145,
+          "alerts": 4258,
+          "matched": 444,
+          "event_precision": 0.10427430718647253,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.1923264599101151,
+          "events": 145,
+          "detected": 145,
+          "alerts": 7389,
+          "matched": 684,
+          "event_precision": 0.0925700365408039,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 44.08363263512729,
+        "temporal": 41.26259556302102,
+        "robust": 0.04721708194119856,
+        "agreement": 85.38624493125826
+      },
+      "windows": 225,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "elapsed": 105.89655118301744,
+      "peak_kib": 136908,
+      "latency": {
+        "retrospective": {
+          "first": 2.926142221025657,
+          "p50": 2.9361090710153803,
+          "p95": 3.440287563018501
+        },
+        "temporal": {
+          "first": 2.6741076220059767,
+          "p50": 2.713648837991059,
+          "p95": 3.6507921769516543
+        }
+      },
+      "batches": 15
+    },
+    "TSB-AD-M/112_SVDB_id_29_Medical_tr_8226_1st_8326.csv": {
+      "source": "SVDB",
+      "split": "evaluation",
+      "kind": "M",
+      "n": 230400,
+      "channels": 2,
+      "missing": 0,
+      "scaled_channels": 0,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.0134565198125025,
+          "events": 17,
+          "detected": 17,
+          "alerts": 5852,
+          "matched": 54,
+          "event_precision": 0.009227614490772385,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.015557499025323487,
+          "events": 17,
+          "detected": 16,
+          "alerts": 3541,
+          "matched": 53,
+          "event_precision": 0.014967523298503248,
+          "event_coverage": 0.9411764705882353
+        },
+        "robust": {
+          "vus_pr": 0.013973487220123192,
+          "events": 17,
+          "detected": 17,
+          "alerts": 2755,
+          "matched": 31,
+          "event_precision": 0.011252268602540834,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.014359688447905724,
+          "events": 17,
+          "detected": 16,
+          "alerts": 2637,
+          "matched": 29,
+          "event_precision": 0.010997345468335229,
+          "event_coverage": 0.9411764705882353
+        }
+      },
+      "seconds": {
+        "retrospective": 45.20012626395328,
+        "temporal": 39.86434426100459,
+        "robust": 0.05152711202390492,
+        "agreement": 85.10432146798121
+      },
+      "windows": 225,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "elapsed": 107.89884987700498,
+      "peak_kib": 137124,
+      "latency": {
+        "retrospective": {
+          "first": 3.2351816580048762,
+          "p50": 3.1114263869822025,
+          "p95": 3.3695210110163316
+        },
+        "temporal": {
+          "first": 3.46906447497895,
+          "p50": 2.7075184610439464,
+          "p95": 3.46906447497895
+        }
+      },
+      "batches": 15
+    },
+    "TSB-AD-M/113_SVDB_id_30_Medical_tr_4552_1st_4652.csv": {
+      "source": "SVDB",
+      "split": "dev",
+      "kind": "M",
+      "n": 230400,
+      "channels": 2,
+      "missing": 0,
+      "scaled_channels": 0,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.08440140175060741,
+          "events": 59,
+          "detected": 59,
+          "alerts": 4988,
+          "matched": 208,
+          "event_precision": 0.04170008019246191,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.2924232611195868,
+          "events": 59,
+          "detected": 59,
+          "alerts": 5310,
+          "matched": 324,
+          "event_precision": 0.061016949152542375,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.12009373922619776,
+          "events": 59,
+          "detected": 59,
+          "alerts": 5145,
+          "matched": 246,
+          "event_precision": 0.0478134110787172,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.18645241850218777,
+          "events": 59,
+          "detected": 59,
+          "alerts": 3289,
+          "matched": 240,
+          "event_precision": 0.07297050775311645,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 49.048860968090594,
+        "temporal": 41.77800643799128,
+        "robust": 0.053271380078513175,
+        "agreement": 90.86903595610056
+      },
+      "windows": 225,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "elapsed": 112.98547886498272,
+      "peak_kib": 137160,
+      "latency": {
+        "retrospective": {
+          "first": 3.3237496899673715,
+          "p50": 3.3049142510280944,
+          "p95": 4.062381285999436
+        },
+        "temporal": {
+          "first": 2.677745139983017,
+          "p50": 2.8882174430182204,
+          "p95": 3.4997826459584758
+        }
+      },
+      "batches": 15
+    },
+    "TSB-AD-M/114_SVDB_id_31_Medical_tr_25000_1st_63090.csv": {
+      "source": "SVDB",
+      "split": "evaluation",
+      "kind": "M",
+      "n": 100000,
+      "channels": 2,
+      "missing": 0,
+      "scaled_channels": 0,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.005273957149816915,
+          "events": 1,
+          "detected": 1,
+          "alerts": 2353,
+          "matched": 13,
+          "event_precision": 0.0055248618784530384,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.005412424721657002,
+          "events": 1,
+          "detected": 1,
+          "alerts": 2927,
+          "matched": 22,
+          "event_precision": 0.007516228220020499,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.005390727560381384,
+          "events": 1,
+          "detected": 1,
+          "alerts": 2423,
+          "matched": 11,
+          "event_precision": 0.004539826661163846,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.00541038315355653,
+          "events": 1,
+          "detected": 1,
+          "alerts": 2418,
+          "matched": 15,
+          "event_precision": 0.00620347394540943,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 29.936995724914595,
+        "temporal": 18.165009006974287,
+        "robust": 0.031805737991817296,
+        "agreement": 48.12882520799758
+      },
+      "windows": 98,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "elapsed": 74.1497088149772,
+      "peak_kib": 137020,
+      "latency": {
+        "retrospective": {
+          "first": 3.914798986981623,
+          "p50": 4.57860481296666,
+          "p95": 5.1807433479698375
+        },
+        "temporal": {
+          "first": 2.9668793930322863,
+          "p50": 2.8632228279602714,
+          "p95": 3.1681707249954343
+        }
+      },
+      "batches": 7
+    },
+    "TSB-AD-U/237_SVDB_id_1_Medical_tr_11587_1st_11687.csv": {
+      "source": "SVDB",
+      "split": "evaluation",
+      "kind": "U",
+      "n": 130400,
+      "channels": 1,
+      "missing": 0,
+      "scaled_channels": 0,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.1343345096833333,
+          "events": 12,
+          "detected": 12,
+          "alerts": 3696,
+          "matched": 349,
+          "event_precision": 0.09442640692640693,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.11220876971725231,
+          "events": 12,
+          "detected": 12,
+          "alerts": 2535,
+          "matched": 322,
+          "event_precision": 0.12702169625246548,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.10984317961861517,
+          "events": 12,
+          "detected": 12,
+          "alerts": 2815,
+          "matched": 206,
+          "event_precision": 0.07317939609236235,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.11822974735288488,
+          "events": 12,
+          "detected": 12,
+          "alerts": 2226,
+          "matched": 257,
+          "event_precision": 0.11545372866127583,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 33.56457331503043,
+        "temporal": 23.92619391606422,
+        "robust": 0.02018296206369996,
+        "agreement": 57.52275666507194
+      },
+      "windows": 128,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "elapsed": 82.69970795203699,
+      "peak_kib": 137308,
+      "latency": {
+        "retrospective": {
+          "first": 4.777638358005788,
+          "p50": 4.274337971000932,
+          "p95": 4.777638358005788
+        },
+        "temporal": {
+          "first": 3.1121516849962063,
+          "p50": 2.9939354449743405,
+          "p95": 3.446080444031395
+        }
+      },
+      "batches": 8
+    },
+    "TSB-AD-U/238_SVDB_id_2_Medical_tr_25000_1st_71963.csv": {
+      "source": "SVDB",
+      "split": "evaluation",
+      "kind": "U",
+      "n": 100000,
+      "channels": 1,
+      "missing": 0,
+      "scaled_channels": 0,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.008052198206871716,
+          "events": 1,
+          "detected": 1,
+          "alerts": 6803,
+          "matched": 33,
+          "event_precision": 0.004850801117154197,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.010317785770446432,
+          "events": 1,
+          "detected": 1,
+          "alerts": 1632,
+          "matched": 12,
+          "event_precision": 0.007352941176470588,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.009658901125383017,
+          "events": 1,
+          "detected": 1,
+          "alerts": 1770,
+          "matched": 13,
+          "event_precision": 0.007344632768361582,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.009038586021483311,
+          "events": 1,
+          "detected": 1,
+          "alerts": 1014,
+          "matched": 10,
+          "event_precision": 0.009861932938856016,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 27.543655747023877,
+        "temporal": 20.854835004953202,
+        "robust": 0.01407639606622979,
+        "agreement": 48.42272807803238
+      },
+      "windows": 98,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "elapsed": 72.21728509501554,
+      "peak_kib": 137244,
+      "latency": {
+        "retrospective": {
+          "first": 4.310329002037179,
+          "p50": 4.035558744042646,
+          "p95": 5.3860414769733325
+        },
+        "temporal": {
+          "first": 3.691510051023215,
+          "p50": 3.296709993039258,
+          "p95": 3.691510051023215
+        }
+      },
+      "batches": 7
+    },
+    "TSB-AD-U/239_SVDB_id_3_Medical_tr_50000_1st_106634.csv": {
+      "source": "SVDB",
+      "split": "evaluation",
+      "kind": "U",
+      "n": 230400,
+      "channels": 1,
+      "missing": 0,
+      "scaled_channels": 0,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.026179062794579235,
+          "events": 13,
+          "detected": 13,
+          "alerts": 6713,
+          "matched": 115,
+          "event_precision": 0.017130939967227768,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.0622990950171563,
+          "events": 13,
+          "detected": 13,
+          "alerts": 3025,
+          "matched": 105,
+          "event_precision": 0.03471074380165289,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.024773309970307543,
+          "events": 13,
+          "detected": 13,
+          "alerts": 3895,
+          "matched": 52,
+          "event_precision": 0.013350449293966624,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.055040559774458854,
+          "events": 13,
+          "detected": 12,
+          "alerts": 1871,
+          "matched": 62,
+          "event_precision": 0.03313735970069481,
+          "event_coverage": 0.9230769230769231
+        }
+      },
+      "seconds": {
+        "retrospective": 48.469794660049956,
+        "temporal": 42.85968837002292,
+        "robust": 0.029392370022833347,
+        "agreement": 91.37368878308916
+      },
+      "windows": 225,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "elapsed": 114.15565915300976,
+      "peak_kib": 137516,
+      "latency": {
+        "retrospective": {
+          "first": 3.531179024023004,
+          "p50": 3.277292310958728,
+          "p95": 4.04498775996035
+        },
+        "temporal": {
+          "first": 2.7450680210022256,
+          "p50": 2.9158171850140207,
+          "p95": 3.8495740389917046
+        }
+      },
+      "batches": 15
+    },
+    "TSB-AD-U/240_SVDB_id_4_Medical_tr_18462_1st_18562.csv": {
+      "source": "SVDB",
+      "split": "evaluation",
+      "kind": "U",
+      "n": 130400,
+      "channels": 1,
+      "missing": 0,
+      "scaled_channels": 0,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.06768726963212277,
+          "events": 34,
+          "detected": 34,
+          "alerts": 4953,
+          "matched": 399,
+          "event_precision": 0.08055723803755299,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.08909887012956277,
+          "events": 34,
+          "detected": 34,
+          "alerts": 1717,
+          "matched": 191,
+          "event_precision": 0.11124053581828772,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.07340394862064852,
+          "events": 34,
+          "detected": 34,
+          "alerts": 1414,
+          "matched": 119,
+          "event_precision": 0.08415841584158416,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.08673475417178805,
+          "events": 34,
+          "detected": 34,
+          "alerts": 1067,
+          "matched": 161,
+          "event_precision": 0.15089034676663543,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 31.88089749100618,
+        "temporal": 23.838596935907844,
+        "robust": 0.020432061050087214,
+        "agreement": 55.750721764808986
+      },
+      "windows": 128,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "elapsed": 81.5504480820382,
+      "peak_kib": 137428,
+      "latency": {
+        "retrospective": {
+          "first": 4.080620170047041,
+          "p50": 4.050028410973027,
+          "p95": 4.80238443397684
+        },
+        "temporal": {
+          "first": 3.0542346559814177,
+          "p50": 3.04274472797988,
+          "p95": 3.16222163598286
+        }
+      },
+      "batches": 8
+    },
+    "TSB-AD-U/241_SVDB_id_5_Medical_tr_11587_1st_11687.csv": {
+      "source": "SVDB",
+      "split": "evaluation",
+      "kind": "U",
+      "n": 130400,
+      "channels": 1,
+      "missing": 0,
+      "scaled_channels": 0,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.1101194509184551,
+          "events": 12,
+          "detected": 12,
+          "alerts": 3514,
+          "matched": 276,
+          "event_precision": 0.07854297097324986,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.10934727349961673,
+          "events": 12,
+          "detected": 12,
+          "alerts": 2069,
+          "matched": 250,
+          "event_precision": 0.1208313194780087,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.10969271271444957,
+          "events": 12,
+          "detected": 12,
+          "alerts": 2069,
+          "matched": 199,
+          "event_precision": 0.09618173030449492,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.109810822507502,
+          "events": 12,
+          "detected": 12,
+          "alerts": 1655,
+          "matched": 201,
+          "event_precision": 0.12145015105740181,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 30.257962760922965,
+        "temporal": 22.176468534977175,
+        "robust": 0.01603352598613128,
+        "agreement": 52.46173740894301
+      },
+      "windows": 128,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "elapsed": 76.017951642978,
+      "peak_kib": 137308,
+      "latency": {
+        "retrospective": {
+          "first": 3.605086183990352,
+          "p50": 3.7442903139744885,
+          "p95": 4.448907762009185
+        },
+        "temporal": {
+          "first": 2.771188300976064,
+          "p50": 2.771188300976064,
+          "p95": 3.3445958960219286
+        }
+      },
+      "batches": 8
+    },
+    "TSB-AD-U/242_SVDB_id_6_Medical_tr_10726_1st_10826.csv": {
+      "source": "SVDB",
+      "split": "dev",
+      "kind": "U",
+      "n": 180400,
+      "channels": 1,
+      "missing": 0,
+      "scaled_channels": 0,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.0460646034019127,
+          "events": 26,
+          "detected": 26,
+          "alerts": 8043,
+          "matched": 103,
+          "event_precision": 0.012806166853164241,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.16948858884542048,
+          "events": 26,
+          "detected": 26,
+          "alerts": 2365,
+          "matched": 120,
+          "event_precision": 0.0507399577167019,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.05380706968171513,
+          "events": 26,
+          "detected": 26,
+          "alerts": 5168,
+          "matched": 78,
+          "event_precision": 0.015092879256965945,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.1425480044931787,
+          "events": 26,
+          "detected": 26,
+          "alerts": 2162,
+          "matched": 115,
+          "event_precision": 0.05319148936170213,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 45.571743949956726,
+        "temporal": 36.54118483507773,
+        "robust": 0.02942623198032379,
+        "agreement": 82.15875309711555
+      },
+      "windows": 177,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "elapsed": 103.92378273897339,
+      "peak_kib": 137172,
+      "latency": {
+        "retrospective": {
+          "first": 2.910953418002464,
+          "p50": 3.9802473339950666,
+          "p95": 5.029868001991417
+        },
+        "temporal": {
+          "first": 2.8670186460367404,
+          "p50": 3.370832829969004,
+          "p95": 3.6503118699765764
+        }
+      },
+      "batches": 12
+    },
+    "TSB-AD-U/243_SVDB_id_7_Medical_tr_11393_1st_11493.csv": {
+      "source": "SVDB",
+      "split": "evaluation",
+      "kind": "U",
+      "n": 180400,
+      "channels": 1,
+      "missing": 0,
+      "scaled_channels": 0,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.038460654637465425,
+          "events": 32,
+          "detected": 32,
+          "alerts": 4824,
+          "matched": 163,
+          "event_precision": 0.0337893864013267,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.045399643994145235,
+          "events": 32,
+          "detected": 31,
+          "alerts": 3173,
+          "matched": 162,
+          "event_precision": 0.0510557831705011,
+          "event_coverage": 0.96875
+        },
+        "robust": {
+          "vus_pr": 0.040691612934081925,
+          "events": 32,
+          "detected": 32,
+          "alerts": 1701,
+          "matched": 42,
+          "event_precision": 0.024691358024691357,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.04292121702606595,
+          "events": 32,
+          "detected": 27,
+          "alerts": 1753,
+          "matched": 79,
+          "event_precision": 0.0450656018254421,
+          "event_coverage": 0.84375
+        }
+      },
+      "seconds": {
+        "retrospective": 51.95032242598245,
+        "temporal": 37.334900527086575,
+        "robust": 0.028000021004118025,
+        "agreement": 89.3334906710661
+      },
+      "windows": 177,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "elapsed": 117.5190330449841,
+      "peak_kib": 137400,
+      "latency": {
+        "retrospective": {
+          "first": 4.649323490972165,
+          "p50": 4.649323490972165,
+          "p95": 5.230684335983824
+        },
+        "temporal": {
+          "first": 3.3029476680094376,
+          "p50": 3.350625585007947,
+          "p95": 3.676469286030624
+        }
+      },
+      "batches": 12
+    },
+    "TSB-AD-U/244_SVDB_id_8_Medical_tr_17803_1st_17903.csv": {
+      "source": "SVDB",
+      "split": "evaluation",
+      "kind": "U",
+      "n": 130400,
+      "channels": 1,
+      "missing": 0,
+      "scaled_channels": 0,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.04630065459633174,
+          "events": 25,
+          "detected": 25,
+          "alerts": 3384,
+          "matched": 103,
+          "event_precision": 0.030437352245862883,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.12231754288102475,
+          "events": 25,
+          "detected": 23,
+          "alerts": 1962,
+          "matched": 154,
+          "event_precision": 0.07849133537206932,
+          "event_coverage": 0.92
+        },
+        "robust": {
+          "vus_pr": 0.0437290797631252,
+          "events": 25,
+          "detected": 25,
+          "alerts": 2784,
+          "matched": 85,
+          "event_precision": 0.0305316091954023,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.09798370673047152,
+          "events": 25,
+          "detected": 22,
+          "alerts": 1457,
+          "matched": 115,
+          "event_precision": 0.0789293067947838,
+          "event_coverage": 0.88
+        }
+      },
+      "seconds": {
+        "retrospective": 28.597430972964503,
+        "temporal": 21.71593845199095,
+        "robust": 0.01689514989266172,
+        "agreement": 50.33687734603882
+      },
+      "windows": 128,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "elapsed": 71.8335378600168,
+      "peak_kib": 137312,
+      "latency": {
+        "retrospective": {
+          "first": 3.692391654010862,
+          "p50": 3.6065524499863386,
+          "p95": 3.8411875210003927
+        },
+        "temporal": {
+          "first": 2.780884445004631,
+          "p50": 2.746509752003476,
+          "p95": 2.780884445004631
+        }
+      },
+      "batches": 8
+    },
+    "TSB-AD-U/245_SVDB_id_9_Medical_tr_12607_1st_12707.csv": {
+      "source": "SVDB",
+      "split": "evaluation",
+      "kind": "U",
+      "n": 180400,
+      "channels": 1,
+      "missing": 0,
+      "scaled_channels": 0,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.19456974520938913,
+          "events": 150,
+          "detected": 150,
+          "alerts": 6590,
+          "matched": 658,
+          "event_precision": 0.09984825493171472,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.28126872301258443,
+          "events": 150,
+          "detected": 148,
+          "alerts": 2888,
+          "matched": 709,
+          "event_precision": 0.24549861495844874,
+          "event_coverage": 0.9866666666666667
+        },
+        "robust": {
+          "vus_pr": 0.19415876286572387,
+          "events": 150,
+          "detected": 150,
+          "alerts": 4384,
+          "matched": 486,
+          "event_precision": 0.11085766423357664,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.27097606455882545,
+          "events": 150,
+          "detected": 145,
+          "alerts": 2401,
+          "matched": 621,
+          "event_precision": 0.25864223240316536,
+          "event_coverage": 0.9666666666666667
+        }
+      },
+      "seconds": {
+        "retrospective": 46.57861501094885,
+        "temporal": 37.1697279860382,
+        "robust": 0.02865264192223549,
+        "agreement": 83.78960841306252
+      },
+      "windows": 177,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "elapsed": 109.18095451104455,
+      "peak_kib": 137292,
+      "latency": {
+        "retrospective": {
+          "first": 4.474618495965842,
+          "p50": 4.069966454000678,
+          "p95": 4.679118976986501
+        },
+        "temporal": {
+          "first": 3.6347943489672616,
+          "p50": 3.2445207000127994,
+          "p95": 3.747074647981208
+        }
+      },
+      "batches": 12
+    },
+    "TSB-AD-U/246_SVDB_id_10_Medical_tr_20100_1st_68460.csv": {
+      "source": "SVDB",
+      "split": "evaluation",
+      "kind": "U",
+      "n": 80400,
+      "channels": 1,
+      "missing": 0,
+      "scaled_channels": 0,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.015217384710317024,
+          "events": 5,
+          "detected": 5,
+          "alerts": 5291,
+          "matched": 42,
+          "event_precision": 0.007938007938007937,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.01473467580788435,
+          "events": 5,
+          "detected": 5,
+          "alerts": 1637,
+          "matched": 21,
+          "event_precision": 0.012828344532681736,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.01139988884043618,
+          "events": 5,
+          "detected": 5,
+          "alerts": 1174,
+          "matched": 13,
+          "event_precision": 0.011073253833049404,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.01563885165570322,
+          "events": 5,
+          "detected": 5,
+          "alerts": 1130,
+          "matched": 19,
+          "event_precision": 0.016814159292035398,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 24.255210611969233,
+        "temporal": 19.84970466507366,
+        "robust": 0.01446117099840194,
+        "agreement": 44.12364903400885
+      },
+      "windows": 79,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "elapsed": 70.12443074700423,
+      "peak_kib": 137132,
+      "latency": {
+        "retrospective": {
+          "first": 6.364377670979593,
+          "p50": 5.0414677349617705,
+          "p95": 6.364377670979593
+        },
+        "temporal": {
+          "first": 3.974458342010621,
+          "p50": 3.974458342010621,
+          "p95": 4.462418670998886
+        }
+      },
+      "batches": 5
+    },
+    "TSB-AD-U/247_SVDB_id_11_Medical_tr_20100_1st_23611.csv": {
+      "source": "SVDB",
+      "split": "evaluation",
+      "kind": "U",
+      "n": 80400,
+      "channels": 1,
+      "missing": 0,
+      "scaled_channels": 0,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.01827105897093244,
+          "events": 8,
+          "detected": 8,
+          "alerts": 5607,
+          "matched": 43,
+          "event_precision": 0.007668985197075085,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.016203831980952006,
+          "events": 8,
+          "detected": 4,
+          "alerts": 637,
+          "matched": 4,
+          "event_precision": 0.006279434850863423,
+          "event_coverage": 0.5
+        },
+        "robust": {
+          "vus_pr": 0.03473119631736469,
+          "events": 8,
+          "detected": 8,
+          "alerts": 815,
+          "matched": 14,
+          "event_precision": 0.01717791411042945,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.014491030826199803,
+          "events": 8,
+          "detected": 4,
+          "alerts": 425,
+          "matched": 4,
+          "event_precision": 0.009411764705882352,
+          "event_coverage": 0.5
+        }
+      },
+      "seconds": {
+        "retrospective": 23.586041160975583,
+        "temporal": 17.54077971406514,
+        "robust": 0.014622044982388616,
+        "agreement": 41.14646571909543
+      },
+      "windows": 79,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "elapsed": 70.00975972198648,
+      "peak_kib": 137584,
+      "latency": {
+        "retrospective": {
+          "first": 4.73004521796247,
+          "p50": 4.6499606459983625,
+          "p95": 5.398585021030158
+        },
+        "temporal": {
+          "first": 4.263516063045245,
+          "p50": 3.413827922020573,
+          "p95": 4.263516063045245
+        }
+      },
+      "batches": 5
+    },
+    "TSB-AD-U/248_SVDB_id_12_Medical_tr_18462_1st_18562.csv": {
+      "source": "SVDB",
+      "split": "evaluation",
+      "kind": "U",
+      "n": 130400,
+      "channels": 1,
+      "missing": 0,
+      "scaled_channels": 0,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.06903186422918713,
+          "events": 34,
+          "detected": 34,
+          "alerts": 3652,
+          "matched": 328,
+          "event_precision": 0.08981380065717415,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.12163937334157783,
+          "events": 34,
+          "detected": 34,
+          "alerts": 1308,
+          "matched": 193,
+          "event_precision": 0.14755351681957188,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.07053913850757793,
+          "events": 34,
+          "detected": 34,
+          "alerts": 2894,
+          "matched": 227,
+          "event_precision": 0.07843814789219074,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.11228734891479163,
+          "events": 34,
+          "detected": 34,
+          "alerts": 1017,
+          "matched": 170,
+          "event_precision": 0.1671583087512291,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 28.690479742886964,
+        "temporal": 23.26655540795764,
+        "robust": 0.017222639173269272,
+        "agreement": 51.98827059508767
+      },
+      "windows": 128,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "elapsed": 74.04716561996611,
+      "peak_kib": 137160,
+      "latency": {
+        "retrospective": {
+          "first": 3.8671841149916872,
+          "p50": 3.7113283049548045,
+          "p95": 3.960216704988852
+        },
+        "temporal": {
+          "first": 2.856231554003898,
+          "p50": 2.8839956920128316,
+          "p95": 3.2497945399954915
+        }
+      },
+      "batches": 8
+    },
+    "TSB-AD-U/249_SVDB_id_13_Medical_tr_50000_1st_54982.csv": {
+      "source": "SVDB",
+      "split": "evaluation",
+      "kind": "U",
+      "n": 230400,
+      "channels": 1,
+      "missing": 0,
+      "scaled_channels": 0,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.053052891502967214,
+          "events": 57,
+          "detected": 57,
+          "alerts": 6725,
+          "matched": 261,
+          "event_precision": 0.03881040892193308,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.08382211093683463,
+          "events": 57,
+          "detected": 55,
+          "alerts": 2419,
+          "matched": 226,
+          "event_precision": 0.09342703596527491,
+          "event_coverage": 0.9649122807017544
+        },
+        "robust": {
+          "vus_pr": 0.05183925890832916,
+          "events": 57,
+          "detected": 57,
+          "alerts": 3285,
+          "matched": 109,
+          "event_precision": 0.033181126331811264,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.07860132304027528,
+          "events": 57,
+          "detected": 53,
+          "alerts": 2125,
+          "matched": 196,
+          "event_precision": 0.09223529411764705,
+          "event_coverage": 0.9298245614035088
+        }
+      },
+      "seconds": {
+        "retrospective": 44.97115070105065,
+        "temporal": 40.55501770414412,
+        "robust": 0.02692175394622609,
+        "agreement": 85.56553837819956
+      },
+      "windows": 225,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "elapsed": 108.3057614559657,
+      "peak_kib": 137416,
+      "latency": {
+        "retrospective": {
+          "first": 2.9413643750012852,
+          "p50": 3.098556737008039,
+          "p95": 3.5470864780363627
+        },
+        "temporal": {
+          "first": 3.9125927940476686,
+          "p50": 2.7482552099972963,
+          "p95": 3.9125927940476686
+        }
+      },
+      "batches": 15
+    },
+    "TSB-AD-U/250_SVDB_id_14_Medical_tr_50000_1st_107354.csv": {
+      "source": "SVDB",
+      "split": "evaluation",
+      "kind": "U",
+      "n": 230400,
+      "channels": 1,
+      "missing": 0,
+      "scaled_channels": 0,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.03828342041347767,
+          "events": 6,
+          "detected": 6,
+          "alerts": 8409,
+          "matched": 329,
+          "event_precision": 0.039124747294565346,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.031108729861855283,
+          "events": 6,
+          "detected": 6,
+          "alerts": 3213,
+          "matched": 113,
+          "event_precision": 0.03516962340491752,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.02843582305996012,
+          "events": 6,
+          "detected": 6,
+          "alerts": 7658,
+          "matched": 205,
+          "event_precision": 0.026769391486027683,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.03746987078686119,
+          "events": 6,
+          "detected": 6,
+          "alerts": 2928,
+          "matched": 94,
+          "event_precision": 0.03210382513661202,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 50.05797677702503,
+        "temporal": 45.16946216701763,
+        "robust": 0.028686399979051203,
+        "agreement": 95.27303367597051
+      },
+      "windows": 225,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "elapsed": 118.80296601803275,
+      "peak_kib": 137472,
+      "latency": {
+        "retrospective": {
+          "first": 2.734140315966215,
+          "p50": 3.42029795399867,
+          "p95": 3.849463431048207
+        },
+        "temporal": {
+          "first": 3.697908928967081,
+          "p50": 2.985919617000036,
+          "p95": 3.7782980159972794
+        }
+      },
+      "batches": 15
+    },
+    "TSB-AD-U/251_SVDB_id_15_Medical_tr_5421_1st_5521.csv": {
+      "source": "SVDB",
+      "split": "evaluation",
+      "kind": "U",
+      "n": 230400,
+      "channels": 1,
+      "missing": 0,
+      "scaled_channels": 0,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.11683788403979467,
+          "events": 83,
+          "detected": 83,
+          "alerts": 7000,
+          "matched": 284,
+          "event_precision": 0.04057142857142857,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.20072489903620083,
+          "events": 83,
+          "detected": 82,
+          "alerts": 2575,
+          "matched": 284,
+          "event_precision": 0.11029126213592233,
+          "event_coverage": 0.9879518072289156
+        },
+        "robust": {
+          "vus_pr": 0.12068196280294188,
+          "events": 83,
+          "detected": 83,
+          "alerts": 5153,
+          "matched": 241,
+          "event_precision": 0.046768872501455463,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.28567444739738107,
+          "events": 83,
+          "detected": 82,
+          "alerts": 1832,
+          "matched": 298,
+          "event_precision": 0.16266375545851527,
+          "event_coverage": 0.9879518072289156
+        }
+      },
+      "seconds": {
+        "retrospective": 46.29053939197911,
+        "temporal": 44.57295718300156,
+        "robust": 0.028531220043078065,
+        "agreement": 90.91085022006882
+      },
+      "windows": 225,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "elapsed": 115.16776869399473,
+      "peak_kib": 136992,
+      "latency": {
+        "retrospective": {
+          "first": 3.1443551430129446,
+          "p50": 3.1443551430129446,
+          "p95": 3.5195836710045114
+        },
+        "temporal": {
+          "first": 3.7436956120072864,
+          "p50": 2.9918812779942527,
+          "p95": 3.988983953022398
+        }
+      },
+      "batches": 15
+    },
+    "TSB-AD-U/252_SVDB_id_16_Medical_tr_12167_1st_12267.csv": {
+      "source": "SVDB",
+      "split": "dev",
+      "kind": "U",
+      "n": 230400,
+      "channels": 1,
+      "missing": 0,
+      "scaled_channels": 0,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.041477084994383476,
+          "events": 61,
+          "detected": 61,
+          "alerts": 7093,
+          "matched": 217,
+          "event_precision": 0.03059354292964895,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.04012394450151514,
+          "events": 61,
+          "detected": 53,
+          "alerts": 32752,
+          "matched": 649,
+          "event_precision": 0.019815583781143137,
+          "event_coverage": 0.8688524590163934
+        },
+        "robust": {
+          "vus_pr": 0.04067479544447342,
+          "events": 61,
+          "detected": 61,
+          "alerts": 5479,
+          "matched": 140,
+          "event_precision": 0.025552108048914036,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.04230739261430974,
+          "events": 61,
+          "detected": 53,
+          "alerts": 7182,
+          "matched": 177,
+          "event_precision": 0.024644945697577275,
+          "event_coverage": 0.8688524590163934
+        }
+      },
+      "seconds": {
+        "retrospective": 47.57699452096131,
+        "temporal": 44.41050636698492,
+        "robust": 0.028141193033661693,
+        "agreement": 92.03035758499755
+      },
+      "windows": 225,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "elapsed": 116.06893257301999,
+      "peak_kib": 136584,
+      "latency": {
+        "retrospective": {
+          "first": 3.2461576749919914,
+          "p50": 3.2548172120004892,
+          "p95": 3.6131775149842724
+        },
+        "temporal": {
+          "first": 3.6106604490196332,
+          "p50": 3.018921462993603,
+          "p95": 4.1322414799942635
+        }
+      },
+      "batches": 15
+    },
+    "TSB-AD-U/253_SVDB_id_17_Medical_tr_17803_1st_17903.csv": {
+      "source": "SVDB",
+      "split": "evaluation",
+      "kind": "U",
+      "n": 130400,
+      "channels": 1,
+      "missing": 0,
+      "scaled_channels": 0,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.04404197621700827,
+          "events": 25,
+          "detected": 25,
+          "alerts": 2703,
+          "matched": 97,
+          "event_precision": 0.03588605253422124,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.12034101696979123,
+          "events": 25,
+          "detected": 25,
+          "alerts": 1438,
+          "matched": 142,
+          "event_precision": 0.09874826147426982,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.04749493540230176,
+          "events": 25,
+          "detected": 25,
+          "alerts": 2301,
+          "matched": 81,
+          "event_precision": 0.035202086049543675,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.08814910220972862,
+          "events": 25,
+          "detected": 24,
+          "alerts": 1057,
+          "matched": 98,
+          "event_precision": 0.09271523178807947,
+          "event_coverage": 0.96
+        }
+      },
+      "seconds": {
+        "retrospective": 28.452762308821548,
+        "temporal": 22.666076302935835,
+        "robust": 0.01597972505260259,
+        "agreement": 51.14310039370321
+      },
+      "windows": 128,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "elapsed": 73.96693048404995,
+      "peak_kib": 137556,
+      "latency": {
+        "retrospective": {
+          "first": 3.5969538189820014,
+          "p50": 3.5684788309736177,
+          "p95": 4.2406545609701425
+        },
+        "temporal": {
+          "first": 2.761553661955986,
+          "p50": 2.8497313559637405,
+          "p95": 3.0185699699795805
+        }
+      },
+      "batches": 8
+    },
+    "TSB-AD-U/254_SVDB_id_18_Medical_tr_30824_1st_30924.csv": {
+      "source": "SVDB",
+      "split": "evaluation",
+      "kind": "U",
+      "n": 230400,
+      "channels": 1,
+      "missing": 0,
+      "scaled_channels": 0,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.047153799780064315,
+          "events": 42,
+          "detected": 42,
+          "alerts": 5025,
+          "matched": 214,
+          "event_precision": 0.042587064676616916,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.044520440861172794,
+          "events": 42,
+          "detected": 40,
+          "alerts": 4561,
+          "matched": 211,
+          "event_precision": 0.04626178469633852,
+          "event_coverage": 0.9523809523809523
+        },
+        "robust": {
+          "vus_pr": 0.04468856890450314,
+          "events": 42,
+          "detected": 42,
+          "alerts": 1975,
+          "matched": 112,
+          "event_precision": 0.05670886075949367,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.04576960208310655,
+          "events": 42,
+          "detected": 40,
+          "alerts": 3252,
+          "matched": 155,
+          "event_precision": 0.0476629766297663,
+          "event_coverage": 0.9523809523809523
+        }
+      },
+      "seconds": {
+        "retrospective": 50.02863259695005,
+        "temporal": 38.74693953292444,
+        "robust": 0.026806915877386928,
+        "agreement": 88.82146400096826
+      },
+      "windows": 225,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "elapsed": 111.9093252439634,
+      "peak_kib": 137420,
+      "latency": {
+        "retrospective": {
+          "first": 3.397842562000733,
+          "p50": 3.3840504169929773,
+          "p95": 4.111012101988308
+        },
+        "temporal": {
+          "first": 2.7089309740113094,
+          "p50": 2.658185450010933,
+          "p95": 3.3234395619947463
+        }
+      },
+      "batches": 15
+    },
+    "TSB-AD-U/255_SVDB_id_19_Medical_tr_50000_1st_54982.csv": {
+      "source": "SVDB",
+      "split": "evaluation",
+      "kind": "U",
+      "n": 230400,
+      "channels": 1,
+      "missing": 0,
+      "scaled_channels": 0,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.04478004184926582,
+          "events": 57,
+          "detected": 57,
+          "alerts": 7336,
+          "matched": 203,
+          "event_precision": 0.02767175572519084,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.08062574360103567,
+          "events": 57,
+          "detected": 54,
+          "alerts": 1966,
+          "matched": 184,
+          "event_precision": 0.0935910478128179,
+          "event_coverage": 0.9473684210526315
+        },
+        "robust": {
+          "vus_pr": 0.04490684908495534,
+          "events": 57,
+          "detected": 57,
+          "alerts": 2322,
+          "matched": 116,
+          "event_precision": 0.04995693367786391,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.07486371565357706,
+          "events": 57,
+          "detected": 54,
+          "alerts": 1853,
+          "matched": 167,
+          "event_precision": 0.0901241230437129,
+          "event_coverage": 0.9473684210526315
+        }
+      },
+      "seconds": {
+        "retrospective": 52.143234931107145,
+        "temporal": 51.8016494109761,
+        "robust": 0.03242864599451423,
+        "agreement": 103.99443628411973
+      },
+      "windows": 225,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "elapsed": 129.92120886198245,
+      "peak_kib": 137236,
+      "latency": {
+        "retrospective": {
+          "first": 3.249483145016711,
+          "p50": 3.4240279959631152,
+          "p95": 4.3190926049719565
+        },
+        "temporal": {
+          "first": 3.6863422599853948,
+          "p50": 3.5973298140452243,
+          "p95": 4.92758950998541
+        }
+      },
+      "batches": 15
+    },
+    "TSB-AD-U/256_SVDB_id_20_Medical_tr_6264_1st_6364.csv": {
+      "source": "SVDB",
+      "split": "evaluation",
+      "kind": "U",
+      "n": 230400,
+      "channels": 1,
+      "missing": 0,
+      "scaled_channels": 0,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.041566318436313254,
+          "events": 45,
+          "detected": 45,
+          "alerts": 5150,
+          "matched": 160,
+          "event_precision": 0.031067961165048542,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.050598011050645486,
+          "events": 45,
+          "detected": 45,
+          "alerts": 2939,
+          "matched": 111,
+          "event_precision": 0.037767948281728476,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.04284640989477414,
+          "events": 45,
+          "detected": 45,
+          "alerts": 3458,
+          "matched": 111,
+          "event_precision": 0.03209947946790052,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.04683443344586007,
+          "events": 45,
+          "detected": 43,
+          "alerts": 2733,
+          "matched": 91,
+          "event_precision": 0.03329674350530552,
+          "event_coverage": 0.9555555555555556
+        }
+      },
+      "seconds": {
+        "retrospective": 49.96169472485781,
+        "temporal": 45.02678948204266,
+        "robust": 0.030837015016004443,
+        "agreement": 95.0332527498249
+      },
+      "windows": 225,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "elapsed": 120.91616903396789,
+      "peak_kib": 137288,
+      "latency": {
+        "retrospective": {
+          "first": 3.279132209951058,
+          "p50": 3.3476275699795224,
+          "p95": 3.8066664649522863
+        },
+        "temporal": {
+          "first": 3.8284266460104845,
+          "p50": 2.8765194680308923,
+          "p95": 4.64259577303892
+        }
+      },
+      "batches": 15
+    }
+  },
+  "groups": {
+    "SVDB/M/evaluation": {
+      "series": 28,
+      "observations": 5910000,
+      "temporal_missing": 0,
+      "methods": {
+        "retrospective": {
+          "events": 1988,
+          "detected": 1988,
+          "alerts": 150822,
+          "matched": 10059,
+          "macro_vus_pr": 0.08564354514387815,
+          "improved": 0,
+          "worse": 0,
+          "seconds": 1262.091042553715
+        },
+        "temporal": {
+          "events": 1988,
+          "detected": 1842,
+          "alerts": 201997,
+          "matched": 12825,
+          "macro_vus_pr": 0.13837454331453897,
+          "improved": 25,
+          "worse": 3,
+          "seconds": 1056.0670494459337
+        },
+        "robust": {
+          "events": 1988,
+          "detected": 1985,
+          "alerts": 116534,
+          "matched": 7887,
+          "macro_vus_pr": 0.09203625888061855,
+          "improved": 19,
+          "worse": 9,
+          "seconds": 1.4094173387275077
+        },
+        "agreement": {
+          "events": 1988,
+          "detected": 1830,
+          "alerts": 87976,
+          "matched": 7943,
+          "macro_vus_pr": 0.11947873093679869,
+          "improved": 28,
+          "worse": 0,
+          "seconds": 2319.377728926833
+        }
+      }
+    },
+    "SVDB/M/dev": {
+      "series": 3,
+      "observations": 510800,
+      "temporal_missing": 0,
+      "methods": {
+        "retrospective": {
+          "events": 129,
+          "detected": 129,
+          "alerts": 11924,
+          "matched": 452,
+          "macro_vus_pr": 0.07248180685916082,
+          "improved": 0,
+          "worse": 0,
+          "seconds": 107.55978975008475
+        },
+        "temporal": {
+          "events": 129,
+          "detected": 126,
+          "alerts": 10193,
+          "matched": 599,
+          "macro_vus_pr": 0.22429486898490503,
+          "improved": 3,
+          "worse": 0,
+          "seconds": 89.56781778408913
+        },
+        "robust": {
+          "events": 129,
+          "detected": 126,
+          "alerts": 8410,
+          "matched": 380,
+          "macro_vus_pr": 0.08047174487939805,
+          "improved": 1,
+          "worse": 2,
+          "seconds": 0.13064081792254
+        },
+        "agreement": {
+          "events": 129,
+          "detected": 124,
+          "alerts": 6761,
+          "matched": 451,
+          "macro_vus_pr": 0.15233824766166962,
+          "improved": 3,
+          "worse": 0,
+          "seconds": 197.22025298222434
+        }
+      }
+    },
+    "SVDB/U/evaluation": {
+      "series": 18,
+      "observations": 3016800,
+      "temporal_missing": 0,
+      "methods": {
+        "retrospective": {
+          "events": 641,
+          "detected": 641,
+          "alerts": 97375,
+          "matched": 4057,
+          "macro_vus_pr": 0.06188556587932645,
+          "improved": 0,
+          "worse": 0,
+          "seconds": 697.2809753315523
+        },
+        "temporal": {
+          "events": 641,
+          "detected": 624,
+          "alerts": 41694,
+          "matched": 3394,
+          "macro_vus_pr": 0.08869869652609662,
+          "improved": 12,
+          "worse": 6,
+          "seconds": 579.0722812971799
+        },
+        "robust": {
+          "events": 641,
+          "detected": 641,
+          "alerts": 51867,
+          "matched": 2431,
+          "macro_vus_pr": 0.061306418851971065,
+          "improved": 9,
+          "worse": 9,
+          "seconds": 0.4101626590709202
+        },
+        "agreement": {
+          "events": 641,
+          "detected": 610,
+          "alerts": 31796,
+          "matched": 2798,
+          "macro_vus_pr": 0.08836195467538692,
+          "improved": 13,
+          "worse": 5,
+          "seconds": 1276.9916701811599
+        }
+      }
+    },
+    "SVDB/U/dev": {
+      "series": 2,
+      "observations": 410800,
+      "temporal_missing": 0,
+      "methods": {
+        "retrospective": {
+          "events": 87,
+          "detected": 87,
+          "alerts": 15136,
+          "matched": 320,
+          "macro_vus_pr": 0.043770844198148084,
+          "improved": 0,
+          "worse": 0,
+          "seconds": 93.14873847091803
+        },
+        "temporal": {
+          "events": 87,
+          "detected": 79,
+          "alerts": 35117,
+          "matched": 769,
+          "macro_vus_pr": 0.1048062666734678,
+          "improved": 1,
+          "worse": 1,
+          "seconds": 80.95169120206265
+        },
+        "robust": {
+          "events": 87,
+          "detected": 87,
+          "alerts": 10647,
+          "matched": 218,
+          "macro_vus_pr": 0.04724093256309428,
+          "improved": 1,
+          "worse": 1,
+          "seconds": 0.057567425013985485
+        },
+        "agreement": {
+          "events": 87,
+          "detected": 79,
+          "alerts": 9344,
+          "matched": 292,
+          "macro_vus_pr": 0.09242769855374422,
+          "improved": 2,
+          "worse": 0,
+          "seconds": 174.1891106821131
+        }
+      }
+    }
+  }
+}

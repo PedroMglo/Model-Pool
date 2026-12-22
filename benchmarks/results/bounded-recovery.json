@@ -1,0 +1,53 @@
+{
+  "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "network": {
+    "interfaces": [
+      "lo"
+    ],
+    "ipv4_routes": 0,
+    "external_ipv6_routes": 0
+  },
+  "wheel": "86c19b5db6f727c7e113b8c5e252ab391228c23680c790b22320abacf6ef3212",
+  "helpers": {
+    "examples/bounded_client.py": "690857452248e8e169b6f39d041ad9204c8e9e345e90f06794130b8f95174634",
+    "benchmarks/bounded_recovery.py": "dee483935e22180de21ed2707f63177acea25fa5f57dd67f35371409b03ea194",
+    "benchmarks/stdio_continuity.py": "b8ffd58ab4cbf6c23364d36f2419cefc2d32b962813b9beae7d7cdadb2a35d71",
+    "benchmarks/isolation_probe.py": "baef16422f7bd164c8f02a5336391f901839c1f31cd77c6bbf5c66bc3d551c55",
+    "benchmarks/stdio_start.py": "edd694ad539ec6bc13ae83c318afba675adce30aec4036fb68dfecbb7711fa24"
+  },
+  "trials": {
+    "deadline": {
+      "failure": "unknown",
+      "cleanup": "terminated",
+      "revoked_before_close": true,
+      "next": "revoked_then_new",
+      "accepted_sessions": 2,
+      "explicit_calls": 4
+    },
+    "cancel": {
+      "failure": "cancelled",
+      "cleanup": "terminated",
+      "revoked_before_close": true,
+      "next": "revoked_then_new",
+      "accepted_sessions": 2,
+      "explicit_calls": 4
+    },
+    "rejected": {
+      "failure": "rejected",
+      "cleanup": "exited",
+      "revoked_before_close": true,
+      "next": "revoked_then_new",
+      "accepted_sessions": 2,
+      "explicit_calls": 4
+    },
+    "policy": {
+      "failure": "unknown",
+      "cleanup": "terminated",
+      "revoked_before_close": true,
+      "next": "not_sent",
+      "accepted_sessions": 1,
+      "explicit_calls": 2
+    }
+  },
+  "scope": "Local single-flight client, deterministic word counts. Simulated loss in the first server only. No replay. A stale-grant check is an explicit new request. No claim for remote consumers or attached workers."
+}

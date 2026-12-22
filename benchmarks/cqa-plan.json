@@ -1,0 +1,91 @@
+{
+  "arms": {
+    "adaptive": {},
+    "local": {
+      "retrieval_support_limit": 1
+    },
+    "native": {
+      "exclude": [
+        "embed"
+      ]
+    },
+    "primary": {
+      "exclude_models": [
+        "paraphrase-minilm"
+      ]
+    },
+    "secondary": {
+      "exclude_models": [
+        "e5-small"
+      ]
+    }
+  },
+  "cards": {
+    "corpus": "fed31ba043da3c19d38ee13ed1d92d5a75328b3d169155ded7a4a7d499614fa5",
+    "qrels": "fd34a2830e557f1e32d46d0b34a218d280c9800ee4071579610d4ff587b4fd45"
+  },
+  "case_seconds": 1200,
+  "corpus": 40221,
+  "delivery": "44370c19b04f03e6146446bebd567842a23e704b364f35edc5bf1a288ba89300",
+  "development": "1e8a64d69f027d1e046188c1720d0cd6d298aa5bd3719cd90564ed9db5f70013",
+  "engine": "b60d43d310361c1840ef6a77b3a3cfe89034b470d6d7d11dc6ec32125513f54b",
+  "execution": "Six isolated CPU stores. Preview and analyze all five arms in rotating order. All local requests also via diagnostic ask PT and EN, and CLI. No retries. Shared preparation charged to each case. Seal all predictions before reading positive judgments.",
+  "files": {
+    "corpus/english/corpus/corpus-00000-of-00001.parquet": "1b8a14acc4a2e100f1838c33dbe8e928101e4169f7c5976f09b3980fbb078ece",
+    "corpus/english/queries/queries-00000-of-00001.parquet": "350f89d64998c55ac9c76162a4a49ec46495616ad1a639d94cb050d7a1f49271",
+    "qrels/english/test.tsv": "d9377c26abd502f470a5ff331e36209662fc5d091fe824201e663620b5434b6a"
+  },
+  "hardware": "248cd6cb9410d3e66cdc642e837c7c6aee5009e0dfe7f05a6da70b30e93b1391",
+  "helpers": {
+    "benchmarks/bitext.py": "5086f4555add6872f75efa2f24ff61c3d6386e2e8e3fdc6e629716dfea6134e0",
+    "benchmarks/check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+    "benchmarks/cqa_read.py": "f5342f102c315ee7d38705eaedc03409d059462ff9d4764b2e49fafe57ce7034",
+    "benchmarks/cqa_score.py": "7205738cb0e2668792cb6eabbca71b313d23cb2f7c7318a638e330c7a60af346",
+    "benchmarks/cqa_trial.py": "7128f13f6c99a290befe74b18c71f4dda4a51a8ad7c6fa6e01956ff090fe826e",
+    "benchmarks/disconnected_trial.py": "18ed05971ff11b4a8f7e2cee97759c37c1d5014a044ba06bf9c381dc67f3299b",
+    "benchmarks/entity_validation.py": "5f9d534b102ff66fa8899bcf85ec971ee860a12bd334714c55bd7384a2f5c1da",
+    "benchmarks/faquad_score.py": "b37f127d42be7e205c2d9073c0169b9226e374ec4a5e17657f976f377ed54058",
+    "benchmarks/horizon_trial.py": "ee6ecf12a09179ec96192abd9e2ccca4a44a953bb4bbc184da49025f294ea1e4",
+    "benchmarks/paired.py": "ee9014bfa4bc4918b30dd8bed73a5e658c404b1938ca7122a8039216bfe34516",
+    "benchmarks/passage_score.py": "53b70c954e89798f2101279c917dd489e28e792f89e5e588c80ac74752c2219c",
+    "benchmarks/passage_trial.py": "9f175199e50b1ddbfdb4b5e360930d76aff1525e354154ab05c89c45f9e36834",
+    "benchmarks/peer_passages_score.py": "123b9ff83d1c98c3cce2bf2ae4b1eb8f25a9d113b10707afd950c2271a941936",
+    "benchmarks/route_matrix.py": "851044544bdaa7c9981b5eecfc6c58a8ec8327b72311ec01db91ca79349c4433",
+    "benchmarks/squad_context.py": "d4abc48ff869805537ed151fafa7b5f400dac7a16ddb95d5ad4cf0b434986170",
+    "examples/passage_index.py": "a3d53e6e30b20ae95bdc3d2d51bb90ed55eac288bf1bf8ff02031e9c98658b3d"
+  },
+  "jobs": 6,
+  "models": {
+    "e5-small": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "paraphrase-minilm": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42"
+  },
+  "n": 1570,
+  "network": {
+    "external_ipv6_routes": 0,
+    "interfaces": [
+      "lo"
+    ],
+    "ipv4_routes": 0
+  },
+  "partition": "ef833351b8fec350d079f86c71b354e16302d2c49e60d39847e82714b78187ec",
+  "policy": {
+    "max_mib": 3500,
+    "max_seconds": 120,
+    "max_steps": 3,
+    "max_threads": 1
+  },
+  "primary": "Compare directly executed lexical limit one against adaptive. Unique first suggestion only. Positive qrel is correct, all other suggestions count as misses, including shortlist failures. Loss 10 per miss, 1 per abstention. Require >=98% precision, positive lower paired savings and no extra loads. Cluster by connected components of shared positive judgments.",
+  "prompts": [
+    "Ordena as passagens por relev\u00e2ncia",
+    "Sort the excerpts by relevance"
+  ],
+  "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "pyarrow": "26.0.1",
+  "revisions": {
+    "cqadupstack": "e84b7220ce5a4e6c49aeb568983b0ec5a7584c2c",
+    "cqadupstack-qrels": "13595a9f221256a9a21e91c8b0fed3563382b6a7"
+  },
+  "secondary": "Global index, native, both single-model paths, individual votes, semantic pair, full fusion, constant abstention. Count novel and lost hits, exact matches, coverage, shortlist recall, cost at 1 and 50, trace and route parity. No deployment. Incomplete judgments do not establish non-duplication.",
+  "selection": "Full test split. English queries and titles only. Top eight positive BM25 word candidates from 40221 titles. Hash document ID breaks cutoff ties. Global suggestion withheld on tied leaders. Shuffle by hash of query and document IDs. Never append a gold title. Preserve exact matches.",
+  "source": "BEIR CQADupStack English, Hoogeveen, Verspoor and Baldwin. Cards CC BY-SA 4.0, Stack Exchange contributions CC BY-SA by revision. Private local evaluation only."
+}

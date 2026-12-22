@@ -1,0 +1,265 @@
+{
+  "version": "0.4.2",
+  "daily": [
+    {
+      "split": "dev",
+      "n": 192,
+      "passed": 192,
+      "failed": [],
+      "supported": 153,
+      "selection": 1.0,
+      "accepted": 153,
+      "precision": 1.0,
+      "coverage": 0.796875,
+      "resolved_without_generation": 1.0,
+      "p50_ms": 215.06647099158727,
+      "p95_ms": 778.1695530284196,
+      "requests_per_second": 5.118079128267646,
+      "peak_tree_kib": 65792,
+      "loads": 0,
+      "generations": 0
+    },
+    {
+      "split": "final",
+      "n": 168,
+      "passed": 168,
+      "failed": [],
+      "supported": 133,
+      "selection": 1.0,
+      "accepted": 133,
+      "precision": 1.0,
+      "coverage": 0.7916666666666666,
+      "resolved_without_generation": 1.0,
+      "p50_ms": 216.1060495127458,
+      "p95_ms": 700.5106710130349,
+      "requests_per_second": 5.024249292471988,
+      "peak_tree_kib": 65792,
+      "loads": 0,
+      "generations": 0
+    }
+  ],
+  "editing": [
+    {
+      "seconds": 294.222,
+      "words": 615,
+      "windows": [
+        [
+          97.239,
+          115.243
+        ],
+        [
+          115.743,
+          140.692
+        ]
+      ]
+    },
+    {
+      "budget_mib": 6000,
+      "status": "partial",
+      "ms": 436,
+      "issues": [
+        "quality_threshold",
+        "quality_threshold"
+      ]
+    },
+    {
+      "budget_mib": 2100,
+      "status": "ok",
+      "ms": 28136,
+      "model": "whisper-base",
+      "wer": 0.3772357723577236,
+      "segments": 59,
+      "hits": [
+        97.3,
+        128.75
+      ],
+      "strict": false,
+      "suggestions": [],
+      "source_clips_exact": 2,
+      "source_clips_for_review": 2
+    },
+    {
+      "budget_mib": 2300,
+      "status": "ok",
+      "ms": 68641,
+      "model": "whisper-small",
+      "wer": 0.2845528455284553,
+      "segments": 62,
+      "hits": [
+        97.18
+      ],
+      "strict": false,
+      "suggestions": [
+        127.67
+      ],
+      "source_clips_exact": 1,
+      "source_clips_for_review": 2
+    },
+    {
+      "budget_mib": 2300,
+      "status": "ok",
+      "ms": 67991,
+      "model": "whisper-small",
+      "wer": 0.2845528455284553,
+      "segments": 62,
+      "hits": [
+        97.18
+      ],
+      "strict": true,
+      "suggestions": [],
+      "source_clips_exact": 1,
+      "source_clips_for_review": 1
+    }
+  ],
+  "speech_search": {
+    "cases": 4,
+    "failed": [],
+    "metrics": {
+      "video_review": {
+        "exact": 0,
+        "variant_times": [
+          5.0,
+          22.0
+        ]
+      },
+      "audio_review": {
+        "exact": 0,
+        "variant_times": [
+          5.0,
+          22.0
+        ]
+      },
+      "execution": {
+        "p50_ms": 6401.0,
+        "p95_ms": 6481,
+        "max_kib": 648376,
+        "ok": 4,
+        "generations": 0
+      }
+    }
+  },
+  "operations_history_monthly": {
+    "cases": 51,
+    "failed": [],
+    "metrics": {
+      "forecast": {
+        "n": 40,
+        "mae": 0.10223176691729324,
+        "last_mae": 0.164
+      },
+      "monthly": {
+        "n": 72,
+        "mae": 0.1273534899310379,
+        "last_mae": 0.1461111111111111,
+        "seasonal_mae": 0.16819444444444442
+      },
+      "m3": {
+        "series": 24,
+        "smape": 14.933702606326111
+      },
+      "execution": {
+        "p50_ms": 234,
+        "p95_ms": 320,
+        "max_kib": 56928,
+        "ok": 47,
+        "generations": 0
+      }
+    }
+  },
+  "small_briefing": {
+    "cases": 12,
+    "failed": [
+      "spoken-pt"
+    ],
+    "metrics": {
+      "briefing_pt": {
+        "mean_event_cer": 0.0,
+        "wer": 0.20967741935483872,
+        "slides_seen": 7,
+        "expected_cuts": 6,
+        "cuts": [
+          6.0,
+          12.0,
+          18.0,
+          24.0,
+          30.0,
+          36.0
+        ],
+        "aligned_samples": 9
+      },
+      "briefing_en": {
+        "mean_event_cer": 0.0,
+        "wer": 0.016129032258064516,
+        "slides_seen": 7,
+        "expected_cuts": 6,
+        "cuts": [
+          6.0,
+          12.0,
+          18.0,
+          24.0,
+          30.0,
+          36.0
+        ],
+        "aligned_samples": 8
+      },
+      "concurrency": {
+        "preview_available": true,
+        "withheld_revoked_result": true
+      },
+      "execution": {
+        "p50_ms": 2718,
+        "p95_ms": 9089,
+        "max_kib": 676948,
+        "ok": 9,
+        "generations": 0
+      }
+    }
+  },
+  "base_briefing": {
+    "cases": 12,
+    "failed": [],
+    "metrics": {
+      "briefing_pt": {
+        "mean_event_cer": 0.0,
+        "wer": 0.2903225806451613,
+        "slides_seen": 7,
+        "expected_cuts": 6,
+        "cuts": [
+          6.0,
+          12.0,
+          18.0,
+          24.0,
+          30.0,
+          36.0
+        ],
+        "aligned_samples": 9
+      },
+      "briefing_en": {
+        "mean_event_cer": 0.0,
+        "wer": 0.016129032258064516,
+        "slides_seen": 7,
+        "expected_cuts": 6,
+        "cuts": [
+          6.0,
+          12.0,
+          18.0,
+          24.0,
+          30.0,
+          36.0
+        ],
+        "aligned_samples": 8
+      },
+      "concurrency": {
+        "preview_available": true,
+        "withheld_revoked_result": true
+      },
+      "execution": {
+        "p50_ms": 3210,
+        "p95_ms": 6322,
+        "max_kib": 389444,
+        "ok": 9,
+        "generations": 0
+      }
+    }
+  }
+}

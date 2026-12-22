@@ -3,15 +3,17 @@ import base64
 import binascii
 import json
 import logging
-import sys
-import re
 import os
+import re
 import shutil
 import subprocess
+import sys
 import tempfile
 import time
 from pathlib import Path
-from .contracts import PoolError
+
+from .errors import EmptyOCR, PoolError
+
 
 def _matrix(rows):
     if not rows or len(rows) > 1024 or not rows[0] or len(rows[0]) > 32 or any(len(row) != len(rows[0]) for row in rows):
@@ -24,25 +26,84 @@ def builtins(cap, data):
         if language == "sql":
             import sqlglot
             expressions = sqlglot.parse(data["code"], read=data.get("sql_dialect") or None)
-            return {"statements": [x.key for x in expressions if x], "tables": [t.sql() for x in expressions if x for t in x.find_all(sqlglot.exp.Table)], "limitations": ["Syntax only; no database execution."]}
+            from sqlglot.optimizer.scope import traverse_scope
+
+            statements = [x for x in expressions if x]
+            if not statements:
+                raise PoolError("empty_result", "No SQL statements")
+            tables = []
+            for statement in statements:
+                virtual = {
+                    id(node)
+                    for scope in traverse_scope(statement)
+                    for node, source in scope.selected_sources.values()
+                    if not isinstance(source, sqlglot.exp.Table)
+                }
+                for table in statement.find_all(sqlglot.exp.Table):
+                    if id(table) not in virtual:
+                        tables.append(".".join(part.sql() for part in table.parts))
+            return {
+                "references": [c.sql() for x in statements for c in x.find_all(sqlglot.exp.Column)][:500],
+                "statements": [x.key for x in statements],
+                "tables": list(dict.fromkeys(tables)),
+                "limitations": ["Syntax only. No database execution or view resolution."],
+            }
         import importlib
+
         from tree_sitter import Language, Parser
         grammar = importlib.import_module("tree_sitter_" + language)
         tree = Parser(Language(grammar.language())).parse(data["code"].encode())
+        # A JSON key is represented by its pair. Escape fragments are lexical
+        # details and should not consume the bounded structural traversal.
+        compact_json = language == "json" and not tree.root_node.has_error
+        key_cut = False
         nodes = []
+        symbols, imports, references, diagnostics = [], [], [], []
         todo = [tree.root_node]
         while todo and len(nodes) < 500:
             node = todo.pop()
+            line = node.start_point.row + 1
+            if node.is_error or node.is_missing:
+                diagnostics.append({"line":line,"type":node.type})
+            if node.type in ("function_item","struct_item","enum_item","trait_item","mod_item","function_definition","class_definition","pair","block_mapping_pair","flow_pair"):
+                name = node.child_by_field_name("name") or node.child_by_field_name("key")
+                if name:
+                    if compact_json:
+                        try:
+                            encoded = json.loads(name.text.decode()).encode()
+                        except (ValueError, UnicodeError) as exc:
+                            raise PoolError("invalid_input", "Invalid JSON key") from exc
+                        key_cut |= len(encoded) > 256
+                        label = encoded[:256].decode(errors="ignore")
+                    else:
+                        label = name.text[:256].decode(errors="replace").strip('"')
+                    symbols.append({"name": label, "kind": node.type, "line": line})
+            if node.type in ("use_declaration","extern_crate_declaration","import_statement","import_from_statement"):
+                imports.append({"module":node.text[:512].decode(errors="replace"),"line":line})
+            if node.type in ("identifier","alias","type_identifier"):
+                references.append({"name":node.text[:256].decode(errors="replace"),"line":line})
             if node.is_named:
                 nodes.append({"type": node.type, "line": node.start_point.row + 1})
+            if compact_json and node.type == "string":
+                continue
+            if compact_json and node.type == "pair":
+                value = node.child_by_field_name("value")
+                if value is not None:
+                    todo.append(value)
+                    continue
             todo.extend(reversed(node.children))
-        result = {"has_error": tree.root_node.has_error, "nodes": nodes, "limitations": ["Up to 500 AST nodes; no code execution or semantic proof."]}
-        ruff=Path(sys.executable).parent/"ruff"
-        if language == "python" and (ruff.is_file() or shutil.which("ruff")):
-            r = subprocess.run([str(ruff) if ruff.is_file() else "ruff","check","--isolated","--no-cache","--output-format","json","--stdin-filename","input.py","-"],
-                               input=data["code"],capture_output=True,text=True,timeout=10)
-            if r.returncode in (0,1):
-                result["ruff_diagnostics"] = json.loads(r.stdout)[:200]
+        result = {"symbols":symbols,"imports":imports,"references":references,"diagnostics":diagnostics,"truncated":bool(todo),"has_error": tree.root_node.has_error, "nodes": nodes, "limitations": ["Up to 500 AST nodes; no code execution or semantic proof."]}
+        if compact_json:
+            result["truncated"] |= key_cut
+            result["limitations"].append(
+                "JSON pairs represent decoded keys up to 256 UTF-8 bytes. "
+                "Strings are leaves. Key tokens are omitted from the node list."
+            )
+        if language == "python":
+            from .code_analysis import lint_python
+
+            result.update(lint_python(data["code"]))
+            result["truncated"] |= result["ruff_status"] == "truncated"
         return result
     if cap == "solve_linear":
         import sympy as sp
@@ -52,7 +113,8 @@ def builtins(cap, data):
         A = sp.Matrix([[sp.Rational(str(x)) for x in row] for row in a])
         B = sp.Matrix([sp.Rational(str(x)) for x in b])
         sol = sp.linsolve((A, B))
-        return {"solution": str(sol), "consistent": sol != sp.EmptySet, "limitations": ["Exact rational linear system; not arbitrary expression evaluation."]}
+        unique = sol != sp.EmptySet and all(v.is_Rational for v in next(iter(sol)))
+        return {"rational_values": [str(v) for v in next(iter(sol))] if unique else None, "solution": str(sol), "consistent": sol != sp.EmptySet, "limitations": ["Exact rational linear system; not arbitrary expression evaluation."]}
     if cap == "check_constraints":
         from z3 import Int, Solver, sat
         variables = [Int(f"x{i}") for i in range(len(data["matrix"][0]))]
@@ -73,6 +135,8 @@ def builtins(cap, data):
         model = cp_model.CpModel()
         xs = [model.new_bool_var(f"x{i}") for i in range(len(weights))]
         model.add(sum(int(w)*x for w,x in zip(weights,xs)) <= int(capacity))
+        if data.get("selection_max_items") is not None:
+            model.add(sum(xs) <= data["selection_max_items"])
         model.maximize(sum(int(v)*x for v,x in zip(values,xs)))
         solver = cp_model.CpSolver()
         solver.parameters.max_time_in_seconds = 5
@@ -87,6 +151,31 @@ def builtins(cap, data):
         from .statistics import posterior
         return posterior(data["values"])
     if cap == "detect_anomalies":
+        if data.get("anomaly_windows"):
+            # A fresh fit/context for each window. Share only the worker process.
+            windows = data["anomaly_windows"]
+            parts = [
+                builtins(cap, {"matrix": rows, "anomaly_mode": data.get("anomaly_mode")})
+                for rows in windows
+            ]
+            scores = [v for part in parts for v in part["scores"]]
+            merged = {
+                "scores": scores,
+                "anomalies": [i for i, v in enumerate(scores) if v < 0],
+                "window_sizes": list(map(len, windows)),
+                "limitations": parts[0]["limitations"],
+            }
+            if data.get("anomaly_mode") == "temporal":
+                merged.update(
+                    method=parts[0]["method"],
+                    contexts=[p["context"] for p in parts],
+                    channels=[j for p in parts for j in p["channels"]],
+                )
+            return merged
+        if data.get("anomaly_mode") == "temporal":
+            from .temporal import temporal_anomalies
+
+            return temporal_anomalies(_matrix(data["matrix"]))
         from sklearn.ensemble import IsolationForest
         rows = _matrix(data["matrix"])
         if len(rows) < 10:
@@ -129,34 +218,53 @@ def specialized(job):
             for filename in ("config.json","spm.model","tokenizer_config.json"):
                 (local/filename).symlink_to(deps["gliner-backbone"]/filename)
             model = GLiNER.from_pretrained(str(local), local_files_only=True, map_location="cpu")
-            if len(list(model.data_processor.words_splitter(data["text"]))) > cfg["max_len"]:
-                raise PoolError("token_limit", "Split entity inputs into shorter spans")
+            from .entity_spans import extract
             model.eval()
             job["loaded"] = time.monotonic()
             with torch.no_grad():
-                entities = model.predict_entities(data["text"], data["labels"], threshold=.5)
-        return {"entities": entities, "limitations": ["Uncalibrated entity scores; benchmark multilingual precision and recall."]}
+                return extract(model, data, cfg["max_len"])
     with tempfile.TemporaryDirectory() as tmp:
         if cap == "ocr":
             if not shutil.which("tesseract"):
                 raise PoolError("dependency_missing", "Install system tesseract via repository setup")
             file = _file(data,tmp,{"png","jpg","jpeg","tiff"})
-            lang = {"pt":"por","en":"eng","multilingual":"por+eng"}[job["language"]]
-            r = subprocess.run(["tesseract",str(file),"stdout","--tessdata-dir",str(directory),"-l",lang],capture_output=True,text=True,timeout=45)
-            if r.returncode:
-                raise PoolError("ocr_failure", "Tesseract failed on supplied image")
-            return {"text": r.stdout[:100000], "text_detected": bool(r.stdout.strip()),
-                    "truncated": len(r.stdout) > 100000,
-                    "limitations": ["OCR may misread characters; empty output means no text recognized, not proof of no text; limited to 100k chars."]}
+            # Tesseract also accepts a text manifest of local image paths.
+            # Decode as a single raster before sending pixels on stdin.
+            from PIL import Image, ImageOps
+
+            from .media import recognize
+            with Image.open(file) as image:
+                if image.format not in {"JPEG","PNG","TIFF"} or image.width * image.height > 24000000:
+                    raise PoolError("invalid_input", "Expected one image up to 24 MP")
+                text = recognize(ImageOps.exif_transpose(image).convert("RGB"), str(directory), job["language"], limit=100001)
+            if not text:
+                raise EmptyOCR()
+            return {"text":text[:100000],"text_detected":True,"truncated":len(text)>100000,
+                    "limitations":["OCR can misread characters. First image only, limited to 100k chars."]}
         if cap == "transcribe":
+            from .decisions import AUDIO, VIDEO
             from .media import speech
-            file = _file(data,tmp,{"wav","mp3","flac","m4a","ogg"})
-            result,lang,job["loaded"] = speech(file,directory,job["language"],job["threads"],300)
+            file = Path(job["local_file"]) if job.get("local_file") else _file(data,tmp,AUDIO | VIDEO)
+            # Internal paired qualification only. No consumer precision override.
+            result,lang,job["loaded"] = speech(
+                file,directory,job["language"],job["threads"],300,
+                compute_type=job.get("options",{}).get("speech_precision","int8"),
+                provider=job.get("asr_provider"),
+                fixed=job.get("fixed_speech", False),
+                guard=job.get("speech_repetition_guard", False),
+            )
             return {"language":lang, "segments":result, "limitations":["Speech recognition may omit or misrecognize words."]}
         if cap == "analyze_document":
+            from docling.datamodel.accelerator_options import (
+                AcceleratorDevice,
+                AcceleratorOptions,
+            )
             from docling.datamodel.base_models import InputFormat
-            from docling.datamodel.pipeline_options import PdfPipelineOptions, TableFormerMode, TesseractCliOcrOptions
-            from docling.datamodel.accelerator_options import AcceleratorOptions, AcceleratorDevice
+            from docling.datamodel.pipeline_options import (
+                PdfPipelineOptions,
+                TableFormerMode,
+                TesseractCliOcrOptions,
+            )
             from docling.document_converter import DocumentConverter, PdfFormatOption
             file = _file(data,tmp,{"pdf","docx","xlsx","pptx"})
             if file.suffix==".pdf":
@@ -187,7 +295,12 @@ def specialized(job):
                     cells=supplement(file,deps["tesseract-fast"],job["language"])
                 except (OSError,ValueError,RuntimeError,subprocess.SubprocessError):
                     errors.append({"component":"grid_ocr","code":"inference_failed"})
-            return {"cell_evidence":cells,"errors":errors,"pages":len(conversion.document.pages),"tables":len(conversion.document.tables),"markdown":markdown[:100000],"truncated":len(markdown)>100000,"limitations":["At most 30 pages and 100k output chars; verify extracted table values. No orientation weights, supply upright scans."]}
+            return {
+                **document_output(markdown, errors),
+                "cell_evidence": cells,
+                "pages": len(conversion.document.pages),
+                "tables": len(conversion.document.tables),
+            }
     raise PoolError("unsupported_capability",cap)
 
 
@@ -202,10 +315,39 @@ def prepare_tessdata(parent, weights):
     return directory
 
 
+MARKDOWN_LIMIT = 100000
+FORMULA_PLACEHOLDER = re.compile(r"<!--\s*formula-not-decoded\s*-->", re.IGNORECASE)
+
+
+def document_output(markdown, errors):
+    """Unresolved layout markers are gaps even when the surrounding text is useful."""
+    markers = sum(1 for _ in FORMULA_PLACEHOLDER.finditer(markdown))
+    issues = list(errors)
+    if markers:
+        issues.append({"component": "analyze_document", "code": "formula_not_decoded"})
+    return {
+        "markdown": markdown[:MARKDOWN_LIMIT],
+        "truncated": len(markdown) > MARKDOWN_LIMIT,
+        "undecoded_formula_markers": markers,
+        "errors": issues,
+        "limitations": [
+            "At most 30 pages and 100k output chars. Verify extracted table values.",
+            "Supply upright scans. Formula recognition is unsupported even if no markers were emitted.",
+        ],
+    }
+
+
 def document_text(conversion):
     if conversion.status.value != "success" or conversion.errors:
         raise PoolError("conversion_failure", "Incomplete document conversion")
     text = conversion.document.export_to_markdown()
-    if not re.sub(r"<!--.*?-->|[|#*_ \t\n\r:-]", "", text, flags=re.DOTALL):
+    # Check only the delivered prefix. A comment may straddle its boundary.
+    prefix = text[:MARKDOWN_LIMIT]
+    for overlap in (1, 2, 3):
+        if text.startswith("<!--", MARKDOWN_LIMIT - overlap):
+            prefix = prefix[:-overlap]
+            break
+    visible = re.sub(r"<!--.*?(?:-->|\Z)", "", prefix, flags=re.DOTALL)
+    if not re.sub(r"[|#*_\s:-]", "", visible):
         raise PoolError("empty_document", "No readable document content")
     return text

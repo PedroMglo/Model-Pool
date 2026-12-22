@@ -1,0 +1,860 @@
+{
+  "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "adapter": "9c07aafaddc114ce66e0206edeeb86cd999be28aa1416fe302eac7498e939771",
+  "base": "b82eeb7fb7cf0bc5c5de7500aeb3d99b04bfb663a8d1a4197eaf3aaa17e9e9cb",
+  "scope": "Post-hoc offline replay. Original fixed demand threshold compared to the nearest-rank 90th, 95th and 99th percentiles over the most recent 84 days before each forecast. Recompute the cost selector with each change in capacity. Forecast windows and relative price five unchanged. Alert every week and never alert are descriptive controls. No independent replication or policy update.",
+  "cities": {
+    "capital": {
+      "fixed": {
+        "events": 92,
+        "n": 93,
+        "selection_changes": 0,
+        "methods": {
+          "always": {
+            "tp": 92,
+            "fp": 1,
+            "fn": 0,
+            "tn": 0,
+            "loss": 1,
+            "precision": 0.989247311827957,
+            "coverage": 1.0,
+            "specificity": 0.0,
+            "recall": 1.0
+          },
+          "never": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 92,
+            "tn": 1,
+            "loss": 460,
+            "precision": null,
+            "coverage": 0.0,
+            "specificity": 1.0,
+            "recall": 0.0
+          },
+          "last": {
+            "tp": 87,
+            "fp": 0,
+            "fn": 5,
+            "tn": 1,
+            "loss": 25,
+            "precision": 1.0,
+            "coverage": 0.9354838709677419,
+            "specificity": 1.0,
+            "recall": 0.9456521739130435
+          },
+          "previous_week": {
+            "tp": 90,
+            "fp": 1,
+            "fn": 2,
+            "tn": 0,
+            "loss": 11,
+            "precision": 0.989010989010989,
+            "coverage": 0.978494623655914,
+            "specificity": 0.0,
+            "recall": 0.9782608695652174
+          },
+          "rolling": {
+            "tp": 88,
+            "fp": 0,
+            "fn": 4,
+            "tn": 1,
+            "loss": 20,
+            "precision": 1.0,
+            "coverage": 0.946236559139785,
+            "specificity": 1.0,
+            "recall": 0.9565217391304348
+          },
+          "local": {
+            "tp": 88,
+            "fp": 0,
+            "fn": 4,
+            "tn": 1,
+            "loss": 20,
+            "precision": 1.0,
+            "coverage": 0.946236559139785,
+            "specificity": 1.0,
+            "recall": 0.9565217391304348
+          },
+          "phase": {
+            "tp": 89,
+            "fp": 0,
+            "fn": 3,
+            "tn": 1,
+            "loss": 15,
+            "precision": 1.0,
+            "coverage": 0.956989247311828,
+            "specificity": 1.0,
+            "recall": 0.967391304347826
+          },
+          "phase_peak": {
+            "tp": 87,
+            "fp": 0,
+            "fn": 5,
+            "tn": 1,
+            "loss": 25,
+            "precision": 1.0,
+            "coverage": 0.9354838709677419,
+            "specificity": 1.0,
+            "recall": 0.9456521739130435
+          },
+          "capacity_cost": {
+            "tp": 90,
+            "fp": 1,
+            "fn": 2,
+            "tn": 0,
+            "loss": 11,
+            "precision": 0.989010989010989,
+            "coverage": 0.978494623655914,
+            "specificity": 0.0,
+            "recall": 0.9782608695652174
+          }
+        }
+      },
+      "recent_90": {
+        "events": 54,
+        "n": 93,
+        "selection_changes": 49,
+        "methods": {
+          "always": {
+            "tp": 54,
+            "fp": 39,
+            "fn": 0,
+            "tn": 0,
+            "loss": 39,
+            "precision": 0.5806451612903226,
+            "coverage": 1.0,
+            "specificity": 0.0,
+            "recall": 1.0
+          },
+          "never": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 54,
+            "tn": 39,
+            "loss": 270,
+            "precision": null,
+            "coverage": 0.0,
+            "specificity": 1.0,
+            "recall": 0.0
+          },
+          "last": {
+            "tp": 21,
+            "fp": 2,
+            "fn": 33,
+            "tn": 37,
+            "loss": 167,
+            "precision": 0.9130434782608695,
+            "coverage": 0.24731182795698925,
+            "specificity": 0.9487179487179487,
+            "recall": 0.3888888888888889
+          },
+          "previous_week": {
+            "tp": 41,
+            "fp": 12,
+            "fn": 13,
+            "tn": 27,
+            "loss": 77,
+            "precision": 0.7735849056603774,
+            "coverage": 0.5698924731182796,
+            "specificity": 0.6923076923076923,
+            "recall": 0.7592592592592593
+          },
+          "rolling": {
+            "tp": 18,
+            "fp": 1,
+            "fn": 36,
+            "tn": 38,
+            "loss": 181,
+            "precision": 0.9473684210526315,
+            "coverage": 0.20430107526881722,
+            "specificity": 0.9743589743589743,
+            "recall": 0.3333333333333333
+          },
+          "local": {
+            "tp": 20,
+            "fp": 1,
+            "fn": 34,
+            "tn": 38,
+            "loss": 171,
+            "precision": 0.9523809523809523,
+            "coverage": 0.22580645161290322,
+            "specificity": 0.9743589743589743,
+            "recall": 0.37037037037037035
+          },
+          "phase": {
+            "tp": 32,
+            "fp": 10,
+            "fn": 22,
+            "tn": 29,
+            "loss": 120,
+            "precision": 0.7619047619047619,
+            "coverage": 0.45161290322580644,
+            "specificity": 0.7435897435897436,
+            "recall": 0.5925925925925926
+          },
+          "phase_peak": {
+            "tp": 33,
+            "fp": 9,
+            "fn": 21,
+            "tn": 30,
+            "loss": 114,
+            "precision": 0.7857142857142857,
+            "coverage": 0.45161290322580644,
+            "specificity": 0.7692307692307693,
+            "recall": 0.6111111111111112
+          },
+          "capacity_cost": {
+            "tp": 36,
+            "fp": 8,
+            "fn": 18,
+            "tn": 31,
+            "loss": 98,
+            "precision": 0.8181818181818182,
+            "coverage": 0.4731182795698925,
+            "specificity": 0.7948717948717948,
+            "recall": 0.6666666666666666
+          }
+        }
+      },
+      "recent_95": {
+        "events": 39,
+        "n": 93,
+        "selection_changes": 50,
+        "methods": {
+          "always": {
+            "tp": 39,
+            "fp": 54,
+            "fn": 0,
+            "tn": 0,
+            "loss": 54,
+            "precision": 0.41935483870967744,
+            "coverage": 1.0,
+            "specificity": 0.0,
+            "recall": 1.0
+          },
+          "never": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 39,
+            "tn": 54,
+            "loss": 195,
+            "precision": null,
+            "coverage": 0.0,
+            "specificity": 1.0,
+            "recall": 0.0
+          },
+          "last": {
+            "tp": 10,
+            "fp": 2,
+            "fn": 29,
+            "tn": 52,
+            "loss": 147,
+            "precision": 0.8333333333333334,
+            "coverage": 0.12903225806451613,
+            "specificity": 0.9629629629629629,
+            "recall": 0.2564102564102564
+          },
+          "previous_week": {
+            "tp": 26,
+            "fp": 16,
+            "fn": 13,
+            "tn": 38,
+            "loss": 81,
+            "precision": 0.6190476190476191,
+            "coverage": 0.45161290322580644,
+            "specificity": 0.7037037037037037,
+            "recall": 0.6666666666666666
+          },
+          "rolling": {
+            "tp": 8,
+            "fp": 1,
+            "fn": 31,
+            "tn": 53,
+            "loss": 156,
+            "precision": 0.8888888888888888,
+            "coverage": 0.0967741935483871,
+            "specificity": 0.9814814814814815,
+            "recall": 0.20512820512820512
+          },
+          "local": {
+            "tp": 8,
+            "fp": 2,
+            "fn": 31,
+            "tn": 52,
+            "loss": 157,
+            "precision": 0.8,
+            "coverage": 0.10752688172043011,
+            "specificity": 0.9629629629629629,
+            "recall": 0.20512820512820512
+          },
+          "phase": {
+            "tp": 13,
+            "fp": 6,
+            "fn": 26,
+            "tn": 48,
+            "loss": 136,
+            "precision": 0.6842105263157895,
+            "coverage": 0.20430107526881722,
+            "specificity": 0.8888888888888888,
+            "recall": 0.3333333333333333
+          },
+          "phase_peak": {
+            "tp": 20,
+            "fp": 11,
+            "fn": 19,
+            "tn": 43,
+            "loss": 106,
+            "precision": 0.6451612903225806,
+            "coverage": 0.3333333333333333,
+            "specificity": 0.7962962962962963,
+            "recall": 0.5128205128205128
+          },
+          "capacity_cost": {
+            "tp": 21,
+            "fp": 9,
+            "fn": 18,
+            "tn": 45,
+            "loss": 99,
+            "precision": 0.7,
+            "coverage": 0.3225806451612903,
+            "specificity": 0.8333333333333334,
+            "recall": 0.5384615384615384
+          }
+        }
+      },
+      "recent_99": {
+        "events": 14,
+        "n": 93,
+        "selection_changes": 7,
+        "methods": {
+          "always": {
+            "tp": 14,
+            "fp": 79,
+            "fn": 0,
+            "tn": 0,
+            "loss": 79,
+            "precision": 0.15053763440860216,
+            "coverage": 1.0,
+            "specificity": 0.0,
+            "recall": 1.0
+          },
+          "never": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 14,
+            "tn": 79,
+            "loss": 70,
+            "precision": null,
+            "coverage": 0.0,
+            "specificity": 1.0,
+            "recall": 0.0
+          },
+          "last": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 14,
+            "tn": 79,
+            "loss": 70,
+            "precision": null,
+            "coverage": 0.0,
+            "specificity": 1.0,
+            "recall": 0.0
+          },
+          "previous_week": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 14,
+            "tn": 79,
+            "loss": 70,
+            "precision": null,
+            "coverage": 0.0,
+            "specificity": 1.0,
+            "recall": 0.0
+          },
+          "rolling": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 14,
+            "tn": 79,
+            "loss": 70,
+            "precision": null,
+            "coverage": 0.0,
+            "specificity": 1.0,
+            "recall": 0.0
+          },
+          "local": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 14,
+            "tn": 79,
+            "loss": 70,
+            "precision": null,
+            "coverage": 0.0,
+            "specificity": 1.0,
+            "recall": 0.0
+          },
+          "phase": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 14,
+            "tn": 79,
+            "loss": 70,
+            "precision": null,
+            "coverage": 0.0,
+            "specificity": 1.0,
+            "recall": 0.0
+          },
+          "phase_peak": {
+            "tp": 4,
+            "fp": 9,
+            "fn": 10,
+            "tn": 70,
+            "loss": 59,
+            "precision": 0.3076923076923077,
+            "coverage": 0.13978494623655913,
+            "specificity": 0.8860759493670886,
+            "recall": 0.2857142857142857
+          },
+          "capacity_cost": {
+            "tp": 0,
+            "fp": 2,
+            "fn": 14,
+            "tn": 77,
+            "loss": 72,
+            "precision": 0.0,
+            "coverage": 0.021505376344086023,
+            "specificity": 0.9746835443037974,
+            "recall": 0.0
+          }
+        }
+      }
+    },
+    "seoul": {
+      "fixed": {
+        "events": 41,
+        "n": 41,
+        "selection_changes": 0,
+        "methods": {
+          "always": {
+            "tp": 41,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "loss": 0,
+            "precision": 1.0,
+            "coverage": 1.0,
+            "specificity": null,
+            "recall": 1.0
+          },
+          "never": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 41,
+            "tn": 0,
+            "loss": 205,
+            "precision": null,
+            "coverage": 0.0,
+            "specificity": null,
+            "recall": 0.0
+          },
+          "last": {
+            "tp": 32,
+            "fp": 0,
+            "fn": 9,
+            "tn": 0,
+            "loss": 45,
+            "precision": 1.0,
+            "coverage": 0.7804878048780488,
+            "specificity": null,
+            "recall": 0.7804878048780488
+          },
+          "previous_week": {
+            "tp": 40,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0,
+            "loss": 5,
+            "precision": 1.0,
+            "coverage": 0.975609756097561,
+            "specificity": null,
+            "recall": 0.975609756097561
+          },
+          "rolling": {
+            "tp": 39,
+            "fp": 0,
+            "fn": 2,
+            "tn": 0,
+            "loss": 10,
+            "precision": 1.0,
+            "coverage": 0.9512195121951219,
+            "specificity": null,
+            "recall": 0.9512195121951219
+          },
+          "local": {
+            "tp": 39,
+            "fp": 0,
+            "fn": 2,
+            "tn": 0,
+            "loss": 10,
+            "precision": 1.0,
+            "coverage": 0.9512195121951219,
+            "specificity": null,
+            "recall": 0.9512195121951219
+          },
+          "phase": {
+            "tp": 38,
+            "fp": 0,
+            "fn": 3,
+            "tn": 0,
+            "loss": 15,
+            "precision": 1.0,
+            "coverage": 0.926829268292683,
+            "specificity": null,
+            "recall": 0.926829268292683
+          },
+          "phase_peak": {
+            "tp": 38,
+            "fp": 0,
+            "fn": 3,
+            "tn": 0,
+            "loss": 15,
+            "precision": 1.0,
+            "coverage": 0.926829268292683,
+            "specificity": null,
+            "recall": 0.926829268292683
+          },
+          "capacity_cost": {
+            "tp": 39,
+            "fp": 0,
+            "fn": 2,
+            "tn": 0,
+            "loss": 10,
+            "precision": 1.0,
+            "coverage": 0.9512195121951219,
+            "specificity": null,
+            "recall": 0.9512195121951219
+          }
+        }
+      },
+      "recent_90": {
+        "events": 21,
+        "n": 41,
+        "selection_changes": 16,
+        "methods": {
+          "always": {
+            "tp": 21,
+            "fp": 20,
+            "fn": 0,
+            "tn": 0,
+            "loss": 20,
+            "precision": 0.5121951219512195,
+            "coverage": 1.0,
+            "specificity": 0.0,
+            "recall": 1.0
+          },
+          "never": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 21,
+            "tn": 20,
+            "loss": 105,
+            "precision": null,
+            "coverage": 0.0,
+            "specificity": 1.0,
+            "recall": 0.0
+          },
+          "last": {
+            "tp": 10,
+            "fp": 0,
+            "fn": 11,
+            "tn": 20,
+            "loss": 55,
+            "precision": 1.0,
+            "coverage": 0.24390243902439024,
+            "specificity": 1.0,
+            "recall": 0.47619047619047616
+          },
+          "previous_week": {
+            "tp": 19,
+            "fp": 3,
+            "fn": 2,
+            "tn": 17,
+            "loss": 13,
+            "precision": 0.8636363636363636,
+            "coverage": 0.5365853658536586,
+            "specificity": 0.85,
+            "recall": 0.9047619047619048
+          },
+          "rolling": {
+            "tp": 10,
+            "fp": 1,
+            "fn": 11,
+            "tn": 19,
+            "loss": 56,
+            "precision": 0.9090909090909091,
+            "coverage": 0.2682926829268293,
+            "specificity": 0.95,
+            "recall": 0.47619047619047616
+          },
+          "local": {
+            "tp": 11,
+            "fp": 1,
+            "fn": 10,
+            "tn": 19,
+            "loss": 51,
+            "precision": 0.9166666666666666,
+            "coverage": 0.2926829268292683,
+            "specificity": 0.95,
+            "recall": 0.5238095238095238
+          },
+          "phase": {
+            "tp": 13,
+            "fp": 0,
+            "fn": 8,
+            "tn": 20,
+            "loss": 40,
+            "precision": 1.0,
+            "coverage": 0.3170731707317073,
+            "specificity": 1.0,
+            "recall": 0.6190476190476191
+          },
+          "phase_peak": {
+            "tp": 14,
+            "fp": 5,
+            "fn": 7,
+            "tn": 15,
+            "loss": 40,
+            "precision": 0.7368421052631579,
+            "coverage": 0.4634146341463415,
+            "specificity": 0.75,
+            "recall": 0.6666666666666666
+          },
+          "capacity_cost": {
+            "tp": 15,
+            "fp": 3,
+            "fn": 6,
+            "tn": 17,
+            "loss": 33,
+            "precision": 0.8333333333333334,
+            "coverage": 0.43902439024390244,
+            "specificity": 0.85,
+            "recall": 0.7142857142857143
+          }
+        }
+      },
+      "recent_95": {
+        "events": 18,
+        "n": 41,
+        "selection_changes": 18,
+        "methods": {
+          "always": {
+            "tp": 18,
+            "fp": 23,
+            "fn": 0,
+            "tn": 0,
+            "loss": 23,
+            "precision": 0.43902439024390244,
+            "coverage": 1.0,
+            "specificity": 0.0,
+            "recall": 1.0
+          },
+          "never": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 18,
+            "tn": 23,
+            "loss": 90,
+            "precision": null,
+            "coverage": 0.0,
+            "specificity": 1.0,
+            "recall": 0.0
+          },
+          "last": {
+            "tp": 6,
+            "fp": 0,
+            "fn": 12,
+            "tn": 23,
+            "loss": 60,
+            "precision": 1.0,
+            "coverage": 0.14634146341463414,
+            "specificity": 1.0,
+            "recall": 0.3333333333333333
+          },
+          "previous_week": {
+            "tp": 16,
+            "fp": 2,
+            "fn": 2,
+            "tn": 21,
+            "loss": 12,
+            "precision": 0.8888888888888888,
+            "coverage": 0.43902439024390244,
+            "specificity": 0.9130434782608695,
+            "recall": 0.8888888888888888
+          },
+          "rolling": {
+            "tp": 5,
+            "fp": 0,
+            "fn": 13,
+            "tn": 23,
+            "loss": 65,
+            "precision": 1.0,
+            "coverage": 0.12195121951219512,
+            "specificity": 1.0,
+            "recall": 0.2777777777777778
+          },
+          "local": {
+            "tp": 5,
+            "fp": 1,
+            "fn": 13,
+            "tn": 22,
+            "loss": 66,
+            "precision": 0.8333333333333334,
+            "coverage": 0.14634146341463414,
+            "specificity": 0.9565217391304348,
+            "recall": 0.2777777777777778
+          },
+          "phase": {
+            "tp": 8,
+            "fp": 1,
+            "fn": 10,
+            "tn": 22,
+            "loss": 51,
+            "precision": 0.8888888888888888,
+            "coverage": 0.21951219512195122,
+            "specificity": 0.9565217391304348,
+            "recall": 0.4444444444444444
+          },
+          "phase_peak": {
+            "tp": 11,
+            "fp": 4,
+            "fn": 7,
+            "tn": 19,
+            "loss": 39,
+            "precision": 0.7333333333333333,
+            "coverage": 0.36585365853658536,
+            "specificity": 0.8260869565217391,
+            "recall": 0.6111111111111112
+          },
+          "capacity_cost": {
+            "tp": 14,
+            "fp": 3,
+            "fn": 4,
+            "tn": 20,
+            "loss": 23,
+            "precision": 0.8235294117647058,
+            "coverage": 0.4146341463414634,
+            "specificity": 0.8695652173913043,
+            "recall": 0.7777777777777778
+          }
+        }
+      },
+      "recent_99": {
+        "events": 12,
+        "n": 41,
+        "selection_changes": 0,
+        "methods": {
+          "always": {
+            "tp": 12,
+            "fp": 29,
+            "fn": 0,
+            "tn": 0,
+            "loss": 29,
+            "precision": 0.2926829268292683,
+            "coverage": 1.0,
+            "specificity": 0.0,
+            "recall": 1.0
+          },
+          "never": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 12,
+            "tn": 29,
+            "loss": 60,
+            "precision": null,
+            "coverage": 0.0,
+            "specificity": 1.0,
+            "recall": 0.0
+          },
+          "last": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 12,
+            "tn": 29,
+            "loss": 60,
+            "precision": null,
+            "coverage": 0.0,
+            "specificity": 1.0,
+            "recall": 0.0
+          },
+          "previous_week": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 12,
+            "tn": 29,
+            "loss": 60,
+            "precision": null,
+            "coverage": 0.0,
+            "specificity": 1.0,
+            "recall": 0.0
+          },
+          "rolling": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 12,
+            "tn": 29,
+            "loss": 60,
+            "precision": null,
+            "coverage": 0.0,
+            "specificity": 1.0,
+            "recall": 0.0
+          },
+          "local": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 11,
+            "tn": 29,
+            "loss": 55,
+            "precision": 1.0,
+            "coverage": 0.024390243902439025,
+            "specificity": 1.0,
+            "recall": 0.08333333333333333
+          },
+          "phase": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 11,
+            "tn": 28,
+            "loss": 56,
+            "precision": 0.5,
+            "coverage": 0.04878048780487805,
+            "specificity": 0.9655172413793104,
+            "recall": 0.08333333333333333
+          },
+          "phase_peak": {
+            "tp": 6,
+            "fp": 5,
+            "fn": 6,
+            "tn": 24,
+            "loss": 35,
+            "precision": 0.5454545454545454,
+            "coverage": 0.2682926829268293,
+            "specificity": 0.8275862068965517,
+            "recall": 0.5
+          },
+          "capacity_cost": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 12,
+            "tn": 29,
+            "loss": 60,
+            "precision": null,
+            "coverage": 0.0,
+            "specificity": 1.0,
+            "recall": 0.0
+          }
+        }
+      }
+    }
+  }
+}

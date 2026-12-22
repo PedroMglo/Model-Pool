@@ -1,0 +1,75 @@
+{
+  "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "adapter": "50f308596c76952a2b1da77ad05a3cf8f43f77bf2650141c651252640d412038",
+  "inventory": "c78b2d23d1abd98cf307e020476d6b50dad211b576f9bc8e1e2fa0317ee3913a",
+  "reader": "2ba9aa93994c382b0abc3effe6e7788fa2ed514b3fc70b18ee0c9f6183840ce2",
+  "sources": {
+    "read_page": "58bc9b618a916e066bb6b414845f82a4147fb0e452b6f2dbb5518c4fc221f965",
+    "ocr": "de6590d46f7204741f3736ee830f7bd37560b296f42137801dfe059d4332ca05",
+    "analyze_document": "7fb18615fd1d47e5304e625e2782080a024c95f032ad3bd5d9d9586b17bb4463"
+  },
+  "groups": {
+    "read_page": {
+      "arxiv_math": {
+        "documents": 522,
+        "checks": 2927,
+        "readable": 522,
+        "with_formula_comment": 0,
+        "no_delimiter": 2918,
+        "dollar_only": 9,
+        "published_hits": 0
+      },
+      "old_scans_math": {
+        "documents": 36,
+        "checks": 458,
+        "readable": 36,
+        "with_formula_comment": 0,
+        "no_delimiter": 454,
+        "dollar_only": 4,
+        "published_hits": 0
+      }
+    },
+    "ocr": {
+      "arxiv_math": {
+        "documents": 522,
+        "checks": 2927,
+        "readable": 522,
+        "with_formula_comment": 0,
+        "no_delimiter": 2858,
+        "dollar_only": 59,
+        "bracket_candidate": 10,
+        "published_hits": 1
+      },
+      "old_scans_math": {
+        "documents": 36,
+        "checks": 458,
+        "readable": 36,
+        "with_formula_comment": 0,
+        "no_delimiter": 454,
+        "dollar_only": 4,
+        "published_hits": 0
+      }
+    },
+    "analyze_document": {
+      "arxiv_math": {
+        "documents": 522,
+        "checks": 2927,
+        "readable": 522,
+        "with_formula_comment": 421,
+        "no_delimiter": 2927,
+        "published_hits": 0
+      },
+      "old_scans_math": {
+        "documents": 36,
+        "checks": 458,
+        "no_output": 48,
+        "readable": 32,
+        "with_formula_comment": 29,
+        "no_delimiter": 392,
+        "dollar_only": 18,
+        "published_hits": 0
+      }
+    }
+  },
+  "scope": "Diagnostic only. Count checks by availability of any candidate on its page before rendering. Currency and unrelated text can create delimiters. A candidate does not imply a formula or a match. Formula comments counted per page. Reuse published hits without running or changing the evaluator."
+}

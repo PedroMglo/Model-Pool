@@ -1,0 +1,296 @@
+{
+  "scope": "Offline documentation checks on this Linux host. File examples exercise real providers. Synthetic files and known benchmark inputs. No task quality or transfer claim. No hosted CI run.",
+  "files": {
+    "README.md": "5e9442682fd173be5704110a5513f7f63b2487bcdba5c20cbc0e95fda8707840",
+    "benchmarks/readme_check.py": "91d533c5f1ea4c9a97a0c28457f0fca2bcf24f0b730668ef50225318fcc3c902",
+    ".github/workflows/readme.yml": "4204daa0a085569850c30a7d1a646878e078025203a4cb56b7e8523de820321e",
+    "examples/verify.json": "3c61ecf7cf408823f2a280e5a6fbf614394ffc2ca3b8d5b584d12977165d25bd",
+    "examples/compose.json": "c95a036ca4fb3161e380d28235968d3f7bbb359bee26af07fa5fc524025abfbc",
+    "examples/extended/capacity.json": "9982afd26f3901fe77a7e2a9eebdf6df4b1e05db78722fd8616021e5ed9bc4e1"
+  },
+  "wheel": "0ebc1f820dd6356ad3699ee3db45ae0dedf6024e3feb9d420a82a43a4d22b841",
+  "verified_profiles": [
+    "base 3.12.13",
+    "full 3.12.13",
+    "reduced 3.11.15",
+    "reduced 3.12.13",
+    "reduced 3.13.14"
+  ],
+  "checks": {
+    "version": "0.5.1",
+    "protocol": "2025-11-25",
+    "families": 9,
+    "operations": 35,
+    "tools": 10,
+    "checks": [
+      "catalogue",
+      "links",
+      "capacity",
+      "core previews",
+      "preview",
+      "ask",
+      "analyze",
+      "grant",
+      "revoke"
+    ]
+  },
+  "rejected_changes": {
+    "omitted": "Missing operations: ['analyze_video']",
+    "duplicate": "Duplicate or unknown: detect_objects",
+    "family": "Wrong family for analyze_video",
+    "inputs": "Check primary inputs for count",
+    "tool": "README differs from tools/list",
+    "totals": "Update README version or catalogue totals",
+    "version": "Update README version or catalogue totals",
+    "link": "Missing README target: docs/missing.md",
+    "anchor": "Broken README section: #broken"
+  },
+  "daily": {
+    "dev": {
+      "receipt": {
+        "engine": "eb8316d7e0783093cffbd7002d754193c13253143d9b36717918a3069b5f1e11",
+        "protocol": "2025-11-25",
+        "evaluator": "99ec2fec56c9fdd45fe2e6f31cba2821c8d5f5c6a6c6bc3b76aa7e42e9f5bb4c",
+        "partition": "9a15980db8294d9f6565e94c971f67ad659600feed01c9c577dfe8411afe993f"
+      },
+      "split": "dev",
+      "n": 342,
+      "passed": 342,
+      "failed": [],
+      "supported": 269,
+      "selection": 1.0,
+      "accepted": 269,
+      "precision": 1.0,
+      "coverage_eligible": 1.0,
+      "eligibility": 0.7865497076023392,
+      "coverage": 0.7865497076023392,
+      "statuses": {
+        "ok": 269,
+        "partial": 54,
+        "clarify": 19
+      },
+      "traced_results": 323,
+      "by_detected_language": {
+        "pt": {
+          "requests": 164,
+          "accepted": 161,
+          "correct": 161
+        },
+        "en": {
+          "requests": 178,
+          "accepted": 108,
+          "correct": 108
+        }
+      },
+      "resolved_without_generation": 1.0,
+      "p50_ms": 30.614024995884392,
+      "total_ms": 11248.88668191852,
+      "p95_ms": 192.35803799529094,
+      "requests_per_second": 30.403008730608992,
+      "peak_tree_kib": 75992,
+      "loads": 0,
+      "generations": 0
+    },
+    "final": {
+      "receipt": {
+        "engine": "eb8316d7e0783093cffbd7002d754193c13253143d9b36717918a3069b5f1e11",
+        "protocol": "2025-11-25",
+        "evaluator": "99ec2fec56c9fdd45fe2e6f31cba2821c8d5f5c6a6c6bc3b76aa7e42e9f5bb4c",
+        "partition": "b24efdd98b9d8390c50fdad60be5f271d53f22367679eb7b989460fedfe2c27c"
+      },
+      "split": "final",
+      "n": 497,
+      "passed": 497,
+      "failed": [],
+      "supported": 395,
+      "selection": 1.0,
+      "accepted": 395,
+      "precision": 1.0,
+      "coverage_eligible": 1.0,
+      "eligibility": 0.7947686116700201,
+      "coverage": 0.7947686116700201,
+      "statuses": {
+        "ok": 395,
+        "partial": 85,
+        "clarify": 17
+      },
+      "traced_results": 480,
+      "by_detected_language": {
+        "en": {
+          "requests": 240,
+          "accepted": 223,
+          "correct": 223
+        },
+        "pt": {
+          "requests": 257,
+          "accepted": 172,
+          "correct": 172
+        }
+      },
+      "resolved_without_generation": 1.0,
+      "p50_ms": 31.507615000009537,
+      "total_ms": 14876.858582967543,
+      "p95_ms": 57.93540099693928,
+      "requests_per_second": 33.40759053588191,
+      "peak_tree_kib": 73036,
+      "loads": 0,
+      "generations": 0
+    }
+  },
+  "examples": {
+    "sql": {
+      "status": "ok",
+      "reason": null,
+      "steps": [
+        "inspect_code"
+      ],
+      "output_sha256": "325d52f6907f061c13176dc5d8176a0adecbdcad63771cdd56683f106b053c87"
+    },
+    "csv": {
+      "status": "ok",
+      "reason": null,
+      "steps": [
+        "stats",
+        "anomalies"
+      ],
+      "output_sha256": "6a58dff4db7d1ca9c4d90ae4da3842be67ef6e5eedda45a85004c01dc89afa94"
+    },
+    "invoice": {
+      "status": "partial",
+      "reason": "arithmetic_unverified",
+      "steps": [
+        "read_page",
+        "invoice"
+      ],
+      "output_sha256": "d0dbfc24bccf38e861b71daa3e7315759d4eb6750a5865a2c9601c5510ffc145"
+    },
+    "linear": {
+      "status": "ok",
+      "reason": null,
+      "steps": [
+        "solve_linear"
+      ],
+      "output_sha256": "bdbe58022698412981d2196845fc60838324b5869e5c7ada3f796a0588d19812"
+    },
+    "preview-video": {
+      "status": "preview",
+      "reason": null,
+      "steps": [],
+      "output_sha256": "a5f9bd0305cc9fc60aad534f3e118f5ede34a5681d54daee2dbfe3a1b82fd010"
+    },
+    "video": {
+      "status": "ok",
+      "reason": null,
+      "steps": [
+        "analyze_video"
+      ],
+      "output_sha256": "96033376a4a5da9af18790c53b36f0c055f6dd6a539f86f28a38b8f027067a1f"
+    },
+    "image": {
+      "status": "ok",
+      "reason": null,
+      "steps": [
+        "embed_image"
+      ],
+      "output_sha256": "061d90d1caed3d9ea99ea2b92197e8d2be26d9e3eb90ba61e41a34f2c4ab9716"
+    },
+    "objects": {
+      "status": "abstain",
+      "reason": "empty_result",
+      "steps": [],
+      "output_sha256": "b7d97d4ac0ea1e46118ea0fa3a8c6a40ff43ef40782ec7bb7eaefa3a777d25c9"
+    },
+    "speech": {
+      "status": "error",
+      "reason": "empty_result",
+      "steps": [],
+      "output_sha256": "cc5ff534f7115422c4b032a79a4d868c8be10b4834e22d52b45d0cf202242359"
+    },
+    "align": {
+      "status": "error",
+      "reason": "empty_result",
+      "steps": [],
+      "output_sha256": "9ff00ef43b6270bc94fb23d5e371af7ef6ba903d45134a34777a5a39e5586d5f"
+    },
+    "verify": {
+      "status": "error",
+      "reason": "ambiguous",
+      "steps": [],
+      "output_sha256": "e9e0d7297d201aea5d04b26ef417bea69c5dcb8d6777d3e06f5798845c24ec71"
+    },
+    "check-verify": {
+      "status": "ok",
+      "reason": null,
+      "steps": [
+        "verify_claim"
+      ],
+      "output_sha256": "5f3326b774f83ef0809365644ff531585c22fbf58bac2f9edb74ccd177b8348a"
+    },
+    "compose": {
+      "status": "ok",
+      "reason": null,
+      "steps": [
+        "verify_claim",
+        "rerank"
+      ],
+      "output_sha256": "b9e49b67273f4173047da87855f97dc1cd82e9d626f5384953b5ec6da64e6ef6"
+    },
+    "benchmark": {
+      "status": "ok",
+      "reason": null,
+      "steps": null,
+      "output_sha256": "4d0471c110c5ade0282e1f8603d5ba81a991b8940429e1c9ccdef0012b549d8e"
+    },
+    "objects-0": {
+      "status": "ok",
+      "reason": null,
+      "steps": [
+        "detect_objects"
+      ],
+      "output_sha256": "e3f2ed29a552e0fa0e8729e0286e8ad2a860ce475310a9a28cd9531cc4deb6d8"
+    },
+    "objects-1": {
+      "status": "ok",
+      "reason": null,
+      "steps": [
+        "detect_objects"
+      ],
+      "output_sha256": "1b088ca03956b20e2080affd44de97015afa0259982250c004e71932dff869e1"
+    },
+    "objects-2": {
+      "status": "ok",
+      "reason": null,
+      "steps": [
+        "detect_objects"
+      ],
+      "output_sha256": "6a939b1cec106d23bd0f6e96d167ac848d72dc607389e50dc607810c51a65e94"
+    },
+    "real-speech": {
+      "status": "ok",
+      "reason": null,
+      "steps": [
+        "transcribe"
+      ],
+      "output_sha256": "5352e5a7aa1dcf929ca7375b0778a85c768636f390b8dd016e4e9a1c39396d1e"
+    },
+    "real-align": {
+      "status": "ok",
+      "reason": null,
+      "steps": [
+        "read_page",
+        "transcribe",
+        "embed",
+        "embed",
+        "align"
+      ],
+      "output_sha256": "f65e3e9a9dcf54db168bc6f753172c27178c9ec8c2d9bff0a6e05dd614201a74"
+    }
+  },
+  "interpretation": [
+    "verify is the previous ambiguous prompt. check-verify uses the corrected example.",
+    "Uniform image prompted abstention. The first three Open Images files in sorted ID order returned detections.",
+    "Synthetic Portuguese speech gave an empty result. The first sorted Falar sample transcribed into five segments.",
+    "Unrelated invoice PDF and Falar recording produced two alignment suggestions. Neither is evidence of a match.",
+    "The invoice total lacked independent arithmetic support and remained partial."
+  ]
+}

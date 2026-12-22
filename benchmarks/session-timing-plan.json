@@ -1,0 +1,119 @@
+{
+  "GNU_make": "0adfcb5eaf62cb9ea8b5474bdd5ebd33a2e47f7d279f2a5289aed06e31de776a",
+  "arms": {
+    "cross": [
+      "mmarco-minilm"
+    ],
+    "duo": [
+      "e5-small",
+      "paraphrase-minilm"
+    ]
+  },
+  "consumer": "session-clock",
+  "criterion": "Compare mean absolute error against elapsed analyze wall time excluding preview, on the 48 later calls. Require lower error than the previous GNU Make median per arm and language (8 options, previous session) on each application and each size. Compare also to complete pilot times where available. Always report errors and underestimates per route. No automatic policy change. Same machine, short UI messages, no induced load, small cells, changing time and load.",
+  "design": "One fresh scoped stdio session with session timing on. Exclude both languages from 57 previous catalogs. Alternate the order of mMARCO and the two-encoder route within each direction and size. Eight gettext-tools queries per size and language. Follow with two new queries per cell on GTK and two on glibc. Compute forecasts before analyze. Verify matching route, full permutation, revisions, trace, steps, worker peak and session median. No scoring by answer, no retries. Probe budget risks in preview only, another named process, same consumer restart and opt-out.",
+  "engine": "b5930d6170eac73a17f9d0fd6d5062d46a146f581111dca53b2a8f0270d898cf",
+  "files": {
+    "adaptive-plan.json": "3b3877e95b68d65ec65b91f0c53b23706309db0f61e34a80633b979d9e83bd38",
+    "assignment-plan.json": "68831602bae13c5e9a894571f3034c5e6316bb7e8fc241f84eba05f8d5cd07b5",
+    "audited-pairs-plan.json": "d2d540637c155407b4ddf67ff1145a023260eaa21cbe3e3df102f663583b21cd",
+    "bitext.py": "5086f4555add6872f75efa2f24ff61c3d6386e2e8e3fdc6e629716dfea6134e0",
+    "cascade-plan.json": "aa458f664dbe5e10e412fa1e426fd09cc538977dd6f331b59ce863df7493527f",
+    "center-transfer-plan.json": "fc3087c5fb2e8c2307e686e25cc9ef94a29a8c66f6a41ae7b5e6a52ad93fb834",
+    "centering-vectors-plan.json": "5a8ae86172f23ace3da9ee3414692523532cbcad0ea69a7d366fce2233853ab3",
+    "certainty-plan.json": "fa0430b907b2c414f48f03f16f576795dc6d51bb80ee730ec68a06eebe505490",
+    "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+    "choice-transfer-plan.json": "727047834bdf4527707d83dba26f3ea884b86c7b64298746925654f0ca64cd15",
+    "context_migration.py": "1eb64558a732ccbcd448c2e835911bfb0ddd84bd9fbf2e90b524cd063e57e007",
+    "dense-plan.json": "ee2374f892531b31dbdc363fe44986fc9043b734e4f786ba6bc955cd6f1bef57",
+    "disconnected_trial.py": "18ed05971ff11b4a8f7e2cee97759c37c1d5014a044ba06bf9c381dc67f3299b",
+    "distractors-plan.json": "79ccd2f8a5416181c0ccbc62667c8ef62b21a3db656fc3d928da0b3b79790490",
+    "horizon_trial.py": "ee6ecf12a09179ec96192abd9e2ccca4a44a953bb4bbc184da49025f294ea1e4",
+    "isolation_probe.py": "baef16422f7bd164c8f02a5336391f901839c1f31cd77c6bbf5c66bc3d551c55",
+    "link-cost-plan.json": "b23da2474d8bad46b3f638be82d39b52df6fb1e2983989e980be15612d75c184",
+    "link_cost_trial.py": "8b849a6ec935d6b6fd581cb731b4c938737edddb1489f7c9924981d045dc0171",
+    "localization-plan.json": "a5236032f7dda5641a63931613eb17f352e8abf7ba5e0f70134f4131be5d6509",
+    "localization.py": "1dac23da873e2839d43070b45ab4d58efec3bc018b1e01864bd165ac1188f215",
+    "observation/sitecustomize.py": "26a6d6947dd04ee680b497ec7c1fb10d3ef3a7e7a5737e3db4ec78085bd0c235",
+    "overlap-plan.json": "76bf3831f27f04d859a10b12398c60e06709af24716c9fe3c6840d8eb24b36e2",
+    "price-transfer-plan.json": "ab79147fa90fd2db977f41837a9eef569039c7a314592a659bc78a14d8e46384",
+    "priced-pairs-plan.json": "26631c16168fbfff8b71ccd5cd93a936c3a36e2276160b92e06c94f38c6b6511",
+    "priced-validation-plan.json": "4545c218b20124da5c08740a1625dea4710de2b05f7c3b541d79c53c635f9a0c",
+    "reciprocal-repeat-vectors-plan.json": "190abbe459b2d1507fa8192b9455b692fb7b4f85d1dafc8f34834b13e00c4614",
+    "reciprocal-vectors-plan.json": "73d3ee2d4f7d0cfe7351d451290eca63761cbaf2e88a358e658ec7b49607fed6",
+    "retrieval_diagnostic.py": "6a0fb6d17b0e251ddd34afc5804bddab14dbec630474582d7b60989852fc87f7",
+    "session_timing.py": "1fb1b3458d8012d4dc9878070e9e6921510d69ae83ceeaab80629d254296e6c7",
+    "shortlist-plan.json": "0874ccade41a96a405fda631255c74dbab1f518fae2b313fcd20cd9479c96cef",
+    "shortlist_trial.py": "b40c285e657946ea2fbd2023a7f89a3bd5c5501001b1840598311e6b5da550a8"
+  },
+  "models": {
+    "e5-small": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "mmarco-minilm": "1427fd652930e4ba29e8149678df786c240d8825",
+    "paraphrase-minilm": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42"
+  },
+  "network": {
+    "external_ipv6_routes": 0,
+    "interfaces": [
+      "lo"
+    ],
+    "ipv4_routes": 0
+  },
+  "partition": "060c76d80c77ef691fa833e2df8e07b3db9be7e2aca77a13e8c88f9427c367aa",
+  "policy": {
+    "max_mib": 3500,
+    "max_seconds": 60,
+    "max_steps": 4,
+    "max_threads": 1
+  },
+  "previous": 57,
+  "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "sources": {
+    "gettext-tools": {
+      "counts": {
+        "ambiguous": 37,
+        "eligible": 701,
+        "format": 1,
+        "identical": 7,
+        "plural_forms": 14,
+        "seen": 32
+      },
+      "dataset": "5cfce69b7545f278837dc3184bab080e0db67e6ce9c357fd07424096103593a1",
+      "package": "gettext-0.26-5.fc44.x86_64 GPL-3.0-or-later and LGPL-2.0-or-later and GFDL-1.2-or-later",
+      "partition": "6b3fb9c9b29d66acabf68ebf048cb3e2c910fab48f2d53997d01abf2060cf541",
+      "per_size_per_language": 8,
+      "short_disjoint": 108,
+      "universe": 792
+    },
+    "gtk40": {
+      "counts": {
+        "ambiguous": 159,
+        "eligible": 1101,
+        "identical": 199,
+        "plural_forms": 6,
+        "seen": 323
+      },
+      "dataset": "63fca2405904790a5f8ef61e442c02c56ff918b5e7341cb21dedfd19d8a395bb",
+      "package": "gtk4-4.22.5-3.fc44.x86_64 LGPL-2.0-or-later AND LGPL-2.1-or-later AND Apache-2.0 AND CC0-1.0 AND MIT AND MIT-open-group AND HPND-sell-variant AND GPL-2.0-or-later AND GPL-3.0-or-later AND OFL-1.1",
+      "partition": "691ec71f3fe5041289e5982cd342096cf88d8c991198a54b6468c13750da886b",
+      "per_size_per_language": 2,
+      "short_disjoint": 458,
+      "universe": 1788
+    },
+    "libc": {
+      "counts": {
+        "ambiguous": 45,
+        "eligible": 1258,
+        "format": 1,
+        "identical": 13,
+        "seen": 145
+      },
+      "dataset": "3ffa1cf9490bccc3e1a4bd9406e705ad2075cd4d91df6653a25208780d52cb78",
+      "package": "glibc-all-langpacks-2.43-10.fc44.x86_64 LGPL-2.1-or-later AND SunPro AND LGPL-2.1-or-later WITH GCC-exception-2.0 AND BSD-3-Clause AND GPL-2.0-or-later AND LGPL-2.1-or-later WITH GNU-compiler-exception AND GPL-2.0-only AND ISC AND LicenseRef-Fedora-Public-Domain AND HPND AND CMU-Mach AND LGPL-2.0-or-later AND Unicode-3.0 AND GFDL-1.1-or-later AND GPL-1.0-or-later AND FSFUL AND MIT AND Inner-Net-2.0 AND X11 AND GPL-2.0-or-later WITH GCC-exception-2.0 AND GFDL-1.3-only AND GFDL-1.1-only AND GPL-3.0-or-later AND GPL-3.0-or-later WITH Autoconf-exception-generic-3.0 AND GPL-3.0-or-later WITH Texinfo-exception",
+      "partition": "77acb6c9b860fc0718c009fc66e6776aace1552e87ca93a6ccc719084aa19c06",
+      "per_size_per_language": 2,
+      "short_disjoint": 477,
+      "universe": 1462
+    }
+  },
+  "wheel": "525f3bb7daa60f09810e00871710c213204dbf6ae62659a412d3e62b9768dcf6"
+}

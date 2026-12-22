@@ -1,0 +1,2951 @@
+{
+  "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "adapter": "84f5c4f9fdd004e878e50edd8b6022b6e2f19c9967de2a61954c9a07447d027f",
+  "helpers": {
+    "overlap_audit.py": "86af72e714908bf79e39cc227fe1ff700f9c8a381c2f530a7946be8f9b7b9121",
+    "distractors_audit.py": "7cba0d449f9c903d5f2fdd23f59d54a324c94b53b79064fa34387e77cafb9bab",
+    "cascade_effect.py": "9b1512a5b9222e17c08c845f84aab204feace3e4ee74d7ef3213b2c8c2251502",
+    "link_cost_audit.py": "cb23ef8a370d8d368f898b06b01dc56ada510830bc5d10fe93fe8b956f2b59b5",
+    "paired.py": "ee9014bfa4bc4918b30dd8bed73a5e658c404b1938ca7122a8039216bfe34516"
+  },
+  "source": "23fb4255c46aa0c301e216942d023d39f421eb66b5d11b7bf7640a37157aad4b",
+  "scope": "Paired decisions. Negative loss change favors margin. Descriptive 95% resampling of three applications. Views overlap and must stay separate. No precision estimate without accepted pairs.",
+  "applications": {
+    "partial": {
+      "gnome-tweaks": {
+        "methods": {
+          "lexical": {
+            "deferred": 62,
+            "wrong": 2,
+            "correct": 5,
+            "withheld": 17,
+            "links_to_distractors": 0,
+            "absent_to_distractors": 0,
+            "loss": 82
+          },
+          "e5-small": {
+            "wrong": 2,
+            "correct": 49,
+            "deferred": 18,
+            "withheld": 16,
+            "spurious": 1,
+            "links_to_distractors": 1,
+            "absent_to_distractors": 0,
+            "loss": 48
+          },
+          "paraphrase-minilm": {
+            "correct": 42,
+            "deferred": 23,
+            "wrong": 4,
+            "withheld": 14,
+            "spurious": 3,
+            "links_to_distractors": 5,
+            "absent_to_distractors": 2,
+            "loss": 93
+          },
+          "dual_cosine": {
+            "correct": 46,
+            "deferred": 19,
+            "wrong": 4,
+            "withheld": 14,
+            "spurious": 3,
+            "links_to_distractors": 4,
+            "absent_to_distractors": 2,
+            "loss": 89
+          },
+          "consensus": {
+            "deferred": 49,
+            "correct": 20,
+            "withheld": 17,
+            "links_to_distractors": 0,
+            "absent_to_distractors": 0,
+            "loss": 49
+          },
+          "cascade": {
+            "correct": 52,
+            "wrong": 4,
+            "deferred": 13,
+            "withheld": 15,
+            "spurious": 2,
+            "links_to_distractors": 5,
+            "absent_to_distractors": 2,
+            "loss": 73
+          },
+          "assignment": {
+            "deferred": 19,
+            "correct": 49,
+            "withheld": 17,
+            "wrong": 1,
+            "links_to_distractors": 1,
+            "absent_to_distractors": 0,
+            "loss": 29
+          },
+          "adaptive": {
+            "deferred": 16,
+            "correct": 51,
+            "wrong": 2,
+            "withheld": 17,
+            "links_to_distractors": 1,
+            "absent_to_distractors": 0,
+            "loss": 36
+          },
+          "guarded": {
+            "deferred": 17,
+            "correct": 50,
+            "wrong": 2,
+            "withheld": 17,
+            "links_to_distractors": 1,
+            "absent_to_distractors": 0,
+            "loss": 37
+          },
+          "margin": {
+            "deferred": 20,
+            "correct": 49,
+            "withheld": 17,
+            "links_to_distractors": 0,
+            "absent_to_distractors": 0,
+            "loss": 20
+          },
+          "defer_all": {
+            "deferred": 69,
+            "withheld": 17,
+            "links_to_distractors": 0,
+            "absent_to_distractors": 0,
+            "loss": 69
+          }
+        },
+        "change": {
+          "deferred_to_deferred": 16,
+          "correct_to_correct": 50,
+          "wrong_to_wrong": 2,
+          "withheld_to_withheld": 17,
+          "correct_to_deferred": 1,
+          "changed_target": 0,
+          "net_cost": 1
+        },
+        "strict": 20,
+        "required": 11,
+        "guarded_vs": {
+          "lexical": {
+            "gained": 45,
+            "lost": 0,
+            "wrong_to_correct": 2,
+            "unmatched_to_correct": 43,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 0,
+            "unmatched_to_wrong": 2,
+            "wrong_to_unmatched": 0,
+            "introduced": 2,
+            "avoided": 2,
+            "shared_wrong_links": 0,
+            "shared_wrong_sources": 0
+          },
+          "e5-small": {
+            "gained": 6,
+            "lost": 5,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 6,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 5,
+            "unmatched_to_wrong": 1,
+            "wrong_to_unmatched": 2,
+            "introduced": 1,
+            "avoided": 2,
+            "shared_wrong_links": 1,
+            "shared_wrong_sources": 1
+          },
+          "paraphrase-minilm": {
+            "gained": 10,
+            "lost": 2,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 10,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 2,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 5,
+            "introduced": 1,
+            "avoided": 6,
+            "shared_wrong_links": 1,
+            "shared_wrong_sources": 2
+          },
+          "dual_cosine": {
+            "gained": 6,
+            "lost": 2,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 6,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 2,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 5,
+            "introduced": 0,
+            "avoided": 5,
+            "shared_wrong_links": 2,
+            "shared_wrong_sources": 2
+          },
+          "consensus": {
+            "gained": 30,
+            "lost": 0,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 30,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 0,
+            "unmatched_to_wrong": 2,
+            "wrong_to_unmatched": 0,
+            "introduced": 2,
+            "avoided": 0,
+            "shared_wrong_links": 0,
+            "shared_wrong_sources": 0
+          },
+          "cascade": {
+            "gained": 1,
+            "lost": 3,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 1,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 3,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 4,
+            "introduced": 0,
+            "avoided": 4,
+            "shared_wrong_links": 2,
+            "shared_wrong_sources": 2
+          },
+          "assignment": {
+            "gained": 2,
+            "lost": 1,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 2,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 1,
+            "unmatched_to_wrong": 1,
+            "wrong_to_unmatched": 0,
+            "introduced": 1,
+            "avoided": 0,
+            "shared_wrong_links": 1,
+            "shared_wrong_sources": 1
+          },
+          "adaptive": {
+            "gained": 0,
+            "lost": 1,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 0,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 1,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 0,
+            "introduced": 0,
+            "avoided": 0,
+            "shared_wrong_links": 2,
+            "shared_wrong_sources": 2
+          },
+          "margin": {
+            "gained": 1,
+            "lost": 0,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 1,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 0,
+            "unmatched_to_wrong": 2,
+            "wrong_to_unmatched": 0,
+            "introduced": 2,
+            "avoided": 0,
+            "shared_wrong_links": 0,
+            "shared_wrong_sources": 0
+          },
+          "defer_all": {
+            "gained": 50,
+            "lost": 0,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 50,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 0,
+            "unmatched_to_wrong": 2,
+            "wrong_to_unmatched": 0,
+            "introduced": 2,
+            "avoided": 0,
+            "shared_wrong_links": 0,
+            "shared_wrong_sources": 0
+          }
+        },
+        "margin_change": {
+          "deferred_to_deferred": 17,
+          "correct_to_correct": 49,
+          "wrong_to_deferred": 2,
+          "withheld_to_withheld": 17,
+          "correct_to_deferred": 1,
+          "changed_target": 0,
+          "net_cost": -17
+        },
+        "margin_vs": {
+          "lexical": {
+            "gained": 44,
+            "lost": 0,
+            "wrong_to_correct": 2,
+            "unmatched_to_correct": 42,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 0,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 0,
+            "introduced": 0,
+            "avoided": 2,
+            "shared_wrong_links": 0,
+            "shared_wrong_sources": 0
+          },
+          "e5-small": {
+            "gained": 6,
+            "lost": 6,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 6,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 6,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 3,
+            "introduced": 0,
+            "avoided": 3,
+            "shared_wrong_links": 0,
+            "shared_wrong_sources": 0
+          },
+          "paraphrase-minilm": {
+            "gained": 9,
+            "lost": 2,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 9,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 2,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 7,
+            "introduced": 0,
+            "avoided": 7,
+            "shared_wrong_links": 0,
+            "shared_wrong_sources": 0
+          },
+          "dual_cosine": {
+            "gained": 5,
+            "lost": 2,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 5,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 2,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 7,
+            "introduced": 0,
+            "avoided": 7,
+            "shared_wrong_links": 0,
+            "shared_wrong_sources": 0
+          },
+          "consensus": {
+            "gained": 29,
+            "lost": 0,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 29,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 0,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 0,
+            "introduced": 0,
+            "avoided": 0,
+            "shared_wrong_links": 0,
+            "shared_wrong_sources": 0
+          },
+          "cascade": {
+            "gained": 1,
+            "lost": 4,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 1,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 4,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 6,
+            "introduced": 0,
+            "avoided": 6,
+            "shared_wrong_links": 0,
+            "shared_wrong_sources": 0
+          },
+          "assignment": {
+            "gained": 1,
+            "lost": 1,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 1,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 1,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 1,
+            "introduced": 0,
+            "avoided": 1,
+            "shared_wrong_links": 0,
+            "shared_wrong_sources": 0
+          },
+          "adaptive": {
+            "gained": 0,
+            "lost": 2,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 0,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 2,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 2,
+            "introduced": 0,
+            "avoided": 2,
+            "shared_wrong_links": 0,
+            "shared_wrong_sources": 0
+          },
+          "guarded": {
+            "gained": 0,
+            "lost": 1,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 0,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 1,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 2,
+            "introduced": 0,
+            "avoided": 2,
+            "shared_wrong_links": 0,
+            "shared_wrong_sources": 0
+          },
+          "defer_all": {
+            "gained": 49,
+            "lost": 0,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 49,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 0,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 0,
+            "introduced": 0,
+            "avoided": 0,
+            "shared_wrong_links": 0,
+            "shared_wrong_sources": 0
+          }
+        }
+      },
+      "cpio": {
+        "methods": {
+          "lexical": {
+            "deferred": 71,
+            "spurious": 1,
+            "correct": 22,
+            "withheld": 21,
+            "links_to_distractors": 0,
+            "absent_to_distractors": 0,
+            "loss": 81
+          },
+          "e5-small": {
+            "correct": 82,
+            "spurious": 2,
+            "withheld": 20,
+            "deferred": 9,
+            "wrong": 2,
+            "links_to_distractors": 3,
+            "absent_to_distractors": 2,
+            "loss": 49
+          },
+          "paraphrase-minilm": {
+            "deferred": 19,
+            "spurious": 2,
+            "correct": 73,
+            "withheld": 20,
+            "wrong": 1,
+            "links_to_distractors": 2,
+            "absent_to_distractors": 2,
+            "loss": 49
+          },
+          "dual_cosine": {
+            "deferred": 18,
+            "spurious": 2,
+            "correct": 74,
+            "withheld": 20,
+            "wrong": 1,
+            "links_to_distractors": 2,
+            "absent_to_distractors": 2,
+            "loss": 48
+          },
+          "consensus": {
+            "deferred": 55,
+            "withheld": 22,
+            "correct": 38,
+            "links_to_distractors": 0,
+            "absent_to_distractors": 0,
+            "loss": 55
+          },
+          "cascade": {
+            "correct": 83,
+            "spurious": 3,
+            "withheld": 19,
+            "deferred": 10,
+            "links_to_distractors": 3,
+            "absent_to_distractors": 3,
+            "loss": 40
+          },
+          "assignment": {
+            "correct": 81,
+            "spurious": 1,
+            "withheld": 21,
+            "deferred": 12,
+            "links_to_distractors": 1,
+            "absent_to_distractors": 1,
+            "loss": 22
+          },
+          "adaptive": {
+            "correct": 82,
+            "spurious": 1,
+            "withheld": 21,
+            "deferred": 11,
+            "links_to_distractors": 1,
+            "absent_to_distractors": 1,
+            "loss": 21
+          },
+          "guarded": {
+            "correct": 82,
+            "spurious": 1,
+            "withheld": 21,
+            "deferred": 11,
+            "links_to_distractors": 1,
+            "absent_to_distractors": 1,
+            "loss": 21
+          },
+          "margin": {
+            "deferred": 26,
+            "spurious": 1,
+            "correct": 67,
+            "withheld": 21,
+            "links_to_distractors": 1,
+            "absent_to_distractors": 1,
+            "loss": 36
+          },
+          "defer_all": {
+            "deferred": 93,
+            "withheld": 22,
+            "links_to_distractors": 0,
+            "absent_to_distractors": 0,
+            "loss": 93
+          }
+        },
+        "change": {
+          "correct_to_correct": 82,
+          "spurious_to_spurious": 1,
+          "withheld_to_withheld": 21,
+          "deferred_to_deferred": 11,
+          "changed_target": 0,
+          "net_cost": 0
+        },
+        "strict": 38,
+        "required": 15,
+        "guarded_vs": {
+          "lexical": {
+            "gained": 61,
+            "lost": 1,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 61,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 1,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 0,
+            "introduced": 1,
+            "avoided": 1,
+            "shared_wrong_links": 0,
+            "shared_wrong_sources": 1
+          },
+          "e5-small": {
+            "gained": 6,
+            "lost": 6,
+            "wrong_to_correct": 1,
+            "unmatched_to_correct": 5,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 6,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 2,
+            "introduced": 0,
+            "avoided": 3,
+            "shared_wrong_links": 1,
+            "shared_wrong_sources": 1
+          },
+          "paraphrase-minilm": {
+            "gained": 10,
+            "lost": 1,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 10,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 1,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 2,
+            "introduced": 0,
+            "avoided": 2,
+            "shared_wrong_links": 1,
+            "shared_wrong_sources": 1
+          },
+          "dual_cosine": {
+            "gained": 9,
+            "lost": 1,
+            "wrong_to_correct": 1,
+            "unmatched_to_correct": 8,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 1,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 1,
+            "introduced": 0,
+            "avoided": 2,
+            "shared_wrong_links": 1,
+            "shared_wrong_sources": 1
+          },
+          "consensus": {
+            "gained": 44,
+            "lost": 0,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 44,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 0,
+            "unmatched_to_wrong": 1,
+            "wrong_to_unmatched": 0,
+            "introduced": 1,
+            "avoided": 0,
+            "shared_wrong_links": 0,
+            "shared_wrong_sources": 0
+          },
+          "cascade": {
+            "gained": 1,
+            "lost": 2,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 1,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 2,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 2,
+            "introduced": 0,
+            "avoided": 2,
+            "shared_wrong_links": 1,
+            "shared_wrong_sources": 1
+          },
+          "assignment": {
+            "gained": 1,
+            "lost": 0,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 1,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 0,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 0,
+            "introduced": 0,
+            "avoided": 0,
+            "shared_wrong_links": 1,
+            "shared_wrong_sources": 1
+          },
+          "adaptive": {
+            "gained": 0,
+            "lost": 0,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 0,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 0,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 0,
+            "introduced": 0,
+            "avoided": 0,
+            "shared_wrong_links": 1,
+            "shared_wrong_sources": 1
+          },
+          "margin": {
+            "gained": 15,
+            "lost": 0,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 15,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 0,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 0,
+            "introduced": 0,
+            "avoided": 0,
+            "shared_wrong_links": 1,
+            "shared_wrong_sources": 1
+          },
+          "defer_all": {
+            "gained": 82,
+            "lost": 0,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 82,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 0,
+            "unmatched_to_wrong": 1,
+            "wrong_to_unmatched": 0,
+            "introduced": 1,
+            "avoided": 0,
+            "shared_wrong_links": 0,
+            "shared_wrong_sources": 0
+          }
+        },
+        "margin_change": {
+          "correct_to_deferred": 15,
+          "spurious_to_spurious": 1,
+          "correct_to_correct": 67,
+          "withheld_to_withheld": 21,
+          "deferred_to_deferred": 11,
+          "changed_target": 0,
+          "net_cost": 15
+        },
+        "margin_vs": {
+          "lexical": {
+            "gained": 47,
+            "lost": 2,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 47,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 2,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 0,
+            "introduced": 1,
+            "avoided": 1,
+            "shared_wrong_links": 0,
+            "shared_wrong_sources": 1
+          },
+          "e5-small": {
+            "gained": 5,
+            "lost": 20,
+            "wrong_to_correct": 1,
+            "unmatched_to_correct": 4,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 20,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 2,
+            "introduced": 0,
+            "avoided": 3,
+            "shared_wrong_links": 1,
+            "shared_wrong_sources": 1
+          },
+          "paraphrase-minilm": {
+            "gained": 7,
+            "lost": 13,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 7,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 13,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 2,
+            "introduced": 0,
+            "avoided": 2,
+            "shared_wrong_links": 1,
+            "shared_wrong_sources": 1
+          },
+          "dual_cosine": {
+            "gained": 6,
+            "lost": 13,
+            "wrong_to_correct": 1,
+            "unmatched_to_correct": 5,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 13,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 1,
+            "introduced": 0,
+            "avoided": 2,
+            "shared_wrong_links": 1,
+            "shared_wrong_sources": 1
+          },
+          "consensus": {
+            "gained": 29,
+            "lost": 0,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 29,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 0,
+            "unmatched_to_wrong": 1,
+            "wrong_to_unmatched": 0,
+            "introduced": 1,
+            "avoided": 0,
+            "shared_wrong_links": 0,
+            "shared_wrong_sources": 0
+          },
+          "cascade": {
+            "gained": 1,
+            "lost": 17,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 1,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 17,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 2,
+            "introduced": 0,
+            "avoided": 2,
+            "shared_wrong_links": 1,
+            "shared_wrong_sources": 1
+          },
+          "assignment": {
+            "gained": 0,
+            "lost": 14,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 0,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 14,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 0,
+            "introduced": 0,
+            "avoided": 0,
+            "shared_wrong_links": 1,
+            "shared_wrong_sources": 1
+          },
+          "adaptive": {
+            "gained": 0,
+            "lost": 15,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 0,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 15,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 0,
+            "introduced": 0,
+            "avoided": 0,
+            "shared_wrong_links": 1,
+            "shared_wrong_sources": 1
+          },
+          "guarded": {
+            "gained": 0,
+            "lost": 15,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 0,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 15,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 0,
+            "introduced": 0,
+            "avoided": 0,
+            "shared_wrong_links": 1,
+            "shared_wrong_sources": 1
+          },
+          "defer_all": {
+            "gained": 67,
+            "lost": 0,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 67,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 0,
+            "unmatched_to_wrong": 1,
+            "wrong_to_unmatched": 0,
+            "introduced": 1,
+            "avoided": 0,
+            "shared_wrong_links": 0,
+            "shared_wrong_sources": 0
+          }
+        }
+      },
+      "ktextwidgets6": {
+        "methods": {
+          "lexical": {
+            "deferred": 64,
+            "withheld": 15,
+            "correct": 4,
+            "wrong": 1,
+            "spurious": 1,
+            "links_to_distractors": 1,
+            "absent_to_distractors": 1,
+            "loss": 84
+          },
+          "e5-small": {
+            "correct": 45,
+            "spurious": 1,
+            "wrong": 4,
+            "withheld": 15,
+            "deferred": 20,
+            "links_to_distractors": 2,
+            "absent_to_distractors": 0,
+            "loss": 70
+          },
+          "paraphrase-minilm": {
+            "correct": 38,
+            "withheld": 14,
+            "deferred": 27,
+            "wrong": 4,
+            "spurious": 2,
+            "links_to_distractors": 2,
+            "absent_to_distractors": 1,
+            "loss": 87
+          },
+          "dual_cosine": {
+            "correct": 41,
+            "withheld": 14,
+            "deferred": 22,
+            "wrong": 6,
+            "spurious": 2,
+            "links_to_distractors": 3,
+            "absent_to_distractors": 1,
+            "loss": 102
+          },
+          "consensus": {
+            "correct": 24,
+            "deferred": 45,
+            "withheld": 16,
+            "links_to_distractors": 0,
+            "absent_to_distractors": 0,
+            "loss": 45
+          },
+          "cascade": {
+            "correct": 45,
+            "withheld": 13,
+            "deferred": 21,
+            "spurious": 3,
+            "wrong": 3,
+            "links_to_distractors": 4,
+            "absent_to_distractors": 2,
+            "loss": 81
+          },
+          "assignment": {
+            "correct": 40,
+            "withheld": 16,
+            "deferred": 29,
+            "links_to_distractors": 0,
+            "absent_to_distractors": 0,
+            "loss": 29
+          },
+          "adaptive": {
+            "correct": 43,
+            "withheld": 16,
+            "deferred": 26,
+            "links_to_distractors": 0,
+            "absent_to_distractors": 0,
+            "loss": 26
+          },
+          "guarded": {
+            "correct": 43,
+            "withheld": 16,
+            "deferred": 26,
+            "links_to_distractors": 0,
+            "absent_to_distractors": 0,
+            "loss": 26
+          },
+          "margin": {
+            "correct": 38,
+            "withheld": 16,
+            "deferred": 31,
+            "links_to_distractors": 0,
+            "absent_to_distractors": 0,
+            "loss": 31
+          },
+          "defer_all": {
+            "deferred": 69,
+            "withheld": 16,
+            "links_to_distractors": 0,
+            "absent_to_distractors": 0,
+            "loss": 69
+          }
+        },
+        "change": {
+          "correct_to_correct": 43,
+          "withheld_to_withheld": 16,
+          "deferred_to_deferred": 26,
+          "changed_target": 0,
+          "net_cost": 0
+        },
+        "strict": 24,
+        "required": 11,
+        "guarded_vs": {
+          "lexical": {
+            "gained": 39,
+            "lost": 0,
+            "wrong_to_correct": 1,
+            "unmatched_to_correct": 38,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 0,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 1,
+            "introduced": 0,
+            "avoided": 2,
+            "shared_wrong_links": 0,
+            "shared_wrong_sources": 0
+          },
+          "e5-small": {
+            "gained": 6,
+            "lost": 8,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 6,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 8,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 5,
+            "introduced": 0,
+            "avoided": 5,
+            "shared_wrong_links": 0,
+            "shared_wrong_sources": 0
+          },
+          "paraphrase-minilm": {
+            "gained": 5,
+            "lost": 0,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 5,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 0,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 6,
+            "introduced": 0,
+            "avoided": 6,
+            "shared_wrong_links": 0,
+            "shared_wrong_sources": 0
+          },
+          "dual_cosine": {
+            "gained": 2,
+            "lost": 0,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 2,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 0,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 8,
+            "introduced": 0,
+            "avoided": 8,
+            "shared_wrong_links": 0,
+            "shared_wrong_sources": 0
+          },
+          "consensus": {
+            "gained": 19,
+            "lost": 0,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 19,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 0,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 0,
+            "introduced": 0,
+            "avoided": 0,
+            "shared_wrong_links": 0,
+            "shared_wrong_sources": 0
+          },
+          "cascade": {
+            "gained": 0,
+            "lost": 2,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 0,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 2,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 6,
+            "introduced": 0,
+            "avoided": 6,
+            "shared_wrong_links": 0,
+            "shared_wrong_sources": 0
+          },
+          "assignment": {
+            "gained": 3,
+            "lost": 0,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 3,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 0,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 0,
+            "introduced": 0,
+            "avoided": 0,
+            "shared_wrong_links": 0,
+            "shared_wrong_sources": 0
+          },
+          "adaptive": {
+            "gained": 0,
+            "lost": 0,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 0,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 0,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 0,
+            "introduced": 0,
+            "avoided": 0,
+            "shared_wrong_links": 0,
+            "shared_wrong_sources": 0
+          },
+          "margin": {
+            "gained": 5,
+            "lost": 0,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 5,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 0,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 0,
+            "introduced": 0,
+            "avoided": 0,
+            "shared_wrong_links": 0,
+            "shared_wrong_sources": 0
+          },
+          "defer_all": {
+            "gained": 43,
+            "lost": 0,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 43,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 0,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 0,
+            "introduced": 0,
+            "avoided": 0,
+            "shared_wrong_links": 0,
+            "shared_wrong_sources": 0
+          }
+        },
+        "margin_change": {
+          "correct_to_correct": 38,
+          "withheld_to_withheld": 16,
+          "deferred_to_deferred": 26,
+          "correct_to_deferred": 5,
+          "changed_target": 0,
+          "net_cost": 5
+        },
+        "margin_vs": {
+          "lexical": {
+            "gained": 34,
+            "lost": 0,
+            "wrong_to_correct": 1,
+            "unmatched_to_correct": 33,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 0,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 1,
+            "introduced": 0,
+            "avoided": 2,
+            "shared_wrong_links": 0,
+            "shared_wrong_sources": 0
+          },
+          "e5-small": {
+            "gained": 3,
+            "lost": 10,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 3,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 10,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 5,
+            "introduced": 0,
+            "avoided": 5,
+            "shared_wrong_links": 0,
+            "shared_wrong_sources": 0
+          },
+          "paraphrase-minilm": {
+            "gained": 2,
+            "lost": 2,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 2,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 2,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 6,
+            "introduced": 0,
+            "avoided": 6,
+            "shared_wrong_links": 0,
+            "shared_wrong_sources": 0
+          },
+          "dual_cosine": {
+            "gained": 0,
+            "lost": 3,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 0,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 3,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 8,
+            "introduced": 0,
+            "avoided": 8,
+            "shared_wrong_links": 0,
+            "shared_wrong_sources": 0
+          },
+          "consensus": {
+            "gained": 14,
+            "lost": 0,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 14,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 0,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 0,
+            "introduced": 0,
+            "avoided": 0,
+            "shared_wrong_links": 0,
+            "shared_wrong_sources": 0
+          },
+          "cascade": {
+            "gained": 0,
+            "lost": 7,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 0,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 7,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 6,
+            "introduced": 0,
+            "avoided": 6,
+            "shared_wrong_links": 0,
+            "shared_wrong_sources": 0
+          },
+          "assignment": {
+            "gained": 1,
+            "lost": 3,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 1,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 3,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 0,
+            "introduced": 0,
+            "avoided": 0,
+            "shared_wrong_links": 0,
+            "shared_wrong_sources": 0
+          },
+          "adaptive": {
+            "gained": 0,
+            "lost": 5,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 0,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 5,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 0,
+            "introduced": 0,
+            "avoided": 0,
+            "shared_wrong_links": 0,
+            "shared_wrong_sources": 0
+          },
+          "guarded": {
+            "gained": 0,
+            "lost": 5,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 0,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 5,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 0,
+            "introduced": 0,
+            "avoided": 0,
+            "shared_wrong_links": 0,
+            "shared_wrong_sources": 0
+          },
+          "defer_all": {
+            "gained": 38,
+            "lost": 0,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 38,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 0,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 0,
+            "introduced": 0,
+            "avoided": 0,
+            "shared_wrong_links": 0,
+            "shared_wrong_sources": 0
+          }
+        }
+      }
+    },
+    "disjoint": {
+      "gnome-tweaks": {
+        "methods": {
+          "lexical": {
+            "withheld": 47,
+            "spurious": 4,
+            "links_to_distractors": 4,
+            "absent_to_distractors": 4,
+            "loss": 40
+          },
+          "e5-small": {
+            "spurious": 14,
+            "withheld": 37,
+            "links_to_distractors": 14,
+            "absent_to_distractors": 14,
+            "loss": 140
+          },
+          "paraphrase-minilm": {
+            "spurious": 18,
+            "withheld": 33,
+            "links_to_distractors": 18,
+            "absent_to_distractors": 18,
+            "loss": 180
+          },
+          "dual_cosine": {
+            "spurious": 18,
+            "withheld": 33,
+            "links_to_distractors": 18,
+            "absent_to_distractors": 18,
+            "loss": 180
+          },
+          "consensus": {
+            "withheld": 49,
+            "spurious": 2,
+            "links_to_distractors": 2,
+            "absent_to_distractors": 2,
+            "loss": 20
+          },
+          "cascade": {
+            "spurious": 27,
+            "withheld": 24,
+            "links_to_distractors": 27,
+            "absent_to_distractors": 27,
+            "loss": 270
+          },
+          "assignment": {
+            "spurious": 13,
+            "withheld": 38,
+            "links_to_distractors": 13,
+            "absent_to_distractors": 13,
+            "loss": 130
+          },
+          "adaptive": {
+            "spurious": 14,
+            "withheld": 37,
+            "links_to_distractors": 14,
+            "absent_to_distractors": 14,
+            "loss": 140
+          },
+          "guarded": {
+            "withheld": 51,
+            "links_to_distractors": 0,
+            "absent_to_distractors": 0,
+            "loss": 0
+          },
+          "margin": {
+            "withheld": 51,
+            "links_to_distractors": 0,
+            "absent_to_distractors": 0,
+            "loss": 0
+          },
+          "defer_all": {
+            "withheld": 51,
+            "links_to_distractors": 0,
+            "absent_to_distractors": 0,
+            "loss": 0
+          }
+        },
+        "change": {
+          "spurious_to_withheld": 14,
+          "withheld_to_withheld": 37,
+          "changed_target": 0,
+          "net_cost": -140
+        },
+        "strict": 2,
+        "required": 7,
+        "guarded_vs": {
+          "lexical": {
+            "gained": 0,
+            "lost": 0,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 0,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 0,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 4,
+            "introduced": 0,
+            "avoided": 4,
+            "shared_wrong_links": 0,
+            "shared_wrong_sources": 0
+          },
+          "e5-small": {
+            "gained": 0,
+            "lost": 0,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 0,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 0,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 14,
+            "introduced": 0,
+            "avoided": 14,
+            "shared_wrong_links": 0,
+            "shared_wrong_sources": 0
+          },
+          "paraphrase-minilm": {
+            "gained": 0,
+            "lost": 0,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 0,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 0,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 18,
+            "introduced": 0,
+            "avoided": 18,
+            "shared_wrong_links": 0,
+            "shared_wrong_sources": 0
+          },
+          "dual_cosine": {
+            "gained": 0,
+            "lost": 0,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 0,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 0,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 18,
+            "introduced": 0,
+            "avoided": 18,
+            "shared_wrong_links": 0,
+            "shared_wrong_sources": 0
+          },
+          "consensus": {
+            "gained": 0,
+            "lost": 0,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 0,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 0,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 2,
+            "introduced": 0,
+            "avoided": 2,
+            "shared_wrong_links": 0,
+            "shared_wrong_sources": 0
+          },
+          "cascade": {
+            "gained": 0,
+            "lost": 0,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 0,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 0,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 27,
+            "introduced": 0,
+            "avoided": 27,
+            "shared_wrong_links": 0,
+            "shared_wrong_sources": 0
+          },
+          "assignment": {
+            "gained": 0,
+            "lost": 0,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 0,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 0,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 13,
+            "introduced": 0,
+            "avoided": 13,
+            "shared_wrong_links": 0,
+            "shared_wrong_sources": 0
+          },
+          "adaptive": {
+            "gained": 0,
+            "lost": 0,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 0,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 0,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 14,
+            "introduced": 0,
+            "avoided": 14,
+            "shared_wrong_links": 0,
+            "shared_wrong_sources": 0
+          },
+          "margin": {
+            "gained": 0,
+            "lost": 0,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 0,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 0,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 0,
+            "introduced": 0,
+            "avoided": 0,
+            "shared_wrong_links": 0,
+            "shared_wrong_sources": 0
+          },
+          "defer_all": {
+            "gained": 0,
+            "lost": 0,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 0,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 0,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 0,
+            "introduced": 0,
+            "avoided": 0,
+            "shared_wrong_links": 0,
+            "shared_wrong_sources": 0
+          }
+        },
+        "margin_change": {
+          "withheld_to_withheld": 51,
+          "changed_target": 0,
+          "net_cost": 0
+        },
+        "margin_vs": {
+          "lexical": {
+            "gained": 0,
+            "lost": 0,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 0,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 0,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 4,
+            "introduced": 0,
+            "avoided": 4,
+            "shared_wrong_links": 0,
+            "shared_wrong_sources": 0
+          },
+          "e5-small": {
+            "gained": 0,
+            "lost": 0,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 0,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 0,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 14,
+            "introduced": 0,
+            "avoided": 14,
+            "shared_wrong_links": 0,
+            "shared_wrong_sources": 0
+          },
+          "paraphrase-minilm": {
+            "gained": 0,
+            "lost": 0,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 0,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 0,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 18,
+            "introduced": 0,
+            "avoided": 18,
+            "shared_wrong_links": 0,
+            "shared_wrong_sources": 0
+          },
+          "dual_cosine": {
+            "gained": 0,
+            "lost": 0,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 0,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 0,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 18,
+            "introduced": 0,
+            "avoided": 18,
+            "shared_wrong_links": 0,
+            "shared_wrong_sources": 0
+          },
+          "consensus": {
+            "gained": 0,
+            "lost": 0,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 0,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 0,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 2,
+            "introduced": 0,
+            "avoided": 2,
+            "shared_wrong_links": 0,
+            "shared_wrong_sources": 0
+          },
+          "cascade": {
+            "gained": 0,
+            "lost": 0,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 0,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 0,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 27,
+            "introduced": 0,
+            "avoided": 27,
+            "shared_wrong_links": 0,
+            "shared_wrong_sources": 0
+          },
+          "assignment": {
+            "gained": 0,
+            "lost": 0,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 0,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 0,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 13,
+            "introduced": 0,
+            "avoided": 13,
+            "shared_wrong_links": 0,
+            "shared_wrong_sources": 0
+          },
+          "adaptive": {
+            "gained": 0,
+            "lost": 0,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 0,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 0,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 14,
+            "introduced": 0,
+            "avoided": 14,
+            "shared_wrong_links": 0,
+            "shared_wrong_sources": 0
+          },
+          "guarded": {
+            "gained": 0,
+            "lost": 0,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 0,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 0,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 0,
+            "introduced": 0,
+            "avoided": 0,
+            "shared_wrong_links": 0,
+            "shared_wrong_sources": 0
+          },
+          "defer_all": {
+            "gained": 0,
+            "lost": 0,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 0,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 0,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 0,
+            "introduced": 0,
+            "avoided": 0,
+            "shared_wrong_links": 0,
+            "shared_wrong_sources": 0
+          }
+        }
+      },
+      "cpio": {
+        "methods": {
+          "lexical": {
+            "withheld": 64,
+            "spurious": 4,
+            "links_to_distractors": 4,
+            "absent_to_distractors": 4,
+            "loss": 40
+          },
+          "e5-small": {
+            "withheld": 54,
+            "spurious": 14,
+            "links_to_distractors": 14,
+            "absent_to_distractors": 14,
+            "loss": 140
+          },
+          "paraphrase-minilm": {
+            "withheld": 43,
+            "spurious": 25,
+            "links_to_distractors": 25,
+            "absent_to_distractors": 25,
+            "loss": 250
+          },
+          "dual_cosine": {
+            "withheld": 45,
+            "spurious": 23,
+            "links_to_distractors": 23,
+            "absent_to_distractors": 23,
+            "loss": 230
+          },
+          "consensus": {
+            "withheld": 66,
+            "spurious": 2,
+            "links_to_distractors": 2,
+            "absent_to_distractors": 2,
+            "loss": 20
+          },
+          "cascade": {
+            "withheld": 37,
+            "spurious": 31,
+            "links_to_distractors": 31,
+            "absent_to_distractors": 31,
+            "loss": 310
+          },
+          "assignment": {
+            "withheld": 62,
+            "spurious": 6,
+            "links_to_distractors": 6,
+            "absent_to_distractors": 6,
+            "loss": 60
+          },
+          "adaptive": {
+            "withheld": 61,
+            "spurious": 7,
+            "links_to_distractors": 7,
+            "absent_to_distractors": 7,
+            "loss": 70
+          },
+          "guarded": {
+            "withheld": 68,
+            "links_to_distractors": 0,
+            "absent_to_distractors": 0,
+            "loss": 0
+          },
+          "margin": {
+            "withheld": 68,
+            "links_to_distractors": 0,
+            "absent_to_distractors": 0,
+            "loss": 0
+          },
+          "defer_all": {
+            "withheld": 68,
+            "links_to_distractors": 0,
+            "absent_to_distractors": 0,
+            "loss": 0
+          }
+        },
+        "change": {
+          "withheld_to_withheld": 61,
+          "spurious_to_withheld": 7,
+          "changed_target": 0,
+          "net_cost": -70
+        },
+        "strict": 2,
+        "required": 9,
+        "guarded_vs": {
+          "lexical": {
+            "gained": 0,
+            "lost": 0,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 0,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 0,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 4,
+            "introduced": 0,
+            "avoided": 4,
+            "shared_wrong_links": 0,
+            "shared_wrong_sources": 0
+          },
+          "e5-small": {
+            "gained": 0,
+            "lost": 0,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 0,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 0,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 14,
+            "introduced": 0,
+            "avoided": 14,
+            "shared_wrong_links": 0,
+            "shared_wrong_sources": 0
+          },
+          "paraphrase-minilm": {
+            "gained": 0,
+            "lost": 0,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 0,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 0,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 25,
+            "introduced": 0,
+            "avoided": 25,
+            "shared_wrong_links": 0,
+            "shared_wrong_sources": 0
+          },
+          "dual_cosine": {
+            "gained": 0,
+            "lost": 0,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 0,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 0,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 23,
+            "introduced": 0,
+            "avoided": 23,
+            "shared_wrong_links": 0,
+            "shared_wrong_sources": 0
+          },
+          "consensus": {
+            "gained": 0,
+            "lost": 0,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 0,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 0,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 2,
+            "introduced": 0,
+            "avoided": 2,
+            "shared_wrong_links": 0,
+            "shared_wrong_sources": 0
+          },
+          "cascade": {
+            "gained": 0,
+            "lost": 0,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 0,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 0,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 31,
+            "introduced": 0,
+            "avoided": 31,
+            "shared_wrong_links": 0,
+            "shared_wrong_sources": 0
+          },
+          "assignment": {
+            "gained": 0,
+            "lost": 0,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 0,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 0,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 6,
+            "introduced": 0,
+            "avoided": 6,
+            "shared_wrong_links": 0,
+            "shared_wrong_sources": 0
+          },
+          "adaptive": {
+            "gained": 0,
+            "lost": 0,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 0,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 0,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 7,
+            "introduced": 0,
+            "avoided": 7,
+            "shared_wrong_links": 0,
+            "shared_wrong_sources": 0
+          },
+          "margin": {
+            "gained": 0,
+            "lost": 0,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 0,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 0,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 0,
+            "introduced": 0,
+            "avoided": 0,
+            "shared_wrong_links": 0,
+            "shared_wrong_sources": 0
+          },
+          "defer_all": {
+            "gained": 0,
+            "lost": 0,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 0,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 0,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 0,
+            "introduced": 0,
+            "avoided": 0,
+            "shared_wrong_links": 0,
+            "shared_wrong_sources": 0
+          }
+        },
+        "margin_change": {
+          "withheld_to_withheld": 68,
+          "changed_target": 0,
+          "net_cost": 0
+        },
+        "margin_vs": {
+          "lexical": {
+            "gained": 0,
+            "lost": 0,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 0,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 0,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 4,
+            "introduced": 0,
+            "avoided": 4,
+            "shared_wrong_links": 0,
+            "shared_wrong_sources": 0
+          },
+          "e5-small": {
+            "gained": 0,
+            "lost": 0,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 0,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 0,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 14,
+            "introduced": 0,
+            "avoided": 14,
+            "shared_wrong_links": 0,
+            "shared_wrong_sources": 0
+          },
+          "paraphrase-minilm": {
+            "gained": 0,
+            "lost": 0,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 0,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 0,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 25,
+            "introduced": 0,
+            "avoided": 25,
+            "shared_wrong_links": 0,
+            "shared_wrong_sources": 0
+          },
+          "dual_cosine": {
+            "gained": 0,
+            "lost": 0,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 0,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 0,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 23,
+            "introduced": 0,
+            "avoided": 23,
+            "shared_wrong_links": 0,
+            "shared_wrong_sources": 0
+          },
+          "consensus": {
+            "gained": 0,
+            "lost": 0,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 0,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 0,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 2,
+            "introduced": 0,
+            "avoided": 2,
+            "shared_wrong_links": 0,
+            "shared_wrong_sources": 0
+          },
+          "cascade": {
+            "gained": 0,
+            "lost": 0,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 0,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 0,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 31,
+            "introduced": 0,
+            "avoided": 31,
+            "shared_wrong_links": 0,
+            "shared_wrong_sources": 0
+          },
+          "assignment": {
+            "gained": 0,
+            "lost": 0,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 0,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 0,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 6,
+            "introduced": 0,
+            "avoided": 6,
+            "shared_wrong_links": 0,
+            "shared_wrong_sources": 0
+          },
+          "adaptive": {
+            "gained": 0,
+            "lost": 0,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 0,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 0,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 7,
+            "introduced": 0,
+            "avoided": 7,
+            "shared_wrong_links": 0,
+            "shared_wrong_sources": 0
+          },
+          "guarded": {
+            "gained": 0,
+            "lost": 0,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 0,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 0,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 0,
+            "introduced": 0,
+            "avoided": 0,
+            "shared_wrong_links": 0,
+            "shared_wrong_sources": 0
+          },
+          "defer_all": {
+            "gained": 0,
+            "lost": 0,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 0,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 0,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 0,
+            "introduced": 0,
+            "avoided": 0,
+            "shared_wrong_links": 0,
+            "shared_wrong_sources": 0
+          }
+        }
+      },
+      "ktextwidgets6": {
+        "methods": {
+          "lexical": {
+            "withheld": 45,
+            "spurious": 5,
+            "links_to_distractors": 5,
+            "absent_to_distractors": 5,
+            "loss": 50
+          },
+          "e5-small": {
+            "withheld": 37,
+            "spurious": 13,
+            "links_to_distractors": 13,
+            "absent_to_distractors": 13,
+            "loss": 130
+          },
+          "paraphrase-minilm": {
+            "withheld": 32,
+            "spurious": 18,
+            "links_to_distractors": 18,
+            "absent_to_distractors": 18,
+            "loss": 180
+          },
+          "dual_cosine": {
+            "withheld": 32,
+            "spurious": 18,
+            "links_to_distractors": 18,
+            "absent_to_distractors": 18,
+            "loss": 180
+          },
+          "consensus": {
+            "withheld": 47,
+            "spurious": 3,
+            "links_to_distractors": 3,
+            "absent_to_distractors": 3,
+            "loss": 30
+          },
+          "cascade": {
+            "withheld": 28,
+            "spurious": 22,
+            "links_to_distractors": 22,
+            "absent_to_distractors": 22,
+            "loss": 220
+          },
+          "assignment": {
+            "withheld": 39,
+            "spurious": 11,
+            "links_to_distractors": 11,
+            "absent_to_distractors": 11,
+            "loss": 110
+          },
+          "adaptive": {
+            "withheld": 39,
+            "spurious": 11,
+            "links_to_distractors": 11,
+            "absent_to_distractors": 11,
+            "loss": 110
+          },
+          "guarded": {
+            "withheld": 50,
+            "links_to_distractors": 0,
+            "absent_to_distractors": 0,
+            "loss": 0
+          },
+          "margin": {
+            "withheld": 50,
+            "links_to_distractors": 0,
+            "absent_to_distractors": 0,
+            "loss": 0
+          },
+          "defer_all": {
+            "withheld": 50,
+            "links_to_distractors": 0,
+            "absent_to_distractors": 0,
+            "loss": 0
+          }
+        },
+        "change": {
+          "withheld_to_withheld": 39,
+          "spurious_to_withheld": 11,
+          "changed_target": 0,
+          "net_cost": -110
+        },
+        "strict": 3,
+        "required": 7,
+        "guarded_vs": {
+          "lexical": {
+            "gained": 0,
+            "lost": 0,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 0,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 0,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 5,
+            "introduced": 0,
+            "avoided": 5,
+            "shared_wrong_links": 0,
+            "shared_wrong_sources": 0
+          },
+          "e5-small": {
+            "gained": 0,
+            "lost": 0,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 0,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 0,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 13,
+            "introduced": 0,
+            "avoided": 13,
+            "shared_wrong_links": 0,
+            "shared_wrong_sources": 0
+          },
+          "paraphrase-minilm": {
+            "gained": 0,
+            "lost": 0,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 0,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 0,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 18,
+            "introduced": 0,
+            "avoided": 18,
+            "shared_wrong_links": 0,
+            "shared_wrong_sources": 0
+          },
+          "dual_cosine": {
+            "gained": 0,
+            "lost": 0,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 0,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 0,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 18,
+            "introduced": 0,
+            "avoided": 18,
+            "shared_wrong_links": 0,
+            "shared_wrong_sources": 0
+          },
+          "consensus": {
+            "gained": 0,
+            "lost": 0,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 0,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 0,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 3,
+            "introduced": 0,
+            "avoided": 3,
+            "shared_wrong_links": 0,
+            "shared_wrong_sources": 0
+          },
+          "cascade": {
+            "gained": 0,
+            "lost": 0,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 0,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 0,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 22,
+            "introduced": 0,
+            "avoided": 22,
+            "shared_wrong_links": 0,
+            "shared_wrong_sources": 0
+          },
+          "assignment": {
+            "gained": 0,
+            "lost": 0,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 0,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 0,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 11,
+            "introduced": 0,
+            "avoided": 11,
+            "shared_wrong_links": 0,
+            "shared_wrong_sources": 0
+          },
+          "adaptive": {
+            "gained": 0,
+            "lost": 0,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 0,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 0,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 11,
+            "introduced": 0,
+            "avoided": 11,
+            "shared_wrong_links": 0,
+            "shared_wrong_sources": 0
+          },
+          "margin": {
+            "gained": 0,
+            "lost": 0,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 0,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 0,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 0,
+            "introduced": 0,
+            "avoided": 0,
+            "shared_wrong_links": 0,
+            "shared_wrong_sources": 0
+          },
+          "defer_all": {
+            "gained": 0,
+            "lost": 0,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 0,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 0,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 0,
+            "introduced": 0,
+            "avoided": 0,
+            "shared_wrong_links": 0,
+            "shared_wrong_sources": 0
+          }
+        },
+        "margin_change": {
+          "withheld_to_withheld": 50,
+          "changed_target": 0,
+          "net_cost": 0
+        },
+        "margin_vs": {
+          "lexical": {
+            "gained": 0,
+            "lost": 0,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 0,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 0,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 5,
+            "introduced": 0,
+            "avoided": 5,
+            "shared_wrong_links": 0,
+            "shared_wrong_sources": 0
+          },
+          "e5-small": {
+            "gained": 0,
+            "lost": 0,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 0,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 0,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 13,
+            "introduced": 0,
+            "avoided": 13,
+            "shared_wrong_links": 0,
+            "shared_wrong_sources": 0
+          },
+          "paraphrase-minilm": {
+            "gained": 0,
+            "lost": 0,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 0,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 0,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 18,
+            "introduced": 0,
+            "avoided": 18,
+            "shared_wrong_links": 0,
+            "shared_wrong_sources": 0
+          },
+          "dual_cosine": {
+            "gained": 0,
+            "lost": 0,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 0,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 0,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 18,
+            "introduced": 0,
+            "avoided": 18,
+            "shared_wrong_links": 0,
+            "shared_wrong_sources": 0
+          },
+          "consensus": {
+            "gained": 0,
+            "lost": 0,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 0,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 0,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 3,
+            "introduced": 0,
+            "avoided": 3,
+            "shared_wrong_links": 0,
+            "shared_wrong_sources": 0
+          },
+          "cascade": {
+            "gained": 0,
+            "lost": 0,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 0,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 0,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 22,
+            "introduced": 0,
+            "avoided": 22,
+            "shared_wrong_links": 0,
+            "shared_wrong_sources": 0
+          },
+          "assignment": {
+            "gained": 0,
+            "lost": 0,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 0,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 0,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 11,
+            "introduced": 0,
+            "avoided": 11,
+            "shared_wrong_links": 0,
+            "shared_wrong_sources": 0
+          },
+          "adaptive": {
+            "gained": 0,
+            "lost": 0,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 0,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 0,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 11,
+            "introduced": 0,
+            "avoided": 11,
+            "shared_wrong_links": 0,
+            "shared_wrong_sources": 0
+          },
+          "guarded": {
+            "gained": 0,
+            "lost": 0,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 0,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 0,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 0,
+            "introduced": 0,
+            "avoided": 0,
+            "shared_wrong_links": 0,
+            "shared_wrong_sources": 0
+          },
+          "defer_all": {
+            "gained": 0,
+            "lost": 0,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 0,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 0,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 0,
+            "introduced": 0,
+            "avoided": 0,
+            "shared_wrong_links": 0,
+            "shared_wrong_sources": 0
+          }
+        }
+      }
+    }
+  },
+  "aggregate": {
+    "partial": {
+      "methods": {
+        "lexical": {
+          "deferred": 197,
+          "wrong": 3,
+          "correct": 31,
+          "withheld": 53,
+          "links_to_distractors": 1,
+          "absent_to_distractors": 1,
+          "loss": 247,
+          "spurious": 2
+        },
+        "e5-small": {
+          "wrong": 8,
+          "correct": 176,
+          "deferred": 47,
+          "withheld": 51,
+          "spurious": 4,
+          "links_to_distractors": 6,
+          "absent_to_distractors": 2,
+          "loss": 167
+        },
+        "paraphrase-minilm": {
+          "correct": 153,
+          "deferred": 69,
+          "wrong": 9,
+          "withheld": 48,
+          "spurious": 7,
+          "links_to_distractors": 9,
+          "absent_to_distractors": 5,
+          "loss": 229
+        },
+        "dual_cosine": {
+          "correct": 161,
+          "deferred": 59,
+          "wrong": 11,
+          "withheld": 48,
+          "spurious": 7,
+          "links_to_distractors": 9,
+          "absent_to_distractors": 5,
+          "loss": 239
+        },
+        "consensus": {
+          "deferred": 149,
+          "correct": 82,
+          "withheld": 55,
+          "links_to_distractors": 0,
+          "absent_to_distractors": 0,
+          "loss": 149
+        },
+        "cascade": {
+          "correct": 180,
+          "wrong": 7,
+          "deferred": 44,
+          "withheld": 47,
+          "spurious": 8,
+          "links_to_distractors": 12,
+          "absent_to_distractors": 7,
+          "loss": 194
+        },
+        "assignment": {
+          "deferred": 60,
+          "correct": 170,
+          "withheld": 54,
+          "wrong": 1,
+          "links_to_distractors": 2,
+          "absent_to_distractors": 1,
+          "loss": 80,
+          "spurious": 1
+        },
+        "adaptive": {
+          "deferred": 53,
+          "correct": 176,
+          "wrong": 2,
+          "withheld": 54,
+          "links_to_distractors": 2,
+          "absent_to_distractors": 1,
+          "loss": 83,
+          "spurious": 1
+        },
+        "guarded": {
+          "deferred": 54,
+          "correct": 175,
+          "wrong": 2,
+          "withheld": 54,
+          "links_to_distractors": 2,
+          "absent_to_distractors": 1,
+          "loss": 84,
+          "spurious": 1
+        },
+        "margin": {
+          "deferred": 77,
+          "correct": 154,
+          "withheld": 54,
+          "links_to_distractors": 1,
+          "absent_to_distractors": 1,
+          "loss": 87,
+          "spurious": 1
+        },
+        "defer_all": {
+          "deferred": 231,
+          "withheld": 55,
+          "links_to_distractors": 0,
+          "absent_to_distractors": 0,
+          "loss": 231
+        }
+      },
+      "comparisons": {
+        "adaptive": {
+          "events": {
+            "gained": 0,
+            "lost": 22,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 0,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 22,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 2,
+            "introduced": 0,
+            "avoided": 2,
+            "shared_wrong_links": 1,
+            "shared_wrong_sources": 1
+          },
+          "loss_change_interval": [
+            -0.18604651162790697,
+            0.13043478260869565
+          ]
+        },
+        "assignment": {
+          "events": {
+            "gained": 2,
+            "lost": 18,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 2,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 18,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 1,
+            "introduced": 0,
+            "avoided": 1,
+            "shared_wrong_links": 1,
+            "shared_wrong_sources": 1
+          },
+          "loss_change_interval": [
+            -0.10465116279069768,
+            0.12173913043478261
+          ]
+        },
+        "cascade": {
+          "events": {
+            "gained": 2,
+            "lost": 28,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 2,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 28,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 14,
+            "introduced": 0,
+            "avoided": 14,
+            "shared_wrong_links": 1,
+            "shared_wrong_sources": 1
+          },
+          "loss_change_interval": [
+            -0.6162790697674418,
+            -0.034782608695652174
+          ]
+        },
+        "consensus": {
+          "events": {
+            "gained": 72,
+            "lost": 0,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 72,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 0,
+            "unmatched_to_wrong": 1,
+            "wrong_to_unmatched": 0,
+            "introduced": 1,
+            "avoided": 0,
+            "shared_wrong_links": 0,
+            "shared_wrong_sources": 0
+          },
+          "loss_change_interval": [
+            -0.3372093023255814,
+            -0.16470588235294117
+          ]
+        },
+        "defer_all": {
+          "events": {
+            "gained": 154,
+            "lost": 0,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 154,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 0,
+            "unmatched_to_wrong": 1,
+            "wrong_to_unmatched": 0,
+            "introduced": 1,
+            "avoided": 0,
+            "shared_wrong_links": 0,
+            "shared_wrong_sources": 0
+          },
+          "loss_change_interval": [
+            -0.5697674418604651,
+            -0.4470588235294118
+          ]
+        },
+        "dual_cosine": {
+          "events": {
+            "gained": 11,
+            "lost": 18,
+            "wrong_to_correct": 1,
+            "unmatched_to_correct": 10,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 18,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 16,
+            "introduced": 0,
+            "avoided": 17,
+            "shared_wrong_links": 1,
+            "shared_wrong_sources": 1
+          },
+          "loss_change_interval": [
+            -0.8352941176470589,
+            -0.10434782608695652
+          ]
+        },
+        "e5-small": {
+          "events": {
+            "gained": 14,
+            "lost": 36,
+            "wrong_to_correct": 1,
+            "unmatched_to_correct": 13,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 36,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 10,
+            "introduced": 0,
+            "avoided": 11,
+            "shared_wrong_links": 1,
+            "shared_wrong_sources": 1
+          },
+          "loss_change_interval": [
+            -0.4588235294117647,
+            -0.11304347826086956
+          ]
+        },
+        "guarded": {
+          "events": {
+            "gained": 0,
+            "lost": 21,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 0,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 21,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 2,
+            "introduced": 0,
+            "avoided": 2,
+            "shared_wrong_links": 1,
+            "shared_wrong_sources": 1
+          },
+          "loss_change_interval": [
+            -0.19767441860465115,
+            0.13043478260869565
+          ]
+        },
+        "lexical": {
+          "events": {
+            "gained": 125,
+            "lost": 2,
+            "wrong_to_correct": 3,
+            "unmatched_to_correct": 122,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 2,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 1,
+            "introduced": 1,
+            "avoided": 5,
+            "shared_wrong_links": 0,
+            "shared_wrong_sources": 1
+          },
+          "loss_change_interval": [
+            -0.7209302325581395,
+            -0.391304347826087
+          ]
+        },
+        "paraphrase-minilm": {
+          "events": {
+            "gained": 18,
+            "lost": 17,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 18,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 17,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 15,
+            "introduced": 0,
+            "avoided": 15,
+            "shared_wrong_links": 1,
+            "shared_wrong_sources": 1
+          },
+          "loss_change_interval": [
+            -0.8488372093023255,
+            -0.11304347826086956
+          ]
+        }
+      }
+    },
+    "disjoint": {
+      "methods": {
+        "lexical": {
+          "withheld": 156,
+          "spurious": 13,
+          "links_to_distractors": 13,
+          "absent_to_distractors": 13,
+          "loss": 130
+        },
+        "e5-small": {
+          "spurious": 41,
+          "withheld": 128,
+          "links_to_distractors": 41,
+          "absent_to_distractors": 41,
+          "loss": 410
+        },
+        "paraphrase-minilm": {
+          "spurious": 61,
+          "withheld": 108,
+          "links_to_distractors": 61,
+          "absent_to_distractors": 61,
+          "loss": 610
+        },
+        "dual_cosine": {
+          "spurious": 59,
+          "withheld": 110,
+          "links_to_distractors": 59,
+          "absent_to_distractors": 59,
+          "loss": 590
+        },
+        "consensus": {
+          "withheld": 162,
+          "spurious": 7,
+          "links_to_distractors": 7,
+          "absent_to_distractors": 7,
+          "loss": 70
+        },
+        "cascade": {
+          "spurious": 80,
+          "withheld": 89,
+          "links_to_distractors": 80,
+          "absent_to_distractors": 80,
+          "loss": 800
+        },
+        "assignment": {
+          "spurious": 30,
+          "withheld": 139,
+          "links_to_distractors": 30,
+          "absent_to_distractors": 30,
+          "loss": 300
+        },
+        "adaptive": {
+          "spurious": 32,
+          "withheld": 137,
+          "links_to_distractors": 32,
+          "absent_to_distractors": 32,
+          "loss": 320
+        },
+        "guarded": {
+          "withheld": 169,
+          "links_to_distractors": 0,
+          "absent_to_distractors": 0,
+          "loss": 0
+        },
+        "margin": {
+          "withheld": 169,
+          "links_to_distractors": 0,
+          "absent_to_distractors": 0,
+          "loss": 0
+        },
+        "defer_all": {
+          "withheld": 169,
+          "links_to_distractors": 0,
+          "absent_to_distractors": 0,
+          "loss": 0
+        }
+      },
+      "comparisons": {
+        "adaptive": {
+          "events": {
+            "gained": 0,
+            "lost": 0,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 0,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 0,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 32,
+            "introduced": 0,
+            "avoided": 32,
+            "shared_wrong_links": 0,
+            "shared_wrong_sources": 0
+          },
+          "loss_change_interval": [
+            -2.7450980392156863,
+            -1.0294117647058822
+          ]
+        },
+        "assignment": {
+          "events": {
+            "gained": 0,
+            "lost": 0,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 0,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 0,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 30,
+            "introduced": 0,
+            "avoided": 30,
+            "shared_wrong_links": 0,
+            "shared_wrong_sources": 0
+          },
+          "loss_change_interval": [
+            -2.549019607843137,
+            -0.8823529411764706
+          ]
+        },
+        "cascade": {
+          "events": {
+            "gained": 0,
+            "lost": 0,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 0,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 0,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 80,
+            "introduced": 0,
+            "avoided": 80,
+            "shared_wrong_links": 0,
+            "shared_wrong_sources": 0
+          },
+          "loss_change_interval": [
+            -5.294117647058823,
+            -4.4
+          ]
+        },
+        "consensus": {
+          "events": {
+            "gained": 0,
+            "lost": 0,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 0,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 0,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 7,
+            "introduced": 0,
+            "avoided": 7,
+            "shared_wrong_links": 0,
+            "shared_wrong_sources": 0
+          },
+          "loss_change_interval": [
+            -0.6,
+            -0.29411764705882354
+          ]
+        },
+        "defer_all": {
+          "events": {
+            "gained": 0,
+            "lost": 0,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 0,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 0,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 0,
+            "introduced": 0,
+            "avoided": 0,
+            "shared_wrong_links": 0,
+            "shared_wrong_sources": 0
+          },
+          "loss_change_interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "dual_cosine": {
+          "events": {
+            "gained": 0,
+            "lost": 0,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 0,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 0,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 59,
+            "introduced": 0,
+            "avoided": 59,
+            "shared_wrong_links": 0,
+            "shared_wrong_sources": 0
+          },
+          "loss_change_interval": [
+            -3.6,
+            -3.3823529411764706
+          ]
+        },
+        "e5-small": {
+          "events": {
+            "gained": 0,
+            "lost": 0,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 0,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 0,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 41,
+            "introduced": 0,
+            "avoided": 41,
+            "shared_wrong_links": 0,
+            "shared_wrong_sources": 0
+          },
+          "loss_change_interval": [
+            -2.7450980392156863,
+            -2.0588235294117645
+          ]
+        },
+        "guarded": {
+          "events": {
+            "gained": 0,
+            "lost": 0,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 0,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 0,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 0,
+            "introduced": 0,
+            "avoided": 0,
+            "shared_wrong_links": 0,
+            "shared_wrong_sources": 0
+          },
+          "loss_change_interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "lexical": {
+          "events": {
+            "gained": 0,
+            "lost": 0,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 0,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 0,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 13,
+            "introduced": 0,
+            "avoided": 13,
+            "shared_wrong_links": 0,
+            "shared_wrong_sources": 0
+          },
+          "loss_change_interval": [
+            -1.0,
+            -0.5882352941176471
+          ]
+        },
+        "paraphrase-minilm": {
+          "events": {
+            "gained": 0,
+            "lost": 0,
+            "wrong_to_correct": 0,
+            "unmatched_to_correct": 0,
+            "correct_to_wrong": 0,
+            "correct_to_unmatched": 0,
+            "unmatched_to_wrong": 0,
+            "wrong_to_unmatched": 61,
+            "introduced": 0,
+            "avoided": 61,
+            "shared_wrong_links": 0,
+            "shared_wrong_sources": 0
+          },
+          "loss_change_interval": [
+            -3.676470588235294,
+            -3.5294117647058822
+          ]
+        }
+      }
+    }
+  }
+}

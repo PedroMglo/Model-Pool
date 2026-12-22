@@ -1,0 +1,474 @@
+{
+  "receipt": {
+    "adapter": "eb9f42efcb5c6f8ebc75510ca6fa503bd1794dd1e930583e2f6bbd1b9f487424",
+    "case_seconds": 720,
+    "engine": "c7aea23b20b6faf531b68754ce7c00c201645688033ee1084b50858912be4d74",
+    "files": {
+      "EAC_FORMS.tmx": "46db40327f16b6c844a40dc6f6ccbf762723cec0151767a268d752116bb1e9b7",
+      "EAC_REFRENCE_DATA.tmx": "e290e58a46b9f9ce5c1e317a94bc0ef0acbbd66db6c6215eb2de4dc9cd2bf390"
+    },
+    "helpers": {
+      "bitext.py": "5086f4555add6872f75efa2f24ff61c3d6386e2e8e3fdc6e629716dfea6134e0",
+      "bitext_score.py": "a612b0ef0e0d0a971a2e3e0993b1f3f81ed3c153534cd6640dd3edc83de82614",
+      "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+      "olm_review.py": "98690e3d0dcd8bcf43acbe21e33c7c2f72818ac4308ee40ba89f040860118780",
+      "retrieval_diagnostic.py": "6a0fb6d17b0e251ddd34afc5804bddab14dbec630474582d7b60989852fc87f7"
+    },
+    "inventory": {
+      "forms": {
+        "counts": {
+          "missing": 962,
+          "multiple": 327,
+          "paired": 939,
+          "repeated": 284
+        },
+        "total": 2512
+      },
+      "reference": {
+        "counts": {
+          "length": 2,
+          "missing": 547,
+          "multiple": 66,
+          "paired": 1883,
+          "repeated": 144
+        },
+        "total": 2642
+      }
+    },
+    "license": "European Commission reuse notice, CC BY 4.0",
+    "lock": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+    "method": "Shuffle by hash, up to 128 English items and their permuted Portuguese targets. Prior Jaccard, E5, MiniLM, mean and agreement. Pool overlong passages. All previews and analyze, PT and EN ask and CLI first batch per set. No tuning. Micro link F1, precision and coverage per set.",
+    "models": {
+      "e5-small": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+      "paraphrase-minilm": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42"
+    },
+    "partitions": {
+      "forms-000": "7d1d9304f5b7f064f743b68cfae4746f228e23c01ae5ad07c41ec9d792cd1437",
+      "forms-001": "29fee048047c3655eae83ee155daa12c4ce93836fe0baf1befe0bdf67a0cd6cd",
+      "forms-002": "7576689ec428cab8526291681539b662b8937b8b1cdea24eadf27e4a788b00b3",
+      "forms-003": "f89147dc9622c258992e5d5bcf6561d1e6f76fdf7669e15c1e172d9557a0b864",
+      "forms-004": "17cd05a4571ea2359107aa766e2a0a58908178655f9498a644f6e43486388424",
+      "forms-005": "a612533bed71d58e320f4cbd728e62680087a9353d10b249c87cf1f0ecb781a3",
+      "forms-006": "81bf942f1832001d1764e135db655685a26268a21e81b68d46b3fb447d673bbc",
+      "forms-007": "11f9a953cb2086425f5461d9563b5576130772591003afb6d988aea4b4292c10",
+      "forms-008": "bdd865035db04e717635c65c53cfb0decdbfb3e127ae9e28e4f957389467b4b6",
+      "forms-009": "35e825dd4e0cdc8e743f880e5c3193adb247792582917ce49330cad1b6b32589",
+      "forms-010": "dd28e6b3af3512a5be74f9c8fa787f2723a20631da6677a571ee72e4432ff3b1",
+      "forms-011": "38a7046b7be6fd377b247b37a167d3b2485782537316c5d18321bc8fa8e65894",
+      "forms-012": "2267aea19b8cf140863989e8becc6a5d68ab672e052010cb01afcabf2aaa2ec7",
+      "forms-013": "edffe326c88a46b3a7dcb6480eec87bd82d9f3d49ea46992d77e24022e8b29c7",
+      "forms-014": "9187aa79ca09b35a205f5fb78a36d6153ab0e8203f4b97d00730fa9ca10ce4ce",
+      "reference-000": "9a7d47a413fe7b97138d80a55d94d45acc51494e141f2e9c8ffd1d46b7864ff0",
+      "reference-001": "e4281d30f000f0de9964589e59b103e4e4f4575893e5d6a957008bae4e9a7cfe",
+      "reference-002": "c0e8fa67bd5e08e2529632455d1ca12223f0a3f88a94851440d9bd21de7e5573",
+      "reference-003": "c6395a75089986eb85d46048091a0ac0476995c009adb72443e5e5c37a95a591",
+      "reference-004": "7317096331de8b9e4b0cfc1fc3b009d3817af0b20a48beb012e44cdf518c120a",
+      "reference-005": "d5fc8978f604eaea02bdd6bd04e6daafd9a2a9fcd9af8b8a585d10c4daca4bde",
+      "reference-006": "60ac67eb00a9f457ed7be8831c9452da8724aff2eb3052ec031e3b2d89b73055",
+      "reference-007": "d26e4f9994d248f7667cb7c9c09c4e69996687c6a51d230ce442c34048a22bb8",
+      "reference-008": "39ddb2957f23476920456e30bf8e6ffda78babfe3f36561f5f1efb3ed7c85ae1",
+      "reference-009": "662f329102052b2d7b12ee17dc5af3f7e4426b5d853b79e5991aaa224247ef2d",
+      "reference-010": "9e06bd33e0e90bcf5df2ea651ce2361af5d887296e131f0ecc8ef1ca4b0ce10b",
+      "reference-011": "f2b4bc5fbe32d1be1ab696bf41345543cce2fbf7ac44964dbcff57c3430a5461",
+      "reference-012": "f14918e1d85f579790323100fe342f93afd9c01ca43dfd854948f43842014c4e",
+      "reference-013": "ce4a6789cf12326581b998ce7441e3fa13fb82693cab44a71b2a6e860d923964",
+      "reference-014": "35a5d9b630ad4bbaad5d788860b8bed0fcbebed9ded929ef3813583da043d934",
+      "reference-015": "c34af85a4b6b280419c83dd3269090934d612f46c8c124d280beae5a6c49663c",
+      "reference-016": "c75a376b7fbf9491a66a958b46e5dc81bac41364a446480977138b68074b4e85",
+      "reference-017": "1ffcb1bea30f0a6a305549108cf389f402972101976b9b635ef71a903e2b5c14",
+      "reference-018": "097265da37a414ce11b71097747b7423fb1f1d94c9a2832e207f9643a77448c0"
+    },
+    "policy": {
+      "max_mib": 3500,
+      "max_seconds": 120,
+      "max_steps": 36,
+      "max_threads": 2
+    },
+    "prompts": [
+      "Alinha as passagens",
+      "Align the passages"
+    ],
+    "scope": "One additional source, two related sets. English to Portuguese. Exclude multiple translations, lengths over 900, casefolded repetitions and exact prior Tatoeba or FLORES sentences. English units without a supplied translation remain as negatives. Missing links can have valid paraphrases.",
+    "sha256": "d0c6399ad8782d5bccd309e330b9637bdeeb38aa0f8f7e39832377cf5afc9acd",
+    "source": "https://wt-public.emm4u.eu/Resources/EAC-TM/EAC-TM-all.zip"
+  },
+  "sealed": "64ff0e21d09b55b3591a025139078b4db39976cb566575d52e1ca34daefca835",
+  "trials": {
+    "forms": {
+      "methods": {
+        "lexical": {
+          "eligible": 1901,
+          "targets": 939,
+          "accepted": 235,
+          "correct": 179,
+          "false_links": 56,
+          "false_on_missing": 41,
+          "failed_rows": 0,
+          "failure_codes": {},
+          "precision": 0.7617021276595745,
+          "coverage": 0.12361914781693846,
+          "recall": 0.1906283280085197,
+          "f1": 0.3049403747870528,
+          "seconds": 0.20412161014974117,
+          "ms_per_correct": 1.1403441907806768,
+          "p50": 0.012701973028015345,
+          "p95": 0.018789483001455665,
+          "max_case_seconds": 0.01880849798908457,
+          "splits": 0
+        },
+        "e5-small": {
+          "eligible": 1901,
+          "targets": 939,
+          "accepted": 817,
+          "correct": 803,
+          "false_links": 14,
+          "false_on_missing": 11,
+          "failed_rows": 0,
+          "failure_codes": {},
+          "precision": 0.9828641370869033,
+          "coverage": 0.4297738032614413,
+          "recall": 0.8551650692225772,
+          "f1": 0.9145785876993167,
+          "seconds": 118.54672007792396,
+          "ms_per_correct": 147.62978839093893,
+          "p50": 7.799292353971396,
+          "p95": 8.798748504952528,
+          "max_case_seconds": 33.29246375395451,
+          "parity": [
+            true,
+            true,
+            true
+          ],
+          "traced_blocks": 15,
+          "peak_kib": 1202840,
+          "loads": 30,
+          "steps": 199,
+          "splits": 0
+        },
+        "paraphrase-minilm": {
+          "eligible": 1901,
+          "targets": 939,
+          "accepted": 818,
+          "correct": 780,
+          "false_links": 38,
+          "false_on_missing": 26,
+          "failed_rows": 0,
+          "failure_codes": {},
+          "precision": 0.9535452322738386,
+          "coverage": 0.43029984218832196,
+          "recall": 0.8306709265175719,
+          "f1": 0.887877063175868,
+          "seconds": 139.174129616993,
+          "ms_per_correct": 178.4283713038372,
+          "p50": 9.24337249895325,
+          "p95": 10.320083587954286,
+          "max_case_seconds": 35.414756524027325,
+          "parity": [
+            true,
+            true,
+            true
+          ],
+          "traced_blocks": 15,
+          "peak_kib": 1202716,
+          "loads": 30,
+          "steps": 199,
+          "splits": 4
+        },
+        "dual_cosine": {
+          "eligible": 1901,
+          "targets": 939,
+          "accepted": 840,
+          "correct": 816,
+          "false_links": 24,
+          "false_on_missing": 18,
+          "failed_rows": 0,
+          "failure_codes": {},
+          "precision": 0.9714285714285714,
+          "coverage": 0.4418726985796949,
+          "recall": 0.8690095846645367,
+          "f1": 0.9173693086003373,
+          "seconds": 245.3155135731795,
+          "ms_per_correct": 300.63175682987685,
+          "p50": 16.442372315039393,
+          "p95": 17.745191082009114,
+          "max_case_seconds": 66.39832112396834,
+          "parity": [
+            true,
+            true,
+            true
+          ],
+          "traced_blocks": 15,
+          "peak_kib": 1202904,
+          "loads": 60,
+          "steps": 383,
+          "splits": 4
+        },
+        "consensus": {
+          "eligible": 1901,
+          "targets": 939,
+          "accepted": 525,
+          "correct": 524,
+          "false_links": 1,
+          "false_on_missing": 1,
+          "failed_rows": 0,
+          "failure_codes": {},
+          "precision": 0.9980952380952381,
+          "coverage": 0.27617043661230933,
+          "recall": 0.5580404685835996,
+          "f1": 0.7158469945355191,
+          "seconds": 273.41328246193007,
+          "ms_per_correct": 521.7810734006299,
+          "p50": 17.765064839972183,
+          "p95": 20.49640572600765,
+          "max_case_seconds": 66.90686330094468,
+          "parity": [
+            true,
+            true,
+            true
+          ],
+          "traced_blocks": 15,
+          "peak_kib": 1202932,
+          "loads": 60,
+          "steps": 383,
+          "splits": 4
+        }
+      },
+      "versus": {
+        "dual_cosine": {
+          "lexical": {
+            "gained": 644,
+            "lost": 7,
+            "new_errors": 21,
+            "common_errors": 3,
+            "avoided_errors": 53
+          },
+          "e5-small": {
+            "gained": 82,
+            "lost": 69,
+            "new_errors": 21,
+            "common_errors": 3,
+            "avoided_errors": 11
+          },
+          "paraphrase-minilm": {
+            "gained": 37,
+            "lost": 1,
+            "new_errors": 1,
+            "common_errors": 23,
+            "avoided_errors": 15
+          }
+        },
+        "consensus": {
+          "lexical": {
+            "gained": 373,
+            "lost": 28,
+            "new_errors": 0,
+            "common_errors": 1,
+            "avoided_errors": 55
+          },
+          "e5-small": {
+            "gained": 0,
+            "lost": 279,
+            "new_errors": 0,
+            "common_errors": 1,
+            "avoided_errors": 13
+          },
+          "paraphrase-minilm": {
+            "gained": 0,
+            "lost": 256,
+            "new_errors": 0,
+            "common_errors": 1,
+            "avoided_errors": 37
+          }
+        }
+      }
+    },
+    "reference": {
+      "methods": {
+        "lexical": {
+          "eligible": 2430,
+          "targets": 1883,
+          "accepted": 474,
+          "correct": 435,
+          "false_links": 39,
+          "false_on_missing": 24,
+          "failed_rows": 0,
+          "failure_codes": {},
+          "precision": 0.9177215189873418,
+          "coverage": 0.19506172839506172,
+          "recall": 0.23101433882103026,
+          "f1": 0.36911327959270257,
+          "seconds": 0.24038650712464005,
+          "ms_per_correct": 0.5526126600566438,
+          "p50": 0.012195457995403558,
+          "p95": 0.017522023001220077,
+          "max_case_seconds": 0.017537141975481063,
+          "splits": 0
+        },
+        "e5-small": {
+          "eligible": 2430,
+          "targets": 1883,
+          "accepted": 1653,
+          "correct": 1641,
+          "false_links": 12,
+          "false_on_missing": 10,
+          "failed_rows": 0,
+          "failure_codes": {},
+          "precision": 0.9927404718693285,
+          "coverage": 0.6802469135802469,
+          "recall": 0.8714816781731279,
+          "f1": 0.9281674208144797,
+          "seconds": 129.85101937799482,
+          "ms_per_correct": 79.12920132723633,
+          "p50": 6.495845251018181,
+          "p95": 9.20428585197078,
+          "max_case_seconds": 26.91221391299041,
+          "parity": [
+            true,
+            true,
+            true
+          ],
+          "traced_blocks": 19,
+          "peak_kib": 1202852,
+          "loads": 38,
+          "steps": 299,
+          "splits": 0
+        },
+        "paraphrase-minilm": {
+          "eligible": 2430,
+          "targets": 1883,
+          "accepted": 1703,
+          "correct": 1679,
+          "false_links": 24,
+          "false_on_missing": 13,
+          "failed_rows": 0,
+          "failure_codes": {},
+          "precision": 0.9859072225484439,
+          "coverage": 0.7008230452674897,
+          "recall": 0.8916622411046203,
+          "f1": 0.9364194088120469,
+          "seconds": 158.2907374521601,
+          "ms_per_correct": 94.27679419425854,
+          "p50": 8.280281095008831,
+          "p95": 8.966090350993909,
+          "max_case_seconds": 34.6749251059955,
+          "parity": [
+            true,
+            true,
+            true
+          ],
+          "traced_blocks": 19,
+          "peak_kib": 1202716,
+          "loads": 38,
+          "steps": 299,
+          "splits": 3
+        },
+        "dual_cosine": {
+          "eligible": 2430,
+          "targets": 1883,
+          "accepted": 1735,
+          "correct": 1713,
+          "false_links": 22,
+          "false_on_missing": 13,
+          "failed_rows": 0,
+          "failure_codes": {},
+          "precision": 0.9873198847262248,
+          "coverage": 0.7139917695473251,
+          "recall": 0.9097185342538502,
+          "f1": 0.9469320066334992,
+          "seconds": 318.2018252417911,
+          "ms_per_correct": 185.75704917792825,
+          "p50": 16.941779229033273,
+          "p95": 18.170259693986736,
+          "max_case_seconds": 63.941854225995485,
+          "parity": [
+            true,
+            true,
+            true
+          ],
+          "traced_blocks": 19,
+          "peak_kib": 1202848,
+          "loads": 76,
+          "steps": 579,
+          "splits": 3
+        },
+        "consensus": {
+          "eligible": 2430,
+          "targets": 1883,
+          "accepted": 1205,
+          "correct": 1204,
+          "false_links": 1,
+          "false_on_missing": 1,
+          "failed_rows": 0,
+          "failure_codes": {},
+          "precision": 0.9991701244813278,
+          "coverage": 0.49588477366255146,
+          "recall": 0.6394052044609665,
+          "f1": 0.7797927461139896,
+          "seconds": 248.6736488690367,
+          "ms_per_correct": 206.53957547262183,
+          "p50": 12.791474333032966,
+          "p95": 17.898523508978542,
+          "max_case_seconds": 63.22991935204482,
+          "parity": [
+            true,
+            true,
+            true
+          ],
+          "traced_blocks": 19,
+          "peak_kib": 1202852,
+          "loads": 76,
+          "steps": 579,
+          "splits": 3
+        }
+      },
+      "versus": {
+        "dual_cosine": {
+          "lexical": {
+            "gained": 1285,
+            "lost": 7,
+            "new_errors": 20,
+            "common_errors": 2,
+            "avoided_errors": 37
+          },
+          "e5-small": {
+            "gained": 152,
+            "lost": 80,
+            "new_errors": 19,
+            "common_errors": 3,
+            "avoided_errors": 9
+          },
+          "paraphrase-minilm": {
+            "gained": 38,
+            "lost": 4,
+            "new_errors": 6,
+            "common_errors": 16,
+            "avoided_errors": 8
+          }
+        },
+        "consensus": {
+          "lexical": {
+            "gained": 787,
+            "lost": 18,
+            "new_errors": 0,
+            "common_errors": 1,
+            "avoided_errors": 38
+          },
+          "e5-small": {
+            "gained": 0,
+            "lost": 437,
+            "new_errors": 0,
+            "common_errors": 1,
+            "avoided_errors": 11
+          },
+          "paraphrase-minilm": {
+            "gained": 0,
+            "lost": 475,
+            "new_errors": 0,
+            "common_errors": 1,
+            "avoided_errors": 23
+          }
+        }
+      }
+    }
+  }
+}

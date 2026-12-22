@@ -1,0 +1,38 @@
+{
+  "arms": [
+    "lexical",
+    "weak",
+    "strong",
+    "e5",
+    "mini",
+    "agreement",
+    "supported_e5",
+    "supported_mini",
+    "supported_agreement",
+    "extend_e5",
+    "extend_mini",
+    "review",
+    "phrase"
+  ],
+  "audio": "d5f67413e8899da4a0f036be1825e6ad7ba643537c8f618bb532eaaf794fd43d",
+  "candidate": "phrase",
+  "cases": "Compare excerpt identity using 2 folds of 4 per intent per language. Left always one fold. Right same fold (full), first two per intent plus last two opposite (partial), or all opposite (none). Shuffle both lists separately. Missing ASR counts as withheld across methods. Evaluate original 12 alternatives and conservative lexical check requiring strong plus a shared four-token span and edit distance at most 40% of longer token count. Utility TP minus 49 FP. Require 98% precision, 80% recall and strictly beat all controls on positives in both languages and zero false links when disjoint. Diagnostic only.",
+  "cost": "Shared speech cost per language charged once per complete replay of one condition. Incremental matching sums serial analyze times and applicable native work. No preview, server startup, grant, file, storage or audit costs. Max 120 seconds and 36 steps per matching batch, including both encoders and native checks. Independent phrase timing includes extraction.",
+  "engine": "a6f8ec15b56353dc8f89521201c53dac16d979b2a013df3db52cc653c34ee232",
+  "policy": {
+    "max_mib": 3500,
+    "max_seconds": 120,
+    "max_steps": 36,
+    "max_threads": 2
+  },
+  "prior": "731374ff73174cbef6128261398f18e49da64036e21ea80a437e3c687de54778",
+  "programs": {
+    "../examples/phrase_check.py": "2d90c26201b3e7e2f250b048b48f072d1d8a25256cf75906fddf6fa99084fdc4",
+    "minds_match.py": "76428ed99ee4c734b3f17ec73fe0e024654f487b65149a9c750ba3e2ed027cac",
+    "transcript_score.py": "efc9929b3ed1fee9f5f1963901d9d82d3556e5058768813c709c7838fdf6012f"
+  },
+  "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "scope": "Diagnostic transfer on previously used locales, new spoken input. Two query folds per locale. Every comparison uses the same archived speech calls and lists. Count missing speech as withheld, preserving denominators. No speaker independence or official v1 score. No promotion.",
+  "team": "review",
+  "wheel": "0ebc1f820dd6356ad3699ee3db45ae0dedf6024e3feb9d420a82a43a4d22b841"
+}

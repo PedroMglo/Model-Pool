@@ -1,0 +1,69 @@
+{
+  "arms": [
+    "words",
+    "all",
+    "eight"
+  ],
+  "case_seconds": 1100,
+  "engine": "0a6aa6e35c514d3ceaa0670f5fb7d91082b2f591745bdeaee25e55b542be19df",
+  "execution": "Provide one document grant per case without reference answers. Rotate lexical, E5 with lexical support one, and same E5 capped at eight positive lexical candidates. Analyze each with a preview. Compare capped diagnostic ask PT and EN and CLI on every article. Revoke and check denial. No retries.",
+  "hardware": "248cd6cb9410d3e66cdc642e837c7c6aee5009e0dfe7f05a6da70b30e93b1391",
+  "helpers": {
+    "article_cap.py": "5aeffa021a0f86de7dc4e0e2d3587f79498f3836274ccd2922ab88b9be771b68",
+    "article_cap_score.py": "55d711b7b28bfa607fcaa92062eeb1d40c19846325d9657d682a581cd68cdf00",
+    "bitext.py": "5086f4555add6872f75efa2f24ff61c3d6386e2e8e3fdc6e629716dfea6134e0",
+    "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+    "disconnected_trial.py": "18ed05971ff11b4a8f7e2cee97759c37c1d5014a044ba06bf9c381dc67f3299b",
+    "global_trial.py": "cf4a32f5319669ca85d668ff11d3718c56fec99a554ba1017c194d6f2c238c10",
+    "horizon_trial.py": "ee6ecf12a09179ec96192abd9e2ccca4a44a953bb4bbc184da49025f294ea1e4",
+    "index_trial.py": "16c6411c4c34524ca872b593d24683490494cfdf28589052f27eae43777c693c",
+    "olm_review.py": "98690e3d0dcd8bcf43acbe21e33c7c2f72818ac4308ee40ba89f040860118780",
+    "paired.py": "ee9014bfa4bc4918b30dd8bed73a5e658c404b1938ca7122a8039216bfe34516",
+    "question_history.py": "3beebfac91520233f543ae95a5ea9f477a55f52d7f5ea165a94237da51ca1d62",
+    "reading_stop.py": "76cff27d7fb623ca916716f4e6def5e8ccbe3e8a1fd5ca15d261854bbe41f8b2",
+    "results/reading-stop.json": "11d492a8cdb4a84ffdd8c889f5ad2e9d9cb8c4318aef01e433ba4197f6164332",
+    "squad_context.py": "d4abc48ff869805537ed151fafa7b5f400dac7a16ddb95d5ad4cf0b434986170",
+    "squad_context_score.py": "f6552ffdf1e420078dde9fb30b2f900c0d7fb35476677397bd8dad21b9dfecf4"
+  },
+  "history": {
+    "cap": 48,
+    "context": 0,
+    "global": 95,
+    "index": 764,
+    "stop": 48,
+    "support": 47
+  },
+  "isolation": {
+    "external_ipv6_routes": 0,
+    "interfaces": [
+      "lo"
+    ],
+    "ipv4_routes": 0
+  },
+  "jobs": 2,
+  "license": "SQuAD v1.1 by Rajpurkar et al., CC BY-SA 4.0",
+  "models": {
+    "e5-small": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "paraphrase-minilm": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42"
+  },
+  "n": 48,
+  "package": "6bbef942c2a06adbb2feafc120990efb4592621685ce1ecba702a8e9929f369a",
+  "partition": "5ef11608cbd5ae6da0ca73d2e6f3f6f8f6e206003305ed40762783fe0bbc2f19",
+  "policy": {
+    "max_mib": 3500,
+    "max_seconds": 90,
+    "max_steps": 3,
+    "max_threads": 2
+  },
+  "primary": "Compare eight to all. Require at least 98% precision among accepted top fragments containing a complete answer span, no lost correct top fragments, no extra wrong suggestions, lower total latency and lower summed E5 candidate counts.",
+  "prior": "7cda056acb397227da87c4ada42f83a6cd3a9486f295ad233007c621ca2b2561",
+  "prompts": [
+    "Ordena as passagens por relev\u00e2ncia",
+    "Rank passages by relevance"
+  ],
+  "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "secondary": "Compare lexical-only, full span coverage within three neighbouring fragments, abstentions, loads, steps, peaks, p95 and paired difference in top hits by article. Direct diagnostic, no promotion.",
+  "selection": "One question per SQuAD dev article, least sealed [cap, ID digest] after excluding earlier case IDs and normalized questions in the tracked series. All articles and a lexical screen of questions were previously used. No independent qualification.",
+  "sha256": "95aa6a52d5d6a735563366753ca50492a658031da74f301ac5238b03966972c9",
+  "source": "https://raw.githubusercontent.com/rajpurkar/SQuAD-explorer/240e165ab706d95bd4323653bb92421f446208cf/dataset/dev-v1.1.json"
+}

@@ -1,0 +1,147 @@
+{
+  "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "adapter": "edd694ad539ec6bc13ae83c318afba675adce30aec4036fb68dfecbb7711fa24",
+  "injection": "8756d55dc18db17b26720c7c5afcf306df07d62186104429b036442f7c0a78a4",
+  "client": "baef16422f7bd164c8f02a5336391f901839c1f31cd77c6bbf5c66bc3d551c55",
+  "network": {
+    "interfaces": [
+      "lo"
+    ],
+    "ipv4_routes": 0,
+    "external_ipv6_routes": 0
+  },
+  "buffer_bytes": 4194304,
+  "response_seconds": 3,
+  "close_seconds": 1,
+  "builds": {
+    "toolprivacy": {
+      "wheel": "eee2e65871daf663e97adc22d91d292f6ab84f68a9de9a516f416ee58184df33",
+      "files": 56,
+      "commands": {
+        "module": {
+          "normal": {
+            "stage": "capabilities",
+            "outcome": "ok",
+            "cleanup": "exited",
+            "returncode": 0,
+            "denied": 0,
+            "safe_notice": false,
+            "seconds": 0.32890410899562994
+          },
+          "denied": {
+            "stage": "initialize",
+            "outcome": "timeout",
+            "cleanup": "terminated",
+            "returncode": -15,
+            "denied": 1,
+            "safe_notice": false,
+            "seconds": 3.003420394001296
+          },
+          "recovery": {
+            "stage": "capabilities",
+            "outcome": "ok",
+            "cleanup": "exited",
+            "returncode": 0,
+            "denied": 0,
+            "safe_notice": false,
+            "seconds": 0.3116205379992607
+          }
+        },
+        "cli": {
+          "normal": {
+            "stage": "capabilities",
+            "outcome": "ok",
+            "cleanup": "exited",
+            "returncode": 0,
+            "denied": 0,
+            "safe_notice": false,
+            "seconds": 0.30995414499921026
+          },
+          "denied": {
+            "stage": "initialize",
+            "outcome": "timeout",
+            "cleanup": "terminated",
+            "returncode": -15,
+            "denied": 1,
+            "safe_notice": false,
+            "seconds": 3.004396424999868
+          },
+          "recovery": {
+            "stage": "capabilities",
+            "outcome": "ok",
+            "cleanup": "exited",
+            "returncode": 0,
+            "denied": 0,
+            "safe_notice": false,
+            "seconds": 0.38998441099829506
+          }
+        }
+      }
+    },
+    "stdio-start": {
+      "wheel": "22a4bbd2c5c2a34e39e63de61075342f98fd6b3989d3b6405a6fff5d6ed489c9",
+      "files": 56,
+      "commands": {
+        "module": {
+          "normal": {
+            "stage": "capabilities",
+            "outcome": "ok",
+            "cleanup": "exited",
+            "returncode": 0,
+            "denied": 0,
+            "safe_notice": false,
+            "seconds": 0.30195776199980173
+          },
+          "denied": {
+            "stage": "initialize",
+            "outcome": "eof",
+            "cleanup": "exited",
+            "returncode": 1,
+            "denied": 1,
+            "safe_notice": true,
+            "seconds": 0.35169104999658884
+          },
+          "recovery": {
+            "stage": "capabilities",
+            "outcome": "ok",
+            "cleanup": "exited",
+            "returncode": 0,
+            "denied": 0,
+            "safe_notice": false,
+            "seconds": 0.2928552720040898
+          }
+        },
+        "cli": {
+          "normal": {
+            "stage": "capabilities",
+            "outcome": "ok",
+            "cleanup": "exited",
+            "returncode": 0,
+            "denied": 0,
+            "safe_notice": false,
+            "seconds": 0.32216702100413386
+          },
+          "denied": {
+            "stage": "initialize",
+            "outcome": "eof",
+            "cleanup": "exited",
+            "returncode": 1,
+            "denied": 1,
+            "safe_notice": true,
+            "seconds": 0.46814713400090113
+          },
+          "recovery": {
+            "stage": "capabilities",
+            "outcome": "ok",
+            "cleanup": "exited",
+            "returncode": 0,
+            "denied": 0,
+            "safe_notice": false,
+            "seconds": 0.4428451780040632
+          }
+        }
+      }
+    }
+  },
+  "scope": "Two Linux stdio entry points. Simulated EPERM on worker notification only. Clean launch before and after each injection. No inference or external routes. Not a test of mid-session permission changes."
+}

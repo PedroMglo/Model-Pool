@@ -1,0 +1,78 @@
+{
+  "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "helpers": {
+    "localization.py": "1dac23da873e2839d43070b45ab4d58efec3bc018b1e01864bd165ac1188f215",
+    "eac_alignment.py": "eb9f42efcb5c6f8ebc75510ca6fa503bd1794dd1e930583e2f6bbd1b9f487424",
+    "bitext.py": "5086f4555add6872f75efa2f24ff61c3d6386e2e8e3fdc6e629716dfea6134e0",
+    "bitext_score.py": "a612b0ef0e0d0a971a2e3e0993b1f3f81ed3c153534cd6640dd3edc83de82614",
+    "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+    "retrieval_diagnostic.py": "6a0fb6d17b0e251ddd34afc5804bddab14dbec630474582d7b60989852fc87f7",
+    "olm_review.py": "98690e3d0dcd8bcf43acbe21e33c7c2f72818ac4308ee40ba89f040860118780",
+    "isolation_probe.py": "baef16422f7bd164c8f02a5336391f901839c1f31cd77c6bbf5c66bc3d551c55",
+    "disconnected_trial.py": "18ed05971ff11b4a8f7e2cee97759c37c1d5014a044ba06bf9c381dc67f3299b"
+  },
+  "sources": {
+    "gnome-calendar": {
+      "package": "gnome-calendar 50.0-1.fc44 GPL-3.0-or-later AND CC0-1.0",
+      "dataset": "05605e7946ab9382f7a92369d7c9cac996648b334205f324229d03a78b2283cf",
+      "universe": 364,
+      "counts": {
+        "identical": 30,
+        "plural_forms": 44,
+        "ambiguous": 42,
+        "eligible": 248
+      },
+      "partition": "7065b1b6aac6943e11e1756472b09f2473e41d06a7aac60761d67baffc59eab3"
+    },
+    "dolphin": {
+      "package": "dolphin 26.12.0-1.fc44 BSD-2-Clause AND BSD-3-Clause AND GPL-2.0-only AND GPL-2.0-or-later AND GPL-3.0-only AND LGPL-2.0-only AND LGPL-2.0-or-later AND LGPL-2.1-only AND LGPL-3.0-only AND (GPL-2.0-only OR GPL-3.0-only) AND (LGPL-2.1-only OR LGPL-3.0-only)",
+      "dataset": "5604d4864c06f1d95f281fc7fc525ccec2a171b01685ce902046be4685319475",
+      "universe": 651,
+      "counts": {
+        "plural_forms": 46,
+        "identical": 42,
+        "ambiguous": 83,
+        "eligible": 480
+      },
+      "partition": "2025e6cc3fc76677457d722c29a63a448f853761c05f1c90d87a3b38f89d300c"
+    },
+    "coreutils": {
+      "package": "coreutils-common 9.10-5.fc44 GPL-3.0-or-later AND GFDL-1.3-no-invariants-or-later AND LGPL-2.1-or-later AND LGPL-3.0-or-later",
+      "dataset": "26844293b39d5afd4add82b83e82c995bef02e01daca7c16f3bba9bee9148881",
+      "universe": 2302,
+      "counts": {
+        "format": 1,
+        "identical": 72,
+        "plural_forms": 20,
+        "ambiguous": 62,
+        "eligible": 2147
+      },
+      "partition": "7f0c85ee0efc2a1ef85cd01943bd90f6a9dd8d5949f73a7035c01f89bdf9f50c"
+    }
+  },
+  "hardware": "9eb1cfbbda615065bf03003a804b4a22738e5358ad142ed6187afd41d85c4972",
+  "engines": {
+    "e5-small": "7bf26818bf97dfcc3ce5abe93c229a7b980b86242b561b26a2c17c148f363dd9",
+    "paraphrase-minilm": "839678d97b75c8e214ea95de874f1c7c17ac303fb80db5114b415201f7a90bfb",
+    "dual_cosine": "105509ddd203ccdce532d678e1b8434b22cb62db81960738cf207227f82e17a5",
+    "consensus": "105509ddd203ccdce532d678e1b8434b22cb62db81960738cf207227f82e17a5"
+  },
+  "models": {
+    "e5-small": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "paraphrase-minilm": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42"
+  },
+  "policy": {
+    "max_seconds": 120,
+    "max_mib": 3500,
+    "max_threads": 2,
+    "max_steps": 36
+  },
+  "case_seconds": 1200,
+  "prompts": [
+    "Alinha as passagens",
+    "Align the passages"
+  ],
+  "scope": "Local supplementary alignment. All singular UI translations in three package catalogues. Exclude missing, overlong, nonprintable, identical and duplicate messages across all three. No training. One connected group per package. No redistribution of text.",
+  "method": "English to Portuguese. Strip context, collapse whitespace. Independent permutations of each batch. Preview and analyze all batches. PT/EN ask and CLI first batch per source and configuration. Exact pairs micro F1, precision and coverage. Jaccard reference. Individual E5 (default) and MiniLM, dual cosine and consensus. Pool overlong inputs. No confidence tuning.",
+  "audit": "External network disabled. Validate actual plan, execution steps, model identifiers, steps and memory, anchors, one-to-one offsets, failure status, no generative calls. Check RPC marker and private paths, inspect stderr. Audit one forbidden embedding per batch. Count selection by request, quality by link. All calls, preparation and checks charged to the case."
+}

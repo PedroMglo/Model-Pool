@@ -1,0 +1,60 @@
+{
+  "adapter": "cf8990ad38585288a98a0e40ccd1a70f936d3343c7df2f8c29c26aaddcd3b5ed",
+  "helpers": {
+    "isolation_soak.py": "1d05d0068b5ebee3ff20c1b43defb981e3256e8e3b9df7fde89e470feb4a008a",
+    "isolation_probe.py": "baef16422f7bd164c8f02a5336391f901839c1f31cd77c6bbf5c66bc3d551c55"
+  },
+  "engines": [
+    "100e3ee22a66bdf4a88a3f29814f258b44f5533193db67edf3d0e5d90e4591b7",
+    "a01c93128986fe2e72b45d91195f4d3be49a3747138e4a7c07bbcd52798e3d98",
+    "c3fd1e4fa8d49e42c1214b9482b9c5bf7a5fb8c1e4f6ab3b798b469bcae79ae8"
+  ],
+  "protocol": "2025-11-25",
+  "model": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+  "blocks": 45,
+  "interval": 20,
+  "seconds": 900.0624966939795,
+  "deadline_seconds": 40,
+  "wait_ms": 1000,
+  "cross_denied": 135,
+  "revoked_denied": 135,
+  "excluded_denied": 45,
+  "private_markers_disclosed": 0,
+  "stderr_bytes_checked": 139320,
+  "clients": [
+    {
+      "served": 45,
+      "first_attempt": 24,
+      "busy": 53,
+      "max_busy": 3,
+      "p95_seconds": 7.333317434997298,
+      "p50_seconds": 3.8296113510150462,
+      "max_seconds": 7.53654749004636,
+      "peak_kib": 1202764
+    },
+    {
+      "served": 45,
+      "first_attempt": 21,
+      "busy": 61,
+      "max_busy": 3,
+      "p95_seconds": 7.394893084012438,
+      "p50_seconds": 5.744892523041926,
+      "max_seconds": 7.975000903999899,
+      "peak_kib": 1202724
+    },
+    {
+      "served": 45,
+      "first_attempt": 11,
+      "busy": 152,
+      "max_busy": 6,
+      "p95_seconds": 7.018079124973156,
+      "p50_seconds": 3.612988191016484,
+      "max_seconds": 7.395442729990464,
+      "peak_kib": 0
+    }
+  ],
+  "scope": "Two E5 clients and one count-only client. Independent warm-up controls, rotating simultaneous order, consumer retries only uncharged busy after 50 ms, original deadline retained. Synthetic markers on stdout and stderr. No FIFO guarantee.",
+  "native_slot": false,
+  "controller": "94a35d507e9e72e2e8e8f7bd2d5fc9910001adc7d336156f681718b667fecacd",
+  "control": "39050a5f3380e56f13b8cce703e7fc5f90e0df66284069a6a2d4a81ec270b611"
+}

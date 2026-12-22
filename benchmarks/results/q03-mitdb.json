@@ -1,0 +1,1937 @@
+{
+  "receipt": {
+    "adapter": "fe9bcd7dd885b865aa2dae825c74b325e435404086322cd06f1511bf450e521c",
+    "case_seconds": 3600,
+    "engine": "c061efe820725d48d52c20aa2b339f0f38807ceae80f981cad45b4a4992c1d80",
+    "fusion": "Evaluator minimum of negative isolation score / 0.1 and negative temporal score / 6. Robust reference maximum absolute MAD deviation. Alert above 0 for detectors and fusion or 3 for reference.",
+    "helpers": {
+      "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+      "m4_weekly.py": "7113847163b4a81f3375dc7a84e59fd88e416abbf64ca0721be888e72fda5dfc",
+      "olm_review.py": "98690e3d0dcd8bcf43acbe21e33c7c2f72818ac4308ee40ba89f040860118780",
+      "tsb_channel_review.py": "4db127233da5abff5d873cceb0049c7feff077accfdce491c4823193ef37f243",
+      "tsb_channels.py": "dc0e66d838993e68417f29e203743625fa4da0465e4accda75b8e3ff79785256",
+      "tsb_inventory.py": "9a8b9355008a68dc56a597d2d08381ae051810f36ad8a0a9ba7f5ff4f21ba8b2",
+      "tsb_review.py": "67fc055267827766a0dd8063ffeb131c747cbc8dd81ed57a2f06cb90270deb0d",
+      "tsb_score.py": "09f3b67b59b054cb4dd75fd7f36f91a3e49dd344cec2ad492f7a8bec92d92676",
+      "tsb_signals.py": "6adff6d2c2213bd912e6114118377cb2b57859cf68a263bb32ff7a61b92ad1ab",
+      "tsb_sources.py": "a8a892bae5bfe45bfc5bbc07425d6b0500990e81941955194e995e24f8212ac9",
+      "tsb_transfer.py": "ac61f63b637d6e2aeec7552f86dc1e425c726da281f8879e051f57ca4f052457"
+    },
+    "inputs": "Any channel exceeding 1e9 in absolute value within a window is divided by a power of two until in range. Same input for all methods. No labels or tuning.",
+    "interfaces": "Batch at most 16 windows and 32768 scalars per MCP request, one step per window. Preview and analyze all batches. PT, EN and CLI on first batch per series. Costs and latency per batch, no charge allocated to individual windows. No partial batches under 32 rows.",
+    "inventory": "acedd2327983cf862b509463e15879bc6c5e1ec8c6b1cc4c6dd47b8d29bb7506",
+    "metric": {
+      "mad_threshold": 3.0,
+      "thresholds": 250,
+      "version": "opt",
+      "window": 100
+    },
+    "metric_sha256": "1fcddedf5ada1d5221f39ee568c7fddb9e7181bd7e1c19636c2cbecf40c97707",
+    "policy": {
+      "max_mib": 1024,
+      "max_seconds": 60,
+      "max_steps": 16,
+      "max_threads": 1
+    },
+    "prompts": [
+      "Deteta anomalias",
+      "Detect anomalies"
+    ],
+    "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+    "scope": "MITDB U and M. Official splits. Blocks of 1024 consecutive rows. Signals may be related. Retrospective event detection only."
+  },
+  "sealed": "bc288e4738d6a7215ddf5a1f26720a725c803d3215fcc27aa9c9cc6e1ea9a9c0",
+  "series": {
+    "TSB-AD-M/019_MITDB_id_1_Medical_tr_37500_1st_103211.csv": {
+      "source": "MITDB",
+      "split": "evaluation",
+      "kind": "M",
+      "n": 150000,
+      "channels": 2,
+      "missing": 0,
+      "scaled_channels": 0,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.13605400023171443,
+          "events": 1,
+          "detected": 1,
+          "alerts": 1886,
+          "matched": 249,
+          "event_precision": 0.1320254506892895,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.1252126755864684,
+          "events": 1,
+          "detected": 1,
+          "alerts": 2803,
+          "matched": 321,
+          "event_precision": 0.11452015697467,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.12926215818294726,
+          "events": 1,
+          "detected": 1,
+          "alerts": 1018,
+          "matched": 126,
+          "event_precision": 0.1237721021611002,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.1319375753051808,
+          "events": 1,
+          "detected": 1,
+          "alerts": 1849,
+          "matched": 233,
+          "event_precision": 0.12601406165494863,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 46.10457402589964,
+        "temporal": 28.62620072485879,
+        "robust": 0.041432372061535716,
+        "agreement": 74.77173096471233
+      },
+      "windows": 147,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "elapsed": 103.22546833299566,
+      "peak_kib": 137188,
+      "latency": {
+        "retrospective": {
+          "first": 4.774366037978325,
+          "p50": 4.757190236996394,
+          "p95": 5.344088491983712
+        },
+        "temporal": {
+          "first": 3.9158505389932543,
+          "p50": 2.894398628966883,
+          "p95": 4.4483499599737115
+        }
+      },
+      "batches": 10
+    },
+    "TSB-AD-M/020_MITDB_id_2_Medical_tr_50000_1st_52315.csv": {
+      "source": "MITDB",
+      "split": "evaluation",
+      "kind": "M",
+      "n": 650000,
+      "channels": 2,
+      "missing": 0,
+      "scaled_channels": 0,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.002006310974230236,
+          "events": 2,
+          "detected": 2,
+          "alerts": 9620,
+          "matched": 11,
+          "event_precision": 0.0011434511434511435,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.002988334528650851,
+          "events": 2,
+          "detected": 2,
+          "alerts": 9108,
+          "matched": 11,
+          "event_precision": 0.0012077294685990338,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.0022879239199393013,
+          "events": 2,
+          "detected": 2,
+          "alerts": 6008,
+          "matched": 10,
+          "event_precision": 0.0016644474034620505,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.0027888229823051125,
+          "events": 2,
+          "detected": 2,
+          "alerts": 6719,
+          "matched": 10,
+          "event_precision": 0.001488316713796696,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 168.41681361297378,
+        "temporal": 113.33151776425075,
+        "robust": 0.17932918772567064,
+        "agreement": 281.9177639861591
+      },
+      "windows": 635,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "elapsed": 321.08812382799806,
+      "peak_kib": 137252,
+      "latency": {
+        "retrospective": {
+          "first": 3.2679639780544676,
+          "p50": 4.078808546997607,
+          "p95": 5.412747544993181
+        },
+        "temporal": {
+          "first": 2.785466240020469,
+          "p50": 2.8353628090117127,
+          "p95": 3.2883747430169024
+        }
+      },
+      "batches": 40
+    },
+    "TSB-AD-M/021_MITDB_id_3_Medical_tr_50000_1st_57595.csv": {
+      "source": "MITDB",
+      "split": "evaluation",
+      "kind": "M",
+      "n": 500000,
+      "channels": 2,
+      "missing": 0,
+      "scaled_channels": 0,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.016117257425692574,
+          "events": 18,
+          "detected": 18,
+          "alerts": 7481,
+          "matched": 104,
+          "event_precision": 0.013901884774762733,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.03323258880364456,
+          "events": 18,
+          "detected": 18,
+          "alerts": 10801,
+          "matched": 211,
+          "event_precision": 0.019535228219609294,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.016667415978801572,
+          "events": 18,
+          "detected": 18,
+          "alerts": 3835,
+          "matched": 70,
+          "event_precision": 0.018252933507170794,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.023326212527772314,
+          "events": 18,
+          "detected": 18,
+          "alerts": 8370,
+          "matched": 148,
+          "event_precision": 0.017682198327359618,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 124.64058575307718,
+        "temporal": 82.20310891180998,
+        "robust": 0.12128273799316958,
+        "agreement": 206.95187006884953
+      },
+      "windows": 489,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "elapsed": 233.34611636796035,
+      "peak_kib": 137764,
+      "latency": {
+        "retrospective": {
+          "first": 3.105352733982727,
+          "p50": 4.103886016004253,
+          "p95": 4.849882168986369
+        },
+        "temporal": {
+          "first": 2.037102792004589,
+          "p50": 2.616529355989769,
+          "p95": 3.5823342939838767
+        }
+      },
+      "batches": 31
+    },
+    "TSB-AD-M/022_MITDB_id_4_Medical_tr_50000_1st_54253.csv": {
+      "source": "MITDB",
+      "split": "evaluation",
+      "kind": "M",
+      "n": 300000,
+      "channels": 2,
+      "missing": 0,
+      "scaled_channels": 0,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.04534211960398917,
+          "events": 25,
+          "detected": 25,
+          "alerts": 4089,
+          "matched": 149,
+          "event_precision": 0.03643922719491318,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.07534239045827236,
+          "events": 25,
+          "detected": 25,
+          "alerts": 6159,
+          "matched": 337,
+          "event_precision": 0.05471667478486767,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.057504576128489984,
+          "events": 25,
+          "detected": 25,
+          "alerts": 1814,
+          "matched": 116,
+          "event_precision": 0.0639470782800441,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.05834540501813596,
+          "events": 25,
+          "detected": 25,
+          "alerts": 4390,
+          "matched": 191,
+          "event_precision": 0.04350797266514806,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 69.90517974103568,
+        "temporal": 51.716046077839565,
+        "robust": 0.0740609149215743,
+        "agreement": 121.68555506994016
+      },
+      "windows": 293,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "elapsed": 150.97769103298197,
+      "peak_kib": 137784,
+      "latency": {
+        "retrospective": {
+          "first": 3.8968579040374607,
+          "p50": 3.5973998999688774,
+          "p95": 4.551401754026301
+        },
+        "temporal": {
+          "first": 3.1374275499838404,
+          "p50": 2.7756277620210312,
+          "p95": 3.284582643012982
+        }
+      },
+      "batches": 19
+    },
+    "TSB-AD-M/023_MITDB_id_5_Medical_tr_25000_1st_36913.csv": {
+      "source": "MITDB",
+      "split": "dev",
+      "kind": "M",
+      "n": 100000,
+      "channels": 2,
+      "missing": 0,
+      "scaled_channels": 0,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.006253014166878312,
+          "events": 1,
+          "detected": 1,
+          "alerts": 3789,
+          "matched": 14,
+          "event_precision": 0.003694906307732911,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.007400471706470237,
+          "events": 1,
+          "detected": 1,
+          "alerts": 1564,
+          "matched": 12,
+          "event_precision": 0.0076726342710997444,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.005334145464000782,
+          "events": 1,
+          "detected": 1,
+          "alerts": 516,
+          "matched": 4,
+          "event_precision": 0.007751937984496124,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.007633589911916296,
+          "events": 1,
+          "detected": 1,
+          "alerts": 1225,
+          "matched": 9,
+          "event_precision": 0.007346938775510204,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 33.08816887787543,
+        "temporal": 21.23639358195942,
+        "robust": 0.04280491010285914,
+        "agreement": 54.351980532868765
+      },
+      "windows": 98,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "elapsed": 82.64041087799706,
+      "peak_kib": 137060,
+      "latency": {
+        "retrospective": {
+          "first": 4.931309307983611,
+          "p50": 4.905310930975247,
+          "p95": 5.660130991018377
+        },
+        "temporal": {
+          "first": 3.1415785189601593,
+          "p50": 3.4871355020441115,
+          "p95": 3.790503865981009
+        }
+      },
+      "batches": 7
+    },
+    "TSB-AD-M/024_MITDB_id_6_Medical_tr_50000_1st_58118.csv": {
+      "source": "MITDB",
+      "split": "evaluation",
+      "kind": "M",
+      "n": 200000,
+      "channels": 2,
+      "missing": 0,
+      "scaled_channels": 0,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.0030823014310566027,
+          "events": 1,
+          "detected": 1,
+          "alerts": 9473,
+          "matched": 6,
+          "event_precision": 0.0006333790773778106,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.00845021846839008,
+          "events": 1,
+          "detected": 1,
+          "alerts": 1541,
+          "matched": 10,
+          "event_precision": 0.006489292667099286,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.0032281758222244055,
+          "events": 1,
+          "detected": 1,
+          "alerts": 1355,
+          "matched": 1,
+          "event_precision": 0.0007380073800738007,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.008291535476572166,
+          "events": 1,
+          "detected": 1,
+          "alerts": 1277,
+          "matched": 10,
+          "event_precision": 0.007830853563038372,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 52.864302122965455,
+        "temporal": 39.865481726883445,
+        "robust": 0.05276323005091399,
+        "agreement": 92.77601732581388
+      },
+      "windows": 196,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "elapsed": 121.99631717597367,
+      "peak_kib": 137108,
+      "latency": {
+        "retrospective": {
+          "first": 4.387092551973183,
+          "p50": 4.138948305044323,
+          "p95": 5.494843835011125
+        },
+        "temporal": {
+          "first": 3.1846728940145113,
+          "p50": 3.217577605973929,
+          "p95": 3.7267432539956644
+        }
+      },
+      "batches": 13
+    },
+    "TSB-AD-M/025_MITDB_id_7_Medical_tr_37500_1st_88864.csv": {
+      "source": "MITDB",
+      "split": "evaluation",
+      "kind": "M",
+      "n": 150000,
+      "channels": 2,
+      "missing": 0,
+      "scaled_channels": 0,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.05251008328904086,
+          "events": 6,
+          "detected": 6,
+          "alerts": 3051,
+          "matched": 64,
+          "event_precision": 0.02097672894133071,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.08272037516042986,
+          "events": 6,
+          "detected": 6,
+          "alerts": 1856,
+          "matched": 90,
+          "event_precision": 0.04849137931034483,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.046022805409414204,
+          "events": 6,
+          "detected": 6,
+          "alerts": 1305,
+          "matched": 25,
+          "event_precision": 0.019157088122605363,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.07461806589653186,
+          "events": 6,
+          "detected": 6,
+          "alerts": 1509,
+          "matched": 71,
+          "event_precision": 0.04705102717031146,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 41.85744280013023,
+        "temporal": 28.5227506730007,
+        "robust": 0.03895514894975349,
+        "agreement": 70.41436715814052
+      },
+      "windows": 147,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "elapsed": 96.6203419820522,
+      "peak_kib": 137104,
+      "latency": {
+        "retrospective": {
+          "first": 4.3077614399953745,
+          "p50": 4.280440447968431,
+          "p95": 5.511156146007124
+        },
+        "temporal": {
+          "first": 3.0029657240374945,
+          "p50": 3.020837796968408,
+          "p95": 3.4412317299866118
+        }
+      },
+      "batches": 10
+    },
+    "TSB-AD-M/026_MITDB_id_8_Medical_tr_30495_1st_30595.csv": {
+      "source": "MITDB",
+      "split": "evaluation",
+      "kind": "M",
+      "n": 400000,
+      "channels": 2,
+      "missing": 0,
+      "scaled_channels": 0,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.07848886821850855,
+          "events": 48,
+          "detected": 48,
+          "alerts": 4508,
+          "matched": 204,
+          "event_precision": 0.04525288376220053,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.16726285769338506,
+          "events": 48,
+          "detected": 48,
+          "alerts": 6910,
+          "matched": 487,
+          "event_precision": 0.07047756874095513,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.08988457234849008,
+          "events": 48,
+          "detected": 48,
+          "alerts": 4546,
+          "matched": 199,
+          "event_precision": 0.04377474703035636,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.11431609068800958,
+          "events": 48,
+          "detected": 48,
+          "alerts": 5011,
+          "matched": 272,
+          "event_precision": 0.05428058271802035,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 88.10951168008614,
+        "temporal": 62.75993050792022,
+        "robust": 0.0927664460032247,
+        "agreement": 150.9489276301465
+      },
+      "windows": 391,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "elapsed": 177.1772787849768,
+      "peak_kib": 137152,
+      "latency": {
+        "retrospective": {
+          "first": 3.362404018000234,
+          "p50": 3.362404018000234,
+          "p95": 4.166654672997538
+        },
+        "temporal": {
+          "first": 2.5641358040156774,
+          "p50": 2.537608939979691,
+          "p95": 2.846058840979822
+        }
+      },
+      "batches": 25
+    },
+    "TSB-AD-M/027_MITDB_id_9_Medical_tr_25000_1st_52255.csv": {
+      "source": "MITDB",
+      "split": "evaluation",
+      "kind": "M",
+      "n": 100000,
+      "channels": 2,
+      "missing": 0,
+      "scaled_channels": 0,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.008076519088512897,
+          "events": 1,
+          "detected": 1,
+          "alerts": 893,
+          "matched": 9,
+          "event_precision": 0.010078387458006719,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.012420384643396917,
+          "events": 1,
+          "detected": 1,
+          "alerts": 2176,
+          "matched": 9,
+          "event_precision": 0.004136029411764706,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.008395028368038395,
+          "events": 1,
+          "detected": 1,
+          "alerts": 750,
+          "matched": 8,
+          "event_precision": 0.010666666666666666,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.009304123222060699,
+          "events": 1,
+          "detected": 1,
+          "alerts": 1328,
+          "matched": 7,
+          "event_precision": 0.005271084337349397,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 31.11640986398561,
+        "temporal": 21.254990596906282,
+        "robust": 0.02933890896383673,
+        "agreement": 52.39650866977172
+      },
+      "windows": 98,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "elapsed": 80.30955681699561,
+      "peak_kib": 137160,
+      "latency": {
+        "retrospective": {
+          "first": 4.214315660006832,
+          "p50": 4.225837760022841,
+          "p95": 5.343787073972635
+        },
+        "temporal": {
+          "first": 3.897409836994484,
+          "p50": 3.1048361290013418,
+          "p95": 4.115960504976101
+        }
+      },
+      "batches": 7
+    },
+    "TSB-AD-M/028_MITDB_id_10_Medical_tr_37500_1st_39948.csv": {
+      "source": "MITDB",
+      "split": "dev",
+      "kind": "M",
+      "n": 150000,
+      "channels": 2,
+      "missing": 0,
+      "scaled_channels": 0,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.007560795410932301,
+          "events": 2,
+          "detected": 2,
+          "alerts": 1319,
+          "matched": 10,
+          "event_precision": 0.0075815011372251705,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.04039789550084506,
+          "events": 2,
+          "detected": 2,
+          "alerts": 1640,
+          "matched": 22,
+          "event_precision": 0.013414634146341463,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.009990310794442493,
+          "events": 2,
+          "detected": 2,
+          "alerts": 1199,
+          "matched": 10,
+          "event_precision": 0.008340283569641367,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.015497225269686034,
+          "events": 2,
+          "detected": 2,
+          "alerts": 1302,
+          "matched": 9,
+          "event_precision": 0.0069124423963133645,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 40.968624455912504,
+        "temporal": 26.594755873142276,
+        "robust": 0.04398422391386703,
+        "agreement": 67.60262079909444
+      },
+      "windows": 147,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "elapsed": 93.31790230504703,
+      "peak_kib": 136948,
+      "latency": {
+        "retrospective": {
+          "first": 3.48133765097009,
+          "p50": 4.375197560002562,
+          "p95": 4.89820212504128
+        },
+        "temporal": {
+          "first": 2.825084026029799,
+          "p50": 2.8474763840204105,
+          "p95": 3.429253561014775
+        }
+      },
+      "batches": 10
+    },
+    "TSB-AD-M/029_MITDB_id_11_Medical_tr_50000_1st_518037.csv": {
+      "source": "MITDB",
+      "split": "evaluation",
+      "kind": "M",
+      "n": 600000,
+      "channels": 2,
+      "missing": 0,
+      "scaled_channels": 0,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.007577802410210642,
+          "events": 5,
+          "detected": 5,
+          "alerts": 6655,
+          "matched": 19,
+          "event_precision": 0.0028549962434259953,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.04405555530207562,
+          "events": 5,
+          "detected": 5,
+          "alerts": 6609,
+          "matched": 52,
+          "event_precision": 0.007868058707822666,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.031115213827744927,
+          "events": 5,
+          "detected": 5,
+          "alerts": 3952,
+          "matched": 21,
+          "event_precision": 0.005313765182186235,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.013919370376650017,
+          "events": 5,
+          "detected": 5,
+          "alerts": 5649,
+          "matched": 39,
+          "event_precision": 0.006903876792352629,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 132.47695237700827,
+        "temporal": 96.37886395311216,
+        "robust": 0.14581233204808086,
+        "agreement": 228.9860423511127
+      },
+      "windows": 586,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "elapsed": 261.8639663530048,
+      "peak_kib": 137628,
+      "latency": {
+        "retrospective": {
+          "first": 3.3074091610033065,
+          "p50": 3.544259325019084,
+          "p95": 4.606094532995485
+        },
+        "temporal": {
+          "first": 2.5577900760108605,
+          "p50": 2.576994028990157,
+          "p95": 3.014588973019272
+        }
+      },
+      "batches": 37
+    },
+    "TSB-AD-M/030_MITDB_id_12_Medical_tr_50000_1st_84572.csv": {
+      "source": "MITDB",
+      "split": "evaluation",
+      "kind": "M",
+      "n": 620000,
+      "channels": 2,
+      "missing": 0,
+      "scaled_channels": 0,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.05168488952941695,
+          "events": 59,
+          "detected": 59,
+          "alerts": 4970,
+          "matched": 223,
+          "event_precision": 0.0448692152917505,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.05470002082695223,
+          "events": 59,
+          "detected": 59,
+          "alerts": 7375,
+          "matched": 420,
+          "event_precision": 0.05694915254237288,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.048135387474770065,
+          "events": 59,
+          "detected": 59,
+          "alerts": 5439,
+          "matched": 194,
+          "event_precision": 0.035668321382607095,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.05489157289951319,
+          "events": 59,
+          "detected": 59,
+          "alerts": 5236,
+          "matched": 300,
+          "event_precision": 0.057295645530939646,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 148.8623531239573,
+        "temporal": 117.49593002919573,
+        "robust": 0.15745246491860598,
+        "agreement": 266.50925354118226
+      },
+      "windows": 606,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "elapsed": 302.3179720900371,
+      "peak_kib": 137248,
+      "latency": {
+        "retrospective": {
+          "first": 3.4948636579792947,
+          "p50": 3.8453674610354938,
+          "p95": 4.6293507880182005
+        },
+        "temporal": {
+          "first": 2.777936661033891,
+          "p50": 2.990720623987727,
+          "p95": 3.9565439199795946
+        }
+      },
+      "batches": 38
+    },
+    "TSB-AD-M/031_MITDB_id_13_Medical_tr_50000_1st_79433.csv": {
+      "source": "MITDB",
+      "split": "evaluation",
+      "kind": "M",
+      "n": 450000,
+      "channels": 2,
+      "missing": 0,
+      "scaled_channels": 0,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.023040845271233578,
+          "events": 28,
+          "detected": 28,
+          "alerts": 5561,
+          "matched": 121,
+          "event_precision": 0.02175867649703291,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.024685844505526897,
+          "events": 28,
+          "detected": 28,
+          "alerts": 9026,
+          "matched": 223,
+          "event_precision": 0.024706403722579217,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.024793295891358293,
+          "events": 28,
+          "detected": 28,
+          "alerts": 3103,
+          "matched": 89,
+          "event_precision": 0.02868192072188205,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.023665961683019994,
+          "events": 28,
+          "detected": 28,
+          "alerts": 5935,
+          "matched": 146,
+          "event_precision": 0.02459983150800337,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 93.82173090678407,
+        "temporal": 69.12644067290239,
+        "robust": 0.103898189147003,
+        "agreement": 163.04388365370687
+      },
+      "windows": 440,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "elapsed": 190.46579118800582,
+      "peak_kib": 137328,
+      "latency": {
+        "retrospective": {
+          "first": 3.957959878956899,
+          "p50": 3.229566673981026,
+          "p95": 4.228623012022581
+        },
+        "temporal": {
+          "first": 2.7334318200009875,
+          "p50": 2.4647222720086575,
+          "p95": 2.8469881640048698
+        }
+      },
+      "batches": 28
+    },
+    "TSB-AD-U/170_MITDB_id_1_Medical_tr_17675_1st_17775.csv": {
+      "source": "MITDB",
+      "split": "evaluation",
+      "kind": "U",
+      "n": 500000,
+      "channels": 1,
+      "missing": 0,
+      "scaled_channels": 0,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.05125117070692971,
+          "events": 49,
+          "detected": 49,
+          "alerts": 11004,
+          "matched": 455,
+          "event_precision": 0.041348600508905854,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.0536440446008111,
+          "events": 49,
+          "detected": 45,
+          "alerts": 3159,
+          "matched": 191,
+          "event_precision": 0.06046217157328269,
+          "event_coverage": 0.9183673469387755
+        },
+        "robust": {
+          "vus_pr": 0.04981687153179779,
+          "events": 49,
+          "detected": 49,
+          "alerts": 5410,
+          "matched": 195,
+          "event_precision": 0.036044362292051754,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.05419658562919501,
+          "events": 49,
+          "detected": 44,
+          "alerts": 2839,
+          "matched": 155,
+          "event_precision": 0.054596688974991196,
+          "event_coverage": 0.8979591836734694
+        }
+      },
+      "seconds": {
+        "retrospective": 120.54563750611851,
+        "temporal": 91.53987943590619,
+        "robust": 0.07042650494258851,
+        "agreement": 212.20410245115636
+      },
+      "windows": 489,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "elapsed": 244.3800556139904,
+      "peak_kib": 136924,
+      "latency": {
+        "retrospective": {
+          "first": 4.103673516015988,
+          "p50": 4.006383904023096,
+          "p95": 4.5738757670042105
+        },
+        "temporal": {
+          "first": 3.272996117011644,
+          "p50": 3.0104499779990874,
+          "p95": 3.3572392470086925
+        }
+      },
+      "batches": 31
+    },
+    "TSB-AD-U/171_MITDB_id_2_Medical_tr_50000_1st_88864.csv": {
+      "source": "MITDB",
+      "split": "evaluation",
+      "kind": "U",
+      "n": 650000,
+      "channels": 1,
+      "missing": 0,
+      "scaled_channels": 0,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.05548788813051167,
+          "events": 42,
+          "detected": 42,
+          "alerts": 14019,
+          "matched": 343,
+          "event_precision": 0.024466795063841928,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.15557027856370428,
+          "events": 42,
+          "detected": 42,
+          "alerts": 6788,
+          "matched": 371,
+          "event_precision": 0.05465527401296406,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.060710243597580135,
+          "events": 42,
+          "detected": 41,
+          "alerts": 4248,
+          "matched": 124,
+          "event_precision": 0.02919020715630885,
+          "event_coverage": 0.9761904761904762
+        },
+        "agreement": {
+          "vus_pr": 0.09776433305758948,
+          "events": 42,
+          "detected": 41,
+          "alerts": 5851,
+          "matched": 294,
+          "event_precision": 0.05024782088531875,
+          "event_coverage": 0.9761904761904762
+        }
+      },
+      "seconds": {
+        "retrospective": 136.50554683385417,
+        "temporal": 112.84969468700001,
+        "robust": 0.08353379892650992,
+        "agreement": 249.48697753372835
+      },
+      "windows": 635,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "elapsed": 286.0641982870293,
+      "peak_kib": 137728,
+      "latency": {
+        "retrospective": {
+          "first": 4.418389867001679,
+          "p50": 3.1780677390052006,
+          "p95": 4.6457204899634235
+        },
+        "temporal": {
+          "first": 3.31967848300701,
+          "p50": 2.7600230220123194,
+          "p95": 3.447664843988605
+        }
+      },
+      "batches": 40
+    },
+    "TSB-AD-U/172_MITDB_id_3_Medical_tr_27274_1st_27374.csv": {
+      "source": "MITDB",
+      "split": "evaluation",
+      "kind": "U",
+      "n": 650000,
+      "channels": 1,
+      "missing": 0,
+      "scaled_channels": 0,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.023838333819387103,
+          "events": 27,
+          "detected": 27,
+          "alerts": 12377,
+          "matched": 255,
+          "event_precision": 0.0206027308717783,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.049645152990418794,
+          "events": 27,
+          "detected": 27,
+          "alerts": 13906,
+          "matched": 439,
+          "event_precision": 0.03156910686034805,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.025454631308076153,
+          "events": 27,
+          "detected": 27,
+          "alerts": 5564,
+          "matched": 149,
+          "event_precision": 0.026779295470884257,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.03536474615124108,
+          "events": 27,
+          "detected": 27,
+          "alerts": 12303,
+          "matched": 370,
+          "event_precision": 0.030073965699422906,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 122.39272627979517,
+        "temporal": 78.39038952096598,
+        "robust": 0.0717086290824227,
+        "agreement": 200.89830338477623
+      },
+      "windows": 635,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "elapsed": 226.6289759480278,
+      "peak_kib": 138000,
+      "latency": {
+        "retrospective": {
+          "first": 3.3211225959821604,
+          "p50": 3.0259060920216143,
+          "p95": 3.41295100399293
+        },
+        "temporal": {
+          "first": 2.115217958984431,
+          "p50": 1.9574089610250667,
+          "p95": 2.13123814703431
+        }
+      },
+      "batches": 40
+    },
+    "TSB-AD-U/173_MITDB_id_4_Medical_tr_13620_1st_13720.csv": {
+      "source": "MITDB",
+      "split": "evaluation",
+      "kind": "U",
+      "n": 650000,
+      "channels": 1,
+      "missing": 0,
+      "scaled_channels": 0,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.11514170725622538,
+          "events": 199,
+          "detected": 194,
+          "alerts": 8024,
+          "matched": 575,
+          "event_precision": 0.07166001994017947,
+          "event_coverage": 0.9748743718592965
+        },
+        "temporal": {
+          "vus_pr": 0.12189307167867745,
+          "events": 199,
+          "detected": 154,
+          "alerts": 9972,
+          "matched": 796,
+          "event_precision": 0.0798235058162856,
+          "event_coverage": 0.7738693467336684
+        },
+        "robust": {
+          "vus_pr": 0.11519937185746794,
+          "events": 199,
+          "detected": 121,
+          "alerts": 3355,
+          "matched": 217,
+          "event_precision": 0.0646795827123696,
+          "event_coverage": 0.6080402010050251
+        },
+        "agreement": {
+          "vus_pr": 0.1232979567862045,
+          "events": 199,
+          "detected": 141,
+          "alerts": 7169,
+          "matched": 613,
+          "event_precision": 0.08550704421816153,
+          "event_coverage": 0.7085427135678392
+        }
+      },
+      "seconds": {
+        "retrospective": 116.39317741704872,
+        "temporal": 81.51705439016223,
+        "robust": 0.0713178509613499,
+        "agreement": 198.02016122016357
+      },
+      "windows": 635,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "elapsed": 223.36279283097247,
+      "peak_kib": 137592,
+      "latency": {
+        "retrospective": {
+          "first": 2.771095731994137,
+          "p50": 2.897392446990125,
+          "p95": 3.0586174449999817
+        },
+        "temporal": {
+          "first": 2.2639270549989305,
+          "p50": 2.083377146977,
+          "p95": 2.234613790002186
+        }
+      },
+      "batches": 40
+    },
+    "TSB-AD-U/174_MITDB_id_5_Medical_tr_50000_1st_539948.csv": {
+      "source": "MITDB",
+      "split": "dev",
+      "kind": "U",
+      "n": 650000,
+      "channels": 1,
+      "missing": 0,
+      "scaled_channels": 0,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.0015162067351800704,
+          "events": 2,
+          "detected": 2,
+          "alerts": 11914,
+          "matched": 13,
+          "event_precision": 0.0010911532650663086,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.004335208902670871,
+          "events": 2,
+          "detected": 2,
+          "alerts": 8655,
+          "matched": 18,
+          "event_precision": 0.0020797227036395147,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.0025351507051137546,
+          "events": 2,
+          "detected": 2,
+          "alerts": 5965,
+          "matched": 7,
+          "event_precision": 0.001173512154233026,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.002602301863330058,
+          "events": 2,
+          "detected": 2,
+          "alerts": 7190,
+          "matched": 7,
+          "event_precision": 0.0009735744089012518,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 113.89953118399717,
+        "temporal": 90.39393599698087,
+        "robust": 0.06991480494616553,
+        "agreement": 204.40682196704438
+      },
+      "windows": 635,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "elapsed": 229.52354305097833,
+      "peak_kib": 137572,
+      "latency": {
+        "retrospective": {
+          "first": 2.8474932630197145,
+          "p50": 2.8474932630197145,
+          "p95": 3.0246887460234575
+        },
+        "temporal": {
+          "first": 2.450374615029432,
+          "p50": 2.2540563700022176,
+          "p95": 2.450374615029432
+        }
+      },
+      "batches": 40
+    },
+    "TSB-AD-U/175_MITDB_id_6_Medical_tr_27274_1st_27374.csv": {
+      "source": "MITDB",
+      "split": "evaluation",
+      "kind": "U",
+      "n": 650000,
+      "channels": 1,
+      "missing": 0,
+      "scaled_channels": 0,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.03124384668830879,
+          "events": 27,
+          "detected": 27,
+          "alerts": 12693,
+          "matched": 326,
+          "event_precision": 0.02568344756952651,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.03489515846281246,
+          "events": 27,
+          "detected": 27,
+          "alerts": 11148,
+          "matched": 444,
+          "event_precision": 0.03982777179763186,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.03402554279878392,
+          "events": 27,
+          "detected": 27,
+          "alerts": 3720,
+          "matched": 135,
+          "event_precision": 0.036290322580645164,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.03354833200741514,
+          "events": 27,
+          "detected": 27,
+          "alerts": 9271,
+          "matched": 386,
+          "event_precision": 0.04163520655808435,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 114.67469782737317,
+        "temporal": 89.92506083112676,
+        "robust": 0.07148964708903804,
+        "agreement": 204.71451197727583
+      },
+      "windows": 635,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "elapsed": 229.87150936905527,
+      "peak_kib": 137592,
+      "latency": {
+        "retrospective": {
+          "first": 2.8496758620021865,
+          "p50": 2.8573739050189033,
+          "p95": 3.044308844022453
+        },
+        "temporal": {
+          "first": 2.204545109998435,
+          "p50": 2.254805403004866,
+          "p95": 2.4237157210009173
+        }
+      },
+      "batches": 40
+    },
+    "TSB-AD-U/176_MITDB_id_7_Medical_tr_6232_1st_6332.csv": {
+      "source": "MITDB",
+      "split": "evaluation",
+      "kind": "U",
+      "n": 650000,
+      "channels": 1,
+      "missing": 0,
+      "scaled_channels": 0,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.10623755650031058,
+          "events": 144,
+          "detected": 144,
+          "alerts": 17546,
+          "matched": 696,
+          "event_precision": 0.039667160606406016,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.2004854882020438,
+          "events": 144,
+          "detected": 144,
+          "alerts": 9354,
+          "matched": 1084,
+          "event_precision": 0.11588625187085738,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.11870516575177063,
+          "events": 144,
+          "detected": 144,
+          "alerts": 10550,
+          "matched": 571,
+          "event_precision": 0.05412322274881517,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.17763122718907387,
+          "events": 144,
+          "detected": 143,
+          "alerts": 7279,
+          "matched": 1027,
+          "event_precision": 0.14109080917708477,
+          "event_coverage": 0.9930555555555556
+        }
+      },
+      "seconds": {
+        "retrospective": 117.7343272519065,
+        "temporal": 104.41224360599881,
+        "robust": 0.07342657406115904,
+        "agreement": 222.25695133395493
+      },
+      "windows": 635,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "elapsed": 248.3833710019826,
+      "peak_kib": 137528,
+      "latency": {
+        "retrospective": {
+          "first": 2.821843511017505,
+          "p50": 2.9362775679910555,
+          "p95": 3.2480644849711098
+        },
+        "temporal": {
+          "first": 2.418804351007566,
+          "p50": 2.5714522610069253,
+          "p95": 3.030996907968074
+        }
+      },
+      "batches": 40
+    },
+    "TSB-AD-U/177_MITDB_id_8_Medical_tr_17675_1st_17775.csv": {
+      "source": "MITDB",
+      "split": "evaluation",
+      "kind": "U",
+      "n": 650000,
+      "channels": 1,
+      "missing": 0,
+      "scaled_channels": 0,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.05673981693290346,
+          "events": 60,
+          "detected": 60,
+          "alerts": 7480,
+          "matched": 368,
+          "event_precision": 0.04919786096256684,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.05457390646624125,
+          "events": 60,
+          "detected": 60,
+          "alerts": 7622,
+          "matched": 508,
+          "event_precision": 0.06664917344528995,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.04955646564341031,
+          "events": 60,
+          "detected": 60,
+          "alerts": 5313,
+          "matched": 267,
+          "event_precision": 0.0502540937323546,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.0601536100399205,
+          "events": 60,
+          "detected": 60,
+          "alerts": 7261,
+          "matched": 375,
+          "event_precision": 0.05164577881834458,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 118.82162762118969,
+        "temporal": 104.4249684420065,
+        "robust": 0.07638002518797293,
+        "agreement": 223.3669397342601
+      },
+      "windows": 635,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "elapsed": 251.60066159098642,
+      "peak_kib": 137372,
+      "latency": {
+        "retrospective": {
+          "first": 2.893303681979887,
+          "p50": 2.9333255229867063,
+          "p95": 3.2671241070493124
+        },
+        "temporal": {
+          "first": 2.6533150729956105,
+          "p50": 2.519599315011874,
+          "p95": 3.260234227986075
+        }
+      },
+      "batches": 40
+    }
+  },
+  "groups": {
+    "MITDB/M/evaluation": {
+      "series": 11,
+      "observations": 4120000,
+      "temporal_missing": 0,
+      "methods": {
+        "retrospective": {
+          "events": 194,
+          "detected": 194,
+          "alerts": 58187,
+          "matched": 1159,
+          "macro_vus_pr": 0.038543727043055136,
+          "improved": 0,
+          "worse": 0,
+          "seconds": 998.1758560079033
+        },
+        "temporal": {
+          "events": 194,
+          "detected": 194,
+          "alerts": 64364,
+          "matched": 2171,
+          "macro_vus_pr": 0.057370113270653895,
+          "improved": 10,
+          "worse": 1,
+          "seconds": 711.28126163868
+        },
+        "robust": {
+          "events": 194,
+          "detected": 194,
+          "alerts": 33125,
+          "matched": 859,
+          "macro_vus_pr": 0.04157241394111077,
+          "improved": 8,
+          "worse": 3,
+          "seconds": 1.037091932783369
+        },
+        "agreement": {
+          "events": 194,
+          "detected": 194,
+          "alerts": 47273,
+          "matched": 1427,
+          "macro_vus_pr": 0.04685497600688651,
+          "improved": 10,
+          "worse": 1,
+          "seconds": 1710.4019204195356
+        }
+      }
+    },
+    "MITDB/M/dev": {
+      "series": 2,
+      "observations": 250000,
+      "temporal_missing": 0,
+      "methods": {
+        "retrospective": {
+          "events": 3,
+          "detected": 3,
+          "alerts": 5108,
+          "matched": 24,
+          "macro_vus_pr": 0.006906904788905306,
+          "improved": 0,
+          "worse": 0,
+          "seconds": 74.05679333378794
+        },
+        "temporal": {
+          "events": 3,
+          "detected": 3,
+          "alerts": 3204,
+          "matched": 34,
+          "macro_vus_pr": 0.02389918360365765,
+          "improved": 2,
+          "worse": 0,
+          "seconds": 47.831149455101695
+        },
+        "robust": {
+          "events": 3,
+          "detected": 3,
+          "alerts": 1715,
+          "matched": 14,
+          "macro_vus_pr": 0.007662228129221637,
+          "improved": 1,
+          "worse": 1,
+          "seconds": 0.08678913401672617
+        },
+        "agreement": {
+          "events": 3,
+          "detected": 3,
+          "alerts": 2527,
+          "matched": 18,
+          "macro_vus_pr": 0.011565407590801165,
+          "improved": 2,
+          "worse": 0,
+          "seconds": 121.9546013319632
+        }
+      }
+    },
+    "MITDB/U/evaluation": {
+      "series": 7,
+      "observations": 4400000,
+      "temporal_missing": 0,
+      "methods": {
+        "retrospective": {
+          "events": 548,
+          "detected": 543,
+          "alerts": 83143,
+          "matched": 3018,
+          "macro_vus_pr": 0.06284861714779667,
+          "improved": 0,
+          "worse": 0,
+          "seconds": 847.0677407372859
+        },
+        "temporal": {
+          "events": 548,
+          "detected": 499,
+          "alerts": 61949,
+          "matched": 3833,
+          "macro_vus_pr": 0.09581530013781558,
+          "improved": 6,
+          "worse": 1,
+          "seconds": 663.0592909131665
+        },
+        "robust": {
+          "events": 548,
+          "detected": 469,
+          "alerts": 38160,
+          "matched": 1658,
+          "macro_vus_pr": 0.06478118464126956,
+          "improved": 5,
+          "worse": 2,
+          "seconds": 0.518283030251041
+        },
+        "agreement": {
+          "events": 548,
+          "detected": 483,
+          "alerts": 51973,
+          "matched": 3220,
+          "macro_vus_pr": 0.0831366844086628,
+          "improved": 7,
+          "worse": 0,
+          "seconds": 1510.9479476353154
+        }
+      }
+    },
+    "MITDB/U/dev": {
+      "series": 1,
+      "observations": 650000,
+      "temporal_missing": 0,
+      "methods": {
+        "retrospective": {
+          "events": 2,
+          "detected": 2,
+          "alerts": 11914,
+          "matched": 13,
+          "macro_vus_pr": 0.0015162067351800704,
+          "improved": 0,
+          "worse": 0,
+          "seconds": 113.89953118399717
+        },
+        "temporal": {
+          "events": 2,
+          "detected": 2,
+          "alerts": 8655,
+          "matched": 18,
+          "macro_vus_pr": 0.004335208902670871,
+          "improved": 1,
+          "worse": 0,
+          "seconds": 90.39393599698087
+        },
+        "robust": {
+          "events": 2,
+          "detected": 2,
+          "alerts": 5965,
+          "matched": 7,
+          "macro_vus_pr": 0.0025351507051137546,
+          "improved": 1,
+          "worse": 0,
+          "seconds": 0.06991480494616553
+        },
+        "agreement": {
+          "events": 2,
+          "detected": 2,
+          "alerts": 7190,
+          "matched": 7,
+          "macro_vus_pr": 0.002602301863330058,
+          "improved": 1,
+          "worse": 0,
+          "seconds": 204.40682196704438
+        }
+      }
+    }
+  }
+}

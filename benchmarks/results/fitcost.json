@@ -1,0 +1,3299 @@
+{
+  "plan": "634f4ca61eb1b073d784103e11ad51db9d6b08d39240e3893c5b080fab4e3717",
+  "seal": "b3a5be17aabc0e2c03e0c7ee2b39627be5f4cab513e3041c02a9a9209a90094d",
+  "results": {
+    "base": {
+      "summary": {
+        "n": 21,
+        "counts": {
+          "pass": 8,
+          "missed": 6,
+          "fail": 5,
+          "defer": 2
+        },
+        "available": 17,
+        "cheapest": 1,
+        "single": 5,
+        "single_pass": 3,
+        "fixed": {
+          "adaptive": {
+            "n": 12,
+            "pass": 7
+          },
+          "assignment": {
+            "n": 18,
+            "pass": 14
+          },
+          "cascade": {
+            "n": 21,
+            "pass": 8
+          },
+          "consensus": {
+            "n": 21,
+            "pass": 3
+          },
+          "dual_cosine": {
+            "n": 21,
+            "pass": 8
+          },
+          "e5-small": {
+            "n": 21,
+            "pass": 9
+          },
+          "guarded": {
+            "n": 6,
+            "pass": 2
+          },
+          "margin": {
+            "n": 3,
+            "pass": 2
+          },
+          "paraphrase-minilm": {
+            "n": 21,
+            "pass": 6
+          }
+        },
+        "failures": {
+          "precision": 4,
+          "coverage_limit": 1
+        }
+      },
+      "cases": [
+        {
+          "origin": "ark",
+          "study": "link-cost",
+          "from": [
+            "gnome-calculator",
+            "tar"
+          ],
+          "choice": "paraphrase-minilm",
+          "status": "pass",
+          "errors": {
+            "assignment": [],
+            "cascade": [],
+            "consensus": [
+              "coverage_limit",
+              "score_limit"
+            ],
+            "dual_cosine": [],
+            "e5-small": [],
+            "paraphrase-minilm": []
+          },
+          "cheapest": "e5-small",
+          "ratio": 1.017775342916495
+        },
+        {
+          "origin": "cpio",
+          "study": "certainty",
+          "from": [
+            "gnome-tweaks",
+            "ktextwidgets6"
+          ],
+          "choice": null,
+          "status": "missed",
+          "errors": {
+            "adaptive": [],
+            "assignment": [],
+            "cascade": [
+              "precision"
+            ],
+            "consensus": [
+              "coverage_limit"
+            ],
+            "dual_cosine": [
+              "precision"
+            ],
+            "e5-small": [
+              "precision"
+            ],
+            "guarded": [],
+            "margin": [],
+            "paraphrase-minilm": [
+              "precision"
+            ]
+          },
+          "cheapest": "adaptive",
+          "ratio": null
+        },
+        {
+          "origin": "diffutils",
+          "study": "assignment",
+          "from": [
+            "gnome-contacts",
+            "konsole"
+          ],
+          "choice": "assignment",
+          "status": "pass",
+          "errors": {
+            "assignment": [],
+            "cascade": [],
+            "consensus": [
+              "coverage_limit",
+              "score_limit"
+            ],
+            "dual_cosine": [],
+            "e5-small": [],
+            "paraphrase-minilm": [
+              "precision"
+            ]
+          },
+          "cheapest": "e5-small",
+          "ratio": 2.092644897129442
+        },
+        {
+          "origin": "findutils",
+          "study": "cascade",
+          "from": [
+            "gnome-logs",
+            "meld"
+          ],
+          "choice": null,
+          "status": "missed",
+          "errors": {
+            "cascade": [],
+            "consensus": [
+              "coverage_limit",
+              "score_limit"
+            ],
+            "dual_cosine": [],
+            "e5-small": [],
+            "paraphrase-minilm": []
+          },
+          "cheapest": "paraphrase-minilm",
+          "ratio": null
+        },
+        {
+          "origin": "gettext-runtime",
+          "study": "distractors",
+          "from": [
+            "gnome-connections",
+            "keditbookmarks"
+          ],
+          "choice": "adaptive",
+          "status": "fail",
+          "errors": {
+            "adaptive": [
+              "precision"
+            ],
+            "assignment": [
+              "precision"
+            ],
+            "cascade": [
+              "precision"
+            ],
+            "consensus": [
+              "coverage_limit"
+            ],
+            "dual_cosine": [
+              "precision"
+            ],
+            "e5-small": [
+              "precision"
+            ],
+            "paraphrase-minilm": [
+              "precision",
+              "score_limit"
+            ]
+          },
+          "cheapest": null,
+          "ratio": null
+        },
+        {
+          "origin": "gnome-bluetooth-3.0",
+          "study": "overlap",
+          "from": [
+            "kconfigwidgets6",
+            "sed"
+          ],
+          "choice": null,
+          "status": "defer",
+          "errors": {
+            "adaptive": [
+              "precision",
+              "score_limit"
+            ],
+            "assignment": [
+              "precision",
+              "score_limit"
+            ],
+            "cascade": [
+              "precision",
+              "score_limit"
+            ],
+            "consensus": [
+              "coverage_limit",
+              "score_limit"
+            ],
+            "dual_cosine": [
+              "precision",
+              "score_limit"
+            ],
+            "e5-small": [
+              "precision",
+              "score_limit"
+            ],
+            "guarded": [
+              "precision",
+              "coverage_limit",
+              "score_limit"
+            ],
+            "paraphrase-minilm": [
+              "precision",
+              "score_limit"
+            ]
+          },
+          "cheapest": null,
+          "ratio": null
+        },
+        {
+          "origin": "gnome-calculator",
+          "study": "link-cost",
+          "from": [
+            "ark",
+            "tar"
+          ],
+          "choice": "e5-small",
+          "status": "pass",
+          "errors": {
+            "assignment": [],
+            "cascade": [],
+            "consensus": [],
+            "dual_cosine": [],
+            "e5-small": [],
+            "paraphrase-minilm": []
+          },
+          "cheapest": "paraphrase-minilm",
+          "ratio": 1.0487871191585496
+        },
+        {
+          "origin": "gnome-clocks",
+          "study": "adaptive",
+          "from": [
+            "grep",
+            "kdialog"
+          ],
+          "choice": "assignment",
+          "status": "pass",
+          "errors": {
+            "adaptive": [
+              "precision",
+              "score_limit"
+            ],
+            "assignment": [],
+            "cascade": [
+              "precision",
+              "score_limit"
+            ],
+            "consensus": [
+              "coverage_limit",
+              "score_limit"
+            ],
+            "dual_cosine": [
+              "precision",
+              "score_limit"
+            ],
+            "e5-small": [
+              "precision",
+              "score_limit"
+            ],
+            "paraphrase-minilm": [
+              "precision",
+              "score_limit"
+            ]
+          },
+          "cheapest": "assignment",
+          "ratio": 1.0
+        },
+        {
+          "origin": "gnome-connections",
+          "study": "distractors",
+          "from": [
+            "gettext-runtime",
+            "keditbookmarks"
+          ],
+          "choice": null,
+          "status": "missed",
+          "errors": {
+            "adaptive": [],
+            "assignment": [],
+            "cascade": [
+              "precision",
+              "score_limit"
+            ],
+            "consensus": [
+              "coverage_limit",
+              "score_limit"
+            ],
+            "dual_cosine": [
+              "precision",
+              "score_limit"
+            ],
+            "e5-small": [],
+            "paraphrase-minilm": [
+              "precision"
+            ]
+          },
+          "cheapest": "e5-small",
+          "ratio": null
+        },
+        {
+          "origin": "gnome-contacts",
+          "study": "assignment",
+          "from": [
+            "diffutils",
+            "konsole"
+          ],
+          "choice": "cascade",
+          "status": "pass",
+          "errors": {
+            "assignment": [],
+            "cascade": [],
+            "consensus": [
+              "coverage_limit",
+              "score_limit"
+            ],
+            "dual_cosine": [],
+            "e5-small": [],
+            "paraphrase-minilm": []
+          },
+          "cheapest": "e5-small",
+          "ratio": 2.2069117202236566
+        },
+        {
+          "origin": "gnome-logs",
+          "study": "cascade",
+          "from": [
+            "findutils",
+            "meld"
+          ],
+          "choice": null,
+          "status": "missed",
+          "errors": {
+            "cascade": [
+              "precision"
+            ],
+            "consensus": [
+              "coverage_limit",
+              "score_limit"
+            ],
+            "dual_cosine": [
+              "precision"
+            ],
+            "e5-small": [],
+            "paraphrase-minilm": [
+              "precision",
+              "score_limit"
+            ]
+          },
+          "cheapest": "e5-small",
+          "ratio": null
+        },
+        {
+          "origin": "gnome-tweaks",
+          "study": "certainty",
+          "from": [
+            "cpio",
+            "ktextwidgets6"
+          ],
+          "choice": "adaptive",
+          "status": "fail",
+          "errors": {
+            "adaptive": [
+              "precision"
+            ],
+            "assignment": [],
+            "cascade": [
+              "precision",
+              "score_limit"
+            ],
+            "consensus": [
+              "coverage_limit",
+              "score_limit"
+            ],
+            "dual_cosine": [
+              "precision",
+              "score_limit"
+            ],
+            "e5-small": [
+              "precision",
+              "score_limit"
+            ],
+            "guarded": [
+              "precision"
+            ],
+            "margin": [],
+            "paraphrase-minilm": [
+              "precision",
+              "score_limit"
+            ]
+          },
+          "cheapest": "margin",
+          "ratio": null
+        },
+        {
+          "origin": "grep",
+          "study": "adaptive",
+          "from": [
+            "gnome-clocks",
+            "kdialog"
+          ],
+          "choice": "assignment",
+          "status": "pass",
+          "errors": {
+            "adaptive": [],
+            "assignment": [],
+            "cascade": [],
+            "consensus": [],
+            "dual_cosine": [],
+            "e5-small": [],
+            "paraphrase-minilm": []
+          },
+          "cheapest": "e5-small",
+          "ratio": 2.0152579284976584
+        },
+        {
+          "origin": "kconfigwidgets6",
+          "study": "overlap",
+          "from": [
+            "gnome-bluetooth-3.0",
+            "sed"
+          ],
+          "choice": null,
+          "status": "defer",
+          "errors": {
+            "adaptive": [
+              "precision",
+              "coverage_limit",
+              "score_limit"
+            ],
+            "assignment": [
+              "precision",
+              "coverage_limit",
+              "score_limit"
+            ],
+            "cascade": [
+              "precision",
+              "score_limit"
+            ],
+            "consensus": [
+              "coverage_limit",
+              "score_limit"
+            ],
+            "dual_cosine": [
+              "precision",
+              "score_limit"
+            ],
+            "e5-small": [
+              "precision",
+              "score_limit"
+            ],
+            "guarded": [
+              "precision",
+              "coverage_limit",
+              "score_limit"
+            ],
+            "paraphrase-minilm": [
+              "precision",
+              "coverage_limit",
+              "score_limit"
+            ]
+          },
+          "cheapest": null,
+          "ratio": null
+        },
+        {
+          "origin": "kdialog",
+          "study": "adaptive",
+          "from": [
+            "gnome-clocks",
+            "grep"
+          ],
+          "choice": "assignment",
+          "status": "pass",
+          "errors": {
+            "adaptive": [],
+            "assignment": [],
+            "cascade": [
+              "precision",
+              "score_limit"
+            ],
+            "consensus": [
+              "coverage_limit",
+              "score_limit"
+            ],
+            "dual_cosine": [
+              "precision",
+              "score_limit"
+            ],
+            "e5-small": [
+              "precision"
+            ],
+            "paraphrase-minilm": [
+              "precision",
+              "score_limit"
+            ]
+          },
+          "cheapest": "adaptive",
+          "ratio": 1.0044734955492847
+        },
+        {
+          "origin": "keditbookmarks",
+          "study": "distractors",
+          "from": [
+            "gettext-runtime",
+            "gnome-connections"
+          ],
+          "choice": null,
+          "status": "missed",
+          "errors": {
+            "adaptive": [],
+            "assignment": [],
+            "cascade": [
+              "precision"
+            ],
+            "consensus": [
+              "coverage_limit",
+              "score_limit"
+            ],
+            "dual_cosine": [
+              "precision",
+              "score_limit"
+            ],
+            "e5-small": [
+              "precision"
+            ],
+            "paraphrase-minilm": [
+              "precision",
+              "score_limit"
+            ]
+          },
+          "cheapest": "adaptive",
+          "ratio": null
+        },
+        {
+          "origin": "konsole",
+          "study": "assignment",
+          "from": [
+            "diffutils",
+            "gnome-contacts"
+          ],
+          "choice": "e5-small",
+          "status": "fail",
+          "errors": {
+            "assignment": [],
+            "cascade": [],
+            "consensus": [
+              "coverage_limit",
+              "score_limit"
+            ],
+            "dual_cosine": [
+              "precision"
+            ],
+            "e5-small": [
+              "precision"
+            ],
+            "paraphrase-minilm": [
+              "precision",
+              "score_limit"
+            ]
+          },
+          "cheapest": "cascade",
+          "ratio": null
+        },
+        {
+          "origin": "ktextwidgets6",
+          "study": "certainty",
+          "from": [
+            "cpio",
+            "gnome-tweaks"
+          ],
+          "choice": "margin",
+          "status": "fail",
+          "errors": {
+            "adaptive": [],
+            "assignment": [
+              "coverage_limit"
+            ],
+            "cascade": [
+              "precision",
+              "score_limit"
+            ],
+            "consensus": [
+              "coverage_limit",
+              "score_limit"
+            ],
+            "dual_cosine": [
+              "precision",
+              "score_limit"
+            ],
+            "e5-small": [
+              "precision",
+              "score_limit"
+            ],
+            "guarded": [],
+            "margin": [
+              "coverage_limit"
+            ],
+            "paraphrase-minilm": [
+              "precision",
+              "score_limit"
+            ]
+          },
+          "cheapest": "adaptive",
+          "ratio": null
+        },
+        {
+          "origin": "meld",
+          "study": "cascade",
+          "from": [
+            "findutils",
+            "gnome-logs"
+          ],
+          "choice": "e5-small",
+          "status": "fail",
+          "errors": {
+            "cascade": [
+              "precision"
+            ],
+            "consensus": [
+              "coverage_limit",
+              "score_limit"
+            ],
+            "dual_cosine": [
+              "precision"
+            ],
+            "e5-small": [
+              "precision"
+            ],
+            "paraphrase-minilm": [
+              "precision"
+            ]
+          },
+          "cheapest": null,
+          "ratio": null
+        },
+        {
+          "origin": "sed",
+          "study": "overlap",
+          "from": [
+            "gnome-bluetooth-3.0",
+            "kconfigwidgets6"
+          ],
+          "choice": null,
+          "status": "missed",
+          "errors": {
+            "adaptive": [],
+            "assignment": [],
+            "cascade": [
+              "precision"
+            ],
+            "consensus": [
+              "coverage_limit"
+            ],
+            "dual_cosine": [],
+            "e5-small": [
+              "precision"
+            ],
+            "guarded": [
+              "precision"
+            ],
+            "paraphrase-minilm": [
+              "precision"
+            ]
+          },
+          "cheapest": "assignment",
+          "ratio": null
+        },
+        {
+          "origin": "tar",
+          "study": "link-cost",
+          "from": [
+            "ark",
+            "gnome-calculator"
+          ],
+          "choice": "paraphrase-minilm",
+          "status": "pass",
+          "errors": {
+            "assignment": [],
+            "cascade": [],
+            "consensus": [],
+            "dual_cosine": [],
+            "e5-small": [],
+            "paraphrase-minilm": []
+          },
+          "cheapest": "e5-small",
+          "ratio": 1.0081469395973262
+        }
+      ]
+    },
+    "coverage": {
+      "summary": {
+        "n": 21,
+        "counts": {
+          "pass": 5,
+          "defer": 12,
+          "missed": 3,
+          "fail": 1
+        },
+        "available": 9,
+        "cheapest": 3,
+        "single": 3,
+        "single_pass": 3,
+        "fixed": {
+          "adaptive": {
+            "n": 12,
+            "pass": 2
+          },
+          "assignment": {
+            "n": 18,
+            "pass": 7
+          },
+          "cascade": {
+            "n": 21,
+            "pass": 8
+          },
+          "consensus": {
+            "n": 21,
+            "pass": 0
+          },
+          "dual_cosine": {
+            "n": 21,
+            "pass": 7
+          },
+          "e5-small": {
+            "n": 21,
+            "pass": 6
+          },
+          "guarded": {
+            "n": 6,
+            "pass": 0
+          },
+          "margin": {
+            "n": 3,
+            "pass": 0
+          },
+          "paraphrase-minilm": {
+            "n": 21,
+            "pass": 4
+          }
+        },
+        "failures": {
+          "precision": 1,
+          "coverage_limit": 1
+        }
+      },
+      "cases": [
+        {
+          "origin": "ark",
+          "study": "link-cost",
+          "from": [
+            "gnome-calculator",
+            "tar"
+          ],
+          "choice": "e5-small",
+          "status": "pass",
+          "errors": {
+            "assignment": [],
+            "cascade": [],
+            "consensus": [
+              "coverage_limit",
+              "score_limit"
+            ],
+            "dual_cosine": [],
+            "e5-small": [],
+            "paraphrase-minilm": [
+              "coverage_limit"
+            ]
+          },
+          "cheapest": "e5-small",
+          "ratio": 1.0
+        },
+        {
+          "origin": "cpio",
+          "study": "certainty",
+          "from": [
+            "gnome-tweaks",
+            "ktextwidgets6"
+          ],
+          "choice": null,
+          "status": "defer",
+          "errors": {
+            "adaptive": [
+              "coverage_limit"
+            ],
+            "assignment": [
+              "coverage_limit"
+            ],
+            "cascade": [
+              "precision",
+              "coverage_limit"
+            ],
+            "consensus": [
+              "coverage_limit"
+            ],
+            "dual_cosine": [
+              "precision",
+              "coverage_limit"
+            ],
+            "e5-small": [
+              "precision",
+              "coverage_limit"
+            ],
+            "guarded": [
+              "coverage_limit"
+            ],
+            "margin": [
+              "coverage_limit"
+            ],
+            "paraphrase-minilm": [
+              "precision",
+              "coverage_limit"
+            ]
+          },
+          "cheapest": null,
+          "ratio": null
+        },
+        {
+          "origin": "diffutils",
+          "study": "assignment",
+          "from": [
+            "gnome-contacts",
+            "konsole"
+          ],
+          "choice": "assignment",
+          "status": "pass",
+          "errors": {
+            "assignment": [],
+            "cascade": [],
+            "consensus": [
+              "coverage_limit",
+              "score_limit"
+            ],
+            "dual_cosine": [],
+            "e5-small": [],
+            "paraphrase-minilm": [
+              "precision"
+            ]
+          },
+          "cheapest": "e5-small",
+          "ratio": 2.092644897129442
+        },
+        {
+          "origin": "findutils",
+          "study": "cascade",
+          "from": [
+            "gnome-logs",
+            "meld"
+          ],
+          "choice": null,
+          "status": "missed",
+          "errors": {
+            "cascade": [],
+            "consensus": [
+              "coverage_limit",
+              "score_limit"
+            ],
+            "dual_cosine": [],
+            "e5-small": [],
+            "paraphrase-minilm": []
+          },
+          "cheapest": "paraphrase-minilm",
+          "ratio": null
+        },
+        {
+          "origin": "gettext-runtime",
+          "study": "distractors",
+          "from": [
+            "gnome-connections",
+            "keditbookmarks"
+          ],
+          "choice": null,
+          "status": "defer",
+          "errors": {
+            "adaptive": [
+              "precision",
+              "coverage_limit"
+            ],
+            "assignment": [
+              "precision",
+              "coverage_limit"
+            ],
+            "cascade": [
+              "precision"
+            ],
+            "consensus": [
+              "coverage_limit"
+            ],
+            "dual_cosine": [
+              "precision"
+            ],
+            "e5-small": [
+              "precision",
+              "coverage_limit"
+            ],
+            "paraphrase-minilm": [
+              "precision",
+              "score_limit"
+            ]
+          },
+          "cheapest": null,
+          "ratio": null
+        },
+        {
+          "origin": "gnome-bluetooth-3.0",
+          "study": "overlap",
+          "from": [
+            "kconfigwidgets6",
+            "sed"
+          ],
+          "choice": null,
+          "status": "defer",
+          "errors": {
+            "adaptive": [
+              "precision",
+              "coverage_limit",
+              "score_limit"
+            ],
+            "assignment": [
+              "precision",
+              "coverage_limit",
+              "score_limit"
+            ],
+            "cascade": [
+              "precision",
+              "coverage_limit",
+              "score_limit"
+            ],
+            "consensus": [
+              "coverage_limit",
+              "score_limit"
+            ],
+            "dual_cosine": [
+              "precision",
+              "coverage_limit",
+              "score_limit"
+            ],
+            "e5-small": [
+              "precision",
+              "coverage_limit",
+              "score_limit"
+            ],
+            "guarded": [
+              "precision",
+              "coverage_limit",
+              "score_limit"
+            ],
+            "paraphrase-minilm": [
+              "precision",
+              "coverage_limit",
+              "score_limit"
+            ]
+          },
+          "cheapest": null,
+          "ratio": null
+        },
+        {
+          "origin": "gnome-calculator",
+          "study": "link-cost",
+          "from": [
+            "ark",
+            "tar"
+          ],
+          "choice": "e5-small",
+          "status": "pass",
+          "errors": {
+            "assignment": [],
+            "cascade": [],
+            "consensus": [
+              "coverage_limit"
+            ],
+            "dual_cosine": [
+              "coverage_limit"
+            ],
+            "e5-small": [],
+            "paraphrase-minilm": [
+              "coverage_limit"
+            ]
+          },
+          "cheapest": "e5-small",
+          "ratio": 1.0
+        },
+        {
+          "origin": "gnome-clocks",
+          "study": "adaptive",
+          "from": [
+            "grep",
+            "kdialog"
+          ],
+          "choice": null,
+          "status": "defer",
+          "errors": {
+            "adaptive": [
+              "precision",
+              "coverage_limit",
+              "score_limit"
+            ],
+            "assignment": [
+              "coverage_limit"
+            ],
+            "cascade": [
+              "precision",
+              "coverage_limit",
+              "score_limit"
+            ],
+            "consensus": [
+              "coverage_limit",
+              "score_limit"
+            ],
+            "dual_cosine": [
+              "precision",
+              "coverage_limit",
+              "score_limit"
+            ],
+            "e5-small": [
+              "precision",
+              "coverage_limit",
+              "score_limit"
+            ],
+            "paraphrase-minilm": [
+              "precision",
+              "coverage_limit",
+              "score_limit"
+            ]
+          },
+          "cheapest": null,
+          "ratio": null
+        },
+        {
+          "origin": "gnome-connections",
+          "study": "distractors",
+          "from": [
+            "gettext-runtime",
+            "keditbookmarks"
+          ],
+          "choice": null,
+          "status": "defer",
+          "errors": {
+            "adaptive": [
+              "coverage_limit"
+            ],
+            "assignment": [
+              "coverage_limit"
+            ],
+            "cascade": [
+              "precision",
+              "coverage_limit",
+              "score_limit"
+            ],
+            "consensus": [
+              "coverage_limit",
+              "score_limit"
+            ],
+            "dual_cosine": [
+              "precision",
+              "coverage_limit",
+              "score_limit"
+            ],
+            "e5-small": [
+              "coverage_limit"
+            ],
+            "paraphrase-minilm": [
+              "precision",
+              "coverage_limit"
+            ]
+          },
+          "cheapest": null,
+          "ratio": null
+        },
+        {
+          "origin": "gnome-contacts",
+          "study": "assignment",
+          "from": [
+            "diffutils",
+            "konsole"
+          ],
+          "choice": "cascade",
+          "status": "pass",
+          "errors": {
+            "assignment": [],
+            "cascade": [],
+            "consensus": [
+              "coverage_limit",
+              "score_limit"
+            ],
+            "dual_cosine": [],
+            "e5-small": [
+              "coverage_limit"
+            ],
+            "paraphrase-minilm": []
+          },
+          "cheapest": "paraphrase-minilm",
+          "ratio": 2.1883129023998125
+        },
+        {
+          "origin": "gnome-logs",
+          "study": "cascade",
+          "from": [
+            "findutils",
+            "meld"
+          ],
+          "choice": null,
+          "status": "defer",
+          "errors": {
+            "cascade": [
+              "precision"
+            ],
+            "consensus": [
+              "coverage_limit",
+              "score_limit"
+            ],
+            "dual_cosine": [
+              "precision",
+              "coverage_limit"
+            ],
+            "e5-small": [
+              "coverage_limit"
+            ],
+            "paraphrase-minilm": [
+              "precision",
+              "coverage_limit",
+              "score_limit"
+            ]
+          },
+          "cheapest": null,
+          "ratio": null
+        },
+        {
+          "origin": "gnome-tweaks",
+          "study": "certainty",
+          "from": [
+            "cpio",
+            "ktextwidgets6"
+          ],
+          "choice": null,
+          "status": "defer",
+          "errors": {
+            "adaptive": [
+              "precision",
+              "coverage_limit"
+            ],
+            "assignment": [
+              "coverage_limit"
+            ],
+            "cascade": [
+              "precision",
+              "coverage_limit",
+              "score_limit"
+            ],
+            "consensus": [
+              "coverage_limit",
+              "score_limit"
+            ],
+            "dual_cosine": [
+              "precision",
+              "coverage_limit",
+              "score_limit"
+            ],
+            "e5-small": [
+              "precision",
+              "coverage_limit",
+              "score_limit"
+            ],
+            "guarded": [
+              "precision",
+              "coverage_limit"
+            ],
+            "margin": [
+              "coverage_limit"
+            ],
+            "paraphrase-minilm": [
+              "precision",
+              "coverage_limit",
+              "score_limit"
+            ]
+          },
+          "cheapest": null,
+          "ratio": null
+        },
+        {
+          "origin": "grep",
+          "study": "adaptive",
+          "from": [
+            "gnome-clocks",
+            "kdialog"
+          ],
+          "choice": null,
+          "status": "missed",
+          "errors": {
+            "adaptive": [],
+            "assignment": [],
+            "cascade": [],
+            "consensus": [
+              "coverage_limit"
+            ],
+            "dual_cosine": [],
+            "e5-small": [],
+            "paraphrase-minilm": []
+          },
+          "cheapest": "e5-small",
+          "ratio": null
+        },
+        {
+          "origin": "kconfigwidgets6",
+          "study": "overlap",
+          "from": [
+            "gnome-bluetooth-3.0",
+            "sed"
+          ],
+          "choice": null,
+          "status": "defer",
+          "errors": {
+            "adaptive": [
+              "precision",
+              "coverage_limit",
+              "score_limit"
+            ],
+            "assignment": [
+              "precision",
+              "coverage_limit",
+              "score_limit"
+            ],
+            "cascade": [
+              "precision",
+              "coverage_limit",
+              "score_limit"
+            ],
+            "consensus": [
+              "coverage_limit",
+              "score_limit"
+            ],
+            "dual_cosine": [
+              "precision",
+              "coverage_limit",
+              "score_limit"
+            ],
+            "e5-small": [
+              "precision",
+              "coverage_limit",
+              "score_limit"
+            ],
+            "guarded": [
+              "precision",
+              "coverage_limit",
+              "score_limit"
+            ],
+            "paraphrase-minilm": [
+              "precision",
+              "coverage_limit",
+              "score_limit"
+            ]
+          },
+          "cheapest": null,
+          "ratio": null
+        },
+        {
+          "origin": "kdialog",
+          "study": "adaptive",
+          "from": [
+            "gnome-clocks",
+            "grep"
+          ],
+          "choice": null,
+          "status": "defer",
+          "errors": {
+            "adaptive": [
+              "coverage_limit"
+            ],
+            "assignment": [
+              "coverage_limit"
+            ],
+            "cascade": [
+              "precision",
+              "score_limit"
+            ],
+            "consensus": [
+              "coverage_limit",
+              "score_limit"
+            ],
+            "dual_cosine": [
+              "precision",
+              "coverage_limit",
+              "score_limit"
+            ],
+            "e5-small": [
+              "precision",
+              "coverage_limit"
+            ],
+            "paraphrase-minilm": [
+              "precision",
+              "coverage_limit",
+              "score_limit"
+            ]
+          },
+          "cheapest": null,
+          "ratio": null
+        },
+        {
+          "origin": "keditbookmarks",
+          "study": "distractors",
+          "from": [
+            "gettext-runtime",
+            "gnome-connections"
+          ],
+          "choice": null,
+          "status": "defer",
+          "errors": {
+            "adaptive": [
+              "coverage_limit"
+            ],
+            "assignment": [
+              "coverage_limit"
+            ],
+            "cascade": [
+              "precision",
+              "coverage_limit"
+            ],
+            "consensus": [
+              "coverage_limit",
+              "score_limit"
+            ],
+            "dual_cosine": [
+              "precision",
+              "coverage_limit",
+              "score_limit"
+            ],
+            "e5-small": [
+              "precision",
+              "coverage_limit"
+            ],
+            "paraphrase-minilm": [
+              "precision",
+              "coverage_limit",
+              "score_limit"
+            ]
+          },
+          "cheapest": null,
+          "ratio": null
+        },
+        {
+          "origin": "konsole",
+          "study": "assignment",
+          "from": [
+            "diffutils",
+            "gnome-contacts"
+          ],
+          "choice": "dual_cosine",
+          "status": "fail",
+          "errors": {
+            "assignment": [],
+            "cascade": [],
+            "consensus": [
+              "coverage_limit",
+              "score_limit"
+            ],
+            "dual_cosine": [
+              "precision",
+              "coverage_limit"
+            ],
+            "e5-small": [
+              "precision"
+            ],
+            "paraphrase-minilm": [
+              "precision",
+              "coverage_limit",
+              "score_limit"
+            ]
+          },
+          "cheapest": "cascade",
+          "ratio": null
+        },
+        {
+          "origin": "ktextwidgets6",
+          "study": "certainty",
+          "from": [
+            "cpio",
+            "gnome-tweaks"
+          ],
+          "choice": null,
+          "status": "defer",
+          "errors": {
+            "adaptive": [
+              "coverage_limit"
+            ],
+            "assignment": [
+              "coverage_limit"
+            ],
+            "cascade": [
+              "precision",
+              "coverage_limit",
+              "score_limit"
+            ],
+            "consensus": [
+              "coverage_limit",
+              "score_limit"
+            ],
+            "dual_cosine": [
+              "precision",
+              "coverage_limit",
+              "score_limit"
+            ],
+            "e5-small": [
+              "precision",
+              "coverage_limit",
+              "score_limit"
+            ],
+            "guarded": [
+              "coverage_limit"
+            ],
+            "margin": [
+              "coverage_limit"
+            ],
+            "paraphrase-minilm": [
+              "precision",
+              "coverage_limit",
+              "score_limit"
+            ]
+          },
+          "cheapest": null,
+          "ratio": null
+        },
+        {
+          "origin": "meld",
+          "study": "cascade",
+          "from": [
+            "findutils",
+            "gnome-logs"
+          ],
+          "choice": null,
+          "status": "defer",
+          "errors": {
+            "cascade": [
+              "precision"
+            ],
+            "consensus": [
+              "coverage_limit",
+              "score_limit"
+            ],
+            "dual_cosine": [
+              "precision",
+              "coverage_limit"
+            ],
+            "e5-small": [
+              "precision",
+              "coverage_limit"
+            ],
+            "paraphrase-minilm": [
+              "precision",
+              "coverage_limit"
+            ]
+          },
+          "cheapest": null,
+          "ratio": null
+        },
+        {
+          "origin": "sed",
+          "study": "overlap",
+          "from": [
+            "gnome-bluetooth-3.0",
+            "kconfigwidgets6"
+          ],
+          "choice": null,
+          "status": "missed",
+          "errors": {
+            "adaptive": [],
+            "assignment": [
+              "coverage_limit"
+            ],
+            "cascade": [
+              "precision"
+            ],
+            "consensus": [
+              "coverage_limit"
+            ],
+            "dual_cosine": [],
+            "e5-small": [
+              "precision",
+              "coverage_limit"
+            ],
+            "guarded": [
+              "precision",
+              "coverage_limit"
+            ],
+            "paraphrase-minilm": [
+              "precision"
+            ]
+          },
+          "cheapest": "dual_cosine",
+          "ratio": null
+        },
+        {
+          "origin": "tar",
+          "study": "link-cost",
+          "from": [
+            "ark",
+            "gnome-calculator"
+          ],
+          "choice": "e5-small",
+          "status": "pass",
+          "errors": {
+            "assignment": [],
+            "cascade": [],
+            "consensus": [
+              "coverage_limit"
+            ],
+            "dual_cosine": [],
+            "e5-small": [],
+            "paraphrase-minilm": []
+          },
+          "cheapest": "e5-small",
+          "ratio": 1.0
+        }
+      ]
+    },
+    "latency": {
+      "summary": {
+        "n": 21,
+        "counts": {
+          "pass": 5,
+          "defer": 8,
+          "missed": 6,
+          "fail": 2
+        },
+        "available": 12,
+        "cheapest": 0,
+        "single": 5,
+        "single_pass": 3,
+        "fixed": {
+          "adaptive": {
+            "n": 12,
+            "pass": 1
+          },
+          "assignment": {
+            "n": 18,
+            "pass": 3
+          },
+          "cascade": {
+            "n": 21,
+            "pass": 4
+          },
+          "consensus": {
+            "n": 21,
+            "pass": 0
+          },
+          "dual_cosine": {
+            "n": 21,
+            "pass": 2
+          },
+          "e5-small": {
+            "n": 21,
+            "pass": 9
+          },
+          "guarded": {
+            "n": 6,
+            "pass": 0
+          },
+          "margin": {
+            "n": 3,
+            "pass": 1
+          },
+          "paraphrase-minilm": {
+            "n": 21,
+            "pass": 6
+          }
+        },
+        "failures": {
+          "precision": 2
+        }
+      },
+      "cases": [
+        {
+          "origin": "ark",
+          "study": "link-cost",
+          "from": [
+            "gnome-calculator",
+            "tar"
+          ],
+          "choice": "paraphrase-minilm",
+          "status": "pass",
+          "errors": {
+            "assignment": [
+              "latency_limit"
+            ],
+            "cascade": [
+              "latency_limit"
+            ],
+            "consensus": [
+              "coverage_limit",
+              "score_limit",
+              "latency_limit"
+            ],
+            "dual_cosine": [
+              "latency_limit"
+            ],
+            "e5-small": [],
+            "paraphrase-minilm": []
+          },
+          "cheapest": "e5-small",
+          "ratio": 1.017775342916495
+        },
+        {
+          "origin": "cpio",
+          "study": "certainty",
+          "from": [
+            "gnome-tweaks",
+            "ktextwidgets6"
+          ],
+          "choice": null,
+          "status": "defer",
+          "errors": {
+            "adaptive": [
+              "latency_limit"
+            ],
+            "assignment": [
+              "latency_limit"
+            ],
+            "cascade": [
+              "precision",
+              "latency_limit"
+            ],
+            "consensus": [
+              "coverage_limit",
+              "latency_limit"
+            ],
+            "dual_cosine": [
+              "precision",
+              "latency_limit"
+            ],
+            "e5-small": [
+              "precision"
+            ],
+            "guarded": [
+              "latency_limit"
+            ],
+            "margin": [
+              "latency_limit"
+            ],
+            "paraphrase-minilm": [
+              "precision"
+            ]
+          },
+          "cheapest": null,
+          "ratio": null
+        },
+        {
+          "origin": "diffutils",
+          "study": "assignment",
+          "from": [
+            "gnome-contacts",
+            "konsole"
+          ],
+          "choice": "assignment",
+          "status": "pass",
+          "errors": {
+            "assignment": [],
+            "cascade": [],
+            "consensus": [
+              "coverage_limit",
+              "score_limit"
+            ],
+            "dual_cosine": [],
+            "e5-small": [],
+            "paraphrase-minilm": [
+              "precision"
+            ]
+          },
+          "cheapest": "e5-small",
+          "ratio": 2.092644897129442
+        },
+        {
+          "origin": "findutils",
+          "study": "cascade",
+          "from": [
+            "gnome-logs",
+            "meld"
+          ],
+          "choice": null,
+          "status": "missed",
+          "errors": {
+            "cascade": [],
+            "consensus": [
+              "coverage_limit",
+              "score_limit"
+            ],
+            "dual_cosine": [
+              "latency_limit"
+            ],
+            "e5-small": [],
+            "paraphrase-minilm": []
+          },
+          "cheapest": "paraphrase-minilm",
+          "ratio": null
+        },
+        {
+          "origin": "gettext-runtime",
+          "study": "distractors",
+          "from": [
+            "gnome-connections",
+            "keditbookmarks"
+          ],
+          "choice": null,
+          "status": "defer",
+          "errors": {
+            "adaptive": [
+              "precision",
+              "latency_limit"
+            ],
+            "assignment": [
+              "precision",
+              "latency_limit"
+            ],
+            "cascade": [
+              "precision",
+              "latency_limit"
+            ],
+            "consensus": [
+              "coverage_limit",
+              "latency_limit"
+            ],
+            "dual_cosine": [
+              "precision",
+              "latency_limit"
+            ],
+            "e5-small": [
+              "precision"
+            ],
+            "paraphrase-minilm": [
+              "precision",
+              "score_limit"
+            ]
+          },
+          "cheapest": null,
+          "ratio": null
+        },
+        {
+          "origin": "gnome-bluetooth-3.0",
+          "study": "overlap",
+          "from": [
+            "kconfigwidgets6",
+            "sed"
+          ],
+          "choice": null,
+          "status": "defer",
+          "errors": {
+            "adaptive": [
+              "precision",
+              "score_limit",
+              "latency_limit"
+            ],
+            "assignment": [
+              "precision",
+              "score_limit"
+            ],
+            "cascade": [
+              "precision",
+              "score_limit"
+            ],
+            "consensus": [
+              "coverage_limit",
+              "score_limit"
+            ],
+            "dual_cosine": [
+              "precision",
+              "score_limit"
+            ],
+            "e5-small": [
+              "precision",
+              "score_limit"
+            ],
+            "guarded": [
+              "precision",
+              "coverage_limit",
+              "score_limit",
+              "latency_limit"
+            ],
+            "paraphrase-minilm": [
+              "precision",
+              "score_limit"
+            ]
+          },
+          "cheapest": null,
+          "ratio": null
+        },
+        {
+          "origin": "gnome-calculator",
+          "study": "link-cost",
+          "from": [
+            "ark",
+            "tar"
+          ],
+          "choice": "e5-small",
+          "status": "pass",
+          "errors": {
+            "assignment": [
+              "latency_limit"
+            ],
+            "cascade": [
+              "latency_limit"
+            ],
+            "consensus": [
+              "latency_limit"
+            ],
+            "dual_cosine": [
+              "latency_limit"
+            ],
+            "e5-small": [],
+            "paraphrase-minilm": []
+          },
+          "cheapest": "paraphrase-minilm",
+          "ratio": 1.0487871191585496
+        },
+        {
+          "origin": "gnome-clocks",
+          "study": "adaptive",
+          "from": [
+            "grep",
+            "kdialog"
+          ],
+          "choice": null,
+          "status": "defer",
+          "errors": {
+            "adaptive": [
+              "precision",
+              "score_limit",
+              "latency_limit"
+            ],
+            "assignment": [
+              "latency_limit"
+            ],
+            "cascade": [
+              "precision",
+              "score_limit",
+              "latency_limit"
+            ],
+            "consensus": [
+              "coverage_limit",
+              "score_limit",
+              "latency_limit"
+            ],
+            "dual_cosine": [
+              "precision",
+              "score_limit",
+              "latency_limit"
+            ],
+            "e5-small": [
+              "precision",
+              "score_limit"
+            ],
+            "paraphrase-minilm": [
+              "precision",
+              "score_limit"
+            ]
+          },
+          "cheapest": null,
+          "ratio": null
+        },
+        {
+          "origin": "gnome-connections",
+          "study": "distractors",
+          "from": [
+            "gettext-runtime",
+            "keditbookmarks"
+          ],
+          "choice": null,
+          "status": "missed",
+          "errors": {
+            "adaptive": [
+              "latency_limit"
+            ],
+            "assignment": [
+              "latency_limit"
+            ],
+            "cascade": [
+              "precision",
+              "score_limit",
+              "latency_limit"
+            ],
+            "consensus": [
+              "coverage_limit",
+              "score_limit",
+              "latency_limit"
+            ],
+            "dual_cosine": [
+              "precision",
+              "score_limit",
+              "latency_limit"
+            ],
+            "e5-small": [],
+            "paraphrase-minilm": [
+              "precision"
+            ]
+          },
+          "cheapest": "e5-small",
+          "ratio": null
+        },
+        {
+          "origin": "gnome-contacts",
+          "study": "assignment",
+          "from": [
+            "diffutils",
+            "konsole"
+          ],
+          "choice": "cascade",
+          "status": "pass",
+          "errors": {
+            "assignment": [],
+            "cascade": [],
+            "consensus": [
+              "coverage_limit",
+              "score_limit"
+            ],
+            "dual_cosine": [],
+            "e5-small": [],
+            "paraphrase-minilm": []
+          },
+          "cheapest": "e5-small",
+          "ratio": 2.2069117202236566
+        },
+        {
+          "origin": "gnome-logs",
+          "study": "cascade",
+          "from": [
+            "findutils",
+            "meld"
+          ],
+          "choice": null,
+          "status": "missed",
+          "errors": {
+            "cascade": [
+              "precision"
+            ],
+            "consensus": [
+              "coverage_limit",
+              "score_limit",
+              "latency_limit"
+            ],
+            "dual_cosine": [
+              "precision",
+              "latency_limit"
+            ],
+            "e5-small": [],
+            "paraphrase-minilm": [
+              "precision",
+              "score_limit"
+            ]
+          },
+          "cheapest": "e5-small",
+          "ratio": null
+        },
+        {
+          "origin": "gnome-tweaks",
+          "study": "certainty",
+          "from": [
+            "cpio",
+            "ktextwidgets6"
+          ],
+          "choice": null,
+          "status": "missed",
+          "errors": {
+            "adaptive": [
+              "precision"
+            ],
+            "assignment": [
+              "latency_limit"
+            ],
+            "cascade": [
+              "precision",
+              "score_limit",
+              "latency_limit"
+            ],
+            "consensus": [
+              "coverage_limit",
+              "score_limit",
+              "latency_limit"
+            ],
+            "dual_cosine": [
+              "precision",
+              "score_limit"
+            ],
+            "e5-small": [
+              "precision",
+              "score_limit"
+            ],
+            "guarded": [
+              "precision"
+            ],
+            "margin": [],
+            "paraphrase-minilm": [
+              "precision",
+              "score_limit"
+            ]
+          },
+          "cheapest": "margin",
+          "ratio": null
+        },
+        {
+          "origin": "grep",
+          "study": "adaptive",
+          "from": [
+            "gnome-clocks",
+            "kdialog"
+          ],
+          "choice": null,
+          "status": "missed",
+          "errors": {
+            "adaptive": [
+              "latency_limit"
+            ],
+            "assignment": [
+              "latency_limit"
+            ],
+            "cascade": [
+              "latency_limit"
+            ],
+            "consensus": [
+              "latency_limit"
+            ],
+            "dual_cosine": [
+              "latency_limit"
+            ],
+            "e5-small": [],
+            "paraphrase-minilm": []
+          },
+          "cheapest": "e5-small",
+          "ratio": null
+        },
+        {
+          "origin": "kconfigwidgets6",
+          "study": "overlap",
+          "from": [
+            "gnome-bluetooth-3.0",
+            "sed"
+          ],
+          "choice": null,
+          "status": "defer",
+          "errors": {
+            "adaptive": [
+              "precision",
+              "coverage_limit",
+              "score_limit"
+            ],
+            "assignment": [
+              "precision",
+              "coverage_limit",
+              "score_limit",
+              "latency_limit"
+            ],
+            "cascade": [
+              "precision",
+              "score_limit"
+            ],
+            "consensus": [
+              "coverage_limit",
+              "score_limit",
+              "latency_limit"
+            ],
+            "dual_cosine": [
+              "precision",
+              "score_limit",
+              "latency_limit"
+            ],
+            "e5-small": [
+              "precision",
+              "score_limit"
+            ],
+            "guarded": [
+              "precision",
+              "coverage_limit",
+              "score_limit"
+            ],
+            "paraphrase-minilm": [
+              "precision",
+              "coverage_limit",
+              "score_limit"
+            ]
+          },
+          "cheapest": null,
+          "ratio": null
+        },
+        {
+          "origin": "kdialog",
+          "study": "adaptive",
+          "from": [
+            "gnome-clocks",
+            "grep"
+          ],
+          "choice": null,
+          "status": "defer",
+          "errors": {
+            "adaptive": [
+              "latency_limit"
+            ],
+            "assignment": [
+              "latency_limit"
+            ],
+            "cascade": [
+              "precision",
+              "score_limit",
+              "latency_limit"
+            ],
+            "consensus": [
+              "coverage_limit",
+              "score_limit",
+              "latency_limit"
+            ],
+            "dual_cosine": [
+              "precision",
+              "score_limit",
+              "latency_limit"
+            ],
+            "e5-small": [
+              "precision"
+            ],
+            "paraphrase-minilm": [
+              "precision",
+              "score_limit"
+            ]
+          },
+          "cheapest": null,
+          "ratio": null
+        },
+        {
+          "origin": "keditbookmarks",
+          "study": "distractors",
+          "from": [
+            "gettext-runtime",
+            "gnome-connections"
+          ],
+          "choice": null,
+          "status": "defer",
+          "errors": {
+            "adaptive": [
+              "latency_limit"
+            ],
+            "assignment": [
+              "latency_limit"
+            ],
+            "cascade": [
+              "precision",
+              "latency_limit"
+            ],
+            "consensus": [
+              "coverage_limit",
+              "score_limit",
+              "latency_limit"
+            ],
+            "dual_cosine": [
+              "precision",
+              "score_limit",
+              "latency_limit"
+            ],
+            "e5-small": [
+              "precision"
+            ],
+            "paraphrase-minilm": [
+              "precision",
+              "score_limit"
+            ]
+          },
+          "cheapest": null,
+          "ratio": null
+        },
+        {
+          "origin": "konsole",
+          "study": "assignment",
+          "from": [
+            "diffutils",
+            "gnome-contacts"
+          ],
+          "choice": "e5-small",
+          "status": "fail",
+          "errors": {
+            "assignment": [],
+            "cascade": [],
+            "consensus": [
+              "coverage_limit",
+              "score_limit"
+            ],
+            "dual_cosine": [
+              "precision"
+            ],
+            "e5-small": [
+              "precision"
+            ],
+            "paraphrase-minilm": [
+              "precision",
+              "score_limit"
+            ]
+          },
+          "cheapest": "cascade",
+          "ratio": null
+        },
+        {
+          "origin": "ktextwidgets6",
+          "study": "certainty",
+          "from": [
+            "cpio",
+            "gnome-tweaks"
+          ],
+          "choice": null,
+          "status": "missed",
+          "errors": {
+            "adaptive": [],
+            "assignment": [
+              "coverage_limit"
+            ],
+            "cascade": [
+              "precision",
+              "score_limit"
+            ],
+            "consensus": [
+              "coverage_limit",
+              "score_limit"
+            ],
+            "dual_cosine": [
+              "precision",
+              "score_limit"
+            ],
+            "e5-small": [
+              "precision",
+              "score_limit"
+            ],
+            "guarded": [
+              "latency_limit"
+            ],
+            "margin": [
+              "coverage_limit",
+              "latency_limit"
+            ],
+            "paraphrase-minilm": [
+              "precision",
+              "score_limit"
+            ]
+          },
+          "cheapest": "adaptive",
+          "ratio": null
+        },
+        {
+          "origin": "meld",
+          "study": "cascade",
+          "from": [
+            "findutils",
+            "gnome-logs"
+          ],
+          "choice": "e5-small",
+          "status": "fail",
+          "errors": {
+            "cascade": [
+              "precision"
+            ],
+            "consensus": [
+              "coverage_limit",
+              "score_limit"
+            ],
+            "dual_cosine": [
+              "precision"
+            ],
+            "e5-small": [
+              "precision"
+            ],
+            "paraphrase-minilm": [
+              "precision"
+            ]
+          },
+          "cheapest": null,
+          "ratio": null
+        },
+        {
+          "origin": "sed",
+          "study": "overlap",
+          "from": [
+            "gnome-bluetooth-3.0",
+            "kconfigwidgets6"
+          ],
+          "choice": null,
+          "status": "defer",
+          "errors": {
+            "adaptive": [
+              "latency_limit"
+            ],
+            "assignment": [
+              "latency_limit"
+            ],
+            "cascade": [
+              "precision",
+              "latency_limit"
+            ],
+            "consensus": [
+              "coverage_limit",
+              "latency_limit"
+            ],
+            "dual_cosine": [
+              "latency_limit"
+            ],
+            "e5-small": [
+              "precision"
+            ],
+            "guarded": [
+              "precision",
+              "latency_limit"
+            ],
+            "paraphrase-minilm": [
+              "precision"
+            ]
+          },
+          "cheapest": null,
+          "ratio": null
+        },
+        {
+          "origin": "tar",
+          "study": "link-cost",
+          "from": [
+            "ark",
+            "gnome-calculator"
+          ],
+          "choice": "paraphrase-minilm",
+          "status": "pass",
+          "errors": {
+            "assignment": [
+              "latency_limit"
+            ],
+            "cascade": [
+              "latency_limit"
+            ],
+            "consensus": [
+              "latency_limit"
+            ],
+            "dual_cosine": [
+              "latency_limit"
+            ],
+            "e5-small": [],
+            "paraphrase-minilm": []
+          },
+          "cheapest": "e5-small",
+          "ratio": 1.0081469395973262
+        }
+      ]
+    },
+    "memory": {
+      "summary": {
+        "n": 21,
+        "counts": {
+          "defer": 21
+        },
+        "available": 0,
+        "cheapest": 0,
+        "single": 0,
+        "single_pass": 0,
+        "fixed": {
+          "adaptive": {
+            "n": 12,
+            "pass": 0
+          },
+          "assignment": {
+            "n": 18,
+            "pass": 0
+          },
+          "cascade": {
+            "n": 21,
+            "pass": 0
+          },
+          "consensus": {
+            "n": 21,
+            "pass": 0
+          },
+          "dual_cosine": {
+            "n": 21,
+            "pass": 0
+          },
+          "e5-small": {
+            "n": 21,
+            "pass": 0
+          },
+          "guarded": {
+            "n": 6,
+            "pass": 0
+          },
+          "margin": {
+            "n": 3,
+            "pass": 0
+          },
+          "paraphrase-minilm": {
+            "n": 21,
+            "pass": 0
+          }
+        },
+        "failures": {}
+      },
+      "cases": [
+        {
+          "origin": "ark",
+          "study": "link-cost",
+          "from": [
+            "gnome-calculator",
+            "tar"
+          ],
+          "choice": null,
+          "status": "defer",
+          "errors": {
+            "assignment": [
+              "memory_limit"
+            ],
+            "cascade": [
+              "memory_limit"
+            ],
+            "consensus": [
+              "coverage_limit",
+              "score_limit",
+              "memory_limit"
+            ],
+            "dual_cosine": [
+              "memory_limit"
+            ],
+            "e5-small": [
+              "memory_limit"
+            ],
+            "paraphrase-minilm": [
+              "memory_limit"
+            ]
+          },
+          "cheapest": null,
+          "ratio": null
+        },
+        {
+          "origin": "cpio",
+          "study": "certainty",
+          "from": [
+            "gnome-tweaks",
+            "ktextwidgets6"
+          ],
+          "choice": null,
+          "status": "defer",
+          "errors": {
+            "adaptive": [
+              "memory_limit"
+            ],
+            "assignment": [
+              "memory_limit"
+            ],
+            "cascade": [
+              "precision",
+              "memory_limit"
+            ],
+            "consensus": [
+              "coverage_limit",
+              "memory_limit"
+            ],
+            "dual_cosine": [
+              "precision",
+              "memory_limit"
+            ],
+            "e5-small": [
+              "precision",
+              "memory_limit"
+            ],
+            "guarded": [
+              "memory_limit"
+            ],
+            "margin": [
+              "memory_limit"
+            ],
+            "paraphrase-minilm": [
+              "precision",
+              "memory_limit"
+            ]
+          },
+          "cheapest": null,
+          "ratio": null
+        },
+        {
+          "origin": "diffutils",
+          "study": "assignment",
+          "from": [
+            "gnome-contacts",
+            "konsole"
+          ],
+          "choice": null,
+          "status": "defer",
+          "errors": {
+            "assignment": [
+              "memory_limit"
+            ],
+            "cascade": [
+              "memory_limit"
+            ],
+            "consensus": [
+              "coverage_limit",
+              "score_limit",
+              "memory_limit"
+            ],
+            "dual_cosine": [
+              "memory_limit"
+            ],
+            "e5-small": [
+              "memory_limit"
+            ],
+            "paraphrase-minilm": [
+              "precision",
+              "memory_limit"
+            ]
+          },
+          "cheapest": null,
+          "ratio": null
+        },
+        {
+          "origin": "findutils",
+          "study": "cascade",
+          "from": [
+            "gnome-logs",
+            "meld"
+          ],
+          "choice": null,
+          "status": "defer",
+          "errors": {
+            "cascade": [
+              "memory_limit"
+            ],
+            "consensus": [
+              "coverage_limit",
+              "score_limit",
+              "memory_limit"
+            ],
+            "dual_cosine": [
+              "memory_limit"
+            ],
+            "e5-small": [
+              "memory_limit"
+            ],
+            "paraphrase-minilm": [
+              "memory_limit"
+            ]
+          },
+          "cheapest": null,
+          "ratio": null
+        },
+        {
+          "origin": "gettext-runtime",
+          "study": "distractors",
+          "from": [
+            "gnome-connections",
+            "keditbookmarks"
+          ],
+          "choice": null,
+          "status": "defer",
+          "errors": {
+            "adaptive": [
+              "precision",
+              "memory_limit"
+            ],
+            "assignment": [
+              "precision",
+              "memory_limit"
+            ],
+            "cascade": [
+              "precision",
+              "memory_limit"
+            ],
+            "consensus": [
+              "coverage_limit",
+              "memory_limit"
+            ],
+            "dual_cosine": [
+              "precision",
+              "memory_limit"
+            ],
+            "e5-small": [
+              "precision",
+              "memory_limit"
+            ],
+            "paraphrase-minilm": [
+              "precision",
+              "score_limit",
+              "memory_limit"
+            ]
+          },
+          "cheapest": null,
+          "ratio": null
+        },
+        {
+          "origin": "gnome-bluetooth-3.0",
+          "study": "overlap",
+          "from": [
+            "kconfigwidgets6",
+            "sed"
+          ],
+          "choice": null,
+          "status": "defer",
+          "errors": {
+            "adaptive": [
+              "precision",
+              "score_limit",
+              "memory_limit"
+            ],
+            "assignment": [
+              "precision",
+              "score_limit",
+              "memory_limit"
+            ],
+            "cascade": [
+              "precision",
+              "score_limit",
+              "memory_limit"
+            ],
+            "consensus": [
+              "coverage_limit",
+              "score_limit",
+              "memory_limit"
+            ],
+            "dual_cosine": [
+              "precision",
+              "score_limit",
+              "memory_limit"
+            ],
+            "e5-small": [
+              "precision",
+              "score_limit",
+              "memory_limit"
+            ],
+            "guarded": [
+              "precision",
+              "coverage_limit",
+              "score_limit",
+              "memory_limit"
+            ],
+            "paraphrase-minilm": [
+              "precision",
+              "score_limit",
+              "memory_limit"
+            ]
+          },
+          "cheapest": null,
+          "ratio": null
+        },
+        {
+          "origin": "gnome-calculator",
+          "study": "link-cost",
+          "from": [
+            "ark",
+            "tar"
+          ],
+          "choice": null,
+          "status": "defer",
+          "errors": {
+            "assignment": [
+              "memory_limit"
+            ],
+            "cascade": [
+              "memory_limit"
+            ],
+            "consensus": [
+              "memory_limit"
+            ],
+            "dual_cosine": [
+              "memory_limit"
+            ],
+            "e5-small": [
+              "memory_limit"
+            ],
+            "paraphrase-minilm": [
+              "memory_limit"
+            ]
+          },
+          "cheapest": null,
+          "ratio": null
+        },
+        {
+          "origin": "gnome-clocks",
+          "study": "adaptive",
+          "from": [
+            "grep",
+            "kdialog"
+          ],
+          "choice": null,
+          "status": "defer",
+          "errors": {
+            "adaptive": [
+              "precision",
+              "score_limit",
+              "memory_limit"
+            ],
+            "assignment": [
+              "memory_limit"
+            ],
+            "cascade": [
+              "precision",
+              "score_limit",
+              "memory_limit"
+            ],
+            "consensus": [
+              "coverage_limit",
+              "score_limit",
+              "memory_limit"
+            ],
+            "dual_cosine": [
+              "precision",
+              "score_limit",
+              "memory_limit"
+            ],
+            "e5-small": [
+              "precision",
+              "score_limit",
+              "memory_limit"
+            ],
+            "paraphrase-minilm": [
+              "precision",
+              "score_limit",
+              "memory_limit"
+            ]
+          },
+          "cheapest": null,
+          "ratio": null
+        },
+        {
+          "origin": "gnome-connections",
+          "study": "distractors",
+          "from": [
+            "gettext-runtime",
+            "keditbookmarks"
+          ],
+          "choice": null,
+          "status": "defer",
+          "errors": {
+            "adaptive": [
+              "memory_limit"
+            ],
+            "assignment": [
+              "memory_limit"
+            ],
+            "cascade": [
+              "precision",
+              "score_limit",
+              "memory_limit"
+            ],
+            "consensus": [
+              "coverage_limit",
+              "score_limit",
+              "memory_limit"
+            ],
+            "dual_cosine": [
+              "precision",
+              "score_limit",
+              "memory_limit"
+            ],
+            "e5-small": [
+              "memory_limit"
+            ],
+            "paraphrase-minilm": [
+              "precision",
+              "memory_limit"
+            ]
+          },
+          "cheapest": null,
+          "ratio": null
+        },
+        {
+          "origin": "gnome-contacts",
+          "study": "assignment",
+          "from": [
+            "diffutils",
+            "konsole"
+          ],
+          "choice": null,
+          "status": "defer",
+          "errors": {
+            "assignment": [
+              "memory_limit"
+            ],
+            "cascade": [
+              "memory_limit"
+            ],
+            "consensus": [
+              "coverage_limit",
+              "score_limit",
+              "memory_limit"
+            ],
+            "dual_cosine": [
+              "memory_limit"
+            ],
+            "e5-small": [
+              "memory_limit"
+            ],
+            "paraphrase-minilm": [
+              "memory_limit"
+            ]
+          },
+          "cheapest": null,
+          "ratio": null
+        },
+        {
+          "origin": "gnome-logs",
+          "study": "cascade",
+          "from": [
+            "findutils",
+            "meld"
+          ],
+          "choice": null,
+          "status": "defer",
+          "errors": {
+            "cascade": [
+              "precision",
+              "memory_limit"
+            ],
+            "consensus": [
+              "coverage_limit",
+              "score_limit",
+              "memory_limit"
+            ],
+            "dual_cosine": [
+              "precision",
+              "memory_limit"
+            ],
+            "e5-small": [
+              "memory_limit"
+            ],
+            "paraphrase-minilm": [
+              "precision",
+              "score_limit",
+              "memory_limit"
+            ]
+          },
+          "cheapest": null,
+          "ratio": null
+        },
+        {
+          "origin": "gnome-tweaks",
+          "study": "certainty",
+          "from": [
+            "cpio",
+            "ktextwidgets6"
+          ],
+          "choice": null,
+          "status": "defer",
+          "errors": {
+            "adaptive": [
+              "precision",
+              "memory_limit"
+            ],
+            "assignment": [
+              "memory_limit"
+            ],
+            "cascade": [
+              "precision",
+              "score_limit",
+              "memory_limit"
+            ],
+            "consensus": [
+              "coverage_limit",
+              "score_limit",
+              "memory_limit"
+            ],
+            "dual_cosine": [
+              "precision",
+              "score_limit",
+              "memory_limit"
+            ],
+            "e5-small": [
+              "precision",
+              "score_limit",
+              "memory_limit"
+            ],
+            "guarded": [
+              "precision",
+              "memory_limit"
+            ],
+            "margin": [
+              "memory_limit"
+            ],
+            "paraphrase-minilm": [
+              "precision",
+              "score_limit",
+              "memory_limit"
+            ]
+          },
+          "cheapest": null,
+          "ratio": null
+        },
+        {
+          "origin": "grep",
+          "study": "adaptive",
+          "from": [
+            "gnome-clocks",
+            "kdialog"
+          ],
+          "choice": null,
+          "status": "defer",
+          "errors": {
+            "adaptive": [
+              "memory_limit"
+            ],
+            "assignment": [
+              "memory_limit"
+            ],
+            "cascade": [
+              "memory_limit"
+            ],
+            "consensus": [
+              "memory_limit"
+            ],
+            "dual_cosine": [
+              "memory_limit"
+            ],
+            "e5-small": [
+              "memory_limit"
+            ],
+            "paraphrase-minilm": [
+              "memory_limit"
+            ]
+          },
+          "cheapest": null,
+          "ratio": null
+        },
+        {
+          "origin": "kconfigwidgets6",
+          "study": "overlap",
+          "from": [
+            "gnome-bluetooth-3.0",
+            "sed"
+          ],
+          "choice": null,
+          "status": "defer",
+          "errors": {
+            "adaptive": [
+              "precision",
+              "coverage_limit",
+              "score_limit",
+              "memory_limit"
+            ],
+            "assignment": [
+              "precision",
+              "coverage_limit",
+              "score_limit",
+              "memory_limit"
+            ],
+            "cascade": [
+              "precision",
+              "score_limit",
+              "memory_limit"
+            ],
+            "consensus": [
+              "coverage_limit",
+              "score_limit",
+              "memory_limit"
+            ],
+            "dual_cosine": [
+              "precision",
+              "score_limit",
+              "memory_limit"
+            ],
+            "e5-small": [
+              "precision",
+              "score_limit",
+              "memory_limit"
+            ],
+            "guarded": [
+              "precision",
+              "coverage_limit",
+              "score_limit",
+              "memory_limit"
+            ],
+            "paraphrase-minilm": [
+              "precision",
+              "coverage_limit",
+              "score_limit",
+              "memory_limit"
+            ]
+          },
+          "cheapest": null,
+          "ratio": null
+        },
+        {
+          "origin": "kdialog",
+          "study": "adaptive",
+          "from": [
+            "gnome-clocks",
+            "grep"
+          ],
+          "choice": null,
+          "status": "defer",
+          "errors": {
+            "adaptive": [
+              "memory_limit"
+            ],
+            "assignment": [
+              "memory_limit"
+            ],
+            "cascade": [
+              "precision",
+              "score_limit",
+              "memory_limit"
+            ],
+            "consensus": [
+              "coverage_limit",
+              "score_limit",
+              "memory_limit"
+            ],
+            "dual_cosine": [
+              "precision",
+              "score_limit",
+              "memory_limit"
+            ],
+            "e5-small": [
+              "precision",
+              "memory_limit"
+            ],
+            "paraphrase-minilm": [
+              "precision",
+              "score_limit",
+              "memory_limit"
+            ]
+          },
+          "cheapest": null,
+          "ratio": null
+        },
+        {
+          "origin": "keditbookmarks",
+          "study": "distractors",
+          "from": [
+            "gettext-runtime",
+            "gnome-connections"
+          ],
+          "choice": null,
+          "status": "defer",
+          "errors": {
+            "adaptive": [
+              "memory_limit"
+            ],
+            "assignment": [
+              "memory_limit"
+            ],
+            "cascade": [
+              "precision",
+              "memory_limit"
+            ],
+            "consensus": [
+              "coverage_limit",
+              "score_limit",
+              "memory_limit"
+            ],
+            "dual_cosine": [
+              "precision",
+              "score_limit",
+              "memory_limit"
+            ],
+            "e5-small": [
+              "precision",
+              "memory_limit"
+            ],
+            "paraphrase-minilm": [
+              "precision",
+              "score_limit",
+              "memory_limit"
+            ]
+          },
+          "cheapest": null,
+          "ratio": null
+        },
+        {
+          "origin": "konsole",
+          "study": "assignment",
+          "from": [
+            "diffutils",
+            "gnome-contacts"
+          ],
+          "choice": null,
+          "status": "defer",
+          "errors": {
+            "assignment": [
+              "memory_limit"
+            ],
+            "cascade": [
+              "memory_limit"
+            ],
+            "consensus": [
+              "coverage_limit",
+              "score_limit",
+              "memory_limit"
+            ],
+            "dual_cosine": [
+              "precision",
+              "memory_limit"
+            ],
+            "e5-small": [
+              "precision",
+              "memory_limit"
+            ],
+            "paraphrase-minilm": [
+              "precision",
+              "score_limit",
+              "memory_limit"
+            ]
+          },
+          "cheapest": null,
+          "ratio": null
+        },
+        {
+          "origin": "ktextwidgets6",
+          "study": "certainty",
+          "from": [
+            "cpio",
+            "gnome-tweaks"
+          ],
+          "choice": null,
+          "status": "defer",
+          "errors": {
+            "adaptive": [
+              "memory_limit"
+            ],
+            "assignment": [
+              "coverage_limit",
+              "memory_limit"
+            ],
+            "cascade": [
+              "precision",
+              "score_limit",
+              "memory_limit"
+            ],
+            "consensus": [
+              "coverage_limit",
+              "score_limit",
+              "memory_limit"
+            ],
+            "dual_cosine": [
+              "precision",
+              "score_limit",
+              "memory_limit"
+            ],
+            "e5-small": [
+              "precision",
+              "score_limit",
+              "memory_limit"
+            ],
+            "guarded": [
+              "memory_limit"
+            ],
+            "margin": [
+              "coverage_limit",
+              "memory_limit"
+            ],
+            "paraphrase-minilm": [
+              "precision",
+              "score_limit",
+              "memory_limit"
+            ]
+          },
+          "cheapest": null,
+          "ratio": null
+        },
+        {
+          "origin": "meld",
+          "study": "cascade",
+          "from": [
+            "findutils",
+            "gnome-logs"
+          ],
+          "choice": null,
+          "status": "defer",
+          "errors": {
+            "cascade": [
+              "precision",
+              "memory_limit"
+            ],
+            "consensus": [
+              "coverage_limit",
+              "score_limit",
+              "memory_limit"
+            ],
+            "dual_cosine": [
+              "precision",
+              "memory_limit"
+            ],
+            "e5-small": [
+              "precision",
+              "memory_limit"
+            ],
+            "paraphrase-minilm": [
+              "precision",
+              "memory_limit"
+            ]
+          },
+          "cheapest": null,
+          "ratio": null
+        },
+        {
+          "origin": "sed",
+          "study": "overlap",
+          "from": [
+            "gnome-bluetooth-3.0",
+            "kconfigwidgets6"
+          ],
+          "choice": null,
+          "status": "defer",
+          "errors": {
+            "adaptive": [
+              "memory_limit"
+            ],
+            "assignment": [
+              "memory_limit"
+            ],
+            "cascade": [
+              "precision",
+              "memory_limit"
+            ],
+            "consensus": [
+              "coverage_limit",
+              "memory_limit"
+            ],
+            "dual_cosine": [
+              "memory_limit"
+            ],
+            "e5-small": [
+              "precision",
+              "memory_limit"
+            ],
+            "guarded": [
+              "precision",
+              "memory_limit"
+            ],
+            "paraphrase-minilm": [
+              "precision",
+              "memory_limit"
+            ]
+          },
+          "cheapest": null,
+          "ratio": null
+        },
+        {
+          "origin": "tar",
+          "study": "link-cost",
+          "from": [
+            "ark",
+            "gnome-calculator"
+          ],
+          "choice": null,
+          "status": "defer",
+          "errors": {
+            "assignment": [
+              "memory_limit"
+            ],
+            "cascade": [
+              "memory_limit"
+            ],
+            "consensus": [
+              "memory_limit"
+            ],
+            "dual_cosine": [
+              "memory_limit"
+            ],
+            "e5-small": [
+              "memory_limit"
+            ],
+            "paraphrase-minilm": [
+              "memory_limit"
+            ]
+          },
+          "cheapest": null,
+          "ratio": null
+        }
+      ]
+    }
+  }
+}

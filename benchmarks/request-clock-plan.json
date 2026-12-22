@@ -1,0 +1,51 @@
+{
+  "adapter": "e7901bba9d0c07cda67d55669c2ef67eb950d9c92a8ca71093162e606fa0d87f",
+  "case_seconds": 240,
+  "cases": {
+    "busy": "busy",
+    "mismatch": "identity_conflict",
+    "recovery": null,
+    "revoked": "invalid_reference",
+    "timeout": "timeout"
+  },
+  "channels": [
+    "analyze",
+    "pt",
+    "en",
+    "cli"
+  ],
+  "helpers": {
+    "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+    "context_migration.py": "1eb64558a732ccbcd448c2e835911bfb0ddd84bd9fbf2e90b524cd063e57e007",
+    "disconnected_trial.py": "18ed05971ff11b4a8f7e2cee97759c37c1d5014a044ba06bf9c381dc67f3299b",
+    "horizon_trial.py": "ee6ecf12a09179ec96192abd9e2ccca4a44a953bb4bbc184da49025f294ea1e4",
+    "isolation_probe.py": "baef16422f7bd164c8f02a5336391f901839c1f31cd77c6bbf5c66bc3d551c55",
+    "observation/sitecustomize.py": "26a6d6947dd04ee680b497ec7c1fb10d3ef3a7e7a5737e3db4ec78085bd0c235",
+    "wheel_inventory.py": "8595fb0f888b196663d1b4e627a05354fbd7be9a54e8d30b737b4022580b4d59"
+  },
+  "policy": {
+    "max_mib": 1024,
+    "max_seconds": 12,
+    "max_steps": 2,
+    "max_threads": 1,
+    "risk": "critical"
+  },
+  "prompts": {
+    "en": "Calculate statistics",
+    "pt": "Calcula as estat\u00edsticas"
+  },
+  "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "records": 100000,
+  "scope": "Synthetic diagnostic. In each installed build use the same CSV and launcher. Compare a mismatched key set, a held shared lock with 1 s request deadline, held lock with 1.3 s queue limit, successful critical recount and revoked grant. MCP analyze, PT and EN ask and CLI analyze. One attempt each. Require unchanged refusals and counts. Report caller and dispatch time separately. No claims about model quality.",
+  "settings": {
+    "MODEL_POOL_CONSUMER": "request-cost",
+    "MODEL_POOL_NATIVE_SLOT": "0",
+    "MODEL_POOL_QUEUE_MS": "1300",
+    "MODEL_POOL_QUEUE_PER_CONSUMER": "0",
+    "MODEL_POOL_WAIT_MS": "0"
+  },
+  "wheels": {
+    "keyset": "c7cec7e0f6568710cc35609f9caba1f05ac1b7669dfbbd377a1c7896fa00b512",
+    "requestclock": "c02c17bec9692a6af4f3078352262a576b5e9e95de56d515861224b1230d71a3"
+  }
+}

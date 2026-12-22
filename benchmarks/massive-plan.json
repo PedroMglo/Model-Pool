@@ -1,0 +1,132 @@
+{
+  "lock": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "dataset": "https://amazon-massive-nlu-dataset.s3.amazonaws.com/amazon-massive-dataset-1.0.tar.gz",
+  "sha256": "7df623fd2d300a4d235d6ee5bd396c9a28258d3a0ccb29abdb054506eba153f8",
+  "license": "CC BY 4.0",
+  "partition": "f8f0a3eebc11d624b180b647bd3e5eaa455fe3ec933fa9e2b57b3a2904c49f23",
+  "test": {
+    "alarm_query": 34,
+    "alarm_set": 41,
+    "lists_createoradd": 39,
+    "lists_remove": 52,
+    "lists_query": 51,
+    "calendar_set": 209,
+    "calendar_query": 126,
+    "audio_volume_up": 13,
+    "audio_volume_mute": 32,
+    "audio_volume_down": 11,
+    "alarm_remove": 21,
+    "audio_volume_other": 6,
+    "calendar_remove": 67
+  },
+  "locale": {
+    "pt": "pt-PT",
+    "en": "en-US"
+  },
+  "options": [
+    [
+      "alarm_set",
+      [
+        "definir um alarme",
+        "set an alarm"
+      ]
+    ],
+    [
+      "alarm_query",
+      [
+        "consultar os alarmes",
+        "check existing alarms"
+      ]
+    ],
+    [
+      "alarm_remove",
+      [
+        "cancelar um alarme",
+        "cancel an alarm"
+      ]
+    ],
+    [
+      "calendar_set",
+      [
+        "agendar um evento",
+        "schedule a calendar event"
+      ]
+    ],
+    [
+      "calendar_query",
+      [
+        "consultar a agenda",
+        "check the calendar"
+      ]
+    ],
+    [
+      "calendar_remove",
+      [
+        "cancelar um evento da agenda",
+        "cancel a calendar event"
+      ]
+    ],
+    [
+      "lists_createoradd",
+      [
+        "criar uma lista ou adicionar um item",
+        "create a list or add an item"
+      ]
+    ],
+    [
+      "lists_query",
+      [
+        "consultar uma lista",
+        "check a list"
+      ]
+    ],
+    [
+      "lists_remove",
+      [
+        "apagar uma lista ou remover um item",
+        "delete a list or remove an item"
+      ]
+    ]
+  ],
+  "prompts": {
+    "pt": [
+      "Classificação de intenção",
+      "Classifica o texto"
+    ],
+    "en": [
+      "Intent classification",
+      "Classify this text"
+    ]
+  },
+  "models": {
+    "nli-minilm": "0a71e92a985b6e1ad1828cf67ce9c459639c1dca",
+    "e5-small": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "paraphrase-minilm": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42"
+  },
+  "engines": {
+    "nli-minilm": "d1b5ccd7c474eba1e8d8c30b3bfb9f7ca19f4bf128dd81f511b440aabe28b803",
+    "e5-small": "0a0c8e5e554ed1b4ae9abda6ac3845928161fb81c0ef0cd24e37666c1d0c7442",
+    "paraphrase-minilm": "ecfa505ae3117af8f2067ffa9c01a2695230d28b8b080b48f7d7ce52d6fc00a9"
+  },
+  "hardware": "9eb1cfbbda615065bf03003a804b4a22738e5358ad142ed6187afd41d85c4972",
+  "helpers": {
+    "massive.py": "8fd323931bd8cf3761978a9dc91c07982ef8a3f503069f1291d10a45c21bfb6f",
+    "massive_score.py": "fe7bc09478cad6a4aea910ceac529d38106331bd9fb93273c0168300e1b04fb5",
+    "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+    "olm_review.py": "98690e3d0dcd8bcf43acbe21e33c7c2f72818ac4308ee40ba89f040860118780",
+    "bitext.py": "5086f4555add6872f75efa2f24ff61c3d6386e2e8e3fdc6e629716dfea6134e0",
+    "retrieval_diagnostic.py": "6a0fb6d17b0e251ddd34afc5804bddab14dbec630474582d7b60989852fc87f7",
+    "paired.py": "ee9014bfa4bc4918b30dd8bed73a5e658c404b1938ca7122a8039216bfe34516"
+  },
+  "policy": {
+    "max_seconds": 60,
+    "max_threads": 1,
+    "max_mib": 3072,
+    "max_steps": 4
+  },
+  "case_seconds": 1200,
+  "batch": 16,
+  "jobs": 2,
+  "audit": "ask in source locale and CLI for both NLI tasks on first row in each block. One stdio server per locale and model. Preview every main call.",
+  "evaluation": "All alarm, calendar, lists and audio test items, same IDs. Audio is out of scope. Never execute commands. Primary precision, coverage and false accepts on audio. NLI uses native decision. Rank 1 of classify, cosine or mean, and all agreements are joint diagnostics. No adaptation. Worker ID bootstrap per language only."
+}

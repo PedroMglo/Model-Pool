@@ -1,0 +1,71 @@
+{
+  "budget": "One shared build up to 3600 s wall with 7 isolated single-thread CPU requests at once, ranking plus all decision rules up to 1200 s wall. Charge entire build and search to every case. Report amortized costs too.",
+  "delivery": "42124f0fdf71febb38c80ff938dc7d50695333ce8ae7f87c04dc64865ff2336c",
+  "engine": "23dcf9604eed87d25f1f8eb650ad88d3810f2dd29a008875da9ddb20cea16c85",
+  "execution": "Full official plus train (15250) and test (5500). No validation or threshold tuning. Preview and analyze all batches of up to 16. Eight edge batches checked via PT and EN diagnostic ask and CLI. Only texts enter the model. Consumer uses train labels after embedding, test labels only after both policies sealed. No retries.",
+  "files": {
+    "README.md": "e28704a3c04f6b05c286ca2a8891bbf32c69c000dedfc5825d6e1713369b7a89",
+    "plus/test-00000-of-00001.parquet": "3e60e45b25bf86543aa5df8ba4fcc674114164e6184f0197690648c2908d0102",
+    "plus/train-00000-of-00001.parquet": "30188119cf9f86fc9db27e1c22442d091cb5cb0913c9496f945fe11e7a02a28f"
+  },
+  "hardware": "1ef47d20f0211de6ea03a85c8100c358aff2a4c8af851ab6080a75660a178166",
+  "helpers": {
+    "banking_read.py": "4e94244d2371e6444679fe591bb1f9640c5833220186e2a2de0b2f68b951f458",
+    "banking_vectors.py": "e98636a12b972082d3f63ec6b376be793a3b5c5978a03109bb57f081128bb7e7",
+    "bitext.py": "5086f4555add6872f75efa2f24ff61c3d6386e2e8e3fdc6e629716dfea6134e0",
+    "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+    "clinc_read.py": "9c43b5f99d0c345ecd1f0c21ec57fc71c22bff44260e42622b798012772eaa2f",
+    "clinc_vectors.py": "42413dfefc8656091658ec2350c2c193d4e76beb5f9c6d4f85306cf32e133bac",
+    "cqa_trial.py": "7128f13f6c99a290befe74b18c71f4dda4a51a8ad7c6fa6e01956ff090fe826e",
+    "disconnected_trial.py": "18ed05971ff11b4a8f7e2cee97759c37c1d5014a044ba06bf9c381dc67f3299b",
+    "entity_validation.py": "5f9d534b102ff66fa8899bcf85ec971ee860a12bd334714c55bd7384a2f5c1da",
+    "horizon_trial.py": "ee6ecf12a09179ec96192abd9e2ccca4a44a953bb4bbc184da49025f294ea1e4",
+    "retrieval_diagnostic.py": "6a0fb6d17b0e251ddd34afc5804bddab14dbec630474582d7b60989852fc87f7",
+    "squad_context.py": "d4abc48ff869805537ed151fafa7b5f400dac7a16ddb95d5ad4cf0b434986170",
+    "title_rank.py": "e4ca1e5d81ededaa780b84edf75f553c3a889c1c928d6173dd5cd2254d8e38f9",
+    "title_vectors.py": "5601c10124cd046a5ed0b5648792e8a1cbefab6ba69c1f2329df2bb4bb55553f"
+  },
+  "ids": {
+    "passage": "6b7c270d23a92566c1e88a8ce86c3450b805d7c8d021a591a4ea98e4957c1151",
+    "query": "edc6a4e3e5b53b2aed694e654a6a455f7b4f5dde88d1dcd3674d57beb95ca603"
+  },
+  "jobs": 7,
+  "models": {
+    "e5-small": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "paraphrase-minilm": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42"
+  },
+  "network": {
+    "external_ipv6_routes": 0,
+    "interfaces": [
+      "lo"
+    ],
+    "ipv4_routes": 0
+  },
+  "numpy": "2.5.5",
+  "outside": 42,
+  "overlap": 2,
+  "partition": "ef9a4591ee702ebd969e92dc54d6923d619a49c8abe2241d9e7ee4a630f2d20b",
+  "policy": {
+    "max_mib": 3500,
+    "max_seconds": 60,
+    "max_steps": 1,
+    "max_threads": 1
+  },
+  "primary": "Compare reserved unanimity against unanimous BM25, E5, MiniLM, triple and BM25+MiniLM, consensus and cascade. Exclude all out-of-scope training examples in main arm as in prior restricted inventory. Measure pooled precision on proposals and total coverage, false proposals on 1000 unsupported requests, errors and omissions on 4500 supported. Score cost 10 per wrong and 1 per withheld supported request. Require >=98% precision, fewer false proposals than cascade, and lower loss against all qualifying individual methods with positive paired lower bounds before recommending replication.",
+  "prior": "52aeccbfab696bf593e91b7e92b76069829b170e280737e2ecd0d16fee7130e3",
+  "prompts": [
+    "Vetoriza os textos",
+    "Embed the texts"
+  ],
+  "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "pyarrow": "26.0.1",
+  "python": "3.12.13 (main, Aug  7 2026, 02:25:39) [Clang 22.1.3 ]",
+  "ranking": "Fix evaluator before ranking. Same word BM25, E5, MiniLM and all pairs and triple via RRF (60, 16 candidates per list). Stable order by hash of split and row position. Reserve two per provider for the eight-place review as in the Android diagnostic. No label sent to any model.",
+  "revision": "155b9c710419136e17307b80d0a13e68cd46b4ec",
+  "secondary": "Repeat after including 250 marked out-of-scope training examples, rejecting outside votes. No added inference. Compare paired changes, sensitivity at costs 1 and 50 and disjoint queries. No promotion. Separately report top-eight availability for supported requests.",
+  "sizes": {
+    "passage": 15250,
+    "query": 5500
+  },
+  "source": "Larson et al. CLINC OOS+, clinc/clinc_oos, English, CC BY 3.0. Private research. No commands executed."
+}

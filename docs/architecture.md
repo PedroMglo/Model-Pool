@@ -20,11 +20,17 @@ flowchart TD
 - MCP is a transport; the service owns capability resolution and execution.
 - The caller may choose a capability, never weights or engine. In v0.1 deterministic multilingual intent patterns are deliberately limited; no LLM decides which model to load. Unknown intents abstain. Composed requests are bounded and sequential; stop on first failure by default. See [composition semantics](operations.md).
 - The catalog is shipped with the package. Model entries are not production-qualified until benchmarked; explicit local installation admits experimental providers for testing. Model revision, source and engine accompany outputs. No silent substitution for an embedding representation.
-- Core and visual embeddings use ONNX CPU. Torch is confined to the NER and document extras. Optional loopback assistance consumes compact operation results. No other project is a runtime dependency.
+- Core and visual embeddings use ONNX CPU. Torch is confined to the NER and document extras. Loopback generation is confined to separate experiments. No other project is a runtime dependency.
 - No arbitrary local file reads, external URLs, remote code or dynamic plugins from consumers. The admin CLI resolves approved catalog sources and downloads exact artifact paths; serving is offline and local stdio. Trusted local operator/model artifacts are the trust boundary.
-- Execution isolation is subprocess lifetime, not a sandbox. Linux advisory lock coordinates pool calls sharing the same home; no hard memory limit or cross-application scheduler. Timeout is per step, not a guaranteed end-to-end deadline. No persistence of requests; use caution with logs of third-party packages.
+- Execution isolation is subprocess lifetime, not a sandbox. Linux advisory lock coordinates pool calls sharing the same home; no hard memory limit or cross-application scheduler. Workers share a request deadline and retain their individual timeouts. Parent-side parsing has separate size limits. No persistence of requests; use caution with logs of third-party packages.
 
-## API
+## Shared request path
+
+See the [engine contract and evaluation](engine.md) for graph construction, request-local evidence, adaptive checks, grants and replay. Both transports use the same dispatcher. The typed envelope and presentation options determine the response format.
+
+`AskRequest` validates the envelope. Only a local CLI call can provide a path. `references.selected` validates and keeps the file descriptor alive during execution. `decisions.decide` masks quoted text, scopes exclusions and constructs the allowed goals. `daily.Run` shares page, video and ranking results within the request. Native operations have bounded input sizes. Expensive engines and external parsers run under the supervised worker with offline flags. See [daily use](daily.md).
+
+## Advanced API
 
 Request: prompt, optional capabilities, language, typed inputs. Result: schema_version, status, operations containing capability, provenance, elapsed_ms and result; otherwise error code/message. Pydantic forbids extra request fields. The generic tool does not invent evidence or translate user inputs. Consumers pass snippets and own their access policies.
 

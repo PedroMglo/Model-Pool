@@ -1,0 +1,50 @@
+{
+  "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "dataset": "698c5ecbbc6be7cc45db15eead906d4f21a7387e0cf111f360f3b71ec63ffc03",
+  "partition": "105aeeca0dc2ea77c49a3ea081eb24fee9073e985325f79d29319e8ce1a28ca0",
+  "engine": "0b31bbe1575e9b2250a5dd30c0b86d9ae75f8a156d282a0c7414e29417b4522a",
+  "isolation": {
+    "interfaces": [
+      "lo"
+    ],
+    "ipv4_routes": 0,
+    "external_ipv6_routes": 0
+  },
+  "models": {
+    "clip-int8": "6b7c523703ae26e39be4b03774966f8571c7f523",
+    "yolos-int8": "4c9a10a995f309a4183e74e0f5e9963418e7462d"
+  },
+  "prompts": {
+    "embed_image": [
+      "Pesquisa visual \"a photograph\"",
+      "Visual search \"a photograph\""
+    ],
+    "detect_objects": [
+      "Identifica os objetos na imagem.",
+      "Identify objects in the image."
+    ]
+  },
+  "policy": {
+    "max_seconds": 55,
+    "max_mib": 2048,
+    "max_steps": 1,
+    "max_threads": 1
+  },
+  "case_seconds": 500,
+  "helpers": {
+    "image_index.py": "ec7fa23d4776cbf5cc49905fda6b1ec9f856db846c1c7359ea7d06bfb5248a97",
+    "image_index_score.py": "11e68d10a9695501220cb6e56497195e5cdaae924b58259a8d098ca1657b9a62",
+    "coco_inventory.py": "62676ddbc608869c45612094593340af6a7357f2beb426ea62426a64141a1cde",
+    "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+    "disconnected_trial.py": "18ed05971ff11b4a8f7e2cee97759c37c1d5014a044ba06bf9c381dc67f3299b",
+    "isolation_probe.py": "baef16422f7bd164c8f02a5336391f901839c1f31cd77c6bbf5c66bc3d551c55",
+    "olm_review.py": "98690e3d0dcd8bcf43acbe21e33c7c2f72818ac4308ee40ba89f040860118780"
+  },
+  "hardware": "9eb1cfbbda615065bf03003a804b4a22738e5358ad142ed6187afd41d85c4972",
+  "population": 256,
+  "eligible": 857,
+  "license": 4,
+  "scope": "Replay of COCO 2017 validation images with license 4. First 256 distinct images by ascending original JPEG SHA256. One query per image against all others. No captions or target classes supplied. New retrieval objective on previously evaluated detection inputs. No training or independent replication.",
+  "method": "Primary mean nDCG@10, linear gain Jaccard of distinct annotated class sets, crowds included. Report queries with zero ideal gain separately and as zero in the full mean. Secondary top-one class overlap and Jaccard, also recompute without person. Compare hash order, CLIP cosine, Jaccard of predicted labels, equal-weight reciprocal rank fusion with constant 60, and CLIP with object Jaccard reranking among the first ten. Positive object overlaps only, no object matches leave CLIP order unchanged. Break ties by image hash, within top ten preserve CLIP order on ties. Charge each call once. Consumer computes ranks and metrics.",
+  "audit": "Single stdio client, fresh grants and revocations, preview every request, alternate specialist order. Every 64th beginning at zero also check exclusion and PT/EN ask and CLI. CLIP comparison uses only image vector and representation identity. No credit for missing outputs. Freeze all descriptors before opening class annotations."
+}

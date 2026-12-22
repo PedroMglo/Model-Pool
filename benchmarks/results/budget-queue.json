@@ -1,0 +1,52 @@
+{
+  "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "stdio": "2025-11-25",
+  "isolation": {
+    "interfaces": [
+      "lo"
+    ],
+    "ipv4_routes": 0,
+    "external_ipv6_routes": 0
+  },
+  "script": "033d8f9cd1a92061f1487e28696a48a9edcf1575726e9218fca063444075b515",
+  "engines": [
+    "c2f381a1617d6dd9b4c535e07ff1340c43d3057645f369a1994904f247cbe656",
+    "1b0ed8077e16b336286f34d2caa9094010bd56e5293ee18ca114651417803d6d"
+  ],
+  "models": {
+    "e5-small": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "paraphrase-minilm": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42"
+  },
+  "rows": {
+    "tree": {
+      "failure": "resource_budget",
+      "worker_attempts": 1,
+      "peer_ticket_seen": true,
+      "peer_equal": true,
+      "recovery_equal": true,
+      "cross_denied": 2,
+      "own_ok": 2
+    },
+    "exit": {
+      "failure": "worker_failure",
+      "worker_attempts": 1,
+      "peer_ticket_seen": true,
+      "peer_equal": true,
+      "recovery_equal": true,
+      "cross_denied": 2,
+      "own_ok": 2
+    },
+    "late": {
+      "failure": "resource_budget",
+      "worker_attempts": 1,
+      "peer_ticket_seen": true,
+      "peer_equal": true,
+      "recovery_equal": true,
+      "cross_denied": 2,
+      "own_ok": 2
+    }
+  },
+  "revoked_denied": 2,
+  "marker_hits": 0,
+  "scope": "Two local persistent stdio servers with one shared execution lock. Fault injection confined to the first process after the peer queues. Marker and serial equality checks only."
+}

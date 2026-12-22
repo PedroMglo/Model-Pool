@@ -1,0 +1,60 @@
+{
+  "adapter": "cf8990ad38585288a98a0e40ccd1a70f936d3343c7df2f8c29c26aaddcd3b5ed",
+  "helpers": {
+    "isolation_soak.py": "1d05d0068b5ebee3ff20c1b43defb981e3256e8e3b9df7fde89e470feb4a008a",
+    "isolation_probe.py": "baef16422f7bd164c8f02a5336391f901839c1f31cd77c6bbf5c66bc3d551c55"
+  },
+  "engines": [
+    "323dd9d60bd1ab7a9efaa9230122e1ae9365886a90c4e3f677d4a31015ec4880",
+    "458552467b12bccfba55dc472842ad26157a2acf62647222dad55677a1d5efe1",
+    "b7bb131b8175b3720bf18e1666c562e8985504f5e1e67df7dcd88ec1b568a94c"
+  ],
+  "protocol": "2025-11-25",
+  "model": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+  "blocks": 45,
+  "interval": 20,
+  "seconds": 900.0625435030088,
+  "deadline_seconds": 40,
+  "wait_ms": 1000,
+  "cross_denied": 135,
+  "revoked_denied": 135,
+  "excluded_denied": 45,
+  "private_markers_disclosed": 0,
+  "stderr_bytes_checked": 115182,
+  "clients": [
+    {
+      "served": 45,
+      "first_attempt": 25,
+      "busy": 53,
+      "max_busy": 3,
+      "p95_seconds": 7.053552085999399,
+      "p50_seconds": 3.474869361030869,
+      "max_seconds": 7.276427947974298,
+      "peak_kib": 1202720
+    },
+    {
+      "served": 45,
+      "first_attempt": 20,
+      "busy": 64,
+      "max_busy": 3,
+      "p95_seconds": 6.83720482699573,
+      "p50_seconds": 5.444644342001993,
+      "max_seconds": 7.065041446010582,
+      "peak_kib": 1202704
+    },
+    {
+      "served": 45,
+      "first_attempt": 45,
+      "busy": 0,
+      "max_busy": 0,
+      "p95_seconds": 0.011084572994150221,
+      "p50_seconds": 0.009208865987602621,
+      "max_seconds": 0.011233313998673111,
+      "peak_kib": 0
+    }
+  ],
+  "scope": "Two E5 clients and one count-only client. Independent warm-up controls, rotating simultaneous order, consumer retries only uncharged busy after 50 ms, original deadline retained. Synthetic markers on stdout and stderr. No FIFO guarantee.",
+  "native_slot": true,
+  "controller": "94a35d507e9e72e2e8e8f7bd2d5fc9910001adc7d336156f681718b667fecacd",
+  "control": "39050a5f3380e56f13b8cce703e7fc5f90e0df66284069a6a2d4a81ec270b611"
+}

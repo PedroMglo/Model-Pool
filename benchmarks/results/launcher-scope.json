@@ -1,0 +1,119 @@
+{
+  "budget": {
+    "exclude_models": [],
+    "max_mib": 3500,
+    "max_seconds": 60,
+    "max_steps": 3,
+    "max_threads": 1
+  },
+  "cases": "460a78868685068e23481e728bdc61c2fe6544bfdcc91fdf6223e614176489e7",
+  "consumers": [
+    {
+      "blocked": "paraphrase-minilm",
+      "engine": "1a618592f105698c4ba30d8f83711a6b72f87b2d6b1ce4a8da8a51c5718fdb5b",
+      "interfaces": [
+        "analyze",
+        "ask-pt",
+        "ask-en",
+        "cli"
+      ],
+      "loads": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "matches_per_call": 3,
+      "ready": "e5-small",
+      "refused_before_inference": [
+        {
+          "charged_steps": [
+            "align",
+            "embed"
+          ],
+          "code": "model_excluded",
+          "loads": 0
+        },
+        {
+          "charged_steps": [
+            "align",
+            "embed"
+          ],
+          "code": "model_excluded",
+          "loads": 0
+        },
+        {
+          "charged_steps": [],
+          "code": "invalid_reference",
+          "loads": 0
+        }
+      ],
+      "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+      "words": 17
+    },
+    {
+      "blocked": "e5-small",
+      "engine": "f4e54ef0f9282818ea63a3a2974da11968d64b81e03bf47bdeec0beef9954eb6",
+      "interfaces": [
+        "analyze",
+        "ask-pt",
+        "ask-en",
+        "cli"
+      ],
+      "loads": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "matches_per_call": 3,
+      "ready": "paraphrase-minilm",
+      "refused_before_inference": [
+        {
+          "charged_steps": [
+            "align",
+            "embed"
+          ],
+          "code": "model_excluded",
+          "loads": 0
+        },
+        {
+          "charged_steps": [
+            "align",
+            "embed"
+          ],
+          "code": "model_excluded",
+          "loads": 0
+        },
+        {
+          "charged_steps": [],
+          "code": "invalid_reference",
+          "loads": 0
+        }
+      ],
+      "revision": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
+      "words": 17
+    }
+  ],
+  "helpers": {
+    "bitext.py": "5086f4555add6872f75efa2f24ff61c3d6386e2e8e3fdc6e629716dfea6134e0",
+    "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+    "delivery.py": "06ab2c9727b7c3846c3221c542baf79835f334df91221da8a9a28727eb98235b",
+    "disconnected_trial.py": "18ed05971ff11b4a8f7e2cee97759c37c1d5014a044ba06bf9c381dc67f3299b",
+    "isolation_probe.py": "baef16422f7bd164c8f02a5336391f901839c1f31cd77c6bbf5c66bc3d551c55",
+    "launcher_scope.py": "76afb6a158fe834ecfb2e17af7080df2f53a0f8c135db3a723f9f6112ef8bf39",
+    "olm_review.py": "98690e3d0dcd8bcf43acbe21e33c7c2f72818ac4308ee40ba89f040860118780",
+    "rebuild_wheel.py": "338e93696abb3a8c7102cb5fa181867532cfeb89cff03eaf7cc44889d8c7ec05",
+    "retrieval_diagnostic.py": "6a0fb6d17b0e251ddd34afc5804bddab14dbec630474582d7b60989852fc87f7"
+  },
+  "network": {
+    "external_ipv6_routes": 0,
+    "interfaces": [
+      "lo"
+    ],
+    "ipv4_routes": 0
+  },
+  "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "scope": "Two local stdio processes, sequential calls, shared store, synthetic PT/EN input. Product regression only.",
+  "wheel": "aaffc2c5094df33c801b4185832666b48d5d7e4bfeaaacd5bfdd602e663eb6ed"
+}

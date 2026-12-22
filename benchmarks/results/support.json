@@ -1,0 +1,879 @@
+{
+  "all": {
+    "methods": {
+      "bm25": {
+        "correct": 23,
+        "cost": {
+          "1": 25,
+          "10": 250,
+          "50": 1250
+        },
+        "coverage": 1.0,
+        "precision": 0.4791666666666667,
+        "withheld": 0,
+        "wrong": 25
+      },
+      "bounded": {
+        "correct": 29,
+        "cost": {
+          "1": 19,
+          "10": 46,
+          "50": 166
+        },
+        "coverage": 0.6666666666666666,
+        "precision": 0.90625,
+        "withheld": 16,
+        "wrong": 3
+      },
+      "preferred": {
+        "correct": 38,
+        "cost": {
+          "1": 10,
+          "10": 100,
+          "50": 500
+        },
+        "coverage": 1.0,
+        "precision": 0.7916666666666666,
+        "withheld": 0,
+        "wrong": 10
+      },
+      "preferred_lexical": {
+        "correct": 21,
+        "cost": {
+          "1": 27,
+          "10": 36,
+          "50": 76
+        },
+        "coverage": 0.4583333333333333,
+        "precision": 0.9545454545454546,
+        "withheld": 26,
+        "wrong": 1
+      },
+      "preferred_supported": {
+        "correct": 37,
+        "cost": {
+          "1": 11,
+          "10": 47,
+          "50": 207
+        },
+        "coverage": 0.8541666666666666,
+        "precision": 0.9024390243902439,
+        "withheld": 7,
+        "wrong": 4
+      },
+      "supported": {
+        "correct": 36,
+        "cost": {
+          "1": 12,
+          "10": 48,
+          "50": 208
+        },
+        "coverage": 0.8333333333333334,
+        "precision": 0.9,
+        "withheld": 8,
+        "wrong": 4
+      },
+      "unanimous": {
+        "correct": 21,
+        "cost": {
+          "1": 27,
+          "10": 36,
+          "50": 76
+        },
+        "coverage": 0.4583333333333333,
+        "precision": 0.9545454545454546,
+        "withheld": 26,
+        "wrong": 1
+      },
+      "unique": {
+        "correct": 38,
+        "cost": {
+          "1": 10,
+          "10": 100,
+          "50": 500
+        },
+        "coverage": 1.0,
+        "precision": 0.7916666666666666,
+        "withheld": 0,
+        "wrong": 10
+      },
+      "withhold": {
+        "correct": 0,
+        "cost": {
+          "1": 48,
+          "10": 48,
+          "50": 48
+        },
+        "coverage": 0.0,
+        "precision": null,
+        "withheld": 48,
+        "wrong": 0
+      }
+    },
+    "n": 48,
+    "saved_loss": {
+      "preferred": {
+        "delta": 1.125,
+        "improved": 7,
+        "interval": [
+          0.2916666666666667,
+          2.0833333333333335
+        ],
+        "n": 48,
+        "unchanged": 32,
+        "units": 48,
+        "worse": 9
+      },
+      "preferred_lexical": {
+        "delta": -0.20833333333333334,
+        "improved": 8,
+        "interval": [
+          -0.8125,
+          0.22916666666666666
+        ],
+        "n": 48,
+        "unchanged": 38,
+        "units": 48,
+        "worse": 2
+      },
+      "preferred_supported": {
+        "delta": 0.020833333333333332,
+        "improved": 1,
+        "interval": [
+          -0.25,
+          0.5
+        ],
+        "n": 48,
+        "unchanged": 39,
+        "units": 48,
+        "worse": 8
+      },
+      "withhold": {
+        "delta": 0.041666666666666664,
+        "improved": 29,
+        "interval": [
+          -0.7291666666666666,
+          0.6458333333333334
+        ],
+        "n": 48,
+        "unchanged": 16,
+        "units": 48,
+        "worse": 3
+      }
+    }
+  },
+  "case_max": 32.274257418999696,
+  "checks": {
+    "fewer_loads": true,
+    "lower_loss": true,
+    "precision": false
+  },
+  "cost_helper": "b37f127d42be7e205c2d9073c0169b9226e374ec4a5e17657f976f377ed54058",
+  "costs": {
+    "adaptive": {
+      "loads": 74,
+      "max": 7.504781825000464,
+      "p50": 3.6533264659997258,
+      "p95": 6.19562977699934,
+      "peak_kib": 1188596,
+      "seconds": 164.36124785799893
+    },
+    "analyze": {
+      "loads": 59,
+      "max": 10.37498563600002,
+      "p50": 2.272011141999883,
+      "p95": 7.414246543000445,
+      "peak_kib": 1188728,
+      "seconds": 149.5413781269981
+    },
+    "cli": {
+      "loads": 59,
+      "max": 11.909183784000561,
+      "p50": 2.5996025329995973,
+      "p95": 6.738617230000273,
+      "peak_kib": 1188664,
+      "seconds": 164.26999369500027
+    },
+    "en": {
+      "loads": 59,
+      "max": 6.333084056000189,
+      "p50": 2.286150072000055,
+      "p95": 5.990768343999662,
+      "peak_kib": 1188660,
+      "seconds": 144.20512227899962
+    },
+    "pt": {
+      "loads": 59,
+      "max": 11.775465982999776,
+      "p50": 2.27944440400006,
+      "p95": 8.615361754000332,
+      "peak_kib": 1188640,
+      "seconds": 156.69845403099862
+    }
+  },
+  "plan": "87bb28608f2e042bee13e8a5b663f194b4c237b5018fdac01498ba420c649a20",
+  "promotion": false,
+  "reasons": {
+    "bm25": 22,
+    "outside_limit": 15,
+    "paraphrase-minilm": 10,
+    "unconfirmed": 1
+  },
+  "receipts": "b08970b2cc24cf4a74121c831a81940f2aba6efe71c88f2daf07eaf309ed23ac",
+  "scorer": "6ec48fc6ec49bdcd65a494e3610c00373e864b495fa36647f6573b1639f06535",
+  "subsets": {
+    "absent": {
+      "methods": {
+        "bm25": {
+          "correct": 0,
+          "cost": {
+            "1": 5,
+            "10": 50,
+            "50": 250
+          },
+          "coverage": 1.0,
+          "precision": 0.0,
+          "withheld": 0,
+          "wrong": 5
+        },
+        "bounded": {
+          "correct": 0,
+          "cost": {
+            "1": 5,
+            "10": 23,
+            "50": 103
+          },
+          "coverage": 0.4,
+          "precision": 0.0,
+          "withheld": 3,
+          "wrong": 2
+        },
+        "preferred": {
+          "correct": 0,
+          "cost": {
+            "1": 5,
+            "10": 50,
+            "50": 250
+          },
+          "coverage": 1.0,
+          "precision": 0.0,
+          "withheld": 0,
+          "wrong": 5
+        },
+        "preferred_lexical": {
+          "correct": 0,
+          "cost": {
+            "1": 5,
+            "10": 14,
+            "50": 54
+          },
+          "coverage": 0.2,
+          "precision": 0.0,
+          "withheld": 4,
+          "wrong": 1
+        },
+        "preferred_supported": {
+          "correct": 0,
+          "cost": {
+            "1": 5,
+            "10": 23,
+            "50": 103
+          },
+          "coverage": 0.4,
+          "precision": 0.0,
+          "withheld": 3,
+          "wrong": 2
+        },
+        "supported": {
+          "correct": 0,
+          "cost": {
+            "1": 5,
+            "10": 23,
+            "50": 103
+          },
+          "coverage": 0.4,
+          "precision": 0.0,
+          "withheld": 3,
+          "wrong": 2
+        },
+        "unanimous": {
+          "correct": 0,
+          "cost": {
+            "1": 5,
+            "10": 14,
+            "50": 54
+          },
+          "coverage": 0.2,
+          "precision": 0.0,
+          "withheld": 4,
+          "wrong": 1
+        },
+        "unique": {
+          "correct": 0,
+          "cost": {
+            "1": 5,
+            "10": 50,
+            "50": 250
+          },
+          "coverage": 1.0,
+          "precision": 0.0,
+          "withheld": 0,
+          "wrong": 5
+        },
+        "withhold": {
+          "correct": 0,
+          "cost": {
+            "1": 5,
+            "10": 5,
+            "50": 5
+          },
+          "coverage": 0.0,
+          "precision": null,
+          "withheld": 5,
+          "wrong": 0
+        }
+      },
+      "n": 5,
+      "saved_loss": {
+        "preferred": {
+          "delta": 5.4,
+          "improved": 3,
+          "interval": [
+            1.8,
+            9.0
+          ],
+          "n": 5,
+          "unchanged": 2,
+          "units": 5,
+          "worse": 0
+        },
+        "preferred_lexical": {
+          "delta": -1.8,
+          "improved": 0,
+          "interval": [
+            -5.4,
+            0.0
+          ],
+          "n": 5,
+          "unchanged": 4,
+          "units": 5,
+          "worse": 1
+        },
+        "preferred_supported": {
+          "delta": 0.0,
+          "improved": 0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "n": 5,
+          "unchanged": 5,
+          "units": 5,
+          "worse": 0
+        },
+        "withhold": {
+          "delta": -3.6,
+          "improved": 0,
+          "interval": [
+            -7.2,
+            0.0
+          ],
+          "n": 5,
+          "unchanged": 3,
+          "units": 5,
+          "worse": 2
+        }
+      }
+    },
+    "present": {
+      "methods": {
+        "bm25": {
+          "correct": 23,
+          "cost": {
+            "1": 20,
+            "10": 200,
+            "50": 1000
+          },
+          "coverage": 1.0,
+          "precision": 0.5348837209302325,
+          "withheld": 0,
+          "wrong": 20
+        },
+        "bounded": {
+          "correct": 29,
+          "cost": {
+            "1": 14,
+            "10": 23,
+            "50": 63
+          },
+          "coverage": 0.6976744186046512,
+          "precision": 0.9666666666666667,
+          "withheld": 13,
+          "wrong": 1
+        },
+        "preferred": {
+          "correct": 38,
+          "cost": {
+            "1": 5,
+            "10": 50,
+            "50": 250
+          },
+          "coverage": 1.0,
+          "precision": 0.8837209302325582,
+          "withheld": 0,
+          "wrong": 5
+        },
+        "preferred_lexical": {
+          "correct": 21,
+          "cost": {
+            "1": 22,
+            "10": 22,
+            "50": 22
+          },
+          "coverage": 0.4883720930232558,
+          "precision": 1.0,
+          "withheld": 22,
+          "wrong": 0
+        },
+        "preferred_supported": {
+          "correct": 37,
+          "cost": {
+            "1": 6,
+            "10": 24,
+            "50": 104
+          },
+          "coverage": 0.9069767441860465,
+          "precision": 0.9487179487179487,
+          "withheld": 4,
+          "wrong": 2
+        },
+        "supported": {
+          "correct": 36,
+          "cost": {
+            "1": 7,
+            "10": 25,
+            "50": 105
+          },
+          "coverage": 0.8837209302325582,
+          "precision": 0.9473684210526315,
+          "withheld": 5,
+          "wrong": 2
+        },
+        "unanimous": {
+          "correct": 21,
+          "cost": {
+            "1": 22,
+            "10": 22,
+            "50": 22
+          },
+          "coverage": 0.4883720930232558,
+          "precision": 1.0,
+          "withheld": 22,
+          "wrong": 0
+        },
+        "unique": {
+          "correct": 38,
+          "cost": {
+            "1": 5,
+            "10": 50,
+            "50": 250
+          },
+          "coverage": 1.0,
+          "precision": 0.8837209302325582,
+          "withheld": 0,
+          "wrong": 5
+        },
+        "withhold": {
+          "correct": 0,
+          "cost": {
+            "1": 43,
+            "10": 43,
+            "50": 43
+          },
+          "coverage": 0.0,
+          "precision": null,
+          "withheld": 43,
+          "wrong": 0
+        }
+      },
+      "n": 43,
+      "saved_loss": {
+        "preferred": {
+          "delta": 0.627906976744186,
+          "improved": 4,
+          "interval": [
+            -0.06976744186046512,
+            1.5813953488372092
+          ],
+          "n": 43,
+          "unchanged": 30,
+          "units": 43,
+          "worse": 9
+        },
+        "preferred_lexical": {
+          "delta": -0.023255813953488372,
+          "improved": 8,
+          "interval": [
+            -0.5348837209302325,
+            0.27906976744186046
+          ],
+          "n": 43,
+          "unchanged": 34,
+          "units": 43,
+          "worse": 1
+        },
+        "preferred_supported": {
+          "delta": 0.023255813953488372,
+          "improved": 1,
+          "interval": [
+            -0.27906976744186046,
+            0.5348837209302325
+          ],
+          "n": 43,
+          "unchanged": 34,
+          "units": 43,
+          "worse": 8
+        },
+        "withhold": {
+          "delta": 0.46511627906976744,
+          "improved": 29,
+          "interval": [
+            -0.09302325581395349,
+            0.7906976744186046
+          ],
+          "n": 43,
+          "unchanged": 13,
+          "units": 43,
+          "worse": 1
+        }
+      }
+    },
+    "reviewed": {
+      "methods": {
+        "bm25": {
+          "correct": 0,
+          "cost": {
+            "1": 11,
+            "10": 110,
+            "50": 550
+          },
+          "coverage": 1.0,
+          "precision": 0.0,
+          "withheld": 0,
+          "wrong": 11
+        },
+        "bounded": {
+          "correct": 8,
+          "cost": {
+            "1": 3,
+            "10": 21,
+            "50": 101
+          },
+          "coverage": 0.9090909090909091,
+          "precision": 0.8,
+          "withheld": 1,
+          "wrong": 2
+        },
+        "preferred": {
+          "correct": 8,
+          "cost": {
+            "1": 3,
+            "10": 30,
+            "50": 150
+          },
+          "coverage": 1.0,
+          "precision": 0.7272727272727273,
+          "withheld": 0,
+          "wrong": 3
+        },
+        "preferred_lexical": {
+          "correct": 0,
+          "cost": {
+            "1": 11,
+            "10": 11,
+            "50": 11
+          },
+          "coverage": 0.0,
+          "precision": null,
+          "withheld": 11,
+          "wrong": 0
+        },
+        "preferred_supported": {
+          "correct": 8,
+          "cost": {
+            "1": 3,
+            "10": 21,
+            "50": 101
+          },
+          "coverage": 0.9090909090909091,
+          "precision": 0.8,
+          "withheld": 1,
+          "wrong": 2
+        },
+        "supported": {
+          "correct": 8,
+          "cost": {
+            "1": 3,
+            "10": 21,
+            "50": 101
+          },
+          "coverage": 0.9090909090909091,
+          "precision": 0.8,
+          "withheld": 1,
+          "wrong": 2
+        },
+        "unanimous": {
+          "correct": 0,
+          "cost": {
+            "1": 11,
+            "10": 11,
+            "50": 11
+          },
+          "coverage": 0.0,
+          "precision": null,
+          "withheld": 11,
+          "wrong": 0
+        },
+        "unique": {
+          "correct": 8,
+          "cost": {
+            "1": 3,
+            "10": 30,
+            "50": 150
+          },
+          "coverage": 1.0,
+          "precision": 0.7272727272727273,
+          "withheld": 0,
+          "wrong": 3
+        },
+        "withhold": {
+          "correct": 0,
+          "cost": {
+            "1": 11,
+            "10": 11,
+            "50": 11
+          },
+          "coverage": 0.0,
+          "precision": null,
+          "withheld": 11,
+          "wrong": 0
+        }
+      },
+      "n": 11,
+      "saved_loss": {
+        "preferred": {
+          "delta": 0.8181818181818182,
+          "improved": 1,
+          "interval": [
+            0.0,
+            2.4545454545454546
+          ],
+          "n": 11,
+          "unchanged": 10,
+          "units": 11,
+          "worse": 0
+        },
+        "preferred_lexical": {
+          "delta": -0.9090909090909091,
+          "improved": 8,
+          "interval": [
+            -3.5454545454545454,
+            1.0
+          ],
+          "n": 11,
+          "unchanged": 1,
+          "units": 11,
+          "worse": 2
+        },
+        "preferred_supported": {
+          "delta": 0.0,
+          "improved": 0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "n": 11,
+          "unchanged": 11,
+          "units": 11,
+          "worse": 0
+        },
+        "withhold": {
+          "delta": -0.9090909090909091,
+          "improved": 8,
+          "interval": [
+            -3.5454545454545454,
+            1.0
+          ],
+          "n": 11,
+          "unchanged": 1,
+          "units": 11,
+          "worse": 2
+        }
+      }
+    },
+    "saved": {
+      "methods": {
+        "bm25": {
+          "correct": 2,
+          "cost": {
+            "1": 13,
+            "10": 130,
+            "50": 650
+          },
+          "coverage": 1.0,
+          "precision": 0.13333333333333333,
+          "withheld": 0,
+          "wrong": 13
+        },
+        "bounded": {
+          "correct": 0,
+          "cost": {
+            "1": 15,
+            "10": 15,
+            "50": 15
+          },
+          "coverage": 0.0,
+          "precision": null,
+          "withheld": 15,
+          "wrong": 0
+        },
+        "preferred": {
+          "correct": 9,
+          "cost": {
+            "1": 6,
+            "10": 60,
+            "50": 300
+          },
+          "coverage": 1.0,
+          "precision": 0.6,
+          "withheld": 0,
+          "wrong": 6
+        },
+        "preferred_lexical": {
+          "correct": 0,
+          "cost": {
+            "1": 15,
+            "10": 15,
+            "50": 15
+          },
+          "coverage": 0.0,
+          "precision": null,
+          "withheld": 15,
+          "wrong": 0
+        },
+        "preferred_supported": {
+          "correct": 8,
+          "cost": {
+            "1": 7,
+            "10": 16,
+            "50": 56
+          },
+          "coverage": 0.6,
+          "precision": 0.8888888888888888,
+          "withheld": 6,
+          "wrong": 1
+        },
+        "supported": {
+          "correct": 7,
+          "cost": {
+            "1": 8,
+            "10": 17,
+            "50": 57
+          },
+          "coverage": 0.5333333333333333,
+          "precision": 0.875,
+          "withheld": 7,
+          "wrong": 1
+        },
+        "unanimous": {
+          "correct": 0,
+          "cost": {
+            "1": 15,
+            "10": 15,
+            "50": 15
+          },
+          "coverage": 0.0,
+          "precision": null,
+          "withheld": 15,
+          "wrong": 0
+        },
+        "unique": {
+          "correct": 9,
+          "cost": {
+            "1": 6,
+            "10": 60,
+            "50": 300
+          },
+          "coverage": 1.0,
+          "precision": 0.6,
+          "withheld": 0,
+          "wrong": 6
+        },
+        "withhold": {
+          "correct": 0,
+          "cost": {
+            "1": 15,
+            "10": 15,
+            "50": 15
+          },
+          "coverage": 0.0,
+          "precision": null,
+          "withheld": 15,
+          "wrong": 0
+        }
+      },
+      "n": 15,
+      "saved_loss": {
+        "preferred": {
+          "delta": 3.0,
+          "improved": 6,
+          "interval": [
+            0.3333333333333333,
+            5.666666666666667
+          ],
+          "n": 15,
+          "unchanged": 0,
+          "units": 15,
+          "worse": 9
+        },
+        "preferred_lexical": {
+          "delta": 0.0,
+          "improved": 0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "n": 15,
+          "unchanged": 15,
+          "units": 15,
+          "worse": 0
+        },
+        "preferred_supported": {
+          "delta": 0.06666666666666667,
+          "improved": 1,
+          "interval": [
+            -0.7333333333333333,
+            1.4666666666666666
+          ],
+          "n": 15,
+          "unchanged": 6,
+          "units": 15,
+          "worse": 8
+        },
+        "withhold": {
+          "delta": 0.0,
+          "improved": 0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "n": 15,
+          "unchanged": 15,
+          "units": 15,
+          "worse": 0
+        }
+      }
+    }
+  },
+  "wall": 269.9173883780004
+}

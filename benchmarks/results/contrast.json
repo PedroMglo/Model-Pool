@@ -1,0 +1,351 @@
+{
+  "engine": "49f7dd47a1e1da561d911ccf87bf2ed314e4d130bcd799d68fe6c880080fb644",
+  "evaluator": "a29576be0f90be41cb55f2e02cbae1cc1cfd5e5bf1d7e5d0af807e60c39a5968",
+  "cases": [
+    {
+      "id": 0,
+      "language": "pt",
+      "case": "support",
+      "expected": "entailment",
+      "observed": "entailment",
+      "correct": true,
+      "execution": {
+        "engine": "onnx-cpu",
+        "models_loaded": 2,
+        "generative_calls": 0,
+        "steps_used": 2,
+        "elapsed_ms": 4061,
+        "peak_tree_rss_kib": 1201216,
+        "steps": [
+          "rerank",
+          "verify_claim"
+        ]
+      },
+      "reviews": [
+        {
+          "passage_index": 0,
+          "relation": "entailment",
+          "margin": 0.9747323337942362
+        }
+      ]
+    },
+    {
+      "id": 0,
+      "language": "pt",
+      "case": "conflict",
+      "expected": "conflict",
+      "observed": "conflict",
+      "correct": true,
+      "execution": {
+        "engine": "onnx-cpu",
+        "models_loaded": 3,
+        "generative_calls": 0,
+        "steps_used": 3,
+        "elapsed_ms": 7688,
+        "peak_tree_rss_kib": 1201756,
+        "steps": [
+          "embed",
+          "rerank",
+          "verify_claim"
+        ]
+      },
+      "reviews": [
+        {
+          "passage_index": 0,
+          "relation": "entailment",
+          "margin": 0.9747323337942362,
+          "page": null,
+          "line": 1,
+          "column": 1
+        },
+        {
+          "passage_index": 1,
+          "relation": "contradiction",
+          "margin": 0.8727341182529926,
+          "page": null,
+          "line": 2,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "id": 0,
+      "language": "pt",
+      "case": "unrelated",
+      "expected": "insufficient_evidence",
+      "observed": "insufficient_evidence",
+      "correct": true,
+      "execution": {
+        "engine": "onnx-cpu",
+        "models_loaded": 1,
+        "generative_calls": 0,
+        "steps_used": 1,
+        "elapsed_ms": 2823,
+        "peak_tree_rss_kib": 1201596,
+        "steps": [
+          "rerank"
+        ]
+      },
+      "reviews": []
+    },
+    {
+      "id": 1,
+      "language": "en",
+      "case": "support",
+      "expected": "entailment",
+      "observed": "entailment",
+      "correct": true,
+      "execution": {
+        "engine": "onnx-cpu",
+        "models_loaded": 2,
+        "generative_calls": 0,
+        "steps_used": 2,
+        "elapsed_ms": 4804,
+        "peak_tree_rss_kib": 1202244,
+        "steps": [
+          "rerank",
+          "verify_claim"
+        ]
+      },
+      "reviews": [
+        {
+          "passage_index": 0,
+          "relation": "entailment",
+          "margin": 0.7012216299772263
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "language": "en",
+      "case": "conflict",
+      "expected": "conflict",
+      "observed": "conflict",
+      "correct": true,
+      "execution": {
+        "engine": "onnx-cpu",
+        "models_loaded": 3,
+        "generative_calls": 0,
+        "steps_used": 3,
+        "elapsed_ms": 7135,
+        "peak_tree_rss_kib": 1202116,
+        "steps": [
+          "embed",
+          "rerank",
+          "verify_claim"
+        ]
+      },
+      "reviews": [
+        {
+          "passage_index": 0,
+          "relation": "entailment",
+          "margin": 0.7012216299772263,
+          "page": null,
+          "line": 1,
+          "column": 1
+        },
+        {
+          "passage_index": 1,
+          "relation": "contradiction",
+          "margin": 0.030299365520477295,
+          "page": null,
+          "line": 2,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "language": "en",
+      "case": "unrelated",
+      "expected": "insufficient_evidence",
+      "observed": "insufficient_evidence",
+      "correct": true,
+      "execution": {
+        "engine": "onnx-cpu",
+        "models_loaded": 1,
+        "generative_calls": 0,
+        "steps_used": 1,
+        "elapsed_ms": 2230,
+        "peak_tree_rss_kib": 1200832,
+        "steps": [
+          "rerank"
+        ]
+      },
+      "reviews": []
+    },
+    {
+      "id": 2,
+      "language": "pt",
+      "case": "support",
+      "expected": "entailment",
+      "observed": "entailment",
+      "correct": true,
+      "execution": {
+        "engine": "onnx-cpu",
+        "models_loaded": 2,
+        "generative_calls": 0,
+        "steps_used": 2,
+        "elapsed_ms": 5675,
+        "peak_tree_rss_kib": 1202228,
+        "steps": [
+          "rerank",
+          "verify_claim"
+        ]
+      },
+      "reviews": [
+        {
+          "passage_index": 0,
+          "relation": "entailment",
+          "margin": 0.9805322764441371
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "language": "pt",
+      "case": "conflict",
+      "expected": "conflict",
+      "observed": "conflict",
+      "correct": true,
+      "execution": {
+        "engine": "onnx-cpu",
+        "models_loaded": 3,
+        "generative_calls": 0,
+        "steps_used": 3,
+        "elapsed_ms": 8221,
+        "peak_tree_rss_kib": 1202080,
+        "steps": [
+          "embed",
+          "rerank",
+          "verify_claim"
+        ]
+      },
+      "reviews": [
+        {
+          "passage_index": 0,
+          "relation": "entailment",
+          "margin": 0.9805322764441371,
+          "page": null,
+          "line": 1,
+          "column": 1
+        },
+        {
+          "passage_index": 1,
+          "relation": "contradiction",
+          "margin": 0.9785255482420325,
+          "page": null,
+          "line": 2,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "language": "pt",
+      "case": "unrelated",
+      "expected": "insufficient_evidence",
+      "observed": "insufficient_evidence",
+      "correct": true,
+      "execution": {
+        "engine": "onnx-cpu",
+        "models_loaded": 1,
+        "generative_calls": 0,
+        "steps_used": 1,
+        "elapsed_ms": 2464,
+        "peak_tree_rss_kib": 1201984,
+        "steps": [
+          "rerank"
+        ]
+      },
+      "reviews": []
+    },
+    {
+      "id": 3,
+      "language": "en",
+      "case": "support",
+      "expected": "entailment",
+      "observed": "entailment",
+      "correct": true,
+      "execution": {
+        "engine": "onnx-cpu",
+        "models_loaded": 2,
+        "generative_calls": 0,
+        "steps_used": 2,
+        "elapsed_ms": 5473,
+        "peak_tree_rss_kib": 1202304,
+        "steps": [
+          "rerank",
+          "verify_claim"
+        ]
+      },
+      "reviews": [
+        {
+          "passage_index": 0,
+          "relation": "entailment",
+          "margin": 0.9845295734703541
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "language": "en",
+      "case": "conflict",
+      "expected": "conflict",
+      "observed": "conflict",
+      "correct": true,
+      "execution": {
+        "engine": "onnx-cpu",
+        "models_loaded": 3,
+        "generative_calls": 0,
+        "steps_used": 3,
+        "elapsed_ms": 7535,
+        "peak_tree_rss_kib": 1202136,
+        "steps": [
+          "embed",
+          "rerank",
+          "verify_claim"
+        ]
+      },
+      "reviews": [
+        {
+          "passage_index": 0,
+          "relation": "entailment",
+          "margin": 0.9845295734703541,
+          "page": null,
+          "line": 1,
+          "column": 1
+        },
+        {
+          "passage_index": 1,
+          "relation": "contradiction",
+          "margin": 0.9358093068003654,
+          "page": null,
+          "line": 2,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "language": "en",
+      "case": "unrelated",
+      "expected": "insufficient_evidence",
+      "observed": "insufficient_evidence",
+      "correct": true,
+      "execution": {
+        "engine": "onnx-cpu",
+        "models_loaded": 1,
+        "generative_calls": 0,
+        "steps_used": 1,
+        "elapsed_ms": 2702,
+        "peak_tree_rss_kib": 1202732,
+        "steps": [
+          "rerank"
+        ]
+      },
+      "reviews": []
+    }
+  ],
+  "protocol": "2025-11-25"
+}

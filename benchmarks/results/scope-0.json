@@ -1,0 +1,130 @@
+{
+  "adapter": "2dca7f2e38a57b22e7e63d3219fdadd034364e996b2dc7d7c6ad5ec4852fca21",
+  "helpers": {
+    "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+    "isolation_inference.py": "cf8990ad38585288a98a0e40ccd1a70f936d3343c7df2f8c29c26aaddcd3b5ed",
+    "isolation_probe.py": "baef16422f7bd164c8f02a5336391f901839c1f31cd77c6bbf5c66bc3d551c55",
+    "isolation_soak.py": "1d05d0068b5ebee3ff20c1b43defb981e3256e8e3b9df7fde89e470feb4a008a"
+  },
+  "lock": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "engines": [
+    "a10866d8c3c62c819dea408e72becae1ced40e9a10b49ac26ee8fb917c45f701",
+    "a10866d8c3c62c819dea408e72becae1ced40e9a10b49ac26ee8fb917c45f701",
+    "070d261de8a28bd8c726e7a60eac167cd8ccf4c20d81d896c956068deff8f690"
+  ],
+  "protocol": "2025-11-25",
+  "admission": [
+    {
+      "budget_seconds": 420,
+      "budget_mib": 6000,
+      "threads": 2,
+      "vram_mib": 0,
+      "wait_ms": 0,
+      "queue_ms": 15000,
+      "queue_per_consumer": false,
+      "native_slot": false,
+      "max_steps": 64,
+      "minimum_risk": "standard",
+      "exclude": [
+        "stats"
+      ]
+    },
+    {
+      "budget_seconds": 420,
+      "budget_mib": 6000,
+      "threads": 2,
+      "vram_mib": 0,
+      "wait_ms": 0,
+      "queue_ms": 15000,
+      "queue_per_consumer": false,
+      "native_slot": false,
+      "max_steps": 64,
+      "minimum_risk": "standard",
+      "exclude": [
+        "stats"
+      ]
+    },
+    {
+      "budget_seconds": 420,
+      "budget_mib": 6000,
+      "threads": 2,
+      "vram_mib": 0,
+      "wait_ms": 0,
+      "queue_ms": 15000,
+      "queue_per_consumer": false,
+      "native_slot": false,
+      "max_steps": 64,
+      "minimum_risk": "standard",
+      "exclude": [
+        "count"
+      ]
+    }
+  ],
+  "model": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+  "duration": 300,
+  "elapsed": 306.11882747901836,
+  "deadline": 20,
+  "clients": [
+    {
+      "attempts": 49,
+      "served": 48,
+      "busy": 0,
+      "drained": 1,
+      "p50": 6.25237042849767,
+      "p95": 6.819370971992612,
+      "longest_gap": 6.87691176100634,
+      "longest_request": 6.876537094009109
+    },
+    {
+      "attempts": 49,
+      "served": 48,
+      "busy": 0,
+      "drained": 1,
+      "p50": 6.171696662000613,
+      "p95": 6.696940278052352,
+      "longest_gap": 7.173150604008697,
+      "longest_request": 7.172836943005677
+    },
+    {
+      "attempts": 48,
+      "served": 47,
+      "busy": 0,
+      "drained": 1,
+      "p50": 6.2314805839559995,
+      "p95": 6.765942998987157,
+      "longest_gap": 7.236010110995267,
+      "longest_request": 7.235628861992154
+    }
+  ],
+  "jain": 0.9999022052711359,
+  "concurrency": [
+    2,
+    1
+  ],
+  "consumers": [
+    {
+      "attempts": 98,
+      "served": 96,
+      "busy": 0,
+      "drained": 2,
+      "p50": 6.217627332487609,
+      "p95": 6.789000436023343,
+      "longest_gap": 4.798538108007051,
+      "longest_request": 7.172836943005677
+    },
+    {
+      "attempts": 48,
+      "served": 47,
+      "busy": 0,
+      "drained": 1,
+      "p50": 6.2314805839559995,
+      "p95": 6.765942998987157,
+      "longest_gap": 7.236010110995267,
+      "longest_request": 7.235628861992154
+    }
+  ],
+  "consumer_jain": 0.8949234135667397,
+  "stderr_bytes": 25596,
+  "markers_disclosed": 0,
+  "scope": "Three trusted stdio processes, one E5 slot, one pending request each, no think time. Distinct signed-off warmup vectors. Only completions within 300 seconds count toward throughput. Include boundary gaps. Drained requests count separately. Synthetic probes, no universal scheduling guarantee."
+}

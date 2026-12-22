@@ -1,0 +1,65 @@
+{
+  "case_seconds": 1200,
+  "engine": "dcb35ab901258f4f60f6a5b0975fd9a3fef5d33c83a2c75cf2e8e488385a7cf5",
+  "execution": "Two independent offline stdio servers. Discovery, preview and one adaptive analyze per query. Apply the unchanged peer consumer in memory, including E5 and BM25 and abstention controls. No retries.",
+  "files": {
+    "LICENSE": "2e02309b4753f92f8c82002bfdff80f742bd6f0ad9a64e03c80261e81c4ec7e8",
+    "README.md": "a9bac737fa6bfd177f67546937b66a194b6984cefe83081c119565869667bb9f",
+    "articles.tsv": "634c03f1badbc46f18b477b04f3cde6d8bc058a679457c36bfd65c140e53afe9",
+    "images.tsv": "a10a163c093007b52145d52d90def629a93ecaf33d0e5e9ad89eeb50a5456248",
+    "qrels.txt": "18bcc110b6bff5d7ac55083fcba71c41b8074166c71bee92b813fa9fa1a88588",
+    "queries.tsv": "49dd6c8d4a63cdbd2876bf78211f81d3b602536d772d0045089f2e4d94b7f9e9"
+  },
+  "hardware": "248cd6cb9410d3e66cdc642e837c7c6aee5009e0dfe7f05a6da70b30e93b1391",
+  "helpers": {
+    "benchmarks/bitext.py": "5086f4555add6872f75efa2f24ff61c3d6386e2e8e3fdc6e629716dfea6134e0",
+    "benchmarks/check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+    "benchmarks/disconnected_trial.py": "18ed05971ff11b4a8f7e2cee97759c37c1d5014a044ba06bf9c381dc67f3299b",
+    "benchmarks/horizon_trial.py": "ee6ecf12a09179ec96192abd9e2ccca4a44a953bb4bbc184da49025f294ea1e4",
+    "benchmarks/paired.py": "ee9014bfa4bc4918b30dd8bed73a5e658c404b1938ca7122a8039216bfe34516",
+    "benchmarks/passage_score.py": "53b70c954e89798f2101279c917dd489e28e792f89e5e588c80ac74752c2219c",
+    "benchmarks/passage_trial.py": "9f175199e50b1ddbfdb4b5e360930d76aff1525e354154ab05c89c45f9e36834",
+    "benchmarks/peer_passages.py": "4f681072af3c34b6e357e8dbc0cd0ad0702e8d2d8f718746746ae87a18fe793f",
+    "benchmarks/peer_passages_score.py": "123b9ff83d1c98c3cce2bf2ae4b1eb8f25a9d113b10707afd950c2271a941936",
+    "benchmarks/route_matrix.py": "851044544bdaa7c9981b5eecfc6c58a8ec8327b72311ec01db91ca79349c4433",
+    "benchmarks/title_retrieval.py": "4789767c438202cdd2b815633f40457644737ea25c4f718ac65500fc2ba9d52a",
+    "examples/passage_review.py": "4cc92ebe44dd50947c16aaa282f84d3d402ef7d1390b97c62780c6549f1d2794",
+    "examples/peer_review.py": "7fd5861c5335b96cafd5f518c3674290e23ab147b107dbc2b99d35a260ed708a"
+  },
+  "isolation": {
+    "external_ipv6_routes": 0,
+    "interfaces": [
+      "lo"
+    ],
+    "ipv4_routes": 0
+  },
+  "jobs": 2,
+  "license": "CC BY 4.0, Duarte, Campos, Proen\u00e7a and Branco, DOI 10.5281/zenodo.15566573",
+  "models": {
+    "e5-small": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "paraphrase-minilm": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42"
+  },
+  "n": 80,
+  "observed": {
+    "articles": 4743,
+    "edges": 44290,
+    "images": 42920,
+    "queries": 80,
+    "titles": 4037,
+    "urls": 4603
+  },
+  "partition": "fcde0a13918fc2e4ed14b49d4550c1676785efa2604bdc0b49f5cbcfd62a0c7b",
+  "policy": {
+    "max_mib": 3500,
+    "max_seconds": 120,
+    "max_steps": 3,
+    "max_threads": 1
+  },
+  "primary": "Compare E5 confirmed by BM25 or MiniLM against E5 confirmed by BM25. Success requires at least one linked photo marked relevant. Confirmed negative only when every photo is judged negative. Others unknown. Report precision and loss bounds with all unknowns correct or wrong. Withhold costs one, error ten. Require higher coverage, lower upper cost and lower precision bound at least 98% in each partition.",
+  "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "revision": "29b4cfcf05414992807b712d6c475be5153f6429",
+  "scope": "PT-PT title retrieval for manual review. External lexical shortlist, incomplete image judgments, no image files fetched, no visual inference or claims of official image retrieval quality. No promotion.",
+  "secondary": "Compare candidate pool with confirmed positive vs returned choice. Also show BM25 alone, E5 alone, adaptive, supported, unanimous, and always withhold. Costs one and fifty. Tied first places withhold.",
+  "selection": "Sort all queries by SHA256 of v1/pt-image-ir/{query id}, then id. First 16 dev, last 64 evaluation. No fitting. Use exact stripped titles, union linked images, eight highest BM25 titles over the entire index with title digest ties. Shuffle by query ID and title. Never consult image judgments during selection or prediction.",
+  "source": "https://github.com/LIAAD/pt-image-ir-dataset"
+}

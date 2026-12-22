@@ -1,0 +1,260 @@
+{
+  "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "pins": {
+    "benchmarks/centering_dev.py": "bc22b90ef640768e03787d5f267e28107e8eb9e847f3a88ede1be5e1cec6d2fc",
+    "examples/centered_pairs.py": "fb87d53b2ea24e430548666253fbf322f8e77758b78e59aa8727b97e0cc82e65",
+    "benchmarks/reciprocal_trial.py": "3918b4b258ae723be36a1312b8a3af654b59d71b0d9897db1c0416ee072ba1ce",
+    "benchmarks/reciprocal_vectors.py": "619bcc1bf9c1ac2e2b47ab44149bab89478eb3a68984311376bc6f318c2dcf25",
+    "benchmarks/reciprocal_repeat.py": "e2e3c27f2cdbbea2aed4e4111b010b60bf176509356f89fa273c70f93fbcd754",
+    "benchmarks/results/reciprocal.json": "b42b402727acd846c31753afe9aa805165bcded98089d938bea287ca7bc809f5",
+    "benchmarks/results/reciprocal-repeat.json": "abe84d9d5cf011de88d85bcd57d1492560cedacee77b1f9f514313bbc685924f"
+  },
+  "numpy": "2.5.5",
+  "winners": {
+    "e5-raw-fixed": {
+      "size": 780,
+      "grid": "24ad006095416d16d6e0893996847198e933022995eda2aedd310f6da762c1dd",
+      "best": {
+        "params": {
+          "weights": {
+            "e5-small": 100
+          },
+          "centered": false,
+          "power": 0.5,
+          "floor": 0,
+          "bonus": 0,
+          "threshold": 0.875
+        },
+        "failures": 0,
+        "loss": 2685,
+        "errors": 0,
+        "accepted": 195
+      }
+    },
+    "e5-raw-adaptive": {
+      "size": 8700,
+      "grid": "1aba3f7a9c741b5ad47d3815329b66ae5ad739716ad6173c106babbdfb1705c4",
+      "best": {
+        "params": {
+          "weights": {
+            "e5-small": 100
+          },
+          "centered": false,
+          "power": 1,
+          "floor": 0.05,
+          "bonus": 1.5,
+          "threshold": 0.95
+        },
+        "failures": 0,
+        "loss": 1267,
+        "errors": 5,
+        "accepted": 1666
+      }
+    },
+    "mini-raw-fixed": {
+      "size": 780,
+      "grid": "3cd6c8faa4af72c4a43778005028da7d86613cac131b9e5835ce26f2ff8d9f99",
+      "best": {
+        "params": {
+          "weights": {
+            "paraphrase-minilm": 100
+          },
+          "centered": false,
+          "power": 1,
+          "floor": 0,
+          "bonus": 0,
+          "threshold": 0.875
+        },
+        "failures": 0,
+        "loss": 2600,
+        "errors": 0,
+        "accepted": 280
+      }
+    },
+    "mini-raw-adaptive": {
+      "size": 8700,
+      "grid": "8eff411508117b26ef67150cf78b785448c85c9a98d9be9c8b9f1ce1d19bb873",
+      "best": {
+        "params": {
+          "weights": {
+            "paraphrase-minilm": 100
+          },
+          "centered": false,
+          "power": 1,
+          "floor": 0,
+          "bonus": 0,
+          "threshold": 0.875
+        },
+        "failures": 0,
+        "loss": 2600,
+        "errors": 0,
+        "accepted": 280
+      }
+    },
+    "team-raw-fixed": {
+      "size": 2340,
+      "grid": "b121cd892b8c62d3eff68650b9d134db0df87f039a76a648aab177bf75090f03",
+      "best": {
+        "params": {
+          "weights": {
+            "e5-small": 50,
+            "paraphrase-minilm": 50
+          },
+          "centered": false,
+          "power": 0.5,
+          "floor": 0,
+          "bonus": 0,
+          "threshold": 0.875
+        },
+        "failures": 0,
+        "loss": 2458,
+        "errors": 0,
+        "accepted": 422
+      }
+    },
+    "team-raw-adaptive": {
+      "size": 26100,
+      "grid": "06757e873f1b6173e976339d0e90aec0a0d94e4896c855dbcea75d78611185a8",
+      "best": {
+        "params": {
+          "weights": {
+            "e5-small": 75,
+            "paraphrase-minilm": 25
+          },
+          "centered": false,
+          "power": 1,
+          "floor": 0,
+          "bonus": 1,
+          "threshold": 1.175
+        },
+        "failures": 0,
+        "loss": 1667,
+        "errors": 1,
+        "accepted": 1224
+      }
+    },
+    "e5-center-fixed": {
+      "size": 780,
+      "grid": "986d1b10578b8235f7915299fed9f35126d36f7fdfd9399319c15dc7f478f116",
+      "best": {
+        "params": {
+          "weights": {
+            "e5-small": 100
+          },
+          "centered": true,
+          "power": 0.5,
+          "floor": 0,
+          "bonus": 0,
+          "threshold": 0.725
+        },
+        "failures": 0,
+        "loss": 2549,
+        "errors": 0,
+        "accepted": 331
+      }
+    },
+    "e5-center-adaptive": {
+      "size": 8700,
+      "grid": "d8aa384553df06db45e5587ff93a762a12730513fd41f7d5264b8f6253153eb5",
+      "best": {
+        "params": {
+          "weights": {
+            "e5-small": 100
+          },
+          "centered": true,
+          "power": 1,
+          "floor": 0,
+          "bonus": 0.5,
+          "threshold": 0.825
+        },
+        "failures": 0,
+        "loss": 1844,
+        "errors": 0,
+        "accepted": 1036
+      }
+    },
+    "mini-center-fixed": {
+      "size": 780,
+      "grid": "24d3ec6952f34f22c2ba57890d9e480300477db9ceb448b5de12d206b215763a",
+      "best": {
+        "params": {
+          "weights": {
+            "paraphrase-minilm": 100
+          },
+          "centered": true,
+          "power": 0.5,
+          "floor": 0,
+          "bonus": 0,
+          "threshold": 0.9
+        },
+        "failures": 0,
+        "loss": 2543,
+        "errors": 0,
+        "accepted": 337
+      }
+    },
+    "mini-center-adaptive": {
+      "size": 8700,
+      "grid": "c5755d9bdd92dec222313bcc3616d57d6b30d3fe7dec62e40372b7d9b1179d96",
+      "best": {
+        "params": {
+          "weights": {
+            "paraphrase-minilm": 100
+          },
+          "centered": true,
+          "power": 0.5,
+          "floor": 0,
+          "bonus": 0,
+          "threshold": 0.9
+        },
+        "failures": 0,
+        "loss": 2543,
+        "errors": 0,
+        "accepted": 337
+      }
+    },
+    "team-center-fixed": {
+      "size": 2340,
+      "grid": "529f3b84587067ead7fdad4e8665cea4221e77b6986c3866dde108a87af39100",
+      "best": {
+        "params": {
+          "weights": {
+            "e5-small": 50,
+            "paraphrase-minilm": 50
+          },
+          "centered": true,
+          "power": 0.5,
+          "floor": 0,
+          "bonus": 0,
+          "threshold": 0.775
+        },
+        "failures": 0,
+        "loss": 2451,
+        "errors": 0,
+        "accepted": 429
+      }
+    },
+    "team-center-adaptive": {
+      "size": 26100,
+      "grid": "cffd4f6acf3d91fddaf32a8d588762cd6e2c514c1d9d437b2d18f7be417b0431",
+      "best": {
+        "params": {
+          "weights": {
+            "e5-small": 50,
+            "paraphrase-minilm": 50
+          },
+          "centered": true,
+          "power": 0.5,
+          "floor": 0,
+          "bonus": 0.5,
+          "threshold": 1.1
+        },
+        "failures": 0,
+        "loss": 1975,
+        "errors": 0,
+        "accepted": 905
+      }
+    }
+  },
+  "scope": "Post hoc six known applications and four dependent views. Minimize app-view failures at 98% precision with at least one proposal when pairs exist and none on disjoint lists. Then minimize loss at price ten, then errors and grid order. The adaptive search includes zero bonus. No refit on the new applications. No model weight changes."
+}

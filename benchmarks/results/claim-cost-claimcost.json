@@ -1,0 +1,125 @@
+{
+  "plan": "f1f52401c39e67d8f1937f8d7ccdd17c6b0c135803b9c27ac95ff2c628b3bcbb",
+  "script": "22b29caff493059d45939f2d98409146c90572fd08d4796e57491e6e3611e539",
+  "wheel": "453f7bd8ec8488f6e27e76fa5921ac2bf8cb1e9b66181d00ca7a7044e5de64ac",
+  "revisions": {
+    "mmarco-minilm": "1427fd652930e4ba29e8149678df786c240d8825",
+    "nli-minilm": "0a71e92a985b6e1ad1828cf67ce9c459639c1dca"
+  },
+  "isolation": {
+    "interfaces": [
+      "lo"
+    ],
+    "ipv4_routes": 0,
+    "external_ipv6_routes": 0
+  },
+  "rows": [
+    {
+      "language": "en",
+      "mode": "adaptive",
+      "code": "conflict",
+      "expected_steps": [
+        "rerank",
+        "verify_claim",
+        "verify_claim"
+      ],
+      "response": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "ask": {
+        "steps": [
+          "rerank",
+          "verify_claim",
+          "verify_claim"
+        ],
+        "models_loaded": 3,
+        "peak_tree_rss_kib": 1187848
+      },
+      "analyze": {
+        "steps": [
+          "rerank",
+          "verify_claim",
+          "verify_claim"
+        ],
+        "models_loaded": 3,
+        "peak_tree_rss_kib": 1188436
+      }
+    },
+    {
+      "language": "en",
+      "mode": "contrast",
+      "code": "insufficient_evidence",
+      "expected_steps": [
+        "rerank",
+        "verify_claim"
+      ],
+      "response": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "ask": {
+        "steps": [
+          "rerank",
+          "verify_claim"
+        ],
+        "models_loaded": 2,
+        "peak_tree_rss_kib": 1188292
+      },
+      "analyze": {
+        "steps": [
+          "rerank",
+          "verify_claim"
+        ],
+        "models_loaded": 2,
+        "peak_tree_rss_kib": 1188684
+      }
+    },
+    {
+      "language": "pt",
+      "mode": "adaptive",
+      "code": null,
+      "expected_steps": [
+        "rerank",
+        "verify_claim"
+      ],
+      "response": "48ea9a46d387f73085e3f693a581ba887ac65c6bd2af0df3068d4537593019b1",
+      "ask": {
+        "steps": [
+          "rerank",
+          "verify_claim"
+        ],
+        "models_loaded": 2,
+        "peak_tree_rss_kib": 1188012
+      },
+      "analyze": {
+        "steps": [
+          "rerank",
+          "verify_claim"
+        ],
+        "models_loaded": 2,
+        "peak_tree_rss_kib": 1188228
+      }
+    },
+    {
+      "language": "pt",
+      "mode": "contrast",
+      "code": null,
+      "expected_steps": [
+        "rerank",
+        "verify_claim"
+      ],
+      "response": "543376ad7b55400fc3c3275c684b1a23854ea1ae03e5666808d3c6ab3f36903a",
+      "ask": {
+        "steps": [
+          "rerank",
+          "verify_claim"
+        ],
+        "models_loaded": 2,
+        "peak_tree_rss_kib": 1187968
+      },
+      "analyze": {
+        "steps": [
+          "rerank",
+          "verify_claim"
+        ],
+        "models_loaded": 2,
+        "peak_tree_rss_kib": 1188292
+      }
+    }
+  ]
+}

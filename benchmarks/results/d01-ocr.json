@@ -1,0 +1,248 @@
+{
+  "receipt": {
+    "lock": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+    "engine": "a6363899013f62961499d73adc155cef08a92b6811dbf8fb103f3feaa2c8e90b",
+    "pins": {
+      "tesseract-fast": "87416418657359cb625c412a48b6e1d6d41c29bd",
+      "docling-tableformer": "2199320848bb9a8a519d22e4b528185a4f9a6f64",
+      "docling-heron": "8f39ad3c0b4c58e9c2d2c84a38465abf757272d8"
+    },
+    "tesseract": "4ab01762901ae42ce8b18c408022c413c22bf60f672b56ff68a8d559c679bc43",
+    "inventory": "c78b2d23d1abd98cf307e020476d6b50dad211b576f9bc8e1e2fa0317ee3913a",
+    "adapter": "98690e3d0dcd8bcf43acbe21e33c7c2f72818ac4308ee40ba89f040860118780",
+    "transport": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+    "arm": "ocr",
+    "language": "en",
+    "policy": {
+      "max_seconds": 120,
+      "max_threads": 1,
+      "max_mib": 6144,
+      "max_steps": 4
+    },
+    "jobs": 4,
+    "case_seconds": 1200,
+    "arm_seconds": 390,
+    "parity": "first of every 100 in SHA256 order, read_page only, ask PT/EN with inferred language and CLI",
+    "prompts": [
+      "L\u00ea a p\u00e1gina 1",
+      "Read page 1"
+    ],
+    "score": "upstream single test on unmodified output, mandatory baseline per PDF, missing output fails all properties. Native component retains only pdfium_text.",
+    "ocr_input": "page one PNG, PDFium scale min(3,2400/long edge)"
+  },
+  "sealed": "a0d154701dc3368c2aaa2bf3f118b75f5e85aa9209e16f88510d13adeda0ae18",
+  "wall": 1322.0284580740263,
+  "scorer": "2ba9aa93994c382b0abc3effe6e7788fa2ed514b3fc70b18ee0c9f6183840ce2",
+  "versions": {
+    "typing_extensions": "4.16.0",
+    "fuzzysearch": "0.8.1",
+    "soupsieve": "4.1.5",
+    "greenlet": "3.5.6",
+    "beautifulsoup4": "4.15.0",
+    "attrs": "26.1.0",
+    "tqdm": "4.70.2",
+    "RapidFuzz": "4.0.1",
+    "pyee": "13.0.1",
+    "playwright": "1.61.0",
+    "lxml": "6.2.1"
+  },
+  "calls": {
+    "statuses": {
+      "ok": 1392,
+      "error": 11
+    },
+    "errors": {
+      "empty_result": 11
+    },
+    "preview": {
+      "preview": 1403
+    },
+    "methods": {
+      "ocr": 1392
+    },
+    "known_loads": 1392,
+    "unknown_loads": 11,
+    "traced": 1392,
+    "truncated": 0,
+    "peak_kib": 195548,
+    "seconds": {
+      "p50": 3.035765053005889,
+      "p95": 5.957907514006365,
+      "sum": 4663.697402131453,
+      "max_case": 13.598979197035078
+    },
+    "parity": {}
+  },
+  "groups": {
+    "arxiv_math": {
+      "ocr": {
+        "pdfs": 522,
+        "empty": 0,
+        "checks": 3449,
+        "correct": 523,
+        "rate": 0.15163815598724267,
+        "pdf_interval": [
+          0.1453585325180656,
+          0.15886439142253095
+        ],
+        "properties": {
+          "baseline": {
+            "checks": 522,
+            "correct": 522
+          },
+          "math": {
+            "checks": 2927,
+            "correct": 1
+          }
+        }
+      }
+    },
+    "headers_footers": {
+      "ocr": {
+        "pdfs": 266,
+        "empty": 0,
+        "checks": 1019,
+        "correct": 543,
+        "rate": 0.5328753680078508,
+        "pdf_interval": [
+          0.506280193236715,
+          0.5612144955925563
+        ],
+        "properties": {
+          "absent": {
+            "checks": 753,
+            "correct": 277
+          },
+          "baseline": {
+            "checks": 266,
+            "correct": 266
+          }
+        }
+      }
+    },
+    "long_tiny_text": {
+      "ocr": {
+        "pdfs": 62,
+        "empty": 0,
+        "checks": 504,
+        "correct": 334,
+        "rate": 0.6626984126984127,
+        "pdf_interval": [
+          0.5565371024734982,
+          0.7611940298507462
+        ],
+        "properties": {
+          "baseline": {
+            "checks": 62,
+            "correct": 62
+          },
+          "present": {
+            "checks": 442,
+            "correct": 272
+          }
+        }
+      }
+    },
+    "multi_column": {
+      "ocr": {
+        "pdfs": 231,
+        "empty": 0,
+        "checks": 1115,
+        "correct": 705,
+        "rate": 0.6322869955156951,
+        "pdf_interval": [
+          0.5948352626892253,
+          0.6691042047531993
+        ],
+        "properties": {
+          "baseline": {
+            "checks": 231,
+            "correct": 231
+          },
+          "order": {
+            "checks": 884,
+            "correct": 474
+          }
+        }
+      }
+    },
+    "old_scans": {
+      "ocr": {
+        "pdfs": 98,
+        "empty": 11,
+        "checks": 624,
+        "correct": 192,
+        "rate": 0.3076923076923077,
+        "pdf_interval": [
+          0.25949367088607594,
+          0.3587662337662338
+        ],
+        "properties": {
+          "absent": {
+            "checks": 70,
+            "correct": 49
+          },
+          "baseline": {
+            "checks": 98,
+            "correct": 87
+          },
+          "order": {
+            "checks": 177,
+            "correct": 16
+          },
+          "present": {
+            "checks": 279,
+            "correct": 40
+          }
+        }
+      }
+    },
+    "old_scans_math": {
+      "ocr": {
+        "pdfs": 36,
+        "empty": 0,
+        "checks": 494,
+        "correct": 36,
+        "rate": 0.0728744939271255,
+        "pdf_interval": [
+          0.06228373702422145,
+          0.08530805687203792
+        ],
+        "properties": {
+          "baseline": {
+            "checks": 36,
+            "correct": 36
+          },
+          "math": {
+            "checks": 458,
+            "correct": 0
+          }
+        }
+      }
+    },
+    "table_tests": {
+      "ocr": {
+        "pdfs": 188,
+        "empty": 0,
+        "checks": 1208,
+        "correct": 189,
+        "rate": 0.1564569536423841,
+        "pdf_interval": [
+          0.1481191222570533,
+          0.16494845360824742
+        ],
+        "properties": {
+          "baseline": {
+            "checks": 188,
+            "correct": 188
+          },
+          "table": {
+            "checks": 1020,
+            "correct": 1
+          }
+        }
+      }
+    }
+  },
+  "scoring_seconds": 16.309533083986025
+}

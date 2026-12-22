@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "model-pool-mcp"
-version = "0.3.0"
+version = "0.5.1"
 description = "Local-first specialized intelligence capabilities for MCP consumers"
 requires-python = ">=3.11,<3.14"
 dependencies = ["mcp>=1.12,<2", "pydantic>=2.10,<3", "psutil>=6,<8"]
@@ -31,4 +31,4 @@ model-pool-mcp = "model_pool_mcp.server:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-model_pool_mcp = ["catalog.json"]
+model_pool_mcp = ["catalog.json","profiles.json","alignment_profile.json"]

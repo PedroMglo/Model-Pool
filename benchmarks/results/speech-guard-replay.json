@@ -1,0 +1,57 @@
+{
+  "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "source": "2b76bcd612a7c20918fe291664662e2b27a8a67978e50370fd8a1b9b72326c95",
+  "adapter": "79a0c51ec910a7a95e21d730902420c7a997bd333325c4a7cd66334ca5a3852c",
+  "engine": "50dbae3bd713707008e1199cd3e3f9f58fcaf2a7be279664dde35bb3526c8054",
+  "cases": [
+    {
+      "requested": [
+        "transcribe",
+        "literal"
+      ],
+      "guard": false,
+      "status": "ok",
+      "error": null,
+      "returned": true,
+      "evidence": true,
+      "segments": 2,
+      "loop": true,
+      "words": 16,
+      "edits": 230,
+      "substitutions": 9,
+      "insertions": 221
+    },
+    {
+      "requested": [
+        "transcribe",
+        "literal"
+      ],
+      "guard": true,
+      "status": "abstain",
+      "error": "speech_repetition",
+      "returned": false,
+      "evidence": false
+    },
+    {
+      "requested": [
+        "literal"
+      ],
+      "guard": true,
+      "status": "abstain",
+      "error": "speech_repetition",
+      "returned": false,
+      "evidence": false
+    },
+    {
+      "requested": [
+        "transcribe"
+      ],
+      "guard": true,
+      "status": "abstain",
+      "error": "speech_repetition",
+      "returned": false,
+      "evidence": false
+    }
+  ],
+  "scope": "Diagnostic repeated clip with fixed decoding only. No independence, no estimate of false rejection."
+}

@@ -1,0 +1,42 @@
+{
+  "arms": [
+    "closed",
+    "open"
+  ],
+  "build": "3d8d3c65120748b36feab0b7dff33b0d7154f10b3510f9a10aa2777459f2735c",
+  "controls": [
+    "bm25-e5-small.unanimous",
+    "bm25.unanimous",
+    "e5-small.unanimous",
+    "paraphrase-minilm.unanimous"
+  ],
+  "deciders": [
+    "bm25.majority",
+    "bm25.unanimous",
+    "e5-small.majority",
+    "e5-small.unanimous",
+    "paraphrase-minilm.majority",
+    "paraphrase-minilm.unanimous",
+    "bm25-e5-small.majority",
+    "bm25-e5-small.unanimous",
+    "bm25-paraphrase-minilm.majority",
+    "bm25-paraphrase-minilm.unanimous",
+    "e5-small-paraphrase-minilm.majority",
+    "e5-small-paraphrase-minilm.unanimous",
+    "bm25-e5-small-paraphrase-minilm.majority",
+    "bm25-e5-small-paraphrase-minilm.unanimous",
+    "reserved.majority",
+    "reserved.unanimous",
+    "consensus",
+    "cascade",
+    "withhold"
+  ],
+  "design": "Same nineteen proposals as BANKING77. Each fold uses only the other four, filtered by language. The open variant excludes the three classes pinned before labels. Held-out labels never enter voting. One column serves the five rotations. No model or parameter is fitted. Freeze all proposals before evaluation. No new inferences.",
+  "evaluation": "Follow build hypothesis. Score every request, group loss differences by true intent including the three removed ones. Same views for closed catalogue retained as diagnostics, without a false rate when no unsupported requests exist. No speaker IDs or claims of speaker independence. Do not pool languages or count them as separate replications.",
+  "helpers": {
+    "banking_missing.py": "adcb9c78ffbb09246fe36953cf41a1be7334f729477da3dd9304c1401164518b",
+    "minds_trial.py": "1fabf544eb6fca53e3a082269620ab333d31888e787e0661e83c89b1e178d3df"
+  },
+  "primary": "reserved.unanimous",
+  "prior": "30a5b678513b934aab6ad9b2f4802c03b1f051f88cd773e85789b1fd4f02494c"
+}

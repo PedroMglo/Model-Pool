@@ -1,0 +1,207 @@
+{
+  "case_seconds": 240,
+  "design": "Diagnostic on known development data. First 32 distinct texts by salted hash per CrossNER domain and 64 Portuguese MultiNERD validation texts, excluding exact repeats from each training split. Keep training label inventory, split at 16 labels. Compare PT names on the same MultiNERD texts. Alternate ask instruction order. Two artificial negative texts for person only. Seal before joining interval references. Primary exact character span and class micro F1, also measure full text matches, no-hit coverage, output language, trace and time. No promotion or publication of individual predictions.",
+  "engine": "33191f02f7d79900dae47e3347adc6b515767a21a1b3d82fab7fc82ff659aa0e",
+  "files": {
+    "crossner-files.json": "cf3542229685cfb9fd40e195248e247ed23c040c9cc2507a2f283a7f7f6305c9",
+    "crossner.py": "bfa9ea68353881dcbbacc8cb339e0b1fc65a82d1c04237013605113200d67f94",
+    "crossner_review.py": "354c4ab29ab7bb9efadf36e56622d913b62791a0234df99b2bb8b61b96957547",
+    "entity-validation-plan.json": "6bc5a7a8b4a6866e35b049d7a498caea68bfd9899344d2d17d7e4cf465761abc",
+    "multinerd-pt-files.json": "d7c2be03d06e85c8ac4da2db74a862b940297076d4169ba27612f54271397682",
+    "multinerd_pt.py": "75973836b56f713f59045f9fb39c9632cd41807621d1d99be284eeea1be899b7"
+  },
+  "hardware": "1ef47d20f0211de6ea03a85c8100c358aff2a4c8af851ab6080a75660a178166",
+  "helpers": {
+    "av_refs.py": "be58490ee01fe3e0362700394fe9625fd20a5e2d438bee1c560e3ff92cb82233",
+    "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+    "context_migration.py": "1eb64558a732ccbcd448c2e835911bfb0ddd84bd9fbf2e90b524cd063e57e007",
+    "disconnected_trial.py": "18ed05971ff11b4a8f7e2cee97759c37c1d5014a044ba06bf9c381dc67f3299b",
+    "horizon_trial.py": "ee6ecf12a09179ec96192abd9e2ccca4a44a953bb4bbc184da49025f294ea1e4",
+    "isolation_probe.py": "baef16422f7bd164c8f02a5336391f901839c1f31cd77c6bbf5c66bc3d551c55",
+    "math_titles.py": "136b6b62c6a21fb3a9ee69d6f309470b4e49e4604f0dec2062c78d394e054a1b",
+    "ner_pair.py": "6ec92ab47b43ba8fa80c2bada722285b6f72692de66d9223a72071c0db987d0e",
+    "observation/sitecustomize.py": "26a6d6947dd04ee680b497ec7c1fb10d3ef3a7e7a5737e3db4ec78085bd0c235",
+    "page_pair.py": "6ea489765e7d4e7080bbf94b84e72bf84291656c4694456f4d2adc9230283b37",
+    "symbol_inventory.py": "d82f29268816577a201793771a812ee44d5df27fc31bcfbf578c41edaeeb3ad7",
+    "wheel_inventory.py": "8595fb0f888b196663d1b4e627a05354fbd7be9a54e8d30b737b4022580b4d59"
+  },
+  "installed": 56,
+  "models": {
+    "gliner-backbone": "a0484667b22365f84929a935b5e50a51f71f159d",
+    "gliner-multi": "443d26d654e0324125a96bebd8e796c14ff2efe6"
+  },
+  "negative": [
+    "Hoje choveu bastante.",
+    "It was raining yesterday."
+  ],
+  "network": {
+    "external_ipv6_routes": 0,
+    "interfaces": [
+      "lo"
+    ],
+    "ipv4_routes": 0
+  },
+  "policy": {
+    "max_mib": 5200,
+    "max_seconds": 180,
+    "max_steps": 8,
+    "max_threads": 2
+  },
+  "prompts": {
+    "en": [
+      "Extract entities.",
+      "Entities in the text.",
+      "Identify entities.",
+      "List the entities."
+    ],
+    "pt": [
+      "Extrai entidades.",
+      "Entidades no texto.",
+      "Identificar entidades.",
+      "Extra\u00e7\u00e3o de entidades."
+    ]
+  },
+  "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "sample": {
+    "ai": {
+      "labels": {
+        "algorithm": "algorithm",
+        "conference": "conference",
+        "country": "country",
+        "field": "field",
+        "location": "location",
+        "metrics": "metrics",
+        "miscellaneous": "misc",
+        "organization": "organisation",
+        "person": "person",
+        "product": "product",
+        "programming language": "programlang",
+        "researcher": "researcher",
+        "task": "task",
+        "university": "university"
+      },
+      "n": 32,
+      "order": "ad8c3f502820deb6fccb8c599efc996b84ed3e7bc0f8e62b6b7363d3e36c1042",
+      "origin": "6bc5a7a8b4a6866e35b049d7a498caea68bfd9899344d2d17d7e4cf465761abc"
+    },
+    "literature": {
+      "labels": {
+        "award": "award",
+        "book": "book",
+        "country": "country",
+        "event": "event",
+        "literary genre": "literarygenre",
+        "location": "location",
+        "magazine": "magazine",
+        "miscellaneous": "misc",
+        "organization": "organisation",
+        "person": "person",
+        "poem": "poem",
+        "writer": "writer"
+      },
+      "n": 32,
+      "order": "c72454474c418855c5ef642cb5f1856b81af4f744736514920ac157d8857fd7e",
+      "origin": "6bc5a7a8b4a6866e35b049d7a498caea68bfd9899344d2d17d7e4cf465761abc"
+    },
+    "multi": {
+      "labels": {
+        "animal": "animal",
+        "biological entity": "biological entity",
+        "celestial body": "celestial body",
+        "disease": "disease",
+        "event": "event",
+        "food": "food",
+        "instrument": "instrument",
+        "location": "location",
+        "media": "media",
+        "mythological entity": "mythological entity",
+        "organization": "organization",
+        "person": "person",
+        "plant": "plant",
+        "time": "time",
+        "vehicle": "vehicle"
+      },
+      "n": 64,
+      "order": "4aff34249458b011caeaae214f20daa87c6c2fde598457ca38bb9f16d034b928",
+      "origin": "d7c2be03d06e85c8ac4da2db74a862b940297076d4169ba27612f54271397682"
+    },
+    "music": {
+      "labels": {
+        "album": "album",
+        "award": "award",
+        "band": "band",
+        "country": "country",
+        "event": "event",
+        "location": "location",
+        "miscellaneous": "misc",
+        "music genre": "musicgenre",
+        "musical artist": "musicalartist",
+        "musical instrument": "musicalinstrument",
+        "organization": "organisation",
+        "person": "person",
+        "song": "song"
+      },
+      "n": 32,
+      "order": "12ba19a51edffad53ce097685bae8c15746d8c9780c1cadf827522f78bac656e",
+      "origin": "6bc5a7a8b4a6866e35b049d7a498caea68bfd9899344d2d17d7e4cf465761abc"
+    },
+    "politics": {
+      "labels": {
+        "country": "country",
+        "election": "election",
+        "event": "event",
+        "location": "location",
+        "miscellaneous": "misc",
+        "organization": "organisation",
+        "person": "person",
+        "political party": "politicalparty",
+        "politician": "politician"
+      },
+      "n": 32,
+      "order": "243284c24e8eedbb78de644edf9a2807cf0bb22d4b6f8379b5a0076f0041fd85",
+      "origin": "6bc5a7a8b4a6866e35b049d7a498caea68bfd9899344d2d17d7e4cf465761abc"
+    },
+    "science": {
+      "labels": {
+        "academic journal": "academicjournal",
+        "astronomical object": "astronomicalobject",
+        "award": "award",
+        "chemical compound": "chemicalcompound",
+        "chemical element": "chemicalelement",
+        "country": "country",
+        "discipline": "discipline",
+        "enzyme": "enzyme",
+        "event": "event",
+        "location": "location",
+        "miscellaneous": "misc",
+        "organization": "organisation",
+        "person": "person",
+        "protein": "protein",
+        "scientist": "scientist",
+        "theory": "theory",
+        "university": "university"
+      },
+      "n": 32,
+      "order": "95d0c5fd99168b1417eda99c9173e082555be2d59da9af71c9e946fb93e2fe16",
+      "origin": "6bc5a7a8b4a6866e35b049d7a498caea68bfd9899344d2d17d7e4cf465761abc"
+    }
+  },
+  "translated": {
+    "alimento": "food",
+    "animal": "animal",
+    "corpo celeste": "celestial body",
+    "doen\u00e7a": "disease",
+    "entidade biol\u00f3gica": "biological entity",
+    "entidade mitol\u00f3gica": "mythological entity",
+    "evento": "event",
+    "instrumento": "instrument",
+    "localiza\u00e7\u00e3o": "location",
+    "meio de comunica\u00e7\u00e3o": "media",
+    "organiza\u00e7\u00e3o": "organization",
+    "pessoa": "person",
+    "planta": "plant",
+    "tempo": "time",
+    "ve\u00edculo": "vehicle"
+  },
+  "wheel": "9a74a0455cdc0fb32cc2f20418675f8857683b407691e18c77ec7181d7f1bf23"
+}

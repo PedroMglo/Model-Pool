@@ -1,0 +1,285 @@
+{
+  "adaptive": {
+    "calls": 275,
+    "comparisons": 10193,
+    "flags": 20,
+    "loads": 275,
+    "max_kib": 1146404,
+    "median_ms": 1632.036,
+    "same_as_dense": 10000,
+    "saved_comparisons": 9807,
+    "summed_ms": 434497.576
+  },
+  "costs": {
+    "displaced": {
+      "calls": 157,
+      "comparisons": 10000,
+      "loads": 157,
+      "max_kib": 1146508,
+      "median_ms": 1669.796,
+      "summed_ms": 267640.126
+    },
+    "forward": {
+      "calls": 157,
+      "comparisons": 10000,
+      "loads": 157,
+      "max_kib": 1146296,
+      "median_ms": 1650.26,
+      "summed_ms": 265356.866
+    },
+    "reverse": {
+      "calls": 157,
+      "comparisons": 10000,
+      "loads": 157,
+      "max_kib": 1146480,
+      "median_ms": 1651.54,
+      "summed_ms": 266887.995
+    }
+  },
+  "dense_seal": "4a86715b5e6eeee359f7829e4801eec380034f1a4d1a61e99d98046c45b95f52",
+  "limits": "95% descriptive percentiles, 2000 premise-cluster resamples with seed 1701, fixed matched-volume control. No multiplicity correction. Time summed across concurrent workers. Labels and confusion matrix order follow plan, abstention last.",
+  "plan": "0ba5593816a5372f83e528774fa9080e7927c1b5dd24ea7abe4327fd471b3615",
+  "results": {
+    "comparison": {
+      "bidirectional": {
+        "exclusive_control": {
+          "correct": 16,
+          "wrong": 0
+        },
+        "exclusive_review": {
+          "correct": 16,
+          "wrong": 0
+        },
+        "matched_volume_forward": {
+          "accepted": 20,
+          "correct": 20,
+          "coverage": 0.00203210729526519,
+          "loss": 3258,
+          "missed": 3258,
+          "precision": 1.0,
+          "recall": 0.006101281269066504,
+          "wrong": 0
+        },
+        "premise_bootstrap": {
+          "distinct_premises": 3319,
+          "loss_minus_fixed_control_p025_p975": [
+            -12,
+            11
+          ],
+          "precision_p025_p975": [
+            1.0,
+            1.0
+          ],
+          "with_alerts": 20
+        },
+        "removed_from_forward": {
+          "correct": 160,
+          "wrong": 13
+        },
+        "review": {
+          "accepted": 20,
+          "correct": 20,
+          "coverage": 0.00203210729526519,
+          "loss": 3258,
+          "missed": 3258,
+          "precision": 1.0,
+          "recall": 0.006101281269066504,
+          "wrong": 0
+        }
+      },
+      "displaced_veto": {
+        "exclusive_control": {
+          "correct": 38,
+          "wrong": 1
+        },
+        "exclusive_review": {
+          "correct": 32,
+          "wrong": 7
+        },
+        "matched_volume_forward": {
+          "accepted": 152,
+          "correct": 146,
+          "coverage": 0.015444015444015444,
+          "loss": 3192,
+          "missed": 3132,
+          "precision": 0.9605263157894737,
+          "recall": 0.044539353264185476,
+          "wrong": 6
+        },
+        "premise_bootstrap": {
+          "distinct_premises": 3319,
+          "loss_minus_fixed_control_p025_p975": [
+            11,
+            127
+          ],
+          "precision_p025_p975": [
+            0.875,
+            0.96
+          ],
+          "with_alerts": 149
+        },
+        "removed_from_forward": {
+          "correct": 40,
+          "wrong": 1
+        },
+        "review": {
+          "accepted": 152,
+          "correct": 140,
+          "coverage": 0.015444015444015444,
+          "loss": 3258,
+          "missed": 3138,
+          "precision": 0.9210526315789473,
+          "recall": 0.04270896888346553,
+          "wrong": 12
+        }
+      }
+    },
+    "displaced_persistence": {
+      "contradiction": {
+        "initial": 193,
+        "initially_wrong": 13,
+        "initially_wrong_retained": 1,
+        "retained": 41
+      },
+      "entailment": {
+        "initial": 717,
+        "initially_wrong": 22,
+        "initially_wrong_retained": 0,
+        "retained": 0
+      },
+      "neutral": {
+        "initial": 200,
+        "initially_wrong": 11,
+        "initially_wrong_retained": 2,
+        "retained": 7
+      }
+    },
+    "forward_contradiction": {
+      "accepted": 193,
+      "correct": 180,
+      "coverage": 0.019609835399309085,
+      "loss": 3228,
+      "missed": 3098,
+      "precision": 0.9326424870466321,
+      "recall": 0.05491153142159853,
+      "wrong": 13
+    },
+    "labelled": 9842,
+    "no_consensus": 158,
+    "three_way": {
+      "containment": {
+        "accepted": 9842,
+        "confusion": [
+          [
+            327,
+            3002,
+            0,
+            0
+          ],
+          [
+            1,
+            3234,
+            0,
+            0
+          ],
+          [
+            7,
+            3271,
+            0,
+            0
+          ]
+        ],
+        "correct": 3561,
+        "coverage": 1.0,
+        "precision": 0.3618167039219671,
+        "wrong": 6281
+      },
+      "neutral": {
+        "accepted": 9842,
+        "confusion": [
+          [
+            0,
+            3329,
+            0,
+            0
+          ],
+          [
+            0,
+            3235,
+            0,
+            0
+          ],
+          [
+            0,
+            3278,
+            0,
+            0
+          ]
+        ],
+        "correct": 3235,
+        "coverage": 1.0,
+        "precision": 0.3286933550091445,
+        "wrong": 6607
+      },
+      "threshold": {
+        "accepted": 1110,
+        "confusion": [
+          [
+            695,
+            4,
+            2,
+            2628
+          ],
+          [
+            11,
+            189,
+            11,
+            3024
+          ],
+          [
+            11,
+            7,
+            180,
+            3080
+          ]
+        ],
+        "correct": 1064,
+        "coverage": 0.11278195488721804,
+        "precision": 0.9585585585585585,
+        "wrong": 46
+      },
+      "unrestricted": {
+        "accepted": 9842,
+        "confusion": [
+          [
+            2585,
+            249,
+            495,
+            0
+          ],
+          [
+            438,
+            1843,
+            954,
+            0
+          ],
+          [
+            287,
+            560,
+            2431,
+            0
+          ]
+        ],
+        "correct": 6859,
+        "coverage": 1.0,
+        "precision": 0.696911196911197,
+        "wrong": 2983
+      }
+    },
+    "true_contradictions": 3278
+  },
+  "review_seal": "2e462bc6bdccf93d3b12cd96be0e1f58c834dc8b6f95a7fb229f9fc8bbdf72aa",
+  "runner": "fd1432cdb369f71fb92d8c0c011a8572c24305b83d4982ac8895cf39ca6d5668",
+  "scope": "English SNLI validation only. Review signals from a single provider, no automatic or critical acceptance. Displacement and reversal are unlabelled diagnostic transformations.",
+  "scorer": "3b02977329ed434cf72b80ba5762863991f44096b2fceafc6d9c7ea5f6b344b4"
+}

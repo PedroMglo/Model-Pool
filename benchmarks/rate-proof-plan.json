@@ -1,0 +1,87 @@
+{
+  "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "network": {
+    "interfaces": [
+      "lo"
+    ],
+    "ipv4_routes": 0,
+    "external_ipv6_routes": 0
+  },
+  "wheels": {
+    "workeruid": "8f3bef43b08186484d5ab4fd85f14a711d66637e4faec0b6a8aa97e3c15ae286",
+    "rateproof": "e528f44cbe134adca2ce89fcbd4b7abb4c8484c1ecbe2c4b67c05ca9a015c49b"
+  },
+  "files": {
+    "rate_trial.py": "cfb21535c46308cf5f4fe4db4bfc92bb661844995702311b2c75194c007ff254",
+    "meter_trial.py": "057a81be7a3c1eb1c05e4db89fab809b162978f412bdade930a2eabb98dddfc1",
+    "energy_transfer.py": "abca52be4096a6dbf1f280f8a7c2c926e3e6e8b0e66d45f621b247896667ae7a",
+    "disconnected_trial.py": "18ed05971ff11b4a8f7e2cee97759c37c1d5014a044ba06bf9c381dc67f3299b",
+    "context_migration.py": "1eb64558a732ccbcd448c2e835911bfb0ddd84bd9fbf2e90b524cd063e57e007",
+    "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b"
+  },
+  "sources": {
+    "tetouan": {
+      "id": 849,
+      "file": "Tetuan City power consumption.csv",
+      "url": "https://archive.ics.uci.edu/static/public/849/power+consumption+of+tetouan+city.zip",
+      "doi": "https://doi.org/10.24432/C5B034",
+      "credit": "A. Salam and A. El Hibaoui. Power Consumption of Tetouan City. UCI, 2018. CC BY 4.0.",
+      "zip": "3c4bf684161180937043a9fb65701a83d44b740b0d42f0492b6e7aec57ddbbfe",
+      "csv": "ca8b2f30cf07dd872cb7f2aa45dac110ee38dbe5fc5910a6ff4bcc530dae3a40",
+      "rows": 52416,
+      "minutes": 10,
+      "series": [
+        "zone1",
+        "zone2",
+        "zone3"
+      ],
+      "conversion": "Six consecutive readings per hour, arithmetic mean per zone in original power units. All zones count as one origin."
+    },
+    "steel": {
+      "id": 851,
+      "file": "Steel_industry_data.csv",
+      "url": "https://archive.ics.uci.edu/static/public/851/steel+industry+energy+consumption.zip",
+      "doi": "https://doi.org/10.24432/C52G8C",
+      "credit": "Sathishkumar V E, C. Shin and Y. Cho. Steel Industry Energy Consumption. UCI, 2021. CC BY 4.0.",
+      "zip": "d82d28b33780ff1582507fcf08ae764ff648af459d58234370c551e62aadeaef",
+      "csv": "9b1cee6f9cb9cd9df2b95814ca90a9a2ff15b7f5f1fba0fae3c643e82072eacc",
+      "rows": 35040,
+      "minutes": 15,
+      "series": [
+        "steel"
+      ],
+      "conversion": "Sum four consecutive Usage_kWh values per hour. Treat midnight at end of each group of 96 records as the last interval of that reporting day. Verify date, time and NSM before use."
+    }
+  },
+  "requests": "f2e32ad74e835d78784ed4d2c5892fdc091bb47e6c82e2a6970299fb2d8225b9",
+  "prompts": {
+    "pt": [
+      "Estima a taxa posterior de excessos.",
+      "Qual \u00e9 a distribui\u00e7\u00e3o posterior da taxa de excesso?",
+      "Estimativa bayesiana da probabilidade de ultrapassar o limite.",
+      "Faz uma an\u00e1lise bayesiana destas ocorr\u00eancias."
+    ],
+    "en": [
+      "Estimate the posterior rate of excesses.",
+      "What is the posterior distribution of the excess rate?",
+      "Bayesian estimate of the probability of exceeding the limit.",
+      "Run a Bayesian analysis on these events."
+    ]
+  },
+  "policy": {
+    "max_seconds": 20,
+    "max_mib": 1024,
+    "max_steps": 2,
+    "max_threads": 1,
+    "include_intermediate": true
+  },
+  "critical": {
+    "max_seconds": 20,
+    "max_mib": 1024,
+    "max_steps": 2,
+    "max_threads": 1,
+    "include_intermediate": true,
+    "risk": "critical"
+  },
+  "scope": "Diagnostic replay only. Compare unchanged standard results and critical admission on all 32 historical meter windows. Replay both languages, CLI on first of each origin and budget refusal on the candidate. Validate bounds by an independent negative binomial sum. No prediction, iid test or promotion."
+}

@@ -1,0 +1,134 @@
+{
+  "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "isolation": {
+    "interfaces": [
+      "lo"
+    ],
+    "ipv4_routes": 0,
+    "external_ipv6_routes": 0
+  },
+  "adapter": "4e617cdd093bcedb8d69fe747de6fe0bdbd3c93132cb2aeb7e2561581a6a19a4",
+  "helpers": {
+    "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+    "disconnected_trial.py": "18ed05971ff11b4a8f7e2cee97759c37c1d5014a044ba06bf9c381dc67f3299b",
+    "context_migration.py": "1eb64558a732ccbcd448c2e835911bfb0ddd84bd9fbf2e90b524cd063e57e007"
+  },
+  "installation": "5739043ee9b9c843d5983c757b903996ba55880859cf569f563630e4b84a4758",
+  "wheel": "103a12a526b432a4a9561e0de71c3e5b3ef96be74da7fdbded9df956f6324453",
+  "files": 46,
+  "faults": {
+    "ok": {
+      "ready": [
+        "chain",
+        "standalone"
+      ],
+      "choice": "chain",
+      "rejected": [
+        {
+          "id": "standalone",
+          "reason": "cost"
+        }
+      ]
+    },
+    "absent": {
+      "ready": [
+        "chain",
+        "standalone"
+      ],
+      "choice": "chain",
+      "rejected": [
+        {
+          "id": "standalone",
+          "reason": "cost"
+        }
+      ]
+    },
+    "disabled": {
+      "ready": [
+        "chain",
+        "standalone"
+      ],
+      "choice": "chain",
+      "rejected": [
+        {
+          "id": "standalone",
+          "reason": "cost"
+        }
+      ]
+    },
+    "unknown": {
+      "ready": [
+        "chain",
+        "standalone"
+      ],
+      "choice": "chain",
+      "rejected": [
+        {
+          "id": "standalone",
+          "reason": "cost"
+        }
+      ]
+    },
+    "cycle": {
+      "ready": [
+        "chain",
+        "standalone"
+      ],
+      "choice": "chain",
+      "rejected": [
+        {
+          "id": "standalone",
+          "reason": "cost"
+        }
+      ]
+    },
+    "excluded": {
+      "ready": [
+        "chain",
+        "standalone"
+      ],
+      "choice": "standalone",
+      "rejected": [
+        {
+          "id": "chain",
+          "reason": "excluded_dependency"
+        }
+      ]
+    }
+  },
+  "live": {
+    "protocol": "2025-11-25",
+    "revisions": {
+      "gliner-multi": "443d26d654e0324125a96bebd8e796c14ff2efe6",
+      "gliner-backbone": "a0484667b22365f84929a935b5e50a51f71f159d"
+    },
+    "cases": {
+      "absent": {
+        "ready": [],
+        "status": "error",
+        "error": "model_unavailable",
+        "loads": null,
+        "steps": 1
+      },
+      "excluded": {
+        "ready": [
+          "gliner-multi"
+        ],
+        "status": "error",
+        "error": "model_excluded",
+        "loads": 0,
+        "steps": 1
+      },
+      "restored": {
+        "ready": [
+          "gliner-multi"
+        ],
+        "status": "ok",
+        "error": null,
+        "loads": 1,
+        "steps": 1
+      }
+    }
+  },
+  "scope": "Two offline builds. Three-level faults use synthetic models in-process. GLiNER uses the real two-level dependency in one stdio session per build. The exclusion is request-scoped. The positive check is a smoke test of one span and provenance, not a quality evaluation."
+}

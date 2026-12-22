@@ -1,0 +1,23 @@
+{
+  "subjects": [
+    "high_school_microeconomics",
+    "high_school_macroeconomics",
+    "econometrics",
+    "high_school_statistics",
+    "high_school_physics",
+    "college_physics",
+    "elementary_mathematics",
+    "astronomy"
+  ],
+  "sources": [
+    "global_mmlu",
+    "tatoeba",
+    "flores",
+    "eac"
+  ],
+  "scope": "Alignment of English and Portuguese lines. Use all test questions from the listed Global-MMLU subjects, Tatoeba, FLORES and the two EAC inventories. No answer columns, no answer inference. Keep unique, nonempty pairs <=4096 characters with a plausible explicit percent or supported measure on either side. Disclose all counts. Skip sources without two pairs. All corpora previously known. The Global-MMLU subjects are held out from previous alignment studies.",
+  "grouping": "Sort by content digest and interleave within source across ceil(n/64) blocks. Keep identical competitors across arms, independently permute targets. Skip no clean blocks. Alternate the order of views and rotate the six arms. No tuning.",
+  "mutation": "Additional separate stress view. Among pairs with a matching standalone unsigned integer and the same explicit unit in EN and PT, edit the first such PT measurement by adding 1. Pick alternating eligible positions in digest order per block. Mark the altered destinations unavailable and forbid assigning their sources. Never count them as real translations. Report separately. Skip stress view without mutations.",
+  "controls": "Same two grants, same 64 steps, 3500 MiB, 120 s, two threads per request, 1200 s per block. MCP analyze with E5, MiniLM and strict consensus, each with and without the quantities veto. Control via critical and too few steps. Repeat guarded E5 through CLI, ask PT/EN on first clean block of each source. Compare lexical reciprocal, exact and defer. No retries. Seal all predictions before joining labels.",
+  "criteria": "Primary comparison E5 with guard against E5 alone. Require no lost correct pairs on clean or changed views, at least one prevented wrong pair on at least two distinct sources in the changed view, precision >=98% on each source/view with decisions and lower loss than each unguarded encoder and consensus in each changed source. Report coverage, conflicts and counts without measurement evidence. Ten omissions per error. Diagnostic only. No promotion. Separately replay the two known accounting lists via record_review before and after the veto and compare original line offsets."
+}

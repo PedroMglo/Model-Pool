@@ -1,0 +1,184 @@
+{
+  "arm_seconds": 300,
+  "arms": [
+    "sparse",
+    "embed",
+    "embed_code",
+    "consensus"
+  ],
+  "case_seconds": 1200,
+  "consumer": "orphan-manual",
+  "dataset": {
+    "openpyxl": {
+      "counts": {
+        "candidate": 123,
+        "code": 36,
+        "duplicate": 2,
+        "query": 100,
+        "undocumented": 292
+      },
+      "distribution": "openpyxl-3.1.5",
+      "license": "MIT",
+      "metadata": "23f80ca9830dd89435da1710f26deda8f81e5409287e74540210c72627a4ad96",
+      "modules": 190,
+      "order": "eeb2f0ef7e4018a17134235d1e16ef48a2282583164b8f91683dba7f7e12d780",
+      "sources": "c14a765689f337407b487cfc36e9e07e95c8910a9cc894091ff28331277681de",
+      "terms": "0c84bb42f5d367e5ebf9fc2dde35b16141df5ee0fdc189250858bc6c5560f69e",
+      "used": 48
+    },
+    "pandas": {
+      "counts": {
+        "candidate": 774,
+        "code": 590,
+        "duplicate": 51,
+        "query": 509,
+        "undocumented": 1678
+      },
+      "distribution": "pandas-2.3.3",
+      "license": "BSD-3-Clause",
+      "metadata": "40ee953dc7ca155840b639a1881ff84578075187fce0ac20eeda55a7fa0d9a90",
+      "modules": 299,
+      "order": "c6f79b97f89f8b895aac1f8dce2b79bbee1d4b68899a952f017f720c791bafd0",
+      "sources": "d274e152ffe30dd9b2760bf3efb8c1ead9c4d0b3beacca6cd8d745846c136e0e",
+      "terms": "1dea2e80ed1cbd0233f84cee4486b29689f133babaccf4d295e51c43051f3216",
+      "used": 48
+    },
+    "rich": {
+      "counts": {
+        "candidate": 150,
+        "code": 77,
+        "query": 196,
+        "undocumented": 103
+      },
+      "distribution": "rich-15.0.0",
+      "license": "MIT",
+      "metadata": "fad34fc603fac4481bf81f8dd629492fc302c0ec31909c86644751512afb2e3b",
+      "modules": 100,
+      "order": "9b87c13ca847290674723e7685f668aa937164c5699d21b5c615a74ad4c62c3e",
+      "sources": "d8ce9743d044f0003a25f8d99ea51228d5063921b1102836cfae445f18733836",
+      "terms": "deed7c17a4318158190a3ea239cc879a5a50271cebb98ae7025f48fbe58dca15",
+      "used": 48
+    },
+    "sklearn": {
+      "counts": {
+        "candidate": 498,
+        "code": 464,
+        "duplicate": 127,
+        "query": 402,
+        "undocumented": 289
+      },
+      "distribution": "scikit_learn-1.10.0",
+      "license": "BSD-3-Clause",
+      "metadata": "960bbc3d6182cf1b15a236ef15964f09fe6dc28e2b6794a32fc62672e763b739",
+      "modules": 280,
+      "order": "75f7428a6b0195e1e98c28e60dd25ace007552690a6d5c4cb6c2993f166afdd1",
+      "sources": "0991316ba5ce8a5864c6ce76e30a8ce23a71d267578e70207cfd57851a820147",
+      "terms": "8752dfe82d4a768e76ee309b202e7b33906d1ea9004d68cc61564391cc6b1a96",
+      "used": 48
+    },
+    "sqlglot": {
+      "counts": {
+        "candidate": 139,
+        "code": 109,
+        "duplicate": 1,
+        "query": 137,
+        "undocumented": 1686
+      },
+      "distribution": "sqlglot-30.41.0",
+      "license": "MIT",
+      "metadata": "28e3e5c914e44aca18a647aae239c46076dc035678a881891e68cda2d906e190",
+      "modules": 187,
+      "order": "132216a5d4571b0c7ea4f394650399262e16a930dc85ede08bc31b721fcffa2b",
+      "sources": "ce7f40de28ba416165c3c2cf4f5905d8f66b322e3f9d5350959e3a8927bb54bb",
+      "terms": "b0bf909b472ddf9bd4eab30f6e6fd8b33bf3997ce038b882fe0663f291958d2d",
+      "used": 48
+    },
+    "sympy": {
+      "counts": {
+        "candidate": 3134,
+        "code": 1348,
+        "duplicate": 551,
+        "query": 1899,
+        "undocumented": 3991
+      },
+      "distribution": "sympy-1.14.0",
+      "license": "BSD",
+      "metadata": "b756c2fbfd5be05ac5bdb0ebca61f55618f30f633ed92d88a5687429313a7595",
+      "modules": 825,
+      "order": "74edcb6ca839ddbf291591af802199d8e99957cb3c7fdbabeb1652ba70ba60a2",
+      "sources": "7ca9bf246faa84b7aedfbb41b077b14f30ce61913e5121510e87cd46a031a670",
+      "terms": "07a5e9819f727b4986ad2829c7a29a6320d42575f720eb24d71b7fef573a0286",
+      "used": 48
+    }
+  },
+  "design": "Each arm recomputes from scratch under 12 MCP steps, 300s, same request ceiling. 1200s per package and condition including preparation and controls. Rotate order by package and condition. Single encoders through analyze. Full pair via ask in PT and EN, balanced by batch. Include discovery, previews and an exclusion per encoder and condition. Verify first batch per encoder via CLI in each package on complete track. Compare score matrices between modes. The local client uses the installed assignment helper. Keep a unique reciprocal winner in a positive-gap one-to-one assignment on row z scores. Primary consensus accepts only identical proposals by Jina and E5. Sparse BM25 uses same rule. Diagnostic alternative averages both standardized matrices, adaptive sends to E5 for confirmation if Jina proposes fewer than 36 links. Adaptive and average are offline ablations only.",
+  "engine": "0b5cbef05f102eaca2d3a5a1b7fc9fd82598423c171fb276820c3621ddfd8b3f",
+  "files": {
+    "../examples/orphan_links.py": "b10f6f710a35c0f960f9570bfae42080e6dd8ddf8d406927711885893299908b",
+    "../examples/semantic_index.py": "97bc156467fffc5cc2375f0055b39e5ebb2a854a6c108253d9060177d0af418f",
+    "api_pair.py": "2133d6facc72ca427270938ba98602da171df6ca1107aa95becabfbf33b09a4d",
+    "api_search.py": "b1ef5f3a40e8cd7833ccc0f6da098df8c59e2bd8e340baff6e0d210a02ff5193",
+    "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+    "context_migration.py": "1eb64558a732ccbcd448c2e835911bfb0ddd84bd9fbf2e90b524cd063e57e007",
+    "disconnected_trial.py": "18ed05971ff11b4a8f7e2cee97759c37c1d5014a044ba06bf9c381dc67f3299b",
+    "horizon_trial.py": "ee6ecf12a09179ec96192abd9e2ccca4a44a953bb4bbc184da49025f294ea1e4",
+    "isolation_probe.py": "baef16422f7bd164c8f02a5336391f901839c1f31cd77c6bbf5c66bc3d551c55",
+    "math_titles.py": "136b6b62c6a21fb3a9ee69d6f309470b4e49e4604f0dec2062c78d394e054a1b",
+    "observation/sitecustomize.py": "26a6d6947dd04ee680b497ec7c1fb10d3ef3a7e7a5737e3db4ec78085bd0c235",
+    "olm_review.py": "98690e3d0dcd8bcf43acbe21e33c7c2f72818ac4308ee40ba89f040860118780",
+    "orphan_inventory.py": "65d6ac59f5e92dc2ca379bbc7de5292a7abb0e173ef6b1d9391bddbfdc98d13e",
+    "orphan_score.py": "97ff947025f7643c75df7b7603575eb6889a62060834b8372204161851a8564b",
+    "orphan_trial.py": "02fcb04d4345819e18749cc9f0ea68748cf4956ee460d9fe17b806d3a8d929d4",
+    "symbol_inventory.py": "d82f29268816577a201793771a812ee44d5df27fc31bcfbf578c41edaeeb3ad7",
+    "wheel_inventory.py": "8595fb0f888b196663d1b4e627a05354fbd7be9a54e8d30b737b4022580b4d59"
+  },
+  "installed_files": 56,
+  "key_commitment": "9975cfce63194523268d72a055f1618236d91e2e614cd4922a7be8f0bb2326fe",
+  "max_steps_per_arm": 12,
+  "measure": "Review-only links. +1 correct, -10 wrong, 0 deferred. Absolute number of correct links, errors, false links on missing code, conflicts, common errors and exclusive hits. Precision on proposed links and coverage over all 48. Gains per package against each single and lexical control, both tracks reported separately. Two-sided exact sign test on non-tied package utility differences, no pooled independence assumption or tuning. At least 98% precision, coverage at least 50% per origin and strict gain vs all controls on both conditions required for further evaluation. No promotion. Do not equate proposed links with human time saved.",
+  "models": {
+    "embed": [
+      "e5-small",
+      "614241f622f53c4eeff9890bdc4f31cfecc418b3"
+    ],
+    "embed_code": [
+      "jina-code",
+      "516f4baf13dec4ddddda8631e019b5737c8bc250"
+    ]
+  },
+  "network": {
+    "external_ipv6_routes": 0,
+    "interfaces": [
+      "lo"
+    ],
+    "ipv4_routes": 0
+  },
+  "packages": [
+    "rich",
+    "sqlglot",
+    "openpyxl",
+    "sympy",
+    "sklearn",
+    "pandas"
+  ],
+  "policy": {
+    "max_mib": 3500,
+    "max_seconds": 45,
+    "max_steps": 3,
+    "max_threads": 1
+  },
+  "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "python": "3.12.13",
+  "scope": "Supplement only. Installed Python libraries, no imports of candidates. Public functions and immediate methods with first paragraph 30-200 chars up to 260 bytes, own name absent, docstring and decorators stripped, unparsed code 35-400 bytes. Exclude tests, vendored folders and duplicates. First 48 per library by pair hash. Independently ordered sides. Missing removes code positions 0,4,...,44 before any call. No source path, package, association or name supplied to the description encoder.",
+  "tracks": [
+    "complete",
+    "missing"
+  ],
+  "versions": {
+    "numpy": "2.5.5",
+    "onnxruntime": "1.32.0",
+    "scipy": "1.18.1",
+    "tokenizers": "0.22.2"
+  },
+  "wheel": "c2422c94d6181fe82ce6af5b1cb005695b85422e604cccda3c32c284a2da96df"
+}

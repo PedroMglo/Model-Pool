@@ -1,19 +1,19 @@
-import base64
 import contextlib
 import io
 import json
 import os
 import subprocess
-import sys
 import tempfile
 import unittest
-from pathlib import Path
+from importlib.util import find_spec
 from unittest.mock import patch
+
 from model_pool_mcp import worker
-from model_pool_mcp.contracts import Request
+from model_pool_mcp.contracts import PoolError, Request
 from model_pool_mcp.diagnostics import doctor
 from model_pool_mcp.extended import specialized
 from model_pool_mcp.service import execute
+
 
 class DiagnosticsTests(unittest.TestCase):
     def test_worker_traceback_only_opt_in(self):
@@ -55,12 +55,19 @@ class DiagnosticsTests(unittest.TestCase):
         self.assertIn("av", report["packages"])
         self.assertIn("docling-ibm-models", report["packages"])
 
+    @unittest.skipUnless(find_spec("PIL") and
+                         find_spec("numpy"), "vision profile")
     def test_empty_ocr_distinguished(self):
         with tempfile.TemporaryDirectory() as d, \
              patch("model_pool_mcp.extended.shutil.which", return_value="/usr/bin/tesseract"), \
              patch("model_pool_mcp.extended.subprocess.run") as run:
             job = {"capability":"ocr", "directory":d, "language":"en",
-                   "inputs":{"file_type":"png","file_b64":base64.b64encode(b"fixture").decode()}}
-            for output, expected in (("",False), ("  \n",False), ("TEST",True)):
-                run.return_value = subprocess.CompletedProcess([],0,stdout=output,stderr="")
-                self.assertEqual(specialized(job)["text_detected"],expected)
+                   "inputs":{"file_type":"png","file_b64":"iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII="}}
+            for output in (b"", b"  \n", b"TEST"):
+                run.return_value = subprocess.CompletedProcess([],0,stdout=output,stderr=b"")
+                if output.strip():
+                    self.assertEqual(specialized(job)["text"],"TEST")
+                else:
+                    with self.assertRaises(PoolError) as error:
+                        specialized(job)
+                    self.assertEqual(error.exception.code,"empty_result")

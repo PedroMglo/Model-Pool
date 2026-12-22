@@ -1,0 +1,57 @@
+{
+  "arms": [
+    "bm25",
+    "e5",
+    "mini"
+  ],
+  "build": "7e2716e86e8127b048c43a9effe8037338250665d73011727f921011de35733b",
+  "diagnostic": "Only after sealing all proposals, count whether any single example had the exact set and whether their union contained all expected labels, for each list and across providers. Separate primary errors by availability across the three top threes. Not a classifier.",
+  "helpers": {
+    "../examples/field_search.py": "2a34387c53b837395762a06a739d5cb5d50bec3c43c03f1a6d171a14c08b9a2e",
+    "../examples/multi_intents.py": "9cf150b63eb15136e68eaff6483c5e871c0927acbffab6dcba5aa12f0696b387",
+    "../examples/passage_index.py": "a3d53e6e30b20ae95bdc3d2d51bb90ed55eac288bf1bf8ff02031e9c98658b3d",
+    "../examples/semantic_index.py": "97bc156467fffc5cc2375f0055b39e5ebb2a854a6c108253d9060177d0af418f",
+    "minds_replay.py": "ba922024e898d4781a9782c4fbce06b5e8e99952d8c5363b14edb257b94ed797",
+    "nlu_score.py": "aa92bb1d6bc1fff37c81807fc1dc80e7758d915eb7171c9c2639b325c080709b",
+    "nlu_trial.py": "2930d602a60f11c333f550d18dc0fb530b49892020cd3a32cfb32a6961ec5a74",
+    "paired.py": "ee9014bfa4bc4918b30dd8bed73a5e658c404b1938ca7122a8039216bfe34516"
+  },
+  "policy": {
+    "exclude": [
+      "embed"
+    ],
+    "max_mib": 2048,
+    "max_seconds": 60,
+    "max_steps": 1,
+    "max_threads": 1
+  },
+  "primary": "bm25+e5+mini.agreement",
+  "prompts": [
+    "Reordena as listas",
+    "Rerank the lists"
+  ],
+  "ranking": "Descending normalized cosine and word BM25. Ties by sealed source row ID. Top 16 each. Fuse all pairs and triple via MCP unreserved RRF k=60 limit 8. Verify CLI and bilingual ask for first and last query per fold and team. All single and team ballots use the first three. Empty or incomplete votes withhold. Additional first neighbor baseline.",
+  "score": "Per domain and pooled, split truth into none, one, multiple. Exact nonempty set precision = exact/proposed. Coverage = proposed/all. A nonempty wrong proposal costs ten even if partially right. Withheld nonempty truth costs one. Price sensitivity 1,50. Also measure individual label precision, recall and F1, exact on multi-label requests and harmful changes. Bootstrap grouped paired differences with shared text folds linked. Folds share support, intervals descriptive only. Both domains must pass separately. Supplemental consumer, human review only.",
+  "score_seconds": 900,
+  "seconds": 900,
+  "teams": {
+    "bm25+e5": [
+      "bm25",
+      "e5"
+    ],
+    "bm25+e5+mini": [
+      "bm25",
+      "e5",
+      "mini"
+    ],
+    "bm25+mini": [
+      "bm25",
+      "mini"
+    ],
+    "e5+mini": [
+      "e5",
+      "mini"
+    ]
+  },
+  "voting": "Two of three per label, exact unanimous top three, agreement on identical majority sets across providers, and majority across the three majority sets. No minimum score or parameter fitting. Never count an empty proposal as a success. Missing intent field means no annotated intent. Deduplicate label names."
+}

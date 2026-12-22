@@ -1,0 +1,162 @@
+{
+  "arm_seconds": 300,
+  "arms": [
+    "sparse",
+    "embed",
+    "embed_code",
+    "consensus",
+    "signature",
+    "checked"
+  ],
+  "case_seconds": 1200,
+  "consumer": "signature-links",
+  "dataset": {
+    "fsspec": {
+      "counts": {
+        "ambiguous": 2,
+        "candidate": 121,
+        "code": 62,
+        "query": 85,
+        "undocumented": 341
+      },
+      "distribution": "fsspec-2026.9.0",
+      "license": "BSD-3-Clause",
+      "metadata": "68f5a262767510638e9b1933b1493f2baadc9616fe1e696f62aedd59c8c0a37c",
+      "modules": 50,
+      "named": 10,
+      "order": "df6c7c0fad64546c4a7850fcb63b9bb6a0b62b0fdf111d8c47d417466d8c8b4a",
+      "sources": "b39bf6f51a25a24b153ef9240e7349ab502ba80e53428a9bf85e8e0be39d2a3a",
+      "terms": "2dc35496ce53a7307915c008a844aad53e772b49b34cdd00445067691407ec94"
+    },
+    "numpy": {
+      "counts": {
+        "ambiguous": 27,
+        "candidate": 503,
+        "code": 230,
+        "query": 306,
+        "undocumented": 310
+      },
+      "distribution": "numpy-2.5.5",
+      "license": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0",
+      "metadata": "b184c8d5951f32a8b8b080ff80744e0b80523783061402446a5dcaf52dc40bff",
+      "modules": 173,
+      "named": 29,
+      "order": "2f718ce9950cb490896f96a3edc28f0837a36f5c153899010e3c0fc5835922fb",
+      "sources": "0232b24ca779405aecd0af5ad21722ac57a21c6d69137fcbfbc5e078d988d7bb",
+      "terms": "8c3433f4b8b93e30a2b54a376ef8d0576a3e1e8d14b14eb288da0a75e0c99627"
+    },
+    "scipy": {
+      "counts": {
+        "ambiguous": 62,
+        "candidate": 860,
+        "code": 811,
+        "query": 689,
+        "undocumented": 1314
+      },
+      "distribution": "scipy-1.18.1",
+      "license": "BSD-3-Clause",
+      "metadata": "6d1ebfbce110009e25e8249fea05e21c0449735144e9bd8df1a52931f957c1ea",
+      "modules": 605,
+      "named": 24,
+      "order": "72226a73241ab637de9a0391a76b1fff787fb023e4f8250f178252241883025e",
+      "sources": "2a952c3aaad16c15020ca5aaea15c187a02388603328edcd1a66a00a6d592f15",
+      "terms": "17e7db9ffa4913121fa2df484633a362456a482da736c99db4711a98473770ea"
+    },
+    "shapely": {
+      "counts": {
+        "ambiguous": 10,
+        "candidate": 179,
+        "code": 33,
+        "query": 78,
+        "undocumented": 2
+      },
+      "distribution": "shapely-2.2.0",
+      "license": "BSD-3-Clause",
+      "metadata": "ce7d4ab6a5e625f674d0c434dbd2629d50b95816e7e059b596366eddc9e88950",
+      "modules": 44,
+      "named": 30,
+      "order": "17fc2bba4da0e3ee562e5dc4f1ca89737f77771b277f5c087743c64ab9aace66",
+      "sources": "96f1b70f73ee67d324bbb737db7950dc104230d7e173c36fc79b0e1bd3024f76",
+      "terms": "4a207eac9bf257ed286e1c6f0fce253d1abfdb134fc61ec855e37f5692a3f754"
+    }
+  },
+  "design": "Recompute BM25, E5, Jina and systematic agreement as before. Add signature-only unique inclusion without competition and checked Jina. For checked Jina reject contradictions, allow unique unopposed structural support, escalate remaining proposals to full E5 and retain only agreements. No second call if none remain. Alternate checked order, rotate four controls, confirm parity of matrices across structured calls and bilingual requests. Report ablations on saved proposals separately. Seal before joining.",
+  "engine": "5f930591fe9b4500547f5fa2cd17de8bd026ca0a1b52df28ba08f70a665eaad5",
+  "files": {
+    "../examples/orphan_links.py": "b10f6f710a35c0f960f9570bfae42080e6dd8ddf8d406927711885893299908b",
+    "../examples/parameter_review.py": "b9b60753e392586ff56c1fd38b15ebebd2f456118d490b111f8352c1202aa113",
+    "../examples/selective_links.py": "989477a8c842490dd63bfc326dbbcbb77a3f683252ea090a616c08e9d9babc09",
+    "../examples/semantic_index.py": "97bc156467fffc5cc2375f0055b39e5ebb2a854a6c108253d9060177d0af418f",
+    "api_pair.py": "2133d6facc72ca427270938ba98602da171df6ca1107aa95becabfbf33b09a4d",
+    "api_search.py": "b1ef5f3a40e8cd7833ccc0f6da098df8c59e2bd8e340baff6e0d210a02ff5193",
+    "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+    "context_migration.py": "1eb64558a732ccbcd448c2e835911bfb0ddd84bd9fbf2e90b524cd063e57e007",
+    "disconnected_trial.py": "18ed05971ff11b4a8f7e2cee97759c37c1d5014a044ba06bf9c381dc67f3299b",
+    "horizon_trial.py": "ee6ecf12a09179ec96192abd9e2ccca4a44a953bb4bbc184da49025f294ea1e4",
+    "isolation_probe.py": "baef16422f7bd164c8f02a5336391f901839c1f31cd77c6bbf5c66bc3d551c55",
+    "link_inventory.py": "eed0575fb4a02a3959bc66efc6537d8bcea2289c33b384faeaef856b267b156e",
+    "link_score.py": "68726f4699854e9177fa2d176ce233dbf2c2758a1ee33cf71502dbe596aea669",
+    "link_trial.py": "cea7f900ea475efaf1249350bf1dc21d74de39da2bcd9b6f23d28797aab8d6d0",
+    "math_titles.py": "136b6b62c6a21fb3a9ee69d6f309470b4e49e4604f0dec2062c78d394e054a1b",
+    "observation/sitecustomize.py": "26a6d6947dd04ee680b497ec7c1fb10d3ef3a7e7a5737e3db4ec78085bd0c235",
+    "olm_review.py": "98690e3d0dcd8bcf43acbe21e33c7c2f72818ac4308ee40ba89f040860118780",
+    "orphan_inventory.py": "65d6ac59f5e92dc2ca379bbc7de5292a7abb0e173ef6b1d9391bddbfdc98d13e",
+    "orphan_score.py": "97ff947025f7643c75df7b7603575eb6889a62060834b8372204161851a8564b",
+    "orphan_trial.py": "02fcb04d4345819e18749cc9f0ea68748cf4956ee460d9fe17b806d3a8d929d4",
+    "parameter_inventory.py": "3c9b5f81b119044f8cb5ee41233f21c0d0b56502d09c371b654329983d1725a4",
+    "parameter_score.py": "5868f5b8ee1ec3f7f12031e46be64ee11c75c21c8c0be21a5d81f9acc1f53c31",
+    "parameter_trial.py": "93e3cbffe710b96e8294a956adb01e38d07bac8315a922cfb2c3414a5d8237df",
+    "symbol_inventory.py": "d82f29268816577a201793771a812ee44d5df27fc31bcfbf578c41edaeeb3ad7",
+    "wheel_inventory.py": "8595fb0f888b196663d1b4e627a05354fbd7be9a54e8d30b737b4022580b4d59"
+  },
+  "hardware": "1ef47d20f0211de6ea03a85c8100c358aff2a4c8af851ab6080a75660a178166",
+  "inputs": "84c3bca30db88b3394fff8c22eb4ed66f542594502a5f4315721204047120161",
+  "installed_files": 56,
+  "key_commitment": "95cc435038e9c862315cb7c6d1d33331ed65c797e74311c7f294ac1582bbe4cf",
+  "max_steps_per_arm": 12,
+  "measure": "Correct minus ten times wrong, zero for review. Report coverage over all 48 and precision on suggestions. Require >=98% precision and >=50% coverage for every library and scenario. Require greater utility per scenario than every individual and deterministic control and at least systematic agreement utility at lower total time. Stop this variant on any miss. Report omissions, avoided and introduced errors, wall time including previews and count of inferences. No independent-origin claim.",
+  "models": {
+    "embed": [
+      "e5-small",
+      "614241f622f53c4eeff9890bdc4f31cfecc418b3"
+    ],
+    "embed_code": [
+      "jina-code",
+      "516f4baf13dec4ddddda8631e019b5737c8bc250"
+    ]
+  },
+  "network": {
+    "external_ipv6_routes": 0,
+    "interfaces": [
+      "lo"
+    ],
+    "ipv4_routes": 0
+  },
+  "packages": [
+    "numpy",
+    "fsspec",
+    "shapely",
+    "scipy"
+  ],
+  "policy": {
+    "max_mib": 3500,
+    "max_seconds": 45,
+    "max_steps": 3,
+    "max_threads": 1
+  },
+  "previous": "926d18285dede1a700ed4360396c7157956818bf56d25a71d7273489b29a8b80",
+  "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "python": "3.12.13",
+  "scope": "Diagnostic, four previously unscored distributions in this series. 48 summaries, 48 code snippets per library. Complete and fixed-size decoys replacing twelve targets. Same underlying summaries. Derive named parameters only from detached documentation and parse candidate signatures without execution. Only raw summaries reach the query encoders. No promotion or edits to code under review.",
+  "tracks": [
+    "complete",
+    "decoys"
+  ],
+  "versions": {
+    "numpy": "2.5.5",
+    "onnxruntime": "1.32.0",
+    "scipy": "1.18.1",
+    "tokenizers": "0.22.2"
+  },
+  "wheel": "b2046e839f52782f7c3ad695ec5207e14d9260f65e277cbaa16f037316c46db0"
+}

@@ -1,0 +1,39 @@
+{
+  "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "adapter": "6ecba10602f5581b2bd9fa7c425836836127d22359756ffd9c34a09ad176fae5",
+  "consumer": "217ae1fb6e7581ae205131b22121ae996e28161fe44f705adc0c6aa835f7c697",
+  "engine": "e49c914da7dcdf65e1c66d64c3b68cb0ffbb40752c837df49fd117e6af851a7e",
+  "helpers": {
+    "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+    "coco_inventory.py": "62676ddbc608869c45612094593340af6a7357f2beb426ea62426a64141a1cde",
+    "disconnected_trial.py": "18ed05971ff11b4a8f7e2cee97759c37c1d5014a044ba06bf9c381dc67f3299b",
+    "selection_stdio.py": "d20ede191b4dc8db9ed256fee8e1f778f485d339745cd08c74122bbe54563b03",
+    "olm_review.py": "98690e3d0dcd8bcf43acbe21e33c7c2f72818ac4308ee40ba89f040860118780",
+    "package_review.py": "d8722e1eef400b05bfd75a3e8cffe132081c997f75ecb0a56b95eab583b51718"
+  },
+  "inventory": "698c5ecbbc6be7cc45db15eead906d4f21a7387e0cf111f360f3b71ec63ffc03",
+  "network": {
+    "interfaces": [
+      "lo"
+    ],
+    "ipv4_routes": 0,
+    "external_ipv6_routes": 0
+  },
+  "policy": {
+    "risk": "standard",
+    "max_steps": 2,
+    "max_seconds": 30,
+    "max_mib": 2048,
+    "max_threads": 1
+  },
+  "slots": 20,
+  "percent": 18,
+  "prompts": [
+    "Otimiza a sele\u00e7\u00e3o",
+    "Optimize selection"
+  ],
+  "case_seconds": 240,
+  "population": "COCO 2017 validation metadata, 5000 items sorted by filename in 50 consecutive disjoint queues of 100. Prior M02 population. Diagnostic only.",
+  "design": "Each JPEG costs its uncompressed archive member size rounded up to KiB. Maximize annotation records reviewed, crowds count once. Simulated 18 percent of total KiB floored, at most 20 images. Verified stats determines transfer budget. No actual transfer or inference.",
+  "comparison": "Alternating order of standard CP-SAT and critical CP-SAT plus DP via analyze. Critical PT/EN ask, CLI, one-step denial and ratio greedy for every queue. Validate equality of objective, feasibility and proof links. Repeat only the reference DP once locally on the saved proposal to time verification. Separate first queue, no retries. Include shared setup in first queue."
+}

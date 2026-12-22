@@ -1,0 +1,266 @@
+{
+  "arms": [
+    "e5-small-best",
+    "e5-small-cost",
+    "paraphrase-minilm-best",
+    "paraphrase-minilm-cost",
+    "team-best",
+    "team-cost",
+    "defer",
+    "lexical",
+    "raw-e5",
+    "raw-mini",
+    "consensus",
+    "cascade",
+    "margin",
+    "e5-raw-fixed",
+    "e5-raw-adaptive",
+    "mini-raw-fixed",
+    "mini-raw-adaptive",
+    "team-raw-fixed",
+    "team-raw-adaptive",
+    "e5-center-fixed",
+    "e5-center-adaptive",
+    "mini-center-fixed",
+    "mini-center-adaptive",
+    "team-center-fixed",
+    "team-center-adaptive",
+    "e5-split",
+    "mini-split",
+    "team-split"
+  ],
+  "decision": "Require per application precision >=98% on each of complete, partial and sparse with >=50% source coverage on complete and partial and at least one proposal on sparse. Zero links when disjoint. Strictly lower loss than each single, lexical and defer across the four primary views per application, counting ten per wrong link, one per omitted available. Report comparison against other teams and both intermediate stresses separately. No automatic promotion.",
+  "design": "Same methods and per-view ceiling as reciprocal-plan, using the new MCP indexes. Rank in memory, no new model calls. Compare 16 singles and the previous teams, Jaccard and defer. Diagnose two unseen intermediate densities, 32 and 48 true translations per 80. Never pass view or references to policy. Freeze all proposals and routes before scoring.",
+  "fixed": {
+    "e5-center-adaptive": {
+      "bonus": 0.5,
+      "centered": true,
+      "floor": 0,
+      "power": 1,
+      "threshold": 0.825,
+      "weights": {
+        "e5-small": 100
+      }
+    },
+    "e5-center-fixed": {
+      "bonus": 0,
+      "centered": true,
+      "floor": 0,
+      "power": 0.5,
+      "threshold": 0.725,
+      "weights": {
+        "e5-small": 100
+      }
+    },
+    "e5-raw-adaptive": {
+      "bonus": 1.5,
+      "centered": false,
+      "floor": 0.05,
+      "power": 1,
+      "threshold": 0.95,
+      "weights": {
+        "e5-small": 100
+      }
+    },
+    "e5-raw-fixed": {
+      "bonus": 0,
+      "centered": false,
+      "floor": 0,
+      "power": 0.5,
+      "threshold": 0.875,
+      "weights": {
+        "e5-small": 100
+      }
+    },
+    "mini-center-adaptive": {
+      "bonus": 0,
+      "centered": true,
+      "floor": 0,
+      "power": 0.5,
+      "threshold": 0.9,
+      "weights": {
+        "paraphrase-minilm": 100
+      }
+    },
+    "mini-center-fixed": {
+      "bonus": 0,
+      "centered": true,
+      "floor": 0,
+      "power": 0.5,
+      "threshold": 0.9,
+      "weights": {
+        "paraphrase-minilm": 100
+      }
+    },
+    "mini-raw-adaptive": {
+      "bonus": 0,
+      "centered": false,
+      "floor": 0,
+      "power": 1,
+      "threshold": 0.875,
+      "weights": {
+        "paraphrase-minilm": 100
+      }
+    },
+    "mini-raw-fixed": {
+      "bonus": 0,
+      "centered": false,
+      "floor": 0,
+      "power": 1,
+      "threshold": 0.875,
+      "weights": {
+        "paraphrase-minilm": 100
+      }
+    },
+    "team-center-adaptive": {
+      "bonus": 0.5,
+      "centered": true,
+      "floor": 0,
+      "power": 0.5,
+      "threshold": 1.1,
+      "weights": {
+        "e5-small": 50,
+        "paraphrase-minilm": 50
+      }
+    },
+    "team-center-fixed": {
+      "bonus": 0,
+      "centered": true,
+      "floor": 0,
+      "power": 0.5,
+      "threshold": 0.775,
+      "weights": {
+        "e5-small": 50,
+        "paraphrase-minilm": 50
+      }
+    },
+    "team-raw-adaptive": {
+      "bonus": 1,
+      "centered": false,
+      "floor": 0,
+      "power": 1,
+      "threshold": 1.175,
+      "weights": {
+        "e5-small": 75,
+        "paraphrase-minilm": 25
+      }
+    },
+    "team-raw-fixed": {
+      "bonus": 0,
+      "centered": false,
+      "floor": 0,
+      "power": 0.5,
+      "threshold": 0.875,
+      "weights": {
+        "e5-small": 50,
+        "paraphrase-minilm": 50
+      }
+    }
+  },
+  "index": "027df5a6121a95a5de7618c40cc85fa74ca04772403d2ea7d827037e73b79fa4",
+  "inputs": "5a8ae86172f23ace3da9ee3414692523532cbcad0ea69a7d366fce2233853ab3",
+  "partition": "582082c6038d87b9b9eb144c84b1c8251bf5b057c30e26df05123b2631caf3f7",
+  "primary": "team-split",
+  "programs": {
+    "centering_trial.py": "f2282644038dcccd5869fc1f6b27123f8e74cd33826772aa34742942cceba411",
+    "reciprocal-plan.json": "6b7743ba7f06b189748293068cd7c8e7e71f8a48200d100421462919cecdf1e4",
+    "reciprocal_score.py": "1a9d3f6e7f298d6b788a7fa81044ff1ce4ee6050ea342b88436389afbb8d7bb1",
+    "results/centering-dev.json": "faed94b4f4a5c6cc5e62d4784624a68eba5587d43725220bba20632bdc7757d8",
+    "results/centering-split.json": "bb7d60ccff12e3236147d11ee2e4105ec759d957444ae5243b089352e361a0c5"
+  },
+  "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "rules": {
+    "dense": {
+      "e5": {
+        "bonus": 1.5,
+        "centered": true,
+        "floor": 0.05,
+        "power": 1,
+        "threshold": 1.05,
+        "weights": {
+          "e5-small": 100
+        }
+      },
+      "mini": {
+        "bonus": 2,
+        "centered": true,
+        "floor": 0,
+        "power": 1,
+        "threshold": 1.925,
+        "weights": {
+          "paraphrase-minilm": 100
+        }
+      },
+      "team": {
+        "bonus": 2,
+        "centered": true,
+        "floor": 0.2,
+        "power": 0.5,
+        "threshold": 1.775,
+        "weights": {
+          "e5-small": 75,
+          "paraphrase-minilm": 25
+        }
+      }
+    },
+    "sparse": {
+      "e5": {
+        "bonus": 1.5,
+        "centered": false,
+        "floor": 0,
+        "power": 1,
+        "threshold": 0.95,
+        "weights": {
+          "e5-small": 100
+        }
+      },
+      "mini": {
+        "bonus": 0,
+        "centered": false,
+        "floor": 0,
+        "power": 1,
+        "threshold": 0.875,
+        "weights": {
+          "paraphrase-minilm": 100
+        }
+      },
+      "team": {
+        "bonus": 0.5,
+        "centered": false,
+        "floor": 0,
+        "power": 1,
+        "threshold": 0.875,
+        "weights": {
+          "e5-small": 75,
+          "paraphrase-minilm": 25
+        }
+      }
+    }
+  },
+  "singles": [
+    "raw-e5",
+    "raw-mini",
+    "e5-small-best",
+    "e5-small-cost",
+    "paraphrase-minilm-best",
+    "paraphrase-minilm-cost",
+    "e5-split",
+    "mini-split",
+    "e5-raw-fixed",
+    "e5-raw-adaptive",
+    "mini-raw-fixed",
+    "mini-raw-adaptive",
+    "e5-center-fixed",
+    "e5-center-adaptive",
+    "mini-center-fixed",
+    "mini-center-adaptive"
+  ],
+  "views": {
+    "complete": 80,
+    "disjoint": 0,
+    "partial": 64,
+    "sparse": 16,
+    "three_fifths": 48,
+    "two_fifths": 32
+  }
+}

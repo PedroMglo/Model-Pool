@@ -1,0 +1,204 @@
+{
+  "lock": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "consumer": "subject-index",
+  "dataset": {
+    "dataset": "CohereLabs/Global-MMLU",
+    "license": "Apache-2.0",
+    "revision": "0e619dbeb34206cd48705a1a0ea7fb21cae09993",
+    "files": {
+      "en": {
+        "sha256": "5baec81ba97243728cc9557b2cba2f03aaeedf8232473db9f20cf995c6b0a1a9",
+        "size": 3910925,
+        "pointerSize": 132,
+        "file": "en/test-00000-of-00001.parquet"
+      },
+      "pt": {
+        "sha256": "15dda0dd7dbd8eebbe66b6f8ce6087c1f0d29b18e48b7e3b225b6dba375c1048",
+        "size": 4211041,
+        "pointerSize": 132,
+        "file": "pt/test-00000-of-00001.parquet"
+      }
+    },
+    "subjects": [
+      "high_school_geography",
+      "high_school_world_history",
+      "high_school_european_history",
+      "high_school_us_history",
+      "world_religions",
+      "prehistory"
+    ],
+    "population": "Companion stratum with every question excluded by the short trial solely because at least one of its two versions exceeds 900 characters, with the same six subjects. Lines up to 4096 characters including spaces. No truncation. No answer or metadata in inference. The same whitespace normalization, duplicates, options and view rules apply. This is supplementary, not a revision of history-design.json.",
+    "partition": "Within subject order by SHA256 of UTF-8 'v1/parallel-history/' plus sample_id, breaking ties by sample_id. Form consecutive pairs and alternate the two roles. If odd, hold out last unpaired row. Distribute pairs round-robin across ceil(pair count / 24) blocks. For each block, English first members, Portuguese matches to first members at even positions and second members elsewhere. Disjoint view uses all second members as targets. Independently sort sides by hash. No scores until all results are sealed.",
+    "primary": "E5 proposes question links. Keep only links with all four reciprocal unordered fields confirmed by E5. Test MiniLM field recovery exclusively among remaining proposals. Primary change vs E5 solo and MiniLM solo at 10 omissions per error. Measure recovery alone as a review queue. Never auto-accept additional links. Show disagreement, marginal correct and wrong, shared errors, exact options, lexical reciprocal question and field controls, both model orders, consensus, defer, and an additional MiniLM question check on recovery. Compare escalation costs even when all competitors are required.",
+    "budget": "Single block and view per composition. At most 64 total steps, each real stdio request <=120 seconds, 2 threads, 3500 MiB. Whole block including all alternatives, views, controls, preparation and evaluation <=1200s. Full lists up to 24 per side, no retries after seeing results. Reuse component evidence for joint controls. Compare CLI and ask PT/EN with analyze on each kind of input and encoder in first partial block. Verify budget/denial controls before execution.",
+    "gates": "No promotion. Partial precision >=98% in each block with decisions, strictly lower loss than both single pipelines, lexical, exact and defer, positive lower bounds for loss savings per source vs both singles with 2000 paired subject resamples, zero links on disjoint lists. A review queue gets separate counts and no acceptance credit. As a secondary check, count reviewed links and true links if review capacity per block is at most 5. Sort queue by independent MiniLM question confirmation first, then by a hash of observed row indices.",
+    "extra": "Opt in to alignment_unit=line with token pooling on both documents. Count every split and confirm that the original lines reach alignment intact. Each subject uses the same fixed criteria. No pooling with the short stratum. Each composition is joint with the evaluator."
+  },
+  "reader": "26.0.1",
+  "input": "5f648d73f600b9e4271dad695790428d355da62d63f0c8cf4cd961bb0e4c8eba",
+  "counts": {
+    "total": {
+      "missing": 0,
+      "invalid": 494,
+      "duplicate": 2,
+      "excluded": 496,
+      "universe": 1299
+    },
+    "subjects": {
+      "high_school_geography": {
+        "total": 0,
+        "unpaired": 0,
+        "sizes": []
+      },
+      "high_school_world_history": {
+        "total": 189,
+        "unpaired": 1,
+        "sizes": [
+          24,
+          24,
+          23,
+          23
+        ]
+      },
+      "high_school_european_history": {
+        "total": 129,
+        "unpaired": 1,
+        "sizes": [
+          22,
+          21,
+          21
+        ]
+      },
+      "high_school_us_history": {
+        "total": 176,
+        "unpaired": 0,
+        "sizes": [
+          22,
+          22,
+          22,
+          22
+        ]
+      },
+      "world_religions": {
+        "total": 0,
+        "unpaired": 0,
+        "sizes": []
+      },
+      "prehistory": {
+        "total": 0,
+        "unpaired": 0,
+        "sizes": []
+      }
+    }
+  },
+  "partition": "6ca1cf8f40636fc01d7e930a5b8b0ebbcf0660e65a98a6f0fa4f76569fbf52e7",
+  "engine": "6f5094b08cdbe89e4ce2bd54a04a7881eba69dadf7a5db8b4ebf1ce2b7bed14e",
+  "pins": {
+    "e5-small": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "paraphrase-minilm": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
+    "mmarco-minilm": "1427fd652930e4ba29e8149678df786c240d8825"
+  },
+  "interface": {
+    "interfaces": [
+      "lo"
+    ],
+    "ipv4_routes": 0,
+    "external_ipv6_routes": 0
+  },
+  "hardware": "ccd1597cba349700eecdffedc077b05da104afcfb213135fa63c7ecb9238b021",
+  "helpers": {
+    "history_trial.py": "5a91b2ab45ef210ad15054a3429357f5a097e613105a3702022271dbefc41954",
+    "history_score.py": "bb9d614ab3ea589974e0fad71564f37426641d79e9c8d13fb4a5c05a3d1a87c2",
+    "history_read.py": "2f6f3b8f40e78d263a274bd89975d42f834c3abc716e7a313f294af4b8f6adeb",
+    "history-design.json": "13c21b1aaca3ffb7df397325d7dba45f4bcee068b66b7cfb787a3812e9957bba",
+    "field_rescue.py": "b9affc87a35c6d602f5db87aff2bfb034f9f9929f9c20e46235064c0c80c749c",
+    "whole_score.py": "438553a3bd605b2d3bcb6a45a47667172a595f9edb8ba86bafdb905df6201733",
+    "whole_trial.py": "c034bde4ee4d8a1b76a965e4caef242a89c21290c46cbc0917d224a01713d03b",
+    "option_fields.py": "86e13c0fb6e25e36f07066942728b9da1b420b501fbf23c9d102d610dfe4230c",
+    "record_probe.py": "4094673a87236b9de39fccd5ab7a108a22859aaf654b1f27176d1736d25d9803",
+    "belebele_score.py": "9507212798b62c586f7636c913c23ab7dbc8a83cd1ffa8ed9eaa09ca9944840b",
+    "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+    "bitext.py": "5086f4555add6872f75efa2f24ff61c3d6386e2e8e3fdc6e629716dfea6134e0",
+    "cascade_trial.py": "53702ba598401a6923da8543ed53b1f772a9d7b4396929b6313a08031006f551",
+    "assignment_trial.py": "85758760afaee4b6ef4c61815026dc27b596351820cf788eb69d07fffa08297e",
+    "adaptive_trial.py": "106bb353d01e73fad07314d8cc7147e3e75fdfff4413b2119d5f51df34fa21b7",
+    "overlap_trial.py": "ed19e4e2e95a19afccef50a2a69355ad6e0a31e56a22366ec52e76762dea452f",
+    "certainty_trial.py": "ac837072a38dc6fbddbdf5c5ff8a5f1f1420e08c0246332a2c7f769038a6b3a5",
+    "olm_review.py": "98690e3d0dcd8bcf43acbe21e33c7c2f72818ac4308ee40ba89f040860118780",
+    "disconnected_trial.py": "18ed05971ff11b4a8f7e2cee97759c37c1d5014a044ba06bf9c381dc67f3299b",
+    "retrieval_diagnostic.py": "6a0fb6d17b0e251ddd34afc5804bddab14dbec630474582d7b60989852fc87f7",
+    "paired.py": "ee9014bfa4bc4918b30dd8bed73a5e658c404b1938ca7122a8039216bfe34516",
+    "belebele.py": "7d284e2cf8ebb0479701098922e15a051ddf7a6b7e7f85924e4b2921148f5975",
+    "history_long.py": "a41a60fe99abdf534d2f1ca296ebc18438d6100a4c4787070beaafb771b1b118",
+    "history-long-design.json": "f56065bcad9118e5e9b0399c961d6b49de8cdb66b252bf173c144e8acb27a0e4"
+  },
+  "reference": "0dff86b069266c29e61d72bd6bd85ebc7f91f3303d8f6e614b8e9575b6bb1842",
+  "arms": {
+    "e5-small": {
+      "inputs": {
+        "alignment_mode": "reciprocal",
+        "alignment_overflow": "pool",
+        "alignment_unit": "line"
+      },
+      "policy": {
+        "max_seconds": 120,
+        "max_mib": 3500,
+        "max_threads": 2,
+        "max_steps": 36,
+        "exclude_models": [
+          "paraphrase-minilm"
+        ]
+      }
+    },
+    "paraphrase-minilm": {
+      "inputs": {
+        "alignment_mode": "reciprocal",
+        "alignment_overflow": "pool",
+        "alignment_unit": "line"
+      },
+      "policy": {
+        "max_seconds": 120,
+        "max_mib": 3500,
+        "max_threads": 2,
+        "max_steps": 36,
+        "exclude_models": [
+          "e5-small"
+        ]
+      }
+    }
+  },
+  "tasks": [
+    [
+      "question",
+      "e5-small",
+      0
+    ],
+    [
+      "question",
+      "paraphrase-minilm",
+      0
+    ],
+    [
+      "fields",
+      "e5-small",
+      0
+    ],
+    [
+      "fields",
+      "paraphrase-minilm",
+      0
+    ]
+  ],
+  "prompts": [
+    "Alinha as passagens",
+    "Align the passages"
+  ],
+  "rule": {
+    "size": 4,
+    "minimum": 4
+  },
+  "jobs": 5,
+  "case_seconds": 1200,
+  "steps": 64,
+  "short_plan": "f29e2cdc6cfc5d6e8a4a67ed50e0f441edd90a30641386f8cf989fbc465df5ff"
+}

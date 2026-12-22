@@ -1,0 +1,48 @@
+{
+  "archives": {
+    "banking77": {
+      "plan": "881d6c183426d760f74090ab068595dbebf85af51256229f8b906932e16e1cd2",
+      "predictions": "1f660801bb4051be2e4d986493de56b30701554b5db3f10d679d899096dce805",
+      "vectors": "70a4cb423d9b57d15a65e5f5f5518b728f66ca1a2d2d0a66cd73c3368c04ac8b"
+    },
+    "clinc": {
+      "plan": "8ff290cf1b9e38042998e3b2742023a7041f2a761bd8750f1d79b3c85b08f36f",
+      "predictions": "46ddb0e951fee28d1359e69bd23afb0dab3436639902a9cc4fd5e454bb8c6d94",
+      "vectors": "9add0b76dee9b418926cf5bfe79adef526745c9d0f2db8573335dc84f02ae0d7"
+    }
+  },
+  "costs": [
+    [
+      1,
+      1
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      2,
+      1
+    ]
+  ],
+  "design": "Open catalogues only. Reconstruct the prior BM25, E5, MiniLM ranks. Check BM25 protected groups via MCP for each request. When still possible check both encoder orders in separate calls. Preserve original fusion order. Diagnostic PT/EN ask and CLI plus critical stop at each new depth per population. No fresh model call, target labels or retries.",
+  "engine": "1ca8cb09372f461595db8b67b156b3e0b22211d51ad1120359cc9990f0b16a58",
+  "guard": "df6dfe32e03d499955aa1c1e69009d96e830d944126b43b6ca297b82d77cc271",
+  "helpers": {
+    "../examples/reserved_order.py": "27369ead9f507a896655be08fe6057465cb363a7e5043f903e1d118413d74ad2",
+    "banking_read.py": "4e94244d2371e6444679fe591bb1f9640c5833220186e2a2de0b2f68b951f458",
+    "clinc_read.py": "9c43b5f99d0c345ecd1f0c21ec57fc71c22bff44260e42622b798012772eaa2f",
+    "clinc_trial.py": "8885a65132c0fd9c6c3b9133e01165846d448985255a7e2061bc7652e9d1ecc6",
+    "clinc_vectors.py": "42413dfefc8656091658ec2350c2c193d4e76beb5f9c6d4f85306cf32e133bac",
+    "reserved_order.py": "938c21ec6a6bd12aa9059032ac608b5b5e02625cd76495a443523383258038ce"
+  },
+  "metric": "Primary estimated query count with equal unit prices. Also price ratios 1:2 and 2:1, no batch or latency claim. Require no lost original proposal and conditional order strictly cheaper than both fixed orders and global in every transfer before further investigation. Already known populations, no promotion.",
+  "rule": "Fit lookup order on Banking77 alone. Choose higher historical probability of disqualifying the ballot per unit cost. Condition on leading label support among top eight BM25, pool strata below 32. Ties prefer cheaper then E5. CLINC and both MInDS languages untouched by fitting.",
+  "seconds_per_population": 1200,
+  "sizes": {
+    "banking77": 3080,
+    "clinc": 5500,
+    "en-US": 563,
+    "pt-PT": 604
+  }
+}

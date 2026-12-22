@@ -1,0 +1,1284 @@
+{
+  "cases": 67,
+  "failed": [],
+  "metrics": {
+    "forecast": {
+      "n": 40,
+      "mae": 0.10223176691729324,
+      "last_mae": 0.164
+    },
+    "monthly": {
+      "n": 72,
+      "mae": 0.15914333774785244,
+      "last_mae": 0.1461111111111111,
+      "seasonal_mae": 0.16819444444444442
+    },
+    "retrieval": {
+      "mrr": 0.9166666666666666,
+      "recall_at_1": 0.8333333333333334,
+      "recall_at_3": 1.0
+    },
+    "briefing_pt": {
+      "mean_event_cer": 0.0,
+      "wer": 0.2903225806451613,
+      "slides_seen": 7,
+      "expected_cuts": 6,
+      "cuts": [
+        6.0,
+        12.0,
+        18.0,
+        24.0,
+        30.0,
+        36.0
+      ],
+      "aligned_samples": 10
+    },
+    "briefing_en": {
+      "mean_event_cer": 0.0,
+      "wer": 0.016129032258064516,
+      "slides_seen": 7,
+      "expected_cuts": 6,
+      "cuts": [
+        6.0,
+        12.0,
+        18.0,
+        24.0,
+        30.0,
+        36.0
+      ],
+      "aligned_samples": 8
+    },
+    "concurrency": {
+      "preview_available": true,
+      "withheld_revoked_result": true
+    },
+    "execution": {
+      "p50_ms": 462.0,
+      "p95_ms": 5847,
+      "max_kib": 1202068,
+      "ok": 48,
+      "generations": 0
+    }
+  },
+  "runs": [
+    {
+      "case": "ram-by-language",
+      "status": "ok",
+      "steps": [
+        "stats"
+      ],
+      "loads": 0,
+      "elapsed_ms": 2,
+      "peak_kib": 0,
+      "issues": [],
+      "passed": true
+    },
+    {
+      "case": "slow-jobs",
+      "status": "ok",
+      "steps": [
+        "rows"
+      ],
+      "loads": 0,
+      "elapsed_ms": 1,
+      "peak_kib": 0,
+      "issues": [],
+      "passed": true
+    },
+    {
+      "case": "latency-slo",
+      "status": "ok",
+      "steps": [
+        "stats"
+      ],
+      "loads": 0,
+      "elapsed_ms": 1,
+      "peak_kib": 0,
+      "issues": [],
+      "passed": true
+    },
+    {
+      "case": "missing-measurement",
+      "status": "clarify",
+      "steps": [],
+      "loads": 0,
+      "elapsed_ms": 1,
+      "peak_kib": 0,
+      "issues": [
+        "column"
+      ],
+      "passed": true
+    },
+    {
+      "case": "ambiguous-filter",
+      "status": "clarify",
+      "steps": [],
+      "loads": 0,
+      "elapsed_ms": 0,
+      "peak_kib": 0,
+      "issues": [
+        "ambiguous"
+      ],
+      "passed": true
+    },
+    {
+      "case": "excluded-predicate",
+      "status": "ok",
+      "steps": [
+        "stats"
+      ],
+      "loads": 0,
+      "elapsed_ms": 1,
+      "peak_kib": 0,
+      "issues": [],
+      "passed": true
+    },
+    {
+      "case": "aggregate-privacy",
+      "status": "ok",
+      "steps": [
+        "stats"
+      ],
+      "loads": 0,
+      "elapsed_ms": 1,
+      "peak_kib": 0,
+      "issues": [],
+      "passed": true
+    },
+    {
+      "case": "tail-risk",
+      "status": "ok",
+      "steps": [
+        "stats",
+        "anomalies"
+      ],
+      "loads": 0,
+      "elapsed_ms": 1,
+      "peak_kib": 0,
+      "issues": [],
+      "passed": true
+    },
+    {
+      "case": "chronology",
+      "status": "ok",
+      "steps": [
+        "stats",
+        "forecast"
+      ],
+      "loads": 0,
+      "elapsed_ms": 235,
+      "peak_kib": 61472,
+      "issues": [],
+      "passed": true
+    },
+    {
+      "case": "aggregate-privacy-pt",
+      "status": "ok",
+      "steps": [
+        "stats"
+      ],
+      "loads": 0,
+      "elapsed_ms": 1,
+      "peak_kib": 0,
+      "issues": [],
+      "passed": true
+    },
+    {
+      "case": "conflicting-order",
+      "status": "partial",
+      "steps": [
+        "stats",
+        "rows"
+      ],
+      "loads": 0,
+      "elapsed_ms": 2,
+      "peak_kib": 0,
+      "issues": [
+        "chronology"
+      ],
+      "passed": true
+    },
+    {
+      "case": "release-api",
+      "status": "ok",
+      "steps": [
+        "literal",
+        "inspect_python",
+        "inspect_python"
+      ],
+      "loads": 0,
+      "elapsed_ms": 411,
+      "peak_kib": 61664,
+      "issues": [],
+      "passed": true
+    },
+    {
+      "case": "holdout-3-134",
+      "status": "ok",
+      "steps": [
+        "stats",
+        "anomalies",
+        "forecast"
+      ],
+      "loads": 0,
+      "elapsed_ms": 251,
+      "peak_kib": 61664,
+      "issues": [],
+      "passed": true
+    },
+    {
+      "case": "holdout-3-137",
+      "status": "ok",
+      "steps": [
+        "stats",
+        "anomalies",
+        "forecast"
+      ],
+      "loads": 0,
+      "elapsed_ms": 216,
+      "peak_kib": 61664,
+      "issues": [],
+      "passed": true
+    },
+    {
+      "case": "holdout-3-140",
+      "status": "ok",
+      "steps": [
+        "stats",
+        "anomalies",
+        "forecast"
+      ],
+      "loads": 0,
+      "elapsed_ms": 209,
+      "peak_kib": 61664,
+      "issues": [],
+      "passed": true
+    },
+    {
+      "case": "holdout-3-143",
+      "status": "ok",
+      "steps": [
+        "stats",
+        "anomalies",
+        "forecast"
+      ],
+      "loads": 0,
+      "elapsed_ms": 203,
+      "peak_kib": 61664,
+      "issues": [],
+      "passed": true
+    },
+    {
+      "case": "holdout-7-118",
+      "status": "ok",
+      "steps": [
+        "stats",
+        "anomalies",
+        "forecast"
+      ],
+      "loads": 0,
+      "elapsed_ms": 205,
+      "peak_kib": 61664,
+      "issues": [],
+      "passed": true
+    },
+    {
+      "case": "holdout-7-125",
+      "status": "ok",
+      "steps": [
+        "stats",
+        "anomalies",
+        "forecast"
+      ],
+      "loads": 0,
+      "elapsed_ms": 204,
+      "peak_kib": 61856,
+      "issues": [],
+      "passed": true
+    },
+    {
+      "case": "holdout-7-132",
+      "status": "ok",
+      "steps": [
+        "stats",
+        "anomalies",
+        "forecast"
+      ],
+      "loads": 0,
+      "elapsed_ms": 206,
+      "peak_kib": 61856,
+      "issues": [],
+      "passed": true
+    },
+    {
+      "case": "holdout-7-139",
+      "status": "ok",
+      "steps": [
+        "stats",
+        "anomalies",
+        "forecast"
+      ],
+      "loads": 0,
+      "elapsed_ms": 205,
+      "peak_kib": 61856,
+      "issues": [],
+      "passed": true
+    },
+    {
+      "case": "monthly-648",
+      "status": "ok",
+      "steps": [
+        "stats",
+        "anomalies",
+        "forecast"
+      ],
+      "loads": 0,
+      "elapsed_ms": 207,
+      "peak_kib": 61856,
+      "issues": [],
+      "passed": true
+    },
+    {
+      "case": "monthly-660",
+      "status": "ok",
+      "steps": [
+        "stats",
+        "anomalies",
+        "forecast"
+      ],
+      "loads": 0,
+      "elapsed_ms": 207,
+      "peak_kib": 62048,
+      "issues": [],
+      "passed": true
+    },
+    {
+      "case": "monthly-672",
+      "status": "ok",
+      "steps": [
+        "stats",
+        "anomalies",
+        "forecast"
+      ],
+      "loads": 0,
+      "elapsed_ms": 209,
+      "peak_kib": 62048,
+      "issues": [],
+      "passed": true
+    },
+    {
+      "case": "monthly-684",
+      "status": "ok",
+      "steps": [
+        "stats",
+        "anomalies",
+        "forecast"
+      ],
+      "loads": 0,
+      "elapsed_ms": 213,
+      "peak_kib": 62048,
+      "issues": [],
+      "passed": true
+    },
+    {
+      "case": "monthly-696",
+      "status": "ok",
+      "steps": [
+        "stats",
+        "anomalies",
+        "forecast"
+      ],
+      "loads": 0,
+      "elapsed_ms": 207,
+      "peak_kib": 62048,
+      "issues": [],
+      "passed": true
+    },
+    {
+      "case": "monthly-708",
+      "status": "ok",
+      "steps": [
+        "stats",
+        "anomalies",
+        "forecast"
+      ],
+      "loads": 0,
+      "elapsed_ms": 214,
+      "peak_kib": 62048,
+      "issues": [],
+      "passed": true
+    },
+    {
+      "case": "missing-observation",
+      "status": "clarify",
+      "steps": [],
+      "loads": 0,
+      "elapsed_ms": 1,
+      "peak_kib": 0,
+      "issues": [
+        "incomplete_column",
+        "incomplete_column"
+      ],
+      "passed": true
+    },
+    {
+      "case": "pt-balanced",
+      "status": "ok",
+      "steps": [
+        "read_page",
+        "read_page",
+        "invoice",
+        "fields",
+        "literal"
+      ],
+      "loads": 0,
+      "elapsed_ms": 481,
+      "peak_kib": 62624,
+      "issues": [],
+      "passed": true
+    },
+    {
+      "case": "pt-one-cent",
+      "status": "partial",
+      "steps": [
+        "read_page",
+        "read_page",
+        "fields",
+        "literal"
+      ],
+      "loads": 0,
+      "elapsed_ms": 469,
+      "peak_kib": 62624,
+      "issues": [
+        "balance_mismatch"
+      ],
+      "passed": true
+    },
+    {
+      "case": "pt-mixed",
+      "status": "partial",
+      "steps": [
+        "read_page",
+        "read_page",
+        "fields",
+        "literal"
+      ],
+      "loads": 0,
+      "elapsed_ms": 485,
+      "peak_kib": 62624,
+      "issues": [
+        "currency_mismatch"
+      ],
+      "passed": true
+    },
+    {
+      "case": "pt-two-bills",
+      "status": "partial",
+      "steps": [
+        "read_page",
+        "read_page",
+        "read_page",
+        "fields",
+        "literal"
+      ],
+      "loads": 0,
+      "elapsed_ms": 693,
+      "peak_kib": 62624,
+      "issues": [
+        "multiple_invoices"
+      ],
+      "passed": true
+    },
+    {
+      "case": "pt-missing-tax",
+      "status": "partial",
+      "steps": [
+        "read_page",
+        "read_page",
+        "invoice",
+        "fields",
+        "literal"
+      ],
+      "loads": 0,
+      "elapsed_ms": 470,
+      "peak_kib": 62624,
+      "issues": [
+        "arithmetic_unverified"
+      ],
+      "passed": true
+    },
+    {
+      "case": "pt-duplicate-payment",
+      "status": "partial",
+      "steps": [
+        "read_page",
+        "read_page",
+        "fields",
+        "literal"
+      ],
+      "loads": 0,
+      "elapsed_ms": 447,
+      "peak_kib": 62624,
+      "issues": [
+        "duplicate_adjustment"
+      ],
+      "passed": true
+    },
+    {
+      "case": "pt-malformed",
+      "status": "partial",
+      "steps": [
+        "read_page",
+        "read_page",
+        "fields",
+        "literal"
+      ],
+      "loads": 0,
+      "elapsed_ms": 451,
+      "peak_kib": 62624,
+      "issues": [
+        "invalid_amount"
+      ],
+      "passed": true
+    },
+    {
+      "case": "scan-pt",
+      "status": "ok",
+      "steps": [
+        "read_page",
+        "invoice",
+        "fields",
+        "literal"
+      ],
+      "loads": 1,
+      "elapsed_ms": 1547,
+      "peak_kib": 180792,
+      "issues": [],
+      "passed": true
+    },
+    {
+      "case": "en-balanced",
+      "status": "ok",
+      "steps": [
+        "read_page",
+        "read_page",
+        "invoice",
+        "fields",
+        "literal"
+      ],
+      "loads": 0,
+      "elapsed_ms": 485,
+      "peak_kib": 62624,
+      "issues": [],
+      "passed": true
+    },
+    {
+      "case": "en-one-cent",
+      "status": "partial",
+      "steps": [
+        "read_page",
+        "read_page",
+        "fields",
+        "literal"
+      ],
+      "loads": 0,
+      "elapsed_ms": 461,
+      "peak_kib": 62816,
+      "issues": [
+        "balance_mismatch"
+      ],
+      "passed": true
+    },
+    {
+      "case": "en-mixed",
+      "status": "partial",
+      "steps": [
+        "read_page",
+        "read_page",
+        "fields",
+        "literal"
+      ],
+      "loads": 0,
+      "elapsed_ms": 463,
+      "peak_kib": 62816,
+      "issues": [
+        "currency_mismatch"
+      ],
+      "passed": true
+    },
+    {
+      "case": "en-two-bills",
+      "status": "partial",
+      "steps": [
+        "read_page",
+        "read_page",
+        "read_page",
+        "fields",
+        "literal"
+      ],
+      "loads": 0,
+      "elapsed_ms": 707,
+      "peak_kib": 62816,
+      "issues": [
+        "multiple_invoices"
+      ],
+      "passed": true
+    },
+    {
+      "case": "en-missing-tax",
+      "status": "partial",
+      "steps": [
+        "read_page",
+        "read_page",
+        "invoice",
+        "fields",
+        "literal"
+      ],
+      "loads": 0,
+      "elapsed_ms": 455,
+      "peak_kib": 62816,
+      "issues": [
+        "arithmetic_unverified"
+      ],
+      "passed": true
+    },
+    {
+      "case": "en-duplicate-payment",
+      "status": "partial",
+      "steps": [
+        "read_page",
+        "read_page",
+        "fields",
+        "literal"
+      ],
+      "loads": 0,
+      "elapsed_ms": 463,
+      "peak_kib": 62816,
+      "issues": [
+        "duplicate_adjustment"
+      ],
+      "passed": true
+    },
+    {
+      "case": "en-malformed",
+      "status": "partial",
+      "steps": [
+        "read_page",
+        "read_page",
+        "fields",
+        "literal"
+      ],
+      "loads": 0,
+      "elapsed_ms": 482,
+      "peak_kib": 62816,
+      "issues": [
+        "invalid_amount"
+      ],
+      "passed": true
+    },
+    {
+      "case": "scan-en",
+      "status": "ok",
+      "steps": [
+        "read_page",
+        "invoice",
+        "fields",
+        "literal"
+      ],
+      "loads": 1,
+      "elapsed_ms": 1558,
+      "peak_kib": 179824,
+      "issues": [],
+      "passed": true
+    },
+    {
+      "case": "support-1",
+      "status": "ok",
+      "steps": [
+        "embed",
+        "rerank",
+        "count"
+      ],
+      "loads": 2,
+      "elapsed_ms": 5789,
+      "peak_kib": 1202068,
+      "issues": [],
+      "passed": true,
+      "rank": 1
+    },
+    {
+      "case": "support-2",
+      "status": "ok",
+      "steps": [
+        "embed",
+        "rerank",
+        "count"
+      ],
+      "loads": 2,
+      "elapsed_ms": 5847,
+      "peak_kib": 1200480,
+      "issues": [],
+      "passed": true,
+      "rank": 1
+    },
+    {
+      "case": "support-3",
+      "status": "ok",
+      "steps": [
+        "embed",
+        "rerank",
+        "count"
+      ],
+      "loads": 2,
+      "elapsed_ms": 5903,
+      "peak_kib": 1201652,
+      "issues": [],
+      "passed": true,
+      "rank": 1
+    },
+    {
+      "case": "support-4",
+      "status": "ok",
+      "steps": [
+        "embed",
+        "rerank",
+        "count"
+      ],
+      "loads": 2,
+      "elapsed_ms": 5586,
+      "peak_kib": 1201604,
+      "issues": [],
+      "passed": true,
+      "rank": 1
+    },
+    {
+      "case": "support-5",
+      "status": "ok",
+      "steps": [
+        "embed",
+        "rerank",
+        "count"
+      ],
+      "loads": 2,
+      "elapsed_ms": 5577,
+      "peak_kib": 1201000,
+      "issues": [],
+      "passed": true,
+      "rank": 2
+    },
+    {
+      "case": "support-6",
+      "status": "ok",
+      "steps": [
+        "embed",
+        "rerank",
+        "count"
+      ],
+      "loads": 2,
+      "elapsed_ms": 5304,
+      "peak_kib": 1200804,
+      "issues": [],
+      "passed": true,
+      "rank": 1
+    },
+    {
+      "case": "support-7",
+      "status": "ok",
+      "steps": [
+        "embed",
+        "rerank",
+        "count"
+      ],
+      "loads": 2,
+      "elapsed_ms": 5346,
+      "peak_kib": 1200980,
+      "issues": [],
+      "passed": true,
+      "rank": 1
+    },
+    {
+      "case": "support-8",
+      "status": "ok",
+      "steps": [
+        "embed",
+        "rerank",
+        "count"
+      ],
+      "loads": 2,
+      "elapsed_ms": 5629,
+      "peak_kib": 1201040,
+      "issues": [],
+      "passed": true,
+      "rank": 1
+    },
+    {
+      "case": "support-9",
+      "status": "ok",
+      "steps": [
+        "embed",
+        "rerank",
+        "count"
+      ],
+      "loads": 2,
+      "elapsed_ms": 5759,
+      "peak_kib": 1201996,
+      "issues": [],
+      "passed": true,
+      "rank": 1
+    },
+    {
+      "case": "support-10",
+      "status": "ok",
+      "steps": [
+        "embed",
+        "rerank",
+        "count"
+      ],
+      "loads": 2,
+      "elapsed_ms": 6196,
+      "peak_kib": 1201504,
+      "issues": [],
+      "passed": true,
+      "rank": 1
+    },
+    {
+      "case": "support-11",
+      "status": "ok",
+      "steps": [
+        "embed",
+        "rerank",
+        "count"
+      ],
+      "loads": 2,
+      "elapsed_ms": 6049,
+      "peak_kib": 1201456,
+      "issues": [],
+      "passed": true,
+      "rank": 1
+    },
+    {
+      "case": "support-12",
+      "status": "ok",
+      "steps": [
+        "embed",
+        "rerank",
+        "count"
+      ],
+      "loads": 2,
+      "elapsed_ms": 5804,
+      "peak_kib": 1201768,
+      "issues": [],
+      "passed": true,
+      "rank": 2
+    },
+    {
+      "case": "editing-pt",
+      "status": "ok",
+      "steps": [
+        "media_info",
+        "analyze_video"
+      ],
+      "loads": 0,
+      "elapsed_ms": 945,
+      "peak_kib": 89232,
+      "issues": [],
+      "passed": true
+    },
+    {
+      "case": "index-pt",
+      "status": "ok",
+      "steps": [
+        "media_info",
+        "analyze_video"
+      ],
+      "loads": 2,
+      "elapsed_ms": 5727,
+      "peak_kib": 376872,
+      "issues": [],
+      "passed": true
+    },
+    {
+      "case": "locate-pt",
+      "status": "ok",
+      "steps": [
+        "media_info",
+        "analyze_video",
+        "literal"
+      ],
+      "loads": 1,
+      "elapsed_ms": 5034,
+      "peak_kib": 141772,
+      "issues": [],
+      "passed": true
+    },
+    {
+      "case": "spoken-pt",
+      "status": "ok",
+      "steps": [
+        "media_info",
+        "analyze_video",
+        "literal"
+      ],
+      "loads": 1,
+      "elapsed_ms": 2859,
+      "peak_kib": 352992,
+      "issues": [],
+      "passed": true
+    },
+    {
+      "case": "uncertain-track-pt",
+      "status": "partial",
+      "steps": [
+        "media_info"
+      ],
+      "loads": 0,
+      "elapsed_ms": 305,
+      "peak_kib": 68128,
+      "issues": [
+        "track"
+      ],
+      "passed": true
+    },
+    {
+      "case": "editing-en",
+      "status": "ok",
+      "steps": [
+        "media_info",
+        "analyze_video"
+      ],
+      "loads": 0,
+      "elapsed_ms": 967,
+      "peak_kib": 89844,
+      "issues": [],
+      "passed": true
+    },
+    {
+      "case": "index-en",
+      "status": "ok",
+      "steps": [
+        "media_info",
+        "analyze_video"
+      ],
+      "loads": 2,
+      "elapsed_ms": 5613,
+      "peak_kib": 379444,
+      "issues": [],
+      "passed": true
+    },
+    {
+      "case": "locate-en",
+      "status": "ok",
+      "steps": [
+        "media_info",
+        "analyze_video",
+        "literal"
+      ],
+      "loads": 1,
+      "elapsed_ms": 5042,
+      "peak_kib": 141880,
+      "issues": [],
+      "passed": true
+    },
+    {
+      "case": "spoken-en",
+      "status": "ok",
+      "steps": [
+        "media_info",
+        "analyze_video",
+        "literal"
+      ],
+      "loads": 1,
+      "elapsed_ms": 2658,
+      "peak_kib": 353284,
+      "issues": [],
+      "passed": true
+    },
+    {
+      "case": "uncertain-track-en",
+      "status": "partial",
+      "steps": [
+        "media_info"
+      ],
+      "loads": 0,
+      "elapsed_ms": 311,
+      "peak_kib": 68156,
+      "issues": [
+        "track"
+      ],
+      "passed": true
+    },
+    {
+      "case": "concurrent-editor",
+      "status": "error",
+      "steps": [],
+      "loads": null,
+      "elapsed_ms": null,
+      "peak_kib": null,
+      "issues": [
+        "busy"
+      ],
+      "passed": true
+    },
+    {
+      "case": "editor-recovery",
+      "status": "ok",
+      "steps": [
+        "media_info",
+        "analyze_video"
+      ],
+      "loads": 0,
+      "elapsed_ms": 769,
+      "peak_kib": 73248,
+      "issues": [],
+      "passed": true
+    }
+  ],
+  "isolated_meeting_repeat": {
+    "cases": 12,
+    "failed": [],
+    "metrics": {
+      "briefing_pt": {
+        "mean_event_cer": 0.0,
+        "wer": 0.2903225806451613,
+        "slides_seen": 7,
+        "expected_cuts": 6,
+        "cuts": [
+          6.0,
+          12.0,
+          18.0,
+          24.0,
+          30.0,
+          36.0
+        ],
+        "aligned_samples": 10
+      },
+      "briefing_en": {
+        "mean_event_cer": 0.0,
+        "wer": 0.016129032258064516,
+        "slides_seen": 7,
+        "expected_cuts": 6,
+        "cuts": [
+          6.0,
+          12.0,
+          18.0,
+          24.0,
+          30.0,
+          36.0
+        ],
+        "aligned_samples": 8
+      },
+      "concurrency": {
+        "preview_available": true,
+        "withheld_revoked_result": true
+      },
+      "execution": {
+        "p50_ms": 2719,
+        "p95_ms": 5893,
+        "max_kib": 376944,
+        "ok": 9,
+        "generations": 0
+      }
+    },
+    "runs": [
+      {
+        "case": "editing-pt",
+        "status": "ok",
+        "steps": [
+          "media_info",
+          "analyze_video"
+        ],
+        "loads": 0,
+        "elapsed_ms": 963,
+        "peak_kib": 89628,
+        "issues": [],
+        "passed": true
+      },
+      {
+        "case": "index-pt",
+        "status": "ok",
+        "steps": [
+          "media_info",
+          "analyze_video"
+        ],
+        "loads": 2,
+        "elapsed_ms": 5893,
+        "peak_kib": 376944,
+        "issues": [],
+        "passed": true
+      },
+      {
+        "case": "locate-pt",
+        "status": "ok",
+        "steps": [
+          "media_info",
+          "analyze_video",
+          "literal"
+        ],
+        "loads": 1,
+        "elapsed_ms": 5314,
+        "peak_kib": 142492,
+        "issues": [],
+        "passed": true
+      },
+      {
+        "case": "spoken-pt",
+        "status": "ok",
+        "steps": [
+          "media_info",
+          "analyze_video",
+          "literal"
+        ],
+        "loads": 1,
+        "elapsed_ms": 2894,
+        "peak_kib": 353796,
+        "issues": [],
+        "passed": true
+      },
+      {
+        "case": "uncertain-track-pt",
+        "status": "partial",
+        "steps": [
+          "media_info"
+        ],
+        "loads": 0,
+        "elapsed_ms": 317,
+        "peak_kib": 66460,
+        "issues": [
+          "track"
+        ],
+        "passed": true
+      },
+      {
+        "case": "editing-en",
+        "status": "ok",
+        "steps": [
+          "media_info",
+          "analyze_video"
+        ],
+        "loads": 0,
+        "elapsed_ms": 999,
+        "peak_kib": 89644,
+        "issues": [],
+        "passed": true
+      },
+      {
+        "case": "index-en",
+        "status": "ok",
+        "steps": [
+          "media_info",
+          "analyze_video"
+        ],
+        "loads": 2,
+        "elapsed_ms": 5669,
+        "peak_kib": 376868,
+        "issues": [],
+        "passed": true
+      },
+      {
+        "case": "locate-en",
+        "status": "ok",
+        "steps": [
+          "media_info",
+          "analyze_video",
+          "literal"
+        ],
+        "loads": 1,
+        "elapsed_ms": 5056,
+        "peak_kib": 141700,
+        "issues": [],
+        "passed": true
+      },
+      {
+        "case": "spoken-en",
+        "status": "ok",
+        "steps": [
+          "media_info",
+          "analyze_video",
+          "literal"
+        ],
+        "loads": 1,
+        "elapsed_ms": 2719,
+        "peak_kib": 353332,
+        "issues": [],
+        "passed": true
+      },
+      {
+        "case": "uncertain-track-en",
+        "status": "partial",
+        "steps": [
+          "media_info"
+        ],
+        "loads": 0,
+        "elapsed_ms": 310,
+        "peak_kib": 66076,
+        "issues": [
+          "track"
+        ],
+        "passed": true
+      },
+      {
+        "case": "concurrent-editor",
+        "status": "error",
+        "steps": [],
+        "loads": null,
+        "elapsed_ms": null,
+        "peak_kib": null,
+        "issues": [
+          "busy"
+        ],
+        "passed": true
+      },
+      {
+        "case": "editor-recovery",
+        "status": "ok",
+        "steps": [
+          "media_info",
+          "analyze_video"
+        ],
+        "loads": 0,
+        "elapsed_ms": 784,
+        "peak_kib": 73292,
+        "issues": [],
+        "passed": true
+      }
+    ]
+  },
+  "regression": [
+    {
+      "split": "dev",
+      "n": 186,
+      "passed": 186,
+      "failed": [],
+      "supported": 149,
+      "selection": 1.0,
+      "accepted": 149,
+      "precision": 1.0,
+      "coverage": 0.8010752688172043,
+      "resolved_without_generation": 1.0,
+      "p50_ms": 207.92524251737632,
+      "p95_ms": 585.0813479628414,
+      "requests_per_second": 6.2204603510089385,
+      "peak_tree_kib": 65756,
+      "loads": 0,
+      "generations": 0
+    },
+    {
+      "split": "final",
+      "n": 145,
+      "passed": 145,
+      "failed": [],
+      "supported": 115,
+      "selection": 1.0,
+      "accepted": 115,
+      "precision": 1.0,
+      "coverage": 0.7931034482758621,
+      "resolved_without_generation": 1.0,
+      "p50_ms": 207.40403595846146,
+      "p95_ms": 615.9578709630296,
+      "requests_per_second": 5.979093371783839,
+      "peak_tree_kib": 65764,
+      "loads": 0,
+      "generations": 0
+    }
+  ]
+}

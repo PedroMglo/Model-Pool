@@ -1,0 +1,67 @@
+{
+  "controls": "One session per partition, concurrent under one consumer. A second consumer must fail before each measurement. Revoke and check every grant. First and last of each partition also have CLI parity and exclusion checks. Wall clock and peak process tree per ask.",
+  "datasets": {
+    "coraa": "813e3f3396ccccdbfb6d846b9e67d56befae9da5c4ccb27fcb6cdeaf76acf64e",
+    "minds": "49839c951c56a763660c2f788fe90a200718287914b6be8f197a91c11dcd73e4"
+  },
+  "engine": "d8680a1b0a9c780e51dcc1126b512825a7c9355bdc47fd0ba13d9182cfcfc9fa",
+  "evaluation": "The prior fail-fast run stopped on CLI parity during contention. Retain all calls for operation metrics. Exclude the first eight clips of each partition from quality qualification, including every clip reached by the original run. No retry per call under queued admission. Group both MInDS locales together as one origin. Track complete correctness including display in each request language separately.",
+  "exclude_prefix": 8,
+  "hardware": "1ef47d20f0211de6ea03a85c8100c358aff2a4c8af851ab6080a75660a178166",
+  "helpers": {
+    "audio_info.py": "e726b7e7a849f646a6aea083f80d2a7e2b1ad20333a4cae5f68b842b5f16ae0d",
+    "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+    "context_migration.py": "1eb64558a732ccbcd448c2e835911bfb0ddd84bd9fbf2e90b524cd063e57e007",
+    "coraa.py": "751d1e23288964f76f27167bfba51a3bf0de310a20dc115e96e87353e9ed43b9",
+    "disconnected_trial.py": "18ed05971ff11b4a8f7e2cee97759c37c1d5014a044ba06bf9c381dc67f3299b",
+    "faquad_score.py": "b37f127d42be7e205c2d9073c0169b9226e374ec4a5e17657f976f377ed54058",
+    "isolation_probe.py": "baef16422f7bd164c8f02a5336391f901839c1f31cd77c6bbf5c66bc3d551c55",
+    "observation/sitecustomize.py": "26a6d6947dd04ee680b497ec7c1fb10d3ef3a7e7a5737e3db4ec78085bd0c235",
+    "pcm_reader.py": "3c8c7810b580a72fe12fb2a5e72c3bf3d38f910e780213adea00da79540a71ed",
+    "pcm_reference.py": "9590e38989e5599d405189539a6c71cad60d568d9f5332d08e913b840912bc73",
+    "pcm_trial.py": "a31642c3765d16a62920d1a45bab9c8a79137e57f8f41abb60ac37a532f71b04"
+  },
+  "initial_plan": "c362c234a23beb026f9ba4e389db61bfb4a32c30e4f4aa2db34bc8921f6e0b31",
+  "inputs": {
+    "coraa": "7b392b4a09d53b8572d2b2748aa89156afb86b062d27267840f0287441fca8d0",
+    "en-US": "21d3319a5058f11bc15ad2550c3ced2fedc8b82c896b0e373be1b65cdb428240",
+    "pt-PT": "77b89bfdc7cde43924b135a440d3beaeec7d2f5c5b833a6aa2dde06b711f0798"
+  },
+  "policy": {
+    "exclude": [
+      "transcribe"
+    ],
+    "max_mib": 1024,
+    "max_seconds": 20,
+    "max_steps": 1,
+    "max_threads": 1
+  },
+  "prompts": {
+    "en": [
+      "Give the duration and metadata without transcription.",
+      "What is the sample rate and how many audio channels are there?",
+      "How long is this recording? Report the codec, sampling frequency and channel count."
+    ],
+    "pt": [
+      "Qual a dura\u00e7\u00e3o e os metadados? Sem transcrever.",
+      "Indica a frequ\u00eancia de amostragem e o n\u00famero de canais.",
+      "Quanto tempo dura? Qual \u00e9 o codec, a taxa de amostragem e quantos canais de \u00e1udio tem?"
+    ]
+  },
+  "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "queue_ms": 5000,
+  "reference": {
+    "coraa": "46cdd9a5e21e5ed6bc351e224786f932907c60230b8cf5569e2650e890223130",
+    "en-US": "9ed8796fab1100affb9d428307db20536b30ba06f4720494675e0207c8611ff2",
+    "pt-PT": "afcfd68767af792ae9ca1cae66b8ef1cfd6195cf6414d3ec9b9c25eca0806397"
+  },
+  "scope": "Two sources. PT and EN denote the request language. Both MInDS partitions form one origin. Sources used earlier for other tasks. Header structure inspected before registration. No transcription, voice quality, speaker independence or deployment claim.",
+  "seconds": 1200,
+  "sizes": {
+    "coraa": 326,
+    "en-US": 563,
+    "pt-PT": 604
+  },
+  "target": "All 1493 distinct mono WAV clips. Use the same three fixed prompt pairs in sequence per source. Alternate first language. Verify preview, provider and provenance, codec, sample rate, channels, duration within one microsecond, localized stream fields. No inference or refresh. Refusals count as misses. No retry or tuning.",
+  "wheel": "8f3bef43b08186484d5ab4fd85f14a711d66637e4faec0b6a8aa97e3c15ae286"
+}

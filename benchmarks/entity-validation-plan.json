@@ -1,0 +1,80 @@
+{
+  "case_seconds": 1200,
+  "data": {
+    "ai": {
+      "sentences": 350,
+      "sha256": "b47ffda6de5901a454a873feac1bebe782e54ce7edf9deb729cab3d769212eee"
+    },
+    "literature": {
+      "sentences": 400,
+      "sha256": "99281a51943cf7e3c2a58b3dc45c0e5ab6d329624ebf2ba6b4801c428396162f"
+    },
+    "music": {
+      "sentences": 380,
+      "sha256": "e256f1949df52a61a3bb60095a0f41c1060843f1014b0f3d22d8371611b72e78"
+    },
+    "politics": {
+      "sentences": 541,
+      "sha256": "4f1f30eb832f4c5fe474f67ca45e875d863bddf0bbe432262d272ef13639fa8f"
+    },
+    "science": {
+      "sentences": 450,
+      "sha256": "87ec141c7b41b3b52ec861737c4030d65c6e53954ed3d8106baca8603bbf8f24"
+    }
+  },
+  "groups": "First 16 per domain also ask PT/EN and CLI per label group. Then 128 at a time. Two disconnected sessions. No retries.",
+  "hardware": "248cd6cb9410d3e66cdc642e837c7c6aee5009e0dfe7f05a6da70b30e93b1391",
+  "helpers": {
+    "crossner_review.py": "354c4ab29ab7bb9efadf36e56622d913b62791a0234df99b2bb8b61b96957547",
+    "disconnected_trial.py": "18ed05971ff11b4a8f7e2cee97759c37c1d5014a044ba06bf9c381dc67f3299b",
+    "entity_validation.py": "5f9d534b102ff66fa8899bcf85ec971ee860a12bd334714c55bd7384a2f5c1da",
+    "horizon_trial.py": "ee6ecf12a09179ec96192abd9e2ccca4a44a953bb4bbc184da49025f294ea1e4"
+  },
+  "license": "MIT, Copyright (c) 2020 Zihan Liu. Local evaluation, no corpus redistribution.",
+  "network": {
+    "external_ipv6_routes": 0,
+    "interfaces": [
+      "lo"
+    ],
+    "ipv4_routes": 0
+  },
+  "parent": {
+    "adapter": "354c4ab29ab7bb9efadf36e56622d913b62791a0234df99b2bb8b61b96957547",
+    "batches": "up to eight consecutive groups of 16",
+    "case_seconds": 1200,
+    "engine": "04bc35e9c52bc3cab2ec0028f82409072fb1362ead7f792545111cabf4be132f",
+    "inventory": "cf3542229685cfb9fd40e195248e247ed23c040c9cc2507a2f283a7f7f6305c9",
+    "jobs": 2,
+    "joint": "training dictionary first, then all model spans not intersecting dictionary spans",
+    "lock": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+    "metric": "exact label and character interval, micro F1 and domain macro F1",
+    "parity": "first AI request, ask PT/EN and CLI analyze",
+    "pins": {
+      "gliner-backbone": "a0484667b22365f84929a935b5e50a51f71f159d",
+      "gliner-multi": "443d26d654e0324125a96bebd8e796c14ff2efe6"
+    },
+    "policy": {
+      "max_mib": 5200,
+      "max_seconds": 180,
+      "max_steps": 8,
+      "max_threads": 2
+    },
+    "prompts": [
+      "Extrai entidades",
+      "Extract entities"
+    ],
+    "threshold": 0.5,
+    "transport": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b"
+  },
+  "policy": {
+    "max_mib": 5200,
+    "max_seconds": 240,
+    "max_steps": 8,
+    "max_threads": 2
+  },
+  "primary": "Compare fill against model on sentences absent from all training and test files. Report overlaps, duplicates, full split and by domain. Count nonempty exact answers, errors and timing. All strategies computed without dev labels before seal.",
+  "rules": "375e78eafd6bca00078d0b5cc35178cd8184d94272f1a0ae38b3a80293f515eb",
+  "scope": "English, same original corpus. Consumer fusion. Reused model predictions. No independent origin, no promotion.",
+  "source": "https://github.com/zliucr/CrossNER/tree/2e7ba2a7798c961e3f29fbc51252c5a8d40224bf/ner_data",
+  "split": "dev"
+}

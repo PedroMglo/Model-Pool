@@ -1,0 +1,1237 @@
+{
+  "receipt": {
+    "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+    "helpers": {
+      "cascade_trial.py": "53702ba598401a6923da8543ed53b1f772a9d7b4396929b6313a08031006f551",
+      "localization.py": "1dac23da873e2839d43070b45ab4d58efec3bc018b1e01864bd165ac1188f215",
+      "localization-plan.json": "a5236032f7dda5641a63931613eb17f352e8abf7ba5e0f70134f4131be5d6509",
+      "bitext.py": "5086f4555add6872f75efa2f24ff61c3d6386e2e8e3fdc6e629716dfea6134e0",
+      "bitext_score.py": "a612b0ef0e0d0a971a2e3e0993b1f3f81ed3c153534cd6640dd3edc83de82614",
+      "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+      "retrieval_diagnostic.py": "6a0fb6d17b0e251ddd34afc5804bddab14dbec630474582d7b60989852fc87f7",
+      "olm_review.py": "98690e3d0dcd8bcf43acbe21e33c7c2f72818ac4308ee40ba89f040860118780",
+      "isolation_probe.py": "baef16422f7bd164c8f02a5336391f901839c1f31cd77c6bbf5c66bc3d551c55",
+      "disconnected_trial.py": "18ed05971ff11b4a8f7e2cee97759c37c1d5014a044ba06bf9c381dc67f3299b"
+    },
+    "sources": {
+      "gnome-logs": {
+        "package": "gnome-logs 50.0-1.fc44 GPL-3.0-or-later AND CC0-1.0 AND CC-BY-3.0",
+        "dataset": "29828b6af9e3fb463d557a05a95f21202efbc44f0e1eb4eb7a0d09384198b7d6",
+        "universe": 127,
+        "counts": {
+          "identical": 15,
+          "ambiguous": 8,
+          "eligible": 93,
+          "seen": 11
+        },
+        "partition": "812a22aa3dcaa1bbb8df6b2f4abff3cdf3e836d2eaea3f0b604b81cc9b603a83"
+      },
+      "findutils": {
+        "package": "findutils 4.10.0-7.fc44 GPL-3.0-or-later",
+        "dataset": "fd1e93313ecfa713a972494e87265b3c0bc562cbe13b511d347da70be8294c7c",
+        "universe": 194,
+        "counts": {
+          "identical": 3,
+          "plural_forms": 2,
+          "eligible": 183,
+          "seen": 6
+        },
+        "partition": "1607b9edc24aa8f67e37d39ec31b82599f0c8096a45e47d606a11ab59d41caca"
+      },
+      "meld": {
+        "package": "meld 3.24.1-1.fc44 GPL-2.0-or-later",
+        "dataset": "0364a90534d40d92582b4592c4e1e9203afb7df3ead5301dabdbdef1eed3e424",
+        "universe": 550,
+        "counts": {
+          "plural_forms": 4,
+          "identical": 20,
+          "ambiguous": 58,
+          "eligible": 454,
+          "seen": 14
+        },
+        "partition": "7ab0a1980813763e1e87da300593838e7186d0dc6b2ec4c05c5dfd1f1301c31e"
+      }
+    },
+    "hardware": "9eb1cfbbda615065bf03003a804b4a22738e5358ad142ed6187afd41d85c4972",
+    "engines": {
+      "e5-small": "b66e8532bec16a1659012e47b14c687d16a24d2c18503ee23643b0454101797c",
+      "paraphrase-minilm": "b66e8532bec16a1659012e47b14c687d16a24d2c18503ee23643b0454101797c",
+      "dual_cosine": "b66e8532bec16a1659012e47b14c687d16a24d2c18503ee23643b0454101797c",
+      "consensus": "b66e8532bec16a1659012e47b14c687d16a24d2c18503ee23643b0454101797c",
+      "cascade": "b66e8532bec16a1659012e47b14c687d16a24d2c18503ee23643b0454101797c"
+    },
+    "models": {
+      "e5-small": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+      "paraphrase-minilm": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42"
+    },
+    "policy": {
+      "max_seconds": 120,
+      "max_mib": 3500,
+      "max_threads": 2,
+      "max_steps": 36
+    },
+    "case_seconds": 1200,
+    "prompts": [
+      "Alinha as passagens",
+      "Align the passages"
+    ],
+    "configurations": {
+      "e5-small": {
+        "max_seconds": 120,
+        "max_mib": 3500,
+        "max_threads": 2,
+        "max_steps": 36,
+        "exclude_models": [
+          "paraphrase-minilm"
+        ]
+      },
+      "paraphrase-minilm": {
+        "max_seconds": 120,
+        "max_mib": 3500,
+        "max_threads": 2,
+        "max_steps": 36,
+        "exclude_models": [
+          "e5-small"
+        ]
+      },
+      "dual_cosine": {
+        "max_seconds": 120,
+        "max_mib": 3500,
+        "max_threads": 2,
+        "max_steps": 36
+      },
+      "consensus": {
+        "max_seconds": 120,
+        "max_mib": 3500,
+        "max_threads": 2,
+        "max_steps": 36
+      },
+      "cascade": {
+        "max_seconds": 120,
+        "max_mib": 3500,
+        "max_threads": 2,
+        "max_steps": 36
+      }
+    },
+    "scope": "Supplement. Installed public UI catalogues, English to Portuguese. One group per application. Exclude prior text on either side, plurals, identical, overlong, nonprintable and ambiguous pairs. All eligible pairs, no training or tuning. No redistribution of text.",
+    "method": "Balanced blocks up to 128, sorted by hash independently on each side. Rotate per block. Jaccard reference, E5, MiniLM, mean cosine, strict consensus, conditional cascade. Pool overflow. Same installation, E5 or MiniLM ablated via request policy. Link F1, precision and coverage. Compare each against all alternatives per application.",
+    "audit": "Preview, deny both encoders and analyze each model arm. First block of each source and method also via ask PT/EN and CLI. Charge end-to-end to the block. Check steps, memory, coordinates, identity, provenance, execution markers and parity. One session, external network disabled."
+  },
+  "seal": "608cad5f9fe5ca6f40a6c75dff46b743486d5039afae2fe968f30ce0b37847a8",
+  "max_case": 165.32465377502376,
+  "results": {
+    "gnome-logs": {
+      "evidence": "60092daea87d2e6232295f964bc8b9359b47bf733e43ab7bde2cd8c20ff1f671",
+      "methods": {
+        "lexical": {
+          "eligible": 93,
+          "targets": 93,
+          "accepted": 18,
+          "correct": 16,
+          "false_links": 2,
+          "false_on_missing": 0,
+          "failed_rows": 0,
+          "failure_codes": {},
+          "precision": 0.8888888888888888,
+          "coverage": 0.1935483870967742,
+          "recall": 0.17204301075268819,
+          "f1": 0.2882882882882883,
+          "seconds": 0.0068165690172463655,
+          "ms_per_correct": 0.42603556357789785,
+          "p50": 0.0068165690172463655,
+          "p95": 0.0068165690172463655,
+          "max_case_seconds": 0.006850482022855431,
+          "batches": 1,
+          "denied": 0
+        },
+        "e5-small": {
+          "eligible": 93,
+          "targets": 93,
+          "accepted": 72,
+          "correct": 71,
+          "false_links": 1,
+          "false_on_missing": 0,
+          "failed_rows": 0,
+          "failure_codes": {},
+          "precision": 0.9861111111111112,
+          "coverage": 0.7741935483870968,
+          "recall": 0.7634408602150538,
+          "f1": 0.8606060606060606,
+          "seconds": 4.935620129981544,
+          "ms_per_correct": 69.51577647861329,
+          "p50": 4.935620129981544,
+          "p95": 4.935620129981544,
+          "max_case_seconds": 20.07811446901178,
+          "parity": [
+            true,
+            true,
+            true
+          ],
+          "traced_blocks": 1,
+          "peak_kib": 1202020,
+          "loads": 2,
+          "steps": 13,
+          "batches": 1,
+          "denied": 1
+        },
+        "paraphrase-minilm": {
+          "eligible": 93,
+          "targets": 93,
+          "accepted": 66,
+          "correct": 63,
+          "false_links": 3,
+          "false_on_missing": 0,
+          "failed_rows": 0,
+          "failure_codes": {},
+          "precision": 0.9545454545454546,
+          "coverage": 0.7096774193548387,
+          "recall": 0.6774193548387096,
+          "f1": 0.7924528301886793,
+          "seconds": 5.029700898972806,
+          "ms_per_correct": 79.83652220591755,
+          "p50": 5.029700898972806,
+          "p95": 5.029700898972806,
+          "max_case_seconds": 19.986828535038512,
+          "parity": [
+            true,
+            true,
+            true
+          ],
+          "traced_blocks": 1,
+          "peak_kib": 1202120,
+          "loads": 2,
+          "steps": 13,
+          "batches": 1,
+          "denied": 1
+        },
+        "dual_cosine": {
+          "eligible": 93,
+          "targets": 93,
+          "accepted": 72,
+          "correct": 69,
+          "false_links": 3,
+          "false_on_missing": 0,
+          "failed_rows": 0,
+          "failure_codes": {},
+          "precision": 0.9583333333333334,
+          "coverage": 0.7741935483870968,
+          "recall": 0.7419354838709677,
+          "f1": 0.8363636363636363,
+          "seconds": 10.158980431035161,
+          "ms_per_correct": 147.23160044978493,
+          "p50": 10.158980431035161,
+          "p95": 10.158980431035161,
+          "max_case_seconds": 41.10790384199936,
+          "parity": [
+            true,
+            true,
+            true
+          ],
+          "traced_blocks": 1,
+          "peak_kib": 1202488,
+          "loads": 4,
+          "steps": 25,
+          "batches": 1,
+          "denied": 1
+        },
+        "consensus": {
+          "eligible": 93,
+          "targets": 93,
+          "accepted": 22,
+          "correct": 22,
+          "false_links": 0,
+          "false_on_missing": 0,
+          "failed_rows": 0,
+          "failure_codes": {},
+          "precision": 1.0,
+          "coverage": 0.23655913978494625,
+          "recall": 0.23655913978494625,
+          "f1": 0.3826086956521739,
+          "seconds": 10.357972558005713,
+          "ms_per_correct": 470.8169344548051,
+          "p50": 10.357972558005713,
+          "p95": 10.357972558005713,
+          "max_case_seconds": 40.328451324952766,
+          "parity": [
+            true,
+            true,
+            true
+          ],
+          "traced_blocks": 1,
+          "peak_kib": 1202144,
+          "loads": 4,
+          "steps": 25,
+          "batches": 1,
+          "denied": 1
+        },
+        "cascade": {
+          "eligible": 93,
+          "targets": 93,
+          "accepted": 83,
+          "correct": 81,
+          "false_links": 2,
+          "false_on_missing": 0,
+          "failed_rows": 0,
+          "failure_codes": {},
+          "precision": 0.9759036144578314,
+          "coverage": 0.8924731182795699,
+          "recall": 0.8709677419354839,
+          "f1": 0.9204545454545454,
+          "seconds": 9.737481368996669,
+          "ms_per_correct": 120.21581937032924,
+          "p50": 9.737481368996669,
+          "p95": 9.737481368996669,
+          "max_case_seconds": 39.33972834103042,
+          "parity": [
+            true,
+            true,
+            true
+          ],
+          "traced_blocks": 1,
+          "peak_kib": 1202008,
+          "loads": 4,
+          "steps": 25,
+          "batches": 1,
+          "denied": 1
+        }
+      },
+      "delta": {
+        "e5-small": {
+          "lexical": {
+            "gained": 55,
+            "lost": 0,
+            "new_errors": 1,
+            "shared_errors": 0,
+            "avoided_errors": 2
+          },
+          "paraphrase-minilm": {
+            "gained": 18,
+            "lost": 10,
+            "new_errors": 0,
+            "shared_errors": 1,
+            "avoided_errors": 2
+          },
+          "dual_cosine": {
+            "gained": 13,
+            "lost": 11,
+            "new_errors": 0,
+            "shared_errors": 1,
+            "avoided_errors": 2
+          },
+          "consensus": {
+            "gained": 49,
+            "lost": 0,
+            "new_errors": 1,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          },
+          "cascade": {
+            "gained": 4,
+            "lost": 14,
+            "new_errors": 0,
+            "shared_errors": 1,
+            "avoided_errors": 1
+          }
+        },
+        "paraphrase-minilm": {
+          "lexical": {
+            "gained": 48,
+            "lost": 1,
+            "new_errors": 3,
+            "shared_errors": 0,
+            "avoided_errors": 2
+          },
+          "e5-small": {
+            "gained": 10,
+            "lost": 18,
+            "new_errors": 2,
+            "shared_errors": 1,
+            "avoided_errors": 0
+          },
+          "dual_cosine": {
+            "gained": 0,
+            "lost": 6,
+            "new_errors": 0,
+            "shared_errors": 3,
+            "avoided_errors": 0
+          },
+          "consensus": {
+            "gained": 41,
+            "lost": 0,
+            "new_errors": 3,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          },
+          "cascade": {
+            "gained": 0,
+            "lost": 18,
+            "new_errors": 2,
+            "shared_errors": 1,
+            "avoided_errors": 1
+          }
+        },
+        "dual_cosine": {
+          "lexical": {
+            "gained": 54,
+            "lost": 1,
+            "new_errors": 3,
+            "shared_errors": 0,
+            "avoided_errors": 2
+          },
+          "e5-small": {
+            "gained": 11,
+            "lost": 13,
+            "new_errors": 2,
+            "shared_errors": 1,
+            "avoided_errors": 0
+          },
+          "paraphrase-minilm": {
+            "gained": 6,
+            "lost": 0,
+            "new_errors": 0,
+            "shared_errors": 3,
+            "avoided_errors": 0
+          },
+          "consensus": {
+            "gained": 47,
+            "lost": 0,
+            "new_errors": 3,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          },
+          "cascade": {
+            "gained": 0,
+            "lost": 12,
+            "new_errors": 2,
+            "shared_errors": 1,
+            "avoided_errors": 1
+          }
+        },
+        "consensus": {
+          "lexical": {
+            "gained": 15,
+            "lost": 9,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 2
+          },
+          "e5-small": {
+            "gained": 0,
+            "lost": 49,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 1
+          },
+          "paraphrase-minilm": {
+            "gained": 0,
+            "lost": 41,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 3
+          },
+          "dual_cosine": {
+            "gained": 0,
+            "lost": 47,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 3
+          },
+          "cascade": {
+            "gained": 0,
+            "lost": 59,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 2
+          }
+        },
+        "cascade": {
+          "lexical": {
+            "gained": 65,
+            "lost": 0,
+            "new_errors": 2,
+            "shared_errors": 0,
+            "avoided_errors": 2
+          },
+          "e5-small": {
+            "gained": 14,
+            "lost": 4,
+            "new_errors": 1,
+            "shared_errors": 1,
+            "avoided_errors": 0
+          },
+          "paraphrase-minilm": {
+            "gained": 18,
+            "lost": 0,
+            "new_errors": 1,
+            "shared_errors": 1,
+            "avoided_errors": 2
+          },
+          "dual_cosine": {
+            "gained": 12,
+            "lost": 0,
+            "new_errors": 1,
+            "shared_errors": 1,
+            "avoided_errors": 2
+          },
+          "consensus": {
+            "gained": 59,
+            "lost": 0,
+            "new_errors": 2,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          }
+        }
+      },
+      "stages": {
+        "reviewed": 1,
+        "initial": 31,
+        "conflicts": 1,
+        "added": 53,
+        "added_correct": 51
+      },
+      "longest_batch": 160.8478769940557
+    },
+    "findutils": {
+      "evidence": "c4042a07ec6f8fb54113e8fba8a770e148ce02ebd82758cf56d39606e60930e7",
+      "methods": {
+        "lexical": {
+          "eligible": 183,
+          "targets": 183,
+          "accepted": 84,
+          "correct": 83,
+          "false_links": 1,
+          "false_on_missing": 0,
+          "failed_rows": 0,
+          "failure_codes": {},
+          "precision": 0.9880952380952381,
+          "coverage": 0.45901639344262296,
+          "recall": 0.453551912568306,
+          "f1": 0.6217228464419475,
+          "seconds": 0.012458425073418766,
+          "ms_per_correct": 0.15010150690865984,
+          "p50": 0.005016348033677787,
+          "p95": 0.00744207703974098,
+          "max_case_seconds": 0.007469107978977263,
+          "batches": 2,
+          "denied": 0
+        },
+        "e5-small": {
+          "eligible": 183,
+          "targets": 183,
+          "accepted": 147,
+          "correct": 147,
+          "false_links": 0,
+          "false_on_missing": 0,
+          "failed_rows": 0,
+          "failure_codes": {},
+          "precision": 1.0,
+          "coverage": 0.8032786885245902,
+          "recall": 0.8032786885245902,
+          "f1": 0.8909090909090909,
+          "seconds": 8.787411608034745,
+          "ms_per_correct": 59.77831025873976,
+          "p50": 3.1428679189994,
+          "p95": 5.644543689035345,
+          "max_case_seconds": 22.882769241987262,
+          "parity": [
+            true,
+            true,
+            true
+          ],
+          "traced_blocks": 2,
+          "peak_kib": 1202744,
+          "loads": 4,
+          "steps": 26,
+          "batches": 2,
+          "denied": 2
+        },
+        "paraphrase-minilm": {
+          "eligible": 183,
+          "targets": 183,
+          "accepted": 171,
+          "correct": 171,
+          "false_links": 0,
+          "false_on_missing": 0,
+          "failed_rows": 0,
+          "failure_codes": {},
+          "precision": 1.0,
+          "coverage": 0.9344262295081968,
+          "recall": 0.9344262295081968,
+          "f1": 0.9661016949152542,
+          "seconds": 8.756577163003385,
+          "ms_per_correct": 51.20805358481512,
+          "p50": 3.0624467880115844,
+          "p95": 5.694130374991801,
+          "max_case_seconds": 23.25712768698577,
+          "parity": [
+            true,
+            true,
+            true
+          ],
+          "traced_blocks": 2,
+          "peak_kib": 1202312,
+          "loads": 4,
+          "steps": 26,
+          "batches": 2,
+          "denied": 2
+        },
+        "dual_cosine": {
+          "eligible": 183,
+          "targets": 183,
+          "accepted": 176,
+          "correct": 176,
+          "false_links": 0,
+          "false_on_missing": 0,
+          "failed_rows": 0,
+          "failure_codes": {},
+          "precision": 1.0,
+          "coverage": 0.9617486338797814,
+          "recall": 0.9617486338797814,
+          "f1": 0.9805013927576601,
+          "seconds": 17.690015899017453,
+          "ms_per_correct": 100.51145397169007,
+          "p50": 6.457047708972823,
+          "p95": 11.23296819004463,
+          "max_case_seconds": 45.82587439700728,
+          "parity": [
+            true,
+            true,
+            true
+          ],
+          "traced_blocks": 2,
+          "peak_kib": 1202324,
+          "loads": 8,
+          "steps": 50,
+          "batches": 2,
+          "denied": 2
+        },
+        "consensus": {
+          "eligible": 183,
+          "targets": 183,
+          "accepted": 77,
+          "correct": 77,
+          "false_links": 0,
+          "false_on_missing": 0,
+          "failed_rows": 0,
+          "failure_codes": {},
+          "precision": 1.0,
+          "coverage": 0.4207650273224044,
+          "recall": 0.4207650273224044,
+          "f1": 0.5923076923076923,
+          "seconds": 15.448855301074218,
+          "ms_per_correct": 200.6344844295353,
+          "p50": 6.195013484044466,
+          "p95": 9.253841817029752,
+          "max_case_seconds": 27.36227455298649,
+          "parity": [
+            true,
+            true,
+            true
+          ],
+          "traced_blocks": 2,
+          "peak_kib": 1202660,
+          "loads": 8,
+          "steps": 50,
+          "batches": 2,
+          "denied": 2
+        },
+        "cascade": {
+          "eligible": 183,
+          "targets": 183,
+          "accepted": 179,
+          "correct": 179,
+          "false_links": 0,
+          "false_on_missing": 0,
+          "failed_rows": 0,
+          "failure_codes": {},
+          "precision": 1.0,
+          "coverage": 0.9781420765027322,
+          "recall": 0.9781420765027322,
+          "f1": 0.988950276243094,
+          "seconds": 12.345072689000517,
+          "ms_per_correct": 68.96688653072914,
+          "p50": 6.094960046000779,
+          "p95": 6.2501126429997385,
+          "max_case_seconds": 24.687252019008156,
+          "parity": [
+            true,
+            true,
+            true
+          ],
+          "traced_blocks": 2,
+          "peak_kib": 1202480,
+          "loads": 8,
+          "steps": 50,
+          "batches": 2,
+          "denied": 2
+        }
+      },
+      "delta": {
+        "e5-small": {
+          "lexical": {
+            "gained": 76,
+            "lost": 12,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 1
+          },
+          "paraphrase-minilm": {
+            "gained": 7,
+            "lost": 31,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          },
+          "dual_cosine": {
+            "gained": 4,
+            "lost": 33,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          },
+          "consensus": {
+            "gained": 70,
+            "lost": 0,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          },
+          "cascade": {
+            "gained": 1,
+            "lost": 33,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          }
+        },
+        "paraphrase-minilm": {
+          "lexical": {
+            "gained": 92,
+            "lost": 4,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 1
+          },
+          "e5-small": {
+            "gained": 31,
+            "lost": 7,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          },
+          "dual_cosine": {
+            "gained": 0,
+            "lost": 5,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          },
+          "consensus": {
+            "gained": 94,
+            "lost": 0,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          },
+          "cascade": {
+            "gained": 0,
+            "lost": 8,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          }
+        },
+        "dual_cosine": {
+          "lexical": {
+            "gained": 96,
+            "lost": 3,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 1
+          },
+          "e5-small": {
+            "gained": 33,
+            "lost": 4,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          },
+          "paraphrase-minilm": {
+            "gained": 5,
+            "lost": 0,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          },
+          "consensus": {
+            "gained": 99,
+            "lost": 0,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          },
+          "cascade": {
+            "gained": 0,
+            "lost": 3,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          }
+        },
+        "consensus": {
+          "lexical": {
+            "gained": 26,
+            "lost": 32,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 1
+          },
+          "e5-small": {
+            "gained": 0,
+            "lost": 70,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          },
+          "paraphrase-minilm": {
+            "gained": 0,
+            "lost": 94,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          },
+          "dual_cosine": {
+            "gained": 0,
+            "lost": 99,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          },
+          "cascade": {
+            "gained": 0,
+            "lost": 102,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          }
+        },
+        "cascade": {
+          "lexical": {
+            "gained": 99,
+            "lost": 3,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 1
+          },
+          "e5-small": {
+            "gained": 33,
+            "lost": 1,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          },
+          "paraphrase-minilm": {
+            "gained": 8,
+            "lost": 0,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          },
+          "dual_cosine": {
+            "gained": 3,
+            "lost": 0,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          },
+          "consensus": {
+            "gained": 102,
+            "lost": 0,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          }
+        }
+      },
+      "stages": {
+        "reviewed": 2,
+        "initial": 78,
+        "conflicts": 0,
+        "added": 101,
+        "added_correct": 101
+      },
+      "longest_batch": 144.02033450396266
+    },
+    "meld": {
+      "evidence": "0c0160e167f8e237325cf339c1dd65fec0f04064fd39facf55bfb9ed8a80f1f0",
+      "methods": {
+        "lexical": {
+          "eligible": 454,
+          "targets": 454,
+          "accepted": 69,
+          "correct": 62,
+          "false_links": 7,
+          "false_on_missing": 0,
+          "failed_rows": 0,
+          "failure_codes": {},
+          "precision": 0.8985507246376812,
+          "coverage": 0.15198237885462554,
+          "recall": 0.13656387665198239,
+          "f1": 0.23709369024856597,
+          "seconds": 0.02023218700196594,
+          "ms_per_correct": 0.3263255968059023,
+          "p50": 0.005083915952127427,
+          "p95": 0.005581442033872008,
+          "max_case_seconds": 0.005611258035060018,
+          "batches": 4,
+          "denied": 0
+        },
+        "e5-small": {
+          "eligible": 454,
+          "targets": 454,
+          "accepted": 357,
+          "correct": 347,
+          "false_links": 10,
+          "false_on_missing": 0,
+          "failed_rows": 0,
+          "failure_codes": {},
+          "precision": 0.9719887955182073,
+          "coverage": 0.7863436123348018,
+          "recall": 0.76431718061674,
+          "f1": 0.8557336621454994,
+          "seconds": 12.418291435984429,
+          "ms_per_correct": 35.78758338900412,
+          "p50": 3.0741700789658353,
+          "p95": 3.1972206810023636,
+          "max_case_seconds": 12.448720016051084,
+          "parity": [
+            true,
+            true,
+            true
+          ],
+          "traced_blocks": 4,
+          "peak_kib": 1202640,
+          "loads": 8,
+          "steps": 68,
+          "batches": 4,
+          "denied": 4
+        },
+        "paraphrase-minilm": {
+          "eligible": 454,
+          "targets": 454,
+          "accepted": 349,
+          "correct": 336,
+          "false_links": 13,
+          "false_on_missing": 0,
+          "failed_rows": 0,
+          "failure_codes": {},
+          "precision": 0.9627507163323782,
+          "coverage": 0.7687224669603524,
+          "recall": 0.7400881057268722,
+          "f1": 0.8368617683686177,
+          "seconds": 12.390298450016417,
+          "ms_per_correct": 36.87588824409648,
+          "p50": 3.068883010011632,
+          "p95": 3.1479458429967053,
+          "max_case_seconds": 12.616150346992072,
+          "parity": [
+            true,
+            true,
+            true
+          ],
+          "traced_blocks": 4,
+          "peak_kib": 1202328,
+          "loads": 8,
+          "steps": 68,
+          "batches": 4,
+          "denied": 4
+        },
+        "dual_cosine": {
+          "eligible": 454,
+          "targets": 454,
+          "accepted": 363,
+          "correct": 354,
+          "false_links": 9,
+          "false_on_missing": 0,
+          "failed_rows": 0,
+          "failure_codes": {},
+          "precision": 0.9752066115702479,
+          "coverage": 0.7995594713656388,
+          "recall": 0.7797356828193832,
+          "f1": 0.8665850673194615,
+          "seconds": 24.42053073598072,
+          "ms_per_correct": 68.98455010164045,
+          "p50": 6.094483408960514,
+          "p95": 6.139291324012447,
+          "max_case_seconds": 24.629631650983356,
+          "parity": [
+            true,
+            true,
+            true
+          ],
+          "traced_blocks": 4,
+          "peak_kib": 1202620,
+          "loads": 16,
+          "steps": 132,
+          "batches": 4,
+          "denied": 4
+        },
+        "consensus": {
+          "eligible": 454,
+          "targets": 454,
+          "accepted": 181,
+          "correct": 181,
+          "false_links": 0,
+          "false_on_missing": 0,
+          "failed_rows": 0,
+          "failure_codes": {},
+          "precision": 1.0,
+          "coverage": 0.3986784140969163,
+          "recall": 0.3986784140969163,
+          "f1": 0.5700787401574803,
+          "seconds": 24.767373706039507,
+          "ms_per_correct": 136.83631881789782,
+          "p50": 6.090190373011865,
+          "p95": 6.341327253030613,
+          "max_case_seconds": 24.717081570997834,
+          "parity": [
+            true,
+            true,
+            true
+          ],
+          "traced_blocks": 4,
+          "peak_kib": 1202708,
+          "loads": 16,
+          "steps": 132,
+          "batches": 4,
+          "denied": 4
+        },
+        "cascade": {
+          "eligible": 454,
+          "targets": 454,
+          "accepted": 396,
+          "correct": 384,
+          "false_links": 12,
+          "false_on_missing": 0,
+          "failed_rows": 0,
+          "failure_codes": {},
+          "precision": 0.9696969696969697,
+          "coverage": 0.8722466960352423,
+          "recall": 0.8458149779735683,
+          "f1": 0.9035294117647059,
+          "seconds": 24.689104032004252,
+          "ms_per_correct": 64.29454175001108,
+          "p50": 6.15912569995271,
+          "p95": 6.223428238998167,
+          "max_case_seconds": 26.98473865399137,
+          "parity": [
+            true,
+            true,
+            true
+          ],
+          "traced_blocks": 4,
+          "peak_kib": 1202516,
+          "loads": 16,
+          "steps": 132,
+          "batches": 4,
+          "denied": 4
+        }
+      },
+      "delta": {
+        "e5-small": {
+          "lexical": {
+            "gained": 286,
+            "lost": 1,
+            "new_errors": 10,
+            "shared_errors": 0,
+            "avoided_errors": 7
+          },
+          "paraphrase-minilm": {
+            "gained": 61,
+            "lost": 50,
+            "new_errors": 10,
+            "shared_errors": 0,
+            "avoided_errors": 13
+          },
+          "dual_cosine": {
+            "gained": 45,
+            "lost": 52,
+            "new_errors": 10,
+            "shared_errors": 0,
+            "avoided_errors": 9
+          },
+          "consensus": {
+            "gained": 166,
+            "lost": 0,
+            "new_errors": 10,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          },
+          "cascade": {
+            "gained": 24,
+            "lost": 61,
+            "new_errors": 10,
+            "shared_errors": 0,
+            "avoided_errors": 12
+          }
+        },
+        "paraphrase-minilm": {
+          "lexical": {
+            "gained": 278,
+            "lost": 4,
+            "new_errors": 13,
+            "shared_errors": 0,
+            "avoided_errors": 7
+          },
+          "e5-small": {
+            "gained": 50,
+            "lost": 61,
+            "new_errors": 13,
+            "shared_errors": 0,
+            "avoided_errors": 10
+          },
+          "dual_cosine": {
+            "gained": 1,
+            "lost": 19,
+            "new_errors": 6,
+            "shared_errors": 7,
+            "avoided_errors": 2
+          },
+          "consensus": {
+            "gained": 155,
+            "lost": 0,
+            "new_errors": 13,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          },
+          "cascade": {
+            "gained": 0,
+            "lost": 48,
+            "new_errors": 8,
+            "shared_errors": 5,
+            "avoided_errors": 7
+          }
+        },
+        "dual_cosine": {
+          "lexical": {
+            "gained": 294,
+            "lost": 2,
+            "new_errors": 9,
+            "shared_errors": 0,
+            "avoided_errors": 7
+          },
+          "e5-small": {
+            "gained": 52,
+            "lost": 45,
+            "new_errors": 9,
+            "shared_errors": 0,
+            "avoided_errors": 10
+          },
+          "paraphrase-minilm": {
+            "gained": 19,
+            "lost": 1,
+            "new_errors": 2,
+            "shared_errors": 7,
+            "avoided_errors": 6
+          },
+          "consensus": {
+            "gained": 173,
+            "lost": 0,
+            "new_errors": 9,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          },
+          "cascade": {
+            "gained": 2,
+            "lost": 32,
+            "new_errors": 3,
+            "shared_errors": 6,
+            "avoided_errors": 6
+          }
+        },
+        "consensus": {
+          "lexical": {
+            "gained": 133,
+            "lost": 14,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 7
+          },
+          "e5-small": {
+            "gained": 0,
+            "lost": 166,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 10
+          },
+          "paraphrase-minilm": {
+            "gained": 0,
+            "lost": 155,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 13
+          },
+          "dual_cosine": {
+            "gained": 0,
+            "lost": 173,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 9
+          },
+          "cascade": {
+            "gained": 0,
+            "lost": 203,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 12
+          }
+        },
+        "cascade": {
+          "lexical": {
+            "gained": 322,
+            "lost": 0,
+            "new_errors": 11,
+            "shared_errors": 1,
+            "avoided_errors": 6
+          },
+          "e5-small": {
+            "gained": 61,
+            "lost": 24,
+            "new_errors": 12,
+            "shared_errors": 0,
+            "avoided_errors": 10
+          },
+          "paraphrase-minilm": {
+            "gained": 48,
+            "lost": 0,
+            "new_errors": 7,
+            "shared_errors": 5,
+            "avoided_errors": 8
+          },
+          "dual_cosine": {
+            "gained": 32,
+            "lost": 2,
+            "new_errors": 6,
+            "shared_errors": 6,
+            "avoided_errors": 3
+          },
+          "consensus": {
+            "gained": 203,
+            "lost": 0,
+            "new_errors": 12,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          }
+        }
+      },
+      "stages": {
+        "reviewed": 4,
+        "initial": 208,
+        "conflicts": 3,
+        "added": 191,
+        "added_correct": 179
+      },
+      "longest_batch": 101.40193349705078
+    }
+  }
+}

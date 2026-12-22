@@ -1,0 +1,68 @@
+{
+  "budget": "One shared build up to 3600 s wall with 7 isolated single-thread CPU requests at once, ranking plus all decision rules up to 1200 s wall. Charge entire build and search to every case. Report amortized costs too.",
+  "delivery": "37aec56f0d1486ddc50eacee3e96dfa785532d35ba18cd9c039d67b5ae184e99",
+  "engine": "23dcf9604eed87d25f1f8eb650ad88d3810f2dd29a008875da9ddb20cea16c85",
+  "execution": "Full official train as corpus and test as queries. MCP preview and analyze all batches, both models via exclusion. PT/EN diagnostic ask and CLI at first and last batch per role and provider. No retries. Text only. Train annotations used locally after ranks sealed. Test labels only after decisions sealed.",
+  "files": {
+    "README.md": "f3786a5327fd6533c7c0ff3ff654e20ee3d1261d2fa41667381f59a2e42364e1",
+    "data/test-00000-of-00001.parquet": "1f40f777c33f0edfa6c530ff84fe2878db6490838c12d22d036f626948905341",
+    "data/train-00000-of-00001.parquet": "8dc89b87a188509c42cce5a086e8f7c1ff4a225bdd9ae3f23e6cdfa5806e363a"
+  },
+  "hardware": "1ef47d20f0211de6ea03a85c8100c358aff2a4c8af851ab6080a75660a178166",
+  "helpers": {
+    "banking_read.py": "4e94244d2371e6444679fe591bb1f9640c5833220186e2a2de0b2f68b951f458",
+    "banking_vectors.py": "e98636a12b972082d3f63ec6b376be793a3b5c5978a03109bb57f081128bb7e7",
+    "bitext.py": "5086f4555add6872f75efa2f24ff61c3d6386e2e8e3fdc6e629716dfea6134e0",
+    "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+    "cqa_trial.py": "7128f13f6c99a290befe74b18c71f4dda4a51a8ad7c6fa6e01956ff090fe826e",
+    "disconnected_trial.py": "18ed05971ff11b4a8f7e2cee97759c37c1d5014a044ba06bf9c381dc67f3299b",
+    "entity_validation.py": "5f9d534b102ff66fa8899bcf85ec971ee860a12bd334714c55bd7384a2f5c1da",
+    "horizon_trial.py": "ee6ecf12a09179ec96192abd9e2ccca4a44a953bb4bbc184da49025f294ea1e4",
+    "retrieval_diagnostic.py": "6a0fb6d17b0e251ddd34afc5804bddab14dbec630474582d7b60989852fc87f7",
+    "squad_context.py": "d4abc48ff869805537ed151fafa7b5f400dac7a16ddb95d5ad4cf0b434986170",
+    "title_rank.py": "e4ca1e5d81ededaa780b84edf75f553c3a889c1c928d6173dd5cd2254d8e38f9",
+    "title_vectors.py": "5601c10124cd046a5ed0b5648792e8a1cbefab6ba69c1f2329df2bb4bb55553f"
+  },
+  "ids": {
+    "passage": "c41bfa4cc9cc9ce3b4df2aecad8a8699acc1870b8115e5683482f6ae57cfee9e",
+    "query": "db383a3eadc4a87f42c69726e0299147d63a2460ad68b3cf299bccd2e703c885"
+  },
+  "jobs": 7,
+  "models": {
+    "e5-small": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "paraphrase-minilm": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42"
+  },
+  "network": {
+    "external_ipv6_routes": 0,
+    "interfaces": [
+      "lo"
+    ],
+    "ipv4_routes": 0
+  },
+  "numpy": "2.5.5",
+  "overlap": 7,
+  "partition": "6ee1df9da13ace6e156b1e9f849d5c119197231f647ea68e58605059c0bc5cbd",
+  "policy": {
+    "max_mib": 3500,
+    "max_seconds": 60,
+    "max_steps": 1,
+    "max_threads": 1
+  },
+  "primary": "Per-query hit at eight by same intent, reserved vs triple, BM25, E5 and MiniLM. Cluster paired bootstrap by intent. Require positive lower bounds against all four on full and without training overlaps. Report 1/8/16 and losses. No automatic qualification from retrieval.",
+  "prior": "16d662a6735cbfbee961790babdde793d02c66bb55144b200a2cf5dbcaad22b2",
+  "prompts": [
+    "Vetoriza os textos",
+    "Embed the texts"
+  ],
+  "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "pyarrow": "26.0.1",
+  "python": "3.12.13 (main, Aug  7 2026, 02:25:39) [Clang 22.1.3 ]",
+  "ranking": "Fix evaluator before ranking. Same word BM25, E5, MiniLM and all pairs and triple via RRF (60, 16 candidates per list). Stable order by hash of split and row position. Reserve two per provider for the eight-place review as in the Android diagnostic. No label sent to any model.",
+  "revision": "1846984189f2bc0ac51c6fc3a600fa9e1714e0c6",
+  "secondary": "Compare eight-neighbour voting and unanimity, three-list consensus, and selective escalation from BM25 to E5 to MiniLM on the existing rankings. Require distinct normalized examples before issuing unanimous proposals. Risks at error costs 1,10,50 vs withholding. Report coverage, precision and case overlap. No production changes.",
+  "sizes": {
+    "passage": 10003,
+    "query": 3080
+  },
+  "source": "PolyAI/banking77. Casanueva et al., 2020. CC BY 4.0. English. Private local evaluation only."
+}

@@ -1,0 +1,57 @@
+{
+  "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "helpers": {
+    "zone_review.py": "8c4be2180cd84a867d8698f02fa24cddeb2e868ababb379e39a7e3b0bc8dba8d",
+    "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+    "disconnected_trial.py": "18ed05971ff11b4a8f7e2cee97759c37c1d5014a044ba06bf9c381dc67f3299b",
+    "wheel_inventory.py": "8595fb0f888b196663d1b4e627a05354fbd7be9a54e8d30b737b4022580b4d59",
+    "isolation_probe.py": "baef16422f7bd164c8f02a5336391f901839c1f31cd77c6bbf5c66bc3d551c55",
+    "observation/sitecustomize.py": "26a6d6947dd04ee680b497ec7c1fb10d3ef3a7e7a5737e3db4ec78085bd0c235"
+  },
+  "wheels": {
+    "runtimecheck": "737a0abec6f9464410af5521a57cea1324949babd931fee82fcc35fb302ce893",
+    "lineproof": "2cc65f0a13de00bcbf215d06a003ee57d59d2250ae49354a0a619bf07412eeef"
+  },
+  "hardware": "1ef47d20f0211de6ea03a85c8100c358aff2a4c8af851ab6080a75660a178166",
+  "source": "tzdata-2026f-1.fc44.noarch, /usr/share/zoneinfo, public domain as stated in both headers",
+  "files": {
+    "zone.tab": "e2e8e31c4e10f44576c79345e76060591dbb3eef6ce14e006afc8a373caa9593",
+    "zone1970.tab": "5f23781702bf51408ff1581daa109ab3b9257fb433b1554e579d92172892c0cf"
+  },
+  "cases": {
+    "whole": "f852ee7c58fc630b02a9626ad5eb965e8bc4076dbad5c26eb744903d8331feb4",
+    "Africa": "b050f657daaf7039359e0ead5613eff917e0e338a8306dbaf28ea139d46df6a2",
+    "America": "50c64248a15be92aa58472f92a5d0be8acbd635aabd3896cab104b058e80bea1",
+    "Antarctica": "8ca83664612d63c187b8e2d6a7e7bfa5c915714f97e7ae72985b4a6e2c7c6297",
+    "Arctic": "fe655370bf76fc738b80180805f819537a0f78a253be07a4df788c7df5f31fde",
+    "Asia": "70be0ab04e35fe6eb2bb6cfa7df681ab56244b71fafd48a763e8cb293bee2802",
+    "Atlantic": "3a936777c2d4a98e7d62db8f3da2ca1b27a9578820e5da1d75581eb2bf1fe41d",
+    "Australia": "64d8d6f06e51b68682e48df866cd7030bd844e6c59d3bd390bb143785a100574",
+    "Europe": "f4821b8107b77b6cdd1434d32968a126f344aa116191fb874d27322e807fdbe1",
+    "Indian": "5fede09f51e46542e6601abba781d8e919831f5bfa9347d1224ad07548198aef",
+    "Pacific": "2a70d91e84b17827011fbbf3454032be36e4209fa18e056ca622c7ec0d79f8cf"
+  },
+  "prompts": {
+    "count": [
+      "Conta as linhas, palavras e caracteres",
+      "Count the lines, words and characters"
+    ],
+    "literal": [
+      "Procura literalmente \"{}\"",
+      "Find the literal \"{}\""
+    ],
+    "compare": [
+      "Compara os ficheiros",
+      "Compare the files"
+    ]
+  },
+  "policy": {
+    "max_steps": 2,
+    "max_mib": 1024,
+    "max_seconds": 20,
+    "max_threads": 1
+  },
+  "case_seconds": 120,
+  "scope": "One English dataset. Whole files and ten overlapping regional exports including an empty region with header. Each primary job uses original LF endings. Count and case-sensitive lookup on the new table, compare legacy with current. Exact output per request. Rebuild both line sequences from the edits. No minimum edit distance claim.",
+  "controls": "Newline-only change to the new table versus itself is a diagnostic after observing the defect on artificial inputs. Same wheel budget, corpus, explicit selections and automatic PT/EN. Require full trace, CLI agreement, exclusion and reference isolation. No model calls, no promotion. Count each contract separately. Do not treat repeated routes or subsets as independent origins."
+}

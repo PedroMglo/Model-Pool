@@ -1,0 +1,1134 @@
+{
+  "receipt": {
+    "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+    "engine": "48eb96ede4daba7cb8ff8b34c5a9c6e74ad4e22b27abec54d40c0998603e86a7",
+    "helpers": {
+      "archive_budget.py": "c36ccac76779e5df6f146aff5b495f5df543b48259588a513a76c6c984b7388d",
+      "ami_mirror.py": "d175ffea2c86ddda4dc76b81724b80b79193c3b4b0435305ace93aa9665756aa",
+      "ami_download.py": "d0a3bd6ebc77a992713e127e290e39a571918ed21af915f9bc3a9c16d12b46c9",
+      "media_inventory.py": "f14a7de71e8161c669aec9a10817ba5c49e627bdedde5b9d8ee1140dcf355148",
+      "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+      "isolation_probe.py": "baef16422f7bd164c8f02a5336391f901839c1f31cd77c6bbf5c66bc3d551c55",
+      "olm_review.py": "98690e3d0dcd8bcf43acbe21e33c7c2f72818ac4308ee40ba89f040860118780",
+      "selection_review.py": "a4da6509dbf67dbce67fd8a4283ba8bcf519e40ca932d5ac88ed858762e0b046",
+      "selection_stdio.py": "d20ede191b4dc8db9ed256fee8e1f778f485d339745cd08c74122bbe54563b03",
+      "disconnected_trial.py": "18ed05971ff11b4a8f7e2cee97759c37c1d5014a044ba06bf9c381dc67f3299b"
+    },
+    "sources": {
+      "falar": {
+        "manifest": "322ab4740a195c929a3790f90bb8098843cacb73353d31050154e903d0c9f3bd",
+        "partition": "18e20fef2d941651b3c3ccd171151d886227cd6f6d666d971cb3fd00bce4a4ad",
+        "files": 223,
+        "groups": 19
+      },
+      "ami": {
+        "manifest": "5c5a9238c4ee71f1b69977f1fd0e19ef3dd5e54c9c8626d4de19a61a05cf8d6d",
+        "partition": "9d26ca8c239b92a87bb33e43214de7f87eef984b55c2d3efa7f90ff899434613",
+        "files": 137,
+        "groups": 12
+      },
+      "ocw": {
+        "manifest": "72ee79d98f3c5613777638e995df75fdacf3ab5dba8ecb0d7f91c99608e571d5",
+        "partition": "a3cf263e121acc4b84c1ddbb579cd42c1265deb1554c3e7a69eccc973e37365f",
+        "files": 22,
+        "groups": 2
+      }
+    },
+    "hardware": "0e343080f110eff79c872576443f13027ee51d4d2c04300d1e79a1a9ee67ef41",
+    "block_bytes": 65536,
+    "percentages": [
+      25,
+      50,
+      75
+    ],
+    "max_items": 12,
+    "policy": {
+      "media_info": {
+        "max_threads": 1,
+        "max_seconds": 30,
+        "max_mib": 2048,
+        "max_steps": 1
+      },
+      "optimize_selection": {
+        "max_threads": 1,
+        "max_seconds": 30,
+        "max_mib": 2048,
+        "max_steps": 2,
+        "risk": "critical"
+      }
+    },
+    "prompts": {
+      "media_info": [
+        "Metadados",
+        "Metadata"
+      ],
+      "optimize_selection": [
+        "Otimiza a sele\u00e7\u00e3o",
+        "Optimize selection"
+      ]
+    },
+    "case_seconds": 1200,
+    "scope": "Diagnostic crossover on previously used files. No transcript or reference duration in the request. Group by origin then file digest. Full items only. Charge 64 KiB blocks rounded up per file. Maximize playable deciseconds rounded to nearest, ties to even. Never create an archive.",
+    "controls": "Measure metadata against PCM sample counts or archived ffprobe duration (shared FFmpeg lineage for OCW, not independent). Critical selection requires CP-SAT with a separate DP proof. Compare density greedy and enumerate every subset using reference durations after sealing. Deny missing verification, test revoked grants, preview every request, PT/EN ask and CLI on first case of each source and capability. Unavailable inputs block the whole group. Count all failures."
+  },
+  "seal": "245b8b24c5f413d582fb1bf490c2f6be8eac5b511dc0a38e380d902c8fd7be03",
+  "max_case": 29.088086385047063,
+  "results": {
+    "falar": {
+      "evidence": "9bb9b7c252d0b8fb40354c7315043262be6cb47ee6541a3b58f36aae77338264",
+      "longest_batch": 5.79288246500073,
+      "max_duration_error_seconds": 5.00000002290335e-07,
+      "media": {
+        "eligible": 223,
+        "accepted": 223,
+        "correct": 223,
+        "errors": {},
+        "blocked": 0,
+        "traced": 223,
+        "parity": [
+          true,
+          true,
+          true
+        ],
+        "coverage": 1.0,
+        "precision": 1.0,
+        "seconds": 51.8227560557425,
+        "p50": 0.22754456801339984,
+        "p95": 0.27658336801687256,
+        "max_seconds": 0.353886455995962,
+        "peak_kib": 65416
+      },
+      "selection": {
+        "eligible": 57,
+        "accepted": 57,
+        "correct": 57,
+        "errors": {},
+        "blocked": 0,
+        "traced": 57,
+        "parity": [
+          true,
+          true,
+          true
+        ],
+        "coverage": 1.0,
+        "precision": 1.0,
+        "seconds": 20.042585905932356,
+        "p50": 0.3417666439781897,
+        "p95": 0.41340597596718,
+        "max_seconds": 0.4504563190275803,
+        "peak_kib": 98604
+      },
+      "revoked": 223,
+      "denied_verification_budget": 57,
+      "comparison": {
+        "paired": 57,
+        "wins": 39,
+        "losses": 0,
+        "gain_deciseconds": 2296
+      },
+      "audit": [
+        {
+          "group": 0,
+          "percent": 25,
+          "capacity": 31,
+          "optimum": 622,
+          "greedy": 544,
+          "actual": 622,
+          "reported": 622.0
+        },
+        {
+          "group": 0,
+          "percent": 50,
+          "capacity": 63,
+          "optimum": 1245,
+          "greedy": 1228,
+          "actual": 1245,
+          "reported": 1245.0
+        },
+        {
+          "group": 0,
+          "percent": 75,
+          "capacity": 94,
+          "optimum": 1847,
+          "greedy": 1793,
+          "actual": 1847,
+          "reported": 1847.0
+        },
+        {
+          "group": 1,
+          "percent": 25,
+          "capacity": 33,
+          "optimum": 660,
+          "greedy": 627,
+          "actual": 660,
+          "reported": 660.0
+        },
+        {
+          "group": 1,
+          "percent": 50,
+          "capacity": 67,
+          "optimum": 1335,
+          "greedy": 1335,
+          "actual": 1335,
+          "reported": 1335.0
+        },
+        {
+          "group": 1,
+          "percent": 75,
+          "capacity": 101,
+          "optimum": 1990,
+          "greedy": 1990,
+          "actual": 1990,
+          "reported": 1990.0
+        },
+        {
+          "group": 2,
+          "percent": 25,
+          "capacity": 34,
+          "optimum": 689,
+          "greedy": 630,
+          "actual": 689,
+          "reported": 689.0
+        },
+        {
+          "group": 2,
+          "percent": 50,
+          "capacity": 68,
+          "optimum": 1363,
+          "greedy": 1363,
+          "actual": 1363,
+          "reported": 1363.0
+        },
+        {
+          "group": 2,
+          "percent": 75,
+          "capacity": 102,
+          "optimum": 2027,
+          "greedy": 1972,
+          "actual": 2027,
+          "reported": 2027.0
+        },
+        {
+          "group": 3,
+          "percent": 25,
+          "capacity": 32,
+          "optimum": 643,
+          "greedy": 643,
+          "actual": 643,
+          "reported": 643.0
+        },
+        {
+          "group": 3,
+          "percent": 50,
+          "capacity": 64,
+          "optimum": 1295,
+          "greedy": 1295,
+          "actual": 1295,
+          "reported": 1295.0
+        },
+        {
+          "group": 3,
+          "percent": 75,
+          "capacity": 96,
+          "optimum": 1904,
+          "greedy": 1857,
+          "actual": 1904,
+          "reported": 1904.0
+        },
+        {
+          "group": 4,
+          "percent": 25,
+          "capacity": 32,
+          "optimum": 645,
+          "greedy": 645,
+          "actual": 645,
+          "reported": 645.0
+        },
+        {
+          "group": 4,
+          "percent": 50,
+          "capacity": 64,
+          "optimum": 1273,
+          "greedy": 1162,
+          "actual": 1273,
+          "reported": 1273.0
+        },
+        {
+          "group": 4,
+          "percent": 75,
+          "capacity": 96,
+          "optimum": 1905,
+          "greedy": 1905,
+          "actual": 1905,
+          "reported": 1905.0
+        },
+        {
+          "group": 5,
+          "percent": 25,
+          "capacity": 33,
+          "optimum": 664,
+          "greedy": 664,
+          "actual": 664,
+          "reported": 664.0
+        },
+        {
+          "group": 5,
+          "percent": 50,
+          "capacity": 66,
+          "optimum": 1324,
+          "greedy": 1289,
+          "actual": 1324,
+          "reported": 1324.0
+        },
+        {
+          "group": 5,
+          "percent": 75,
+          "capacity": 99,
+          "optimum": 1975,
+          "greedy": 1975,
+          "actual": 1975,
+          "reported": 1975.0
+        },
+        {
+          "group": 6,
+          "percent": 25,
+          "capacity": 38,
+          "optimum": 750,
+          "greedy": 750,
+          "actual": 750,
+          "reported": 750.0
+        },
+        {
+          "group": 6,
+          "percent": 50,
+          "capacity": 77,
+          "optimum": 1513,
+          "greedy": 1367,
+          "actual": 1513,
+          "reported": 1513.0
+        },
+        {
+          "group": 6,
+          "percent": 75,
+          "capacity": 116,
+          "optimum": 2272,
+          "greedy": 2163,
+          "actual": 2272,
+          "reported": 2272.0
+        },
+        {
+          "group": 7,
+          "percent": 25,
+          "capacity": 29,
+          "optimum": 588,
+          "greedy": 588,
+          "actual": 588,
+          "reported": 588.0
+        },
+        {
+          "group": 7,
+          "percent": 50,
+          "capacity": 59,
+          "optimum": 1182,
+          "greedy": 1134,
+          "actual": 1182,
+          "reported": 1182.0
+        },
+        {
+          "group": 7,
+          "percent": 75,
+          "capacity": 89,
+          "optimum": 1773,
+          "greedy": 1757,
+          "actual": 1773,
+          "reported": 1773.0
+        },
+        {
+          "group": 8,
+          "percent": 25,
+          "capacity": 36,
+          "optimum": 715,
+          "greedy": 702,
+          "actual": 715,
+          "reported": 715.0
+        },
+        {
+          "group": 8,
+          "percent": 50,
+          "capacity": 72,
+          "optimum": 1427,
+          "greedy": 1427,
+          "actual": 1427,
+          "reported": 1427.0
+        },
+        {
+          "group": 8,
+          "percent": 75,
+          "capacity": 108,
+          "optimum": 2114,
+          "greedy": 1974,
+          "actual": 2114,
+          "reported": 2114.0
+        },
+        {
+          "group": 9,
+          "percent": 25,
+          "capacity": 32,
+          "optimum": 635,
+          "greedy": 528,
+          "actual": 635,
+          "reported": 635.0
+        },
+        {
+          "group": 9,
+          "percent": 50,
+          "capacity": 64,
+          "optimum": 1273,
+          "greedy": 1178,
+          "actual": 1273,
+          "reported": 1273.0
+        },
+        {
+          "group": 9,
+          "percent": 75,
+          "capacity": 96,
+          "optimum": 1886,
+          "greedy": 1856,
+          "actual": 1886,
+          "reported": 1886.0
+        },
+        {
+          "group": 10,
+          "percent": 25,
+          "capacity": 39,
+          "optimum": 793,
+          "greedy": 793,
+          "actual": 793,
+          "reported": 793.0
+        },
+        {
+          "group": 10,
+          "percent": 50,
+          "capacity": 78,
+          "optimum": 1569,
+          "greedy": 1532,
+          "actual": 1569,
+          "reported": 1569.0
+        },
+        {
+          "group": 10,
+          "percent": 75,
+          "capacity": 117,
+          "optimum": 2337,
+          "greedy": 2285,
+          "actual": 2337,
+          "reported": 2337.0
+        },
+        {
+          "group": 11,
+          "percent": 25,
+          "capacity": 29,
+          "optimum": 583,
+          "greedy": 583,
+          "actual": 583,
+          "reported": 583.0
+        },
+        {
+          "group": 11,
+          "percent": 50,
+          "capacity": 59,
+          "optimum": 1178,
+          "greedy": 1161,
+          "actual": 1178,
+          "reported": 1178.0
+        },
+        {
+          "group": 11,
+          "percent": 75,
+          "capacity": 89,
+          "optimum": 1754,
+          "greedy": 1721,
+          "actual": 1754,
+          "reported": 1754.0
+        },
+        {
+          "group": 12,
+          "percent": 25,
+          "capacity": 33,
+          "optimum": 658,
+          "greedy": 657,
+          "actual": 658,
+          "reported": 658.0
+        },
+        {
+          "group": 12,
+          "percent": 50,
+          "capacity": 67,
+          "optimum": 1324,
+          "greedy": 1310,
+          "actual": 1324,
+          "reported": 1324.0
+        },
+        {
+          "group": 12,
+          "percent": 75,
+          "capacity": 101,
+          "optimum": 1985,
+          "greedy": 1857,
+          "actual": 1985,
+          "reported": 1985.0
+        },
+        {
+          "group": 13,
+          "percent": 25,
+          "capacity": 38,
+          "optimum": 769,
+          "greedy": 769,
+          "actual": 769,
+          "reported": 769.0
+        },
+        {
+          "group": 13,
+          "percent": 50,
+          "capacity": 76,
+          "optimum": 1527,
+          "greedy": 1527,
+          "actual": 1527,
+          "reported": 1527.0
+        },
+        {
+          "group": 13,
+          "percent": 75,
+          "capacity": 114,
+          "optimum": 2271,
+          "greedy": 2104,
+          "actual": 2271,
+          "reported": 2271.0
+        },
+        {
+          "group": 14,
+          "percent": 25,
+          "capacity": 37,
+          "optimum": 747,
+          "greedy": 747,
+          "actual": 747,
+          "reported": 747.0
+        },
+        {
+          "group": 14,
+          "percent": 50,
+          "capacity": 75,
+          "optimum": 1491,
+          "greedy": 1439,
+          "actual": 1491,
+          "reported": 1491.0
+        },
+        {
+          "group": 14,
+          "percent": 75,
+          "capacity": 112,
+          "optimum": 2212,
+          "greedy": 2177,
+          "actual": 2212,
+          "reported": 2212.0
+        },
+        {
+          "group": 15,
+          "percent": 25,
+          "capacity": 31,
+          "optimum": 601,
+          "greedy": 560,
+          "actual": 601,
+          "reported": 601.0
+        },
+        {
+          "group": 15,
+          "percent": 50,
+          "capacity": 62,
+          "optimum": 1226,
+          "greedy": 1200,
+          "actual": 1226,
+          "reported": 1226.0
+        },
+        {
+          "group": 15,
+          "percent": 75,
+          "capacity": 93,
+          "optimum": 1814,
+          "greedy": 1760,
+          "actual": 1814,
+          "reported": 1814.0
+        },
+        {
+          "group": 16,
+          "percent": 25,
+          "capacity": 34,
+          "optimum": 685,
+          "greedy": 666,
+          "actual": 685,
+          "reported": 685.0
+        },
+        {
+          "group": 16,
+          "percent": 50,
+          "capacity": 68,
+          "optimum": 1353,
+          "greedy": 1244,
+          "actual": 1353,
+          "reported": 1353.0
+        },
+        {
+          "group": 16,
+          "percent": 75,
+          "capacity": 102,
+          "optimum": 2004,
+          "greedy": 1864,
+          "actual": 2004,
+          "reported": 2004.0
+        },
+        {
+          "group": 17,
+          "percent": 25,
+          "capacity": 37,
+          "optimum": 736,
+          "greedy": 722,
+          "actual": 736,
+          "reported": 736.0
+        },
+        {
+          "group": 17,
+          "percent": 50,
+          "capacity": 75,
+          "optimum": 1486,
+          "greedy": 1451,
+          "actual": 1486,
+          "reported": 1486.0
+        },
+        {
+          "group": 17,
+          "percent": 75,
+          "capacity": 112,
+          "optimum": 2205,
+          "greedy": 2205,
+          "actual": 2205,
+          "reported": 2205.0
+        },
+        {
+          "group": 18,
+          "percent": 25,
+          "capacity": 35,
+          "optimum": 706,
+          "greedy": 653,
+          "actual": 706,
+          "reported": 706.0
+        },
+        {
+          "group": 18,
+          "percent": 50,
+          "capacity": 71,
+          "optimum": 1428,
+          "greedy": 1409,
+          "actual": 1428,
+          "reported": 1428.0
+        },
+        {
+          "group": 18,
+          "percent": 75,
+          "capacity": 106,
+          "optimum": 2118,
+          "greedy": 2061,
+          "actual": 2118,
+          "reported": 2118.0
+        }
+      ]
+    },
+    "ami": {
+      "evidence": "8ad25df931e8422ce93db6638cc22c555aecdc6f9d1f66a5aeec5c40f1a1d7c7",
+      "longest_batch": 5.671479428943712,
+      "max_duration_error_seconds": 5.000001692678779e-07,
+      "media": {
+        "eligible": 137,
+        "accepted": 137,
+        "correct": 137,
+        "errors": {},
+        "blocked": 0,
+        "traced": 137,
+        "parity": [
+          true,
+          true,
+          true
+        ],
+        "coverage": 1.0,
+        "precision": 1.0,
+        "seconds": 30.855136941187084,
+        "p50": 0.22267784702125937,
+        "p95": 0.24527125601889566,
+        "max_seconds": 0.26603407599031925,
+        "peak_kib": 65416
+      },
+      "selection": {
+        "eligible": 36,
+        "accepted": 36,
+        "correct": 36,
+        "errors": {},
+        "blocked": 0,
+        "traced": 36,
+        "parity": [
+          true,
+          true,
+          true
+        ],
+        "coverage": 1.0,
+        "precision": 1.0,
+        "seconds": 12.430354331096169,
+        "p50": 0.3402987389708869,
+        "p95": 0.37639447598485276,
+        "max_seconds": 0.41749829199397936,
+        "peak_kib": 98712
+      },
+      "revoked": 137,
+      "denied_verification_budget": 36,
+      "comparison": {
+        "paired": 36,
+        "wins": 34,
+        "losses": 0,
+        "gain_deciseconds": 111933
+      },
+      "audit": [
+        {
+          "group": 0,
+          "percent": 25,
+          "capacity": 2361,
+          "optimum": 48139,
+          "greedy": 42665,
+          "actual": 48139,
+          "reported": 48139.0
+        },
+        {
+          "group": 0,
+          "percent": 50,
+          "capacity": 4723,
+          "optimum": 96523,
+          "greedy": 96523,
+          "actual": 96523,
+          "reported": 96523.0
+        },
+        {
+          "group": 0,
+          "percent": 75,
+          "capacity": 7084,
+          "optimum": 144623,
+          "greedy": 144270,
+          "actual": 144623,
+          "reported": 144623.0
+        },
+        {
+          "group": 1,
+          "percent": 25,
+          "capacity": 2585,
+          "optimum": 52870,
+          "greedy": 45375,
+          "actual": 52870,
+          "reported": 52870.0
+        },
+        {
+          "group": 1,
+          "percent": 50,
+          "capacity": 5170,
+          "optimum": 105788,
+          "greedy": 103780,
+          "actual": 105788,
+          "reported": 105788.0
+        },
+        {
+          "group": 1,
+          "percent": 75,
+          "capacity": 7755,
+          "optimum": 158587,
+          "greedy": 151809,
+          "actual": 158587,
+          "reported": 158587.0
+        },
+        {
+          "group": 2,
+          "percent": 25,
+          "capacity": 2926,
+          "optimum": 59300,
+          "greedy": 56126,
+          "actual": 59300,
+          "reported": 59300.0
+        },
+        {
+          "group": 2,
+          "percent": 50,
+          "capacity": 5852,
+          "optimum": 119770,
+          "greedy": 117773,
+          "actual": 119770,
+          "reported": 119770.0
+        },
+        {
+          "group": 2,
+          "percent": 75,
+          "capacity": 8778,
+          "optimum": 179321,
+          "greedy": 172465,
+          "actual": 179321,
+          "reported": 179321.0
+        },
+        {
+          "group": 3,
+          "percent": 25,
+          "capacity": 2454,
+          "optimum": 49996,
+          "greedy": 49162,
+          "actual": 49996,
+          "reported": 49996.0
+        },
+        {
+          "group": 3,
+          "percent": 50,
+          "capacity": 4908,
+          "optimum": 100386,
+          "greedy": 99986,
+          "actual": 100386,
+          "reported": 100386.0
+        },
+        {
+          "group": 3,
+          "percent": 75,
+          "capacity": 7362,
+          "optimum": 150698,
+          "greedy": 146929,
+          "actual": 150698,
+          "reported": 150698.0
+        },
+        {
+          "group": 4,
+          "percent": 25,
+          "capacity": 2865,
+          "optimum": 58523,
+          "greedy": 58249,
+          "actual": 58523,
+          "reported": 58523.0
+        },
+        {
+          "group": 4,
+          "percent": 50,
+          "capacity": 5730,
+          "optimum": 117278,
+          "greedy": 110902,
+          "actual": 117278,
+          "reported": 117278.0
+        },
+        {
+          "group": 4,
+          "percent": 75,
+          "capacity": 8595,
+          "optimum": 175808,
+          "greedy": 173375,
+          "actual": 175808,
+          "reported": 175808.0
+        },
+        {
+          "group": 5,
+          "percent": 25,
+          "capacity": 2248,
+          "optimum": 45821,
+          "greedy": 45211,
+          "actual": 45821,
+          "reported": 45821.0
+        },
+        {
+          "group": 5,
+          "percent": 50,
+          "capacity": 4496,
+          "optimum": 92009,
+          "greedy": 88706,
+          "actual": 92009,
+          "reported": 92009.0
+        },
+        {
+          "group": 5,
+          "percent": 75,
+          "capacity": 6744,
+          "optimum": 137866,
+          "greedy": 134925,
+          "actual": 137866,
+          "reported": 137866.0
+        },
+        {
+          "group": 6,
+          "percent": 25,
+          "capacity": 2571,
+          "optimum": 52312,
+          "greedy": 48677,
+          "actual": 52312,
+          "reported": 52312.0
+        },
+        {
+          "group": 6,
+          "percent": 50,
+          "capacity": 5143,
+          "optimum": 105187,
+          "greedy": 104857,
+          "actual": 105187,
+          "reported": 105187.0
+        },
+        {
+          "group": 6,
+          "percent": 75,
+          "capacity": 7715,
+          "optimum": 157616,
+          "greedy": 148768,
+          "actual": 157616,
+          "reported": 157616.0
+        },
+        {
+          "group": 7,
+          "percent": 25,
+          "capacity": 2837,
+          "optimum": 58048,
+          "greedy": 57343,
+          "actual": 58048,
+          "reported": 58048.0
+        },
+        {
+          "group": 7,
+          "percent": 50,
+          "capacity": 5674,
+          "optimum": 116115,
+          "greedy": 113505,
+          "actual": 116115,
+          "reported": 116115.0
+        },
+        {
+          "group": 7,
+          "percent": 75,
+          "capacity": 8511,
+          "optimum": 173925,
+          "greedy": 172649,
+          "actual": 173925,
+          "reported": 173925.0
+        },
+        {
+          "group": 8,
+          "percent": 25,
+          "capacity": 2818,
+          "optimum": 57347,
+          "greedy": 56265,
+          "actual": 57347,
+          "reported": 57347.0
+        },
+        {
+          "group": 8,
+          "percent": 50,
+          "capacity": 5637,
+          "optimum": 115382,
+          "greedy": 113977,
+          "actual": 115382,
+          "reported": 115382.0
+        },
+        {
+          "group": 8,
+          "percent": 75,
+          "capacity": 8456,
+          "optimum": 172428,
+          "greedy": 172264,
+          "actual": 172428,
+          "reported": 172428.0
+        },
+        {
+          "group": 9,
+          "percent": 25,
+          "capacity": 2704,
+          "optimum": 55355,
+          "greedy": 54890,
+          "actual": 55355,
+          "reported": 55355.0
+        },
+        {
+          "group": 9,
+          "percent": 50,
+          "capacity": 5409,
+          "optimum": 110685,
+          "greedy": 105178,
+          "actual": 110685,
+          "reported": 110685.0
+        },
+        {
+          "group": 9,
+          "percent": 75,
+          "capacity": 8113,
+          "optimum": 166039,
+          "greedy": 166039,
+          "actual": 166039,
+          "reported": 166039.0
+        },
+        {
+          "group": 10,
+          "percent": 25,
+          "capacity": 2396,
+          "optimum": 48884,
+          "greedy": 39042,
+          "actual": 48884,
+          "reported": 48884.0
+        },
+        {
+          "group": 10,
+          "percent": 50,
+          "capacity": 4792,
+          "optimum": 98072,
+          "greedy": 95782,
+          "actual": 98072,
+          "reported": 98072.0
+        },
+        {
+          "group": 10,
+          "percent": 75,
+          "capacity": 7188,
+          "optimum": 147085,
+          "greedy": 143360,
+          "actual": 147085,
+          "reported": 147085.0
+        },
+        {
+          "group": 11,
+          "percent": 25,
+          "capacity": 2940,
+          "optimum": 60153,
+          "greedy": 48922,
+          "actual": 60153,
+          "reported": 60153.0
+        },
+        {
+          "group": 11,
+          "percent": 50,
+          "capacity": 5881,
+          "optimum": 120326,
+          "greedy": 119952,
+          "actual": 120326,
+          "reported": 120326.0
+        },
+        {
+          "group": 11,
+          "percent": 75,
+          "capacity": 8821,
+          "optimum": 180369,
+          "greedy": 177000,
+          "actual": 180369,
+          "reported": 180369.0
+        }
+      ]
+    },
+    "ocw": {
+      "evidence": "dc288805555b66ddf534cd608f1e5a4333185200f1d7a43499ea1f0d98017cc1",
+      "longest_batch": 5.501816219009925,
+      "max_duration_error_seconds": 0,
+      "media": {
+        "eligible": 22,
+        "accepted": 22,
+        "correct": 22,
+        "errors": {},
+        "blocked": 0,
+        "traced": 22,
+        "parity": [
+          true,
+          true,
+          true
+        ],
+        "coverage": 1.0,
+        "precision": 1.0,
+        "seconds": 5.034377545001917,
+        "p50": 0.224288280995097,
+        "p95": 0.25312071200460196,
+        "max_seconds": 0.26526872400427237,
+        "peak_kib": 68976
+      },
+      "selection": {
+        "eligible": 6,
+        "accepted": 6,
+        "correct": 6,
+        "errors": {},
+        "blocked": 0,
+        "traced": 6,
+        "parity": [
+          true,
+          true,
+          true
+        ],
+        "coverage": 1.0,
+        "precision": 1.0,
+        "seconds": 2.102189372992143,
+        "p50": 0.326456347014755,
+        "p95": 0.3878834960050881,
+        "max_seconds": 0.3878834960050881,
+        "peak_kib": 98644
+      },
+      "revoked": 22,
+      "denied_verification_budget": 6,
+      "comparison": {
+        "paired": 6,
+        "wins": 6,
+        "losses": 0,
+        "gain_deciseconds": 1614
+      },
+      "audit": [
+        {
+          "group": 0,
+          "percent": 25,
+          "capacity": 182,
+          "optimum": 3421,
+          "greedy": 2877,
+          "actual": 3421,
+          "reported": 3421.0
+        },
+        {
+          "group": 0,
+          "percent": 50,
+          "capacity": 364,
+          "optimum": 6615,
+          "greedy": 6498,
+          "actual": 6615,
+          "reported": 6615.0
+        },
+        {
+          "group": 0,
+          "percent": 75,
+          "capacity": 546,
+          "optimum": 9557,
+          "greedy": 8896,
+          "actual": 9557,
+          "reported": 9557.0
+        },
+        {
+          "group": 1,
+          "percent": 25,
+          "capacity": 201,
+          "optimum": 3652,
+          "greedy": 3569,
+          "actual": 3652,
+          "reported": 3652.0
+        },
+        {
+          "group": 1,
+          "percent": 50,
+          "capacity": 403,
+          "optimum": 7194,
+          "greedy": 7176,
+          "actual": 7194,
+          "reported": 7194.0
+        },
+        {
+          "group": 1,
+          "percent": 75,
+          "capacity": 605,
+          "optimum": 9819,
+          "greedy": 9628,
+          "actual": 9819,
+          "reported": 9819.0
+        }
+      ]
+    }
+  }
+}

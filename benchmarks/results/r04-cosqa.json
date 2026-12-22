@@ -1,0 +1,90 @@
+{
+  "receipt": {
+    "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+    "adapter": "847ee3bb6a5089412821df7878879fa6c525458645d7a5cc43d6909a4c18ce63",
+    "engine": "7b90cebb7a8d7987ab2aa2b1aafc3e12ef0eb24ffb32839cc1c27dc0c14281ad",
+    "inventory": "8f5371278ef2c0404ea98d0424d3e961da7162d0676650c16ead0180ad5b0acd",
+    "lexical": "1b6d5c1f6bda0a0d95513c29f51dedfa938b19954c4553c28135aac184324255",
+    "task": "cosqa.default",
+    "model": "1427fd652930e4ba29e8149678df786c240d8825",
+    "policy": {
+      "max_seconds": 90,
+      "max_threads": 2,
+      "max_steps": 1,
+      "max_mib": 3500
+    },
+    "prompts": [
+      "Reordena as passagens",
+      "Rerank the passages"
+    ],
+    "case_seconds": 600,
+    "helpers": {
+      "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+      "coir_lexical.py": "d5ca655c21983e08c24ecbde91caca116c5a1aeb682f6f8366e8758e5d22ceeb",
+      "code_transfer.py": "0751a9aaa7d06302c7e871604e818592ab72211c42eba5dcb607040b8e0f5341",
+      "m4_weekly.py": "7113847163b4a81f3375dc7a84e59fd88e416abbf64ca0721be888e72fda5dfc",
+      "paired.py": "ee9014bfa4bc4918b30dd8bed73a5e658c404b1938ca7122a8039216bfe34516",
+      "retrieval_diagnostic.py": "6a0fb6d17b0e251ddd34afc5804bddab14dbec630474582d7b60989852fc87f7",
+      "coir_sources.py": "28176cc628433602a1e9bb5dfe1ab5c51d131e08423143e69d93e0f991eab2d2"
+    },
+    "scope": "Joint. All test queries over complete corpus. Use the first 240 tokens within 8000 characters of the query and each of 16 lexical hits, mMARCO and RRF k=60 over lexical positions and mean tied logit ranks. If empty, record explicit failure and use original order. PT/EN/CLI parity every 25 queries starting at zero. No code execution. No fitting."
+  },
+  "sealed": "e23b5a5236a0f98e244a74d0afd4ae04afba259b71c0330616a71ab1fd98e757",
+  "queries": 500,
+  "corpus": 20604,
+  "judged": 500,
+  "missing": 0,
+  "relations": 500,
+  "setup": 4.142816564999521,
+  "seconds": 1784.2641225196421,
+  "p50": 3.5229936339892447,
+  "p95": 4.726620041008573,
+  "peak_kib": 1203360,
+  "failures": 0,
+  "audits": 20,
+  "shortened": 57,
+  "max_case": 18.402331484148746,
+  "scores": {
+    "bm25": {
+      "ndcg10": 0.19528692057709207,
+      "rr": 0.1638744159511932,
+      "hit10": 169
+    },
+    "cross": {
+      "ndcg10": 0.19631856040241702,
+      "rr": 0.16786510859188583,
+      "hit10": 166
+    },
+    "rrf": {
+      "ndcg10": 0.20268873983107677,
+      "rr": 0.1728746490514263,
+      "hit10": 170
+    }
+  },
+  "versus_bm25": {
+    "cross": {
+      "n": 500,
+      "units": 500,
+      "improved": 47,
+      "worse": 50,
+      "unchanged": 403,
+      "delta": 0.001031639825324919,
+      "interval": [
+        -0.015682180919577446,
+        0.017016926934191937
+      ]
+    },
+    "rrf": {
+      "n": 500,
+      "units": 500,
+      "improved": 38,
+      "worse": 32,
+      "unchanged": 430,
+      "delta": 0.007401819253984686,
+      "interval": [
+        -0.0019225031949855543,
+        0.017798683002377986
+      ]
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "receipt": {
+    "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+    "adapter": "3e61e2a1378dab33a5d709ae157ce2283663843590fa4d4c296b7dda1b76bb3a",
+    "helpers": {
+      "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+      "exact_controls.py": "75fe8f7cf7f8704c69e73520d5ca29fcfae026485615115c1288c0ab799ccfa7",
+      "olm_review.py": "98690e3d0dcd8bcf43acbe21e33c7c2f72818ac4308ee40ba89f040860118780",
+      "selection_stdio.py": "d20ede191b4dc8db9ed256fee8e1f778f485d339745cd08c74122bbe54563b03"
+    },
+    "source": "b325726e0f1037e30aa1d90cc76b87ab3864e1b627c4505df77928cfdf15b1ce",
+    "engine": "1c3218216d95c02a4c5456d5d339d58a6ca22f43b25ea2b6834de7486bf88fa8",
+    "inputs": "bd5268cac08edb3f5015c2e20ab54e85bb62e5ae488c957c35a604f1e793d225",
+    "case_seconds": 240,
+    "prompts": [
+      "Verifica as restri\u00e7\u00f5es",
+      "Check the constraints"
+    ],
+    "policy": {
+      "risk": "standard",
+      "max_steps": 2,
+      "max_seconds": 30,
+      "max_mib": 2048,
+      "max_threads": 1
+    },
+    "minimum_risk": "critical",
+    "scope": "Generated only. Replay four refusals, 24 new pairs at an attainable integer minimum and one unit below, six impossible cycles outside scope. Validate sums or witnesses. Check one-step refusal on every input. PT, EN and CLI on all replay, first two pairs and first cycle."
+  },
+  "groups": {
+    "replay": {
+      "unsat": 4,
+      "budget_abstentions": 4,
+      "parity": 4
+    },
+    "new": {
+      "sat": 24,
+      "budget_abstentions": 48,
+      "parity": 4,
+      "unsat": 24
+    },
+    "cycle": {
+      "unverified": 6,
+      "budget_abstentions": 6,
+      "parity": 1
+    }
+  },
+  "max_case_seconds": 1.4520108840079047
+}

@@ -1,0 +1,1118 @@
+{
+  "case_max": 42.90872169800059,
+  "checks": {
+    "loads": true,
+    "loss": true,
+    "precision": false
+  },
+  "costs": {
+    "adaptive": {
+      "loads": 2686,
+      "max": 20.212299303999316,
+      "p50": 3.484296483000435,
+      "p95": 5.370816843000284,
+      "peak_kib": 1188836,
+      "seconds": 5387.931711446967
+    },
+    "analyze": {
+      "loads": 1479,
+      "max": 10.904346797000471,
+      "p50": 1.7642670500008535,
+      "p95": 2.9067680700009078,
+      "peak_kib": 1188880,
+      "seconds": 2952.380578377073
+    },
+    "cli": {
+      "loads": 1479,
+      "max": 14.786212714001522,
+      "p50": 1.9827880225002446,
+      "p95": 3.1997644860002765,
+      "peak_kib": 1188840,
+      "seconds": 3304.1033583889875
+    },
+    "en": {
+      "loads": 1479,
+      "max": 8.13254967100147,
+      "p50": 1.7650166644998535,
+      "p95": 2.768061058999592,
+      "peak_kib": 1188820,
+      "seconds": 2900.2021291099336
+    },
+    "native": {
+      "loads": 0,
+      "max": 0.4275710559995787,
+      "p50": 0.006140355499155703,
+      "p95": 0.010014942999987397,
+      "peak_kib": 0,
+      "seconds": 11.931040873909296
+    },
+    "primary": {
+      "loads": 1568,
+      "max": 14.32963552000001,
+      "p50": 1.7728903619999983,
+      "p95": 2.6832832569998573,
+      "peak_kib": 1188892,
+      "seconds": 3070.233891793039
+    },
+    "pt": {
+      "loads": 1479,
+      "max": 10.269815526999082,
+      "p50": 1.766715798000405,
+      "p95": 2.8160609350015875,
+      "peak_kib": 1188888,
+      "seconds": 2934.6134524029912
+    },
+    "secondary": {
+      "loads": 1568,
+      "max": 11.880839895000463,
+      "p50": 1.7935175639995578,
+      "p95": 2.7563004690000525,
+      "peak_kib": 1188752,
+      "seconds": 3130.9149483129586
+    }
+  },
+  "decisions": {
+    "ambiguous_primary": 2,
+    "bm25": 450,
+    "exact": 2,
+    "no_lexical_support": 89,
+    "outside_limit": 1027
+  },
+  "exclusive": {
+    "adaptive.lost_both": 12,
+    "adaptive.only_team": 7,
+    "full.lost_both": 13,
+    "full.only_team": 7,
+    "local.lost_both": 108,
+    "local.only_team": 0
+  },
+  "groups": {
+    "absent": {
+      "methods": {
+        "adaptive": {
+          "correct": 0,
+          "cost": {
+            "1": 1083,
+            "10": 10686,
+            "50": 53366
+          },
+          "coverage": 0.9852262234533703,
+          "precision": 0.0,
+          "withheld": 16,
+          "wrong": 1067
+        },
+        "e5-small": {
+          "correct": 0,
+          "cost": {
+            "1": 1083,
+            "10": 10803,
+            "50": 54003
+          },
+          "coverage": 0.997229916897507,
+          "precision": 0.0,
+          "withheld": 3,
+          "wrong": 1080
+        },
+        "full": {
+          "correct": 0,
+          "cost": {
+            "1": 1083,
+            "10": 10686,
+            "50": 53366
+          },
+          "coverage": 0.9852262234533703,
+          "precision": 0.0,
+          "withheld": 16,
+          "wrong": 1067
+        },
+        "index": {
+          "correct": 0,
+          "cost": {
+            "1": 1083,
+            "10": 10056,
+            "50": 49936
+          },
+          "coverage": 0.9205909510618652,
+          "precision": 0.0,
+          "withheld": 86,
+          "wrong": 997
+        },
+        "local": {
+          "correct": 0,
+          "cost": {
+            "1": 1083,
+            "10": 3360,
+            "50": 13480
+          },
+          "coverage": 0.23361034164358263,
+          "precision": 0.0,
+          "withheld": 830,
+          "wrong": 253
+        },
+        "native": {
+          "correct": 0,
+          "cost": {
+            "1": 1083,
+            "10": 10218,
+            "50": 50818
+          },
+          "coverage": 0.9372114496768237,
+          "precision": 0.0,
+          "withheld": 68,
+          "wrong": 1015
+        },
+        "paraphrase-minilm": {
+          "correct": 0,
+          "cost": {
+            "1": 1083,
+            "10": 10812,
+            "50": 54052
+          },
+          "coverage": 0.9981532779316713,
+          "precision": 0.0,
+          "withheld": 2,
+          "wrong": 1081
+        },
+        "primary": {
+          "correct": 0,
+          "cost": {
+            "1": 1083,
+            "10": 9975,
+            "50": 49495
+          },
+          "coverage": 0.9122807017543859,
+          "precision": 0.0,
+          "withheld": 95,
+          "wrong": 988
+        },
+        "secondary": {
+          "correct": 0,
+          "cost": {
+            "1": 1083,
+            "10": 9966,
+            "50": 49446
+          },
+          "coverage": 0.9113573407202216,
+          "precision": 0.0,
+          "withheld": 96,
+          "wrong": 987
+        },
+        "semantic_pair": {
+          "correct": 0,
+          "cost": {
+            "1": 1083,
+            "10": 9597,
+            "50": 47437
+          },
+          "coverage": 0.8734995383194829,
+          "precision": 0.0,
+          "withheld": 137,
+          "wrong": 946
+        },
+        "withhold": {
+          "correct": 0,
+          "cost": {
+            "1": 1083,
+            "10": 1083,
+            "50": 1083
+          },
+          "coverage": 0.0,
+          "precision": null,
+          "withheld": 1083,
+          "wrong": 0
+        }
+      },
+      "n": 1083
+    },
+    "literal": {
+      "methods": {
+        "adaptive": {
+          "correct": 2,
+          "cost": {
+            "1": 0,
+            "10": 0,
+            "50": 0
+          },
+          "coverage": 1.0,
+          "precision": 1.0,
+          "withheld": 0,
+          "wrong": 0
+        },
+        "e5-small": {
+          "correct": 2,
+          "cost": {
+            "1": 0,
+            "10": 0,
+            "50": 0
+          },
+          "coverage": 1.0,
+          "precision": 1.0,
+          "withheld": 0,
+          "wrong": 0
+        },
+        "full": {
+          "correct": 2,
+          "cost": {
+            "1": 0,
+            "10": 0,
+            "50": 0
+          },
+          "coverage": 1.0,
+          "precision": 1.0,
+          "withheld": 0,
+          "wrong": 0
+        },
+        "index": {
+          "correct": 2,
+          "cost": {
+            "1": 0,
+            "10": 0,
+            "50": 0
+          },
+          "coverage": 1.0,
+          "precision": 1.0,
+          "withheld": 0,
+          "wrong": 0
+        },
+        "local": {
+          "correct": 2,
+          "cost": {
+            "1": 0,
+            "10": 0,
+            "50": 0
+          },
+          "coverage": 1.0,
+          "precision": 1.0,
+          "withheld": 0,
+          "wrong": 0
+        },
+        "native": {
+          "correct": 2,
+          "cost": {
+            "1": 0,
+            "10": 0,
+            "50": 0
+          },
+          "coverage": 1.0,
+          "precision": 1.0,
+          "withheld": 0,
+          "wrong": 0
+        },
+        "paraphrase-minilm": {
+          "correct": 2,
+          "cost": {
+            "1": 0,
+            "10": 0,
+            "50": 0
+          },
+          "coverage": 1.0,
+          "precision": 1.0,
+          "withheld": 0,
+          "wrong": 0
+        },
+        "primary": {
+          "correct": 2,
+          "cost": {
+            "1": 0,
+            "10": 0,
+            "50": 0
+          },
+          "coverage": 1.0,
+          "precision": 1.0,
+          "withheld": 0,
+          "wrong": 0
+        },
+        "secondary": {
+          "correct": 2,
+          "cost": {
+            "1": 0,
+            "10": 0,
+            "50": 0
+          },
+          "coverage": 1.0,
+          "precision": 1.0,
+          "withheld": 0,
+          "wrong": 0
+        },
+        "semantic_pair": {
+          "correct": 2,
+          "cost": {
+            "1": 0,
+            "10": 0,
+            "50": 0
+          },
+          "coverage": 1.0,
+          "precision": 1.0,
+          "withheld": 0,
+          "wrong": 0
+        },
+        "withhold": {
+          "correct": 0,
+          "cost": {
+            "1": 2,
+            "10": 2,
+            "50": 2
+          },
+          "coverage": 0.0,
+          "precision": null,
+          "withheld": 2,
+          "wrong": 0
+        }
+      },
+      "n": 2
+    },
+    "offered": {
+      "methods": {
+        "adaptive": {
+          "correct": 158,
+          "cost": {
+            "1": 294,
+            "10": 2940,
+            "50": 14700
+          },
+          "coverage": 1.0,
+          "precision": 0.3495575221238938,
+          "withheld": 0,
+          "wrong": 294
+        },
+        "e5-small": {
+          "correct": 158,
+          "cost": {
+            "1": 294,
+            "10": 2940,
+            "50": 14700
+          },
+          "coverage": 1.0,
+          "precision": 0.3495575221238938,
+          "withheld": 0,
+          "wrong": 294
+        },
+        "full": {
+          "correct": 155,
+          "cost": {
+            "1": 297,
+            "10": 2970,
+            "50": 14850
+          },
+          "coverage": 1.0,
+          "precision": 0.34292035398230086,
+          "withheld": 0,
+          "wrong": 297
+        },
+        "index": {
+          "correct": 148,
+          "cost": {
+            "1": 304,
+            "10": 2905,
+            "50": 14465
+          },
+          "coverage": 0.9668141592920354,
+          "precision": 0.33867276887871856,
+          "withheld": 15,
+          "wrong": 289
+        },
+        "local": {
+          "correct": 158,
+          "cost": {
+            "1": 294,
+            "10": 2940,
+            "50": 14700
+          },
+          "coverage": 1.0,
+          "precision": 0.3495575221238938,
+          "withheld": 0,
+          "wrong": 294
+        },
+        "native": {
+          "correct": 158,
+          "cost": {
+            "1": 294,
+            "10": 2940,
+            "50": 14700
+          },
+          "coverage": 1.0,
+          "precision": 0.3495575221238938,
+          "withheld": 0,
+          "wrong": 294
+        },
+        "paraphrase-minilm": {
+          "correct": 160,
+          "cost": {
+            "1": 292,
+            "10": 2920,
+            "50": 14600
+          },
+          "coverage": 1.0,
+          "precision": 0.35398230088495575,
+          "withheld": 0,
+          "wrong": 292
+        },
+        "primary": {
+          "correct": 158,
+          "cost": {
+            "1": 294,
+            "10": 2940,
+            "50": 14700
+          },
+          "coverage": 1.0,
+          "precision": 0.3495575221238938,
+          "withheld": 0,
+          "wrong": 294
+        },
+        "secondary": {
+          "correct": 154,
+          "cost": {
+            "1": 298,
+            "10": 2710,
+            "50": 13430
+          },
+          "coverage": 0.9336283185840708,
+          "precision": 0.36492890995260663,
+          "withheld": 30,
+          "wrong": 268
+        },
+        "semantic_pair": {
+          "correct": 152,
+          "cost": {
+            "1": 300,
+            "10": 2640,
+            "50": 13040
+          },
+          "coverage": 0.911504424778761,
+          "precision": 0.36893203883495146,
+          "withheld": 40,
+          "wrong": 260
+        },
+        "withhold": {
+          "correct": 0,
+          "cost": {
+            "1": 452,
+            "10": 452,
+            "50": 452
+          },
+          "coverage": 0.0,
+          "precision": null,
+          "withheld": 452,
+          "wrong": 0
+        }
+      },
+      "n": 452
+    },
+    "present": {
+      "methods": {
+        "adaptive": {
+          "correct": 299,
+          "cost": {
+            "1": 188,
+            "10": 1826,
+            "50": 9106
+          },
+          "coverage": 0.9876796714579056,
+          "precision": 0.6216216216216216,
+          "withheld": 6,
+          "wrong": 182
+        },
+        "e5-small": {
+          "correct": 298,
+          "cost": {
+            "1": 189,
+            "10": 1890,
+            "50": 9450
+          },
+          "coverage": 1.0,
+          "precision": 0.6119096509240246,
+          "withheld": 0,
+          "wrong": 189
+        },
+        "full": {
+          "correct": 296,
+          "cost": {
+            "1": 191,
+            "10": 1856,
+            "50": 9256
+          },
+          "coverage": 0.9876796714579056,
+          "precision": 0.6153846153846154,
+          "withheld": 6,
+          "wrong": 185
+        },
+        "index": {
+          "correct": 267,
+          "cost": {
+            "1": 220,
+            "10": 2029,
+            "50": 10069
+          },
+          "coverage": 0.9609856262833676,
+          "precision": 0.5705128205128205,
+          "withheld": 19,
+          "wrong": 201
+        },
+        "local": {
+          "correct": 158,
+          "cost": {
+            "1": 329,
+            "10": 698,
+            "50": 2338
+          },
+          "coverage": 0.4086242299794661,
+          "precision": 0.7939698492462312,
+          "withheld": 288,
+          "wrong": 41
+        },
+        "native": {
+          "correct": 195,
+          "cost": {
+            "1": 292,
+            "10": 2731,
+            "50": 13571
+          },
+          "coverage": 0.9568788501026694,
+          "precision": 0.4184549356223176,
+          "withheld": 21,
+          "wrong": 271
+        },
+        "paraphrase-minilm": {
+          "correct": 316,
+          "cost": {
+            "1": 171,
+            "10": 1710,
+            "50": 8550
+          },
+          "coverage": 1.0,
+          "precision": 0.648870636550308,
+          "withheld": 0,
+          "wrong": 171
+        },
+        "primary": {
+          "correct": 250,
+          "cost": {
+            "1": 237,
+            "10": 2028,
+            "50": 9988
+          },
+          "coverage": 0.9219712525667351,
+          "precision": 0.5567928730512249,
+          "withheld": 38,
+          "wrong": 199
+        },
+        "secondary": {
+          "correct": 263,
+          "cost": {
+            "1": 224,
+            "10": 1871,
+            "50": 9191
+          },
+          "coverage": 0.9158110882956879,
+          "precision": 0.5896860986547086,
+          "withheld": 41,
+          "wrong": 183
+        },
+        "semantic_pair": {
+          "correct": 287,
+          "cost": {
+            "1": 200,
+            "10": 1514,
+            "50": 7354
+          },
+          "coverage": 0.8891170431211499,
+          "precision": 0.6628175519630485,
+          "withheld": 54,
+          "wrong": 146
+        },
+        "withhold": {
+          "correct": 0,
+          "cost": {
+            "1": 487,
+            "10": 487,
+            "50": 487
+          },
+          "coverage": 0.0,
+          "precision": null,
+          "withheld": 487,
+          "wrong": 0
+        }
+      },
+      "n": 487
+    },
+    "refused": {
+      "methods": {
+        "adaptive": {
+          "correct": 141,
+          "cost": {
+            "1": 977,
+            "10": 9572,
+            "50": 47772
+          },
+          "coverage": 0.9803220035778175,
+          "precision": 0.12864963503649635,
+          "withheld": 22,
+          "wrong": 955
+        },
+        "e5-small": {
+          "correct": 140,
+          "cost": {
+            "1": 978,
+            "10": 9753,
+            "50": 48753
+          },
+          "coverage": 0.9973166368515206,
+          "precision": 0.12556053811659193,
+          "withheld": 3,
+          "wrong": 975
+        },
+        "full": {
+          "correct": 141,
+          "cost": {
+            "1": 977,
+            "10": 9572,
+            "50": 47772
+          },
+          "coverage": 0.9803220035778175,
+          "precision": 0.12864963503649635,
+          "withheld": 22,
+          "wrong": 955
+        },
+        "index": {
+          "correct": 119,
+          "cost": {
+            "1": 999,
+            "10": 9180,
+            "50": 45540
+          },
+          "coverage": 0.9194991055456172,
+          "precision": 0.11575875486381323,
+          "withheld": 90,
+          "wrong": 909
+        },
+        "local": {
+          "correct": 0,
+          "cost": {
+            "1": 1118,
+            "10": 1118,
+            "50": 1118
+          },
+          "coverage": 0.0,
+          "precision": null,
+          "withheld": 1118,
+          "wrong": 0
+        },
+        "native": {
+          "correct": 37,
+          "cost": {
+            "1": 1081,
+            "10": 10009,
+            "50": 49689
+          },
+          "coverage": 0.9203935599284436,
+          "precision": 0.03595724003887269,
+          "withheld": 89,
+          "wrong": 992
+        },
+        "paraphrase-minilm": {
+          "correct": 156,
+          "cost": {
+            "1": 962,
+            "10": 9602,
+            "50": 48002
+          },
+          "coverage": 0.998211091234347,
+          "precision": 0.13978494623655913,
+          "withheld": 2,
+          "wrong": 960
+        },
+        "primary": {
+          "correct": 92,
+          "cost": {
+            "1": 1026,
+            "10": 9063,
+            "50": 44783
+          },
+          "coverage": 0.8810375670840788,
+          "precision": 0.09340101522842639,
+          "withheld": 133,
+          "wrong": 893
+        },
+        "secondary": {
+          "correct": 109,
+          "cost": {
+            "1": 1009,
+            "10": 9127,
+            "50": 45207
+          },
+          "coverage": 0.9042933810375671,
+          "precision": 0.10781404549950543,
+          "withheld": 107,
+          "wrong": 902
+        },
+        "semantic_pair": {
+          "correct": 135,
+          "cost": {
+            "1": 983,
+            "10": 8471,
+            "50": 41751
+          },
+          "coverage": 0.8649373881932021,
+          "precision": 0.13960703205791106,
+          "withheld": 151,
+          "wrong": 832
+        },
+        "withhold": {
+          "correct": 0,
+          "cost": {
+            "1": 1118,
+            "10": 1118,
+            "50": 1118
+          },
+          "coverage": 0.0,
+          "precision": null,
+          "withheld": 1118,
+          "wrong": 0
+        }
+      },
+      "n": 1118
+    },
+    "semantic": {
+      "methods": {
+        "adaptive": {
+          "correct": 297,
+          "cost": {
+            "1": 1271,
+            "10": 12512,
+            "50": 62472
+          },
+          "coverage": 0.985969387755102,
+          "precision": 0.19210866752910738,
+          "withheld": 22,
+          "wrong": 1249
+        },
+        "e5-small": {
+          "correct": 296,
+          "cost": {
+            "1": 1272,
+            "10": 12693,
+            "50": 63453
+          },
+          "coverage": 0.9980867346938775,
+          "precision": 0.1891373801916933,
+          "withheld": 3,
+          "wrong": 1269
+        },
+        "full": {
+          "correct": 294,
+          "cost": {
+            "1": 1274,
+            "10": 12542,
+            "50": 62622
+          },
+          "coverage": 0.985969387755102,
+          "precision": 0.19016817593790428,
+          "withheld": 22,
+          "wrong": 1252
+        },
+        "index": {
+          "correct": 265,
+          "cost": {
+            "1": 1303,
+            "10": 12085,
+            "50": 60005
+          },
+          "coverage": 0.9330357142857143,
+          "precision": 0.18113465481886534,
+          "withheld": 105,
+          "wrong": 1198
+        },
+        "local": {
+          "correct": 156,
+          "cost": {
+            "1": 1412,
+            "10": 4058,
+            "50": 15818
+          },
+          "coverage": 0.2869897959183674,
+          "precision": 0.3466666666666667,
+          "withheld": 1118,
+          "wrong": 294
+        },
+        "native": {
+          "correct": 193,
+          "cost": {
+            "1": 1375,
+            "10": 12949,
+            "50": 64389
+          },
+          "coverage": 0.9432397959183674,
+          "precision": 0.13049357674104126,
+          "withheld": 89,
+          "wrong": 1286
+        },
+        "paraphrase-minilm": {
+          "correct": 314,
+          "cost": {
+            "1": 1254,
+            "10": 12522,
+            "50": 62602
+          },
+          "coverage": 0.9987244897959183,
+          "precision": 0.20051085568326948,
+          "withheld": 2,
+          "wrong": 1252
+        },
+        "primary": {
+          "correct": 248,
+          "cost": {
+            "1": 1320,
+            "10": 12003,
+            "50": 59483
+          },
+          "coverage": 0.9151785714285714,
+          "precision": 0.17282229965156795,
+          "withheld": 133,
+          "wrong": 1187
+        },
+        "secondary": {
+          "correct": 261,
+          "cost": {
+            "1": 1307,
+            "10": 11837,
+            "50": 58637
+          },
+          "coverage": 0.9126275510204082,
+          "precision": 0.18238993710691823,
+          "withheld": 137,
+          "wrong": 1170
+        },
+        "semantic_pair": {
+          "correct": 285,
+          "cost": {
+            "1": 1283,
+            "10": 11111,
+            "50": 54791
+          },
+          "coverage": 0.8781887755102041,
+          "precision": 0.20697167755991286,
+          "withheld": 191,
+          "wrong": 1092
+        },
+        "withhold": {
+          "correct": 0,
+          "cost": {
+            "1": 1568,
+            "10": 1568,
+            "50": 1568
+          },
+          "coverage": 0.0,
+          "precision": null,
+          "withheld": 1568,
+          "wrong": 0
+        }
+      },
+      "n": 1568
+    }
+  },
+  "methods": {
+    "adaptive": {
+      "correct": 299,
+      "cost": {
+        "1": 1271,
+        "10": 12512,
+        "50": 62472
+      },
+      "coverage": 0.9859872611464968,
+      "precision": 0.19315245478036175,
+      "withheld": 22,
+      "wrong": 1249
+    },
+    "e5-small": {
+      "correct": 298,
+      "cost": {
+        "1": 1272,
+        "10": 12693,
+        "50": 63453
+      },
+      "coverage": 0.9980891719745223,
+      "precision": 0.19017230376515634,
+      "withheld": 3,
+      "wrong": 1269
+    },
+    "full": {
+      "correct": 296,
+      "cost": {
+        "1": 1274,
+        "10": 12542,
+        "50": 62622
+      },
+      "coverage": 0.9859872611464968,
+      "precision": 0.19121447028423771,
+      "withheld": 22,
+      "wrong": 1252
+    },
+    "index": {
+      "correct": 267,
+      "cost": {
+        "1": 1303,
+        "10": 12085,
+        "50": 60005
+      },
+      "coverage": 0.9331210191082803,
+      "precision": 0.18225255972696247,
+      "withheld": 105,
+      "wrong": 1198
+    },
+    "local": {
+      "correct": 158,
+      "cost": {
+        "1": 1412,
+        "10": 4058,
+        "50": 15818
+      },
+      "coverage": 0.2878980891719745,
+      "precision": 0.3495575221238938,
+      "withheld": 1118,
+      "wrong": 294
+    },
+    "native": {
+      "correct": 195,
+      "cost": {
+        "1": 1375,
+        "10": 12949,
+        "50": 64389
+      },
+      "coverage": 0.943312101910828,
+      "precision": 0.13166779203241052,
+      "withheld": 89,
+      "wrong": 1286
+    },
+    "paraphrase-minilm": {
+      "correct": 316,
+      "cost": {
+        "1": 1254,
+        "10": 12522,
+        "50": 62602
+      },
+      "coverage": 0.9987261146496815,
+      "precision": 0.20153061224489796,
+      "withheld": 2,
+      "wrong": 1252
+    },
+    "primary": {
+      "correct": 250,
+      "cost": {
+        "1": 1320,
+        "10": 12003,
+        "50": 59483
+      },
+      "coverage": 0.9152866242038217,
+      "precision": 0.17397355601948503,
+      "withheld": 133,
+      "wrong": 1187
+    },
+    "secondary": {
+      "correct": 263,
+      "cost": {
+        "1": 1307,
+        "10": 11837,
+        "50": 58637
+      },
+      "coverage": 0.9127388535031847,
+      "precision": 0.18353105373342637,
+      "withheld": 137,
+      "wrong": 1170
+    },
+    "semantic_pair": {
+      "correct": 287,
+      "cost": {
+        "1": 1283,
+        "10": 11111,
+        "50": 54791
+      },
+      "coverage": 0.878343949044586,
+      "precision": 0.20812182741116753,
+      "withheld": 191,
+      "wrong": 1092
+    },
+    "withhold": {
+      "correct": 0,
+      "cost": {
+        "1": 1570,
+        "10": 1570,
+        "50": 1570
+      },
+      "coverage": 0.0,
+      "precision": null,
+      "withheld": 1570,
+      "wrong": 0
+    }
+  },
+  "parity": 1570,
+  "plan": "dffbe5bb4bab19749b72237313ff425371615947408998dc04315592579253f5",
+  "positives": 3765,
+  "preparation": 27.259144482999545,
+  "promotion": false,
+  "queries": 1570,
+  "receipts": "e9b6547eed10f8ee8276779c8a7ec6d3d75bcf2ffb7e7922c3d647cae9defdf4",
+  "savings": {
+    "adaptive": {
+      "delta": 5.384713375796179,
+      "improved": 955,
+      "interval": [
+        5.155414012738854,
+        5.610828025477707
+      ],
+      "n": 1570,
+      "unchanged": 474,
+      "units": 1570,
+      "worse": 141
+    },
+    "e5-small": {
+      "delta": 5.5,
+      "improved": 975,
+      "interval": [
+        5.2834394904458595,
+        5.718471337579618
+      ],
+      "n": 1570,
+      "unchanged": 455,
+      "units": 1570,
+      "worse": 140
+    },
+    "index": {
+      "delta": 5.112738853503185,
+      "improved": 926,
+      "interval": [
+        4.860509554140127,
+        5.3471337579617835
+      ],
+      "n": 1570,
+      "unchanged": 503,
+      "units": 1570,
+      "worse": 141
+    },
+    "paraphrase-minilm": {
+      "delta": 5.39108280254777,
+      "improved": 973,
+      "interval": [
+        5.1528662420382165,
+        5.615286624203821
+      ],
+      "n": 1570,
+      "unchanged": 426,
+      "units": 1570,
+      "worse": 171
+    },
+    "withhold": {
+      "delta": -1.5847133757961784,
+      "improved": 158,
+      "interval": [
+        -1.7707006369426752,
+        -1.4019108280254777
+      ],
+      "n": 1570,
+      "unchanged": 1118,
+      "units": 1570,
+      "worse": 294
+    }
+  },
+  "units": 1570,
+  "wall": 4010.569052168001
+}

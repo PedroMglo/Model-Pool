@@ -1,0 +1,380 @@
+{
+  "class_counts": {
+    "contradiction": 3240,
+    "entailment": 3463,
+    "neutral": 3129
+  },
+  "columns": [
+    "entailment",
+    "neutral",
+    "contradiction",
+    "abstain"
+  ],
+  "cost": {
+    "en": {
+      "batches": 154,
+      "first_ms": [
+        2098.207,
+        2230.134
+      ],
+      "later_median_ms": 1839.142,
+      "loads": 154,
+      "refusals": 0,
+      "rss_kib": 1148512,
+      "steps": 9832,
+      "total_ms": 290873.695,
+      "unknown_loads": 0
+    },
+    "pt": {
+      "batches": 154,
+      "first_ms": [
+        1890.254,
+        1865.449
+      ],
+      "later_median_ms": 1864.6925,
+      "loads": 154,
+      "refusals": 0,
+      "rss_kib": 1148216,
+      "steps": 9832,
+      "total_ms": 295887.647,
+      "unknown_loads": 0
+    }
+  },
+  "evidence_backed": 19664,
+  "labels": [
+    "entailment",
+    "neutral",
+    "contradiction"
+  ],
+  "languages": [
+    "pt",
+    "en"
+  ],
+  "n": 9832,
+  "plan": "ed6a95fb3ac395dfac1d67765a5caddb9602a90142a0b8fdc1784bd03bb3fafc",
+  "scope": "All 9832 GLUE validation_mismatched identifiers per language. Machine-translated Portuguese and English are dependent. MultiNLI family used to train the provider. No tuning or promotion.",
+  "scores": {
+    "agreement": {
+      "accepted": 7932,
+      "confusion": [
+        [
+          2556,
+          204,
+          115,
+          588
+        ],
+        [
+          202,
+          2035,
+          217,
+          675
+        ],
+        [
+          165,
+          259,
+          2179,
+          637
+        ]
+      ],
+      "correct": 6770,
+      "coverage": 0.8067534580960131,
+      "precision": 0.8535047907211296,
+      "wrong": 1162
+    },
+    "agreement_98": {
+      "accepted": 1636,
+      "confusion": [
+        [
+          489,
+          8,
+          1,
+          2965
+        ],
+        [
+          4,
+          401,
+          5,
+          2719
+        ],
+        [
+          2,
+          9,
+          717,
+          2512
+        ]
+      ],
+      "correct": 1607,
+      "coverage": 0.16639544344995932,
+      "precision": 0.9822738386308069,
+      "wrong": 29
+    },
+    "constant_neutral": {
+      "accepted": 9832,
+      "confusion": [
+        [
+          0,
+          3463,
+          0,
+          0
+        ],
+        [
+          0,
+          3129,
+          0,
+          0
+        ],
+        [
+          0,
+          3240,
+          0,
+          0
+        ]
+      ],
+      "correct": 3129,
+      "coverage": 1.0,
+      "precision": 0.318246541903987,
+      "wrong": 6703
+    },
+    "en": {
+      "accepted": 9832,
+      "confusion": [
+        [
+          2823,
+          382,
+          258,
+          0
+        ],
+        [
+          293,
+          2454,
+          382,
+          0
+        ],
+        [
+          248,
+          400,
+          2592,
+          0
+        ]
+      ],
+      "correct": 7869,
+      "coverage": 1.0,
+      "precision": 0.8003458096013019,
+      "wrong": 1963
+    },
+    "en_98": {
+      "accepted": 2068,
+      "confusion": [
+        [
+          619,
+          12,
+          4,
+          2828
+        ],
+        [
+          7,
+          507,
+          9,
+          2606
+        ],
+        [
+          4,
+          11,
+          895,
+          2330
+        ]
+      ],
+      "correct": 2021,
+      "coverage": 0.21033360455655004,
+      "precision": 0.9772727272727273,
+      "wrong": 47
+    },
+    "en_containment": {
+      "accepted": 9832,
+      "confusion": [
+        [
+          197,
+          3266,
+          0,
+          0
+        ],
+        [
+          1,
+          3128,
+          0,
+          0
+        ],
+        [
+          17,
+          3223,
+          0,
+          0
+        ]
+      ],
+      "correct": 3325,
+      "coverage": 1.0,
+      "precision": 0.3381814483319772,
+      "wrong": 6507
+    },
+    "mean": {
+      "accepted": 9832,
+      "confusion": [
+        [
+          2931,
+          338,
+          194,
+          0
+        ],
+        [
+          380,
+          2363,
+          386,
+          0
+        ],
+        [
+          329,
+          411,
+          2500,
+          0
+        ]
+      ],
+      "correct": 7794,
+      "coverage": 1.0,
+      "precision": 0.7927176566314077,
+      "wrong": 2038
+    },
+    "pt": {
+      "accepted": 9832,
+      "confusion": [
+        [
+          2818,
+          384,
+          261,
+          0
+        ],
+        [
+          485,
+          2199,
+          445,
+          0
+        ],
+        [
+          435,
+          465,
+          2340,
+          0
+        ]
+      ],
+      "correct": 7357,
+      "coverage": 1.0,
+      "precision": 0.7482709519934907,
+      "wrong": 2475
+    },
+    "pt_98": {
+      "accepted": 3703,
+      "confusion": [
+        [
+          1405,
+          57,
+          17,
+          1984
+        ],
+        [
+          47,
+          909,
+          38,
+          2135
+        ],
+        [
+          42,
+          60,
+          1128,
+          2010
+        ]
+      ],
+      "correct": 3442,
+      "coverage": 0.3766273393002441,
+      "precision": 0.9295166081555496,
+      "wrong": 261
+    },
+    "pt_containment": {
+      "accepted": 9832,
+      "confusion": [
+        [
+          291,
+          3172,
+          0,
+          0
+        ],
+        [
+          11,
+          3118,
+          0,
+          0
+        ],
+        [
+          17,
+          3223,
+          0,
+          0
+        ]
+      ],
+      "correct": 3409,
+      "coverage": 1.0,
+      "precision": 0.34672497965825877,
+      "wrong": 6423
+    }
+  },
+  "seal": "43f77722b646f967e72869e2a884c579f02b42c52afd67cd46e817b5133c6a80",
+  "transitions": {
+    "en_98_vs_agreement_98": {
+      "missing_missing": 7764,
+      "right_missing": 414,
+      "right_right": 1607,
+      "wrong_missing": 18,
+      "wrong_wrong": 29
+    },
+    "en_vs_agreement": {
+      "right_missing": 1099,
+      "right_right": 6770,
+      "wrong_missing": 801,
+      "wrong_wrong": 1162
+    },
+    "en_vs_mean": {
+      "right_right": 7338,
+      "right_wrong": 531,
+      "wrong_right": 456,
+      "wrong_wrong": 1507
+    },
+    "en_vs_pt": {
+      "right_right": 6770,
+      "right_wrong": 1099,
+      "wrong_right": 587,
+      "wrong_wrong": 1376
+    },
+    "pt_98_vs_agreement_98": {
+      "missing_missing": 6129,
+      "right_missing": 1835,
+      "right_right": 1607,
+      "wrong_missing": 232,
+      "wrong_wrong": 29
+    },
+    "pt_vs_agreement": {
+      "right_missing": 587,
+      "right_right": 6770,
+      "wrong_missing": 1313,
+      "wrong_wrong": 1162
+    },
+    "pt_vs_mean": {
+      "right_right": 7225,
+      "right_wrong": 132,
+      "wrong_right": 569,
+      "wrong_wrong": 1906
+    }
+  },
+  "unique_premises": {
+    "en": 3335,
+    "pt": 6303
+  },
+  "wheel": "417c75f2bcbaf4205d2ac4042dc84d644a05a741da8c60805ab80c76831d5f01"
+}

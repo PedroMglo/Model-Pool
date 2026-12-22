@@ -1,0 +1,79 @@
+{
+  "budget": "One shared build up to 3600s with seven lanes. Score rankings and ballots for both catalogues within 1200s. Full build charged per case, amortized also reported. Independent transport replay charged separately. No retries.",
+  "delivery": "9d412ee98a28930f8c244e46b6ac3ed65b6cca48dfdb648b149656b8e2e452f1",
+  "engine": "2df5c1efa488298ab78bd8128b48663cc6afe407b045d0946da3e523a9b865f0",
+  "execution": "All 1167 train records, both roles once per model. Preview and analyze in multilingual batches with PT/EN diagnostic ask and CLI at endpoints. No labels passed to any model. No validation or threshold tuning.",
+  "files": {
+    "README.md": "3dd23ca4c7834f66ca043847996dbd7c9ca34c846749d86431a9fa19898f4f88",
+    "en-US/train-00000-of-00001.parquet": "37004471dc896ce20771b3fdda0ee8fb33ec7a030fb4e2fd047c561ec0a1ee30",
+    "pt-PT/train-00000-of-00001.parquet": "b2a62e1cf0fefc1ce7f0045fb3991b1ccb0f0b5b394c490ce05e8878a15a0cb1"
+  },
+  "folds": "c7a138f9619ac275e80bf5467a9b9d6e7121853370fc1132f9d7ce87e0cb8f0e",
+  "hardware": "1ef47d20f0211de6ea03a85c8100c358aff2a4c8af851ab6080a75660a178166",
+  "helpers": {
+    "banking_read.py": "4e94244d2371e6444679fe591bb1f9640c5833220186e2a2de0b2f68b951f458",
+    "banking_vectors.py": "e98636a12b972082d3f63ec6b376be793a3b5c5978a03109bb57f081128bb7e7",
+    "bitext.py": "5086f4555add6872f75efa2f24ff61c3d6386e2e8e3fdc6e629716dfea6134e0",
+    "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+    "cqa_trial.py": "7128f13f6c99a290befe74b18c71f4dda4a51a8ad7c6fa6e01956ff090fe826e",
+    "disconnected_trial.py": "18ed05971ff11b4a8f7e2cee97759c37c1d5014a044ba06bf9c381dc67f3299b",
+    "entity_validation.py": "5f9d534b102ff66fa8899bcf85ec971ee860a12bd334714c55bd7384a2f5c1da",
+    "horizon_trial.py": "ee6ecf12a09179ec96192abd9e2ccca4a44a953bb4bbc184da49025f294ea1e4",
+    "minds_read.py": "3d7e69e38122e20d5456561ee5995581055db8afa12e3e2987ae6c4cee8b47d8",
+    "minds_vectors.py": "6c4900240f616c056b5bf076d3f6ae2d94f775d6da3ef3effcd0b9a5f53a7655",
+    "retrieval_diagnostic.py": "6a0fb6d17b0e251ddd34afc5804bddab14dbec630474582d7b60989852fc87f7",
+    "squad_context.py": "d4abc48ff869805537ed151fafa7b5f400dac7a16ddb95d5ad4cf0b434986170",
+    "title_rank.py": "e4ca1e5d81ededaa780b84edf75f553c3a889c1c928d6173dd5cd2254d8e38f9",
+    "title_vectors.py": "5601c10124cd046a5ed0b5648792e8a1cbefab6ba69c1f2329df2bb4bb55553f"
+  },
+  "ids": {
+    "passage": "5604bf1a2417d9c1ec7e570f6da9b0aebf67c464efc71594d27832af6dd97c0e",
+    "query": "5604bf1a2417d9c1ec7e570f6da9b0aebf67c464efc71594d27832af6dd97c0e"
+  },
+  "jobs": 7,
+  "locales": {
+    "en-US": 563,
+    "pt-PT": 604
+  },
+  "models": {
+    "e5-small": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "paraphrase-minilm": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42"
+  },
+  "network": {
+    "external_ipv6_routes": 0,
+    "interfaces": [
+      "lo"
+    ],
+    "ipv4_routes": 0
+  },
+  "numpy": "2.5.5",
+  "partition": "340c4c9391b1854ec456af8bc92cb4c3b90d96c3d43d367cf6daa0083d5584b5",
+  "policy": {
+    "max_mib": 3500,
+    "max_seconds": 60,
+    "max_steps": 1,
+    "max_threads": 1
+  },
+  "primary": "Compare reserved unanimous against merged BM25+E5 unanimity and each single on open catalogue. Cost 10 per incorrect and 1 per withheld supported request. Require 98% precision with coverage, fewer false outside proposals than cascade, strictly positive paired 95% cost savings vs BM25+E5 and each single in both languages before replication. No automatic qualification.",
+  "prior": "31ea31641679edc78830fa29e9c3aef4ab036fce973a14a6d93f5a3d365acc25",
+  "prompts": [
+    "Vetoriza os textos",
+    "Embed the texts"
+  ],
+  "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "pyarrow": "26.0.1",
+  "python": "3.12.13 (main, Aug  7 2026, 02:25:39) [Clang 22.1.3 ]",
+  "ranking": "Five fixed folds by normalized transcript. Each row serves as test exactly once. Within language use only examples from other folds. Remove 3 hashed categories from support for open catalogue. Secondary closed catalogue preserves all categories. Omit repeated or conflicting ballots as in BANKING77. No tuning on this dataset.",
+  "revision": "40ce77cb32a384e4d50a568e1ec39ac804019d33",
+  "secondary": "Compare 19 previous rules with closed catalogue, cascade, BM25+MiniLM and consensus. Cost sensitivity at 1 and 50. Report separate PT and EN. Bootstrap true intents not speakers, 2000 draws. The two languages are one source. Freeze evaluator before ranking.",
+  "sizes": {
+    "passage": 1167,
+    "query": 1167
+  },
+  "source": "PolyAI MInDS-14, Gerz et al. CC BY 4.0, supplied speech transcripts. No audio decoding or translation. Research only.",
+  "withheld": [
+    10,
+    7,
+    0
+  ]
+}

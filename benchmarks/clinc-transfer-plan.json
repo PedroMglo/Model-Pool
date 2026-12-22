@@ -1,0 +1,70 @@
+{
+  "adapter": "cc1cfebac767517c3fb8ffe087b2cca7a8073945a86c8e82748cfd421ca106e8",
+  "consumer": "8d7f334a68022b0cf9e007e89413e6461d31c170d7516869cd7c6b97572d6bb6",
+  "engine": "e3180a083a38bca3cc5869788d428cb077ae465404b2fd014b2adcdb8be7c26a",
+  "scope": "Secondary analysis, outside the primary trial. Use BANKING77 with 15 missing classes as development. Fix rules for an expected 4500 supported and 1000 unsupported queries before CLINC labels are opened. Ignore unsupported traffic only for the naive baseline. Same processing budget. At cost 10 require 98% precision and lower loss than withholding, naive and single choices on both arms before replication. Costs 1 and 50 descriptive only. Reusing the same test population gives no additional replication. No promotion.",
+  "selection": {
+    "1": {
+      "all": {
+        "projected_coverage": 0.4446480938416422,
+        "projected_loss": 2117.1370967741937,
+        "projected_precision": 0.9845836768342952,
+        "rule": "reserved.unanimous"
+      },
+      "single": {
+        "projected_coverage": 0.2611290322580645,
+        "projected_loss": 3089.233870967742,
+        "projected_precision": 0.989247009938795,
+        "rule": "bm25.unanimous"
+      },
+      "supported_only": {
+        "projected_coverage": 0.7487903225806452,
+        "projected_loss": 1166.733870967742,
+        "projected_precision": 0.9892299407646742,
+        "rule": "cascade"
+      }
+    },
+    "10": {
+      "all": {
+        "projected_coverage": 0.4446480938416422,
+        "projected_loss": 2456.451612903226,
+        "projected_precision": 0.9845836768342952,
+        "rule": "reserved.unanimous"
+      },
+      "single": {
+        "projected_coverage": 0.2611290322580645,
+        "projected_loss": 3228.2258064516127,
+        "projected_precision": 0.989247009938795,
+        "rule": "bm25.unanimous"
+      },
+      "supported_only": {
+        "projected_coverage": 0.7487903225806452,
+        "projected_loss": 1493.3467741935483,
+        "projected_precision": 0.9892299407646742,
+        "rule": "cascade"
+      }
+    },
+    "50": {
+      "all": {
+        "projected_coverage": 0.4054960899315738,
+        "projected_loss": 3567.6747311827958,
+        "projected_precision": 0.9885252125909274,
+        "rule": "bm25-paraphrase-minilm.unanimous"
+      },
+      "single": {
+        "projected_coverage": 0.2611290322580645,
+        "projected_loss": 3845.967741935484,
+        "projected_precision": 0.989247009938795,
+        "rule": "bm25.unanimous"
+      },
+      "supported_only": {
+        "projected_coverage": 0.4915322580645161,
+        "projected_loss": 2651.0080645161293,
+        "projected_precision": 0.9967186218211649,
+        "rule": "bm25-paraphrase-minilm.unanimous"
+      }
+    }
+  },
+  "source": "52aeccbfab696bf593e91b7e92b76069829b170e280737e2ecd0d16fee7130e3",
+  "target": "8ff290cf1b9e38042998e3b2742023a7041f2a761bd8750f1d79b3c85b08f36f"
+}

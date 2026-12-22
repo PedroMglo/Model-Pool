@@ -1,0 +1,171 @@
+{
+  "adapter": "36c0c1d02a2d8c0d2cfed3e523e54256065ae3a08c0221b70dbef9a7aa7d3afe",
+  "source": "4f70d3bcb684471a3041f54060dcd4373a4d61686f8b779fe43012f24c6eb989",
+  "results": {
+    "partial": {
+      "e5-small": {
+        "counts": {
+          "solo": {
+            "correct": 138,
+            "wrong": 3,
+            "accepted": 141,
+            "missed": 70,
+            "loss": 100
+          },
+          "late": {
+            "correct": 134,
+            "wrong": 3,
+            "accepted": 137,
+            "missed": 74,
+            "loss": 104
+          },
+          "team": {
+            "correct": 133,
+            "wrong": 1,
+            "accepted": 134,
+            "missed": 75,
+            "loss": 85
+          },
+          "identical": {
+            "correct": 7,
+            "wrong": 0,
+            "accepted": 7,
+            "missed": 201,
+            "loss": 201
+          }
+        },
+        "effects": {
+          "veto_correct": 4,
+          "veto_wrong": 0,
+          "lost_correct": 4,
+          "lost_wrong": 2,
+          "gained_correct": 3,
+          "gained_wrong": 0
+        }
+      },
+      "paraphrase-minilm": {
+        "counts": {
+          "solo": {
+            "correct": 157,
+            "wrong": 5,
+            "accepted": 162,
+            "missed": 51,
+            "loss": 101
+          },
+          "late": {
+            "correct": 150,
+            "wrong": 4,
+            "accepted": 154,
+            "missed": 58,
+            "loss": 98
+          },
+          "team": {
+            "correct": 148,
+            "wrong": 4,
+            "accepted": 152,
+            "missed": 60,
+            "loss": 100
+          },
+          "identical": {
+            "correct": 7,
+            "wrong": 1,
+            "accepted": 8,
+            "missed": 201,
+            "loss": 211
+          }
+        },
+        "effects": {
+          "veto_correct": 7,
+          "veto_wrong": 1,
+          "lost_correct": 3,
+          "lost_wrong": 0,
+          "gained_correct": 1,
+          "gained_wrong": 0
+        }
+      }
+    },
+    "disjoint": {
+      "e5-small": {
+        "counts": {
+          "solo": {
+            "correct": 0,
+            "wrong": 6,
+            "accepted": 6,
+            "missed": 0,
+            "loss": 60
+          },
+          "late": {
+            "correct": 0,
+            "wrong": 6,
+            "accepted": 6,
+            "missed": 0,
+            "loss": 60
+          },
+          "team": {
+            "correct": 0,
+            "wrong": 5,
+            "accepted": 5,
+            "missed": 0,
+            "loss": 50
+          },
+          "identical": {
+            "correct": 0,
+            "wrong": 2,
+            "accepted": 2,
+            "missed": 0,
+            "loss": 20
+          }
+        },
+        "effects": {
+          "veto_correct": 0,
+          "veto_wrong": 0,
+          "lost_correct": 0,
+          "lost_wrong": 1,
+          "gained_correct": 0,
+          "gained_wrong": 0
+        }
+      },
+      "paraphrase-minilm": {
+        "counts": {
+          "solo": {
+            "correct": 0,
+            "wrong": 12,
+            "accepted": 12,
+            "missed": 0,
+            "loss": 120
+          },
+          "late": {
+            "correct": 0,
+            "wrong": 8,
+            "accepted": 8,
+            "missed": 0,
+            "loss": 80
+          },
+          "team": {
+            "correct": 0,
+            "wrong": 8,
+            "accepted": 8,
+            "missed": 0,
+            "loss": 80
+          },
+          "identical": {
+            "correct": 0,
+            "wrong": 3,
+            "accepted": 3,
+            "missed": 0,
+            "loss": 30
+          }
+        },
+        "effects": {
+          "veto_correct": 0,
+          "veto_wrong": 4,
+          "lost_correct": 0,
+          "lost_wrong": 0,
+          "gained_correct": 0,
+          "gained_wrong": 0
+        }
+      }
+    }
+  },
+  "scope": "Post hoc. In these batches all consensus proposals belong to both individual sets. Late intersects the already verified solo links with consensus proposals. Team verifies the smaller pool instead. Lost and gained reflect changed competitors or batching. Identical uses only casefolded unordered option equality on solo proposals. Derived decisions, no new timing or promotion."
+}

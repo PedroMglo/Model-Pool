@@ -1,0 +1,1759 @@
+{
+  "plan": "523a736bc57a13bbffae57393250265c7812d120fdb872079a9cd028a568d4f7",
+  "profiles": {
+    "base": {
+      "outcomes": {
+        "defer": 12,
+        "fail": 5,
+        "missed": 6,
+        "pass": 10
+      },
+      "panels": {
+        "adaptive": {
+          "choice": null,
+          "folds": {
+            "gnome-clocks": {
+              "choice": "assignment",
+              "excess_ms": null,
+              "fastest_eligible": null,
+              "fastest_ms": null,
+              "held_ms": 13649.351653002668,
+              "issues": [
+                "stress.precision"
+              ],
+              "outcome": "fail",
+              "reason": null
+            },
+            "grep": {
+              "choice": null,
+              "excess_ms": null,
+              "fastest_eligible": "paraphrase-minilm",
+              "fastest_ms": 6105.578491988126,
+              "held_ms": null,
+              "issues": [],
+              "outcome": "missed",
+              "reason": "stress_veto"
+            },
+            "kdialog": {
+              "choice": null,
+              "excess_ms": null,
+              "fastest_eligible": "adaptive",
+              "fastest_ms": 10421.460468962323,
+              "held_ms": null,
+              "issues": [],
+              "outcome": "missed",
+              "reason": "stress_veto"
+            }
+          },
+          "reason": "stress_veto",
+          "response": "46da31312904974b009518e0121ff0106074691aba61b69882ebc92690ebf830",
+          "stress": null
+        },
+        "assignment": {
+          "choice": null,
+          "folds": {
+            "diffutils": {
+              "choice": "assignment",
+              "excess_ms": 991.8056310270913,
+              "fastest_eligible": "dual_cosine",
+              "fastest_ms": 12274.760430969764,
+              "held_ms": 13266.566061996855,
+              "issues": [],
+              "outcome": "pass",
+              "reason": null
+            },
+            "gnome-contacts": {
+              "choice": "assignment",
+              "excess_ms": 6158.598889014684,
+              "fastest_eligible": "e5-small",
+              "fastest_ms": 5434.896644961555,
+              "held_ms": 11593.495533976238,
+              "issues": [],
+              "outcome": "pass",
+              "reason": null
+            },
+            "konsole": {
+              "choice": "dual_cosine",
+              "excess_ms": null,
+              "fastest_eligible": "assignment",
+              "fastest_ms": 39917.69058984937,
+              "held_ms": 39163.77085004933,
+              "issues": [
+                "precision",
+                "stress.precision"
+              ],
+              "outcome": "fail",
+              "reason": null
+            }
+          },
+          "reason": "transfer_failure",
+          "response": "08fb45b672ef609e1c7f36198863678e6576c475e3697d53645cedf3e7cb23b5",
+          "stress": "assignment"
+        },
+        "audited-pairs": {
+          "choice": null,
+          "folds": {
+            "dpkg": {
+              "choice": "paraphrase-minilm-centered",
+              "excess_ms": 17.66318199588568,
+              "fastest_eligible": "e5-small",
+              "fastest_ms": 9916.737694002222,
+              "held_ms": 9934.400875998108,
+              "issues": [],
+              "outcome": "pass",
+              "reason": null
+            },
+            "remmina": {
+              "choice": "paraphrase-minilm-centered",
+              "excess_ms": 24.630482999782544,
+              "fastest_eligible": "e5-small",
+              "fastest_ms": 9372.95663599798,
+              "held_ms": 9397.587118997762,
+              "issues": [],
+              "outcome": "pass",
+              "reason": null
+            },
+            "rhythmbox": {
+              "choice": "e5-small",
+              "excess_ms": null,
+              "fastest_eligible": "paraphrase-minilm-centered",
+              "fastest_ms": 9133.378327001992,
+              "held_ms": 9112.021807002748,
+              "issues": [
+                "stress.precision",
+                "stress.score_limit"
+              ],
+              "outcome": "fail",
+              "reason": null
+            }
+          },
+          "reason": "transfer_failure",
+          "response": "d72eb26ed6763d2ac74aa2ef13900f4d81604c73ccaacb721a3bb2ec569cbf34",
+          "stress": "paraphrase-minilm-centered"
+        },
+        "center-transfer": {
+          "choice": null,
+          "folds": {
+            "grub": {
+              "choice": null,
+              "excess_ms": null,
+              "fastest_eligible": "e5-small-centered",
+              "fastest_ms": 8629.174273999524,
+              "held_ms": null,
+              "issues": [],
+              "outcome": "missed",
+              "reason": "stress_veto"
+            },
+            "gweather-locations": {
+              "choice": null,
+              "excess_ms": null,
+              "fastest_eligible": "paraphrase-minilm",
+              "fastest_ms": 7314.277024997864,
+              "held_ms": null,
+              "issues": [],
+              "outcome": "missed",
+              "reason": "stress_veto"
+            },
+            "system-config-printer": {
+              "choice": "paraphrase-minilm-centered",
+              "excess_ms": null,
+              "fastest_eligible": null,
+              "fastest_ms": null,
+              "held_ms": 8522.17106000171,
+              "issues": [
+                "precision",
+                "score_limit",
+                "stress.precision",
+                "stress.score_limit"
+              ],
+              "outcome": "fail",
+              "reason": null
+            }
+          },
+          "reason": "stress_veto",
+          "response": "6e367934dec2c543d30bae638f28cb745e10bf47a75fecd73ad5c2ffd2a13cf0",
+          "stress": null
+        },
+        "certainty": {
+          "choice": null,
+          "folds": {
+            "cpio": {
+              "choice": null,
+              "excess_ms": null,
+              "fastest_eligible": null,
+              "fastest_ms": null,
+              "held_ms": null,
+              "issues": [],
+              "outcome": "defer",
+              "reason": "no_eligible_configuration"
+            },
+            "gnome-tweaks": {
+              "choice": null,
+              "excess_ms": null,
+              "fastest_eligible": null,
+              "fastest_ms": null,
+              "held_ms": null,
+              "issues": [],
+              "outcome": "defer",
+              "reason": "stress_veto"
+            },
+            "ktextwidgets6": {
+              "choice": null,
+              "excess_ms": null,
+              "fastest_eligible": null,
+              "fastest_ms": null,
+              "held_ms": null,
+              "issues": [],
+              "outcome": "defer",
+              "reason": "stress_veto"
+            }
+          },
+          "reason": "no_eligible_configuration",
+          "response": "95fe12865712bbf5acecd0d12c9618b078419e0b3df4a47319b66cbc7c4c0934",
+          "stress": null
+        },
+        "choice-transfer-missing": {
+          "choice": null,
+          "folds": {
+            "bash": {
+              "choice": null,
+              "excess_ms": null,
+              "fastest_eligible": null,
+              "fastest_ms": null,
+              "held_ms": null,
+              "issues": [],
+              "outcome": "defer",
+              "reason": "no_eligible_configuration"
+            },
+            "evolution-data-server": {
+              "choice": null,
+              "excess_ms": null,
+              "fastest_eligible": null,
+              "fastest_ms": null,
+              "held_ms": null,
+              "issues": [],
+              "outcome": "defer",
+              "reason": "no_eligible_configuration"
+            },
+            "flatpak": {
+              "choice": null,
+              "excess_ms": null,
+              "fastest_eligible": null,
+              "fastest_ms": null,
+              "held_ms": null,
+              "issues": [],
+              "outcome": "defer",
+              "reason": "no_eligible_configuration"
+            }
+          },
+          "reason": "no_eligible_configuration",
+          "response": "977c7de3045d5426bc87393d85bc08aa5e0abab75ff43ef4d3901cfd9ca2de8d",
+          "stress": null
+        },
+        "choice-transfer-partial": {
+          "choice": null,
+          "folds": {
+            "bash": {
+              "choice": null,
+              "excess_ms": null,
+              "fastest_eligible": null,
+              "fastest_ms": null,
+              "held_ms": null,
+              "issues": [],
+              "outcome": "defer",
+              "reason": "no_eligible_configuration"
+            },
+            "evolution-data-server": {
+              "choice": null,
+              "excess_ms": null,
+              "fastest_eligible": null,
+              "fastest_ms": null,
+              "held_ms": null,
+              "issues": [],
+              "outcome": "defer",
+              "reason": "no_eligible_configuration"
+            },
+            "flatpak": {
+              "choice": null,
+              "excess_ms": null,
+              "fastest_eligible": null,
+              "fastest_ms": null,
+              "held_ms": null,
+              "issues": [],
+              "outcome": "defer",
+              "reason": "no_eligible_configuration"
+            }
+          },
+          "reason": "no_eligible_configuration",
+          "response": "492970feb12d81c4ebcdc9ee82fb80532d797476a600ddbe17ca9cc4e59d15ca",
+          "stress": null
+        },
+        "distractors": {
+          "choice": null,
+          "folds": {
+            "gettext-runtime": {
+              "choice": "adaptive",
+              "excess_ms": null,
+              "fastest_eligible": null,
+              "fastest_ms": null,
+              "held_ms": 10915.526680008043,
+              "issues": [
+                "precision"
+              ],
+              "outcome": "fail",
+              "reason": null
+            },
+            "gnome-connections": {
+              "choice": null,
+              "excess_ms": null,
+              "fastest_eligible": "adaptive",
+              "fastest_ms": 10549.942233948968,
+              "held_ms": null,
+              "issues": [],
+              "outcome": "missed",
+              "reason": "no_eligible_configuration"
+            },
+            "keditbookmarks": {
+              "choice": null,
+              "excess_ms": null,
+              "fastest_eligible": "adaptive",
+              "fastest_ms": 11554.427950992249,
+              "held_ms": null,
+              "issues": [],
+              "outcome": "missed",
+              "reason": "no_eligible_configuration"
+            }
+          },
+          "reason": "no_eligible_configuration",
+          "response": "d06f653044ad613427d3a70efe87f44b267833fb4b9847c92aba10c5efae9b99",
+          "stress": null
+        },
+        "link-cost": {
+          "choice": "paraphrase-minilm",
+          "folds": {
+            "ark": {
+              "choice": "paraphrase-minilm",
+              "excess_ms": 0.0,
+              "fastest_eligible": "paraphrase-minilm",
+              "fastest_ms": 18088.217264041305,
+              "held_ms": 18088.217264041305,
+              "issues": [],
+              "outcome": "pass",
+              "reason": null
+            },
+            "gnome-calculator": {
+              "choice": "paraphrase-minilm",
+              "excess_ms": 0.0,
+              "fastest_eligible": "paraphrase-minilm",
+              "fastest_ms": 29504.834491061047,
+              "held_ms": 29504.834491061047,
+              "issues": [],
+              "outcome": "pass",
+              "reason": null
+            },
+            "tar": {
+              "choice": "paraphrase-minilm",
+              "excess_ms": 214.40553106367588,
+              "fastest_eligible": "e5-small",
+              "fastest_ms": 26317.309524922166,
+              "held_ms": 26531.715055985842,
+              "issues": [],
+              "outcome": "pass",
+              "reason": null
+            }
+          },
+          "reason": null,
+          "response": "20df18000764c5a6b395cc2f8431c1c42e713a1ea56e1d4541593508b74d6d5c",
+          "stress": "paraphrase-minilm"
+        },
+        "overlap-restart": {
+          "choice": null,
+          "folds": {
+            "gnome-bluetooth-3.0": {
+              "choice": null,
+              "excess_ms": null,
+              "fastest_eligible": null,
+              "fastest_ms": null,
+              "held_ms": null,
+              "issues": [],
+              "outcome": "defer",
+              "reason": "no_eligible_configuration"
+            },
+            "kconfigwidgets6": {
+              "choice": null,
+              "excess_ms": null,
+              "fastest_eligible": null,
+              "fastest_ms": null,
+              "held_ms": null,
+              "issues": [],
+              "outcome": "defer",
+              "reason": "no_eligible_configuration"
+            },
+            "sed": {
+              "choice": null,
+              "excess_ms": null,
+              "fastest_eligible": null,
+              "fastest_ms": null,
+              "held_ms": null,
+              "issues": [],
+              "outcome": "defer",
+              "reason": "no_eligible_configuration"
+            }
+          },
+          "reason": "no_eligible_configuration",
+          "response": "4c5b155754d3e29798dd82bc3a6f9b639cba7a595c56d91e1dcce892e17d738e",
+          "stress": null
+        },
+        "priced-validation": {
+          "choice": "e5-small",
+          "folds": {
+            "fwupd": {
+              "choice": "e5-small",
+              "excess_ms": 0.0,
+              "fastest_eligible": "e5-small",
+              "fastest_ms": 9210.892508002871,
+              "held_ms": 9210.892508002871,
+              "issues": [],
+              "outcome": "pass",
+              "reason": null
+            },
+            "glib20": {
+              "choice": "e5-small",
+              "excess_ms": 0.0,
+              "fastest_eligible": "e5-small",
+              "fastest_ms": 9248.502573998849,
+              "held_ms": 9248.502573998849,
+              "issues": [],
+              "outcome": "pass",
+              "reason": null
+            },
+            "pulseaudio": {
+              "choice": "e5-small",
+              "excess_ms": 0.0,
+              "fastest_eligible": "e5-small",
+              "fastest_ms": 9640.437906000443,
+              "held_ms": 9640.437906000443,
+              "issues": [],
+              "outcome": "pass",
+              "reason": null
+            }
+          },
+          "reason": null,
+          "response": "6869e2dc37c95131ddaaa12fe274c61a1f46651d460dd955379c173eecd37092",
+          "stress": "e5-small"
+        }
+      },
+      "reasons": {
+        "no_eligible_configuration": 5,
+        "retained": 2,
+        "stress_veto": 2,
+        "transfer_failure": 2
+      }
+    },
+    "coverage": {
+      "outcomes": {
+        "defer": 32,
+        "missed": 1
+      },
+      "panels": {
+        "adaptive": {
+          "choice": null,
+          "folds": {
+            "gnome-clocks": {
+              "choice": null,
+              "excess_ms": null,
+              "fastest_eligible": null,
+              "fastest_ms": null,
+              "held_ms": null,
+              "issues": [],
+              "outcome": "defer",
+              "reason": "no_eligible_configuration"
+            },
+            "grep": {
+              "choice": null,
+              "excess_ms": null,
+              "fastest_eligible": null,
+              "fastest_ms": null,
+              "held_ms": null,
+              "issues": [],
+              "outcome": "defer",
+              "reason": "no_eligible_configuration"
+            },
+            "kdialog": {
+              "choice": null,
+              "excess_ms": null,
+              "fastest_eligible": null,
+              "fastest_ms": null,
+              "held_ms": null,
+              "issues": [],
+              "outcome": "defer",
+              "reason": "no_eligible_configuration"
+            }
+          },
+          "reason": "no_eligible_configuration",
+          "response": "e3da829cd0271847ad496f43b077199f660aecbe54f8a248b21668fd3379c500",
+          "stress": null
+        },
+        "assignment": {
+          "choice": null,
+          "folds": {
+            "diffutils": {
+              "choice": null,
+              "excess_ms": null,
+              "fastest_eligible": null,
+              "fastest_ms": null,
+              "held_ms": null,
+              "issues": [],
+              "outcome": "defer",
+              "reason": "stress_veto"
+            },
+            "gnome-contacts": {
+              "choice": null,
+              "excess_ms": null,
+              "fastest_eligible": null,
+              "fastest_ms": null,
+              "held_ms": null,
+              "issues": [],
+              "outcome": "defer",
+              "reason": "stress_veto"
+            },
+            "konsole": {
+              "choice": null,
+              "excess_ms": null,
+              "fastest_eligible": null,
+              "fastest_ms": null,
+              "held_ms": null,
+              "issues": [],
+              "outcome": "defer",
+              "reason": "stress_veto"
+            }
+          },
+          "reason": "stress_veto",
+          "response": "2554e23f5df95df509241af82b771d174f1c02c84cbaa79c1f67e418f2af238c",
+          "stress": null
+        },
+        "audited-pairs": {
+          "choice": null,
+          "folds": {
+            "dpkg": {
+              "choice": null,
+              "excess_ms": null,
+              "fastest_eligible": "cascade",
+              "fastest_ms": 19534.51125200081,
+              "held_ms": null,
+              "issues": [],
+              "outcome": "missed",
+              "reason": "stress_veto"
+            },
+            "remmina": {
+              "choice": null,
+              "excess_ms": null,
+              "fastest_eligible": null,
+              "fastest_ms": null,
+              "held_ms": null,
+              "issues": [],
+              "outcome": "defer",
+              "reason": "stress_veto"
+            },
+            "rhythmbox": {
+              "choice": null,
+              "excess_ms": null,
+              "fastest_eligible": null,
+              "fastest_ms": null,
+              "held_ms": null,
+              "issues": [],
+              "outcome": "defer",
+              "reason": "stress_veto"
+            }
+          },
+          "reason": "stress_veto",
+          "response": "e183ee6acd3baa223f415d021c419fe199bcddf732c9e8579da7101c8e1a4050",
+          "stress": null
+        },
+        "center-transfer": {
+          "choice": null,
+          "folds": {
+            "grub": {
+              "choice": null,
+              "excess_ms": null,
+              "fastest_eligible": null,
+              "fastest_ms": null,
+              "held_ms": null,
+              "issues": [],
+              "outcome": "defer",
+              "reason": "stress_veto"
+            },
+            "gweather-locations": {
+              "choice": null,
+              "excess_ms": null,
+              "fastest_eligible": null,
+              "fastest_ms": null,
+              "held_ms": null,
+              "issues": [],
+              "outcome": "defer",
+              "reason": "stress_veto"
+            },
+            "system-config-printer": {
+              "choice": null,
+              "excess_ms": null,
+              "fastest_eligible": null,
+              "fastest_ms": null,
+              "held_ms": null,
+              "issues": [],
+              "outcome": "defer",
+              "reason": "stress_veto"
+            }
+          },
+          "reason": "stress_veto",
+          "response": "d53f3e80acb56fd4825370a3080134d0c2f6c52a8e9f4ef47398e6689d81ed01",
+          "stress": null
+        },
+        "certainty": {
+          "choice": null,
+          "folds": {
+            "cpio": {
+              "choice": null,
+              "excess_ms": null,
+              "fastest_eligible": null,
+              "fastest_ms": null,
+              "held_ms": null,
+              "issues": [],
+              "outcome": "defer",
+              "reason": "no_eligible_configuration"
+            },
+            "gnome-tweaks": {
+              "choice": null,
+              "excess_ms": null,
+              "fastest_eligible": null,
+              "fastest_ms": null,
+              "held_ms": null,
+              "issues": [],
+              "outcome": "defer",
+              "reason": "no_eligible_configuration"
+            },
+            "ktextwidgets6": {
+              "choice": null,
+              "excess_ms": null,
+              "fastest_eligible": null,
+              "fastest_ms": null,
+              "held_ms": null,
+              "issues": [],
+              "outcome": "defer",
+              "reason": "no_eligible_configuration"
+            }
+          },
+          "reason": "no_eligible_configuration",
+          "response": "ecc0e6b315d046ccef927ad1d5d4898811f20388424220144958824e69209041",
+          "stress": null
+        },
+        "choice-transfer-missing": {
+          "choice": null,
+          "folds": {
+            "bash": {
+              "choice": null,
+              "excess_ms": null,
+              "fastest_eligible": null,
+              "fastest_ms": null,
+              "held_ms": null,
+              "issues": [],
+              "outcome": "defer",
+              "reason": "no_eligible_configuration"
+            },
+            "evolution-data-server": {
+              "choice": null,
+              "excess_ms": null,
+              "fastest_eligible": null,
+              "fastest_ms": null,
+              "held_ms": null,
+              "issues": [],
+              "outcome": "defer",
+              "reason": "no_eligible_configuration"
+            },
+            "flatpak": {
+              "choice": null,
+              "excess_ms": null,
+              "fastest_eligible": null,
+              "fastest_ms": null,
+              "held_ms": null,
+              "issues": [],
+              "outcome": "defer",
+              "reason": "no_eligible_configuration"
+            }
+          },
+          "reason": "no_eligible_configuration",
+          "response": "9ee7c88e81b57bac1eb1d4958061d5f8311f30214868f42faa26f43de7d5974e",
+          "stress": null
+        },
+        "choice-transfer-partial": {
+          "choice": null,
+          "folds": {
+            "bash": {
+              "choice": null,
+              "excess_ms": null,
+              "fastest_eligible": null,
+              "fastest_ms": null,
+              "held_ms": null,
+              "issues": [],
+              "outcome": "defer",
+              "reason": "no_eligible_configuration"
+            },
+            "evolution-data-server": {
+              "choice": null,
+              "excess_ms": null,
+              "fastest_eligible": null,
+              "fastest_ms": null,
+              "held_ms": null,
+              "issues": [],
+              "outcome": "defer",
+              "reason": "no_eligible_configuration"
+            },
+            "flatpak": {
+              "choice": null,
+              "excess_ms": null,
+              "fastest_eligible": null,
+              "fastest_ms": null,
+              "held_ms": null,
+              "issues": [],
+              "outcome": "defer",
+              "reason": "no_eligible_configuration"
+            }
+          },
+          "reason": "no_eligible_configuration",
+          "response": "0ed80c3858a0e45b6aa6f9deeeb4b7049a1a19f9622361688235aefe01c33adb",
+          "stress": null
+        },
+        "distractors": {
+          "choice": null,
+          "folds": {
+            "gettext-runtime": {
+              "choice": null,
+              "excess_ms": null,
+              "fastest_eligible": null,
+              "fastest_ms": null,
+              "held_ms": null,
+              "issues": [],
+              "outcome": "defer",
+              "reason": "no_eligible_configuration"
+            },
+            "gnome-connections": {
+              "choice": null,
+              "excess_ms": null,
+              "fastest_eligible": null,
+              "fastest_ms": null,
+              "held_ms": null,
+              "issues": [],
+              "outcome": "defer",
+              "reason": "no_eligible_configuration"
+            },
+            "keditbookmarks": {
+              "choice": null,
+              "excess_ms": null,
+              "fastest_eligible": null,
+              "fastest_ms": null,
+              "held_ms": null,
+              "issues": [],
+              "outcome": "defer",
+              "reason": "no_eligible_configuration"
+            }
+          },
+          "reason": "no_eligible_configuration",
+          "response": "cb2c3560ebfd9b518bb0a7efe13aaa4af2551e2e7a883486de23c928748b5aaa",
+          "stress": null
+        },
+        "link-cost": {
+          "choice": null,
+          "folds": {
+            "ark": {
+              "choice": null,
+              "excess_ms": null,
+              "fastest_eligible": null,
+              "fastest_ms": null,
+              "held_ms": null,
+              "issues": [],
+              "outcome": "defer",
+              "reason": "stress_veto"
+            },
+            "gnome-calculator": {
+              "choice": null,
+              "excess_ms": null,
+              "fastest_eligible": null,
+              "fastest_ms": null,
+              "held_ms": null,
+              "issues": [],
+              "outcome": "defer",
+              "reason": "stress_veto"
+            },
+            "tar": {
+              "choice": null,
+              "excess_ms": null,
+              "fastest_eligible": null,
+              "fastest_ms": null,
+              "held_ms": null,
+              "issues": [],
+              "outcome": "defer",
+              "reason": "stress_veto"
+            }
+          },
+          "reason": "stress_veto",
+          "response": "b21bc3aa3cbc249f0d3cdb45c5d2cbf655c08c3b259cbcd7160d176f537727d0",
+          "stress": null
+        },
+        "overlap-restart": {
+          "choice": null,
+          "folds": {
+            "gnome-bluetooth-3.0": {
+              "choice": null,
+              "excess_ms": null,
+              "fastest_eligible": null,
+              "fastest_ms": null,
+              "held_ms": null,
+              "issues": [],
+              "outcome": "defer",
+              "reason": "no_eligible_configuration"
+            },
+            "kconfigwidgets6": {
+              "choice": null,
+              "excess_ms": null,
+              "fastest_eligible": null,
+              "fastest_ms": null,
+              "held_ms": null,
+              "issues": [],
+              "outcome": "defer",
+              "reason": "no_eligible_configuration"
+            },
+            "sed": {
+              "choice": null,
+              "excess_ms": null,
+              "fastest_eligible": null,
+              "fastest_ms": null,
+              "held_ms": null,
+              "issues": [],
+              "outcome": "defer",
+              "reason": "no_eligible_configuration"
+            }
+          },
+          "reason": "no_eligible_configuration",
+          "response": "2ddf86565067004d2678f62ca7e0cb6501b03a9eafbed54e01966fb798605255",
+          "stress": null
+        },
+        "priced-validation": {
+          "choice": null,
+          "folds": {
+            "fwupd": {
+              "choice": null,
+              "excess_ms": null,
+              "fastest_eligible": null,
+              "fastest_ms": null,
+              "held_ms": null,
+              "issues": [],
+              "outcome": "defer",
+              "reason": "stress_veto"
+            },
+            "glib20": {
+              "choice": null,
+              "excess_ms": null,
+              "fastest_eligible": null,
+              "fastest_ms": null,
+              "held_ms": null,
+              "issues": [],
+              "outcome": "defer",
+              "reason": "stress_veto"
+            },
+            "pulseaudio": {
+              "choice": null,
+              "excess_ms": null,
+              "fastest_eligible": null,
+              "fastest_ms": null,
+              "held_ms": null,
+              "issues": [],
+              "outcome": "defer",
+              "reason": "stress_veto"
+            }
+          },
+          "reason": "stress_veto",
+          "response": "bba3656064ab2ddea248af5e255e52258a6fb0f3384a690f9ac99b46b15317e7",
+          "stress": null
+        }
+      },
+      "reasons": {
+        "no_eligible_configuration": 6,
+        "stress_veto": 5
+      }
+    },
+    "latency": {
+      "outcomes": {
+        "defer": 17,
+        "fail": 3,
+        "missed": 3,
+        "pass": 10
+      },
+      "panels": {
+        "adaptive": {
+          "choice": null,
+          "folds": {
+            "gnome-clocks": {
+              "choice": null,
+              "excess_ms": null,
+              "fastest_eligible": null,
+              "fastest_ms": null,
+              "held_ms": null,
+              "issues": [],
+              "outcome": "defer",
+              "reason": "no_eligible_configuration"
+            },
+            "grep": {
+              "choice": null,
+              "excess_ms": null,
+              "fastest_eligible": "paraphrase-minilm",
+              "fastest_ms": 6105.578491988126,
+              "held_ms": null,
+              "issues": [],
+              "outcome": "missed",
+              "reason": "no_eligible_configuration"
+            },
+            "kdialog": {
+              "choice": null,
+              "excess_ms": null,
+              "fastest_eligible": null,
+              "fastest_ms": null,
+              "held_ms": null,
+              "issues": [],
+              "outcome": "defer",
+              "reason": "no_eligible_configuration"
+            }
+          },
+          "reason": "no_eligible_configuration",
+          "response": "fc1129ace65d6c2c2803bdb8032b9fa210d72c067bed16c44d6910e7b0eaec0c",
+          "stress": null
+        },
+        "assignment": {
+          "choice": null,
+          "folds": {
+            "diffutils": {
+              "choice": "assignment",
+              "excess_ms": 991.8056310270913,
+              "fastest_eligible": "dual_cosine",
+              "fastest_ms": 12274.760430969764,
+              "held_ms": 13266.566061996855,
+              "issues": [],
+              "outcome": "pass",
+              "reason": null
+            },
+            "gnome-contacts": {
+              "choice": "assignment",
+              "excess_ms": 6158.598889014684,
+              "fastest_eligible": "e5-small",
+              "fastest_ms": 5434.896644961555,
+              "held_ms": 11593.495533976238,
+              "issues": [],
+              "outcome": "pass",
+              "reason": null
+            },
+            "konsole": {
+              "choice": "dual_cosine",
+              "excess_ms": null,
+              "fastest_eligible": "assignment",
+              "fastest_ms": 39917.69058984937,
+              "held_ms": 39163.77085004933,
+              "issues": [
+                "precision",
+                "stress.precision"
+              ],
+              "outcome": "fail",
+              "reason": null
+            }
+          },
+          "reason": "transfer_failure",
+          "response": "01f7e0d7da09d7e5839809e620d9196ac9d1f44ce417af7f43d8565833253818",
+          "stress": "assignment"
+        },
+        "audited-pairs": {
+          "choice": null,
+          "folds": {
+            "dpkg": {
+              "choice": "paraphrase-minilm-centered",
+              "excess_ms": 17.66318199588568,
+              "fastest_eligible": "e5-small",
+              "fastest_ms": 9916.737694002222,
+              "held_ms": 9934.400875998108,
+              "issues": [],
+              "outcome": "pass",
+              "reason": null
+            },
+            "remmina": {
+              "choice": "paraphrase-minilm-centered",
+              "excess_ms": 24.630482999782544,
+              "fastest_eligible": "e5-small",
+              "fastest_ms": 9372.95663599798,
+              "held_ms": 9397.587118997762,
+              "issues": [],
+              "outcome": "pass",
+              "reason": null
+            },
+            "rhythmbox": {
+              "choice": "e5-small",
+              "excess_ms": null,
+              "fastest_eligible": "paraphrase-minilm-centered",
+              "fastest_ms": 9133.378327001992,
+              "held_ms": 9112.021807002748,
+              "issues": [
+                "stress.precision",
+                "stress.score_limit"
+              ],
+              "outcome": "fail",
+              "reason": null
+            }
+          },
+          "reason": "transfer_failure",
+          "response": "cc2a2701e1ba81c9e71f9067ff6122ccc7fafda84fe3f83ef8d0c99572314baf",
+          "stress": "paraphrase-minilm-centered"
+        },
+        "center-transfer": {
+          "choice": null,
+          "folds": {
+            "grub": {
+              "choice": null,
+              "excess_ms": null,
+              "fastest_eligible": "e5-small-centered",
+              "fastest_ms": 8629.174273999524,
+              "held_ms": null,
+              "issues": [],
+              "outcome": "missed",
+              "reason": "stress_veto"
+            },
+            "gweather-locations": {
+              "choice": null,
+              "excess_ms": null,
+              "fastest_eligible": "paraphrase-minilm",
+              "fastest_ms": 7314.277024997864,
+              "held_ms": null,
+              "issues": [],
+              "outcome": "missed",
+              "reason": "stress_veto"
+            },
+            "system-config-printer": {
+              "choice": "paraphrase-minilm-centered",
+              "excess_ms": null,
+              "fastest_eligible": null,
+              "fastest_ms": null,
+              "held_ms": 8522.17106000171,
+              "issues": [
+                "precision",
+                "score_limit",
+                "stress.precision",
+                "stress.score_limit"
+              ],
+              "outcome": "fail",
+              "reason": null
+            }
+          },
+          "reason": "stress_veto",
+          "response": "5d4cb6289c6c819b6477c3c8ab3547bbf70ce55cc77d8f25c9333dbd7309de21",
+          "stress": null
+        },
+        "certainty": {
+          "choice": null,
+          "folds": {
+            "cpio": {
+              "choice": null,
+              "excess_ms": null,
+              "fastest_eligible": null,
+              "fastest_ms": null,
+              "held_ms": null,
+              "issues": [],
+              "outcome": "defer",
+              "reason": "no_eligible_configuration"
+            },
+            "gnome-tweaks": {
+              "choice": null,
+              "excess_ms": null,
+              "fastest_eligible": null,
+              "fastest_ms": null,
+              "held_ms": null,
+              "issues": [],
+              "outcome": "defer",
+              "reason": "no_eligible_configuration"
+            },
+            "ktextwidgets6": {
+              "choice": null,
+              "excess_ms": null,
+              "fastest_eligible": null,
+              "fastest_ms": null,
+              "held_ms": null,
+              "issues": [],
+              "outcome": "defer",
+              "reason": "no_eligible_configuration"
+            }
+          },
+          "reason": "no_eligible_configuration",
+          "response": "da27ce27dc0a388d5e6d87b1dcf973396bed932e10d7fb77f9d0c6ae9ef3fae9",
+          "stress": null
+        },
+        "choice-transfer-missing": {
+          "choice": null,
+          "folds": {
+            "bash": {
+              "choice": null,
+              "excess_ms": null,
+              "fastest_eligible": null,
+              "fastest_ms": null,
+              "held_ms": null,
+              "issues": [],
+              "outcome": "defer",
+              "reason": "no_eligible_configuration"
+            },
+            "evolution-data-server": {
+              "choice": null,
+              "excess_ms": null,
+              "fastest_eligible": null,
+              "fastest_ms": null,
+              "held_ms": null,
+              "issues": [],
+              "outcome": "defer",
+              "reason": "no_eligible_configuration"
+            },
+            "flatpak": {
+              "choice": null,
+              "excess_ms": null,
+              "fastest_eligible": null,
+              "fastest_ms": null,
+              "held_ms": null,
+              "issues": [],
+              "outcome": "defer",
+              "reason": "no_eligible_configuration"
+            }
+          },
+          "reason": "no_eligible_configuration",
+          "response": "cfa7f4d2dad1061c8d56e410bf6a070f1ee79caa0e9720821294c6ff3749d9d0",
+          "stress": null
+        },
+        "choice-transfer-partial": {
+          "choice": null,
+          "folds": {
+            "bash": {
+              "choice": null,
+              "excess_ms": null,
+              "fastest_eligible": null,
+              "fastest_ms": null,
+              "held_ms": null,
+              "issues": [],
+              "outcome": "defer",
+              "reason": "no_eligible_configuration"
+            },
+            "evolution-data-server": {
+              "choice": null,
+              "excess_ms": null,
+              "fastest_eligible": null,
+              "fastest_ms": null,
+              "held_ms": null,
+              "issues": [],
+              "outcome": "defer",
+              "reason": "no_eligible_configuration"
+            },
+            "flatpak": {
+              "choice": null,
+              "excess_ms": null,
+              "fastest_eligible": null,
+              "fastest_ms": null,
+              "held_ms": null,
+              "issues": [],
+              "outcome": "defer",
+              "reason": "no_eligible_configuration"
+            }
+          },
+          "reason": "no_eligible_configuration",
+          "response": "4469b4a6f91a208b23639b6cf3ca52b27418dba8a3d195df558d2efacd95e96d",
+          "stress": null
+        },
+        "distractors": {
+          "choice": null,
+          "folds": {
+            "gettext-runtime": {
+              "choice": null,
+              "excess_ms": null,
+              "fastest_eligible": null,
+              "fastest_ms": null,
+              "held_ms": null,
+              "issues": [],
+              "outcome": "defer",
+              "reason": "no_eligible_configuration"
+            },
+            "gnome-connections": {
+              "choice": null,
+              "excess_ms": null,
+              "fastest_eligible": null,
+              "fastest_ms": null,
+              "held_ms": null,
+              "issues": [],
+              "outcome": "defer",
+              "reason": "no_eligible_configuration"
+            },
+            "keditbookmarks": {
+              "choice": null,
+              "excess_ms": null,
+              "fastest_eligible": null,
+              "fastest_ms": null,
+              "held_ms": null,
+              "issues": [],
+              "outcome": "defer",
+              "reason": "no_eligible_configuration"
+            }
+          },
+          "reason": "no_eligible_configuration",
+          "response": "77fd8e36e2610657cc71e5afe2ef436da41cd024e3ece6f5b9a84b245ad00d5e",
+          "stress": null
+        },
+        "link-cost": {
+          "choice": "paraphrase-minilm",
+          "folds": {
+            "ark": {
+              "choice": "paraphrase-minilm",
+              "excess_ms": 0.0,
+              "fastest_eligible": "paraphrase-minilm",
+              "fastest_ms": 18088.217264041305,
+              "held_ms": 18088.217264041305,
+              "issues": [],
+              "outcome": "pass",
+              "reason": null
+            },
+            "gnome-calculator": {
+              "choice": "paraphrase-minilm",
+              "excess_ms": 0.0,
+              "fastest_eligible": "paraphrase-minilm",
+              "fastest_ms": 29504.834491061047,
+              "held_ms": 29504.834491061047,
+              "issues": [],
+              "outcome": "pass",
+              "reason": null
+            },
+            "tar": {
+              "choice": "paraphrase-minilm",
+              "excess_ms": 214.40553106367588,
+              "fastest_eligible": "e5-small",
+              "fastest_ms": 26317.309524922166,
+              "held_ms": 26531.715055985842,
+              "issues": [],
+              "outcome": "pass",
+              "reason": null
+            }
+          },
+          "reason": null,
+          "response": "5a194da4b3356f4ba6e8ef83fc7b1a077068f208b6ea672f5e18564379f84f10",
+          "stress": "paraphrase-minilm"
+        },
+        "overlap-restart": {
+          "choice": null,
+          "folds": {
+            "gnome-bluetooth-3.0": {
+              "choice": null,
+              "excess_ms": null,
+              "fastest_eligible": null,
+              "fastest_ms": null,
+              "held_ms": null,
+              "issues": [],
+              "outcome": "defer",
+              "reason": "no_eligible_configuration"
+            },
+            "kconfigwidgets6": {
+              "choice": null,
+              "excess_ms": null,
+              "fastest_eligible": null,
+              "fastest_ms": null,
+              "held_ms": null,
+              "issues": [],
+              "outcome": "defer",
+              "reason": "no_eligible_configuration"
+            },
+            "sed": {
+              "choice": null,
+              "excess_ms": null,
+              "fastest_eligible": null,
+              "fastest_ms": null,
+              "held_ms": null,
+              "issues": [],
+              "outcome": "defer",
+              "reason": "no_eligible_configuration"
+            }
+          },
+          "reason": "no_eligible_configuration",
+          "response": "7fc71ac0cac445ac28935e8f61a8c21775245c3b5d67adee013ee5c1f9af3e19",
+          "stress": null
+        },
+        "priced-validation": {
+          "choice": "e5-small",
+          "folds": {
+            "fwupd": {
+              "choice": "e5-small",
+              "excess_ms": 0.0,
+              "fastest_eligible": "e5-small",
+              "fastest_ms": 9210.892508002871,
+              "held_ms": 9210.892508002871,
+              "issues": [],
+              "outcome": "pass",
+              "reason": null
+            },
+            "glib20": {
+              "choice": "e5-small",
+              "excess_ms": 0.0,
+              "fastest_eligible": "e5-small",
+              "fastest_ms": 9248.502573998849,
+              "held_ms": 9248.502573998849,
+              "issues": [],
+              "outcome": "pass",
+              "reason": null
+            },
+            "pulseaudio": {
+              "choice": "e5-small",
+              "excess_ms": 0.0,
+              "fastest_eligible": "e5-small",
+              "fastest_ms": 9640.437906000443,
+              "held_ms": 9640.437906000443,
+              "issues": [],
+              "outcome": "pass",
+              "reason": null
+            }
+          },
+          "reason": null,
+          "response": "87bfdd57093b739319e6d0f9e8704ffe80fd05dbf9eb764e1e1a3cc8cf6a0a91",
+          "stress": "e5-small"
+        }
+      },
+      "reasons": {
+        "no_eligible_configuration": 6,
+        "retained": 2,
+        "stress_veto": 1,
+        "transfer_failure": 2
+      }
+    },
+    "memory": {
+      "outcomes": {
+        "defer": 33
+      },
+      "panels": {
+        "adaptive": {
+          "choice": null,
+          "folds": {
+            "gnome-clocks": {
+              "choice": null,
+              "excess_ms": null,
+              "fastest_eligible": null,
+              "fastest_ms": null,
+              "held_ms": null,
+              "issues": [],
+              "outcome": "defer",
+              "reason": "no_eligible_configuration"
+            },
+            "grep": {
+              "choice": null,
+              "excess_ms": null,
+              "fastest_eligible": null,
+              "fastest_ms": null,
+              "held_ms": null,
+              "issues": [],
+              "outcome": "defer",
+              "reason": "no_eligible_configuration"
+            },
+            "kdialog": {
+              "choice": null,
+              "excess_ms": null,
+              "fastest_eligible": null,
+              "fastest_ms": null,
+              "held_ms": null,
+              "issues": [],
+              "outcome": "defer",
+              "reason": "no_eligible_configuration"
+            }
+          },
+          "reason": "no_eligible_configuration",
+          "response": "5b30fec867546904178e8595fa6fc0a2bc7ad018b91ac00a8dce97bad0a04be0",
+          "stress": null
+        },
+        "assignment": {
+          "choice": null,
+          "folds": {
+            "diffutils": {
+              "choice": null,
+              "excess_ms": null,
+              "fastest_eligible": null,
+              "fastest_ms": null,
+              "held_ms": null,
+              "issues": [],
+              "outcome": "defer",
+              "reason": "no_eligible_configuration"
+            },
+            "gnome-contacts": {
+              "choice": null,
+              "excess_ms": null,
+              "fastest_eligible": null,
+              "fastest_ms": null,
+              "held_ms": null,
+              "issues": [],
+              "outcome": "defer",
+              "reason": "no_eligible_configuration"
+            },
+            "konsole": {
+              "choice": null,
+              "excess_ms": null,
+              "fastest_eligible": null,
+              "fastest_ms": null,
+              "held_ms": null,
+              "issues": [],
+              "outcome": "defer",
+              "reason": "no_eligible_configuration"
+            }
+          },
+          "reason": "no_eligible_configuration",
+          "response": "24839ef4885c8454689186b829d48afe7f8854d8c4f2d3aadd71f73002e4bd83",
+          "stress": null
+        },
+        "audited-pairs": {
+          "choice": null,
+          "folds": {
+            "dpkg": {
+              "choice": null,
+              "excess_ms": null,
+              "fastest_eligible": null,
+              "fastest_ms": null,
+              "held_ms": null,
+              "issues": [],
+              "outcome": "defer",
+              "reason": "no_eligible_configuration"
+            },
+            "remmina": {
+              "choice": null,
+              "excess_ms": null,
+              "fastest_eligible": null,
+              "fastest_ms": null,
+              "held_ms": null,
+              "issues": [],
+              "outcome": "defer",
+              "reason": "no_eligible_configuration"
+            },
+            "rhythmbox": {
+              "choice": null,
+              "excess_ms": null,
+              "fastest_eligible": null,
+              "fastest_ms": null,
+              "held_ms": null,
+              "issues": [],
+              "outcome": "defer",
+              "reason": "no_eligible_configuration"
+            }
+          },
+          "reason": "no_eligible_configuration",
+          "response": "273b6ac3a88a72b964ce73cd868ea3369b03f9dd4e6ef019d9b2f4c4a4cccff1",
+          "stress": null
+        },
+        "center-transfer": {
+          "choice": null,
+          "folds": {
+            "grub": {
+              "choice": null,
+              "excess_ms": null,
+              "fastest_eligible": null,
+              "fastest_ms": null,
+              "held_ms": null,
+              "issues": [],
+              "outcome": "defer",
+              "reason": "no_eligible_configuration"
+            },
+            "gweather-locations": {
+              "choice": null,
+              "excess_ms": null,
+              "fastest_eligible": null,
+              "fastest_ms": null,
+              "held_ms": null,
+              "issues": [],
+              "outcome": "defer",
+              "reason": "no_eligible_configuration"
+            },
+            "system-config-printer": {
+              "choice": null,
+              "excess_ms": null,
+              "fastest_eligible": null,
+              "fastest_ms": null,
+              "held_ms": null,
+              "issues": [],
+              "outcome": "defer",
+              "reason": "no_eligible_configuration"
+            }
+          },
+          "reason": "no_eligible_configuration",
+          "response": "c2b3e96c8fafd345b1c9297231717969fc3311f23ac4c6331d543d9c76f9af02",
+          "stress": null
+        },
+        "certainty": {
+          "choice": null,
+          "folds": {
+            "cpio": {
+              "choice": null,
+              "excess_ms": null,
+              "fastest_eligible": null,
+              "fastest_ms": null,
+              "held_ms": null,
+              "issues": [],
+              "outcome": "defer",
+              "reason": "no_eligible_configuration"
+            },
+            "gnome-tweaks": {
+              "choice": null,
+              "excess_ms": null,
+              "fastest_eligible": null,
+              "fastest_ms": null,
+              "held_ms": null,
+              "issues": [],
+              "outcome": "defer",
+              "reason": "no_eligible_configuration"
+            },
+            "ktextwidgets6": {
+              "choice": null,
+              "excess_ms": null,
+              "fastest_eligible": null,
+              "fastest_ms": null,
+              "held_ms": null,
+              "issues": [],
+              "outcome": "defer",
+              "reason": "no_eligible_configuration"
+            }
+          },
+          "reason": "no_eligible_configuration",
+          "response": "9fec14fe60c80e9f9d5ca80f8c2a03b8fda1c81e30f0c48b20a1d475fef94819",
+          "stress": null
+        },
+        "choice-transfer-missing": {
+          "choice": null,
+          "folds": {
+            "bash": {
+              "choice": null,
+              "excess_ms": null,
+              "fastest_eligible": null,
+              "fastest_ms": null,
+              "held_ms": null,
+              "issues": [],
+              "outcome": "defer",
+              "reason": "no_eligible_configuration"
+            },
+            "evolution-data-server": {
+              "choice": null,
+              "excess_ms": null,
+              "fastest_eligible": null,
+              "fastest_ms": null,
+              "held_ms": null,
+              "issues": [],
+              "outcome": "defer",
+              "reason": "no_eligible_configuration"
+            },
+            "flatpak": {
+              "choice": null,
+              "excess_ms": null,
+              "fastest_eligible": null,
+              "fastest_ms": null,
+              "held_ms": null,
+              "issues": [],
+              "outcome": "defer",
+              "reason": "no_eligible_configuration"
+            }
+          },
+          "reason": "no_eligible_configuration",
+          "response": "d3808043243a2bd7e273d84319053332518e636c95cba5f6d943ffe7ed83886a",
+          "stress": null
+        },
+        "choice-transfer-partial": {
+          "choice": null,
+          "folds": {
+            "bash": {
+              "choice": null,
+              "excess_ms": null,
+              "fastest_eligible": null,
+              "fastest_ms": null,
+              "held_ms": null,
+              "issues": [],
+              "outcome": "defer",
+              "reason": "no_eligible_configuration"
+            },
+            "evolution-data-server": {
+              "choice": null,
+              "excess_ms": null,
+              "fastest_eligible": null,
+              "fastest_ms": null,
+              "held_ms": null,
+              "issues": [],
+              "outcome": "defer",
+              "reason": "no_eligible_configuration"
+            },
+            "flatpak": {
+              "choice": null,
+              "excess_ms": null,
+              "fastest_eligible": null,
+              "fastest_ms": null,
+              "held_ms": null,
+              "issues": [],
+              "outcome": "defer",
+              "reason": "no_eligible_configuration"
+            }
+          },
+          "reason": "no_eligible_configuration",
+          "response": "724786e2b1d879a8a8465893ca9e763e1b346feea1d471ee1c4f75b427187951",
+          "stress": null
+        },
+        "distractors": {
+          "choice": null,
+          "folds": {
+            "gettext-runtime": {
+              "choice": null,
+              "excess_ms": null,
+              "fastest_eligible": null,
+              "fastest_ms": null,
+              "held_ms": null,
+              "issues": [],
+              "outcome": "defer",
+              "reason": "no_eligible_configuration"
+            },
+            "gnome-connections": {
+              "choice": null,
+              "excess_ms": null,
+              "fastest_eligible": null,
+              "fastest_ms": null,
+              "held_ms": null,
+              "issues": [],
+              "outcome": "defer",
+              "reason": "no_eligible_configuration"
+            },
+            "keditbookmarks": {
+              "choice": null,
+              "excess_ms": null,
+              "fastest_eligible": null,
+              "fastest_ms": null,
+              "held_ms": null,
+              "issues": [],
+              "outcome": "defer",
+              "reason": "no_eligible_configuration"
+            }
+          },
+          "reason": "no_eligible_configuration",
+          "response": "25d74fbe3553f59ce2f5bf93ca2e4fecef0190cc1067a438d37403aa0710c51a",
+          "stress": null
+        },
+        "link-cost": {
+          "choice": null,
+          "folds": {
+            "ark": {
+              "choice": null,
+              "excess_ms": null,
+              "fastest_eligible": null,
+              "fastest_ms": null,
+              "held_ms": null,
+              "issues": [],
+              "outcome": "defer",
+              "reason": "no_eligible_configuration"
+            },
+            "gnome-calculator": {
+              "choice": null,
+              "excess_ms": null,
+              "fastest_eligible": null,
+              "fastest_ms": null,
+              "held_ms": null,
+              "issues": [],
+              "outcome": "defer",
+              "reason": "no_eligible_configuration"
+            },
+            "tar": {
+              "choice": null,
+              "excess_ms": null,
+              "fastest_eligible": null,
+              "fastest_ms": null,
+              "held_ms": null,
+              "issues": [],
+              "outcome": "defer",
+              "reason": "no_eligible_configuration"
+            }
+          },
+          "reason": "no_eligible_configuration",
+          "response": "0ea0d224a0bd0b5bb0c9b77e4be60eff455c5255fa3ab5369db4deb13584c7d6",
+          "stress": null
+        },
+        "overlap-restart": {
+          "choice": null,
+          "folds": {
+            "gnome-bluetooth-3.0": {
+              "choice": null,
+              "excess_ms": null,
+              "fastest_eligible": null,
+              "fastest_ms": null,
+              "held_ms": null,
+              "issues": [],
+              "outcome": "defer",
+              "reason": "no_eligible_configuration"
+            },
+            "kconfigwidgets6": {
+              "choice": null,
+              "excess_ms": null,
+              "fastest_eligible": null,
+              "fastest_ms": null,
+              "held_ms": null,
+              "issues": [],
+              "outcome": "defer",
+              "reason": "no_eligible_configuration"
+            },
+            "sed": {
+              "choice": null,
+              "excess_ms": null,
+              "fastest_eligible": null,
+              "fastest_ms": null,
+              "held_ms": null,
+              "issues": [],
+              "outcome": "defer",
+              "reason": "no_eligible_configuration"
+            }
+          },
+          "reason": "no_eligible_configuration",
+          "response": "34a929b66ad7af50dd67d551b344789dd34cb69387f4696fb549c05db1f0448a",
+          "stress": null
+        },
+        "priced-validation": {
+          "choice": null,
+          "folds": {
+            "fwupd": {
+              "choice": null,
+              "excess_ms": null,
+              "fastest_eligible": null,
+              "fastest_ms": null,
+              "held_ms": null,
+              "issues": [],
+              "outcome": "defer",
+              "reason": "no_eligible_configuration"
+            },
+            "glib20": {
+              "choice": null,
+              "excess_ms": null,
+              "fastest_eligible": null,
+              "fastest_ms": null,
+              "held_ms": null,
+              "issues": [],
+              "outcome": "defer",
+              "reason": "no_eligible_configuration"
+            },
+            "pulseaudio": {
+              "choice": null,
+              "excess_ms": null,
+              "fastest_eligible": null,
+              "fastest_ms": null,
+              "held_ms": null,
+              "issues": [],
+              "outcome": "defer",
+              "reason": "no_eligible_configuration"
+            }
+          },
+          "reason": "no_eligible_configuration",
+          "response": "31465942efd7187243b6d95200d45c7c0b4bae9fc8b8962e9bd61397ac7100b8",
+          "stress": null
+        }
+      },
+      "reasons": {
+        "no_eligible_configuration": 11
+      }
+    }
+  },
+  "promotion": false,
+  "verified": 72
+}

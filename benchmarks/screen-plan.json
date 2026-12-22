@@ -1,0 +1,36 @@
+{
+  "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "pdf": "26d1bd5f1c42489dc0ffe8b3610bc245f1278d7035f368013e5a58c7cd8a890c",
+  "video": "06236664b370ca2309aa5e74918a36a39512fad690ad9938d50b776217c02dcf",
+  "frames": "ca11c3585d01296a3eef7990657d18ba955ef674d780570b86b7877ca82ea5f0",
+  "times": "22d0456d06bf9153e5f0cda66e774322d9fc347ca32064cc4d69e44ce7c162f8",
+  "annotations": "c216877a6f28e958657e70881b82c5a93d6bba9157252a68933602d6731d0534",
+  "speech": "fc2ed0ac042fd53dbc926edccf2a7dcc8c234e134966c1d97a75cbfc7ef736c5",
+  "previous": "dee156569367f6aefa435000580c6df6970be11323bf2cd440cdb0ecda67d2f8",
+  "engine": "a991afbcf058dd2a16632468639486047c377c4b2712027c329d23ff1fce9493",
+  "ocr": "87416418657359cb625c412a48b6e1d6d41c29bd",
+  "tools": {
+    "ffmpeg": "757a44ee07cab8e00a991643feb5d471305bb9baf045c79c69b03e42ff0a1256",
+    "tesseract": "4ab01762901ae42ce8b18c408022c413c22bf60f672b56ff68a8d559c679bc43"
+  },
+  "helpers": {
+    "screen_trial.py": "a39eef679fc789556fdecfbb4f4282e931583d9ab85d693a028f19dc85d63f89",
+    "screen_score.py": "154762a05b7335fa8019cdfe74771e4488f9432138ef23567a61c4942f133a59",
+    "../examples/screen_review.py": "ae06cffbecd180effef991e26625b34c5c1b39c443b7f4e0a2356ab546dc995f",
+    "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+    "olm_review.py": "98690e3d0dcd8bcf43acbe21e33c7c2f72818ac4308ee40ba89f040860118780",
+    "ocw.py": "7371acb053755d7aa14014a44862caf674a069ff57406c7d630adba33041a582",
+    "ocw_packets.py": "7e1e9e000a760a5bfb3823dd17c194f694ecec007b2ec4b62bcac166b7ef9b09",
+    "disconnected_trial.py": "18ed05971ff11b4a8f7e2cee97759c37c1d5014a044ba06bf9c381dc67f3299b"
+  },
+  "policy": {
+    "max_seconds": 60,
+    "max_mib": 2048,
+    "max_threads": 1,
+    "max_steps": 2
+  },
+  "population": "One lecture. 35 pages, 87 successive 30 s bins including tail. First frame at or after midpoint. Single visual annotation before page matching, 0 for no visible slide. Topic, prior speech experiment and page order known to annotator. No independent qualification.",
+  "inputs": "Read pages without OCR, OCR every frame in English. Adaptive speech from previously sealed clips, by segment start. No captions. No numbers, coordinates or order features. Revoke each grant. Audit CLI at boundaries plus PT/EN ask for page reading.",
+  "methods": "BM25 screen, speech, positive RRF k=60, lexical margin, margin plus speech agreement for weak unique visual matches with two terms including one rare. Reject tied leaders. Shift speech forward one bin without wrap as negative control.",
+  "metrics": "Correct visible page, wrong visible page, false claim without slide, abstention. Precision on suggestions, coverage and recall on visible frames. Compare paired changes against screen and margin. Diagnostic only, no retries or deployment."
+}

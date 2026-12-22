@@ -1,0 +1,3814 @@
+{
+  "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "plan": "7c72ee97fedf52e6c26897827b3152f39d8147dd82a1636ec3bcdf7f711b8052",
+  "scorer": "1a9d3f6e7f298d6b788a7fa81044ff1ce4ee6050ea342b88436389afbb8d7bb1",
+  "receipt": {
+    "plan": "7c72ee97fedf52e6c26897827b3152f39d8147dd82a1636ec3bcdf7f711b8052",
+    "predictions": "55dfb9a9fba3aff455cd6bf642616f40844c8c50ec10ead92cff5041dccf2919",
+    "seconds": 7.688724007999554
+  },
+  "index": {
+    "costs": {
+      "e5-small": {
+        "analyze": 135,
+        "parity": 18,
+        "peak_kib": 1188676,
+        "seconds": 307.71254565399795,
+        "texts": 2160
+      },
+      "paraphrase-minilm": {
+        "analyze": 135,
+        "parity": 18,
+        "peak_kib": 1188672,
+        "seconds": 310.4608263049995,
+        "texts": 2160
+      }
+    },
+    "elapsed": 163.65279312300117,
+    "spaces": {
+      "e5-small": "intfloat/multilingual-e5-small@614241f622f53c4eeff9890bdc4f31cfecc418b3:onnx-fp32:e5-mean-l2-v1",
+      "paraphrase-minilm": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2@e8f8c211226b894fcb81acc59f3b34ba3efd5f42:onnx-fp32:paraphrase-mean-l2-128-v1"
+    }
+  },
+  "blockers": {
+    "gnome-software": [],
+    "binutils": [],
+    "okular": [
+      "partial_precision",
+      "loss_vs_raw-e5",
+      "loss_vs_e5-small-best",
+      "loss_vs_e5-small-cost"
+    ]
+  },
+  "results": {
+    "gnome-software": {
+      "partial": {
+        "methods": {
+          "cascade": {
+            "sources": 240,
+            "available": 192,
+            "accepted": 184,
+            "correct": 179,
+            "wrong": 5,
+            "on_missing": 4,
+            "skipped": 12,
+            "precision": 0.9728260869565217,
+            "coverage": 0.7666666666666667,
+            "loss": 62
+          },
+          "consensus": {
+            "sources": 240,
+            "available": 192,
+            "accepted": 81,
+            "correct": 81,
+            "wrong": 0,
+            "on_missing": 0,
+            "skipped": 111,
+            "precision": 1.0,
+            "coverage": 0.3375,
+            "loss": 111
+          },
+          "defer": {
+            "sources": 240,
+            "available": 192,
+            "accepted": 0,
+            "correct": 0,
+            "wrong": 0,
+            "on_missing": 0,
+            "skipped": 192,
+            "precision": null,
+            "coverage": 0.0,
+            "loss": 192
+          },
+          "e5-small-best": {
+            "sources": 240,
+            "available": 192,
+            "accepted": 121,
+            "correct": 121,
+            "wrong": 0,
+            "on_missing": 0,
+            "skipped": 71,
+            "precision": 1.0,
+            "coverage": 0.5041666666666667,
+            "loss": 71
+          },
+          "e5-small-cost": {
+            "sources": 240,
+            "available": 192,
+            "accepted": 154,
+            "correct": 151,
+            "wrong": 3,
+            "on_missing": 1,
+            "skipped": 39,
+            "precision": 0.9805194805194806,
+            "coverage": 0.6416666666666667,
+            "loss": 69
+          },
+          "lexical": {
+            "sources": 240,
+            "available": 192,
+            "accepted": 30,
+            "correct": 28,
+            "wrong": 2,
+            "on_missing": 0,
+            "skipped": 162,
+            "precision": 0.9333333333333333,
+            "coverage": 0.125,
+            "loss": 182
+          },
+          "margin": {
+            "sources": 240,
+            "available": 192,
+            "accepted": 167,
+            "correct": 166,
+            "wrong": 1,
+            "on_missing": 1,
+            "skipped": 26,
+            "precision": 0.9940119760479041,
+            "coverage": 0.6958333333333333,
+            "loss": 36
+          },
+          "paraphrase-minilm-best": {
+            "sources": 240,
+            "available": 192,
+            "accepted": 124,
+            "correct": 124,
+            "wrong": 0,
+            "on_missing": 0,
+            "skipped": 68,
+            "precision": 1.0,
+            "coverage": 0.5166666666666667,
+            "loss": 68
+          },
+          "paraphrase-minilm-cost": {
+            "sources": 240,
+            "available": 192,
+            "accepted": 155,
+            "correct": 152,
+            "wrong": 3,
+            "on_missing": 2,
+            "skipped": 39,
+            "precision": 0.9806451612903225,
+            "coverage": 0.6458333333333334,
+            "loss": 69
+          },
+          "raw-e5": {
+            "sources": 240,
+            "available": 192,
+            "accepted": 161,
+            "correct": 156,
+            "wrong": 5,
+            "on_missing": 3,
+            "skipped": 34,
+            "precision": 0.968944099378882,
+            "coverage": 0.6708333333333333,
+            "loss": 84
+          },
+          "raw-mini": {
+            "sources": 240,
+            "available": 192,
+            "accepted": 167,
+            "correct": 162,
+            "wrong": 5,
+            "on_missing": 4,
+            "skipped": 29,
+            "precision": 0.9700598802395209,
+            "coverage": 0.6958333333333333,
+            "loss": 79
+          },
+          "team-best": {
+            "sources": 240,
+            "available": 192,
+            "accepted": 100,
+            "correct": 100,
+            "wrong": 0,
+            "on_missing": 0,
+            "skipped": 92,
+            "precision": 1.0,
+            "coverage": 0.4166666666666667,
+            "loss": 92
+          },
+          "team-cost": {
+            "sources": 240,
+            "available": 192,
+            "accepted": 171,
+            "correct": 170,
+            "wrong": 1,
+            "on_missing": 1,
+            "skipped": 22,
+            "precision": 0.9941520467836257,
+            "coverage": 0.7125,
+            "loss": 32
+          }
+        },
+        "team_vs": {
+          "cascade": {
+            "gained": 2,
+            "lost": 11,
+            "introduced": 0,
+            "avoided": 4
+          },
+          "consensus": {
+            "gained": 89,
+            "lost": 0,
+            "introduced": 1,
+            "avoided": 0
+          },
+          "defer": {
+            "gained": 170,
+            "lost": 0,
+            "introduced": 1,
+            "avoided": 0
+          },
+          "e5-small-best": {
+            "gained": 49,
+            "lost": 0,
+            "introduced": 1,
+            "avoided": 0
+          },
+          "e5-small-cost": {
+            "gained": 23,
+            "lost": 4,
+            "introduced": 1,
+            "avoided": 3
+          },
+          "lexical": {
+            "gained": 142,
+            "lost": 0,
+            "introduced": 1,
+            "avoided": 2
+          },
+          "margin": {
+            "gained": 6,
+            "lost": 2,
+            "introduced": 0,
+            "avoided": 0
+          },
+          "paraphrase-minilm-best": {
+            "gained": 46,
+            "lost": 0,
+            "introduced": 1,
+            "avoided": 0
+          },
+          "paraphrase-minilm-cost": {
+            "gained": 22,
+            "lost": 4,
+            "introduced": 0,
+            "avoided": 2
+          },
+          "raw-e5": {
+            "gained": 19,
+            "lost": 5,
+            "introduced": 1,
+            "avoided": 5
+          },
+          "raw-mini": {
+            "gained": 13,
+            "lost": 5,
+            "introduced": 0,
+            "avoided": 4
+          },
+          "team-best": {
+            "gained": 70,
+            "lost": 0,
+            "introduced": 1,
+            "avoided": 0
+          }
+        },
+        "team_only_correct": 0
+      },
+      "complete": {
+        "methods": {
+          "cascade": {
+            "sources": 240,
+            "available": 240,
+            "accepted": 225,
+            "correct": 225,
+            "wrong": 0,
+            "on_missing": 0,
+            "skipped": 15,
+            "precision": 1.0,
+            "coverage": 0.9375,
+            "loss": 15
+          },
+          "consensus": {
+            "sources": 240,
+            "available": 240,
+            "accepted": 107,
+            "correct": 107,
+            "wrong": 0,
+            "on_missing": 0,
+            "skipped": 133,
+            "precision": 1.0,
+            "coverage": 0.44583333333333336,
+            "loss": 133
+          },
+          "defer": {
+            "sources": 240,
+            "available": 240,
+            "accepted": 0,
+            "correct": 0,
+            "wrong": 0,
+            "on_missing": 0,
+            "skipped": 240,
+            "precision": null,
+            "coverage": 0.0,
+            "loss": 240
+          },
+          "e5-small-best": {
+            "sources": 240,
+            "available": 240,
+            "accepted": 154,
+            "correct": 154,
+            "wrong": 0,
+            "on_missing": 0,
+            "skipped": 86,
+            "precision": 1.0,
+            "coverage": 0.6416666666666667,
+            "loss": 86
+          },
+          "e5-small-cost": {
+            "sources": 240,
+            "available": 240,
+            "accepted": 195,
+            "correct": 194,
+            "wrong": 1,
+            "on_missing": 0,
+            "skipped": 45,
+            "precision": 0.9948717948717949,
+            "coverage": 0.8125,
+            "loss": 55
+          },
+          "lexical": {
+            "sources": 240,
+            "available": 240,
+            "accepted": 38,
+            "correct": 36,
+            "wrong": 2,
+            "on_missing": 0,
+            "skipped": 202,
+            "precision": 0.9473684210526315,
+            "coverage": 0.15833333333333333,
+            "loss": 222
+          },
+          "margin": {
+            "sources": 240,
+            "available": 240,
+            "accepted": 215,
+            "correct": 215,
+            "wrong": 0,
+            "on_missing": 0,
+            "skipped": 25,
+            "precision": 1.0,
+            "coverage": 0.8958333333333334,
+            "loss": 25
+          },
+          "paraphrase-minilm-best": {
+            "sources": 240,
+            "available": 240,
+            "accepted": 157,
+            "correct": 157,
+            "wrong": 0,
+            "on_missing": 0,
+            "skipped": 83,
+            "precision": 1.0,
+            "coverage": 0.6541666666666667,
+            "loss": 83
+          },
+          "paraphrase-minilm-cost": {
+            "sources": 240,
+            "available": 240,
+            "accepted": 193,
+            "correct": 193,
+            "wrong": 0,
+            "on_missing": 0,
+            "skipped": 47,
+            "precision": 1.0,
+            "coverage": 0.8041666666666667,
+            "loss": 47
+          },
+          "raw-e5": {
+            "sources": 240,
+            "available": 240,
+            "accepted": 200,
+            "correct": 198,
+            "wrong": 2,
+            "on_missing": 0,
+            "skipped": 40,
+            "precision": 0.99,
+            "coverage": 0.8333333333333334,
+            "loss": 60
+          },
+          "raw-mini": {
+            "sources": 240,
+            "available": 240,
+            "accepted": 205,
+            "correct": 204,
+            "wrong": 1,
+            "on_missing": 0,
+            "skipped": 35,
+            "precision": 0.9951219512195122,
+            "coverage": 0.8541666666666666,
+            "loss": 45
+          },
+          "team-best": {
+            "sources": 240,
+            "available": 240,
+            "accepted": 125,
+            "correct": 125,
+            "wrong": 0,
+            "on_missing": 0,
+            "skipped": 115,
+            "precision": 1.0,
+            "coverage": 0.5208333333333334,
+            "loss": 115
+          },
+          "team-cost": {
+            "sources": 240,
+            "available": 240,
+            "accepted": 213,
+            "correct": 213,
+            "wrong": 0,
+            "on_missing": 0,
+            "skipped": 27,
+            "precision": 1.0,
+            "coverage": 0.8875,
+            "loss": 27
+          }
+        },
+        "team_vs": {
+          "cascade": {
+            "gained": 2,
+            "lost": 14,
+            "introduced": 0,
+            "avoided": 0
+          },
+          "consensus": {
+            "gained": 106,
+            "lost": 0,
+            "introduced": 0,
+            "avoided": 0
+          },
+          "defer": {
+            "gained": 213,
+            "lost": 0,
+            "introduced": 0,
+            "avoided": 0
+          },
+          "e5-small-best": {
+            "gained": 59,
+            "lost": 0,
+            "introduced": 0,
+            "avoided": 0
+          },
+          "e5-small-cost": {
+            "gained": 26,
+            "lost": 7,
+            "introduced": 0,
+            "avoided": 1
+          },
+          "lexical": {
+            "gained": 177,
+            "lost": 0,
+            "introduced": 0,
+            "avoided": 2
+          },
+          "margin": {
+            "gained": 4,
+            "lost": 6,
+            "introduced": 0,
+            "avoided": 0
+          },
+          "paraphrase-minilm-best": {
+            "gained": 58,
+            "lost": 2,
+            "introduced": 0,
+            "avoided": 0
+          },
+          "paraphrase-minilm-cost": {
+            "gained": 27,
+            "lost": 7,
+            "introduced": 0,
+            "avoided": 0
+          },
+          "raw-e5": {
+            "gained": 23,
+            "lost": 8,
+            "introduced": 0,
+            "avoided": 2
+          },
+          "raw-mini": {
+            "gained": 16,
+            "lost": 7,
+            "introduced": 0,
+            "avoided": 1
+          },
+          "team-best": {
+            "gained": 88,
+            "lost": 0,
+            "introduced": 0,
+            "avoided": 0
+          }
+        },
+        "team_only_correct": 0
+      },
+      "sparse": {
+        "methods": {
+          "cascade": {
+            "sources": 240,
+            "available": 48,
+            "accepted": 126,
+            "correct": 46,
+            "wrong": 80,
+            "on_missing": 80,
+            "skipped": 2,
+            "precision": 0.36507936507936506,
+            "coverage": 0.525,
+            "loss": 802
+          },
+          "consensus": {
+            "sources": 240,
+            "available": 48,
+            "accepted": 23,
+            "correct": 20,
+            "wrong": 3,
+            "on_missing": 3,
+            "skipped": 28,
+            "precision": 0.8695652173913043,
+            "coverage": 0.09583333333333334,
+            "loss": 58
+          },
+          "defer": {
+            "sources": 240,
+            "available": 48,
+            "accepted": 0,
+            "correct": 0,
+            "wrong": 0,
+            "on_missing": 0,
+            "skipped": 48,
+            "precision": null,
+            "coverage": 0.0,
+            "loss": 48
+          },
+          "e5-small-best": {
+            "sources": 240,
+            "available": 48,
+            "accepted": 0,
+            "correct": 0,
+            "wrong": 0,
+            "on_missing": 0,
+            "skipped": 48,
+            "precision": null,
+            "coverage": 0.0,
+            "loss": 48
+          },
+          "e5-small-cost": {
+            "sources": 240,
+            "available": 48,
+            "accepted": 0,
+            "correct": 0,
+            "wrong": 0,
+            "on_missing": 0,
+            "skipped": 48,
+            "precision": null,
+            "coverage": 0.0,
+            "loss": 48
+          },
+          "lexical": {
+            "sources": 240,
+            "available": 48,
+            "accepted": 16,
+            "correct": 5,
+            "wrong": 11,
+            "on_missing": 11,
+            "skipped": 43,
+            "precision": 0.3125,
+            "coverage": 0.06666666666666667,
+            "loss": 153
+          },
+          "margin": {
+            "sources": 240,
+            "available": 48,
+            "accepted": 0,
+            "correct": 0,
+            "wrong": 0,
+            "on_missing": 0,
+            "skipped": 48,
+            "precision": null,
+            "coverage": 0.0,
+            "loss": 48
+          },
+          "paraphrase-minilm-best": {
+            "sources": 240,
+            "available": 48,
+            "accepted": 41,
+            "correct": 31,
+            "wrong": 10,
+            "on_missing": 10,
+            "skipped": 17,
+            "precision": 0.7560975609756098,
+            "coverage": 0.17083333333333334,
+            "loss": 117
+          },
+          "paraphrase-minilm-cost": {
+            "sources": 240,
+            "available": 48,
+            "accepted": 0,
+            "correct": 0,
+            "wrong": 0,
+            "on_missing": 0,
+            "skipped": 48,
+            "precision": null,
+            "coverage": 0.0,
+            "loss": 48
+          },
+          "raw-e5": {
+            "sources": 240,
+            "available": 48,
+            "accepted": 70,
+            "correct": 39,
+            "wrong": 31,
+            "on_missing": 31,
+            "skipped": 9,
+            "precision": 0.5571428571428572,
+            "coverage": 0.2916666666666667,
+            "loss": 319
+          },
+          "raw-mini": {
+            "sources": 240,
+            "available": 48,
+            "accepted": 93,
+            "correct": 39,
+            "wrong": 54,
+            "on_missing": 54,
+            "skipped": 9,
+            "precision": 0.41935483870967744,
+            "coverage": 0.3875,
+            "loss": 549
+          },
+          "team-best": {
+            "sources": 240,
+            "available": 48,
+            "accepted": 21,
+            "correct": 19,
+            "wrong": 2,
+            "on_missing": 2,
+            "skipped": 29,
+            "precision": 0.9047619047619048,
+            "coverage": 0.0875,
+            "loss": 49
+          },
+          "team-cost": {
+            "sources": 240,
+            "available": 48,
+            "accepted": 0,
+            "correct": 0,
+            "wrong": 0,
+            "on_missing": 0,
+            "skipped": 48,
+            "precision": null,
+            "coverage": 0.0,
+            "loss": 48
+          }
+        },
+        "team_vs": {
+          "cascade": {
+            "gained": 0,
+            "lost": 46,
+            "introduced": 0,
+            "avoided": 80
+          },
+          "consensus": {
+            "gained": 0,
+            "lost": 20,
+            "introduced": 0,
+            "avoided": 3
+          },
+          "defer": {
+            "gained": 0,
+            "lost": 0,
+            "introduced": 0,
+            "avoided": 0
+          },
+          "e5-small-best": {
+            "gained": 0,
+            "lost": 0,
+            "introduced": 0,
+            "avoided": 0
+          },
+          "e5-small-cost": {
+            "gained": 0,
+            "lost": 0,
+            "introduced": 0,
+            "avoided": 0
+          },
+          "lexical": {
+            "gained": 0,
+            "lost": 5,
+            "introduced": 0,
+            "avoided": 11
+          },
+          "margin": {
+            "gained": 0,
+            "lost": 0,
+            "introduced": 0,
+            "avoided": 0
+          },
+          "paraphrase-minilm-best": {
+            "gained": 0,
+            "lost": 31,
+            "introduced": 0,
+            "avoided": 10
+          },
+          "paraphrase-minilm-cost": {
+            "gained": 0,
+            "lost": 0,
+            "introduced": 0,
+            "avoided": 0
+          },
+          "raw-e5": {
+            "gained": 0,
+            "lost": 39,
+            "introduced": 0,
+            "avoided": 31
+          },
+          "raw-mini": {
+            "gained": 0,
+            "lost": 39,
+            "introduced": 0,
+            "avoided": 54
+          },
+          "team-best": {
+            "gained": 0,
+            "lost": 19,
+            "introduced": 0,
+            "avoided": 2
+          }
+        },
+        "team_only_correct": 0
+      },
+      "disjoint": {
+        "methods": {
+          "cascade": {
+            "sources": 240,
+            "available": 0,
+            "accepted": 117,
+            "correct": 0,
+            "wrong": 117,
+            "on_missing": 117,
+            "skipped": 0,
+            "precision": 0.0,
+            "coverage": 0.4875,
+            "loss": 1170
+          },
+          "consensus": {
+            "sources": 240,
+            "available": 0,
+            "accepted": 6,
+            "correct": 0,
+            "wrong": 6,
+            "on_missing": 6,
+            "skipped": 0,
+            "precision": 0.0,
+            "coverage": 0.025,
+            "loss": 60
+          },
+          "defer": {
+            "sources": 240,
+            "available": 0,
+            "accepted": 0,
+            "correct": 0,
+            "wrong": 0,
+            "on_missing": 0,
+            "skipped": 0,
+            "precision": null,
+            "coverage": 0.0,
+            "loss": 0
+          },
+          "e5-small-best": {
+            "sources": 240,
+            "available": 0,
+            "accepted": 0,
+            "correct": 0,
+            "wrong": 0,
+            "on_missing": 0,
+            "skipped": 0,
+            "precision": null,
+            "coverage": 0.0,
+            "loss": 0
+          },
+          "e5-small-cost": {
+            "sources": 240,
+            "available": 0,
+            "accepted": 0,
+            "correct": 0,
+            "wrong": 0,
+            "on_missing": 0,
+            "skipped": 0,
+            "precision": null,
+            "coverage": 0.0,
+            "loss": 0
+          },
+          "lexical": {
+            "sources": 240,
+            "available": 0,
+            "accepted": 17,
+            "correct": 0,
+            "wrong": 17,
+            "on_missing": 17,
+            "skipped": 0,
+            "precision": 0.0,
+            "coverage": 0.07083333333333333,
+            "loss": 170
+          },
+          "margin": {
+            "sources": 240,
+            "available": 0,
+            "accepted": 0,
+            "correct": 0,
+            "wrong": 0,
+            "on_missing": 0,
+            "skipped": 0,
+            "precision": null,
+            "coverage": 0.0,
+            "loss": 0
+          },
+          "paraphrase-minilm-best": {
+            "sources": 240,
+            "available": 0,
+            "accepted": 0,
+            "correct": 0,
+            "wrong": 0,
+            "on_missing": 0,
+            "skipped": 0,
+            "precision": null,
+            "coverage": 0.0,
+            "loss": 0
+          },
+          "paraphrase-minilm-cost": {
+            "sources": 240,
+            "available": 0,
+            "accepted": 0,
+            "correct": 0,
+            "wrong": 0,
+            "on_missing": 0,
+            "skipped": 0,
+            "precision": null,
+            "coverage": 0.0,
+            "loss": 0
+          },
+          "raw-e5": {
+            "sources": 240,
+            "available": 0,
+            "accepted": 50,
+            "correct": 0,
+            "wrong": 50,
+            "on_missing": 50,
+            "skipped": 0,
+            "precision": 0.0,
+            "coverage": 0.20833333333333334,
+            "loss": 500
+          },
+          "raw-mini": {
+            "sources": 240,
+            "available": 0,
+            "accepted": 86,
+            "correct": 0,
+            "wrong": 86,
+            "on_missing": 86,
+            "skipped": 0,
+            "precision": 0.0,
+            "coverage": 0.35833333333333334,
+            "loss": 860
+          },
+          "team-best": {
+            "sources": 240,
+            "available": 0,
+            "accepted": 0,
+            "correct": 0,
+            "wrong": 0,
+            "on_missing": 0,
+            "skipped": 0,
+            "precision": null,
+            "coverage": 0.0,
+            "loss": 0
+          },
+          "team-cost": {
+            "sources": 240,
+            "available": 0,
+            "accepted": 0,
+            "correct": 0,
+            "wrong": 0,
+            "on_missing": 0,
+            "skipped": 0,
+            "precision": null,
+            "coverage": 0.0,
+            "loss": 0
+          }
+        },
+        "team_vs": {
+          "cascade": {
+            "gained": 0,
+            "lost": 0,
+            "introduced": 0,
+            "avoided": 117
+          },
+          "consensus": {
+            "gained": 0,
+            "lost": 0,
+            "introduced": 0,
+            "avoided": 6
+          },
+          "defer": {
+            "gained": 0,
+            "lost": 0,
+            "introduced": 0,
+            "avoided": 0
+          },
+          "e5-small-best": {
+            "gained": 0,
+            "lost": 0,
+            "introduced": 0,
+            "avoided": 0
+          },
+          "e5-small-cost": {
+            "gained": 0,
+            "lost": 0,
+            "introduced": 0,
+            "avoided": 0
+          },
+          "lexical": {
+            "gained": 0,
+            "lost": 0,
+            "introduced": 0,
+            "avoided": 17
+          },
+          "margin": {
+            "gained": 0,
+            "lost": 0,
+            "introduced": 0,
+            "avoided": 0
+          },
+          "paraphrase-minilm-best": {
+            "gained": 0,
+            "lost": 0,
+            "introduced": 0,
+            "avoided": 0
+          },
+          "paraphrase-minilm-cost": {
+            "gained": 0,
+            "lost": 0,
+            "introduced": 0,
+            "avoided": 0
+          },
+          "raw-e5": {
+            "gained": 0,
+            "lost": 0,
+            "introduced": 0,
+            "avoided": 50
+          },
+          "raw-mini": {
+            "gained": 0,
+            "lost": 0,
+            "introduced": 0,
+            "avoided": 86
+          },
+          "team-best": {
+            "gained": 0,
+            "lost": 0,
+            "introduced": 0,
+            "avoided": 0
+          }
+        },
+        "team_only_correct": 0
+      }
+    },
+    "pooled": {
+      "partial": {
+        "methods": {
+          "cascade": {
+            "sources": 720,
+            "available": 576,
+            "accepted": 559,
+            "correct": 529,
+            "wrong": 30,
+            "on_missing": 24,
+            "skipped": 41,
+            "precision": 0.9463327370304114,
+            "coverage": 0.7763888888888889,
+            "loss": 341
+          },
+          "consensus": {
+            "sources": 720,
+            "available": 576,
+            "accepted": 316,
+            "correct": 316,
+            "wrong": 0,
+            "on_missing": 0,
+            "skipped": 260,
+            "precision": 1.0,
+            "coverage": 0.4388888888888889,
+            "loss": 260
+          },
+          "defer": {
+            "sources": 720,
+            "available": 576,
+            "accepted": 0,
+            "correct": 0,
+            "wrong": 0,
+            "on_missing": 0,
+            "skipped": 576,
+            "precision": null,
+            "coverage": 0.0,
+            "loss": 576
+          },
+          "e5-small-best": {
+            "sources": 720,
+            "available": 576,
+            "accepted": 409,
+            "correct": 409,
+            "wrong": 0,
+            "on_missing": 0,
+            "skipped": 167,
+            "precision": 1.0,
+            "coverage": 0.5680555555555555,
+            "loss": 167
+          },
+          "e5-small-cost": {
+            "sources": 720,
+            "available": 576,
+            "accepted": 482,
+            "correct": 477,
+            "wrong": 5,
+            "on_missing": 2,
+            "skipped": 96,
+            "precision": 0.9896265560165975,
+            "coverage": 0.6694444444444444,
+            "loss": 146
+          },
+          "lexical": {
+            "sources": 720,
+            "available": 576,
+            "accepted": 187,
+            "correct": 174,
+            "wrong": 13,
+            "on_missing": 6,
+            "skipped": 395,
+            "precision": 0.93048128342246,
+            "coverage": 0.25972222222222224,
+            "loss": 525
+          },
+          "margin": {
+            "sources": 720,
+            "available": 576,
+            "accepted": 501,
+            "correct": 497,
+            "wrong": 4,
+            "on_missing": 4,
+            "skipped": 79,
+            "precision": 0.9920159680638723,
+            "coverage": 0.6958333333333333,
+            "loss": 119
+          },
+          "paraphrase-minilm-best": {
+            "sources": 720,
+            "available": 576,
+            "accepted": 339,
+            "correct": 339,
+            "wrong": 0,
+            "on_missing": 0,
+            "skipped": 237,
+            "precision": 1.0,
+            "coverage": 0.4708333333333333,
+            "loss": 237
+          },
+          "paraphrase-minilm-cost": {
+            "sources": 720,
+            "available": 576,
+            "accepted": 458,
+            "correct": 447,
+            "wrong": 11,
+            "on_missing": 6,
+            "skipped": 124,
+            "precision": 0.9759825327510917,
+            "coverage": 0.6361111111111111,
+            "loss": 234
+          },
+          "raw-e5": {
+            "sources": 720,
+            "available": 576,
+            "accepted": 517,
+            "correct": 504,
+            "wrong": 13,
+            "on_missing": 10,
+            "skipped": 69,
+            "precision": 0.9748549323017408,
+            "coverage": 0.7180555555555556,
+            "loss": 199
+          },
+          "raw-mini": {
+            "sources": 720,
+            "available": 576,
+            "accepted": 503,
+            "correct": 479,
+            "wrong": 24,
+            "on_missing": 18,
+            "skipped": 91,
+            "precision": 0.952286282306163,
+            "coverage": 0.6986111111111111,
+            "loss": 331
+          },
+          "team-best": {
+            "sources": 720,
+            "available": 576,
+            "accepted": 341,
+            "correct": 341,
+            "wrong": 0,
+            "on_missing": 0,
+            "skipped": 235,
+            "precision": 1.0,
+            "coverage": 0.4736111111111111,
+            "loss": 235
+          },
+          "team-cost": {
+            "sources": 720,
+            "available": 576,
+            "accepted": 515,
+            "correct": 509,
+            "wrong": 6,
+            "on_missing": 6,
+            "skipped": 67,
+            "precision": 0.9883495145631068,
+            "coverage": 0.7152777777777778,
+            "loss": 127
+          }
+        },
+        "team_vs": {
+          "cascade": {
+            "gained": 5,
+            "lost": 25,
+            "introduced": 0,
+            "avoided": 24
+          },
+          "consensus": {
+            "gained": 193,
+            "lost": 0,
+            "introduced": 6,
+            "avoided": 0
+          },
+          "defer": {
+            "gained": 509,
+            "lost": 0,
+            "introduced": 6,
+            "avoided": 0
+          },
+          "e5-small-best": {
+            "gained": 104,
+            "lost": 4,
+            "introduced": 6,
+            "avoided": 0
+          },
+          "e5-small-cost": {
+            "gained": 52,
+            "lost": 20,
+            "introduced": 6,
+            "avoided": 5
+          },
+          "lexical": {
+            "gained": 337,
+            "lost": 2,
+            "introduced": 5,
+            "avoided": 12
+          },
+          "margin": {
+            "gained": 20,
+            "lost": 8,
+            "introduced": 3,
+            "avoided": 1
+          },
+          "paraphrase-minilm-best": {
+            "gained": 170,
+            "lost": 0,
+            "introduced": 6,
+            "avoided": 0
+          },
+          "paraphrase-minilm-cost": {
+            "gained": 72,
+            "lost": 10,
+            "introduced": 2,
+            "avoided": 7
+          },
+          "raw-e5": {
+            "gained": 33,
+            "lost": 28,
+            "introduced": 3,
+            "avoided": 10
+          },
+          "raw-mini": {
+            "gained": 46,
+            "lost": 16,
+            "introduced": 0,
+            "avoided": 18
+          },
+          "team-best": {
+            "gained": 168,
+            "lost": 0,
+            "introduced": 6,
+            "avoided": 0
+          }
+        },
+        "team_only_correct": 0
+      },
+      "complete": {
+        "methods": {
+          "cascade": {
+            "sources": 720,
+            "available": 720,
+            "accepted": 671,
+            "correct": 667,
+            "wrong": 4,
+            "on_missing": 0,
+            "skipped": 49,
+            "precision": 0.9940387481371088,
+            "coverage": 0.9319444444444445,
+            "loss": 89
+          },
+          "consensus": {
+            "sources": 720,
+            "available": 720,
+            "accepted": 399,
+            "correct": 399,
+            "wrong": 0,
+            "on_missing": 0,
+            "skipped": 321,
+            "precision": 1.0,
+            "coverage": 0.5541666666666667,
+            "loss": 321
+          },
+          "defer": {
+            "sources": 720,
+            "available": 720,
+            "accepted": 0,
+            "correct": 0,
+            "wrong": 0,
+            "on_missing": 0,
+            "skipped": 720,
+            "precision": null,
+            "coverage": 0.0,
+            "loss": 720
+          },
+          "e5-small-best": {
+            "sources": 720,
+            "available": 720,
+            "accepted": 517,
+            "correct": 517,
+            "wrong": 0,
+            "on_missing": 0,
+            "skipped": 203,
+            "precision": 1.0,
+            "coverage": 0.7180555555555556,
+            "loss": 203
+          },
+          "e5-small-cost": {
+            "sources": 720,
+            "available": 720,
+            "accepted": 601,
+            "correct": 600,
+            "wrong": 1,
+            "on_missing": 0,
+            "skipped": 119,
+            "precision": 0.9983361064891847,
+            "coverage": 0.8347222222222223,
+            "loss": 129
+          },
+          "lexical": {
+            "sources": 720,
+            "available": 720,
+            "accepted": 218,
+            "correct": 213,
+            "wrong": 5,
+            "on_missing": 0,
+            "skipped": 502,
+            "precision": 0.9770642201834863,
+            "coverage": 0.30277777777777776,
+            "loss": 552
+          },
+          "margin": {
+            "sources": 720,
+            "available": 720,
+            "accepted": 639,
+            "correct": 638,
+            "wrong": 1,
+            "on_missing": 0,
+            "skipped": 81,
+            "precision": 0.9984350547730829,
+            "coverage": 0.8875,
+            "loss": 91
+          },
+          "paraphrase-minilm-best": {
+            "sources": 720,
+            "available": 720,
+            "accepted": 435,
+            "correct": 435,
+            "wrong": 0,
+            "on_missing": 0,
+            "skipped": 285,
+            "precision": 1.0,
+            "coverage": 0.6041666666666666,
+            "loss": 285
+          },
+          "paraphrase-minilm-cost": {
+            "sources": 720,
+            "available": 720,
+            "accepted": 569,
+            "correct": 565,
+            "wrong": 4,
+            "on_missing": 0,
+            "skipped": 151,
+            "precision": 0.9929701230228472,
+            "coverage": 0.7902777777777777,
+            "loss": 191
+          },
+          "raw-e5": {
+            "sources": 720,
+            "available": 720,
+            "accepted": 634,
+            "correct": 630,
+            "wrong": 4,
+            "on_missing": 0,
+            "skipped": 86,
+            "precision": 0.9936908517350158,
+            "coverage": 0.8805555555555555,
+            "loss": 126
+          },
+          "raw-mini": {
+            "sources": 720,
+            "available": 720,
+            "accepted": 612,
+            "correct": 604,
+            "wrong": 8,
+            "on_missing": 0,
+            "skipped": 108,
+            "precision": 0.9869281045751634,
+            "coverage": 0.85,
+            "loss": 188
+          },
+          "team-best": {
+            "sources": 720,
+            "available": 720,
+            "accepted": 431,
+            "correct": 431,
+            "wrong": 0,
+            "on_missing": 0,
+            "skipped": 289,
+            "precision": 1.0,
+            "coverage": 0.5986111111111111,
+            "loss": 289
+          },
+          "team-cost": {
+            "sources": 720,
+            "available": 720,
+            "accepted": 640,
+            "correct": 639,
+            "wrong": 1,
+            "on_missing": 0,
+            "skipped": 80,
+            "precision": 0.9984375,
+            "coverage": 0.8888888888888888,
+            "loss": 90
+          }
+        },
+        "team_vs": {
+          "cascade": {
+            "gained": 6,
+            "lost": 34,
+            "introduced": 0,
+            "avoided": 3
+          },
+          "consensus": {
+            "gained": 240,
+            "lost": 0,
+            "introduced": 1,
+            "avoided": 0
+          },
+          "defer": {
+            "gained": 639,
+            "lost": 0,
+            "introduced": 1,
+            "avoided": 0
+          },
+          "e5-small-best": {
+            "gained": 127,
+            "lost": 5,
+            "introduced": 1,
+            "avoided": 0
+          },
+          "e5-small-cost": {
+            "gained": 62,
+            "lost": 23,
+            "introduced": 1,
+            "avoided": 1
+          },
+          "lexical": {
+            "gained": 428,
+            "lost": 2,
+            "introduced": 1,
+            "avoided": 5
+          },
+          "margin": {
+            "gained": 17,
+            "lost": 16,
+            "introduced": 0,
+            "avoided": 0
+          },
+          "paraphrase-minilm-best": {
+            "gained": 207,
+            "lost": 3,
+            "introduced": 1,
+            "avoided": 0
+          },
+          "paraphrase-minilm-cost": {
+            "gained": 90,
+            "lost": 16,
+            "introduced": 0,
+            "avoided": 3
+          },
+          "raw-e5": {
+            "gained": 41,
+            "lost": 32,
+            "introduced": 0,
+            "avoided": 3
+          },
+          "raw-mini": {
+            "gained": 57,
+            "lost": 22,
+            "introduced": 0,
+            "avoided": 7
+          },
+          "team-best": {
+            "gained": 208,
+            "lost": 0,
+            "introduced": 1,
+            "avoided": 0
+          }
+        },
+        "team_only_correct": 0
+      },
+      "sparse": {
+        "methods": {
+          "cascade": {
+            "sources": 720,
+            "available": 144,
+            "accepted": 382,
+            "correct": 134,
+            "wrong": 248,
+            "on_missing": 246,
+            "skipped": 8,
+            "precision": 0.3507853403141361,
+            "coverage": 0.5305555555555556,
+            "loss": 2488
+          },
+          "consensus": {
+            "sources": 720,
+            "available": 144,
+            "accepted": 92,
+            "correct": 80,
+            "wrong": 12,
+            "on_missing": 12,
+            "skipped": 64,
+            "precision": 0.8695652173913043,
+            "coverage": 0.12777777777777777,
+            "loss": 184
+          },
+          "defer": {
+            "sources": 720,
+            "available": 144,
+            "accepted": 0,
+            "correct": 0,
+            "wrong": 0,
+            "on_missing": 0,
+            "skipped": 144,
+            "precision": null,
+            "coverage": 0.0,
+            "loss": 144
+          },
+          "e5-small-best": {
+            "sources": 720,
+            "available": 144,
+            "accepted": 0,
+            "correct": 0,
+            "wrong": 0,
+            "on_missing": 0,
+            "skipped": 144,
+            "precision": null,
+            "coverage": 0.0,
+            "loss": 144
+          },
+          "e5-small-cost": {
+            "sources": 720,
+            "available": 144,
+            "accepted": 0,
+            "correct": 0,
+            "wrong": 0,
+            "on_missing": 0,
+            "skipped": 144,
+            "precision": null,
+            "coverage": 0.0,
+            "loss": 144
+          },
+          "lexical": {
+            "sources": 720,
+            "available": 144,
+            "accepted": 92,
+            "correct": 41,
+            "wrong": 51,
+            "on_missing": 47,
+            "skipped": 99,
+            "precision": 0.44565217391304346,
+            "coverage": 0.12777777777777777,
+            "loss": 609
+          },
+          "margin": {
+            "sources": 720,
+            "available": 144,
+            "accepted": 88,
+            "correct": 69,
+            "wrong": 19,
+            "on_missing": 19,
+            "skipped": 75,
+            "precision": 0.7840909090909091,
+            "coverage": 0.12222222222222222,
+            "loss": 265
+          },
+          "paraphrase-minilm-best": {
+            "sources": 720,
+            "available": 144,
+            "accepted": 91,
+            "correct": 71,
+            "wrong": 20,
+            "on_missing": 20,
+            "skipped": 73,
+            "precision": 0.7802197802197802,
+            "coverage": 0.12638888888888888,
+            "loss": 273
+          },
+          "paraphrase-minilm-cost": {
+            "sources": 720,
+            "available": 144,
+            "accepted": 0,
+            "correct": 0,
+            "wrong": 0,
+            "on_missing": 0,
+            "skipped": 144,
+            "precision": null,
+            "coverage": 0.0,
+            "loss": 144
+          },
+          "raw-e5": {
+            "sources": 720,
+            "available": 144,
+            "accepted": 233,
+            "correct": 125,
+            "wrong": 108,
+            "on_missing": 106,
+            "skipped": 17,
+            "precision": 0.5364806866952789,
+            "coverage": 0.3236111111111111,
+            "loss": 1097
+          },
+          "raw-mini": {
+            "sources": 720,
+            "available": 144,
+            "accepted": 283,
+            "correct": 120,
+            "wrong": 163,
+            "on_missing": 159,
+            "skipped": 20,
+            "precision": 0.42402826855123676,
+            "coverage": 0.39305555555555555,
+            "loss": 1650
+          },
+          "team-best": {
+            "sources": 720,
+            "available": 144,
+            "accepted": 56,
+            "correct": 52,
+            "wrong": 4,
+            "on_missing": 4,
+            "skipped": 92,
+            "precision": 0.9285714285714286,
+            "coverage": 0.07777777777777778,
+            "loss": 132
+          },
+          "team-cost": {
+            "sources": 720,
+            "available": 144,
+            "accepted": 0,
+            "correct": 0,
+            "wrong": 0,
+            "on_missing": 0,
+            "skipped": 144,
+            "precision": null,
+            "coverage": 0.0,
+            "loss": 144
+          }
+        },
+        "team_vs": {
+          "cascade": {
+            "gained": 0,
+            "lost": 134,
+            "introduced": 0,
+            "avoided": 248
+          },
+          "consensus": {
+            "gained": 0,
+            "lost": 80,
+            "introduced": 0,
+            "avoided": 12
+          },
+          "defer": {
+            "gained": 0,
+            "lost": 0,
+            "introduced": 0,
+            "avoided": 0
+          },
+          "e5-small-best": {
+            "gained": 0,
+            "lost": 0,
+            "introduced": 0,
+            "avoided": 0
+          },
+          "e5-small-cost": {
+            "gained": 0,
+            "lost": 0,
+            "introduced": 0,
+            "avoided": 0
+          },
+          "lexical": {
+            "gained": 0,
+            "lost": 41,
+            "introduced": 0,
+            "avoided": 51
+          },
+          "margin": {
+            "gained": 0,
+            "lost": 69,
+            "introduced": 0,
+            "avoided": 19
+          },
+          "paraphrase-minilm-best": {
+            "gained": 0,
+            "lost": 71,
+            "introduced": 0,
+            "avoided": 20
+          },
+          "paraphrase-minilm-cost": {
+            "gained": 0,
+            "lost": 0,
+            "introduced": 0,
+            "avoided": 0
+          },
+          "raw-e5": {
+            "gained": 0,
+            "lost": 125,
+            "introduced": 0,
+            "avoided": 108
+          },
+          "raw-mini": {
+            "gained": 0,
+            "lost": 120,
+            "introduced": 0,
+            "avoided": 163
+          },
+          "team-best": {
+            "gained": 0,
+            "lost": 52,
+            "introduced": 0,
+            "avoided": 4
+          }
+        },
+        "team_only_correct": 0
+      },
+      "disjoint": {
+        "methods": {
+          "cascade": {
+            "sources": 720,
+            "available": 0,
+            "accepted": 343,
+            "correct": 0,
+            "wrong": 343,
+            "on_missing": 343,
+            "skipped": 0,
+            "precision": 0.0,
+            "coverage": 0.47638888888888886,
+            "loss": 3430
+          },
+          "consensus": {
+            "sources": 720,
+            "available": 0,
+            "accepted": 19,
+            "correct": 0,
+            "wrong": 19,
+            "on_missing": 19,
+            "skipped": 0,
+            "precision": 0.0,
+            "coverage": 0.02638888888888889,
+            "loss": 190
+          },
+          "defer": {
+            "sources": 720,
+            "available": 0,
+            "accepted": 0,
+            "correct": 0,
+            "wrong": 0,
+            "on_missing": 0,
+            "skipped": 0,
+            "precision": null,
+            "coverage": 0.0,
+            "loss": 0
+          },
+          "e5-small-best": {
+            "sources": 720,
+            "available": 0,
+            "accepted": 0,
+            "correct": 0,
+            "wrong": 0,
+            "on_missing": 0,
+            "skipped": 0,
+            "precision": null,
+            "coverage": 0.0,
+            "loss": 0
+          },
+          "e5-small-cost": {
+            "sources": 720,
+            "available": 0,
+            "accepted": 0,
+            "correct": 0,
+            "wrong": 0,
+            "on_missing": 0,
+            "skipped": 0,
+            "precision": null,
+            "coverage": 0.0,
+            "loss": 0
+          },
+          "lexical": {
+            "sources": 720,
+            "available": 0,
+            "accepted": 71,
+            "correct": 0,
+            "wrong": 71,
+            "on_missing": 71,
+            "skipped": 0,
+            "precision": 0.0,
+            "coverage": 0.09861111111111111,
+            "loss": 710
+          },
+          "margin": {
+            "sources": 720,
+            "available": 0,
+            "accepted": 0,
+            "correct": 0,
+            "wrong": 0,
+            "on_missing": 0,
+            "skipped": 0,
+            "precision": null,
+            "coverage": 0.0,
+            "loss": 0
+          },
+          "paraphrase-minilm-best": {
+            "sources": 720,
+            "available": 0,
+            "accepted": 0,
+            "correct": 0,
+            "wrong": 0,
+            "on_missing": 0,
+            "skipped": 0,
+            "precision": null,
+            "coverage": 0.0,
+            "loss": 0
+          },
+          "paraphrase-minilm-cost": {
+            "sources": 720,
+            "available": 0,
+            "accepted": 0,
+            "correct": 0,
+            "wrong": 0,
+            "on_missing": 0,
+            "skipped": 0,
+            "precision": null,
+            "coverage": 0.0,
+            "loss": 0
+          },
+          "raw-e5": {
+            "sources": 720,
+            "available": 0,
+            "accepted": 160,
+            "correct": 0,
+            "wrong": 160,
+            "on_missing": 160,
+            "skipped": 0,
+            "precision": 0.0,
+            "coverage": 0.2222222222222222,
+            "loss": 1600
+          },
+          "raw-mini": {
+            "sources": 720,
+            "available": 0,
+            "accepted": 239,
+            "correct": 0,
+            "wrong": 239,
+            "on_missing": 239,
+            "skipped": 0,
+            "precision": 0.0,
+            "coverage": 0.33194444444444443,
+            "loss": 2390
+          },
+          "team-best": {
+            "sources": 720,
+            "available": 0,
+            "accepted": 0,
+            "correct": 0,
+            "wrong": 0,
+            "on_missing": 0,
+            "skipped": 0,
+            "precision": null,
+            "coverage": 0.0,
+            "loss": 0
+          },
+          "team-cost": {
+            "sources": 720,
+            "available": 0,
+            "accepted": 0,
+            "correct": 0,
+            "wrong": 0,
+            "on_missing": 0,
+            "skipped": 0,
+            "precision": null,
+            "coverage": 0.0,
+            "loss": 0
+          }
+        },
+        "team_vs": {
+          "cascade": {
+            "gained": 0,
+            "lost": 0,
+            "introduced": 0,
+            "avoided": 343
+          },
+          "consensus": {
+            "gained": 0,
+            "lost": 0,
+            "introduced": 0,
+            "avoided": 19
+          },
+          "defer": {
+            "gained": 0,
+            "lost": 0,
+            "introduced": 0,
+            "avoided": 0
+          },
+          "e5-small-best": {
+            "gained": 0,
+            "lost": 0,
+            "introduced": 0,
+            "avoided": 0
+          },
+          "e5-small-cost": {
+            "gained": 0,
+            "lost": 0,
+            "introduced": 0,
+            "avoided": 0
+          },
+          "lexical": {
+            "gained": 0,
+            "lost": 0,
+            "introduced": 0,
+            "avoided": 71
+          },
+          "margin": {
+            "gained": 0,
+            "lost": 0,
+            "introduced": 0,
+            "avoided": 0
+          },
+          "paraphrase-minilm-best": {
+            "gained": 0,
+            "lost": 0,
+            "introduced": 0,
+            "avoided": 0
+          },
+          "paraphrase-minilm-cost": {
+            "gained": 0,
+            "lost": 0,
+            "introduced": 0,
+            "avoided": 0
+          },
+          "raw-e5": {
+            "gained": 0,
+            "lost": 0,
+            "introduced": 0,
+            "avoided": 160
+          },
+          "raw-mini": {
+            "gained": 0,
+            "lost": 0,
+            "introduced": 0,
+            "avoided": 239
+          },
+          "team-best": {
+            "gained": 0,
+            "lost": 0,
+            "introduced": 0,
+            "avoided": 0
+          }
+        },
+        "team_only_correct": 0
+      }
+    },
+    "binutils": {
+      "partial": {
+        "methods": {
+          "cascade": {
+            "sources": 240,
+            "available": 192,
+            "accepted": 196,
+            "correct": 189,
+            "wrong": 7,
+            "on_missing": 7,
+            "skipped": 3,
+            "precision": 0.9642857142857143,
+            "coverage": 0.8166666666666667,
+            "loss": 73
+          },
+          "consensus": {
+            "sources": 240,
+            "available": 192,
+            "accepted": 141,
+            "correct": 141,
+            "wrong": 0,
+            "on_missing": 0,
+            "skipped": 51,
+            "precision": 1.0,
+            "coverage": 0.5875,
+            "loss": 51
+          },
+          "defer": {
+            "sources": 240,
+            "available": 192,
+            "accepted": 0,
+            "correct": 0,
+            "wrong": 0,
+            "on_missing": 0,
+            "skipped": 192,
+            "precision": null,
+            "coverage": 0.0,
+            "loss": 192
+          },
+          "e5-small-best": {
+            "sources": 240,
+            "available": 192,
+            "accepted": 159,
+            "correct": 159,
+            "wrong": 0,
+            "on_missing": 0,
+            "skipped": 33,
+            "precision": 1.0,
+            "coverage": 0.6625,
+            "loss": 33
+          },
+          "e5-small-cost": {
+            "sources": 240,
+            "available": 192,
+            "accepted": 176,
+            "correct": 175,
+            "wrong": 1,
+            "on_missing": 0,
+            "skipped": 16,
+            "precision": 0.9943181818181818,
+            "coverage": 0.7333333333333333,
+            "loss": 26
+          },
+          "lexical": {
+            "sources": 240,
+            "available": 192,
+            "accepted": 129,
+            "correct": 121,
+            "wrong": 8,
+            "on_missing": 6,
+            "skipped": 69,
+            "precision": 0.937984496124031,
+            "coverage": 0.5375,
+            "loss": 149
+          },
+          "margin": {
+            "sources": 240,
+            "available": 192,
+            "accepted": 185,
+            "correct": 184,
+            "wrong": 1,
+            "on_missing": 1,
+            "skipped": 8,
+            "precision": 0.9945945945945946,
+            "coverage": 0.7708333333333334,
+            "loss": 18
+          },
+          "paraphrase-minilm-best": {
+            "sources": 240,
+            "available": 192,
+            "accepted": 127,
+            "correct": 127,
+            "wrong": 0,
+            "on_missing": 0,
+            "skipped": 65,
+            "precision": 1.0,
+            "coverage": 0.5291666666666667,
+            "loss": 65
+          },
+          "paraphrase-minilm-cost": {
+            "sources": 240,
+            "available": 192,
+            "accepted": 175,
+            "correct": 173,
+            "wrong": 2,
+            "on_missing": 2,
+            "skipped": 19,
+            "precision": 0.9885714285714285,
+            "coverage": 0.7291666666666666,
+            "loss": 39
+          },
+          "raw-e5": {
+            "sources": 240,
+            "available": 192,
+            "accepted": 188,
+            "correct": 184,
+            "wrong": 4,
+            "on_missing": 3,
+            "skipped": 7,
+            "precision": 0.9787234042553191,
+            "coverage": 0.7833333333333333,
+            "loss": 47
+          },
+          "raw-mini": {
+            "sources": 240,
+            "available": 192,
+            "accepted": 183,
+            "correct": 177,
+            "wrong": 6,
+            "on_missing": 5,
+            "skipped": 14,
+            "precision": 0.9672131147540983,
+            "coverage": 0.7625,
+            "loss": 74
+          },
+          "team-best": {
+            "sources": 240,
+            "available": 192,
+            "accepted": 137,
+            "correct": 137,
+            "wrong": 0,
+            "on_missing": 0,
+            "skipped": 55,
+            "precision": 1.0,
+            "coverage": 0.5708333333333333,
+            "loss": 55
+          },
+          "team-cost": {
+            "sources": 240,
+            "available": 192,
+            "accepted": 184,
+            "correct": 183,
+            "wrong": 1,
+            "on_missing": 1,
+            "skipped": 9,
+            "precision": 0.9945652173913043,
+            "coverage": 0.7666666666666667,
+            "loss": 19
+          }
+        },
+        "team_vs": {
+          "cascade": {
+            "gained": 0,
+            "lost": 6,
+            "introduced": 0,
+            "avoided": 6
+          },
+          "consensus": {
+            "gained": 42,
+            "lost": 0,
+            "introduced": 1,
+            "avoided": 0
+          },
+          "defer": {
+            "gained": 183,
+            "lost": 0,
+            "introduced": 1,
+            "avoided": 0
+          },
+          "e5-small-best": {
+            "gained": 24,
+            "lost": 0,
+            "introduced": 1,
+            "avoided": 0
+          },
+          "e5-small-cost": {
+            "gained": 13,
+            "lost": 5,
+            "introduced": 1,
+            "avoided": 1
+          },
+          "lexical": {
+            "gained": 64,
+            "lost": 2,
+            "introduced": 0,
+            "avoided": 7
+          },
+          "margin": {
+            "gained": 3,
+            "lost": 4,
+            "introduced": 0,
+            "avoided": 0
+          },
+          "paraphrase-minilm-best": {
+            "gained": 56,
+            "lost": 0,
+            "introduced": 1,
+            "avoided": 0
+          },
+          "paraphrase-minilm-cost": {
+            "gained": 12,
+            "lost": 2,
+            "introduced": 0,
+            "avoided": 1
+          },
+          "raw-e5": {
+            "gained": 6,
+            "lost": 7,
+            "introduced": 0,
+            "avoided": 3
+          },
+          "raw-mini": {
+            "gained": 10,
+            "lost": 4,
+            "introduced": 0,
+            "avoided": 5
+          },
+          "team-best": {
+            "gained": 46,
+            "lost": 0,
+            "introduced": 1,
+            "avoided": 0
+          }
+        },
+        "team_only_correct": 0
+      },
+      "complete": {
+        "methods": {
+          "cascade": {
+            "sources": 240,
+            "available": 240,
+            "accepted": 237,
+            "correct": 237,
+            "wrong": 0,
+            "on_missing": 0,
+            "skipped": 3,
+            "precision": 1.0,
+            "coverage": 0.9875,
+            "loss": 3
+          },
+          "consensus": {
+            "sources": 240,
+            "available": 240,
+            "accepted": 178,
+            "correct": 178,
+            "wrong": 0,
+            "on_missing": 0,
+            "skipped": 62,
+            "precision": 1.0,
+            "coverage": 0.7416666666666667,
+            "loss": 62
+          },
+          "defer": {
+            "sources": 240,
+            "available": 240,
+            "accepted": 0,
+            "correct": 0,
+            "wrong": 0,
+            "on_missing": 0,
+            "skipped": 240,
+            "precision": null,
+            "coverage": 0.0,
+            "loss": 240
+          },
+          "e5-small-best": {
+            "sources": 240,
+            "available": 240,
+            "accepted": 203,
+            "correct": 203,
+            "wrong": 0,
+            "on_missing": 0,
+            "skipped": 37,
+            "precision": 1.0,
+            "coverage": 0.8458333333333333,
+            "loss": 37
+          },
+          "e5-small-cost": {
+            "sources": 240,
+            "available": 240,
+            "accepted": 223,
+            "correct": 223,
+            "wrong": 0,
+            "on_missing": 0,
+            "skipped": 17,
+            "precision": 1.0,
+            "coverage": 0.9291666666666667,
+            "loss": 17
+          },
+          "lexical": {
+            "sources": 240,
+            "available": 240,
+            "accepted": 147,
+            "correct": 146,
+            "wrong": 1,
+            "on_missing": 0,
+            "skipped": 93,
+            "precision": 0.9931972789115646,
+            "coverage": 0.6125,
+            "loss": 103
+          },
+          "margin": {
+            "sources": 240,
+            "available": 240,
+            "accepted": 232,
+            "correct": 232,
+            "wrong": 0,
+            "on_missing": 0,
+            "skipped": 8,
+            "precision": 1.0,
+            "coverage": 0.9666666666666667,
+            "loss": 8
+          },
+          "paraphrase-minilm-best": {
+            "sources": 240,
+            "available": 240,
+            "accepted": 160,
+            "correct": 160,
+            "wrong": 0,
+            "on_missing": 0,
+            "skipped": 80,
+            "precision": 1.0,
+            "coverage": 0.6666666666666666,
+            "loss": 80
+          },
+          "paraphrase-minilm-cost": {
+            "sources": 240,
+            "available": 240,
+            "accepted": 216,
+            "correct": 216,
+            "wrong": 0,
+            "on_missing": 0,
+            "skipped": 24,
+            "precision": 1.0,
+            "coverage": 0.9,
+            "loss": 24
+          },
+          "raw-e5": {
+            "sources": 240,
+            "available": 240,
+            "accepted": 232,
+            "correct": 232,
+            "wrong": 0,
+            "on_missing": 0,
+            "skipped": 8,
+            "precision": 1.0,
+            "coverage": 0.9666666666666667,
+            "loss": 8
+          },
+          "raw-mini": {
+            "sources": 240,
+            "available": 240,
+            "accepted": 224,
+            "correct": 223,
+            "wrong": 1,
+            "on_missing": 0,
+            "skipped": 16,
+            "precision": 0.9955357142857143,
+            "coverage": 0.9333333333333333,
+            "loss": 26
+          },
+          "team-best": {
+            "sources": 240,
+            "available": 240,
+            "accepted": 178,
+            "correct": 178,
+            "wrong": 0,
+            "on_missing": 0,
+            "skipped": 62,
+            "precision": 1.0,
+            "coverage": 0.7416666666666667,
+            "loss": 62
+          },
+          "team-cost": {
+            "sources": 240,
+            "available": 240,
+            "accepted": 230,
+            "correct": 230,
+            "wrong": 0,
+            "on_missing": 0,
+            "skipped": 10,
+            "precision": 1.0,
+            "coverage": 0.9583333333333334,
+            "loss": 10
+          }
+        },
+        "team_vs": {
+          "cascade": {
+            "gained": 1,
+            "lost": 8,
+            "introduced": 0,
+            "avoided": 0
+          },
+          "consensus": {
+            "gained": 52,
+            "lost": 0,
+            "introduced": 0,
+            "avoided": 0
+          },
+          "defer": {
+            "gained": 230,
+            "lost": 0,
+            "introduced": 0,
+            "avoided": 0
+          },
+          "e5-small-best": {
+            "gained": 27,
+            "lost": 0,
+            "introduced": 0,
+            "avoided": 0
+          },
+          "e5-small-cost": {
+            "gained": 12,
+            "lost": 5,
+            "introduced": 0,
+            "avoided": 0
+          },
+          "lexical": {
+            "gained": 86,
+            "lost": 2,
+            "introduced": 0,
+            "avoided": 1
+          },
+          "margin": {
+            "gained": 3,
+            "lost": 5,
+            "introduced": 0,
+            "avoided": 0
+          },
+          "paraphrase-minilm-best": {
+            "gained": 70,
+            "lost": 0,
+            "introduced": 0,
+            "avoided": 0
+          },
+          "paraphrase-minilm-cost": {
+            "gained": 17,
+            "lost": 3,
+            "introduced": 0,
+            "avoided": 0
+          },
+          "raw-e5": {
+            "gained": 6,
+            "lost": 8,
+            "introduced": 0,
+            "avoided": 0
+          },
+          "raw-mini": {
+            "gained": 13,
+            "lost": 6,
+            "introduced": 0,
+            "avoided": 1
+          },
+          "team-best": {
+            "gained": 52,
+            "lost": 0,
+            "introduced": 0,
+            "avoided": 0
+          }
+        },
+        "team_only_correct": 0
+      },
+      "sparse": {
+        "methods": {
+          "cascade": {
+            "sources": 240,
+            "available": 48,
+            "accepted": 128,
+            "correct": 47,
+            "wrong": 81,
+            "on_missing": 81,
+            "skipped": 1,
+            "precision": 0.3671875,
+            "coverage": 0.5333333333333333,
+            "loss": 811
+          },
+          "consensus": {
+            "sources": 240,
+            "available": 48,
+            "accepted": 41,
+            "correct": 35,
+            "wrong": 6,
+            "on_missing": 6,
+            "skipped": 13,
+            "precision": 0.8536585365853658,
+            "coverage": 0.17083333333333334,
+            "loss": 73
+          },
+          "defer": {
+            "sources": 240,
+            "available": 48,
+            "accepted": 0,
+            "correct": 0,
+            "wrong": 0,
+            "on_missing": 0,
+            "skipped": 48,
+            "precision": null,
+            "coverage": 0.0,
+            "loss": 48
+          },
+          "e5-small-best": {
+            "sources": 240,
+            "available": 48,
+            "accepted": 0,
+            "correct": 0,
+            "wrong": 0,
+            "on_missing": 0,
+            "skipped": 48,
+            "precision": null,
+            "coverage": 0.0,
+            "loss": 48
+          },
+          "e5-small-cost": {
+            "sources": 240,
+            "available": 48,
+            "accepted": 0,
+            "correct": 0,
+            "wrong": 0,
+            "on_missing": 0,
+            "skipped": 48,
+            "precision": null,
+            "coverage": 0.0,
+            "loss": 48
+          },
+          "lexical": {
+            "sources": 240,
+            "available": 48,
+            "accepted": 61,
+            "correct": 28,
+            "wrong": 33,
+            "on_missing": 31,
+            "skipped": 18,
+            "precision": 0.45901639344262296,
+            "coverage": 0.25416666666666665,
+            "loss": 348
+          },
+          "margin": {
+            "sources": 240,
+            "available": 48,
+            "accepted": 58,
+            "correct": 45,
+            "wrong": 13,
+            "on_missing": 13,
+            "skipped": 3,
+            "precision": 0.7758620689655172,
+            "coverage": 0.24166666666666667,
+            "loss": 133
+          },
+          "paraphrase-minilm-best": {
+            "sources": 240,
+            "available": 48,
+            "accepted": 26,
+            "correct": 22,
+            "wrong": 4,
+            "on_missing": 4,
+            "skipped": 26,
+            "precision": 0.8461538461538461,
+            "coverage": 0.10833333333333334,
+            "loss": 66
+          },
+          "paraphrase-minilm-cost": {
+            "sources": 240,
+            "available": 48,
+            "accepted": 0,
+            "correct": 0,
+            "wrong": 0,
+            "on_missing": 0,
+            "skipped": 48,
+            "precision": null,
+            "coverage": 0.0,
+            "loss": 48
+          },
+          "raw-e5": {
+            "sources": 240,
+            "available": 48,
+            "accepted": 82,
+            "correct": 46,
+            "wrong": 36,
+            "on_missing": 36,
+            "skipped": 2,
+            "precision": 0.5609756097560976,
+            "coverage": 0.3416666666666667,
+            "loss": 362
+          },
+          "raw-mini": {
+            "sources": 240,
+            "available": 48,
+            "accepted": 90,
+            "correct": 45,
+            "wrong": 45,
+            "on_missing": 44,
+            "skipped": 2,
+            "precision": 0.5,
+            "coverage": 0.375,
+            "loss": 452
+          },
+          "team-best": {
+            "sources": 240,
+            "available": 48,
+            "accepted": 35,
+            "correct": 33,
+            "wrong": 2,
+            "on_missing": 2,
+            "skipped": 15,
+            "precision": 0.9428571428571428,
+            "coverage": 0.14583333333333334,
+            "loss": 35
+          },
+          "team-cost": {
+            "sources": 240,
+            "available": 48,
+            "accepted": 0,
+            "correct": 0,
+            "wrong": 0,
+            "on_missing": 0,
+            "skipped": 48,
+            "precision": null,
+            "coverage": 0.0,
+            "loss": 48
+          }
+        },
+        "team_vs": {
+          "cascade": {
+            "gained": 0,
+            "lost": 47,
+            "introduced": 0,
+            "avoided": 81
+          },
+          "consensus": {
+            "gained": 0,
+            "lost": 35,
+            "introduced": 0,
+            "avoided": 6
+          },
+          "defer": {
+            "gained": 0,
+            "lost": 0,
+            "introduced": 0,
+            "avoided": 0
+          },
+          "e5-small-best": {
+            "gained": 0,
+            "lost": 0,
+            "introduced": 0,
+            "avoided": 0
+          },
+          "e5-small-cost": {
+            "gained": 0,
+            "lost": 0,
+            "introduced": 0,
+            "avoided": 0
+          },
+          "lexical": {
+            "gained": 0,
+            "lost": 28,
+            "introduced": 0,
+            "avoided": 33
+          },
+          "margin": {
+            "gained": 0,
+            "lost": 45,
+            "introduced": 0,
+            "avoided": 13
+          },
+          "paraphrase-minilm-best": {
+            "gained": 0,
+            "lost": 22,
+            "introduced": 0,
+            "avoided": 4
+          },
+          "paraphrase-minilm-cost": {
+            "gained": 0,
+            "lost": 0,
+            "introduced": 0,
+            "avoided": 0
+          },
+          "raw-e5": {
+            "gained": 0,
+            "lost": 46,
+            "introduced": 0,
+            "avoided": 36
+          },
+          "raw-mini": {
+            "gained": 0,
+            "lost": 45,
+            "introduced": 0,
+            "avoided": 45
+          },
+          "team-best": {
+            "gained": 0,
+            "lost": 33,
+            "introduced": 0,
+            "avoided": 2
+          }
+        },
+        "team_only_correct": 0
+      },
+      "disjoint": {
+        "methods": {
+          "cascade": {
+            "sources": 240,
+            "available": 0,
+            "accepted": 107,
+            "correct": 0,
+            "wrong": 107,
+            "on_missing": 107,
+            "skipped": 0,
+            "precision": 0.0,
+            "coverage": 0.44583333333333336,
+            "loss": 1070
+          },
+          "consensus": {
+            "sources": 240,
+            "available": 0,
+            "accepted": 8,
+            "correct": 0,
+            "wrong": 8,
+            "on_missing": 8,
+            "skipped": 0,
+            "precision": 0.0,
+            "coverage": 0.03333333333333333,
+            "loss": 80
+          },
+          "defer": {
+            "sources": 240,
+            "available": 0,
+            "accepted": 0,
+            "correct": 0,
+            "wrong": 0,
+            "on_missing": 0,
+            "skipped": 0,
+            "precision": null,
+            "coverage": 0.0,
+            "loss": 0
+          },
+          "e5-small-best": {
+            "sources": 240,
+            "available": 0,
+            "accepted": 0,
+            "correct": 0,
+            "wrong": 0,
+            "on_missing": 0,
+            "skipped": 0,
+            "precision": null,
+            "coverage": 0.0,
+            "loss": 0
+          },
+          "e5-small-cost": {
+            "sources": 240,
+            "available": 0,
+            "accepted": 0,
+            "correct": 0,
+            "wrong": 0,
+            "on_missing": 0,
+            "skipped": 0,
+            "precision": null,
+            "coverage": 0.0,
+            "loss": 0
+          },
+          "lexical": {
+            "sources": 240,
+            "available": 0,
+            "accepted": 43,
+            "correct": 0,
+            "wrong": 43,
+            "on_missing": 43,
+            "skipped": 0,
+            "precision": 0.0,
+            "coverage": 0.17916666666666667,
+            "loss": 430
+          },
+          "margin": {
+            "sources": 240,
+            "available": 0,
+            "accepted": 0,
+            "correct": 0,
+            "wrong": 0,
+            "on_missing": 0,
+            "skipped": 0,
+            "precision": null,
+            "coverage": 0.0,
+            "loss": 0
+          },
+          "paraphrase-minilm-best": {
+            "sources": 240,
+            "available": 0,
+            "accepted": 0,
+            "correct": 0,
+            "wrong": 0,
+            "on_missing": 0,
+            "skipped": 0,
+            "precision": null,
+            "coverage": 0.0,
+            "loss": 0
+          },
+          "paraphrase-minilm-cost": {
+            "sources": 240,
+            "available": 0,
+            "accepted": 0,
+            "correct": 0,
+            "wrong": 0,
+            "on_missing": 0,
+            "skipped": 0,
+            "precision": null,
+            "coverage": 0.0,
+            "loss": 0
+          },
+          "raw-e5": {
+            "sources": 240,
+            "available": 0,
+            "accepted": 53,
+            "correct": 0,
+            "wrong": 53,
+            "on_missing": 53,
+            "skipped": 0,
+            "precision": 0.0,
+            "coverage": 0.22083333333333333,
+            "loss": 530
+          },
+          "raw-mini": {
+            "sources": 240,
+            "available": 0,
+            "accepted": 69,
+            "correct": 0,
+            "wrong": 69,
+            "on_missing": 69,
+            "skipped": 0,
+            "precision": 0.0,
+            "coverage": 0.2875,
+            "loss": 690
+          },
+          "team-best": {
+            "sources": 240,
+            "available": 0,
+            "accepted": 0,
+            "correct": 0,
+            "wrong": 0,
+            "on_missing": 0,
+            "skipped": 0,
+            "precision": null,
+            "coverage": 0.0,
+            "loss": 0
+          },
+          "team-cost": {
+            "sources": 240,
+            "available": 0,
+            "accepted": 0,
+            "correct": 0,
+            "wrong": 0,
+            "on_missing": 0,
+            "skipped": 0,
+            "precision": null,
+            "coverage": 0.0,
+            "loss": 0
+          }
+        },
+        "team_vs": {
+          "cascade": {
+            "gained": 0,
+            "lost": 0,
+            "introduced": 0,
+            "avoided": 107
+          },
+          "consensus": {
+            "gained": 0,
+            "lost": 0,
+            "introduced": 0,
+            "avoided": 8
+          },
+          "defer": {
+            "gained": 0,
+            "lost": 0,
+            "introduced": 0,
+            "avoided": 0
+          },
+          "e5-small-best": {
+            "gained": 0,
+            "lost": 0,
+            "introduced": 0,
+            "avoided": 0
+          },
+          "e5-small-cost": {
+            "gained": 0,
+            "lost": 0,
+            "introduced": 0,
+            "avoided": 0
+          },
+          "lexical": {
+            "gained": 0,
+            "lost": 0,
+            "introduced": 0,
+            "avoided": 43
+          },
+          "margin": {
+            "gained": 0,
+            "lost": 0,
+            "introduced": 0,
+            "avoided": 0
+          },
+          "paraphrase-minilm-best": {
+            "gained": 0,
+            "lost": 0,
+            "introduced": 0,
+            "avoided": 0
+          },
+          "paraphrase-minilm-cost": {
+            "gained": 0,
+            "lost": 0,
+            "introduced": 0,
+            "avoided": 0
+          },
+          "raw-e5": {
+            "gained": 0,
+            "lost": 0,
+            "introduced": 0,
+            "avoided": 53
+          },
+          "raw-mini": {
+            "gained": 0,
+            "lost": 0,
+            "introduced": 0,
+            "avoided": 69
+          },
+          "team-best": {
+            "gained": 0,
+            "lost": 0,
+            "introduced": 0,
+            "avoided": 0
+          }
+        },
+        "team_only_correct": 0
+      }
+    },
+    "okular": {
+      "partial": {
+        "methods": {
+          "cascade": {
+            "sources": 240,
+            "available": 192,
+            "accepted": 179,
+            "correct": 161,
+            "wrong": 18,
+            "on_missing": 13,
+            "skipped": 26,
+            "precision": 0.8994413407821229,
+            "coverage": 0.7458333333333333,
+            "loss": 206
+          },
+          "consensus": {
+            "sources": 240,
+            "available": 192,
+            "accepted": 94,
+            "correct": 94,
+            "wrong": 0,
+            "on_missing": 0,
+            "skipped": 98,
+            "precision": 1.0,
+            "coverage": 0.39166666666666666,
+            "loss": 98
+          },
+          "defer": {
+            "sources": 240,
+            "available": 192,
+            "accepted": 0,
+            "correct": 0,
+            "wrong": 0,
+            "on_missing": 0,
+            "skipped": 192,
+            "precision": null,
+            "coverage": 0.0,
+            "loss": 192
+          },
+          "e5-small-best": {
+            "sources": 240,
+            "available": 192,
+            "accepted": 129,
+            "correct": 129,
+            "wrong": 0,
+            "on_missing": 0,
+            "skipped": 63,
+            "precision": 1.0,
+            "coverage": 0.5375,
+            "loss": 63
+          },
+          "e5-small-cost": {
+            "sources": 240,
+            "available": 192,
+            "accepted": 152,
+            "correct": 151,
+            "wrong": 1,
+            "on_missing": 1,
+            "skipped": 41,
+            "precision": 0.993421052631579,
+            "coverage": 0.6333333333333333,
+            "loss": 51
+          },
+          "lexical": {
+            "sources": 240,
+            "available": 192,
+            "accepted": 28,
+            "correct": 25,
+            "wrong": 3,
+            "on_missing": 0,
+            "skipped": 164,
+            "precision": 0.8928571428571429,
+            "coverage": 0.11666666666666667,
+            "loss": 194
+          },
+          "margin": {
+            "sources": 240,
+            "available": 192,
+            "accepted": 149,
+            "correct": 147,
+            "wrong": 2,
+            "on_missing": 2,
+            "skipped": 45,
+            "precision": 0.9865771812080537,
+            "coverage": 0.6208333333333333,
+            "loss": 65
+          },
+          "paraphrase-minilm-best": {
+            "sources": 240,
+            "available": 192,
+            "accepted": 88,
+            "correct": 88,
+            "wrong": 0,
+            "on_missing": 0,
+            "skipped": 104,
+            "precision": 1.0,
+            "coverage": 0.36666666666666664,
+            "loss": 104
+          },
+          "paraphrase-minilm-cost": {
+            "sources": 240,
+            "available": 192,
+            "accepted": 128,
+            "correct": 122,
+            "wrong": 6,
+            "on_missing": 2,
+            "skipped": 66,
+            "precision": 0.953125,
+            "coverage": 0.5333333333333333,
+            "loss": 126
+          },
+          "raw-e5": {
+            "sources": 240,
+            "available": 192,
+            "accepted": 168,
+            "correct": 164,
+            "wrong": 4,
+            "on_missing": 4,
+            "skipped": 28,
+            "precision": 0.9761904761904762,
+            "coverage": 0.7,
+            "loss": 68
+          },
+          "raw-mini": {
+            "sources": 240,
+            "available": 192,
+            "accepted": 153,
+            "correct": 140,
+            "wrong": 13,
+            "on_missing": 9,
+            "skipped": 48,
+            "precision": 0.9150326797385621,
+            "coverage": 0.6375,
+            "loss": 178
+          },
+          "team-best": {
+            "sources": 240,
+            "available": 192,
+            "accepted": 104,
+            "correct": 104,
+            "wrong": 0,
+            "on_missing": 0,
+            "skipped": 88,
+            "precision": 1.0,
+            "coverage": 0.43333333333333335,
+            "loss": 88
+          },
+          "team-cost": {
+            "sources": 240,
+            "available": 192,
+            "accepted": 160,
+            "correct": 156,
+            "wrong": 4,
+            "on_missing": 4,
+            "skipped": 36,
+            "precision": 0.975,
+            "coverage": 0.6666666666666666,
+            "loss": 76
+          }
+        },
+        "team_vs": {
+          "cascade": {
+            "gained": 3,
+            "lost": 8,
+            "introduced": 0,
+            "avoided": 14
+          },
+          "consensus": {
+            "gained": 62,
+            "lost": 0,
+            "introduced": 4,
+            "avoided": 0
+          },
+          "defer": {
+            "gained": 156,
+            "lost": 0,
+            "introduced": 4,
+            "avoided": 0
+          },
+          "e5-small-best": {
+            "gained": 31,
+            "lost": 4,
+            "introduced": 4,
+            "avoided": 0
+          },
+          "e5-small-cost": {
+            "gained": 16,
+            "lost": 11,
+            "introduced": 4,
+            "avoided": 1
+          },
+          "lexical": {
+            "gained": 131,
+            "lost": 0,
+            "introduced": 4,
+            "avoided": 3
+          },
+          "margin": {
+            "gained": 11,
+            "lost": 2,
+            "introduced": 3,
+            "avoided": 1
+          },
+          "paraphrase-minilm-best": {
+            "gained": 68,
+            "lost": 0,
+            "introduced": 4,
+            "avoided": 0
+          },
+          "paraphrase-minilm-cost": {
+            "gained": 38,
+            "lost": 4,
+            "introduced": 2,
+            "avoided": 4
+          },
+          "raw-e5": {
+            "gained": 8,
+            "lost": 16,
+            "introduced": 2,
+            "avoided": 2
+          },
+          "raw-mini": {
+            "gained": 23,
+            "lost": 7,
+            "introduced": 0,
+            "avoided": 9
+          },
+          "team-best": {
+            "gained": 52,
+            "lost": 0,
+            "introduced": 4,
+            "avoided": 0
+          }
+        },
+        "team_only_correct": 0
+      },
+      "complete": {
+        "methods": {
+          "cascade": {
+            "sources": 240,
+            "available": 240,
+            "accepted": 209,
+            "correct": 205,
+            "wrong": 4,
+            "on_missing": 0,
+            "skipped": 31,
+            "precision": 0.9808612440191388,
+            "coverage": 0.8708333333333333,
+            "loss": 71
+          },
+          "consensus": {
+            "sources": 240,
+            "available": 240,
+            "accepted": 114,
+            "correct": 114,
+            "wrong": 0,
+            "on_missing": 0,
+            "skipped": 126,
+            "precision": 1.0,
+            "coverage": 0.475,
+            "loss": 126
+          },
+          "defer": {
+            "sources": 240,
+            "available": 240,
+            "accepted": 0,
+            "correct": 0,
+            "wrong": 0,
+            "on_missing": 0,
+            "skipped": 240,
+            "precision": null,
+            "coverage": 0.0,
+            "loss": 240
+          },
+          "e5-small-best": {
+            "sources": 240,
+            "available": 240,
+            "accepted": 160,
+            "correct": 160,
+            "wrong": 0,
+            "on_missing": 0,
+            "skipped": 80,
+            "precision": 1.0,
+            "coverage": 0.6666666666666666,
+            "loss": 80
+          },
+          "e5-small-cost": {
+            "sources": 240,
+            "available": 240,
+            "accepted": 183,
+            "correct": 183,
+            "wrong": 0,
+            "on_missing": 0,
+            "skipped": 57,
+            "precision": 1.0,
+            "coverage": 0.7625,
+            "loss": 57
+          },
+          "lexical": {
+            "sources": 240,
+            "available": 240,
+            "accepted": 33,
+            "correct": 31,
+            "wrong": 2,
+            "on_missing": 0,
+            "skipped": 207,
+            "precision": 0.9393939393939394,
+            "coverage": 0.1375,
+            "loss": 227
+          },
+          "margin": {
+            "sources": 240,
+            "available": 240,
+            "accepted": 192,
+            "correct": 191,
+            "wrong": 1,
+            "on_missing": 0,
+            "skipped": 48,
+            "precision": 0.9947916666666666,
+            "coverage": 0.8,
+            "loss": 58
+          },
+          "paraphrase-minilm-best": {
+            "sources": 240,
+            "available": 240,
+            "accepted": 118,
+            "correct": 118,
+            "wrong": 0,
+            "on_missing": 0,
+            "skipped": 122,
+            "precision": 1.0,
+            "coverage": 0.49166666666666664,
+            "loss": 122
+          },
+          "paraphrase-minilm-cost": {
+            "sources": 240,
+            "available": 240,
+            "accepted": 160,
+            "correct": 156,
+            "wrong": 4,
+            "on_missing": 0,
+            "skipped": 80,
+            "precision": 0.975,
+            "coverage": 0.6666666666666666,
+            "loss": 120
+          },
+          "raw-e5": {
+            "sources": 240,
+            "available": 240,
+            "accepted": 202,
+            "correct": 200,
+            "wrong": 2,
+            "on_missing": 0,
+            "skipped": 38,
+            "precision": 0.9900990099009901,
+            "coverage": 0.8416666666666667,
+            "loss": 58
+          },
+          "raw-mini": {
+            "sources": 240,
+            "available": 240,
+            "accepted": 183,
+            "correct": 177,
+            "wrong": 6,
+            "on_missing": 0,
+            "skipped": 57,
+            "precision": 0.9672131147540983,
+            "coverage": 0.7625,
+            "loss": 117
+          },
+          "team-best": {
+            "sources": 240,
+            "available": 240,
+            "accepted": 128,
+            "correct": 128,
+            "wrong": 0,
+            "on_missing": 0,
+            "skipped": 112,
+            "precision": 1.0,
+            "coverage": 0.5333333333333333,
+            "loss": 112
+          },
+          "team-cost": {
+            "sources": 240,
+            "available": 240,
+            "accepted": 197,
+            "correct": 196,
+            "wrong": 1,
+            "on_missing": 0,
+            "skipped": 43,
+            "precision": 0.9949238578680203,
+            "coverage": 0.8208333333333333,
+            "loss": 53
+          }
+        },
+        "team_vs": {
+          "cascade": {
+            "gained": 3,
+            "lost": 12,
+            "introduced": 0,
+            "avoided": 3
+          },
+          "consensus": {
+            "gained": 82,
+            "lost": 0,
+            "introduced": 1,
+            "avoided": 0
+          },
+          "defer": {
+            "gained": 196,
+            "lost": 0,
+            "introduced": 1,
+            "avoided": 0
+          },
+          "e5-small-best": {
+            "gained": 41,
+            "lost": 5,
+            "introduced": 1,
+            "avoided": 0
+          },
+          "e5-small-cost": {
+            "gained": 24,
+            "lost": 11,
+            "introduced": 1,
+            "avoided": 0
+          },
+          "lexical": {
+            "gained": 165,
+            "lost": 0,
+            "introduced": 1,
+            "avoided": 2
+          },
+          "margin": {
+            "gained": 10,
+            "lost": 5,
+            "introduced": 0,
+            "avoided": 0
+          },
+          "paraphrase-minilm-best": {
+            "gained": 79,
+            "lost": 1,
+            "introduced": 1,
+            "avoided": 0
+          },
+          "paraphrase-minilm-cost": {
+            "gained": 46,
+            "lost": 6,
+            "introduced": 0,
+            "avoided": 3
+          },
+          "raw-e5": {
+            "gained": 12,
+            "lost": 16,
+            "introduced": 0,
+            "avoided": 1
+          },
+          "raw-mini": {
+            "gained": 28,
+            "lost": 9,
+            "introduced": 0,
+            "avoided": 5
+          },
+          "team-best": {
+            "gained": 68,
+            "lost": 0,
+            "introduced": 1,
+            "avoided": 0
+          }
+        },
+        "team_only_correct": 0
+      },
+      "sparse": {
+        "methods": {
+          "cascade": {
+            "sources": 240,
+            "available": 48,
+            "accepted": 128,
+            "correct": 41,
+            "wrong": 87,
+            "on_missing": 85,
+            "skipped": 5,
+            "precision": 0.3203125,
+            "coverage": 0.5333333333333333,
+            "loss": 875
+          },
+          "consensus": {
+            "sources": 240,
+            "available": 48,
+            "accepted": 28,
+            "correct": 25,
+            "wrong": 3,
+            "on_missing": 3,
+            "skipped": 23,
+            "precision": 0.8928571428571429,
+            "coverage": 0.11666666666666667,
+            "loss": 53
+          },
+          "defer": {
+            "sources": 240,
+            "available": 48,
+            "accepted": 0,
+            "correct": 0,
+            "wrong": 0,
+            "on_missing": 0,
+            "skipped": 48,
+            "precision": null,
+            "coverage": 0.0,
+            "loss": 48
+          },
+          "e5-small-best": {
+            "sources": 240,
+            "available": 48,
+            "accepted": 0,
+            "correct": 0,
+            "wrong": 0,
+            "on_missing": 0,
+            "skipped": 48,
+            "precision": null,
+            "coverage": 0.0,
+            "loss": 48
+          },
+          "e5-small-cost": {
+            "sources": 240,
+            "available": 48,
+            "accepted": 0,
+            "correct": 0,
+            "wrong": 0,
+            "on_missing": 0,
+            "skipped": 48,
+            "precision": null,
+            "coverage": 0.0,
+            "loss": 48
+          },
+          "lexical": {
+            "sources": 240,
+            "available": 48,
+            "accepted": 15,
+            "correct": 8,
+            "wrong": 7,
+            "on_missing": 5,
+            "skipped": 38,
+            "precision": 0.5333333333333333,
+            "coverage": 0.0625,
+            "loss": 108
+          },
+          "margin": {
+            "sources": 240,
+            "available": 48,
+            "accepted": 30,
+            "correct": 24,
+            "wrong": 6,
+            "on_missing": 6,
+            "skipped": 24,
+            "precision": 0.8,
+            "coverage": 0.125,
+            "loss": 84
+          },
+          "paraphrase-minilm-best": {
+            "sources": 240,
+            "available": 48,
+            "accepted": 24,
+            "correct": 18,
+            "wrong": 6,
+            "on_missing": 6,
+            "skipped": 30,
+            "precision": 0.75,
+            "coverage": 0.1,
+            "loss": 90
+          },
+          "paraphrase-minilm-cost": {
+            "sources": 240,
+            "available": 48,
+            "accepted": 0,
+            "correct": 0,
+            "wrong": 0,
+            "on_missing": 0,
+            "skipped": 48,
+            "precision": null,
+            "coverage": 0.0,
+            "loss": 48
+          },
+          "raw-e5": {
+            "sources": 240,
+            "available": 48,
+            "accepted": 81,
+            "correct": 40,
+            "wrong": 41,
+            "on_missing": 39,
+            "skipped": 6,
+            "precision": 0.49382716049382713,
+            "coverage": 0.3375,
+            "loss": 416
+          },
+          "raw-mini": {
+            "sources": 240,
+            "available": 48,
+            "accepted": 100,
+            "correct": 36,
+            "wrong": 64,
+            "on_missing": 61,
+            "skipped": 9,
+            "precision": 0.36,
+            "coverage": 0.4166666666666667,
+            "loss": 649
+          },
+          "team-best": {
+            "sources": 240,
+            "available": 48,
+            "accepted": 0,
+            "correct": 0,
+            "wrong": 0,
+            "on_missing": 0,
+            "skipped": 48,
+            "precision": null,
+            "coverage": 0.0,
+            "loss": 48
+          },
+          "team-cost": {
+            "sources": 240,
+            "available": 48,
+            "accepted": 0,
+            "correct": 0,
+            "wrong": 0,
+            "on_missing": 0,
+            "skipped": 48,
+            "precision": null,
+            "coverage": 0.0,
+            "loss": 48
+          }
+        },
+        "team_vs": {
+          "cascade": {
+            "gained": 0,
+            "lost": 41,
+            "introduced": 0,
+            "avoided": 87
+          },
+          "consensus": {
+            "gained": 0,
+            "lost": 25,
+            "introduced": 0,
+            "avoided": 3
+          },
+          "defer": {
+            "gained": 0,
+            "lost": 0,
+            "introduced": 0,
+            "avoided": 0
+          },
+          "e5-small-best": {
+            "gained": 0,
+            "lost": 0,
+            "introduced": 0,
+            "avoided": 0
+          },
+          "e5-small-cost": {
+            "gained": 0,
+            "lost": 0,
+            "introduced": 0,
+            "avoided": 0
+          },
+          "lexical": {
+            "gained": 0,
+            "lost": 8,
+            "introduced": 0,
+            "avoided": 7
+          },
+          "margin": {
+            "gained": 0,
+            "lost": 24,
+            "introduced": 0,
+            "avoided": 6
+          },
+          "paraphrase-minilm-best": {
+            "gained": 0,
+            "lost": 18,
+            "introduced": 0,
+            "avoided": 6
+          },
+          "paraphrase-minilm-cost": {
+            "gained": 0,
+            "lost": 0,
+            "introduced": 0,
+            "avoided": 0
+          },
+          "raw-e5": {
+            "gained": 0,
+            "lost": 40,
+            "introduced": 0,
+            "avoided": 41
+          },
+          "raw-mini": {
+            "gained": 0,
+            "lost": 36,
+            "introduced": 0,
+            "avoided": 64
+          },
+          "team-best": {
+            "gained": 0,
+            "lost": 0,
+            "introduced": 0,
+            "avoided": 0
+          }
+        },
+        "team_only_correct": 0
+      },
+      "disjoint": {
+        "methods": {
+          "cascade": {
+            "sources": 240,
+            "available": 0,
+            "accepted": 119,
+            "correct": 0,
+            "wrong": 119,
+            "on_missing": 119,
+            "skipped": 0,
+            "precision": 0.0,
+            "coverage": 0.49583333333333335,
+            "loss": 1190
+          },
+          "consensus": {
+            "sources": 240,
+            "available": 0,
+            "accepted": 5,
+            "correct": 0,
+            "wrong": 5,
+            "on_missing": 5,
+            "skipped": 0,
+            "precision": 0.0,
+            "coverage": 0.020833333333333332,
+            "loss": 50
+          },
+          "defer": {
+            "sources": 240,
+            "available": 0,
+            "accepted": 0,
+            "correct": 0,
+            "wrong": 0,
+            "on_missing": 0,
+            "skipped": 0,
+            "precision": null,
+            "coverage": 0.0,
+            "loss": 0
+          },
+          "e5-small-best": {
+            "sources": 240,
+            "available": 0,
+            "accepted": 0,
+            "correct": 0,
+            "wrong": 0,
+            "on_missing": 0,
+            "skipped": 0,
+            "precision": null,
+            "coverage": 0.0,
+            "loss": 0
+          },
+          "e5-small-cost": {
+            "sources": 240,
+            "available": 0,
+            "accepted": 0,
+            "correct": 0,
+            "wrong": 0,
+            "on_missing": 0,
+            "skipped": 0,
+            "precision": null,
+            "coverage": 0.0,
+            "loss": 0
+          },
+          "lexical": {
+            "sources": 240,
+            "available": 0,
+            "accepted": 11,
+            "correct": 0,
+            "wrong": 11,
+            "on_missing": 11,
+            "skipped": 0,
+            "precision": 0.0,
+            "coverage": 0.04583333333333333,
+            "loss": 110
+          },
+          "margin": {
+            "sources": 240,
+            "available": 0,
+            "accepted": 0,
+            "correct": 0,
+            "wrong": 0,
+            "on_missing": 0,
+            "skipped": 0,
+            "precision": null,
+            "coverage": 0.0,
+            "loss": 0
+          },
+          "paraphrase-minilm-best": {
+            "sources": 240,
+            "available": 0,
+            "accepted": 0,
+            "correct": 0,
+            "wrong": 0,
+            "on_missing": 0,
+            "skipped": 0,
+            "precision": null,
+            "coverage": 0.0,
+            "loss": 0
+          },
+          "paraphrase-minilm-cost": {
+            "sources": 240,
+            "available": 0,
+            "accepted": 0,
+            "correct": 0,
+            "wrong": 0,
+            "on_missing": 0,
+            "skipped": 0,
+            "precision": null,
+            "coverage": 0.0,
+            "loss": 0
+          },
+          "raw-e5": {
+            "sources": 240,
+            "available": 0,
+            "accepted": 57,
+            "correct": 0,
+            "wrong": 57,
+            "on_missing": 57,
+            "skipped": 0,
+            "precision": 0.0,
+            "coverage": 0.2375,
+            "loss": 570
+          },
+          "raw-mini": {
+            "sources": 240,
+            "available": 0,
+            "accepted": 84,
+            "correct": 0,
+            "wrong": 84,
+            "on_missing": 84,
+            "skipped": 0,
+            "precision": 0.0,
+            "coverage": 0.35,
+            "loss": 840
+          },
+          "team-best": {
+            "sources": 240,
+            "available": 0,
+            "accepted": 0,
+            "correct": 0,
+            "wrong": 0,
+            "on_missing": 0,
+            "skipped": 0,
+            "precision": null,
+            "coverage": 0.0,
+            "loss": 0
+          },
+          "team-cost": {
+            "sources": 240,
+            "available": 0,
+            "accepted": 0,
+            "correct": 0,
+            "wrong": 0,
+            "on_missing": 0,
+            "skipped": 0,
+            "precision": null,
+            "coverage": 0.0,
+            "loss": 0
+          }
+        },
+        "team_vs": {
+          "cascade": {
+            "gained": 0,
+            "lost": 0,
+            "introduced": 0,
+            "avoided": 119
+          },
+          "consensus": {
+            "gained": 0,
+            "lost": 0,
+            "introduced": 0,
+            "avoided": 5
+          },
+          "defer": {
+            "gained": 0,
+            "lost": 0,
+            "introduced": 0,
+            "avoided": 0
+          },
+          "e5-small-best": {
+            "gained": 0,
+            "lost": 0,
+            "introduced": 0,
+            "avoided": 0
+          },
+          "e5-small-cost": {
+            "gained": 0,
+            "lost": 0,
+            "introduced": 0,
+            "avoided": 0
+          },
+          "lexical": {
+            "gained": 0,
+            "lost": 0,
+            "introduced": 0,
+            "avoided": 11
+          },
+          "margin": {
+            "gained": 0,
+            "lost": 0,
+            "introduced": 0,
+            "avoided": 0
+          },
+          "paraphrase-minilm-best": {
+            "gained": 0,
+            "lost": 0,
+            "introduced": 0,
+            "avoided": 0
+          },
+          "paraphrase-minilm-cost": {
+            "gained": 0,
+            "lost": 0,
+            "introduced": 0,
+            "avoided": 0
+          },
+          "raw-e5": {
+            "gained": 0,
+            "lost": 0,
+            "introduced": 0,
+            "avoided": 57
+          },
+          "raw-mini": {
+            "gained": 0,
+            "lost": 0,
+            "introduced": 0,
+            "avoided": 84
+          },
+          "team-best": {
+            "gained": 0,
+            "lost": 0,
+            "introduced": 0,
+            "avoided": 0
+          }
+        },
+        "team_only_correct": 0
+      }
+    }
+  },
+  "scope": "Paired consumer replay. Four views of each source, no pooling across views for qualification. Team-only successes compare against six single variants. Links are unique per block. No independent verifier for individual decisions. No native promotion."
+}

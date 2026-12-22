@@ -1,0 +1,209 @@
+{
+  "receipt": {
+    "lock": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+    "inventory": "cf3542229685cfb9fd40e195248e247ed23c040c9cc2507a2f283a7f7f6305c9",
+    "adapter": "354c4ab29ab7bb9efadf36e56622d913b62791a0234df99b2bb8b61b96957547",
+    "transport": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+    "engine": "fb50d95a387a0aecae0b99edf9d520bae8640fbc6cd1d6b68b45975886a324c5",
+    "pins": {
+      "gliner-multi": "443d26d654e0324125a96bebd8e796c14ff2efe6",
+      "gliner-backbone": "a0484667b22365f84929a935b5e50a51f71f159d"
+    },
+    "policy": {
+      "max_seconds": 180,
+      "max_steps": 8,
+      "max_mib": 5200,
+      "max_threads": 2
+    },
+    "prompts": [
+      "Extrai entidades",
+      "Extract entities"
+    ],
+    "jobs": 2,
+    "case_seconds": 1200,
+    "parity": "first AI request, ask PT/EN and CLI analyze",
+    "batches": "up to eight consecutive groups of 16",
+    "joint": "training dictionary first, then all model spans not intersecting dictionary spans",
+    "threshold": 0.5,
+    "metric": "exact label and character interval, micro F1 and domain macro F1"
+  },
+  "sealed": "b82bad668a2d3f4903b7c1a4846cde5934fa42800d08d41eb62a47b7be3d020b",
+  "wall_seconds": 1373.2936995850177,
+  "metrics": {
+    "dictionary": {
+      "domains": {
+        "ai": {
+          "tp": 403,
+          "fp": 131,
+          "fn": 1406,
+          "precision": 0.7546816479400749,
+          "recall": 0.22277501381978995,
+          "f1": 0.3440034144259496
+        },
+        "literature": {
+          "tp": 314,
+          "fp": 170,
+          "fn": 1952,
+          "precision": 0.6487603305785123,
+          "recall": 0.13857016769638128,
+          "f1": 0.22836363636363635
+        },
+        "music": {
+          "tp": 456,
+          "fp": 217,
+          "fn": 2880,
+          "precision": 0.6775631500742942,
+          "recall": 0.1366906474820144,
+          "f1": 0.22748815165876776
+        },
+        "politics": {
+          "tp": 724,
+          "fp": 664,
+          "fn": 3485,
+          "precision": 0.521613832853026,
+          "recall": 0.17201235447849847,
+          "f1": 0.2587100232267286
+        },
+        "science": {
+          "tp": 484,
+          "fp": 217,
+          "fn": 2605,
+          "precision": 0.6904422253922967,
+          "recall": 0.15668501133052767,
+          "f1": 0.2554089709762533
+        }
+      },
+      "micro": {
+        "tp": 2381,
+        "fp": 1399,
+        "fn": 12328,
+        "precision": 0.6298941798941798,
+        "recall": 0.1618736827792508,
+        "f1": 0.2575585483260317
+      },
+      "macro_f1": 0.26279483933026715,
+      "without_hits": 862
+    },
+    "model": {
+      "domains": {
+        "ai": {
+          "tp": 814,
+          "fp": 618,
+          "fn": 995,
+          "precision": 0.5684357541899442,
+          "recall": 0.4499723604201216,
+          "f1": 0.5023141005862388
+        },
+        "literature": {
+          "tp": 1295,
+          "fp": 620,
+          "fn": 971,
+          "precision": 0.6762402088772846,
+          "recall": 0.5714916151809356,
+          "f1": 0.6194690265486725
+        },
+        "music": {
+          "tp": 2314,
+          "fp": 893,
+          "fn": 1022,
+          "precision": 0.7215466167758029,
+          "recall": 0.6936450839328537,
+          "f1": 0.7073208008558766
+        },
+        "politics": {
+          "tp": 2838,
+          "fp": 1297,
+          "fn": 1371,
+          "precision": 0.6863361547762998,
+          "recall": 0.6742694226657163,
+          "f1": 0.6802492809204218
+        },
+        "science": {
+          "tp": 1780,
+          "fp": 1262,
+          "fn": 1309,
+          "precision": 0.5851413543721236,
+          "recall": 0.5762382648106184,
+          "f1": 0.5806556842276953
+        }
+      },
+      "micro": {
+        "tp": 9041,
+        "fp": 4690,
+        "fn": 5668,
+        "precision": 0.6584371131017406,
+        "recall": 0.6146576925691754,
+        "f1": 0.6357946554149085
+      },
+      "macro_f1": 0.618001778627781,
+      "without_hits": 35
+    },
+    "joint": {
+      "domains": {
+        "ai": {
+          "tp": 965,
+          "fp": 607,
+          "fn": 844,
+          "precision": 0.6138676844783715,
+          "recall": 0.5334438916528469,
+          "f1": 0.5708370304643596
+        },
+        "literature": {
+          "tp": 1391,
+          "fp": 703,
+          "fn": 875,
+          "precision": 0.6642788920725884,
+          "recall": 0.6138570167696381,
+          "f1": 0.6380733944954129
+        },
+        "music": {
+          "tp": 2288,
+          "fp": 976,
+          "fn": 1048,
+          "precision": 0.7009803921568627,
+          "recall": 0.6858513189448441,
+          "f1": 0.6933333333333334
+        },
+        "politics": {
+          "tp": 2726,
+          "fp": 1561,
+          "fn": 1483,
+          "precision": 0.635875903895498,
+          "recall": 0.6476597766690425,
+          "f1": 0.641713747645951
+        },
+        "science": {
+          "tp": 1848,
+          "fp": 1207,
+          "fn": 1241,
+          "precision": 0.6049099836333879,
+          "recall": 0.5982518614438329,
+          "f1": 0.6015625
+        }
+      },
+      "micro": {
+        "tp": 9218,
+        "fp": 5054,
+        "fn": 5491,
+        "precision": 0.6458800448430493,
+        "recall": 0.6266911414780066,
+        "f1": 0.6361409199130464
+      },
+      "macro_f1": 0.6291040011878113,
+      "without_hits": 12
+    }
+  },
+  "sentences": 2506,
+  "calls": 28,
+  "traces": 28,
+  "batches": 192,
+  "seconds": {
+    "p50": 76.26469768100651,
+    "p95": 98.53956521698274,
+    "total": 2040.6476676382008,
+    "case_max": 285.0189754809835,
+    "dictionary": 0.798416405916214
+  },
+  "peak_kib": 2977912,
+  "parity": 1
+}

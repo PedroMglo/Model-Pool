@@ -1,0 +1,107 @@
+{
+  "receipt": {
+    "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+    "dataset": "13c14614d897019042cb778be1b62451dfd03f4d57ca9b058a3393ed8eccf199",
+    "engine": "f05ca4ad8b63f7f659c2bc087a227a4103f4cafc58f8494798c9d12a6e017c31",
+    "helpers": {
+      "report_audit.py": "5fc3eda22a4777b4290272b703383df4a8a3c4e6b6de542d7aa194d287210d45",
+      "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+      "disconnected_trial.py": "18ed05971ff11b4a8f7e2cee97759c37c1d5014a044ba06bf9c381dc67f3299b",
+      "isolation_probe.py": "baef16422f7bd164c8f02a5336391f901839c1f31cd77c6bbf5c66bc3d551c55",
+      "olm_review.py": "98690e3d0dcd8bcf43acbe21e33c7c2f72818ac4308ee40ba89f040860118780"
+    },
+    "hardware": "9eb1cfbbda615065bf03003a804b4a22738e5358ad142ed6187afd41d85c4972",
+    "partitions": {
+      "tetouan": "164ccc7e7c5eab0ed39b6cbd94637877635923060b93769ffdcc59d8dfb468a4",
+      "steel": "eb4e838940fa82a28594a34fbcf1e7ec92835dd08b54931991290d3e35fe9ab2"
+    },
+    "prompts": {
+      "solve_linear": [
+        "Resolve o sistema linear",
+        "Solve the linear system"
+      ],
+      "estimate_rate": [
+        "Estimar a distribui\u00e7\u00e3o posterior",
+        "Estimate the posterior distribution"
+      ]
+    },
+    "policy": {
+      "max_steps": 2,
+      "max_seconds": 30,
+      "max_threads": 1,
+      "max_mib": 1024
+    },
+    "case_seconds": 240,
+    "isolation": {
+      "interfaces": [
+        "lo"
+      ],
+      "ipv4_routes": 0,
+      "external_ipv6_routes": 0
+    },
+    "scope": "Replay of known Q01 aggregate data. All series, supplied rules, two worker strategies and available prices. Exclude constant controls and leave-one-out replays. No claims of independent transfer or iid alert outcomes.",
+    "method": "For each row reconstruct TP, FP, FN, TN from population, events, alert volume and cost. Critical risk with exact verification. Reconcile with held-back cells. Reject negative or fractional counts at consumer. Given 1 to 1024 alerts, evaluate a descriptive uniform-prior posterior for precision under standard risk only. Check both quantiles by binomial summation within 1e-9. Never split batches or invent observations. Track empty and oversize inputs. No automatic decision about future quality.",
+    "audit": "Preview and analyze every eligible request. Require refusal with one step for exact critical checks and with critical risk for posterior estimation. Audit PT, EN and CLI plus an inconsistent table on first case of each series. Network isolated. Dedicated empty store. No model or generation."
+  },
+  "max_case": 10.043178883963265,
+  "origins": {
+    "tetouan": {
+      "solve_linear": {
+        "cases": 102,
+        "p50": 0.4807555564912036,
+        "p95": 0.5429785429732874,
+        "max_seconds": 0.6246681579505093,
+        "seconds": 49.78553537890548,
+        "peak": 63856,
+        "parity": 9,
+        "refusals": 102,
+        "traced": 102,
+        "evidence": "3d954f2b530ea4f7dc87da9be3a114befb96be65e08cc87c9c89b95eec775db6"
+      },
+      "estimate_rate": {
+        "cases": 99,
+        "p50": 1.0541636970010586,
+        "p95": 1.1540733049623668,
+        "max_seconds": 1.2697480180067942,
+        "seconds": 104.87707121984567,
+        "peak": 100376,
+        "parity": 9,
+        "refusals": 99,
+        "traced": 99,
+        "evidence": "6d0516f9560311cca343f438ac57a0c3ef47fe49fe77a5e80959103b88b1befc"
+      },
+      "oversize": 2,
+      "empty": 1,
+      "max_cdf_error": 3.008704396734174e-14
+    },
+    "steel": {
+      "solve_linear": {
+        "cases": 34,
+        "p50": 0.4698790810070932,
+        "p95": 0.5429374410305172,
+        "max_seconds": 0.6468090069829486,
+        "seconds": 16.500510937999934,
+        "peak": 63856,
+        "parity": 3,
+        "refusals": 34,
+        "traced": 34,
+        "evidence": "b656b361cc5473c759e271467584ae653b6a4066ca8c19a57d777e5fa4abdf31"
+      },
+      "estimate_rate": {
+        "cases": 31,
+        "p50": 1.0570399650023319,
+        "p95": 1.1492189230048098,
+        "max_seconds": 1.1619897040072829,
+        "seconds": 32.6401512119337,
+        "peak": 100268,
+        "parity": 3,
+        "refusals": 31,
+        "traced": 31,
+        "evidence": "066a3cc8640d298a422dbb4c9b9b193f53d2fb4ad8f5fbfe48023ae2ce3355a2"
+      },
+      "oversize": 0,
+      "empty": 3,
+      "max_cdf_error": 2.6645352591003757e-15
+    }
+  }
+}

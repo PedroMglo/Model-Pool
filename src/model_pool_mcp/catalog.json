@@ -50,6 +50,26 @@
       "notes": "384-dimensional mean-pooled L2-normalized embeddings; query/passage prefixes."
     },
     {
+      "id": "paraphrase-minilm",
+      "source": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "pinned_revision": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
+      "pinned_files": {
+        "config.json": [645, "6300193cb75e01cf80c96decef7187dfb33094d97cc1490b7ead6ff134476e4e"],
+        "tokenizer.json": [9081518, "2c3387be76557bd40970cec13153b3bbf80407865484b209e655e5e4729076b8"],
+        "onnx/model.onnx": [470301610, "10f7a088420252b26caf819236ca2c9d2987afd0fc06fec7553b542a5655a05a"]
+      },
+      "engine": "onnx-cpu",
+      "capabilities": ["embed"],
+      "languages": ["pt", "en", "multilingual"],
+      "license": "Apache-2.0",
+      "files": ["config.json", "tokenizer.json", "onnx/model.onnx"],
+      "estimated_peak_mib": 1900,
+      "installable": true,
+      "opt_in_env": "MODEL_POOL_MINILM_RESEARCH",
+      "status": "experimental",
+      "notes": "Research only. Symmetric masked mean and L2, 384 dimensions. No role prefixes. Up to 128 tokens including special tokens. Use an isolated index."
+    },
+    {
       "id": "mmarco-minilm",
       "source": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
       "engine": "onnx-cpu",
@@ -235,6 +255,58 @@
       "installable": true,
       "status": "experimental",
       "notes": "Multilingual Whisper base native CTranslate2 binary; int8 compute."
+    },
+    {
+      "id": "whisper-small",
+      "source": "Systran/faster-whisper-small",
+      "pinned_files": {
+        "config.json": [2370, "b55496ac7940a7ae47d2c01eab40edfd8701feec1229d9cce3b40014383fb828"],
+        "model.bin": [483546902, "3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671"],
+        "tokenizer.json": [2203239, "fb7b63191e9bb045082c79fd742a3106a12c99513ab30df4a0d47fa6cb6fd0ab"],
+        "vocabulary.txt": [459861, "34ce3fe1c5041027b3f8d42912270993f986dbc4bb34cf27f951e34a1e453913"]
+      },
+      "pinned_revision": "536b0662742c02347bc0e980a01041f333bce120",
+      "engine": "ctranslate2-cpu",
+      "capabilities": ["transcribe"],
+      "languages": ["pt"],
+      "opt_in_env": "MODEL_POOL_PT_UPGRADE",
+      "license": "MIT",
+      "files": ["config.json", "model.bin", "tokenizer.json", "vocabulary.txt"],
+      "estimated_peak_mib": 2200,
+      "installable": true,
+      "status": "experimental",
+      "notes": "Multilingual Whisper small. Evaluated for explicit Portuguese audio only."
+    },
+    {
+      "id": "whisper-ep-x",
+      "source": "inesc-id/WhisperLv3-EP-X",
+      "pinned_files": {
+        "config.json": [2394, "a9306624f5ec14270a014b647e5c316b6e03a662c369758d1b90697a7b0655b9"],
+        "model.bin": [3087284237, "dc05afc4e754c977ea81515751930b3fe5d392af5872f4b397f6e93fbfccaadb"],
+        "preprocessor_config.json": [357, "654cf18d3e163b948ceaf9766da56ce0b52de265d58673cf61c9376f126bd499"],
+        "tokenizer.json": [3930645, "5c1bf30c9e716e1477bedef846b01be0013daecb89e9e3ef7ab89b23c178df1b"],
+        "tokenizer_config.json": [282843, "844b642c73a91359722f47b35705f7174686df33d252695d8572cf9ac03a6389"],
+        "vocabulary.json": [1068114, "c69260f2ab26d659b7c398f9a2b2b48ed0df16c3b47d7326782fd9cba71690c1"]
+      },
+      "pinned_revision": "aa29669e1a4d73ca12c78d23aa86e5c0979716a2",
+      "engine": "ctranslate2-cpu",
+      "capabilities": ["transcribe"],
+      "languages": ["pt"],
+      "locale": "pt-PT",
+      "opt_in_env": "MODEL_POOL_PT_RESEARCH",
+      "license": "CC-BY-NC-4.0",
+      "files": [
+        "config.json",
+        "model.bin",
+        "preprocessor_config.json",
+        "tokenizer.json",
+        "tokenizer_config.json",
+        "vocabulary.json"
+      ],
+      "estimated_peak_mib": 5200,
+      "installable": true,
+      "status": "experimental",
+      "notes": "INESC-ID, non-commercial European Portuguese research only. Normalized text without punctuation. Requires explicit opt-in and pt-PT audio."
     },
     {
       "id": "clip-int8",

@@ -1,0 +1,68 @@
+{
+  "arms": [
+    "native",
+    "fusion",
+    "separate"
+  ],
+  "case_seconds": 1200,
+  "dataset": "ad3d1e935e504e64cf2eeb5be71d2b8ca3df13e252a163e5256220c69f91ee67",
+  "delivery": "a882c5a778a55d650062c0e988a377eb0ac18dbbf9d3a3351c8925fe0daf1c1a",
+  "design": "Query by original help title. Build a fresh in-memory index with and without the source page before selection. Top eight positive matches of expanded index in hashed page order. No forced inclusion, no metadata sent. Rotate three arms, both languages and both catalogues within each page. One isolated server per shard, E5 only. All structured calls previewed. Check diagnostic ask and CLI per arm on first item per shard, language and track.",
+  "eligible": 107,
+  "engine": "b3cf8d68b3660477b5fa9ea6ddbc11e31fbb593d158e38d4c5a8a26ddf4c0ed3",
+  "hardware": "248cd6cb9410d3e66cdc642e837c7c6aee5009e0dfe7f05a6da70b30e93b1391",
+  "helpers": {
+    "../examples/help_search.py": "36e5e76d8adf306eb79caf6ee3ce68d9e3cea6ec0a01cf077ce0cf9e43ff3632",
+    "../examples/passage_index.py": "a3d53e6e30b20ae95bdc3d2d51bb90ed55eac288bf1bf8ff02031e9c98658b3d",
+    "bitext.py": "5086f4555add6872f75efa2f24ff61c3d6386e2e8e3fdc6e629716dfea6134e0",
+    "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+    "cqa_trial.py": "7128f13f6c99a290befe74b18c71f4dda4a51a8ad7c6fa6e01956ff090fe826e",
+    "delivery.py": "06ab2c9727b7c3846c3221c542baf79835f334df91221da8a9a28727eb98235b",
+    "desk_help.py": "3470d4cb0069b8fdd4323f59f45ca177b3916afbe05435d356cff179a0e647b8",
+    "disconnected_trial.py": "18ed05971ff11b4a8f7e2cee97759c37c1d5014a044ba06bf9c381dc67f3299b",
+    "entity_validation.py": "5f9d534b102ff66fa8899bcf85ec971ee860a12bd334714c55bd7384a2f5c1da",
+    "help_pages.py": "8f578dab819532f0df22fb41dec0f787041af1c8b075f47ae227968ac35a7e81",
+    "horizon_trial.py": "ee6ecf12a09179ec96192abd9e2ccca4a44a953bb4bbc184da49025f294ea1e4",
+    "isolation_probe.py": "baef16422f7bd164c8f02a5336391f901839c1f31cd77c6bbf5c66bc3d551c55",
+    "observation/sitecustomize.py": "26a6d6947dd04ee680b497ec7c1fb10d3ef3a7e7a5737e3db4ec78085bd0c235",
+    "route_matrix.py": "851044544bdaa7c9981b5eecfc6c58a8ec8327b72311ec01db91ca79349c4433"
+  },
+  "jobs": 4,
+  "languages": [
+    "pt",
+    "en"
+  ],
+  "model": {
+    "e5-small": "614241f622f53c4eeff9890bdc4f31cfecc418b3"
+  },
+  "network": {
+    "external_ipv6_routes": 0,
+    "interfaces": [
+      "lo"
+    ],
+    "ipv4_routes": 0
+  },
+  "package": "GNOME User Documentation Project, gnome-user-docs 50.7-1.fc44, CC BY-SA 3.0. Local Mallard pages in C and pt.",
+  "pages": 121,
+  "pairs": 48,
+  "partition": "a50cad28c3567fcd16bf7ee5539c8136e34e721e8bb8d7f9b38260c176ad7d78",
+  "policy": {
+    "max_mib": 3500,
+    "max_seconds": 60,
+    "max_steps": 2,
+    "max_threads": 1
+  },
+  "population": "First 48 paired topic filenames by salted SHA256. Use direct paragraph text, trimmed to 480 characters, at least 80. Distinct translated titles and bodies. At least three words in each title, title not a literal substring of own paragraph, at least nine positive expanded index hits in each language. Selection does not inspect rank of target.",
+  "primary": "Per language compare separate votes (support limit one) with native BM25, E5 reciprocal rank fusion, E5 rank alone, agreement with fusion, and withholding. Candidate task is exact source recovery. Mandatory abstention on removal. Primary paired loss charges 10 per wrong and one per supported omission. Report full and missing separately. Bootstrap paired by page, 2000 draws. Require >=98% precision, >=50% full coverage, zero missing proposals and lower loss than every alternative before considering transfer. No promotion.",
+  "prompts": [
+    "Ordena as passagens por relev\u00e2ncia",
+    "Sort the excerpts by relevance"
+  ],
+  "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "scope": "One new source in two correlated language views. Titles are editorial search proxies. Other pages can be relevant. No user actions, external lookup, release or change of model.",
+  "timing": "Measure catalogue build and lookup once per query and charge to each call along with preview, inference, transport and resolution. No server cold start. Replay-only controls have no timings. Error, missing trace, overrun or empty success fails the test.",
+  "tracks": [
+    "present",
+    "removed"
+  ]
+}

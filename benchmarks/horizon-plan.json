@@ -1,0 +1,66 @@
+{
+  "consumer": "horizon-pt",
+  "credit": "Eurostat, tour_occ_nim and sts_inpr_m. Retrieved 2026-12-19. Subset and analysis by Model Pool. https://ec.europa.eu/eurostat/help/copyright-notice",
+  "decision": "Each candidate receives the latest 72 values. Prequential gets 144 to replay 24 prior quarters. Pick best by 12-quarter MAE, restrict rolling and phase to at least eight strict wins over better of last and seasonal. Ties in order last, seasonal, rolling, phase. Replay all ablations. Quantile rank 11 of 12 previous realized policy errors per lead.",
+  "engine": "21f0a90ab1294261addb50998c6a9be834c329aa5edc379f13553797e8d66b37",
+  "helpers": {
+    "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+    "disconnected_trial.py": "18ed05971ff11b4a8f7e2cee97759c37c1d5014a044ba06bf9c381dc67f3299b",
+    "horizon_score.py": "9c726b139522d7022d9ab2c60298ce8b047239c7389e89caecf9c5b98d8e8fd9",
+    "horizon_trial.py": "ee6ecf12a09179ec96192abd9e2ccca4a44a953bb4bbc184da49025f294ea1e4",
+    "isolation_probe.py": "baef16422f7bd164c8f02a5336391f901839c1f31cd77c6bbf5c66bc3d551c55",
+    "mobility.py": "ac71d7ff199f8d3af8a21e0f41f68bd8773e7aebdd14cee12fcdcd8d17f48752",
+    "olm_review.py": "98690e3d0dcd8bcf43acbe21e33c7c2f72818ac4308ee40ba89f040860118780",
+    "paired.py": "ee9014bfa4bc4918b30dd8bed73a5e658c404b1938ca7122a8039216bfe34516"
+  },
+  "lock": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "machine": "3feb91f27b39e662f5237114074f96b78a6dc97572fdea34a559e6d62920a464",
+  "metrics": "MAE per source, paired improvement and descriptive bootstrap by calendar year. Empirical band hits, width, width plus twenty times distance outside, per lead and simultaneous coverage. No pooling units or promotions. Time and peak memory of analyze, including warm-up separately.",
+  "population": "Supplement only. Portugal Jan 2000 to Dec 2025, published vintage, unadjusted monthly observations. Two series with potential common shocks. No interpolation. 2000-05 initial history, 2006-11 warm-up, score 56 disjoint quarters per series in 2012-25.",
+  "requests": {
+    "capacity": "max first 72, only to check downstream arithmetic",
+    "checks": "Rotate modes per quarter, preview, analyze and both ask every time. CLI and critical refusal at first and last scored origin. No network. 300s per quarter including setup and scoring.",
+    "horizon": 3,
+    "modes": [
+      "rolling",
+      "phase",
+      "prequential"
+    ],
+    "period": 12,
+    "policy": {
+      "max_mib": 1024,
+      "max_seconds": 60,
+      "max_steps": 2,
+      "max_threads": 1
+    },
+    "prompts": [
+      "Previs\u00e3o e folga de capacidade",
+      "Forecast and headroom"
+    ]
+  },
+  "sources": {
+    "industry": {
+      "dimensions": {
+        "freq": "M",
+        "geo": "PT",
+        "indic_bt": "PRD",
+        "nace_r2": "C",
+        "s_adj": "NSA",
+        "unit": "I21"
+      },
+      "sha256": "9a05614fd551523563c21ae61792dd83bf5e7cb3bf92e075db7f83c5c547e60b",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_inpr_m?lang=en&geo=PT&unit=I21&s_adj=NSA&indic_bt=PRD&nace_r2=C"
+    },
+    "tour": {
+      "dimensions": {
+        "c_resid": "TOTAL",
+        "freq": "M",
+        "geo": "PT",
+        "nace_r2": "I551-I553",
+        "unit": "NR"
+      },
+      "sha256": "75652d74ae4bf902962cb64d36cef145a57d5909a30dea0c0a6a1a2487df8a1a",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/tour_occ_nim?lang=en&geo=PT&c_resid=TOTAL&unit=NR&nace_r2=I551-I553"
+    }
+  }
+}

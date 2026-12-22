@@ -1,0 +1,120 @@
+{
+  "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "sources": {
+    "capital": {
+      "url": "https://archive.ics.uci.edu/static/public/275/bike+sharing+dataset.zip",
+      "credit": "H. Fanaee-T (2013). Bike Sharing. UCI. CC BY 4.0.",
+      "doi": "https://doi.org/10.24432/C5W894",
+      "zip": "b70182d0d0508e9abbb79306ce5c0cec34869000f8220175ac83d11dbe845401",
+      "member": "day.csv",
+      "sha256": "a6bcf826782d3c0fbfdcbeead17cd0884185a0dafe8ff10cd48a874ee7ba18be",
+      "days": 731,
+      "first": "2011-01-01",
+      "rows": 731
+    },
+    "seoul": {
+      "url": "https://archive.ics.uci.edu/static/public/560/seoul+bike+sharing+demand.zip",
+      "credit": "S. Easwaramoorthy (2020). Seoul Bike Sharing Demand. UCI. CC BY 4.0.",
+      "doi": "https://doi.org/10.24432/C5F62R",
+      "zip": "139e9908f0a3544bb222386855c9ce107e96467306bb8e4ce936aab59e7baac4",
+      "member": "SeoulBikeData.csv",
+      "sha256": "373339b71a8935d69e9af0abf26a70744632119862eeb3919efb389a7b749c60",
+      "days": 365,
+      "first": "2017-12-01",
+      "rows": 8760
+    }
+  },
+  "population": {
+    "capital": {
+      "origins": 93,
+      "days": 647,
+      "partition": "529ae3d3d09d7796590b079da27088ae23c3bc3d49726c4ae0115e9728705f5c"
+    },
+    "seoul": {
+      "origins": 41,
+      "days": 281,
+      "partition": "73a7e5f23647f508919121f154f279a2ed1fc812a75b54c613e732398b1a052d"
+    }
+  },
+  "sizes": [
+    1024,
+    1024,
+    1024,
+    1024,
+    1024,
+    1024,
+    1024,
+    1024,
+    568
+  ],
+  "helpers": {
+    "mobility.py": "ac71d7ff199f8d3af8a21e0f41f68bd8773e7aebdd14cee12fcdcd8d17f48752",
+    "mobility_score.py": "cc174df0838bd84f7afccf10e86a0436ee4b09e54117372ec9a0c6f3435ac570",
+    "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+    "disconnected_trial.py": "18ed05971ff11b4a8f7e2cee97759c37c1d5014a044ba06bf9c381dc67f3299b",
+    "isolation_probe.py": "baef16422f7bd164c8f02a5336391f901839c1f31cd77c6bbf5c66bc3d551c55",
+    "olm_review.py": "98690e3d0dcd8bcf43acbe21e33c7c2f72818ac4308ee40ba89f040860118780",
+    "tsb_batches.py": "fe9bcd7dd885b865aa2dae825c74b325e435404086322cd06f1511bf450e521c",
+    "tsb_review.py": "67fc055267827766a0dd8063ffeb131c747cbc8dd81ed57a2f06cb90270deb0d",
+    "tsb_score.py": "09f3b67b59b054cb4dd75fd7f36f91a3e49dd344cec2ad492f7a8bec92d92676",
+    "tsb_transfer.py": "ac61f63b637d6e2aeec7552f86dc1e425c726da281f8879e051f57ca4f052457",
+    "tsb_inventory.py": "9a8b9355008a68dc56a597d2d08381ae051810f36ad8a0a9ba7f5ff4f21ba8b2"
+  },
+  "hardware": "b078f061d1ed280272af558b93dc7cc4d228cc19f3b5f96227f49dd222c991ad",
+  "isolation": {
+    "interfaces": [
+      "lo"
+    ],
+    "ipv4_routes": 0,
+    "external_ipv6_routes": 0
+  },
+  "engine": "57de5c82f233b6316e7a1939eba7f5c9a4d5c7a0c0bf66d82b85abcf72b84be2",
+  "case_seconds": 300,
+  "modes": [
+    "rolling",
+    "local",
+    "phase",
+    "phase_peak",
+    "capacity_cost"
+  ],
+  "history": 84,
+  "period": 7,
+  "prompts": [
+    "Previs\u00e3o e folga de capacidade",
+    "Forecast and headroom"
+  ],
+  "policy": {
+    "max_seconds": 60,
+    "max_threads": 1,
+    "max_mib": 2048,
+    "max_steps": 2
+  },
+  "cost": {
+    "false_alarm": 1,
+    "miss": 5
+  },
+  "anomalies": [
+    "retrospective",
+    "temporal"
+  ],
+  "metric": {
+    "window": 100,
+    "version": "opt",
+    "thresholds": 250,
+    "mad_threshold": 3.0
+  },
+  "metric_sha256": "1fcddedf5ada1d5221f39ee568c7fddb9e7181bd7e1c19636c2cbecf40c97707",
+  "detection_prompts": [
+    "Deteta anomalias",
+    "Detect anomalies"
+  ],
+  "detection_policy": {
+    "max_seconds": 60,
+    "max_threads": 1,
+    "max_mib": 2048,
+    "max_steps": 16
+  },
+  "forecast": "Independent supplementary evaluation. All daily counts from day.csv or sums of 24 consecutive hourly counts. Include non-operating days. Last 84 days to predict next seven, advance seven, include short final horizon. Capacity = nearest rank 95th percentile of first 84 days, strictly greater peak counts as one alert per horizon. Weekly loss = false alarm + five times misses. Report MAE per day, peak MAE, empirical band coverage, alarm precision and coverage separately. Last value and previous week plus individual rules and leave-one-out per team, scored outside MCP. No parameter tuning or ranking across cities.",
+  "detection": "Seoul only. Retrospective for all hourly counts without calendar or labels. Consecutive 1024-row blocks in one batch. Positive label is Functioning Day = No. Compare against zero demand, robust MAD > 3, intersection of positive flags via minimum of IF/0.1 and temporal/6. Hour F1, event overlap and VUS-PR descriptive. Supplemental service state proxy, no TSB credit.",
+  "audit": "Isolated process and empty store per city or closure task. Up to 300 seconds per forecast origin including setup and scoring or for the whole retrospective task. Rotate forecast arms. Check discovery, preview, structured MCP and both ask prompts every time. CLI equivalence and critical refusal on first and last origins and closure batch. Costs for the structured calls only. Do not compare concurrent elapsed times as stable latency. Score after all three seals."
+}

@@ -1,0 +1,50 @@
+{
+  "adapters": {
+    "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+    "context_migration.py": "1eb64558a732ccbcd448c2e835911bfb0ddd84bd9fbf2e90b524cd063e57e007",
+    "disconnected_trial.py": "18ed05971ff11b4a8f7e2cee97759c37c1d5014a044ba06bf9c381dc67f3299b",
+    "inference-sources.json": "4e4fa64eca8cc8c9b8eaf791ff391a26d1953137f9cfd408ef548a7ba18fe79b",
+    "inference_score.py": "68278cd25dc5c2a15eb37d3871c30d2f0d382e787fb7d919ee038a45fefece1c",
+    "inference_transfer.py": "63e140152be4693aed0903039bd9b0b359342ff83d98e8566dc26fb7b78e8ab6"
+  },
+  "case_seconds": 240,
+  "cases": 9832,
+  "comparison": "Score every case. Constant neutral and normalized word containment per language. NLI winner, winner at score >= .98, paired agreement, agreement with both scores >= .98, and arithmetic mean. Pair only matching IDs with matching reference. Both languages cost at most two steps per case. Confidence is uncalibrated. Report coverage, precision, confusion, exclusive and shared errors.",
+  "engine": "689b7a4c0521c6055bf988b40ff64ec81604176d573ebd9e1fcf7b3130e4ac21",
+  "excluded": 0,
+  "input": "Explicit verify_claim. Each hypothesis is a claim, paired with its own premise. No retrieval or extra context. Batches of 64 in file order. No retries on content errors. Failed batches remain missing.",
+  "installed": "417c75f2bcbaf4205d2ac4042dc84d644a05a741da8c60805ab80c76831d5f01",
+  "labels": [
+    "entailment",
+    "neutral",
+    "contradiction"
+  ],
+  "languages": [
+    "pt",
+    "en"
+  ],
+  "manifest": "4d4e39247fc9a7f7a6035d0fd978d7ad46563dd8b49fabab20fe0ae3939a48be",
+  "network": {
+    "external_ipv6_routes": 0,
+    "interfaces": [
+      "lo"
+    ],
+    "ipv4_routes": 0
+  },
+  "policy": {
+    "include_intermediate": true,
+    "max_mib": 3072,
+    "max_seconds": 90,
+    "max_steps": 64,
+    "max_threads": 1
+  },
+  "population": "All 9832 GLUE validation_mismatched identifiers per language. Machine-translated Portuguese and English are dependent. MultiNLI family used to train the provider. No tuning or promotion.",
+  "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "provider": "nli-minilm",
+  "python": "3.12.13",
+  "reader": "pyarrow 26.0.1",
+  "revision": "0a71e92a985b6e1ad1828cf67ce9c459639c1dca",
+  "total_seconds": 2400,
+  "transport": "2025-11-25",
+  "workers": 4
+}

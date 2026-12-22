@@ -1,0 +1,87 @@
+{
+  "receipt": {
+    "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+    "dataset": "0903b3fc9387c78134dc00ca8b10f12c75c272369cb38b467ee2f5e6c0651975",
+    "partition": "62f1aca9304e2ec248eae67f0adb3cabcd53cafffa4c580ef22005cd53388aed",
+    "helpers": {
+      "wheel_inventory.py": "8595fb0f888b196663d1b4e627a05354fbd7be9a54e8d30b737b4022580b4d59",
+      "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+      "disconnected_trial.py": "18ed05971ff11b4a8f7e2cee97759c37c1d5014a044ba06bf9c381dc67f3299b",
+      "isolation_probe.py": "baef16422f7bd164c8f02a5336391f901839c1f31cd77c6bbf5c66bc3d551c55"
+    },
+    "engine": "8e0483c52375cca8781738d9197d6e43057c5a4d90cb8d9f01e22f1ae8b173a6",
+    "admission": {
+      "MODEL_POOL_CONSUMER": "inventory",
+      "MODEL_POOL_MIN_RISK": "critical",
+      "MODEL_POOL_EXCLUDE": "embed"
+    },
+    "other": {
+      "MODEL_POOL_CONSUMER": "separate",
+      "MODEL_POOL_MIN_RISK": "critical",
+      "MODEL_POOL_EXCLUDE": "classify"
+    },
+    "hardware": "9eb1cfbbda615065bf03003a804b4a22738e5358ad142ed6187afd41d85c4972",
+    "policy": {
+      "max_seconds": 20,
+      "max_mib": 1024,
+      "max_threads": 1,
+      "max_steps": 2
+    },
+    "case_seconds": 240,
+    "prompts": {
+      "pt": "Calcula as estat\u00edsticas",
+      "en": "Calculate statistics"
+    },
+    "spec": {
+      "group_by": [
+        "kind"
+      ],
+      "sum_column": "bytes",
+      "unique_by": "id"
+    },
+    "cases": 130,
+    "entries": 30711,
+    "scope": "Entire offline CPython 3.12 project dependency lock. First evaluation of grouped byte accounting on archive metadata. One connected population, no tuning. Payload and .dist-info counts and sums of advertised uncompressed sizes. Omit directories. No claim about installed or recoverable space.",
+    "audit": "Every case via two isolated stdio clients. Preview, analyze, automatic PT/EN, CLI. Require exact independent totals per group and a chained integer recount. Check cross-consumer grant, revoked grant, explicit exclusion, one step and wrong expected count. Fail closed on any invalid status, marker in response or stderr, forbidden step, model, missing evidence, network route, weight file or exceeded budget. Linux server VmHWM. No general privacy claim."
+  },
+  "seal": "85b53c5768fb180cabdb68a03a4d7c2826ff9ef9f8cdec945a7215cf5dcdce84",
+  "completed": 130,
+  "verified_per_arm": 130,
+  "timing": {
+    "analyze": {
+      "first": 0.01147170999320224,
+      "p50": 0.00637348199961707,
+      "p95": 0.015935636998619884,
+      "total": 1.076884686772246,
+      "max": 0.1293265499989502
+    },
+    "pt": {
+      "first": 0.0068107020342722535,
+      "p50": 0.006081632542191073,
+      "p95": 0.015257879043929279,
+      "total": 1.0338656047242694,
+      "max": 0.12804751901421696
+    },
+    "en": {
+      "first": 0.00658719998318702,
+      "p50": 0.005821165977977216,
+      "p95": 0.014959666994400322,
+      "total": 1.0274214506498538,
+      "max": 0.1277328860014677
+    }
+  },
+  "peak": 70552,
+  "max_case": 0.9398448250140063,
+  "controls_per_type": 130,
+  "cli_equal": 130,
+  "stderr_bytes": 190188,
+  "zero_observed": [
+    "marker_disclosures",
+    "generative_calls",
+    "models",
+    "forbidden_steps",
+    "weight_downloads",
+    "empty_successes",
+    "budget_violations"
+  ]
+}

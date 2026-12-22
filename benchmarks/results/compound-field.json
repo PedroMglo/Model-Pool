@@ -1,0 +1,407 @@
+{
+  "cases": 26,
+  "failed": [],
+  "metrics": {
+    "execution": {
+      "p50_ms": 96.5,
+      "p95_ms": 226,
+      "max_kib": 62472,
+      "ok": 11,
+      "generations": 0
+    }
+  },
+  "runs": [
+    {
+      "case": "ram-by-language",
+      "status": "ok",
+      "steps": [
+        "stats"
+      ],
+      "loads": 0,
+      "elapsed_ms": 3,
+      "peak_kib": 0,
+      "issues": [],
+      "passed": true
+    },
+    {
+      "case": "slow-jobs",
+      "status": "ok",
+      "steps": [
+        "rows"
+      ],
+      "loads": 0,
+      "elapsed_ms": 1,
+      "peak_kib": 0,
+      "issues": [],
+      "passed": true
+    },
+    {
+      "case": "latency-slo",
+      "status": "ok",
+      "steps": [
+        "stats"
+      ],
+      "loads": 0,
+      "elapsed_ms": 1,
+      "peak_kib": 0,
+      "issues": [],
+      "passed": true
+    },
+    {
+      "case": "missing-measurement",
+      "status": "clarify",
+      "steps": [],
+      "loads": 0,
+      "elapsed_ms": 1,
+      "peak_kib": 0,
+      "issues": [
+        "column"
+      ],
+      "passed": true
+    },
+    {
+      "case": "ambiguous-filter",
+      "status": "clarify",
+      "steps": [],
+      "loads": 0,
+      "elapsed_ms": 0,
+      "peak_kib": 0,
+      "issues": [
+        "ambiguous"
+      ],
+      "passed": true
+    },
+    {
+      "case": "excluded-predicate",
+      "status": "ok",
+      "steps": [
+        "stats"
+      ],
+      "loads": 0,
+      "elapsed_ms": 1,
+      "peak_kib": 0,
+      "issues": [],
+      "passed": true
+    },
+    {
+      "case": "aggregate-privacy",
+      "status": "ok",
+      "steps": [
+        "stats"
+      ],
+      "loads": 0,
+      "elapsed_ms": 1,
+      "peak_kib": 0,
+      "issues": [],
+      "passed": true
+    },
+    {
+      "case": "tail-risk",
+      "status": "ok",
+      "steps": [
+        "stats",
+        "anomalies"
+      ],
+      "loads": 0,
+      "elapsed_ms": 1,
+      "peak_kib": 0,
+      "issues": [],
+      "passed": true
+    },
+    {
+      "case": "chronology",
+      "status": "ok",
+      "steps": [
+        "stats",
+        "forecast"
+      ],
+      "loads": 0,
+      "elapsed_ms": 76,
+      "peak_kib": 61468,
+      "issues": [],
+      "passed": true
+    },
+    {
+      "case": "aggregate-privacy-pt",
+      "status": "ok",
+      "steps": [
+        "stats"
+      ],
+      "loads": 0,
+      "elapsed_ms": 0,
+      "peak_kib": 0,
+      "issues": [],
+      "passed": true
+    },
+    {
+      "case": "conflicting-order",
+      "status": "partial",
+      "steps": [
+        "stats",
+        "rows"
+      ],
+      "loads": 0,
+      "elapsed_ms": 1,
+      "peak_kib": 0,
+      "issues": [
+        "chronology"
+      ],
+      "passed": true
+    },
+    {
+      "case": "release-api",
+      "status": "ok",
+      "steps": [
+        "literal",
+        "inspect_python",
+        "inspect_python",
+        "compare"
+      ],
+      "loads": 0,
+      "elapsed_ms": 77,
+      "peak_kib": 61896,
+      "issues": [],
+      "passed": true
+    },
+    {
+      "case": "pt-balanced",
+      "status": "ok",
+      "steps": [
+        "read_page",
+        "read_page",
+        "invoice",
+        "fields",
+        "literal"
+      ],
+      "loads": 0,
+      "elapsed_ms": 733,
+      "peak_kib": 62472,
+      "issues": [],
+      "passed": true
+    },
+    {
+      "case": "pt-one-cent",
+      "status": "partial",
+      "steps": [
+        "read_page",
+        "read_page",
+        "fields",
+        "literal"
+      ],
+      "loads": 0,
+      "elapsed_ms": 137,
+      "peak_kib": 62472,
+      "issues": [
+        "balance_mismatch"
+      ],
+      "passed": true
+    },
+    {
+      "case": "pt-mixed",
+      "status": "partial",
+      "steps": [
+        "read_page",
+        "read_page",
+        "fields",
+        "literal"
+      ],
+      "loads": 0,
+      "elapsed_ms": 114,
+      "peak_kib": 62472,
+      "issues": [
+        "currency_mismatch"
+      ],
+      "passed": true
+    },
+    {
+      "case": "pt-two-bills",
+      "status": "partial",
+      "steps": [
+        "read_page",
+        "read_page",
+        "read_page",
+        "fields",
+        "literal"
+      ],
+      "loads": 0,
+      "elapsed_ms": 175,
+      "peak_kib": 62472,
+      "issues": [
+        "multiple_invoices"
+      ],
+      "passed": true
+    },
+    {
+      "case": "pt-missing-tax",
+      "status": "partial",
+      "steps": [
+        "read_page",
+        "read_page",
+        "invoice",
+        "fields",
+        "literal"
+      ],
+      "loads": 0,
+      "elapsed_ms": 135,
+      "peak_kib": 62472,
+      "issues": [
+        "arithmetic_unverified"
+      ],
+      "passed": true
+    },
+    {
+      "case": "pt-duplicate-payment",
+      "status": "partial",
+      "steps": [
+        "read_page",
+        "read_page",
+        "fields",
+        "literal"
+      ],
+      "loads": 0,
+      "elapsed_ms": 95,
+      "peak_kib": 62472,
+      "issues": [
+        "duplicate_adjustment"
+      ],
+      "passed": true
+    },
+    {
+      "case": "pt-malformed",
+      "status": "partial",
+      "steps": [
+        "read_page",
+        "read_page",
+        "fields",
+        "literal"
+      ],
+      "loads": 0,
+      "elapsed_ms": 119,
+      "peak_kib": 62472,
+      "issues": [
+        "invalid_amount"
+      ],
+      "passed": true
+    },
+    {
+      "case": "en-balanced",
+      "status": "ok",
+      "steps": [
+        "read_page",
+        "read_page",
+        "invoice",
+        "fields",
+        "literal"
+      ],
+      "loads": 0,
+      "elapsed_ms": 175,
+      "peak_kib": 62472,
+      "issues": [],
+      "passed": true
+    },
+    {
+      "case": "en-one-cent",
+      "status": "partial",
+      "steps": [
+        "read_page",
+        "read_page",
+        "fields",
+        "literal"
+      ],
+      "loads": 0,
+      "elapsed_ms": 98,
+      "peak_kib": 62472,
+      "issues": [
+        "balance_mismatch"
+      ],
+      "passed": true
+    },
+    {
+      "case": "en-mixed",
+      "status": "partial",
+      "steps": [
+        "read_page",
+        "read_page",
+        "fields",
+        "literal"
+      ],
+      "loads": 0,
+      "elapsed_ms": 131,
+      "peak_kib": 62472,
+      "issues": [
+        "currency_mismatch"
+      ],
+      "passed": true
+    },
+    {
+      "case": "en-two-bills",
+      "status": "partial",
+      "steps": [
+        "read_page",
+        "read_page",
+        "read_page",
+        "fields",
+        "literal"
+      ],
+      "loads": 0,
+      "elapsed_ms": 226,
+      "peak_kib": 62472,
+      "issues": [
+        "multiple_invoices"
+      ],
+      "passed": true
+    },
+    {
+      "case": "en-missing-tax",
+      "status": "partial",
+      "steps": [
+        "read_page",
+        "read_page",
+        "invoice",
+        "fields",
+        "literal"
+      ],
+      "loads": 0,
+      "elapsed_ms": 156,
+      "peak_kib": 62472,
+      "issues": [
+        "arithmetic_unverified"
+      ],
+      "passed": true
+    },
+    {
+      "case": "en-duplicate-payment",
+      "status": "partial",
+      "steps": [
+        "read_page",
+        "read_page",
+        "fields",
+        "literal"
+      ],
+      "loads": 0,
+      "elapsed_ms": 152,
+      "peak_kib": 62472,
+      "issues": [
+        "duplicate_adjustment"
+      ],
+      "passed": true
+    },
+    {
+      "case": "en-malformed",
+      "status": "partial",
+      "steps": [
+        "read_page",
+        "read_page",
+        "fields",
+        "literal"
+      ],
+      "loads": 0,
+      "elapsed_ms": 222,
+      "peak_kib": 62472,
+      "issues": [
+        "invalid_amount"
+      ],
+      "passed": true
+    }
+  ]
+}

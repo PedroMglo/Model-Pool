@@ -1,0 +1,3056 @@
+{
+  "lock": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "receipt": {
+    "plan": "87158322f28e29d9a0be2ef332630cf20d20f33a8aa0aa9a3821ca404407112d",
+    "blocks": [
+      "dac9c02241a316df970b12103e2827ce5357147813abf775eb6f690b42dbe6b0",
+      "f7adb322937b5030b7dd8f2e723fbfa97d0e246664aa0127cbd1b6a76015d500",
+      "d709b4e483803a2b006cd8d2bd1c572e36973a8bc2e96c749ff91dc8449ee2d6",
+      "5d3b7a45df025ea2e83354b0bf9a2948a919b0a4e05b9082e353dd11c4065ae1",
+      "63feb08a19001bf2c08be6abf97341f51ef405a2eaf599b5c6f8591a456fa122",
+      "b6d4f22e7778144a50d235af8d19d176f89a03ad7dad6c5a6fe3f2ce7fd04e1d"
+    ]
+  },
+  "blocks": {
+    "global_mmlu": {
+      "clean": [
+        {
+          "methods": {
+            "lexical": {
+              "sources": 52,
+              "available": 52,
+              "accepted": 45,
+              "correct": 45,
+              "wrong": 0,
+              "on_missing": 0,
+              "missed": 7,
+              "loss": 7
+            },
+            "exact": {
+              "sources": 52,
+              "available": 52,
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "on_missing": 0,
+              "missed": 52,
+              "loss": 52
+            },
+            "defer": {
+              "sources": 52,
+              "available": 52,
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "on_missing": 0,
+              "missed": 52,
+              "loss": 52
+            },
+            "e5-small": {
+              "sources": 52,
+              "available": 52,
+              "accepted": 52,
+              "correct": 52,
+              "wrong": 0,
+              "on_missing": 0,
+              "missed": 0,
+              "loss": 0
+            },
+            "e5-small.guard": {
+              "sources": 52,
+              "available": 52,
+              "accepted": 51,
+              "correct": 51,
+              "wrong": 0,
+              "on_missing": 0,
+              "missed": 1,
+              "loss": 1
+            },
+            "paraphrase-minilm": {
+              "sources": 52,
+              "available": 52,
+              "accepted": 52,
+              "correct": 52,
+              "wrong": 0,
+              "on_missing": 0,
+              "missed": 0,
+              "loss": 0
+            },
+            "paraphrase-minilm.guard": {
+              "sources": 52,
+              "available": 52,
+              "accepted": 51,
+              "correct": 51,
+              "wrong": 0,
+              "on_missing": 0,
+              "missed": 1,
+              "loss": 1
+            },
+            "consensus": {
+              "sources": 52,
+              "available": 52,
+              "accepted": 51,
+              "correct": 51,
+              "wrong": 0,
+              "on_missing": 0,
+              "missed": 1,
+              "loss": 1
+            },
+            "consensus.guard": {
+              "sources": 52,
+              "available": 52,
+              "accepted": 50,
+              "correct": 50,
+              "wrong": 0,
+              "on_missing": 0,
+              "missed": 2,
+              "loss": 2
+            }
+          },
+          "costs": {
+            "e5-small": {
+              "steps": 9,
+              "loads": 2,
+              "peak": 1188296,
+              "seconds": 7.354304491000221,
+              "denials": 2,
+              "parity": 0
+            },
+            "e5-small.guard": {
+              "steps": 9,
+              "loads": 2,
+              "peak": 1188720,
+              "seconds": 6.83113593699818,
+              "denials": 2,
+              "parity": 3
+            },
+            "paraphrase-minilm": {
+              "steps": 9,
+              "loads": 2,
+              "peak": 1187844,
+              "seconds": 8.496028801000648,
+              "denials": 2,
+              "parity": 0
+            },
+            "paraphrase-minilm.guard": {
+              "steps": 9,
+              "loads": 2,
+              "peak": 1188504,
+              "seconds": 8.435603494999668,
+              "denials": 2,
+              "parity": 0
+            },
+            "consensus": {
+              "steps": 17,
+              "loads": 4,
+              "peak": 1188688,
+              "seconds": 16.799300458002108,
+              "denials": 2,
+              "parity": 0
+            },
+            "consensus.guard": {
+              "steps": 17,
+              "loads": 4,
+              "peak": 1188832,
+              "seconds": 16.835686005000753,
+              "denials": 2,
+              "parity": 0
+            }
+          },
+          "effects": {
+            "e5-small": {
+              "screened": 42,
+              "no_measure": 10,
+              "unknown": 0,
+              "recovered": 0,
+              "lost": 1,
+              "shared_correct": 51,
+              "prevented": 0,
+              "introduced": 0,
+              "shared_errors": 0,
+              "saved": -1
+            },
+            "paraphrase-minilm": {
+              "screened": 42,
+              "no_measure": 10,
+              "unknown": 0,
+              "recovered": 0,
+              "lost": 1,
+              "shared_correct": 51,
+              "prevented": 0,
+              "introduced": 0,
+              "shared_errors": 0,
+              "saved": -1
+            },
+            "consensus": {
+              "screened": 41,
+              "no_measure": 10,
+              "unknown": 0,
+              "recovered": 0,
+              "lost": 1,
+              "shared_correct": 50,
+              "prevented": 0,
+              "introduced": 0,
+              "shared_errors": 0,
+              "saved": -1
+            }
+          }
+        },
+        {
+          "methods": {
+            "lexical": {
+              "sources": 52,
+              "available": 52,
+              "accepted": 46,
+              "correct": 46,
+              "wrong": 0,
+              "on_missing": 0,
+              "missed": 6,
+              "loss": 6
+            },
+            "exact": {
+              "sources": 52,
+              "available": 52,
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "on_missing": 0,
+              "missed": 52,
+              "loss": 52
+            },
+            "defer": {
+              "sources": 52,
+              "available": 52,
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "on_missing": 0,
+              "missed": 52,
+              "loss": 52
+            },
+            "paraphrase-minilm.guard": {
+              "sources": 52,
+              "available": 52,
+              "accepted": 50,
+              "correct": 50,
+              "wrong": 0,
+              "on_missing": 0,
+              "missed": 2,
+              "loss": 2
+            },
+            "consensus": {
+              "sources": 52,
+              "available": 52,
+              "accepted": 48,
+              "correct": 48,
+              "wrong": 0,
+              "on_missing": 0,
+              "missed": 4,
+              "loss": 4
+            },
+            "consensus.guard": {
+              "sources": 52,
+              "available": 52,
+              "accepted": 47,
+              "correct": 47,
+              "wrong": 0,
+              "on_missing": 0,
+              "missed": 5,
+              "loss": 5
+            },
+            "e5-small": {
+              "sources": 52,
+              "available": 52,
+              "accepted": 51,
+              "correct": 51,
+              "wrong": 0,
+              "on_missing": 0,
+              "missed": 1,
+              "loss": 1
+            },
+            "e5-small.guard": {
+              "sources": 52,
+              "available": 52,
+              "accepted": 50,
+              "correct": 50,
+              "wrong": 0,
+              "on_missing": 0,
+              "missed": 2,
+              "loss": 2
+            },
+            "paraphrase-minilm": {
+              "sources": 52,
+              "available": 52,
+              "accepted": 51,
+              "correct": 51,
+              "wrong": 0,
+              "on_missing": 0,
+              "missed": 1,
+              "loss": 1
+            }
+          },
+          "costs": {
+            "paraphrase-minilm.guard": {
+              "steps": 9,
+              "loads": 2,
+              "peak": 1188316,
+              "seconds": 8.306336608999118,
+              "denials": 2,
+              "parity": 0
+            },
+            "consensus": {
+              "steps": 17,
+              "loads": 4,
+              "peak": 1188536,
+              "seconds": 17.364616472001217,
+              "denials": 2,
+              "parity": 0
+            },
+            "consensus.guard": {
+              "steps": 17,
+              "loads": 4,
+              "peak": 1188576,
+              "seconds": 17.597913550998783,
+              "denials": 2,
+              "parity": 0
+            },
+            "e5-small": {
+              "steps": 9,
+              "loads": 2,
+              "peak": 1188856,
+              "seconds": 7.598820469000202,
+              "denials": 2,
+              "parity": 0
+            },
+            "e5-small.guard": {
+              "steps": 9,
+              "loads": 2,
+              "peak": 1188620,
+              "seconds": 7.792946336001478,
+              "denials": 2,
+              "parity": 0
+            },
+            "paraphrase-minilm": {
+              "steps": 9,
+              "loads": 2,
+              "peak": 1188536,
+              "seconds": 7.367648439998447,
+              "denials": 2,
+              "parity": 0
+            }
+          },
+          "effects": {
+            "e5-small": {
+              "screened": 39,
+              "no_measure": 12,
+              "unknown": 0,
+              "recovered": 0,
+              "lost": 1,
+              "shared_correct": 50,
+              "prevented": 0,
+              "introduced": 0,
+              "shared_errors": 0,
+              "saved": -1
+            },
+            "paraphrase-minilm": {
+              "screened": 38,
+              "no_measure": 13,
+              "unknown": 0,
+              "recovered": 0,
+              "lost": 1,
+              "shared_correct": 50,
+              "prevented": 0,
+              "introduced": 0,
+              "shared_errors": 0,
+              "saved": -1
+            },
+            "consensus": {
+              "screened": 37,
+              "no_measure": 11,
+              "unknown": 0,
+              "recovered": 0,
+              "lost": 1,
+              "shared_correct": 47,
+              "prevented": 0,
+              "introduced": 0,
+              "shared_errors": 0,
+              "saved": -1
+            }
+          }
+        },
+        {
+          "methods": {
+            "lexical": {
+              "sources": 52,
+              "available": 52,
+              "accepted": 48,
+              "correct": 48,
+              "wrong": 0,
+              "on_missing": 0,
+              "missed": 4,
+              "loss": 4
+            },
+            "exact": {
+              "sources": 52,
+              "available": 52,
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "on_missing": 0,
+              "missed": 52,
+              "loss": 52
+            },
+            "defer": {
+              "sources": 52,
+              "available": 52,
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "on_missing": 0,
+              "missed": 52,
+              "loss": 52
+            },
+            "consensus": {
+              "sources": 52,
+              "available": 52,
+              "accepted": 52,
+              "correct": 52,
+              "wrong": 0,
+              "on_missing": 0,
+              "missed": 0,
+              "loss": 0
+            },
+            "consensus.guard": {
+              "sources": 52,
+              "available": 52,
+              "accepted": 50,
+              "correct": 50,
+              "wrong": 0,
+              "on_missing": 0,
+              "missed": 2,
+              "loss": 2
+            },
+            "e5-small": {
+              "sources": 52,
+              "available": 52,
+              "accepted": 52,
+              "correct": 52,
+              "wrong": 0,
+              "on_missing": 0,
+              "missed": 0,
+              "loss": 0
+            },
+            "e5-small.guard": {
+              "sources": 52,
+              "available": 52,
+              "accepted": 50,
+              "correct": 50,
+              "wrong": 0,
+              "on_missing": 0,
+              "missed": 2,
+              "loss": 2
+            },
+            "paraphrase-minilm": {
+              "sources": 52,
+              "available": 52,
+              "accepted": 52,
+              "correct": 52,
+              "wrong": 0,
+              "on_missing": 0,
+              "missed": 0,
+              "loss": 0
+            },
+            "paraphrase-minilm.guard": {
+              "sources": 52,
+              "available": 52,
+              "accepted": 50,
+              "correct": 50,
+              "wrong": 0,
+              "on_missing": 0,
+              "missed": 2,
+              "loss": 2
+            }
+          },
+          "costs": {
+            "consensus": {
+              "steps": 17,
+              "loads": 4,
+              "peak": 1188640,
+              "seconds": 14.851791399996728,
+              "denials": 2,
+              "parity": 0
+            },
+            "consensus.guard": {
+              "steps": 17,
+              "loads": 4,
+              "peak": 1188176,
+              "seconds": 13.759353345998534,
+              "denials": 2,
+              "parity": 0
+            },
+            "e5-small": {
+              "steps": 9,
+              "loads": 2,
+              "peak": 1188740,
+              "seconds": 9.113240110000334,
+              "denials": 2,
+              "parity": 0
+            },
+            "e5-small.guard": {
+              "steps": 9,
+              "loads": 2,
+              "peak": 1188760,
+              "seconds": 8.64920287700079,
+              "denials": 2,
+              "parity": 0
+            },
+            "paraphrase-minilm": {
+              "steps": 9,
+              "loads": 2,
+              "peak": 1188240,
+              "seconds": 7.562228643000708,
+              "denials": 2,
+              "parity": 0
+            },
+            "paraphrase-minilm.guard": {
+              "steps": 9,
+              "loads": 2,
+              "peak": 1188180,
+              "seconds": 7.44952535199991,
+              "denials": 2,
+              "parity": 0
+            }
+          },
+          "effects": {
+            "e5-small": {
+              "screened": 40,
+              "no_measure": 12,
+              "unknown": 0,
+              "recovered": 0,
+              "lost": 2,
+              "shared_correct": 50,
+              "prevented": 0,
+              "introduced": 0,
+              "shared_errors": 0,
+              "saved": -2
+            },
+            "paraphrase-minilm": {
+              "screened": 40,
+              "no_measure": 12,
+              "unknown": 0,
+              "recovered": 0,
+              "lost": 2,
+              "shared_correct": 50,
+              "prevented": 0,
+              "introduced": 0,
+              "shared_errors": 0,
+              "saved": -2
+            },
+            "consensus": {
+              "screened": 40,
+              "no_measure": 12,
+              "unknown": 0,
+              "recovered": 0,
+              "lost": 2,
+              "shared_correct": 50,
+              "prevented": 0,
+              "introduced": 0,
+              "shared_errors": 0,
+              "saved": -2
+            }
+          }
+        }
+      ],
+      "changed": [
+        {
+          "methods": {
+            "lexical": {
+              "sources": 52,
+              "available": 39,
+              "accepted": 42,
+              "correct": 34,
+              "wrong": 8,
+              "on_missing": 8,
+              "missed": 5,
+              "loss": 85
+            },
+            "exact": {
+              "sources": 52,
+              "available": 39,
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "on_missing": 0,
+              "missed": 39,
+              "loss": 39
+            },
+            "defer": {
+              "sources": 52,
+              "available": 39,
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "on_missing": 0,
+              "missed": 39,
+              "loss": 39
+            },
+            "e5-small.guard": {
+              "sources": 52,
+              "available": 39,
+              "accepted": 38,
+              "correct": 38,
+              "wrong": 0,
+              "on_missing": 0,
+              "missed": 1,
+              "loss": 1
+            },
+            "paraphrase-minilm": {
+              "sources": 52,
+              "available": 39,
+              "accepted": 52,
+              "correct": 39,
+              "wrong": 13,
+              "on_missing": 13,
+              "missed": 0,
+              "loss": 130
+            },
+            "paraphrase-minilm.guard": {
+              "sources": 52,
+              "available": 39,
+              "accepted": 38,
+              "correct": 38,
+              "wrong": 0,
+              "on_missing": 0,
+              "missed": 1,
+              "loss": 1
+            },
+            "consensus": {
+              "sources": 52,
+              "available": 39,
+              "accepted": 51,
+              "correct": 38,
+              "wrong": 13,
+              "on_missing": 13,
+              "missed": 1,
+              "loss": 131
+            },
+            "consensus.guard": {
+              "sources": 52,
+              "available": 39,
+              "accepted": 37,
+              "correct": 37,
+              "wrong": 0,
+              "on_missing": 0,
+              "missed": 2,
+              "loss": 2
+            },
+            "e5-small": {
+              "sources": 52,
+              "available": 39,
+              "accepted": 52,
+              "correct": 39,
+              "wrong": 13,
+              "on_missing": 13,
+              "missed": 0,
+              "loss": 130
+            }
+          },
+          "costs": {
+            "e5-small.guard": {
+              "steps": 9,
+              "loads": 2,
+              "peak": 1188772,
+              "seconds": 8.564549267000984,
+              "denials": 2,
+              "parity": 0
+            },
+            "paraphrase-minilm": {
+              "steps": 9,
+              "loads": 2,
+              "peak": 1188256,
+              "seconds": 8.9634543760003,
+              "denials": 2,
+              "parity": 0
+            },
+            "paraphrase-minilm.guard": {
+              "steps": 9,
+              "loads": 2,
+              "peak": 1188388,
+              "seconds": 9.90280925299885,
+              "denials": 2,
+              "parity": 0
+            },
+            "consensus": {
+              "steps": 17,
+              "loads": 4,
+              "peak": 1188452,
+              "seconds": 15.879250729001797,
+              "denials": 2,
+              "parity": 0
+            },
+            "consensus.guard": {
+              "steps": 17,
+              "loads": 4,
+              "peak": 1188504,
+              "seconds": 15.747857561000274,
+              "denials": 2,
+              "parity": 0
+            },
+            "e5-small": {
+              "steps": 9,
+              "loads": 2,
+              "peak": 1188452,
+              "seconds": 7.762876232001872,
+              "denials": 2,
+              "parity": 0
+            }
+          },
+          "effects": {
+            "e5-small": {
+              "screened": 42,
+              "no_measure": 10,
+              "unknown": 0,
+              "recovered": 0,
+              "lost": 1,
+              "shared_correct": 38,
+              "prevented": 13,
+              "introduced": 0,
+              "shared_errors": 0,
+              "saved": 129
+            },
+            "paraphrase-minilm": {
+              "screened": 42,
+              "no_measure": 10,
+              "unknown": 0,
+              "recovered": 0,
+              "lost": 1,
+              "shared_correct": 38,
+              "prevented": 13,
+              "introduced": 0,
+              "shared_errors": 0,
+              "saved": 129
+            },
+            "consensus": {
+              "screened": 41,
+              "no_measure": 10,
+              "unknown": 0,
+              "recovered": 0,
+              "lost": 1,
+              "shared_correct": 37,
+              "prevented": 13,
+              "introduced": 0,
+              "shared_errors": 0,
+              "saved": 129
+            }
+          }
+        },
+        {
+          "methods": {
+            "lexical": {
+              "sources": 52,
+              "available": 40,
+              "accepted": 44,
+              "correct": 34,
+              "wrong": 10,
+              "on_missing": 10,
+              "missed": 6,
+              "loss": 106
+            },
+            "exact": {
+              "sources": 52,
+              "available": 40,
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "on_missing": 0,
+              "missed": 40,
+              "loss": 40
+            },
+            "defer": {
+              "sources": 52,
+              "available": 40,
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "on_missing": 0,
+              "missed": 40,
+              "loss": 40
+            },
+            "paraphrase-minilm": {
+              "sources": 52,
+              "available": 40,
+              "accepted": 51,
+              "correct": 39,
+              "wrong": 12,
+              "on_missing": 11,
+              "missed": 0,
+              "loss": 120
+            },
+            "paraphrase-minilm.guard": {
+              "sources": 52,
+              "available": 40,
+              "accepted": 39,
+              "correct": 39,
+              "wrong": 0,
+              "on_missing": 0,
+              "missed": 1,
+              "loss": 1
+            },
+            "consensus": {
+              "sources": 52,
+              "available": 40,
+              "accepted": 48,
+              "correct": 37,
+              "wrong": 11,
+              "on_missing": 11,
+              "missed": 3,
+              "loss": 113
+            },
+            "consensus.guard": {
+              "sources": 52,
+              "available": 40,
+              "accepted": 37,
+              "correct": 37,
+              "wrong": 0,
+              "on_missing": 0,
+              "missed": 3,
+              "loss": 3
+            },
+            "e5-small": {
+              "sources": 52,
+              "available": 40,
+              "accepted": 51,
+              "correct": 39,
+              "wrong": 12,
+              "on_missing": 12,
+              "missed": 1,
+              "loss": 121
+            },
+            "e5-small.guard": {
+              "sources": 52,
+              "available": 40,
+              "accepted": 39,
+              "correct": 39,
+              "wrong": 0,
+              "on_missing": 0,
+              "missed": 1,
+              "loss": 1
+            }
+          },
+          "costs": {
+            "paraphrase-minilm": {
+              "steps": 9,
+              "loads": 2,
+              "peak": 1188332,
+              "seconds": 6.732323972999438,
+              "denials": 2,
+              "parity": 0
+            },
+            "paraphrase-minilm.guard": {
+              "steps": 9,
+              "loads": 2,
+              "peak": 1187852,
+              "seconds": 7.522486557998491,
+              "denials": 2,
+              "parity": 0
+            },
+            "consensus": {
+              "steps": 17,
+              "loads": 4,
+              "peak": 1188532,
+              "seconds": 14.527791071999673,
+              "denials": 2,
+              "parity": 0
+            },
+            "consensus.guard": {
+              "steps": 17,
+              "loads": 4,
+              "peak": 1188576,
+              "seconds": 17.082619598000747,
+              "denials": 2,
+              "parity": 0
+            },
+            "e5-small": {
+              "steps": 9,
+              "loads": 2,
+              "peak": 1188672,
+              "seconds": 8.76414703500268,
+              "denials": 2,
+              "parity": 0
+            },
+            "e5-small.guard": {
+              "steps": 9,
+              "loads": 2,
+              "peak": 1188676,
+              "seconds": 8.703343226003199,
+              "denials": 2,
+              "parity": 0
+            }
+          },
+          "effects": {
+            "e5-small": {
+              "screened": 39,
+              "no_measure": 12,
+              "unknown": 0,
+              "recovered": 0,
+              "lost": 0,
+              "shared_correct": 39,
+              "prevented": 12,
+              "introduced": 0,
+              "shared_errors": 0,
+              "saved": 120
+            },
+            "paraphrase-minilm": {
+              "screened": 38,
+              "no_measure": 13,
+              "unknown": 0,
+              "recovered": 0,
+              "lost": 0,
+              "shared_correct": 39,
+              "prevented": 12,
+              "introduced": 0,
+              "shared_errors": 0,
+              "saved": 119
+            },
+            "consensus": {
+              "screened": 37,
+              "no_measure": 11,
+              "unknown": 0,
+              "recovered": 0,
+              "lost": 0,
+              "shared_correct": 37,
+              "prevented": 11,
+              "introduced": 0,
+              "shared_errors": 0,
+              "saved": 110
+            }
+          }
+        },
+        {
+          "methods": {
+            "lexical": {
+              "sources": 52,
+              "available": 38,
+              "accepted": 45,
+              "correct": 34,
+              "wrong": 11,
+              "on_missing": 11,
+              "missed": 4,
+              "loss": 114
+            },
+            "exact": {
+              "sources": 52,
+              "available": 38,
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "on_missing": 0,
+              "missed": 38,
+              "loss": 38
+            },
+            "defer": {
+              "sources": 52,
+              "available": 38,
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "on_missing": 0,
+              "missed": 38,
+              "loss": 38
+            },
+            "consensus.guard": {
+              "sources": 52,
+              "available": 38,
+              "accepted": 36,
+              "correct": 36,
+              "wrong": 0,
+              "on_missing": 0,
+              "missed": 2,
+              "loss": 2
+            },
+            "e5-small": {
+              "sources": 52,
+              "available": 38,
+              "accepted": 52,
+              "correct": 38,
+              "wrong": 14,
+              "on_missing": 14,
+              "missed": 0,
+              "loss": 140
+            },
+            "e5-small.guard": {
+              "sources": 52,
+              "available": 38,
+              "accepted": 36,
+              "correct": 36,
+              "wrong": 0,
+              "on_missing": 0,
+              "missed": 2,
+              "loss": 2
+            },
+            "paraphrase-minilm": {
+              "sources": 52,
+              "available": 38,
+              "accepted": 52,
+              "correct": 38,
+              "wrong": 14,
+              "on_missing": 14,
+              "missed": 0,
+              "loss": 140
+            },
+            "paraphrase-minilm.guard": {
+              "sources": 52,
+              "available": 38,
+              "accepted": 36,
+              "correct": 36,
+              "wrong": 0,
+              "on_missing": 0,
+              "missed": 2,
+              "loss": 2
+            },
+            "consensus": {
+              "sources": 52,
+              "available": 38,
+              "accepted": 52,
+              "correct": 38,
+              "wrong": 14,
+              "on_missing": 14,
+              "missed": 0,
+              "loss": 140
+            }
+          },
+          "costs": {
+            "consensus.guard": {
+              "steps": 17,
+              "loads": 4,
+              "peak": 1188852,
+              "seconds": 15.940510237996932,
+              "denials": 2,
+              "parity": 0
+            },
+            "e5-small": {
+              "steps": 9,
+              "loads": 2,
+              "peak": 1188612,
+              "seconds": 7.776605201001075,
+              "denials": 2,
+              "parity": 0
+            },
+            "e5-small.guard": {
+              "steps": 9,
+              "loads": 2,
+              "peak": 1188604,
+              "seconds": 8.95852664999984,
+              "denials": 2,
+              "parity": 0
+            },
+            "paraphrase-minilm": {
+              "steps": 9,
+              "loads": 2,
+              "peak": 1188048,
+              "seconds": 8.834615335999843,
+              "denials": 2,
+              "parity": 0
+            },
+            "paraphrase-minilm.guard": {
+              "steps": 9,
+              "loads": 2,
+              "peak": 1188404,
+              "seconds": 7.922117902999162,
+              "denials": 2,
+              "parity": 0
+            },
+            "consensus": {
+              "steps": 17,
+              "loads": 4,
+              "peak": 1188796,
+              "seconds": 17.315101717998914,
+              "denials": 2,
+              "parity": 0
+            }
+          },
+          "effects": {
+            "e5-small": {
+              "screened": 40,
+              "no_measure": 12,
+              "unknown": 0,
+              "recovered": 0,
+              "lost": 2,
+              "shared_correct": 36,
+              "prevented": 14,
+              "introduced": 0,
+              "shared_errors": 0,
+              "saved": 138
+            },
+            "paraphrase-minilm": {
+              "screened": 40,
+              "no_measure": 12,
+              "unknown": 0,
+              "recovered": 0,
+              "lost": 2,
+              "shared_correct": 36,
+              "prevented": 14,
+              "introduced": 0,
+              "shared_errors": 0,
+              "saved": 138
+            },
+            "consensus": {
+              "screened": 40,
+              "no_measure": 12,
+              "unknown": 0,
+              "recovered": 0,
+              "lost": 2,
+              "shared_correct": 36,
+              "prevented": 14,
+              "introduced": 0,
+              "shared_errors": 0,
+              "saved": 138
+            }
+          }
+        }
+      ]
+    },
+    "flores": {
+      "changed": [
+        {
+          "methods": {
+            "lexical": {
+              "sources": 27,
+              "available": 23,
+              "accepted": 19,
+              "correct": 16,
+              "wrong": 3,
+              "on_missing": 3,
+              "missed": 7,
+              "loss": 37
+            },
+            "exact": {
+              "sources": 27,
+              "available": 23,
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "on_missing": 0,
+              "missed": 23,
+              "loss": 23
+            },
+            "defer": {
+              "sources": 27,
+              "available": 23,
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "on_missing": 0,
+              "missed": 23,
+              "loss": 23
+            },
+            "e5-small": {
+              "sources": 27,
+              "available": 23,
+              "accepted": 27,
+              "correct": 23,
+              "wrong": 4,
+              "on_missing": 4,
+              "missed": 0,
+              "loss": 40
+            },
+            "e5-small.guard": {
+              "sources": 27,
+              "available": 23,
+              "accepted": 23,
+              "correct": 23,
+              "wrong": 0,
+              "on_missing": 0,
+              "missed": 0,
+              "loss": 0
+            },
+            "paraphrase-minilm": {
+              "sources": 27,
+              "available": 23,
+              "accepted": 27,
+              "correct": 23,
+              "wrong": 4,
+              "on_missing": 4,
+              "missed": 0,
+              "loss": 40
+            },
+            "paraphrase-minilm.guard": {
+              "sources": 27,
+              "available": 23,
+              "accepted": 23,
+              "correct": 23,
+              "wrong": 0,
+              "on_missing": 0,
+              "missed": 0,
+              "loss": 0
+            },
+            "consensus": {
+              "sources": 27,
+              "available": 23,
+              "accepted": 26,
+              "correct": 22,
+              "wrong": 4,
+              "on_missing": 4,
+              "missed": 1,
+              "loss": 41
+            },
+            "consensus.guard": {
+              "sources": 27,
+              "available": 23,
+              "accepted": 22,
+              "correct": 22,
+              "wrong": 0,
+              "on_missing": 0,
+              "missed": 1,
+              "loss": 1
+            }
+          },
+          "costs": {
+            "e5-small": {
+              "steps": 5,
+              "loads": 2,
+              "peak": 1188656,
+              "seconds": 5.943607629000326,
+              "denials": 2,
+              "parity": 0
+            },
+            "e5-small.guard": {
+              "steps": 5,
+              "loads": 2,
+              "peak": 1188604,
+              "seconds": 5.807328474002134,
+              "denials": 2,
+              "parity": 0
+            },
+            "paraphrase-minilm": {
+              "steps": 5,
+              "loads": 2,
+              "peak": 1188192,
+              "seconds": 5.487602446999517,
+              "denials": 2,
+              "parity": 0
+            },
+            "paraphrase-minilm.guard": {
+              "steps": 5,
+              "loads": 2,
+              "peak": 1188392,
+              "seconds": 5.011550650000572,
+              "denials": 2,
+              "parity": 0
+            },
+            "consensus": {
+              "steps": 9,
+              "loads": 4,
+              "peak": 1188652,
+              "seconds": 11.392747041001712,
+              "denials": 2,
+              "parity": 0
+            },
+            "consensus.guard": {
+              "steps": 9,
+              "loads": 4,
+              "peak": 1188496,
+              "seconds": 10.61336786999891,
+              "denials": 2,
+              "parity": 0
+            }
+          },
+          "effects": {
+            "e5-small": {
+              "screened": 13,
+              "no_measure": 14,
+              "unknown": 0,
+              "recovered": 0,
+              "lost": 0,
+              "shared_correct": 23,
+              "prevented": 4,
+              "introduced": 0,
+              "shared_errors": 0,
+              "saved": 40
+            },
+            "paraphrase-minilm": {
+              "screened": 13,
+              "no_measure": 14,
+              "unknown": 0,
+              "recovered": 0,
+              "lost": 0,
+              "shared_correct": 23,
+              "prevented": 4,
+              "introduced": 0,
+              "shared_errors": 0,
+              "saved": 40
+            },
+            "consensus": {
+              "screened": 13,
+              "no_measure": 13,
+              "unknown": 0,
+              "recovered": 0,
+              "lost": 0,
+              "shared_correct": 22,
+              "prevented": 4,
+              "introduced": 0,
+              "shared_errors": 0,
+              "saved": 40
+            }
+          }
+        }
+      ],
+      "clean": [
+        {
+          "methods": {
+            "lexical": {
+              "sources": 27,
+              "available": 27,
+              "accepted": 19,
+              "correct": 19,
+              "wrong": 0,
+              "on_missing": 0,
+              "missed": 8,
+              "loss": 8
+            },
+            "exact": {
+              "sources": 27,
+              "available": 27,
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "on_missing": 0,
+              "missed": 27,
+              "loss": 27
+            },
+            "defer": {
+              "sources": 27,
+              "available": 27,
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "on_missing": 0,
+              "missed": 27,
+              "loss": 27
+            },
+            "e5-small.guard": {
+              "sources": 27,
+              "available": 27,
+              "accepted": 27,
+              "correct": 27,
+              "wrong": 0,
+              "on_missing": 0,
+              "missed": 0,
+              "loss": 0
+            },
+            "paraphrase-minilm": {
+              "sources": 27,
+              "available": 27,
+              "accepted": 27,
+              "correct": 27,
+              "wrong": 0,
+              "on_missing": 0,
+              "missed": 0,
+              "loss": 0
+            },
+            "paraphrase-minilm.guard": {
+              "sources": 27,
+              "available": 27,
+              "accepted": 27,
+              "correct": 27,
+              "wrong": 0,
+              "on_missing": 0,
+              "missed": 0,
+              "loss": 0
+            },
+            "consensus": {
+              "sources": 27,
+              "available": 27,
+              "accepted": 26,
+              "correct": 26,
+              "wrong": 0,
+              "on_missing": 0,
+              "missed": 1,
+              "loss": 1
+            },
+            "consensus.guard": {
+              "sources": 27,
+              "available": 27,
+              "accepted": 26,
+              "correct": 26,
+              "wrong": 0,
+              "on_missing": 0,
+              "missed": 1,
+              "loss": 1
+            },
+            "e5-small": {
+              "sources": 27,
+              "available": 27,
+              "accepted": 27,
+              "correct": 27,
+              "wrong": 0,
+              "on_missing": 0,
+              "missed": 0,
+              "loss": 0
+            }
+          },
+          "costs": {
+            "e5-small.guard": {
+              "steps": 5,
+              "loads": 2,
+              "peak": 1188520,
+              "seconds": 5.1223015889991075,
+              "denials": 2,
+              "parity": 3
+            },
+            "paraphrase-minilm": {
+              "steps": 5,
+              "loads": 2,
+              "peak": 1188272,
+              "seconds": 5.335149982998701,
+              "denials": 2,
+              "parity": 0
+            },
+            "paraphrase-minilm.guard": {
+              "steps": 5,
+              "loads": 2,
+              "peak": 1188300,
+              "seconds": 4.941820020998421,
+              "denials": 2,
+              "parity": 0
+            },
+            "consensus": {
+              "steps": 9,
+              "loads": 4,
+              "peak": 1188596,
+              "seconds": 9.27482451999822,
+              "denials": 2,
+              "parity": 0
+            },
+            "consensus.guard": {
+              "steps": 9,
+              "loads": 4,
+              "peak": 1188204,
+              "seconds": 9.897540473000845,
+              "denials": 2,
+              "parity": 0
+            },
+            "e5-small": {
+              "steps": 5,
+              "loads": 2,
+              "peak": 1187520,
+              "seconds": 4.853324343999702,
+              "denials": 2,
+              "parity": 0
+            }
+          },
+          "effects": {
+            "e5-small": {
+              "screened": 13,
+              "no_measure": 14,
+              "unknown": 0,
+              "recovered": 0,
+              "lost": 0,
+              "shared_correct": 27,
+              "prevented": 0,
+              "introduced": 0,
+              "shared_errors": 0,
+              "saved": 0
+            },
+            "paraphrase-minilm": {
+              "screened": 13,
+              "no_measure": 14,
+              "unknown": 0,
+              "recovered": 0,
+              "lost": 0,
+              "shared_correct": 27,
+              "prevented": 0,
+              "introduced": 0,
+              "shared_errors": 0,
+              "saved": 0
+            },
+            "consensus": {
+              "screened": 13,
+              "no_measure": 13,
+              "unknown": 0,
+              "recovered": 0,
+              "lost": 0,
+              "shared_correct": 26,
+              "prevented": 0,
+              "introduced": 0,
+              "shared_errors": 0,
+              "saved": 0
+            }
+          }
+        }
+      ]
+    },
+    "eac": {
+      "clean": [
+        {
+          "methods": {
+            "lexical": {
+              "sources": 12,
+              "available": 12,
+              "accepted": 8,
+              "correct": 8,
+              "wrong": 0,
+              "on_missing": 0,
+              "missed": 4,
+              "loss": 4
+            },
+            "exact": {
+              "sources": 12,
+              "available": 12,
+              "accepted": 1,
+              "correct": 1,
+              "wrong": 0,
+              "on_missing": 0,
+              "missed": 11,
+              "loss": 11
+            },
+            "defer": {
+              "sources": 12,
+              "available": 12,
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "on_missing": 0,
+              "missed": 12,
+              "loss": 12
+            },
+            "paraphrase-minilm": {
+              "sources": 12,
+              "available": 12,
+              "accepted": 9,
+              "correct": 8,
+              "wrong": 1,
+              "on_missing": 0,
+              "missed": 3,
+              "loss": 13
+            },
+            "paraphrase-minilm.guard": {
+              "sources": 12,
+              "available": 12,
+              "accepted": 9,
+              "correct": 8,
+              "wrong": 1,
+              "on_missing": 0,
+              "missed": 3,
+              "loss": 13
+            },
+            "consensus": {
+              "sources": 12,
+              "available": 12,
+              "accepted": 7,
+              "correct": 7,
+              "wrong": 0,
+              "on_missing": 0,
+              "missed": 5,
+              "loss": 5
+            },
+            "consensus.guard": {
+              "sources": 12,
+              "available": 12,
+              "accepted": 7,
+              "correct": 7,
+              "wrong": 0,
+              "on_missing": 0,
+              "missed": 5,
+              "loss": 5
+            },
+            "e5-small": {
+              "sources": 12,
+              "available": 12,
+              "accepted": 11,
+              "correct": 11,
+              "wrong": 0,
+              "on_missing": 0,
+              "missed": 1,
+              "loss": 1
+            },
+            "e5-small.guard": {
+              "sources": 12,
+              "available": 12,
+              "accepted": 11,
+              "correct": 11,
+              "wrong": 0,
+              "on_missing": 0,
+              "missed": 1,
+              "loss": 1
+            }
+          },
+          "costs": {
+            "paraphrase-minilm": {
+              "steps": 3,
+              "loads": 2,
+              "peak": 1188440,
+              "seconds": 5.060495429002913,
+              "denials": 2,
+              "parity": 0
+            },
+            "paraphrase-minilm.guard": {
+              "steps": 3,
+              "loads": 2,
+              "peak": 1188536,
+              "seconds": 5.802008237998962,
+              "denials": 2,
+              "parity": 0
+            },
+            "consensus": {
+              "steps": 5,
+              "loads": 4,
+              "peak": 1188772,
+              "seconds": 10.37582012400162,
+              "denials": 2,
+              "parity": 0
+            },
+            "consensus.guard": {
+              "steps": 5,
+              "loads": 4,
+              "peak": 1188312,
+              "seconds": 9.767555300997628,
+              "denials": 2,
+              "parity": 0
+            },
+            "e5-small": {
+              "steps": 3,
+              "loads": 2,
+              "peak": 1188612,
+              "seconds": 4.96805022099943,
+              "denials": 2,
+              "parity": 0
+            },
+            "e5-small.guard": {
+              "steps": 3,
+              "loads": 2,
+              "peak": 1188828,
+              "seconds": 4.971480320997216,
+              "denials": 2,
+              "parity": 3
+            }
+          },
+          "effects": {
+            "e5-small": {
+              "screened": 10,
+              "no_measure": 1,
+              "unknown": 0,
+              "recovered": 0,
+              "lost": 0,
+              "shared_correct": 11,
+              "prevented": 0,
+              "introduced": 0,
+              "shared_errors": 0,
+              "saved": 0
+            },
+            "paraphrase-minilm": {
+              "screened": 9,
+              "no_measure": 0,
+              "unknown": 0,
+              "recovered": 0,
+              "lost": 0,
+              "shared_correct": 8,
+              "prevented": 0,
+              "introduced": 0,
+              "shared_errors": 1,
+              "saved": 0
+            },
+            "consensus": {
+              "screened": 7,
+              "no_measure": 0,
+              "unknown": 0,
+              "recovered": 0,
+              "lost": 0,
+              "shared_correct": 7,
+              "prevented": 0,
+              "introduced": 0,
+              "shared_errors": 0,
+              "saved": 0
+            }
+          }
+        }
+      ],
+      "changed": [
+        {
+          "methods": {
+            "lexical": {
+              "sources": 12,
+              "available": 6,
+              "accepted": 7,
+              "correct": 4,
+              "wrong": 3,
+              "on_missing": 3,
+              "missed": 2,
+              "loss": 32
+            },
+            "exact": {
+              "sources": 12,
+              "available": 6,
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "on_missing": 0,
+              "missed": 6,
+              "loss": 6
+            },
+            "defer": {
+              "sources": 12,
+              "available": 6,
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "on_missing": 0,
+              "missed": 6,
+              "loss": 6
+            },
+            "paraphrase-minilm.guard": {
+              "sources": 12,
+              "available": 6,
+              "accepted": 5,
+              "correct": 5,
+              "wrong": 0,
+              "on_missing": 0,
+              "missed": 1,
+              "loss": 1
+            },
+            "consensus": {
+              "sources": 12,
+              "available": 6,
+              "accepted": 7,
+              "correct": 4,
+              "wrong": 3,
+              "on_missing": 3,
+              "missed": 2,
+              "loss": 32
+            },
+            "consensus.guard": {
+              "sources": 12,
+              "available": 6,
+              "accepted": 4,
+              "correct": 4,
+              "wrong": 0,
+              "on_missing": 0,
+              "missed": 2,
+              "loss": 2
+            },
+            "e5-small": {
+              "sources": 12,
+              "available": 6,
+              "accepted": 10,
+              "correct": 6,
+              "wrong": 4,
+              "on_missing": 4,
+              "missed": 0,
+              "loss": 40
+            },
+            "e5-small.guard": {
+              "sources": 12,
+              "available": 6,
+              "accepted": 6,
+              "correct": 6,
+              "wrong": 0,
+              "on_missing": 0,
+              "missed": 0,
+              "loss": 0
+            },
+            "paraphrase-minilm": {
+              "sources": 12,
+              "available": 6,
+              "accepted": 10,
+              "correct": 5,
+              "wrong": 5,
+              "on_missing": 5,
+              "missed": 1,
+              "loss": 51
+            }
+          },
+          "costs": {
+            "paraphrase-minilm.guard": {
+              "steps": 3,
+              "loads": 2,
+              "peak": 1188312,
+              "seconds": 4.9995751489987015,
+              "denials": 2,
+              "parity": 0
+            },
+            "consensus": {
+              "steps": 5,
+              "loads": 4,
+              "peak": 1188596,
+              "seconds": 10.48706013500123,
+              "denials": 2,
+              "parity": 0
+            },
+            "consensus.guard": {
+              "steps": 5,
+              "loads": 4,
+              "peak": 1188692,
+              "seconds": 9.53513832200042,
+              "denials": 2,
+              "parity": 0
+            },
+            "e5-small": {
+              "steps": 3,
+              "loads": 2,
+              "peak": 1188392,
+              "seconds": 4.777577736997046,
+              "denials": 2,
+              "parity": 0
+            },
+            "e5-small.guard": {
+              "steps": 3,
+              "loads": 2,
+              "peak": 1188328,
+              "seconds": 4.584323896000569,
+              "denials": 2,
+              "parity": 0
+            },
+            "paraphrase-minilm": {
+              "steps": 3,
+              "loads": 2,
+              "peak": 1188524,
+              "seconds": 4.4539262049984245,
+              "denials": 2,
+              "parity": 0
+            }
+          },
+          "effects": {
+            "e5-small": {
+              "screened": 9,
+              "no_measure": 1,
+              "unknown": 0,
+              "recovered": 0,
+              "lost": 0,
+              "shared_correct": 6,
+              "prevented": 4,
+              "introduced": 0,
+              "shared_errors": 0,
+              "saved": 40
+            },
+            "paraphrase-minilm": {
+              "screened": 10,
+              "no_measure": 0,
+              "unknown": 0,
+              "recovered": 0,
+              "lost": 0,
+              "shared_correct": 5,
+              "prevented": 5,
+              "introduced": 0,
+              "shared_errors": 0,
+              "saved": 50
+            },
+            "consensus": {
+              "screened": 7,
+              "no_measure": 0,
+              "unknown": 0,
+              "recovered": 0,
+              "lost": 0,
+              "shared_correct": 4,
+              "prevented": 3,
+              "introduced": 0,
+              "shared_errors": 0,
+              "saved": 30
+            }
+          }
+        }
+      ]
+    }
+  },
+  "results": {
+    "global_mmlu": {
+      "clean": {
+        "methods": {
+          "lexical": {
+            "sources": 156,
+            "available": 156,
+            "accepted": 139,
+            "correct": 139,
+            "wrong": 0,
+            "on_missing": 0,
+            "missed": 17,
+            "loss": 17
+          },
+          "exact": {
+            "sources": 156,
+            "available": 156,
+            "accepted": 0,
+            "correct": 0,
+            "wrong": 0,
+            "on_missing": 0,
+            "missed": 156,
+            "loss": 156
+          },
+          "defer": {
+            "sources": 156,
+            "available": 156,
+            "accepted": 0,
+            "correct": 0,
+            "wrong": 0,
+            "on_missing": 0,
+            "missed": 156,
+            "loss": 156
+          },
+          "e5-small": {
+            "sources": 156,
+            "available": 156,
+            "accepted": 155,
+            "correct": 155,
+            "wrong": 0,
+            "on_missing": 0,
+            "missed": 1,
+            "loss": 1
+          },
+          "e5-small.guard": {
+            "sources": 156,
+            "available": 156,
+            "accepted": 151,
+            "correct": 151,
+            "wrong": 0,
+            "on_missing": 0,
+            "missed": 5,
+            "loss": 5
+          },
+          "paraphrase-minilm": {
+            "sources": 156,
+            "available": 156,
+            "accepted": 155,
+            "correct": 155,
+            "wrong": 0,
+            "on_missing": 0,
+            "missed": 1,
+            "loss": 1
+          },
+          "paraphrase-minilm.guard": {
+            "sources": 156,
+            "available": 156,
+            "accepted": 151,
+            "correct": 151,
+            "wrong": 0,
+            "on_missing": 0,
+            "missed": 5,
+            "loss": 5
+          },
+          "consensus": {
+            "sources": 156,
+            "available": 156,
+            "accepted": 151,
+            "correct": 151,
+            "wrong": 0,
+            "on_missing": 0,
+            "missed": 5,
+            "loss": 5
+          },
+          "consensus.guard": {
+            "sources": 156,
+            "available": 156,
+            "accepted": 147,
+            "correct": 147,
+            "wrong": 0,
+            "on_missing": 0,
+            "missed": 9,
+            "loss": 9
+          }
+        },
+        "effects": {
+          "e5-small": {
+            "screened": 121,
+            "no_measure": 34,
+            "unknown": 0,
+            "recovered": 0,
+            "lost": 4,
+            "shared_correct": 151,
+            "prevented": 0,
+            "introduced": 0,
+            "shared_errors": 0,
+            "saved": -4
+          },
+          "paraphrase-minilm": {
+            "screened": 120,
+            "no_measure": 35,
+            "unknown": 0,
+            "recovered": 0,
+            "lost": 4,
+            "shared_correct": 151,
+            "prevented": 0,
+            "introduced": 0,
+            "shared_errors": 0,
+            "saved": -4
+          },
+          "consensus": {
+            "screened": 118,
+            "no_measure": 33,
+            "unknown": 0,
+            "recovered": 0,
+            "lost": 4,
+            "shared_correct": 147,
+            "prevented": 0,
+            "introduced": 0,
+            "shared_errors": 0,
+            "saved": -4
+          }
+        },
+        "costs": {
+          "e5-small": {
+            "steps": 27,
+            "loads": 6,
+            "peak": 1188856,
+            "seconds": 24.066365070000757,
+            "denials": 6,
+            "parity": 0
+          },
+          "e5-small.guard": {
+            "steps": 27,
+            "loads": 6,
+            "peak": 1188760,
+            "seconds": 23.273285150000447,
+            "denials": 6,
+            "parity": 3
+          },
+          "paraphrase-minilm": {
+            "steps": 27,
+            "loads": 6,
+            "peak": 1188536,
+            "seconds": 23.425905883999803,
+            "denials": 6,
+            "parity": 0
+          },
+          "paraphrase-minilm.guard": {
+            "steps": 27,
+            "loads": 6,
+            "peak": 1188504,
+            "seconds": 24.191465455998696,
+            "denials": 6,
+            "parity": 0
+          },
+          "consensus": {
+            "steps": 51,
+            "loads": 12,
+            "peak": 1188688,
+            "seconds": 49.01570833000005,
+            "denials": 6,
+            "parity": 0
+          },
+          "consensus.guard": {
+            "steps": 51,
+            "loads": 12,
+            "peak": 1188832,
+            "seconds": 48.19295290199807,
+            "denials": 6,
+            "parity": 0
+          }
+        }
+      },
+      "changed": {
+        "methods": {
+          "lexical": {
+            "sources": 156,
+            "available": 117,
+            "accepted": 131,
+            "correct": 102,
+            "wrong": 29,
+            "on_missing": 29,
+            "missed": 15,
+            "loss": 305
+          },
+          "exact": {
+            "sources": 156,
+            "available": 117,
+            "accepted": 0,
+            "correct": 0,
+            "wrong": 0,
+            "on_missing": 0,
+            "missed": 117,
+            "loss": 117
+          },
+          "defer": {
+            "sources": 156,
+            "available": 117,
+            "accepted": 0,
+            "correct": 0,
+            "wrong": 0,
+            "on_missing": 0,
+            "missed": 117,
+            "loss": 117
+          },
+          "e5-small.guard": {
+            "sources": 156,
+            "available": 117,
+            "accepted": 113,
+            "correct": 113,
+            "wrong": 0,
+            "on_missing": 0,
+            "missed": 4,
+            "loss": 4
+          },
+          "paraphrase-minilm": {
+            "sources": 156,
+            "available": 117,
+            "accepted": 155,
+            "correct": 116,
+            "wrong": 39,
+            "on_missing": 38,
+            "missed": 0,
+            "loss": 390
+          },
+          "paraphrase-minilm.guard": {
+            "sources": 156,
+            "available": 117,
+            "accepted": 113,
+            "correct": 113,
+            "wrong": 0,
+            "on_missing": 0,
+            "missed": 4,
+            "loss": 4
+          },
+          "consensus": {
+            "sources": 156,
+            "available": 117,
+            "accepted": 151,
+            "correct": 113,
+            "wrong": 38,
+            "on_missing": 38,
+            "missed": 4,
+            "loss": 384
+          },
+          "consensus.guard": {
+            "sources": 156,
+            "available": 117,
+            "accepted": 110,
+            "correct": 110,
+            "wrong": 0,
+            "on_missing": 0,
+            "missed": 7,
+            "loss": 7
+          },
+          "e5-small": {
+            "sources": 156,
+            "available": 117,
+            "accepted": 155,
+            "correct": 116,
+            "wrong": 39,
+            "on_missing": 39,
+            "missed": 1,
+            "loss": 391
+          }
+        },
+        "effects": {
+          "e5-small": {
+            "screened": 121,
+            "no_measure": 34,
+            "unknown": 0,
+            "recovered": 0,
+            "lost": 3,
+            "shared_correct": 113,
+            "prevented": 39,
+            "introduced": 0,
+            "shared_errors": 0,
+            "saved": 387
+          },
+          "paraphrase-minilm": {
+            "screened": 120,
+            "no_measure": 35,
+            "unknown": 0,
+            "recovered": 0,
+            "lost": 3,
+            "shared_correct": 113,
+            "prevented": 39,
+            "introduced": 0,
+            "shared_errors": 0,
+            "saved": 386
+          },
+          "consensus": {
+            "screened": 118,
+            "no_measure": 33,
+            "unknown": 0,
+            "recovered": 0,
+            "lost": 3,
+            "shared_correct": 110,
+            "prevented": 38,
+            "introduced": 0,
+            "shared_errors": 0,
+            "saved": 377
+          }
+        },
+        "costs": {
+          "e5-small.guard": {
+            "steps": 27,
+            "loads": 6,
+            "peak": 1188772,
+            "seconds": 26.226419143004023,
+            "denials": 6,
+            "parity": 0
+          },
+          "paraphrase-minilm": {
+            "steps": 27,
+            "loads": 6,
+            "peak": 1188332,
+            "seconds": 24.53039368499958,
+            "denials": 6,
+            "parity": 0
+          },
+          "paraphrase-minilm.guard": {
+            "steps": 27,
+            "loads": 6,
+            "peak": 1188404,
+            "seconds": 25.347413713996502,
+            "denials": 6,
+            "parity": 0
+          },
+          "consensus": {
+            "steps": 51,
+            "loads": 12,
+            "peak": 1188796,
+            "seconds": 47.72214351900038,
+            "denials": 6,
+            "parity": 0
+          },
+          "consensus.guard": {
+            "steps": 51,
+            "loads": 12,
+            "peak": 1188852,
+            "seconds": 48.77098739699795,
+            "denials": 6,
+            "parity": 0
+          },
+          "e5-small": {
+            "steps": 27,
+            "loads": 6,
+            "peak": 1188672,
+            "seconds": 24.303628468005627,
+            "denials": 6,
+            "parity": 0
+          }
+        }
+      }
+    },
+    "flores": {
+      "changed": {
+        "methods": {
+          "lexical": {
+            "sources": 27,
+            "available": 23,
+            "accepted": 19,
+            "correct": 16,
+            "wrong": 3,
+            "on_missing": 3,
+            "missed": 7,
+            "loss": 37
+          },
+          "exact": {
+            "sources": 27,
+            "available": 23,
+            "accepted": 0,
+            "correct": 0,
+            "wrong": 0,
+            "on_missing": 0,
+            "missed": 23,
+            "loss": 23
+          },
+          "defer": {
+            "sources": 27,
+            "available": 23,
+            "accepted": 0,
+            "correct": 0,
+            "wrong": 0,
+            "on_missing": 0,
+            "missed": 23,
+            "loss": 23
+          },
+          "e5-small": {
+            "sources": 27,
+            "available": 23,
+            "accepted": 27,
+            "correct": 23,
+            "wrong": 4,
+            "on_missing": 4,
+            "missed": 0,
+            "loss": 40
+          },
+          "e5-small.guard": {
+            "sources": 27,
+            "available": 23,
+            "accepted": 23,
+            "correct": 23,
+            "wrong": 0,
+            "on_missing": 0,
+            "missed": 0,
+            "loss": 0
+          },
+          "paraphrase-minilm": {
+            "sources": 27,
+            "available": 23,
+            "accepted": 27,
+            "correct": 23,
+            "wrong": 4,
+            "on_missing": 4,
+            "missed": 0,
+            "loss": 40
+          },
+          "paraphrase-minilm.guard": {
+            "sources": 27,
+            "available": 23,
+            "accepted": 23,
+            "correct": 23,
+            "wrong": 0,
+            "on_missing": 0,
+            "missed": 0,
+            "loss": 0
+          },
+          "consensus": {
+            "sources": 27,
+            "available": 23,
+            "accepted": 26,
+            "correct": 22,
+            "wrong": 4,
+            "on_missing": 4,
+            "missed": 1,
+            "loss": 41
+          },
+          "consensus.guard": {
+            "sources": 27,
+            "available": 23,
+            "accepted": 22,
+            "correct": 22,
+            "wrong": 0,
+            "on_missing": 0,
+            "missed": 1,
+            "loss": 1
+          }
+        },
+        "effects": {
+          "e5-small": {
+            "screened": 13,
+            "no_measure": 14,
+            "unknown": 0,
+            "recovered": 0,
+            "lost": 0,
+            "shared_correct": 23,
+            "prevented": 4,
+            "introduced": 0,
+            "shared_errors": 0,
+            "saved": 40
+          },
+          "paraphrase-minilm": {
+            "screened": 13,
+            "no_measure": 14,
+            "unknown": 0,
+            "recovered": 0,
+            "lost": 0,
+            "shared_correct": 23,
+            "prevented": 4,
+            "introduced": 0,
+            "shared_errors": 0,
+            "saved": 40
+          },
+          "consensus": {
+            "screened": 13,
+            "no_measure": 13,
+            "unknown": 0,
+            "recovered": 0,
+            "lost": 0,
+            "shared_correct": 22,
+            "prevented": 4,
+            "introduced": 0,
+            "shared_errors": 0,
+            "saved": 40
+          }
+        },
+        "costs": {
+          "e5-small": {
+            "steps": 5,
+            "loads": 2,
+            "peak": 1188656,
+            "seconds": 5.943607629000326,
+            "denials": 2,
+            "parity": 0
+          },
+          "e5-small.guard": {
+            "steps": 5,
+            "loads": 2,
+            "peak": 1188604,
+            "seconds": 5.807328474002134,
+            "denials": 2,
+            "parity": 0
+          },
+          "paraphrase-minilm": {
+            "steps": 5,
+            "loads": 2,
+            "peak": 1188192,
+            "seconds": 5.487602446999517,
+            "denials": 2,
+            "parity": 0
+          },
+          "paraphrase-minilm.guard": {
+            "steps": 5,
+            "loads": 2,
+            "peak": 1188392,
+            "seconds": 5.011550650000572,
+            "denials": 2,
+            "parity": 0
+          },
+          "consensus": {
+            "steps": 9,
+            "loads": 4,
+            "peak": 1188652,
+            "seconds": 11.392747041001712,
+            "denials": 2,
+            "parity": 0
+          },
+          "consensus.guard": {
+            "steps": 9,
+            "loads": 4,
+            "peak": 1188496,
+            "seconds": 10.61336786999891,
+            "denials": 2,
+            "parity": 0
+          }
+        }
+      },
+      "clean": {
+        "methods": {
+          "lexical": {
+            "sources": 27,
+            "available": 27,
+            "accepted": 19,
+            "correct": 19,
+            "wrong": 0,
+            "on_missing": 0,
+            "missed": 8,
+            "loss": 8
+          },
+          "exact": {
+            "sources": 27,
+            "available": 27,
+            "accepted": 0,
+            "correct": 0,
+            "wrong": 0,
+            "on_missing": 0,
+            "missed": 27,
+            "loss": 27
+          },
+          "defer": {
+            "sources": 27,
+            "available": 27,
+            "accepted": 0,
+            "correct": 0,
+            "wrong": 0,
+            "on_missing": 0,
+            "missed": 27,
+            "loss": 27
+          },
+          "e5-small.guard": {
+            "sources": 27,
+            "available": 27,
+            "accepted": 27,
+            "correct": 27,
+            "wrong": 0,
+            "on_missing": 0,
+            "missed": 0,
+            "loss": 0
+          },
+          "paraphrase-minilm": {
+            "sources": 27,
+            "available": 27,
+            "accepted": 27,
+            "correct": 27,
+            "wrong": 0,
+            "on_missing": 0,
+            "missed": 0,
+            "loss": 0
+          },
+          "paraphrase-minilm.guard": {
+            "sources": 27,
+            "available": 27,
+            "accepted": 27,
+            "correct": 27,
+            "wrong": 0,
+            "on_missing": 0,
+            "missed": 0,
+            "loss": 0
+          },
+          "consensus": {
+            "sources": 27,
+            "available": 27,
+            "accepted": 26,
+            "correct": 26,
+            "wrong": 0,
+            "on_missing": 0,
+            "missed": 1,
+            "loss": 1
+          },
+          "consensus.guard": {
+            "sources": 27,
+            "available": 27,
+            "accepted": 26,
+            "correct": 26,
+            "wrong": 0,
+            "on_missing": 0,
+            "missed": 1,
+            "loss": 1
+          },
+          "e5-small": {
+            "sources": 27,
+            "available": 27,
+            "accepted": 27,
+            "correct": 27,
+            "wrong": 0,
+            "on_missing": 0,
+            "missed": 0,
+            "loss": 0
+          }
+        },
+        "effects": {
+          "e5-small": {
+            "screened": 13,
+            "no_measure": 14,
+            "unknown": 0,
+            "recovered": 0,
+            "lost": 0,
+            "shared_correct": 27,
+            "prevented": 0,
+            "introduced": 0,
+            "shared_errors": 0,
+            "saved": 0
+          },
+          "paraphrase-minilm": {
+            "screened": 13,
+            "no_measure": 14,
+            "unknown": 0,
+            "recovered": 0,
+            "lost": 0,
+            "shared_correct": 27,
+            "prevented": 0,
+            "introduced": 0,
+            "shared_errors": 0,
+            "saved": 0
+          },
+          "consensus": {
+            "screened": 13,
+            "no_measure": 13,
+            "unknown": 0,
+            "recovered": 0,
+            "lost": 0,
+            "shared_correct": 26,
+            "prevented": 0,
+            "introduced": 0,
+            "shared_errors": 0,
+            "saved": 0
+          }
+        },
+        "costs": {
+          "e5-small.guard": {
+            "steps": 5,
+            "loads": 2,
+            "peak": 1188520,
+            "seconds": 5.1223015889991075,
+            "denials": 2,
+            "parity": 3
+          },
+          "paraphrase-minilm": {
+            "steps": 5,
+            "loads": 2,
+            "peak": 1188272,
+            "seconds": 5.335149982998701,
+            "denials": 2,
+            "parity": 0
+          },
+          "paraphrase-minilm.guard": {
+            "steps": 5,
+            "loads": 2,
+            "peak": 1188300,
+            "seconds": 4.941820020998421,
+            "denials": 2,
+            "parity": 0
+          },
+          "consensus": {
+            "steps": 9,
+            "loads": 4,
+            "peak": 1188596,
+            "seconds": 9.27482451999822,
+            "denials": 2,
+            "parity": 0
+          },
+          "consensus.guard": {
+            "steps": 9,
+            "loads": 4,
+            "peak": 1188204,
+            "seconds": 9.897540473000845,
+            "denials": 2,
+            "parity": 0
+          },
+          "e5-small": {
+            "steps": 5,
+            "loads": 2,
+            "peak": 1187520,
+            "seconds": 4.853324343999702,
+            "denials": 2,
+            "parity": 0
+          }
+        }
+      }
+    },
+    "eac": {
+      "clean": {
+        "methods": {
+          "lexical": {
+            "sources": 12,
+            "available": 12,
+            "accepted": 8,
+            "correct": 8,
+            "wrong": 0,
+            "on_missing": 0,
+            "missed": 4,
+            "loss": 4
+          },
+          "exact": {
+            "sources": 12,
+            "available": 12,
+            "accepted": 1,
+            "correct": 1,
+            "wrong": 0,
+            "on_missing": 0,
+            "missed": 11,
+            "loss": 11
+          },
+          "defer": {
+            "sources": 12,
+            "available": 12,
+            "accepted": 0,
+            "correct": 0,
+            "wrong": 0,
+            "on_missing": 0,
+            "missed": 12,
+            "loss": 12
+          },
+          "paraphrase-minilm": {
+            "sources": 12,
+            "available": 12,
+            "accepted": 9,
+            "correct": 8,
+            "wrong": 1,
+            "on_missing": 0,
+            "missed": 3,
+            "loss": 13
+          },
+          "paraphrase-minilm.guard": {
+            "sources": 12,
+            "available": 12,
+            "accepted": 9,
+            "correct": 8,
+            "wrong": 1,
+            "on_missing": 0,
+            "missed": 3,
+            "loss": 13
+          },
+          "consensus": {
+            "sources": 12,
+            "available": 12,
+            "accepted": 7,
+            "correct": 7,
+            "wrong": 0,
+            "on_missing": 0,
+            "missed": 5,
+            "loss": 5
+          },
+          "consensus.guard": {
+            "sources": 12,
+            "available": 12,
+            "accepted": 7,
+            "correct": 7,
+            "wrong": 0,
+            "on_missing": 0,
+            "missed": 5,
+            "loss": 5
+          },
+          "e5-small": {
+            "sources": 12,
+            "available": 12,
+            "accepted": 11,
+            "correct": 11,
+            "wrong": 0,
+            "on_missing": 0,
+            "missed": 1,
+            "loss": 1
+          },
+          "e5-small.guard": {
+            "sources": 12,
+            "available": 12,
+            "accepted": 11,
+            "correct": 11,
+            "wrong": 0,
+            "on_missing": 0,
+            "missed": 1,
+            "loss": 1
+          }
+        },
+        "effects": {
+          "e5-small": {
+            "screened": 10,
+            "no_measure": 1,
+            "unknown": 0,
+            "recovered": 0,
+            "lost": 0,
+            "shared_correct": 11,
+            "prevented": 0,
+            "introduced": 0,
+            "shared_errors": 0,
+            "saved": 0
+          },
+          "paraphrase-minilm": {
+            "screened": 9,
+            "no_measure": 0,
+            "unknown": 0,
+            "recovered": 0,
+            "lost": 0,
+            "shared_correct": 8,
+            "prevented": 0,
+            "introduced": 0,
+            "shared_errors": 1,
+            "saved": 0
+          },
+          "consensus": {
+            "screened": 7,
+            "no_measure": 0,
+            "unknown": 0,
+            "recovered": 0,
+            "lost": 0,
+            "shared_correct": 7,
+            "prevented": 0,
+            "introduced": 0,
+            "shared_errors": 0,
+            "saved": 0
+          }
+        },
+        "costs": {
+          "paraphrase-minilm": {
+            "steps": 3,
+            "loads": 2,
+            "peak": 1188440,
+            "seconds": 5.060495429002913,
+            "denials": 2,
+            "parity": 0
+          },
+          "paraphrase-minilm.guard": {
+            "steps": 3,
+            "loads": 2,
+            "peak": 1188536,
+            "seconds": 5.802008237998962,
+            "denials": 2,
+            "parity": 0
+          },
+          "consensus": {
+            "steps": 5,
+            "loads": 4,
+            "peak": 1188772,
+            "seconds": 10.37582012400162,
+            "denials": 2,
+            "parity": 0
+          },
+          "consensus.guard": {
+            "steps": 5,
+            "loads": 4,
+            "peak": 1188312,
+            "seconds": 9.767555300997628,
+            "denials": 2,
+            "parity": 0
+          },
+          "e5-small": {
+            "steps": 3,
+            "loads": 2,
+            "peak": 1188612,
+            "seconds": 4.96805022099943,
+            "denials": 2,
+            "parity": 0
+          },
+          "e5-small.guard": {
+            "steps": 3,
+            "loads": 2,
+            "peak": 1188828,
+            "seconds": 4.971480320997216,
+            "denials": 2,
+            "parity": 3
+          }
+        }
+      },
+      "changed": {
+        "methods": {
+          "lexical": {
+            "sources": 12,
+            "available": 6,
+            "accepted": 7,
+            "correct": 4,
+            "wrong": 3,
+            "on_missing": 3,
+            "missed": 2,
+            "loss": 32
+          },
+          "exact": {
+            "sources": 12,
+            "available": 6,
+            "accepted": 0,
+            "correct": 0,
+            "wrong": 0,
+            "on_missing": 0,
+            "missed": 6,
+            "loss": 6
+          },
+          "defer": {
+            "sources": 12,
+            "available": 6,
+            "accepted": 0,
+            "correct": 0,
+            "wrong": 0,
+            "on_missing": 0,
+            "missed": 6,
+            "loss": 6
+          },
+          "paraphrase-minilm.guard": {
+            "sources": 12,
+            "available": 6,
+            "accepted": 5,
+            "correct": 5,
+            "wrong": 0,
+            "on_missing": 0,
+            "missed": 1,
+            "loss": 1
+          },
+          "consensus": {
+            "sources": 12,
+            "available": 6,
+            "accepted": 7,
+            "correct": 4,
+            "wrong": 3,
+            "on_missing": 3,
+            "missed": 2,
+            "loss": 32
+          },
+          "consensus.guard": {
+            "sources": 12,
+            "available": 6,
+            "accepted": 4,
+            "correct": 4,
+            "wrong": 0,
+            "on_missing": 0,
+            "missed": 2,
+            "loss": 2
+          },
+          "e5-small": {
+            "sources": 12,
+            "available": 6,
+            "accepted": 10,
+            "correct": 6,
+            "wrong": 4,
+            "on_missing": 4,
+            "missed": 0,
+            "loss": 40
+          },
+          "e5-small.guard": {
+            "sources": 12,
+            "available": 6,
+            "accepted": 6,
+            "correct": 6,
+            "wrong": 0,
+            "on_missing": 0,
+            "missed": 0,
+            "loss": 0
+          },
+          "paraphrase-minilm": {
+            "sources": 12,
+            "available": 6,
+            "accepted": 10,
+            "correct": 5,
+            "wrong": 5,
+            "on_missing": 5,
+            "missed": 1,
+            "loss": 51
+          }
+        },
+        "effects": {
+          "e5-small": {
+            "screened": 9,
+            "no_measure": 1,
+            "unknown": 0,
+            "recovered": 0,
+            "lost": 0,
+            "shared_correct": 6,
+            "prevented": 4,
+            "introduced": 0,
+            "shared_errors": 0,
+            "saved": 40
+          },
+          "paraphrase-minilm": {
+            "screened": 10,
+            "no_measure": 0,
+            "unknown": 0,
+            "recovered": 0,
+            "lost": 0,
+            "shared_correct": 5,
+            "prevented": 5,
+            "introduced": 0,
+            "shared_errors": 0,
+            "saved": 50
+          },
+          "consensus": {
+            "screened": 7,
+            "no_measure": 0,
+            "unknown": 0,
+            "recovered": 0,
+            "lost": 0,
+            "shared_correct": 4,
+            "prevented": 3,
+            "introduced": 0,
+            "shared_errors": 0,
+            "saved": 30
+          }
+        },
+        "costs": {
+          "paraphrase-minilm.guard": {
+            "steps": 3,
+            "loads": 2,
+            "peak": 1188312,
+            "seconds": 4.9995751489987015,
+            "denials": 2,
+            "parity": 0
+          },
+          "consensus": {
+            "steps": 5,
+            "loads": 4,
+            "peak": 1188596,
+            "seconds": 10.48706013500123,
+            "denials": 2,
+            "parity": 0
+          },
+          "consensus.guard": {
+            "steps": 5,
+            "loads": 4,
+            "peak": 1188692,
+            "seconds": 9.53513832200042,
+            "denials": 2,
+            "parity": 0
+          },
+          "e5-small": {
+            "steps": 3,
+            "loads": 2,
+            "peak": 1188392,
+            "seconds": 4.777577736997046,
+            "denials": 2,
+            "parity": 0
+          },
+          "e5-small.guard": {
+            "steps": 3,
+            "loads": 2,
+            "peak": 1188328,
+            "seconds": 4.584323896000569,
+            "denials": 2,
+            "parity": 0
+          },
+          "paraphrase-minilm": {
+            "steps": 3,
+            "loads": 2,
+            "peak": 1188524,
+            "seconds": 4.4539262049984245,
+            "denials": 2,
+            "parity": 0
+          }
+        }
+      }
+    }
+  },
+  "elapsed": [
+    158.12398278600085,
+    132.9517850500015,
+    131.7154349170014,
+    100.88361615800022,
+    94.65087470000071,
+    116.70851293400119
+  ],
+  "accounting": {
+    "disjoint": {
+      "before": {
+        "sources": 47,
+        "available": 0,
+        "accepted": 1,
+        "correct": 0,
+        "wrong": 1,
+        "on_missing": 1,
+        "missed": 0,
+        "loss": 10
+      },
+      "after": {
+        "sources": 47,
+        "available": 0,
+        "accepted": 0,
+        "correct": 0,
+        "wrong": 0,
+        "on_missing": 0,
+        "missed": 0,
+        "loss": 0
+      },
+      "reason": "insufficient_alignment_support",
+      "audit": null,
+      "timing": [
+        {
+          "steps": 55,
+          "loads": 10,
+          "seconds": 33.98570075599855
+        },
+        {
+          "steps": 31,
+          "loads": 6,
+          "seconds": 19.172561305000272
+        }
+      ]
+    },
+    "partial": {
+      "before": {
+        "sources": 47,
+        "available": 24,
+        "accepted": 19,
+        "correct": 18,
+        "wrong": 1,
+        "on_missing": 1,
+        "missed": 6,
+        "loss": 16
+      },
+      "after": {
+        "sources": 47,
+        "available": 24,
+        "accepted": 18,
+        "correct": 18,
+        "wrong": 0,
+        "on_missing": 0,
+        "missed": 6,
+        "loss": 6
+      },
+      "reason": "reviewed",
+      "audit": {
+        "proposals": 29,
+        "compared": 8,
+        "uncompared": 21,
+        "conflicts": [
+          {
+            "source_line": 191,
+            "target_line": 116,
+            "dimensions": [
+              "percent"
+            ]
+          }
+        ]
+      },
+      "timing": [
+        {
+          "steps": 55,
+          "loads": 10,
+          "seconds": 31.29951816800167
+        },
+        {
+          "steps": 55,
+          "loads": 10,
+          "seconds": 32.08544569100195
+        }
+      ]
+    }
+  },
+  "gates": {
+    "no_lost": false,
+    "two_sources": true,
+    "precision": true,
+    "lower_loss": true
+  },
+  "promotion": false
+}

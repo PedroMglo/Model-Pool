@@ -1,0 +1,100 @@
+{
+  "budget": "One shared build 900 s, search including MCP fusion and audit 900 s, scoring including replay 900 s. 2700 s total for all variants across both domains. Charge full build to comparisons, no end-to-end single arm latency claim.",
+  "comparison": "Exact nonempty set precision and coverage per domain, separately for multiple intents. Score omissions, spurious intents, micro F1 and loss at price ten. Compare BM25, E5, MiniLM, every pair and triple. Equal weights RRF, top 16 lists and majority per intent among first three, plus corroboration and unanimous controls. Primary human review: majority per intent among first three from each provider, withhold unless all three providers agree on identical nonempty set. Compare with every single majority and unanimous control. No automatic decision. No empty-set successes.",
+  "criterion": "Require >=98% exact precision, >=30% coverage, lower loss than withholding and strictly positive lower endpoint on paired savings vs every individual rule in each domain. 2000 descriptive resamples of paired test folds, seed 20261218. Report qualified controls, ablations and multi-intent subgroup. No promotion or cross-source inference.",
+  "delivery": "d7b753784d321fbf4d834171b85ebc6db9e4d784ea9ed633dd8dc915c007a29d",
+  "design": "Each text once in each role per provider, independent of labels. Private MCP stdio preview and analyze in batches of 16. PT, EN ask and CLI on both ends per role and provider. No retry. Precompute embeddings only. Freeze scoring and search before ranking. No model changes.",
+  "engine": "3b4b7c5899655bce042b6d6c02fdd8a83d95861da4a820e140c05da5af6e2c25",
+  "files": {
+    "LICENSE": "7e7170e3cebf88a9f60c7b8421418323c09304da1af4d5e90f4da1dc1c8a2661",
+    "README.md": "c1ca71675835fd70587077297685c771c8844973ed10f595e0bb2adb883583d3",
+    "banking/fold0.json": "bc9544ba197f5f073d07beab056466997ad986077d1ee46b434a251568034d0c",
+    "banking/fold1.json": "ebe7cb30185e0884c9f6a20c8650636bb7ed0419d1a1a5608d63eb323f5df2ec",
+    "banking/fold10.json": "a61de5477bd09ac0baa4152705be278f819de5ae60226c65c19d341b01330f6f",
+    "banking/fold11.json": "cc01ca2a90f3da8c0e9d3762e59d1a84329bd357e5e9f17f490108ce5450b3a6",
+    "banking/fold12.json": "d47c38523d56a9ffff0ffc1e4daa14339a6e42dfbf7b29ede030f1cc659dd612",
+    "banking/fold13.json": "cb4c26ebecc7e68b8be0fafb4a691c9199fe6bb1368f0b549d29c6a1d6438fd1",
+    "banking/fold14.json": "2b5350380c0d13e9cdef211a02b7406d97be2a766081bdab9beba12035948b48",
+    "banking/fold15.json": "48ab8cf2a87cadfa3be845de6071f91cf22089b6618c471eceb749e6c719739e",
+    "banking/fold16.json": "29e3bce3fa74908b85ee8c595b17419ae8161414cd4eb682fc41a79abe93c2bc",
+    "banking/fold17.json": "4bf5dfe9d5114ef0300f970ed4c473eb7a9090900223a01af018e6a3e2a17bee",
+    "banking/fold18.json": "f4f514ae92501dbe009ef639f229558d966eb63066f6273327558b51b9fcf69a",
+    "banking/fold19.json": "c24f0fb42c4714d27f8639351c22df75e714e1e3e2451032d73452e4faa3942c",
+    "banking/fold2.json": "9ce7cc6605cfa7dcb07be2b5f6ecb6cc075db5f344c998963a7a0be34727db99",
+    "banking/fold3.json": "caff1b2b46503f85ae0ea2add66498857b341c87e87fa3dfbd3e8f12ee092fcd",
+    "banking/fold4.json": "2c5121f7bcdca72c5a790b6a5ab1de6e0d89f5e9c6038bfa36507942f91aae5e",
+    "banking/fold5.json": "fbc4252be25dfe5fd81b246eb51bcd9fccf509e43d29968832b99dcd0595449e",
+    "banking/fold6.json": "fc2cbe872188462202f0fa4abdc4ee3bb38df130530500cb29f0c58c7f130cf1",
+    "banking/fold7.json": "3029b8f9364ce6fc5ea202dc3b5d00b89a678cc90e49be0b865ace4cd944cea9",
+    "banking/fold8.json": "7c76964657343991ed2d2c874db11b679b35cbe9fbf1ab05259667c02fd87335",
+    "banking/fold9.json": "2d26f835b622d2c8bf83f4f29ebfc2cf5b1615f9cf7082e341f2cd77fd5d6a89",
+    "hotels/fold0.json": "16724351a44b5c8b32c84a827dcd8530f4d248c6fac4d309d88fd21245fca448",
+    "hotels/fold1.json": "123aeb21f3c73a47ce7df75ff28ba2cd318c9782f1c779e75e8e9322a36e68e7",
+    "hotels/fold10.json": "b5ed876c74026c5be1aa6ae3956134a89894e01baa410c1ded1e52e72750839e",
+    "hotels/fold11.json": "582d1de5ac593226182b5e32c146750b6678a9d6198aef4c0cdfe9ad8b077161",
+    "hotels/fold12.json": "f36349037466f2cc01430fef6b39ffadb0d4222396c7beae028cf07f333f897a",
+    "hotels/fold13.json": "ee9773b91c2e37ea566b4f09687b6951a5c44d36e22292cead93eb221904e06a",
+    "hotels/fold14.json": "722562aa47b087cbd432930064da2e080df0ada23000783a9493786125a22dad",
+    "hotels/fold15.json": "f2d34e8c75d1e49f29b905de61d6690ae6f85f4e040f6f72882e161a09e57c24",
+    "hotels/fold16.json": "dac95faf7ba946819714ec5e4e3014d0cf3e054634cc10f1ac9f7693a90280cb",
+    "hotels/fold17.json": "3e0a95d9c8097d40d8919b5405938c0088a80926d262f03c9234fc93a20a5d33",
+    "hotels/fold18.json": "1034017ae94f7eb50ecf2cfb4ef850c53e362506b69b02ee7c99f346eec16437",
+    "hotels/fold19.json": "b0140eecf03dd9e6cb251c1a4b42edff2f4ea2c74079a9988777ee7181ebb3e7",
+    "hotels/fold2.json": "517732b73e40ac30993ec9ca7e7531ca2e7abac829258391961836dd7ebdc2d6",
+    "hotels/fold3.json": "555561c4484df605b2d180f762559d013bc864b304a6619a172d582eff15f859",
+    "hotels/fold4.json": "a6c7459c085a09646a1c77de4c70a288076d2426a7f2f15c8838dc4e3d4ee9a6",
+    "hotels/fold5.json": "489b91cb4132083fc975b85cce9774602e9aa7af46db2b7561884af17e281453",
+    "hotels/fold6.json": "052e52bf41f87b24c5bbf246e871f6456b105230bd84a8f7f13ff65bedcc2cad",
+    "hotels/fold7.json": "aa7869f8031cd3caa94675cc92052afd8526cbaa81b400de665fb95ba4b62c6c",
+    "hotels/fold8.json": "1d20d1b1b0ff349f33649d219b2359828977fd9663ba758e4e9e67672a0954a2",
+    "hotels/fold9.json": "0346a8658c7e47750d7a8589cd8b3b3e22f8beed3074b6488daa4213f47b5966"
+  },
+  "hardware": "1ef47d20f0211de6ea03a85c8100c358aff2a4c8af851ab6080a75660a178166",
+  "helpers": {
+    "bitext.py": "5086f4555add6872f75efa2f24ff61c3d6386e2e8e3fdc6e629716dfea6134e0",
+    "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+    "delivery.py": "06ab2c9727b7c3846c3221c542baf79835f334df91221da8a9a28727eb98235b",
+    "disconnected_trial.py": "18ed05971ff11b4a8f7e2cee97759c37c1d5014a044ba06bf9c381dc67f3299b",
+    "entity_validation.py": "5f9d534b102ff66fa8899bcf85ec971ee860a12bd334714c55bd7384a2f5c1da",
+    "faquad_score.py": "b37f127d42be7e205c2d9073c0169b9226e374ec4a5e17657f976f377ed54058",
+    "horizon_trial.py": "ee6ecf12a09179ec96192abd9e2ccca4a44a953bb4bbc184da49025f294ea1e4",
+    "nlu_vectors.py": "887247afa1080a2a941a89b7750044ea42d7875b455ec7b504b6072b210828b2",
+    "retrieval_diagnostic.py": "6a0fb6d17b0e251ddd34afc5804bddab14dbec630474582d7b60989852fc87f7",
+    "squad_context.py": "d4abc48ff869805537ed151fafa7b5f400dac7a16ddb95d5ad4cf0b434986170",
+    "title_rank.py": "e4ca1e5d81ededaa780b84edf75f553c3a889c1c928d6173dd5cd2254d8e38f9",
+    "title_vectors.py": "5601c10124cd046a5ed0b5648792e8a1cbefab6ba69c1f2329df2bb4bb55553f"
+  },
+  "jobs": 6,
+  "network": {
+    "external_ipv6_routes": 0,
+    "interfaces": [
+      "lo"
+    ],
+    "ipv4_routes": 0
+  },
+  "numpy": "2.5.5",
+  "policy": {
+    "max_mib": 3500,
+    "max_seconds": 60,
+    "max_steps": 1,
+    "max_threads": 1
+  },
+  "prompts": [
+    "Vetoriza os textos",
+    "Embed the texts"
+  ],
+  "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "providers": {
+    "e5-small": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "paraphrase-minilm": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42"
+  },
+  "python": "3.12.13 (main, Aug  7 2026, 02:25:39) [Clang 22.1.3 ]",
+  "revision": "57ec275d8078af65b7731c2a98be812d844a6d6b",
+  "seconds": 900,
+  "sizes": {
+    "banking": 2071,
+    "hotels": 1009
+  },
+  "source": "PolyAI-LDN/task-specific-datasets, NLU++, Casanueva et al., 2022, CC BY 4.0. English. Private adaptation to multi-intent retrieval. No slot extraction.",
+  "split": "Official large, consecutive test pairs of folds 0-1 through 18-19, other eighteen as support, within domain. Keep all test rows. Remove normalized text duplicates of test from support, coalesce duplicates and drop conflicting annotations from support. Never consult test intents for its own prediction."
+}

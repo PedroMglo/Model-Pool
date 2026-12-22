@@ -1,0 +1,288 @@
+{
+  "wheel": "7f079b4eccd6dc3fe680fd5c34a4f45d02667934c4077318e8839a45a670fd94",
+  "adapter": "ee92ae37ffbb7156217684a12334008f547836586b8a25a5446147acdc6d9115",
+  "protocol": "2025-11-25",
+  "isolation": {
+    "interfaces": [
+      "lo"
+    ],
+    "ipv4_routes": 0,
+    "external_ipv6_routes": 0
+  },
+  "outcomes": {
+    "pt-short": {
+      "status": "error",
+      "errors": [
+        "step_budget"
+      ],
+      "steps": [
+        "rerank"
+      ],
+      "loads": 1,
+      "operations": [
+        "rerank"
+      ],
+      "evidence": 1,
+      "outputs": [],
+      "relation": null,
+      "first": null,
+      "ranked": []
+    },
+    "pt-excluded": {
+      "status": "error",
+      "errors": [
+        "model_excluded"
+      ],
+      "steps": [
+        "rerank",
+        "verify_claim"
+      ],
+      "loads": 1,
+      "operations": [
+        "rerank"
+      ],
+      "evidence": 1,
+      "outputs": [],
+      "relation": null,
+      "first": null,
+      "ranked": []
+    },
+    "pt-no_ranker": {
+      "status": "error",
+      "errors": [
+        "model_excluded"
+      ],
+      "steps": [
+        "rerank"
+      ],
+      "loads": 0,
+      "operations": [],
+      "evidence": 0,
+      "outputs": [],
+      "relation": null,
+      "first": null,
+      "ranked": []
+    },
+    "pt-long": {
+      "status": "error",
+      "errors": [
+        "step_budget"
+      ],
+      "steps": [
+        "embed",
+        "rerank"
+      ],
+      "loads": 2,
+      "operations": [
+        "embed",
+        "rerank"
+      ],
+      "evidence": 3,
+      "outputs": [],
+      "relation": null,
+      "first": null,
+      "ranked": []
+    },
+    "pt-separate": {
+      "status": "partial",
+      "errors": [
+        "model_excluded"
+      ],
+      "steps": [
+        "rerank",
+        "verify_claim"
+      ],
+      "loads": 1,
+      "operations": [
+        "rerank"
+      ],
+      "evidence": 1,
+      "outputs": [
+        "rerank"
+      ],
+      "relation": null,
+      "first": null,
+      "ranked": [
+        0,
+        1
+      ]
+    },
+    "pt-supported": {
+      "status": "ok",
+      "errors": [],
+      "steps": [
+        "rerank",
+        "verify_claim"
+      ],
+      "loads": 2,
+      "operations": [
+        "rerank",
+        "verify_claim"
+      ],
+      "evidence": 2,
+      "outputs": [
+        "verify"
+      ],
+      "relation": "entailment",
+      "first": 0,
+      "ranked": []
+    },
+    "pt-unrelated": {
+      "status": "ok",
+      "errors": [],
+      "steps": [
+        "rerank",
+        "verify_claim"
+      ],
+      "loads": 2,
+      "operations": [
+        "rerank",
+        "verify_claim"
+      ],
+      "evidence": 2,
+      "outputs": [
+        "verify"
+      ],
+      "relation": "entailment",
+      "first": 1,
+      "ranked": []
+    },
+    "en-short": {
+      "status": "error",
+      "errors": [
+        "step_budget"
+      ],
+      "steps": [
+        "rerank"
+      ],
+      "loads": 1,
+      "operations": [
+        "rerank"
+      ],
+      "evidence": 1,
+      "outputs": [],
+      "relation": null,
+      "first": null,
+      "ranked": []
+    },
+    "en-excluded": {
+      "status": "error",
+      "errors": [
+        "model_excluded"
+      ],
+      "steps": [
+        "rerank",
+        "verify_claim"
+      ],
+      "loads": 1,
+      "operations": [
+        "rerank"
+      ],
+      "evidence": 1,
+      "outputs": [],
+      "relation": null,
+      "first": null,
+      "ranked": []
+    },
+    "en-no_ranker": {
+      "status": "error",
+      "errors": [
+        "model_excluded"
+      ],
+      "steps": [
+        "rerank"
+      ],
+      "loads": 0,
+      "operations": [],
+      "evidence": 0,
+      "outputs": [],
+      "relation": null,
+      "first": null,
+      "ranked": []
+    },
+    "en-long": {
+      "status": "error",
+      "errors": [
+        "step_budget"
+      ],
+      "steps": [
+        "embed",
+        "rerank"
+      ],
+      "loads": 2,
+      "operations": [
+        "embed",
+        "rerank"
+      ],
+      "evidence": 3,
+      "outputs": [],
+      "relation": null,
+      "first": null,
+      "ranked": []
+    },
+    "en-separate": {
+      "status": "partial",
+      "errors": [
+        "model_excluded"
+      ],
+      "steps": [
+        "rerank",
+        "verify_claim"
+      ],
+      "loads": 1,
+      "operations": [
+        "rerank"
+      ],
+      "evidence": 1,
+      "outputs": [
+        "rerank"
+      ],
+      "relation": null,
+      "first": null,
+      "ranked": [
+        0,
+        1
+      ]
+    },
+    "en-supported": {
+      "status": "ok",
+      "errors": [],
+      "steps": [
+        "rerank",
+        "verify_claim"
+      ],
+      "loads": 2,
+      "operations": [
+        "rerank",
+        "verify_claim"
+      ],
+      "evidence": 2,
+      "outputs": [
+        "verify"
+      ],
+      "relation": "entailment",
+      "first": 0,
+      "ranked": []
+    },
+    "en-unrelated": {
+      "status": "error",
+      "errors": [
+        "step_budget"
+      ],
+      "steps": [
+        "rerank",
+        "verify_claim"
+      ],
+      "loads": 2,
+      "operations": [
+        "rerank",
+        "verify_claim"
+      ],
+      "evidence": 2,
+      "outputs": [],
+      "relation": null,
+      "first": null,
+      "ranked": []
+    }
+  }
+}

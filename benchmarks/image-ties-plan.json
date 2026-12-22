@@ -1,0 +1,55 @@
+{
+  "audit": "Single stdio client, fresh grants and revocations, preview every request, alternate specialist order. Every 64th beginning at zero also check exclusion and PT/EN ask and CLI. CLIP comparison uses only image vector and representation identity. No credit for missing outputs. Freeze all descriptors before opening class annotations.",
+  "case_seconds": 500,
+  "comparison": "Mean nDCG@10 vs both specialists, hash, RRF, rerank. First-place annotated overlap and repeat after excluding person. Descriptive paired bootstrap by query, correlated through shared candidates. Report losses as well as recoveries. Count every extraction once. Consumer computes rankings.",
+  "dataset": "698c5ecbbc6be7cc45db15eead906d4f21a7387e0cf111f360f3b71ec63ffc03",
+  "eligible": 857,
+  "engine": "03d54c8a82e3d3feebfe406ae6e67cbc60c33b87088b6e48df45ce8ba42cbc4d",
+  "hardware": "b078f061d1ed280272af558b93dc7cc4d228cc19f3b5f96227f49dd222c991ad",
+  "helpers": {
+    "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+    "coco_inventory.py": "62676ddbc608869c45612094593340af6a7357f2beb426ea62426a64141a1cde",
+    "disconnected_trial.py": "18ed05971ff11b4a8f7e2cee97759c37c1d5014a044ba06bf9c381dc67f3299b",
+    "horizon_trial.py": "ee6ecf12a09179ec96192abd9e2ccca4a44a953bb4bbc184da49025f294ea1e4",
+    "image_index.py": "ec7fa23d4776cbf5cc49905fda6b1ec9f856db846c1c7359ea7d06bfb5248a97",
+    "image_index_resume.py": "3b3bb6dd7b5eb3432a330bfbef6d14aec600a0e4e2491a918cd59f210021f1c4",
+    "image_index_score.py": "11e68d10a9695501220cb6e56497195e5cdaae924b58259a8d098ca1657b9a62",
+    "image_ties.py": "a61395c2a93a68c141d7f14aa9a51450cb3484044121fd4f6182d80ac4448784",
+    "isolation_probe.py": "baef16422f7bd164c8f02a5336391f901839c1f31cd77c6bbf5c66bc3d551c55",
+    "olm_review.py": "98690e3d0dcd8bcf43acbe21e33c7c2f72818ac4308ee40ba89f040860118780",
+    "paired.py": "ee9014bfa4bc4918b30dd8bed73a5e658c404b1938ca7122a8039216bfe34516"
+  },
+  "isolation": {
+    "external_ipv6_routes": 0,
+    "interfaces": [
+      "lo"
+    ],
+    "ipv4_routes": 0
+  },
+  "license": 4,
+  "method": "Reproduce the original five rankings. Primary ties ranks all positive predicted class overlaps by descending Jaccard, then CLIP cosine within ties, then hash. Append zero-overlap CLIP neighbors. Secondary ties_positive omits this fallback. All controls share the two descriptors and case limits. No class annotations or filenames supplied as hints. Same missing reply and query denominators as original.",
+  "models": {
+    "clip-int8": "6b7c523703ae26e39be4b03774966f8571c7f523",
+    "yolos-int8": "4c9a10a995f309a4183e74e0f5e9963418e7462d"
+  },
+  "partition": "30f2af18fb55eb7597edf1a88b6560a532bc86d74bcb190733ed9895de50bc12",
+  "policy": {
+    "max_mib": 2048,
+    "max_seconds": 55,
+    "max_steps": 1,
+    "max_threads": 1
+  },
+  "population": 256,
+  "prompts": {
+    "detect_objects": [
+      "Identifica os objetos na imagem.",
+      "Identify objects in the image."
+    ],
+    "embed_image": [
+      "Pesquisa visual \"a photograph\"",
+      "Visual search \"a photograph\""
+    ]
+  },
+  "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "scope": "Second 256 distinct images by original JPEG SHA256 from the same license 4 population. Disjoint from the previous retrieval index. Known COCO detection set. No independent promotion."
+}

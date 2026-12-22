@@ -1,0 +1,584 @@
+{
+  "measured": 846,
+  "receipt": {
+    "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+    "engine": "e60444c96681c796bdadc063caf348d2df022392463900a63bae75e3a42facf1",
+    "pins": {
+      "e5-small": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+      "paraphrase-minilm": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
+      "mmarco-minilm": "1427fd652930e4ba29e8149678df786c240d8825"
+    },
+    "inventory": "11f439c59e712059f712d2058c7d7915b8a8b5257e1005093b36b1d49da469f9",
+    "adapter": "2bf2244c7edd2242b489c672a98c5c9d8c2a25b15116f376c7d515c2687ad686",
+    "helpers": {
+      "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+      "media_inventory.py": "f14a7de71e8161c669aec9a10817ba5c49e627bdedde5b9d8ee1140dcf355148",
+      "mmlong_rank.py": "fd47c9f8e890b2f40492ec9fd6d9b11c9548d0a6ec41859c674bdede94011aff",
+      "retrieval_diagnostic.py": "6a0fb6d17b0e251ddd34afc5804bddab14dbec630474582d7b60989852fc87f7",
+      "scifact_score.py": "da5f1a68c02e84a8c9025c536933893e5a18b6db93d458f6f17b707ea9a3bdea",
+      "scifact.py": "e77b8b2555a51b2ba1f8d0e12f400697cf4ba899133e5fa9775b88b6ea748fbb",
+      "olm_review.py": "98690e3d0dcd8bcf43acbe21e33c7c2f72818ac4308ee40ba89f040860118780",
+      "qmsum_score.py": "207b1b0108de575f36532ccf366905b89ea034adb321ec769f7243c9ab7fcb69",
+      "paired.py": "ee9014bfa4bc4918b30dd8bed73a5e658c404b1938ca7122a8039216bfe34516"
+    },
+    "policy": {
+      "max_seconds": 90,
+      "max_threads": 1,
+      "max_mib": 3500,
+      "max_steps": 3
+    },
+    "case_seconds": 600,
+    "prompts": [
+      "Ordena as passagens por relev\u00e2ncia",
+      "Rank passages by relevance"
+    ],
+    "language": "en",
+    "block": 8,
+    "parity": "every hundredth global query, cross-encoder only",
+    "scope": "supplied transcripts only. All specific questions. Keep official splits separate, group by shared AMI participants.",
+    "strategy": "Joint retrieval within a meeting. Non-overlapping blocks of eight consecutive turns. BM25 over whole blocks, then one window per block as in D03. Return the entire selected block. No inferred text for unheard audio.",
+    "primary": "macro per-query turn F1 of consensus_three on test against BM25 first three and rerankers. Report both any and full interval coverage.",
+    "recovery": {
+      "original": "0ab14c75e839eb742b63afda8ab3c345579fa387ae1f6071037129279e5db04e",
+      "adapter": "79cea6985dde2e9526f9872bee33a43676ae0b0b87603c24a7461ecbc24cdee4",
+      "scorer": "00810f3424c2eee5f5659b6d2ed4235514abcac3a771a73cd3c3144216b9de6f",
+      "prefix": "72a85f114e055098ecb009d9d20506deb6261807e9023079cfe9751b78a266b8",
+      "log": "1e2903404d46c14b15030fd7b10a9a7b7106aff759c361008fe63c2e9ac7306f",
+      "calls": 1219,
+      "accounted": 1217,
+      "interrupted": 302,
+      "reason": "SIGTERM. Preserve saved outputs. Exclude unsaved MCP outputs for the in-flight query, keep the full lexical control. Timing omits prior setup and interruption."
+    }
+  },
+  "sealed": "a9679ca4cbd80d75de967003155002261c748bbcdc325815c242cd154befba20",
+  "resume_seconds": 5784.614569136989,
+  "setup": 19.226193347014487,
+  "splits": {
+    "train": {
+      "scores": {
+        "bm25": {
+          "queries": 593,
+          "macro_f1": 0.11773821719927936,
+          "interval": [
+            0.09795565974470928,
+            0.1369016083581124
+          ],
+          "micro_f1": 0.06367934759033532,
+          "intervals": 687,
+          "intersected": 258,
+          "contained": 9,
+          "predicted": 4743,
+          "relevant": 41363,
+          "correct": 1468
+        },
+        "bm25_three": {
+          "queries": 593,
+          "macro_f1": 0.1736300131305601,
+          "interval": [
+            0.1533415466644159,
+            0.19117271077215506
+          ],
+          "micro_f1": 0.1302486237541827,
+          "intervals": 687,
+          "intersected": 419,
+          "contained": 33,
+          "predicted": 14223,
+          "relevant": 41363,
+          "correct": 3620
+        },
+        "consensus_three": {
+          "queries": 593,
+          "macro_f1": 0.086174261514202,
+          "interval": [
+            0.06836621865914712,
+            0.10494164901318949
+          ],
+          "micro_f1": 0.061331634558355115,
+          "intervals": 687,
+          "intersected": 187,
+          "contained": 12,
+          "predicted": 4160,
+          "relevant": 41363,
+          "correct": 1396
+        },
+        "cooperative": {
+          "queries": 593,
+          "macro_f1": 0.11323019398420738,
+          "interval": [
+            0.09078597208448311,
+            0.13550678583669024
+          ],
+          "micro_f1": 0.06310532030401737,
+          "intervals": 687,
+          "intersected": 251,
+          "contained": 7,
+          "predicted": 4687,
+          "relevant": 41363,
+          "correct": 1453
+        },
+        "cross": {
+          "queries": 593,
+          "macro_f1": 0.11310345910112926,
+          "interval": [
+            0.09261269908868339,
+            0.13306191833814815
+          ],
+          "micro_f1": 0.06245388655006293,
+          "intervals": 687,
+          "intersected": 252,
+          "contained": 9,
+          "predicted": 4719,
+          "relevant": 41363,
+          "correct": 1439
+        },
+        "e5": {
+          "queries": 593,
+          "macro_f1": 0.10459086978740688,
+          "interval": [
+            0.08532230158853064,
+            0.1227934181532077
+          ],
+          "micro_f1": 0.0602247581030069,
+          "intervals": 687,
+          "intersected": 238,
+          "contained": 7,
+          "predicted": 4731,
+          "relevant": 41363,
+          "correct": 1388
+        },
+        "refuse": {
+          "queries": 593,
+          "macro_f1": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "micro_f1": 0.0,
+          "intervals": 687,
+          "intersected": 0,
+          "contained": 0,
+          "predicted": 0,
+          "relevant": 41363,
+          "correct": 0
+        },
+        "snippets": {
+          "queries": 593,
+          "macro_f1": 0.09805538359543088,
+          "interval": [
+            0.07873298154091313,
+            0.11657713623258577
+          ],
+          "micro_f1": 0.055533862640461625,
+          "intervals": 687,
+          "intersected": 231,
+          "contained": 6,
+          "predicted": 4735,
+          "relevant": 41363,
+          "correct": 1280
+        },
+        "unanimous": {
+          "queries": 593,
+          "macro_f1": 0.06639929045306404,
+          "interval": [
+            0.051364476670421634,
+            0.08159403969724796
+          ],
+          "micro_f1": 0.03750659116440083,
+          "intervals": 687,
+          "intersected": 147,
+          "contained": 4,
+          "predicted": 2256,
+          "relevant": 41363,
+          "correct": 818
+        },
+        "shortlist": {
+          "queries": 593,
+          "macro_f1": 0.21298463152678362,
+          "interval": [
+            0.19802849793539576,
+            0.22840346133627473
+          ],
+          "micro_f1": 0.22920786569757984,
+          "intervals": 687,
+          "intersected": 638,
+          "contained": 170,
+          "predicted": 75448,
+          "relevant": 41363,
+          "correct": 13387
+        }
+      },
+      "consensus_minus_bm25_three": {
+        "n": 593,
+        "units": 25,
+        "improved": 121,
+        "worse": 285,
+        "unchanged": 187,
+        "delta": -0.0874557516163581,
+        "interval": [
+          -0.1023160983686438,
+          -0.07136772195980365
+        ]
+      }
+    },
+    "val": {
+      "scores": {
+        "bm25": {
+          "queries": 125,
+          "macro_f1": 0.05384437525898598,
+          "interval": [
+            0.04202978876977357,
+            0.0683264458038365
+          ],
+          "micro_f1": 0.03295608872793119,
+          "intervals": 132,
+          "intersected": 34,
+          "contained": 2,
+          "predicted": 1000,
+          "relevant": 10045,
+          "correct": 182
+        },
+        "bm25_three": {
+          "queries": 125,
+          "macro_f1": 0.11246020145111543,
+          "interval": [
+            0.103167416474645,
+            0.12377440527176646
+          ],
+          "micro_f1": 0.09000996703212451,
+          "intervals": 132,
+          "intersected": 73,
+          "contained": 3,
+          "predicted": 2998,
+          "relevant": 10045,
+          "correct": 587
+        },
+        "consensus_three": {
+          "queries": 125,
+          "macro_f1": 0.09064632451520051,
+          "interval": [
+            0.06783815585736251,
+            0.11785606958069142
+          ],
+          "micro_f1": 0.05228041312494287,
+          "intervals": 132,
+          "intersected": 36,
+          "contained": 2,
+          "predicted": 896,
+          "relevant": 10045,
+          "correct": 286
+        },
+        "cooperative": {
+          "queries": 125,
+          "macro_f1": 0.084308324814021,
+          "interval": [
+            0.053613070305474006,
+            0.12897944588085522
+          ],
+          "micro_f1": 0.04802029537011869,
+          "intervals": 132,
+          "intersected": 40,
+          "contained": 1,
+          "predicted": 992,
+          "relevant": 10045,
+          "correct": 265
+        },
+        "cross": {
+          "queries": 125,
+          "macro_f1": 0.0922631854760007,
+          "interval": [
+            0.052845068285691334,
+            0.15294250714421612
+          ],
+          "micro_f1": 0.04780443639655953,
+          "intervals": 132,
+          "intersected": 44,
+          "contained": 2,
+          "predicted": 1000,
+          "relevant": 10045,
+          "correct": 264
+        },
+        "e5": {
+          "queries": 125,
+          "macro_f1": 0.09581622810624828,
+          "interval": [
+            0.07386118676916242,
+            0.12034678100639644
+          ],
+          "micro_f1": 0.0590312358533273,
+          "intervals": 132,
+          "intersected": 48,
+          "contained": 3,
+          "predicted": 1000,
+          "relevant": 10045,
+          "correct": 326
+        },
+        "refuse": {
+          "queries": 125,
+          "macro_f1": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "micro_f1": 0.0,
+          "intervals": 132,
+          "intersected": 0,
+          "contained": 0,
+          "predicted": 0,
+          "relevant": 10045,
+          "correct": 0
+        },
+        "snippets": {
+          "queries": 125,
+          "macro_f1": 0.06531823834072471,
+          "interval": [
+            0.03719527203559201,
+            0.10559752010188286
+          ],
+          "micro_f1": 0.03241872679525491,
+          "intervals": 132,
+          "intersected": 31,
+          "contained": 2,
+          "predicted": 998,
+          "relevant": 10045,
+          "correct": 179
+        },
+        "unanimous": {
+          "queries": 125,
+          "macro_f1": 0.058742095340041385,
+          "interval": [
+            0.029369204018021292,
+            0.10501915472054621
+          ],
+          "micro_f1": 0.029864852093374916,
+          "intervals": 132,
+          "intersected": 25,
+          "contained": 1,
+          "predicted": 536,
+          "relevant": 10045,
+          "correct": 158
+        },
+        "shortlist": {
+          "queries": 125,
+          "macro_f1": 0.1845282131515058,
+          "interval": [
+            0.17562473298891595,
+            0.19669945142043946
+          ],
+          "micro_f1": 0.20670047641001998,
+          "intervals": 132,
+          "intersected": 117,
+          "contained": 15,
+          "predicted": 15983,
+          "relevant": 10045,
+          "correct": 2690
+        }
+      },
+      "consensus_minus_bm25_three": {
+        "n": 125,
+        "units": 5,
+        "improved": 30,
+        "worse": 49,
+        "unchanged": 46,
+        "delta": -0.021813876935914942,
+        "interval": [
+          -0.035377567058773596,
+          -0.005918335691075029
+        ]
+      }
+    },
+    "test": {
+      "scores": {
+        "bm25": {
+          "queries": 129,
+          "macro_f1": 0.09488581078371588,
+          "interval": [
+            0.07889643702593249,
+            0.11001050217951408
+          ],
+          "micro_f1": 0.05018686599038975,
+          "intervals": 162,
+          "intersected": 53,
+          "contained": 1,
+          "predicted": 1032,
+          "relevant": 10206,
+          "correct": 282
+        },
+        "bm25_three": {
+          "queries": 129,
+          "macro_f1": 0.16186583046725384,
+          "interval": [
+            0.13748078172005895,
+            0.18741207201193424
+          ],
+          "micro_f1": 0.11557562076749435,
+          "intervals": 162,
+          "intersected": 98,
+          "contained": 5,
+          "predicted": 3084,
+          "relevant": 10206,
+          "correct": 768
+        },
+        "consensus_three": {
+          "queries": 129,
+          "macro_f1": 0.08608009316538617,
+          "interval": [
+            0.06018673760612534,
+            0.11830675141055211
+          ],
+          "micro_f1": 0.05826290235569142,
+          "intervals": 162,
+          "intersected": 44,
+          "contained": 3,
+          "predicted": 916,
+          "relevant": 10206,
+          "correct": 324
+        },
+        "cooperative": {
+          "queries": 129,
+          "macro_f1": 0.09265900546897288,
+          "interval": [
+            0.06982294065463975,
+            0.10879793072347821
+          ],
+          "micro_f1": 0.05305323126223963,
+          "intervals": 162,
+          "intersected": 50,
+          "contained": 1,
+          "predicted": 1028,
+          "relevant": 10206,
+          "correct": 298
+        },
+        "cross": {
+          "queries": 129,
+          "macro_f1": 0.10836130137532206,
+          "interval": [
+            0.0778379486461025,
+            0.14451757587483813
+          ],
+          "micro_f1": 0.05786006765177141,
+          "intervals": 162,
+          "intersected": 55,
+          "contained": 1,
+          "predicted": 1028,
+          "relevant": 10206,
+          "correct": 325
+        },
+        "e5": {
+          "queries": 129,
+          "macro_f1": 0.08572641643564606,
+          "interval": [
+            0.0635586813910937,
+            0.12004279943862876
+          ],
+          "micro_f1": 0.05054280121017975,
+          "intervals": 162,
+          "intersected": 46,
+          "contained": 2,
+          "predicted": 1032,
+          "relevant": 10206,
+          "correct": 284
+        },
+        "refuse": {
+          "queries": 129,
+          "macro_f1": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "micro_f1": 0.0,
+          "intervals": 162,
+          "intersected": 0,
+          "contained": 0,
+          "predicted": 0,
+          "relevant": 10206,
+          "correct": 0
+        },
+        "snippets": {
+          "queries": 129,
+          "macro_f1": 0.09707641990625754,
+          "interval": [
+            0.08465796946583952,
+            0.11878403924109884
+          ],
+          "micro_f1": 0.05161060686954974,
+          "intervals": 162,
+          "intersected": 50,
+          "contained": 0,
+          "predicted": 1032,
+          "relevant": 10206,
+          "correct": 290
+        },
+        "unanimous": {
+          "queries": 129,
+          "macro_f1": 0.0635148864496852,
+          "interval": [
+            0.044734161123429414,
+            0.08366026326254923
+          ],
+          "micro_f1": 0.034288926363125354,
+          "intervals": 162,
+          "intersected": 30,
+          "contained": 0,
+          "predicted": 468,
+          "relevant": 10206,
+          "correct": 183
+        },
+        "shortlist": {
+          "queries": 129,
+          "macro_f1": 0.22073341712564,
+          "interval": [
+            0.20430314514140616,
+            0.24426781948209192
+          ],
+          "micro_f1": 0.23546163069544365,
+          "intervals": 162,
+          "intersected": 151,
+          "contained": 27,
+          "predicted": 16482,
+          "relevant": 10206,
+          "correct": 3142
+        }
+      },
+      "consensus_minus_bm25_three": {
+        "n": 129,
+        "units": 5,
+        "improved": 18,
+        "worse": 68,
+        "unchanged": 43,
+        "delta": -0.07578573730186766,
+        "interval": [
+          -0.10436119282954935,
+          -0.04934277845535625
+        ]
+      }
+    }
+  },
+  "audits": 9,
+  "equal": {
+    "pt": 9,
+    "en": 9,
+    "cli": 9
+  },
+  "shortened": 9390,
+  "passages": 13516,
+  "peak_kib": 1203196,
+  "p50": 11.209005595725843,
+  "p95": 20.60699378072133,
+  "case_max": 36.399981637735266,
+  "methods": {
+    "rerank": {
+      "statuses": {
+        "ok": 846,
+        "interrupted": 1
+      },
+      "seconds": 4079.1590095191495
+    },
+    "cooperative": {
+      "statuses": {
+        "ok": 846,
+        "interrupted": 1
+      },
+      "seconds": 6307.2194471816765
+    }
+  }
+}

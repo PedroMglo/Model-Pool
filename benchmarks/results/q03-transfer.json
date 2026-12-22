@@ -1,0 +1,6306 @@
+{
+  "receipt": {
+    "lock": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+    "engine": "d9c395f2e74106e1ae4cb836e919f1904f113c43524d2119caf1c8c8af5ebd4e",
+    "adapter": "ac61f63b637d6e2aeec7552f86dc1e425c726da281f8879e051f57ca4f052457",
+    "inventory": "131b8e1731a75a4d13efd62dc26e36f101b9b87231fe35a811fd0a3f6f8726f0",
+    "helpers": {
+      "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+      "tsb_review.py": "67fc055267827766a0dd8063ffeb131c747cbc8dd81ed57a2f06cb90270deb0d",
+      "tsb_sources.py": "a8a892bae5bfe45bfc5bbc07425d6b0500990e81941955194e995e24f8212ac9",
+      "tsb_score.py": "09f3b67b59b054cb4dd75fd7f36f91a3e49dd344cec2ad492f7a8bec92d92676",
+      "m4_weekly.py": "7113847163b4a81f3375dc7a84e59fd88e416abbf64ca0721be888e72fda5dfc"
+    },
+    "metric": {
+      "window": 100,
+      "version": "opt",
+      "thresholds": 250,
+      "mad_threshold": 3.0
+    },
+    "metric_sha256": "1fcddedf5ada1d5221f39ee568c7fddb9e7181bd7e1c19636c2cbecf40c97707",
+    "policy": {
+      "max_seconds": 60,
+      "max_steps": 1,
+      "max_mib": 1024,
+      "max_threads": 1
+    },
+    "case_seconds": 1200,
+    "prompts": [
+      "Deteta anomalias",
+      "Detect anomalies"
+    ],
+    "scope": "All univariate TODS, SMD and Exathlon. Consecutive 1024-sample blocks including short final blocks. Retrospective only. No labels or tuning. Per-file evaluation, no independence assumed between channels.",
+    "short": "Under 32 samples the temporal method abstains. Assign neutral zero score and no alert. Include these observations in scoring.",
+    "joint": "Minimum of sign-reversed Isolation Forest score divided by 0.1 and sign-reversed temporal score divided by 6. Positive iff both flag. Fixed scale factors, no fitting.",
+    "parity": "First window per method and file via PT, EN and CLI. Compare scores and alerts with structured MCP."
+  },
+  "sealed": "fd53d34fed07b49281cdf4030b80261791173718c546a20210567c48c7e34bd0",
+  "series": {
+    "TSB-AD-U/178_SMD_id_1_Facility_tr_6000_1st_10609.csv": {
+      "missing": 0,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "peak_kib": 133176,
+      "elapsed": 139.55346769100288,
+      "source": "SMD",
+      "split": "evaluation",
+      "n": 24000,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.04794335443618835,
+          "events": 4,
+          "detected": 4,
+          "alerts": 545,
+          "matched": 14,
+          "event_precision": 0.025688073394495414,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.055374487256026665,
+          "events": 4,
+          "detected": 4,
+          "alerts": 240,
+          "matched": 10,
+          "event_precision": 0.041666666666666664,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.03936072764154944,
+          "events": 4,
+          "detected": 1,
+          "alerts": 2,
+          "matched": 1,
+          "event_precision": 0.5,
+          "event_coverage": 0.25
+        },
+        "agreement": {
+          "vus_pr": 0.05691103248524691,
+          "events": 4,
+          "detected": 4,
+          "alerts": 151,
+          "matched": 8,
+          "event_precision": 0.052980132450331126,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 93.0373828188749,
+        "temporal": 23.880232238094322,
+        "robust": 0.01085004402557388,
+        "agreement": 116.92655587592162
+      },
+      "windows": 24,
+      "first_seconds": {
+        "retrospective": 3.1908414549543522,
+        "temporal": 1.1778949029976502,
+        "robust": 0.0004492469597607851,
+        "agreement": 0.00037457700818777084
+      }
+    },
+    "TSB-AD-U/179_SMD_id_2_Facility_tr_5925_1st_17580.csv": {
+      "missing": 0,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "peak_kib": 133908,
+      "elapsed": 114.44254605902825,
+      "source": "SMD",
+      "split": "evaluation",
+      "n": 23703,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.043564666519592184,
+          "events": 1,
+          "detected": 1,
+          "alerts": 1347,
+          "matched": 10,
+          "event_precision": 0.007423904974016332,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.24269486229249296,
+          "events": 1,
+          "detected": 1,
+          "alerts": 340,
+          "matched": 36,
+          "event_precision": 0.10588235294117647,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.595143360504552,
+          "events": 1,
+          "detected": 1,
+          "alerts": 28,
+          "matched": 8,
+          "event_precision": 0.2857142857142857,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.13503850312165835,
+          "events": 1,
+          "detected": 1,
+          "alerts": 316,
+          "matched": 35,
+          "event_precision": 0.11075949367088607,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 82.99055002210662,
+        "temporal": 18.90087405894883,
+        "robust": 0.012135019875131547,
+        "agreement": 101.8981918360223
+      },
+      "windows": 24,
+      "first_seconds": {
+        "retrospective": 3.66247162403306,
+        "temporal": 0.6405085140140727,
+        "robust": 0.00046421599108725786,
+        "agreement": 0.0003114870050922036
+      }
+    },
+    "TSB-AD-U/180_SMD_id_3_Facility_tr_5925_1st_17580.csv": {
+      "missing": 0,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "peak_kib": 132648,
+      "elapsed": 119.19726877100766,
+      "source": "SMD",
+      "split": "evaluation",
+      "n": 23703,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.049968932083663896,
+          "events": 1,
+          "detected": 1,
+          "alerts": 585,
+          "matched": 14,
+          "event_precision": 0.023931623931623933,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.030965349680643278,
+          "events": 1,
+          "detected": 1,
+          "alerts": 604,
+          "matched": 11,
+          "event_precision": 0.018211920529801324,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.4441063191966988,
+          "events": 1,
+          "detected": 1,
+          "alerts": 605,
+          "matched": 12,
+          "event_precision": 0.019834710743801654,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.037156412182338554,
+          "events": 1,
+          "detected": 1,
+          "alerts": 585,
+          "matched": 14,
+          "event_precision": 0.023931623931623933,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 81.70573389111087,
+        "temporal": 19.410723265900742,
+        "robust": 0.012542440963443369,
+        "agreement": 101.12360797310248
+      },
+      "windows": 24,
+      "first_seconds": {
+        "retrospective": 3.9505923480028287,
+        "temporal": 0.915377051976975,
+        "robust": 0.0005213039694353938,
+        "agreement": 0.00040058500599116087
+      }
+    },
+    "TSB-AD-U/181_SMD_id_4_Facility_tr_5000_1st_15144.csv": {
+      "missing": 0,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "peak_kib": 133752,
+      "elapsed": 105.52500536094885,
+      "source": "SMD",
+      "split": "evaluation",
+      "n": 20000,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.1317991493249488,
+          "events": 3,
+          "detected": 3,
+          "alerts": 534,
+          "matched": 32,
+          "event_precision": 0.0599250936329588,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.10972895708427015,
+          "events": 3,
+          "detected": 3,
+          "alerts": 776,
+          "matched": 106,
+          "event_precision": 0.13659793814432988,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.09519639719115991,
+          "events": 3,
+          "detected": 3,
+          "alerts": 77,
+          "matched": 6,
+          "event_precision": 0.07792207792207792,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.12134567674055571,
+          "events": 3,
+          "detected": 3,
+          "alerts": 647,
+          "matched": 95,
+          "event_precision": 0.14683153013910355,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 74.18176670512185,
+        "temporal": 18.810536836856045,
+        "robust": 0.008367063070181757,
+        "agreement": 92.99803913297364
+      },
+      "windows": 20,
+      "first_seconds": {
+        "retrospective": 3.0652812279877253,
+        "temporal": 0.5260269640129991,
+        "robust": 0.0004788330406881869,
+        "agreement": 0.00032736797584220767
+      }
+    },
+    "TSB-AD-U/182_SMD_id_5_Facility_tr_7174_1st_21230.csv": {
+      "missing": 24,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "peak_kib": 134084,
+      "elapsed": 104.41996378399199,
+      "source": "SMD",
+      "split": "dev",
+      "n": 28696,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.06531885837774472,
+          "events": 3,
+          "detected": 3,
+          "alerts": 1239,
+          "matched": 6,
+          "event_precision": 0.004842615012106538,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.027745675121233094,
+          "events": 3,
+          "detected": 2,
+          "alerts": 44,
+          "matched": 7,
+          "event_precision": 0.1590909090909091,
+          "event_coverage": 0.6666666666666666
+        },
+        "robust": {
+          "vus_pr": 0.018118430825520105,
+          "events": 3,
+          "detected": 1,
+          "alerts": 26,
+          "matched": 2,
+          "event_precision": 0.07692307692307693,
+          "event_coverage": 0.3333333333333333
+        },
+        "agreement": {
+          "vus_pr": 0.025185961787370977,
+          "events": 3,
+          "detected": 2,
+          "alerts": 44,
+          "matched": 7,
+          "event_precision": 0.1590909090909091,
+          "event_coverage": 0.6666666666666666
+        }
+      },
+      "seconds": {
+        "retrospective": 77.14554023212986,
+        "temporal": 14.289584150072187,
+        "robust": 0.020810483198147267,
+        "agreement": 91.44330456334865
+      },
+      "windows": 29,
+      "first_seconds": {
+        "retrospective": 2.895277378964238,
+        "temporal": 0.6466387360123917,
+        "robust": 0.0004707580083049834,
+        "agreement": 0.0003241710364818573
+      }
+    },
+    "TSB-AD-U/183_SMD_id_6_Facility_tr_5925_1st_17580.csv": {
+      "missing": 0,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "peak_kib": 134800,
+      "elapsed": 87.91117537399987,
+      "source": "SMD",
+      "split": "evaluation",
+      "n": 23703,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.08837081145184483,
+          "events": 1,
+          "detected": 1,
+          "alerts": 591,
+          "matched": 8,
+          "event_precision": 0.01353637901861252,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.4542854145390141,
+          "events": 1,
+          "detected": 1,
+          "alerts": 110,
+          "matched": 28,
+          "event_precision": 0.2545454545454545,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.7662212935901946,
+          "events": 1,
+          "detected": 1,
+          "alerts": 18,
+          "matched": 4,
+          "event_precision": 0.2222222222222222,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.26813792021992416,
+          "events": 1,
+          "detected": 1,
+          "alerts": 107,
+          "matched": 26,
+          "event_precision": 0.24299065420560748,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 62.52528703806456,
+        "temporal": 14.373869887029286,
+        "robust": 0.010536554967984557,
+        "agreement": 76.90719209506642
+      },
+      "windows": 24,
+      "first_seconds": {
+        "retrospective": 2.5570264169946313,
+        "temporal": 0.7413194719702005,
+        "robust": 0.0004717920091934502,
+        "agreement": 0.0002409660373814404
+      }
+    },
+    "TSB-AD-U/184_SMD_id_7_Facility_tr_7119_1st_15849.csv": {
+      "missing": 0,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "peak_kib": 132516,
+      "elapsed": 97.29237288294826,
+      "source": "SMD",
+      "split": "evaluation",
+      "n": 28479,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.13867554539113708,
+          "events": 8,
+          "detected": 8,
+          "alerts": 2630,
+          "matched": 337,
+          "event_precision": 0.12813688212927757,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.11923307342204376,
+          "events": 8,
+          "detected": 8,
+          "alerts": 5290,
+          "matched": 566,
+          "event_precision": 0.10699432892249527,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.1552776573052142,
+          "events": 8,
+          "detected": 8,
+          "alerts": 793,
+          "matched": 159,
+          "event_precision": 0.2005044136191677,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.17425780798935475,
+          "events": 8,
+          "detected": 8,
+          "alerts": 2622,
+          "matched": 329,
+          "event_precision": 0.12547673531655226,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 69.15920961706433,
+        "temporal": 16.118476475880016,
+        "robust": 0.01291393709834665,
+        "agreement": 85.28614316182211
+      },
+      "windows": 28,
+      "first_seconds": {
+        "retrospective": 2.745732221985236,
+        "temporal": 0.6301318899495527,
+        "robust": 0.0005073689972050488,
+        "agreement": 0.00029787298990413547
+      }
+    },
+    "TSB-AD-U/185_SMD_id_8_Facility_tr_5000_1st_15144.csv": {
+      "missing": 0,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "peak_kib": 133440,
+      "elapsed": 60.875624760985374,
+      "source": "SMD",
+      "split": "evaluation",
+      "n": 20000,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.13059157154592171,
+          "events": 3,
+          "detected": 3,
+          "alerts": 964,
+          "matched": 30,
+          "event_precision": 0.03112033195020747,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.21286093649991986,
+          "events": 3,
+          "detected": 3,
+          "alerts": 327,
+          "matched": 62,
+          "event_precision": 0.18960244648318042,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.11503139614296141,
+          "events": 3,
+          "detected": 3,
+          "alerts": 140,
+          "matched": 8,
+          "event_precision": 0.05714285714285714,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.20331157968568972,
+          "events": 3,
+          "detected": 3,
+          "alerts": 314,
+          "matched": 62,
+          "event_precision": 0.19745222929936307,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 42.84199183282908,
+        "temporal": 8.284227774944156,
+        "robust": 0.007599381031468511,
+        "agreement": 51.13173216104042
+      },
+      "windows": 20,
+      "first_seconds": {
+        "retrospective": 2.114518006972503,
+        "temporal": 0.4346569160115905,
+        "robust": 0.00048592896200716496,
+        "agreement": 0.000313233002088964
+      }
+    },
+    "TSB-AD-U/186_SMD_id_9_Facility_tr_5925_1st_17580.csv": {
+      "missing": 0,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "peak_kib": 133964,
+      "elapsed": 80.91758219699841,
+      "source": "SMD",
+      "split": "dev",
+      "n": 23703,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.08199375301461426,
+          "events": 1,
+          "detected": 1,
+          "alerts": 3968,
+          "matched": 11,
+          "event_precision": 0.002772177419354839,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.4285764469889915,
+          "events": 1,
+          "detected": 1,
+          "alerts": 416,
+          "matched": 35,
+          "event_precision": 0.08413461538461539,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.8646837693653094,
+          "events": 1,
+          "detected": 1,
+          "alerts": 262,
+          "matched": 5,
+          "event_precision": 0.019083969465648856,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.3989590977803074,
+          "events": 1,
+          "detected": 1,
+          "alerts": 356,
+          "matched": 36,
+          "event_precision": 0.10112359550561797,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 55.81943306402536,
+        "temporal": 13.438743316044565,
+        "robust": 0.01019787200493738,
+        "agreement": 69.26480033725966
+      },
+      "windows": 24,
+      "first_seconds": {
+        "retrospective": 2.578638328006491,
+        "temporal": 0.7014671729994006,
+        "robust": 0.00037974800216034055,
+        "agreement": 0.000309124996419996
+      }
+    },
+    "TSB-AD-U/187_SMD_id_10_Facility_tr_5000_1st_15849.csv": {
+      "missing": 0,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "peak_kib": 134000,
+      "elapsed": 75.11624029604718,
+      "source": "SMD",
+      "split": "evaluation",
+      "n": 20000,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.19944125021234943,
+          "events": 4,
+          "detected": 4,
+          "alerts": 1631,
+          "matched": 179,
+          "event_precision": 0.10974862047823421,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.19925261524550777,
+          "events": 4,
+          "detected": 4,
+          "alerts": 130,
+          "matched": 47,
+          "event_precision": 0.36153846153846153,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.3005201187839605,
+          "events": 4,
+          "detected": 3,
+          "alerts": 111,
+          "matched": 7,
+          "event_precision": 0.06306306306306306,
+          "event_coverage": 0.75
+        },
+        "agreement": {
+          "vus_pr": 0.20169600954093533,
+          "events": 4,
+          "detected": 4,
+          "alerts": 124,
+          "matched": 46,
+          "event_precision": 0.3709677419354839,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 52.72991113702301,
+        "temporal": 11.77756609080825,
+        "robust": 0.008810415863990784,
+        "agreement": 64.51340182073181
+      },
+      "windows": 20,
+      "first_seconds": {
+        "retrospective": 2.3205903070047498,
+        "temporal": 0.36423355696024373,
+        "robust": 0.0004560620291158557,
+        "agreement": 0.0003553719725459814
+      }
+    },
+    "TSB-AD-U/188_SMD_id_11_Facility_tr_500_1st_392.csv": {
+      "missing": 0,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "peak_kib": 132336,
+      "elapsed": 77.01272046897793,
+      "source": "SMD",
+      "split": "evaluation",
+      "n": 23703,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.09468932505155728,
+          "events": 12,
+          "detected": 10,
+          "alerts": 270,
+          "matched": 76,
+          "event_precision": 0.2814814814814815,
+          "event_coverage": 0.8333333333333334
+        },
+        "temporal": {
+          "vus_pr": 0.10187818853213206,
+          "events": 12,
+          "detected": 10,
+          "alerts": 265,
+          "matched": 81,
+          "event_precision": 0.30566037735849055,
+          "event_coverage": 0.8333333333333334
+        },
+        "robust": {
+          "vus_pr": 0.1744384038257769,
+          "events": 12,
+          "detected": 10,
+          "alerts": 269,
+          "matched": 76,
+          "event_precision": 0.2825278810408922,
+          "event_coverage": 0.8333333333333334
+        },
+        "agreement": {
+          "vus_pr": 0.1013371740793301,
+          "events": 12,
+          "detected": 10,
+          "alerts": 266,
+          "matched": 82,
+          "event_precision": 0.3082706766917293,
+          "event_coverage": 0.8333333333333334
+        }
+      },
+      "seconds": {
+        "retrospective": 55.80202171689598,
+        "temporal": 9.77415293204831,
+        "robust": 0.009284872969146818,
+        "agreement": 65.58261161769042
+      },
+      "windows": 24,
+      "first_seconds": {
+        "retrospective": 2.551186516007874,
+        "temporal": 0.3729158510104753,
+        "robust": 0.0004369060043245554,
+        "agreement": 0.0002504530129954219
+      }
+    },
+    "TSB-AD-U/189_SMD_id_12_Facility_tr_5925_1st_17580.csv": {
+      "missing": 0,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "peak_kib": 134268,
+      "elapsed": 83.82366231799824,
+      "source": "SMD",
+      "split": "evaluation",
+      "n": 23703,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.05651321264362321,
+          "events": 1,
+          "detected": 1,
+          "alerts": 3424,
+          "matched": 19,
+          "event_precision": 0.005549065420560747,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.6552653683239131,
+          "events": 1,
+          "detected": 1,
+          "alerts": 314,
+          "matched": 21,
+          "event_precision": 0.06687898089171974,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.8410553551391583,
+          "events": 1,
+          "detected": 1,
+          "alerts": 399,
+          "matched": 11,
+          "event_precision": 0.02756892230576441,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.48728415814170173,
+          "events": 1,
+          "detected": 1,
+          "alerts": 255,
+          "matched": 27,
+          "event_precision": 0.10588235294117647,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 57.83060633711284,
+        "temporal": 15.957586900971364,
+        "robust": 0.009650637046433985,
+        "agreement": 73.79452590097208
+      },
+      "windows": 24,
+      "first_seconds": {
+        "retrospective": 2.448105300019961,
+        "temporal": 0.5789428660064004,
+        "robust": 0.0004198739770799875,
+        "agreement": 0.00020402600057423115
+      }
+    },
+    "TSB-AD-U/190_SMD_id_13_Facility_tr_7119_1st_15849.csv": {
+      "missing": 0,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "peak_kib": 132564,
+      "elapsed": 96.34626299503725,
+      "source": "SMD",
+      "split": "evaluation",
+      "n": 28479,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.13345990339940259,
+          "events": 8,
+          "detected": 8,
+          "alerts": 3841,
+          "matched": 424,
+          "event_precision": 0.11038791981254882,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.18197852500598158,
+          "events": 8,
+          "detected": 8,
+          "alerts": 391,
+          "matched": 139,
+          "event_precision": 0.3554987212276215,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.29267758166292857,
+          "events": 8,
+          "detected": 8,
+          "alerts": 317,
+          "matched": 196,
+          "event_precision": 0.6182965299684543,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.20366386919578627,
+          "events": 8,
+          "detected": 8,
+          "alerts": 321,
+          "matched": 138,
+          "event_precision": 0.42990654205607476,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 67.32814481575042,
+        "temporal": 17.60951851680875,
+        "robust": 0.011805791698861867,
+        "agreement": 84.94562879041769
+      },
+      "windows": 28,
+      "first_seconds": {
+        "retrospective": 2.145438698004,
+        "temporal": 0.8020416389917955,
+        "robust": 0.00035463098902255297,
+        "agreement": 0.0003278400399722159
+      }
+    },
+    "TSB-AD-U/191_SMD_id_14_Facility_tr_4596_1st_4696.csv": {
+      "missing": 0,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "peak_kib": 133924,
+      "elapsed": 78.04066849901574,
+      "source": "SMD",
+      "split": "evaluation",
+      "n": 22700,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.08751487520763675,
+          "events": 2,
+          "detected": 2,
+          "alerts": 554,
+          "matched": 10,
+          "event_precision": 0.018050541516245487,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.23304630459073977,
+          "events": 2,
+          "detected": 2,
+          "alerts": 181,
+          "matched": 22,
+          "event_precision": 0.12154696132596685,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.0514493253785981,
+          "events": 2,
+          "detected": 1,
+          "alerts": 43,
+          "matched": 9,
+          "event_precision": 0.20930232558139536,
+          "event_coverage": 0.5
+        },
+        "agreement": {
+          "vus_pr": 0.2027387909351136,
+          "events": 2,
+          "detected": 2,
+          "alerts": 180,
+          "matched": 23,
+          "event_precision": 0.12777777777777777,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 55.491386618232355,
+        "temporal": 12.44280965597136,
+        "robust": 0.009214226971380413,
+        "agreement": 67.94075585826067
+      },
+      "windows": 23,
+      "first_seconds": {
+        "retrospective": 2.2282570429961197,
+        "temporal": 0.4795816150144674,
+        "robust": 0.0004359150188975036,
+        "agreement": 0.00032534601632505655
+      }
+    },
+    "TSB-AD-U/192_SMD_id_15_Facility_tr_5925_1st_17580.csv": {
+      "missing": 0,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "peak_kib": 132760,
+      "elapsed": 79.06121934298426,
+      "source": "SMD",
+      "split": "evaluation",
+      "n": 23703,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.09505820012511589,
+          "events": 1,
+          "detected": 1,
+          "alerts": 669,
+          "matched": 1,
+          "event_precision": 0.0014947683109118087,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.09796896851505213,
+          "events": 1,
+          "detected": 1,
+          "alerts": 2152,
+          "matched": 13,
+          "event_precision": 0.0060408921933085506,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.8739854047267727,
+          "events": 1,
+          "detected": 1,
+          "alerts": 59,
+          "matched": 2,
+          "event_precision": 0.03389830508474576,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.10547977569460182,
+          "events": 1,
+          "detected": 1,
+          "alerts": 1439,
+          "matched": 13,
+          "event_precision": 0.009034051424600417,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 58.19475748203695,
+        "temporal": 11.383436992240604,
+        "robust": 0.009881081932689995,
+        "agreement": 69.58494583138963
+      },
+      "windows": 24,
+      "first_seconds": {
+        "retrospective": 2.3959143930114806,
+        "temporal": 0.43205560703063384,
+        "robust": 0.0004810589598491788,
+        "agreement": 0.0003725740243680775
+      }
+    },
+    "TSB-AD-U/193_SMD_id_16_Facility_tr_5925_1st_17580.csv": {
+      "missing": 0,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "peak_kib": 134132,
+      "elapsed": 75.88320199900772,
+      "source": "SMD",
+      "split": "dev",
+      "n": 23703,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.04866409285339247,
+          "events": 1,
+          "detected": 1,
+          "alerts": 627,
+          "matched": 10,
+          "event_precision": 0.01594896331738437,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.3891591428696472,
+          "events": 1,
+          "detected": 1,
+          "alerts": 133,
+          "matched": 33,
+          "event_precision": 0.24812030075187969,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.5814630323932899,
+          "events": 1,
+          "detected": 1,
+          "alerts": 18,
+          "matched": 7,
+          "event_precision": 0.3888888888888889,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.2477915889308382,
+          "events": 1,
+          "detected": 1,
+          "alerts": 133,
+          "matched": 34,
+          "event_precision": 0.2556390977443609,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 55.80578706529923,
+        "temporal": 9.646349505055696,
+        "robust": 0.009769823926035315,
+        "agreement": 65.45931125234347
+      },
+      "windows": 24,
+      "first_seconds": {
+        "retrospective": 2.2939724909956567,
+        "temporal": 0.38165758905233815,
+        "robust": 0.00038002902874723077,
+        "agreement": 0.0003521449980325997
+      }
+    },
+    "TSB-AD-U/194_SMD_id_17_Facility_tr_5925_1st_17580.csv": {
+      "missing": 0,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "peak_kib": 132476,
+      "elapsed": 88.03723950404674,
+      "source": "SMD",
+      "split": "evaluation",
+      "n": 23703,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.09356563399499421,
+          "events": 1,
+          "detected": 1,
+          "alerts": 1445,
+          "matched": 9,
+          "event_precision": 0.006228373702422145,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.024964522911761905,
+          "events": 1,
+          "detected": 1,
+          "alerts": 3215,
+          "matched": 17,
+          "event_precision": 0.0052877138413685845,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.882275827460568,
+          "events": 1,
+          "detected": 1,
+          "alerts": 475,
+          "matched": 1,
+          "event_precision": 0.002105263157894737,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.07461478881296169,
+          "events": 1,
+          "detected": 1,
+          "alerts": 2119,
+          "matched": 23,
+          "event_precision": 0.010854176498348278,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 64.57153541280422,
+        "temporal": 13.56105380988447,
+        "robust": 0.010287942830473185,
+        "agreement": 78.13962691172492
+      },
+      "windows": 24,
+      "first_seconds": {
+        "retrospective": 2.3764240629971027,
+        "temporal": 0.3825421319925226,
+        "robust": 0.0005464130081236362,
+        "agreement": 0.00029105099383741617
+      }
+    },
+    "TSB-AD-U/195_SMD_id_18_Facility_tr_5925_1st_17580.csv": {
+      "missing": 0,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "peak_kib": 133924,
+      "elapsed": 95.71062723797513,
+      "source": "SMD",
+      "split": "evaluation",
+      "n": 23703,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.10492899937958966,
+          "events": 1,
+          "detected": 1,
+          "alerts": 650,
+          "matched": 10,
+          "event_precision": 0.015384615384615385,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.6536294140646254,
+          "events": 1,
+          "detected": 1,
+          "alerts": 130,
+          "matched": 25,
+          "event_precision": 0.19230769230769232,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.7891705213663887,
+          "events": 1,
+          "detected": 1,
+          "alerts": 14,
+          "matched": 3,
+          "event_precision": 0.21428571428571427,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.354196571653942,
+          "events": 1,
+          "detected": 1,
+          "alerts": 133,
+          "matched": 27,
+          "event_precision": 0.20300751879699247,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 70.2076585101313,
+        "temporal": 13.948467763140798,
+        "robust": 0.010867077973671257,
+        "agreement": 84.16555772430729
+      },
+      "windows": 24,
+      "first_seconds": {
+        "retrospective": 2.546046206029132,
+        "temporal": 0.46860799699788913,
+        "robust": 0.0004755089757964015,
+        "agreement": 0.00032340100733563304
+      }
+    },
+    "TSB-AD-U/196_SMD_id_19_Facility_tr_7174_1st_21230.csv": {
+      "missing": 24,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "peak_kib": 134112,
+      "elapsed": 106.06094871001551,
+      "source": "SMD",
+      "split": "evaluation",
+      "n": 28696,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.08080986952902702,
+          "events": 2,
+          "detected": 2,
+          "alerts": 927,
+          "matched": 5,
+          "event_precision": 0.005393743257820928,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.05619660775603928,
+          "events": 2,
+          "detected": 2,
+          "alerts": 36,
+          "matched": 7,
+          "event_precision": 0.19444444444444445,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.019605480890215223,
+          "events": 2,
+          "detected": 1,
+          "alerts": 16,
+          "matched": 2,
+          "event_precision": 0.125,
+          "event_coverage": 0.5
+        },
+        "agreement": {
+          "vus_pr": 0.05520296146761803,
+          "events": 2,
+          "detected": 2,
+          "alerts": 35,
+          "matched": 7,
+          "event_precision": 0.2,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 77.66138694091933,
+        "temporal": 15.752680443052668,
+        "robust": 0.013064200116787106,
+        "agreement": 93.42306403198745
+      },
+      "windows": 29,
+      "first_seconds": {
+        "retrospective": 2.8376646390534006,
+        "temporal": 0.6185198239982128,
+        "robust": 0.0004806389915756881,
+        "agreement": 0.000278376042842865
+      }
+    },
+    "TSB-AD-U/197_SMD_id_20_Facility_tr_5000_1st_15144.csv": {
+      "missing": 0,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "peak_kib": 133808,
+      "elapsed": 75.657979340991,
+      "source": "SMD",
+      "split": "evaluation",
+      "n": 20000,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.13666984618741826,
+          "events": 3,
+          "detected": 3,
+          "alerts": 609,
+          "matched": 50,
+          "event_precision": 0.08210180623973727,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.09049684684989033,
+          "events": 3,
+          "detected": 3,
+          "alerts": 922,
+          "matched": 95,
+          "event_precision": 0.10303687635574837,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.08444944261074214,
+          "events": 3,
+          "detected": 3,
+          "alerts": 130,
+          "matched": 9,
+          "event_precision": 0.06923076923076923,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.10451297912993894,
+          "events": 3,
+          "detected": 3,
+          "alerts": 701,
+          "matched": 87,
+          "event_precision": 0.12410841654778887,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 53.64443163992837,
+        "temporal": 10.407873643096536,
+        "robust": 0.00893744599306956,
+        "agreement": 64.05838142189896
+      },
+      "windows": 20,
+      "first_seconds": {
+        "retrospective": 2.5651573999784887,
+        "temporal": 0.4495305570308119,
+        "robust": 0.00048208096995949745,
+        "agreement": 0.00032046600244939327
+      }
+    },
+    "TSB-AD-U/198_SMD_id_21_Facility_tr_5925_1st_17580.csv": {
+      "missing": 0,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "peak_kib": 133024,
+      "elapsed": 88.225143535994,
+      "source": "SMD",
+      "split": "evaluation",
+      "n": 23703,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.04691739106325871,
+          "events": 1,
+          "detected": 1,
+          "alerts": 2764,
+          "matched": 15,
+          "event_precision": 0.005426917510853835,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.01872942063864284,
+          "events": 1,
+          "detected": 1,
+          "alerts": 3396,
+          "matched": 14,
+          "event_precision": 0.004122497055359246,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.021801220448801017,
+          "events": 1,
+          "detected": 1,
+          "alerts": 3856,
+          "matched": 6,
+          "event_precision": 0.0015560165975103733,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.04816696840081432,
+          "events": 1,
+          "detected": 1,
+          "alerts": 2560,
+          "matched": 15,
+          "event_precision": 0.005859375,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 63.18921065190807,
+        "temporal": 13.448744258959778,
+        "robust": 0.01205681503051892,
+        "agreement": 76.64639189915033
+      },
+      "windows": 24,
+      "first_seconds": {
+        "retrospective": 2.8595434370217845,
+        "temporal": 0.5136930280132219,
+        "robust": 0.0004813200212083757,
+        "agreement": 0.0003264350234530866
+      }
+    },
+    "TSB-AD-U/199_SMD_id_22_Facility_tr_5925_1st_17580.csv": {
+      "missing": 0,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "peak_kib": 133912,
+      "elapsed": 94.59863776603015,
+      "source": "SMD",
+      "split": "evaluation",
+      "n": 23703,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.05392934888415727,
+          "events": 1,
+          "detected": 1,
+          "alerts": 3293,
+          "matched": 7,
+          "event_precision": 0.0021257212268448226,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.5274694007532249,
+          "events": 1,
+          "detected": 1,
+          "alerts": 771,
+          "matched": 26,
+          "event_precision": 0.03372243839169909,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.771905030882903,
+          "events": 1,
+          "detected": 1,
+          "alerts": 196,
+          "matched": 12,
+          "event_precision": 0.061224489795918366,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.28919135066595514,
+          "events": 1,
+          "detected": 1,
+          "alerts": 471,
+          "matched": 26,
+          "event_precision": 0.055201698513800426,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 68.9123513000668,
+        "temporal": 15.1516657230095,
+        "robust": 0.01052032015286386,
+        "agreement": 84.071956329979
+      },
+      "windows": 24,
+      "first_seconds": {
+        "retrospective": 2.6927527830121107,
+        "temporal": 0.6296753500355408,
+        "robust": 0.0004350310191512108,
+        "agreement": 0.0003128600073978305
+      }
+    },
+    "TSB-AD-U/200_SMD_id_23_Facility_tr_7174_1st_21230.csv": {
+      "missing": 24,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "peak_kib": 133908,
+      "elapsed": 117.14448927500052,
+      "source": "SMD",
+      "split": "dev",
+      "n": 28696,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.07764396493155118,
+          "events": 3,
+          "detected": 2,
+          "alerts": 3176,
+          "matched": 5,
+          "event_precision": 0.0015743073047858943,
+          "event_coverage": 0.6666666666666666
+        },
+        "temporal": {
+          "vus_pr": 0.06419056161469455,
+          "events": 3,
+          "detected": 2,
+          "alerts": 341,
+          "matched": 7,
+          "event_precision": 0.020527859237536656,
+          "event_coverage": 0.6666666666666666
+        },
+        "robust": {
+          "vus_pr": 0.08502580185853428,
+          "events": 3,
+          "detected": 2,
+          "alerts": 80,
+          "matched": 3,
+          "event_precision": 0.0375,
+          "event_coverage": 0.6666666666666666
+        },
+        "agreement": {
+          "vus_pr": 0.06433521353652472,
+          "events": 3,
+          "detected": 2,
+          "alerts": 286,
+          "matched": 7,
+          "event_precision": 0.024475524475524476,
+          "event_coverage": 0.6666666666666666
+        }
+      },
+      "seconds": {
+        "retrospective": 84.06132749322569,
+        "temporal": 20.032993413100485,
+        "robust": 0.012551836087368429,
+        "agreement": 104.10253385122633
+      },
+      "windows": 29,
+      "first_seconds": {
+        "retrospective": 2.8371878130128607,
+        "temporal": 0.5135554689913988,
+        "robust": 0.0004965959815308452,
+        "agreement": 0.00029794202418997884
+      }
+    },
+    "TSB-AD-U/201_SMD_id_24_Facility_tr_7174_1st_21230.csv": {
+      "missing": 24,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "peak_kib": 134100,
+      "elapsed": 112.05381848401157,
+      "source": "SMD",
+      "split": "evaluation",
+      "n": 28696,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.053721408327906464,
+          "events": 3,
+          "detected": 2,
+          "alerts": 757,
+          "matched": 6,
+          "event_precision": 0.007926023778071334,
+          "event_coverage": 0.6666666666666666
+        },
+        "temporal": {
+          "vus_pr": 0.03057888213575727,
+          "events": 3,
+          "detected": 2,
+          "alerts": 37,
+          "matched": 7,
+          "event_precision": 0.1891891891891892,
+          "event_coverage": 0.6666666666666666
+        },
+        "robust": {
+          "vus_pr": 0.018007457975932246,
+          "events": 3,
+          "detected": 1,
+          "alerts": 27,
+          "matched": 2,
+          "event_precision": 0.07407407407407407,
+          "event_coverage": 0.3333333333333333
+        },
+        "agreement": {
+          "vus_pr": 0.029672459476647747,
+          "events": 3,
+          "detected": 2,
+          "alerts": 35,
+          "matched": 6,
+          "event_precision": 0.17142857142857143,
+          "event_coverage": 0.6666666666666666
+        }
+      },
+      "seconds": {
+        "retrospective": 83.60475825727917,
+        "temporal": 15.731602961255703,
+        "robust": 0.014526315848343074,
+        "agreement": 99.34525347454473
+      },
+      "windows": 29,
+      "first_seconds": {
+        "retrospective": 2.6576328049995936,
+        "temporal": 0.5643314059707336,
+        "robust": 0.0006756639922969043,
+        "agreement": 0.0002770120045170188
+      }
+    },
+    "TSB-AD-U/202_SMD_id_25_Facility_tr_6250_1st_21230.csv": {
+      "missing": 0,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "peak_kib": 134144,
+      "elapsed": 106.1031014409964,
+      "source": "SMD",
+      "split": "evaluation",
+      "n": 25000,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.006502016164936096,
+          "events": 1,
+          "detected": 1,
+          "alerts": 662,
+          "matched": 3,
+          "event_precision": 0.004531722054380665,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.024041195353974504,
+          "events": 1,
+          "detected": 1,
+          "alerts": 19,
+          "matched": 1,
+          "event_precision": 0.05263157894736842,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.002684969834399064,
+          "events": 1,
+          "detected": 0,
+          "alerts": 4,
+          "matched": 0,
+          "event_precision": 0.0,
+          "event_coverage": 0.0
+        },
+        "agreement": {
+          "vus_pr": 0.024040564754433096,
+          "events": 1,
+          "detected": 1,
+          "alerts": 18,
+          "matched": 1,
+          "event_precision": 0.05555555555555555,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 77.73918509308714,
+        "temporal": 15.513093899877276,
+        "robust": 0.011116582085378468,
+        "agreement": 93.26176203484647
+      },
+      "windows": 25,
+      "first_seconds": {
+        "retrospective": 2.9135287620010786,
+        "temporal": 0.47796459397068247,
+        "robust": 0.0004936709883622825,
+        "agreement": 0.0003245319821871817
+      }
+    },
+    "TSB-AD-U/203_SMD_id_26_Facility_tr_7174_1st_21230.csv": {
+      "missing": 24,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "peak_kib": 133992,
+      "elapsed": 140.3666540189879,
+      "source": "SMD",
+      "split": "evaluation",
+      "n": 28696,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.0880877065901276,
+          "events": 3,
+          "detected": 2,
+          "alerts": 1592,
+          "matched": 4,
+          "event_precision": 0.002512562814070352,
+          "event_coverage": 0.6666666666666666
+        },
+        "temporal": {
+          "vus_pr": 0.13544027455297675,
+          "events": 3,
+          "detected": 2,
+          "alerts": 148,
+          "matched": 7,
+          "event_precision": 0.0472972972972973,
+          "event_coverage": 0.6666666666666666
+        },
+        "robust": {
+          "vus_pr": 0.08577393249290219,
+          "events": 3,
+          "detected": 2,
+          "alerts": 44,
+          "matched": 3,
+          "event_precision": 0.06818181818181818,
+          "event_coverage": 0.6666666666666666
+        },
+        "agreement": {
+          "vus_pr": 0.11615106754094968,
+          "events": 3,
+          "detected": 2,
+          "alerts": 141,
+          "matched": 6,
+          "event_precision": 0.0425531914893617,
+          "event_coverage": 0.6666666666666666
+        }
+      },
+      "seconds": {
+        "retrospective": 100.41469000291545,
+        "temporal": 22.12573112611426,
+        "robust": 0.019926778855733573,
+        "agreement": 122.54893371206708
+      },
+      "windows": 29,
+      "first_seconds": {
+        "retrospective": 4.704299055039883,
+        "temporal": 1.4051830749958754,
+        "robust": 0.00046302296686917543,
+        "agreement": 0.0002872520126402378
+      }
+    },
+    "TSB-AD-U/204_SMD_id_27_Facility_tr_5000_1st_15144.csv": {
+      "missing": 0,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "peak_kib": 133416,
+      "elapsed": 99.82428249903023,
+      "source": "SMD",
+      "split": "evaluation",
+      "n": 20000,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.15379035809599417,
+          "events": 3,
+          "detected": 3,
+          "alerts": 1619,
+          "matched": 67,
+          "event_precision": 0.04138357010500309,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.11742533839466446,
+          "events": 3,
+          "detected": 3,
+          "alerts": 545,
+          "matched": 77,
+          "event_precision": 0.14128440366972478,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.13908687913949674,
+          "events": 3,
+          "detected": 3,
+          "alerts": 505,
+          "matched": 30,
+          "event_precision": 0.0594059405940594,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.1179793829494746,
+          "events": 3,
+          "detected": 3,
+          "alerts": 517,
+          "matched": 73,
+          "event_precision": 0.14119922630560927,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 68.5171753919567,
+        "temporal": 15.232794540002942,
+        "robust": 0.015416861046105623,
+        "agreement": 83.7556934650056
+      },
+      "windows": 20,
+      "first_seconds": {
+        "retrospective": 4.15953989198897,
+        "temporal": 0.8159838009742089,
+        "robust": 0.001334086002316326,
+        "agreement": 0.00030736898770555854
+      }
+    },
+    "TSB-AD-U/205_SMD_id_28_Facility_tr_5925_1st_17580.csv": {
+      "missing": 0,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "peak_kib": 133940,
+      "elapsed": 93.45875710900873,
+      "source": "SMD",
+      "split": "evaluation",
+      "n": 23703,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.09292457583306146,
+          "events": 1,
+          "detected": 1,
+          "alerts": 545,
+          "matched": 8,
+          "event_precision": 0.014678899082568808,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.498502038985683,
+          "events": 1,
+          "detected": 1,
+          "alerts": 109,
+          "matched": 24,
+          "event_precision": 0.22018348623853212,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.7868550750594282,
+          "events": 1,
+          "detected": 1,
+          "alerts": 19,
+          "matched": 7,
+          "event_precision": 0.3684210526315789,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.308161930215066,
+          "events": 1,
+          "detected": 1,
+          "alerts": 110,
+          "matched": 26,
+          "event_precision": 0.23636363636363636,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 68.7355819211225,
+        "temporal": 12.899553535855375,
+        "robust": 0.009741300891619176,
+        "agreement": 81.64493195491377
+      },
+      "windows": 24,
+      "first_seconds": {
+        "retrospective": 2.6007203370099887,
+        "temporal": 0.4709056239807978,
+        "robust": 0.0004182179691269994,
+        "agreement": 0.000318580016028136
+      }
+    },
+    "TSB-AD-U/206_SMD_id_29_Facility_tr_6250_1st_21230.csv": {
+      "missing": 0,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "peak_kib": 134112,
+      "elapsed": 96.468508852995,
+      "source": "SMD",
+      "split": "evaluation",
+      "n": 25000,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.006558395832546674,
+          "events": 1,
+          "detected": 1,
+          "alerts": 890,
+          "matched": 3,
+          "event_precision": 0.0033707865168539327,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.02407004871145652,
+          "events": 1,
+          "detected": 1,
+          "alerts": 27,
+          "matched": 1,
+          "event_precision": 0.037037037037037035,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.002607556087740654,
+          "events": 1,
+          "detected": 0,
+          "alerts": 12,
+          "matched": 0,
+          "event_precision": 0.0,
+          "event_coverage": 0.0
+        },
+        "agreement": {
+          "vus_pr": 0.03833692613744453,
+          "events": 1,
+          "detected": 1,
+          "alerts": 26,
+          "matched": 1,
+          "event_precision": 0.038461538461538464,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 70.67126354208449,
+        "temporal": 13.504821027163416,
+        "robust": 0.013716569927055389,
+        "agreement": 84.18707662343513
+      },
+      "windows": 25,
+      "first_seconds": {
+        "retrospective": 2.6290796569664963,
+        "temporal": 0.4083145400509238,
+        "robust": 0.0005679209716618061,
+        "agreement": 0.00031275994842872024
+      }
+    },
+    "TSB-AD-U/207_SMD_id_30_Facility_tr_7174_1st_21230.csv": {
+      "missing": 24,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "peak_kib": 134020,
+      "elapsed": 88.71843151497887,
+      "source": "SMD",
+      "split": "evaluation",
+      "n": 28696,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.08353315640552693,
+          "events": 3,
+          "detected": 2,
+          "alerts": 964,
+          "matched": 5,
+          "event_precision": 0.005186721991701245,
+          "event_coverage": 0.6666666666666666
+        },
+        "temporal": {
+          "vus_pr": 0.21099434629754302,
+          "events": 3,
+          "detected": 2,
+          "alerts": 98,
+          "matched": 7,
+          "event_precision": 0.07142857142857142,
+          "event_coverage": 0.6666666666666666
+        },
+        "robust": {
+          "vus_pr": 0.07822921668503503,
+          "events": 3,
+          "detected": 2,
+          "alerts": 17,
+          "matched": 3,
+          "event_precision": 0.17647058823529413,
+          "event_coverage": 0.6666666666666666
+        },
+        "agreement": {
+          "vus_pr": 0.18097334830589584,
+          "events": 3,
+          "detected": 2,
+          "alerts": 96,
+          "matched": 6,
+          "event_precision": 0.0625,
+          "event_coverage": 0.6666666666666666
+        }
+      },
+      "seconds": {
+        "retrospective": 65.76861424790695,
+        "temporal": 11.671711977920495,
+        "robust": 0.011910434113815427,
+        "agreement": 77.44918176688952
+      },
+      "windows": 29,
+      "first_seconds": {
+        "retrospective": 1.9553344509913586,
+        "temporal": 0.4284903520019725,
+        "robust": 0.0005797839839942753,
+        "agreement": 0.0003527859807945788
+      }
+    },
+    "TSB-AD-U/208_SMD_id_31_Facility_tr_5000_1st_15144.csv": {
+      "missing": 0,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "peak_kib": 133424,
+      "elapsed": 76.46744275500532,
+      "source": "SMD",
+      "split": "evaluation",
+      "n": 20000,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.12207934703369715,
+          "events": 3,
+          "detected": 3,
+          "alerts": 712,
+          "matched": 26,
+          "event_precision": 0.03651685393258427,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.09354883683702853,
+          "events": 3,
+          "detected": 3,
+          "alerts": 1042,
+          "matched": 43,
+          "event_precision": 0.04126679462571977,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.1049342491429996,
+          "events": 3,
+          "detected": 3,
+          "alerts": 61,
+          "matched": 4,
+          "event_precision": 0.06557377049180328,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.1509400931629726,
+          "events": 3,
+          "detected": 3,
+          "alerts": 494,
+          "matched": 42,
+          "event_precision": 0.08502024291497975,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 54.98053389793495,
+        "temporal": 10.186180846067145,
+        "robust": 0.012417407997418195,
+        "agreement": 65.17230556916911
+      },
+      "windows": 20,
+      "first_seconds": {
+        "retrospective": 3.0539836949901655,
+        "temporal": 0.45139815501170233,
+        "robust": 0.0006139269680716097,
+        "agreement": 0.0003352619823999703
+      }
+    },
+    "TSB-AD-U/209_SMD_id_32_Facility_tr_5925_1st_17580.csv": {
+      "missing": 0,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "peak_kib": 133568,
+      "elapsed": 90.98235789302271,
+      "source": "SMD",
+      "split": "evaluation",
+      "n": 23703,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.05109661764690654,
+          "events": 1,
+          "detected": 1,
+          "alerts": 3326,
+          "matched": 9,
+          "event_precision": 0.0027059530968129887,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.05069738847121739,
+          "events": 1,
+          "detected": 1,
+          "alerts": 209,
+          "matched": 15,
+          "event_precision": 0.07177033492822966,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.24776624126771593,
+          "events": 1,
+          "detected": 1,
+          "alerts": 107,
+          "matched": 12,
+          "event_precision": 0.11214953271028037,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.052919217818267486,
+          "events": 1,
+          "detected": 1,
+          "alerts": 167,
+          "matched": 15,
+          "event_precision": 0.08982035928143713,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 65.46710705885198,
+        "temporal": 13.369625844352413,
+        "robust": 0.012625852890778333,
+        "agreement": 78.84370036009932
+      },
+      "windows": 24,
+      "first_seconds": {
+        "retrospective": 2.5562522659893148,
+        "temporal": 0.5354122440330684,
+        "robust": 0.0004997529904358089,
+        "agreement": 0.00033109396463260055
+      }
+    },
+    "TSB-AD-U/210_SMD_id_33_Facility_tr_5925_1st_17580.csv": {
+      "missing": 0,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "peak_kib": 134944,
+      "elapsed": 91.85048745304812,
+      "source": "SMD",
+      "split": "dev",
+      "n": 23703,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.1162701464691031,
+          "events": 1,
+          "detected": 1,
+          "alerts": 600,
+          "matched": 4,
+          "event_precision": 0.006666666666666667,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.5111878204739349,
+          "events": 1,
+          "detected": 1,
+          "alerts": 118,
+          "matched": 30,
+          "event_precision": 0.2542372881355932,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.791837165554548,
+          "events": 1,
+          "detected": 1,
+          "alerts": 18,
+          "matched": 7,
+          "event_precision": 0.3888888888888889,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.29087943234684516,
+          "events": 1,
+          "detected": 1,
+          "alerts": 117,
+          "matched": 31,
+          "event_precision": 0.26495726495726496,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 65.85221229493618,
+        "temporal": 14.465875148947816,
+        "robust": 0.016698772029485554,
+        "agreement": 80.32482507271925
+      },
+      "windows": 24,
+      "first_seconds": {
+        "retrospective": 2.5590728750103153,
+        "temporal": 0.39333386794896796,
+        "robust": 0.000496435968670994,
+        "agreement": 0.00030596699798479676
+      }
+    },
+    "TSB-AD-U/211_SMD_id_34_Facility_tr_5925_1st_17580.csv": {
+      "missing": 0,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "peak_kib": 133556,
+      "elapsed": 104.73378300800687,
+      "source": "SMD",
+      "split": "evaluation",
+      "n": 23703,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.07664122435900508,
+          "events": 1,
+          "detected": 1,
+          "alerts": 2415,
+          "matched": 8,
+          "event_precision": 0.0033126293995859213,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.7365693474401658,
+          "events": 1,
+          "detected": 1,
+          "alerts": 638,
+          "matched": 10,
+          "event_precision": 0.01567398119122257,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.8095591648099995,
+          "events": 1,
+          "detected": 1,
+          "alerts": 434,
+          "matched": 6,
+          "event_precision": 0.013824884792626729,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.3770990464695321,
+          "events": 1,
+          "detected": 1,
+          "alerts": 554,
+          "matched": 9,
+          "event_precision": 0.016245487364620937,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 73.4598993867985,
+        "temporal": 18.249016657995526,
+        "robust": 0.017072989896405488,
+        "agreement": 91.71734853996895
+      },
+      "windows": 24,
+      "first_seconds": {
+        "retrospective": 2.465809323010035,
+        "temporal": 0.5370897069806233,
+        "robust": 0.00048330100253224373,
+        "agreement": 0.0004091620212420821
+      }
+    },
+    "TSB-AD-U/212_SMD_id_35_Facility_tr_5925_1st_17580.csv": {
+      "missing": 0,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "peak_kib": 133964,
+      "elapsed": 97.9798670859891,
+      "source": "SMD",
+      "split": "evaluation",
+      "n": 23703,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.06867469716063164,
+          "events": 1,
+          "detected": 1,
+          "alerts": 1223,
+          "matched": 21,
+          "event_precision": 0.017170891251022075,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.607208868605674,
+          "events": 1,
+          "detected": 1,
+          "alerts": 262,
+          "matched": 18,
+          "event_precision": 0.06870229007633588,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.031561773716852856,
+          "events": 1,
+          "detected": 1,
+          "alerts": 39,
+          "matched": 19,
+          "event_precision": 0.48717948717948717,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.3063326540028184,
+          "events": 1,
+          "detected": 1,
+          "alerts": 243,
+          "matched": 23,
+          "event_precision": 0.09465020576131687,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 70.43144769984065,
+        "temporal": 14.022188740083948,
+        "robust": 0.011107116937637329,
+        "agreement": 84.4629236580804
+      },
+      "windows": 24,
+      "first_seconds": {
+        "retrospective": 2.3660234389826655,
+        "temporal": 0.5566201310139149,
+        "robust": 0.000450588995590806,
+        "agreement": 0.00026902800891548395
+      }
+    },
+    "TSB-AD-U/213_SMD_id_36_Facility_tr_5925_1st_17580.csv": {
+      "missing": 0,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "peak_kib": 133688,
+      "elapsed": 90.44634363398654,
+      "source": "SMD",
+      "split": "evaluation",
+      "n": 23703,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.11632267113917333,
+          "events": 1,
+          "detected": 1,
+          "alerts": 1048,
+          "matched": 2,
+          "event_precision": 0.0019083969465648854,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.9563462413052157,
+          "events": 1,
+          "detected": 1,
+          "alerts": 242,
+          "matched": 4,
+          "event_precision": 0.01652892561983471,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.9726951108426769,
+          "events": 1,
+          "detected": 1,
+          "alerts": 61,
+          "matched": 1,
+          "event_precision": 0.01639344262295082,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.5409069874320639,
+          "events": 1,
+          "detected": 1,
+          "alerts": 225,
+          "matched": 5,
+          "event_precision": 0.022222222222222223,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 64.84716423996724,
+        "temporal": 14.340796864998993,
+        "robust": 0.012268032878637314,
+        "agreement": 79.1956614368828
+      },
+      "windows": 24,
+      "first_seconds": {
+        "retrospective": 3.6077193860546686,
+        "temporal": 0.4566048950073309,
+        "robust": 0.0005249800160527229,
+        "agreement": 0.00029269198421388865
+      }
+    },
+    "TSB-AD-U/214_SMD_id_37_Facility_tr_5925_1st_17580.csv": {
+      "missing": 0,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "peak_kib": 133912,
+      "elapsed": 103.9362209069659,
+      "source": "SMD",
+      "split": "evaluation",
+      "n": 23703,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.041413920132789585,
+          "events": 1,
+          "detected": 1,
+          "alerts": 1283,
+          "matched": 11,
+          "event_precision": 0.00857365549493375,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.24301836231242105,
+          "events": 1,
+          "detected": 1,
+          "alerts": 340,
+          "matched": 36,
+          "event_precision": 0.10588235294117647,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.5951690399121826,
+          "events": 1,
+          "detected": 1,
+          "alerts": 27,
+          "matched": 8,
+          "event_precision": 0.2962962962962963,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.13245438533885753,
+          "events": 1,
+          "detected": 1,
+          "alerts": 324,
+          "matched": 36,
+          "event_precision": 0.1111111111111111,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 74.6484426499228,
+        "temporal": 16.66605326795252,
+        "robust": 0.012137780082412064,
+        "agreement": 91.32194902660558
+      },
+      "windows": 24,
+      "first_seconds": {
+        "retrospective": 3.692839009978343,
+        "temporal": 0.4671655719866976,
+        "robust": 0.0007905809907242656,
+        "agreement": 0.00029135902877897024
+      }
+    },
+    "TSB-AD-U/215_SMD_id_38_Facility_tr_5925_1st_17580.csv": {
+      "missing": 0,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "peak_kib": 133936,
+      "elapsed": 96.73250868899049,
+      "source": "SMD",
+      "split": "evaluation",
+      "n": 23703,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.1011297785173277,
+          "events": 1,
+          "detected": 1,
+          "alerts": 939,
+          "matched": 8,
+          "event_precision": 0.008519701810436636,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.6164997287302061,
+          "events": 1,
+          "detected": 1,
+          "alerts": 123,
+          "matched": 15,
+          "event_precision": 0.12195121951219512,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.29434506993340026,
+          "events": 1,
+          "detected": 1,
+          "alerts": 28,
+          "matched": 9,
+          "event_precision": 0.32142857142857145,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.47334737726749443,
+          "events": 1,
+          "detected": 1,
+          "alerts": 120,
+          "matched": 18,
+          "event_precision": 0.15,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 70.40262077213265,
+        "temporal": 13.952806312998291,
+        "robust": 0.010192150948569179,
+        "agreement": 84.36810785310809
+      },
+      "windows": 24,
+      "first_seconds": {
+        "retrospective": 2.7776612869929522,
+        "temporal": 0.460063406964764,
+        "robust": 0.00043913896661251783,
+        "agreement": 0.006018701009452343
+      }
+    },
+    "TSB-AD-U/287_TODS_id_1_Synthetic_tr_500_1st_11.csv": {
+      "missing": 0,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "peak_kib": 133920,
+      "elapsed": 42.72747302602511,
+      "source": "TODS",
+      "split": "evaluation",
+      "n": 5000,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.9459630233415736,
+          "events": 247,
+          "detected": 247,
+          "alerts": 386,
+          "matched": 153,
+          "event_precision": 0.3963730569948187,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.9852745342167412,
+          "events": 247,
+          "detected": 195,
+          "alerts": 214,
+          "matched": 193,
+          "event_precision": 0.9018691588785047,
+          "event_coverage": 0.7894736842105263
+        },
+        "robust": {
+          "vus_pr": 0.9194857027824196,
+          "events": 247,
+          "detected": 0,
+          "alerts": 0,
+          "matched": 0,
+          "event_precision": null,
+          "event_coverage": 0.0
+        },
+        "agreement": {
+          "vus_pr": 0.9882567346866674,
+          "events": 247,
+          "detected": 195,
+          "alerts": 214,
+          "matched": 193,
+          "event_precision": 0.9018691588785047,
+          "event_coverage": 0.7894736842105263
+        }
+      },
+      "seconds": {
+        "retrospective": 22.18302777799545,
+        "temporal": 3.8245095140882768,
+        "robust": 0.0371650829911232,
+        "agreement": 26.00914989411831
+      },
+      "windows": 5,
+      "first_seconds": {
+        "retrospective": 4.735519234032836,
+        "temporal": 1.0268903110409155,
+        "robust": 0.03527733398368582,
+        "agreement": 0.0004206340527161956
+      }
+    },
+    "TSB-AD-U/288_TODS_id_2_Synthetic_tr_500_1st_65.csv": {
+      "missing": 0,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "peak_kib": 134028,
+      "elapsed": 45.45272422302514,
+      "source": "TODS",
+      "split": "evaluation",
+      "n": 5000,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.6859894847448079,
+          "events": 112,
+          "detected": 110,
+          "alerts": 494,
+          "matched": 110,
+          "event_precision": 0.22267206477732793,
+          "event_coverage": 0.9821428571428571
+        },
+        "temporal": {
+          "vus_pr": 0.9330738759344489,
+          "events": 112,
+          "detected": 90,
+          "alerts": 104,
+          "matched": 100,
+          "event_precision": 0.9615384615384616,
+          "event_coverage": 0.8035714285714286
+        },
+        "robust": {
+          "vus_pr": 0.6090190530587654,
+          "events": 112,
+          "detected": 0,
+          "alerts": 0,
+          "matched": 0,
+          "event_precision": null,
+          "event_coverage": 0.0
+        },
+        "agreement": {
+          "vus_pr": 0.9334107014900219,
+          "events": 112,
+          "detected": 88,
+          "alerts": 101,
+          "matched": 98,
+          "event_precision": 0.9702970297029703,
+          "event_coverage": 0.7857142857142857
+        }
+      },
+      "seconds": {
+        "retrospective": 23.699151123000775,
+        "temporal": 5.393652396975085,
+        "robust": 0.0020081260008737445,
+        "agreement": 29.094290793989785
+      },
+      "windows": 5,
+      "first_seconds": {
+        "retrospective": 3.4904222760233097,
+        "temporal": 0.7769454439985566,
+        "robust": 0.0004860759945586324,
+        "agreement": 0.0002978609991259873
+      }
+    },
+    "TSB-AD-U/289_TODS_id_3_Synthetic_tr_500_1st_26.csv": {
+      "missing": 0,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "peak_kib": 134168,
+      "elapsed": 43.5058869770146,
+      "source": "TODS",
+      "split": "evaluation",
+      "n": 5000,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.6045138406586563,
+          "events": 123,
+          "detected": 120,
+          "alerts": 430,
+          "matched": 104,
+          "event_precision": 0.24186046511627907,
+          "event_coverage": 0.975609756097561
+        },
+        "temporal": {
+          "vus_pr": 0.9561885732206471,
+          "events": 123,
+          "detected": 98,
+          "alerts": 117,
+          "matched": 113,
+          "event_precision": 0.9658119658119658,
+          "event_coverage": 0.7967479674796748
+        },
+        "robust": {
+          "vus_pr": 0.5334312577456509,
+          "events": 123,
+          "detected": 0,
+          "alerts": 0,
+          "matched": 0,
+          "event_precision": null,
+          "event_coverage": 0.0
+        },
+        "agreement": {
+          "vus_pr": 0.9544891874158561,
+          "events": 123,
+          "detected": 95,
+          "alerts": 108,
+          "matched": 103,
+          "event_precision": 0.9537037037037037,
+          "event_coverage": 0.7723577235772358
+        }
+      },
+      "seconds": {
+        "retrospective": 20.825627707061358,
+        "temporal": 4.973535014025401,
+        "robust": 0.0020575501257553697,
+        "agreement": 25.800565858080518
+      },
+      "windows": 5,
+      "first_seconds": {
+        "retrospective": 6.06692000804469,
+        "temporal": 1.0069443380343728,
+        "robust": 0.00045326503459364176,
+        "agreement": 0.00029044796247035265
+      }
+    },
+    "TSB-AD-U/290_TODS_id_4_Synthetic_tr_500_1st_26.csv": {
+      "missing": 0,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "peak_kib": 134088,
+      "elapsed": 41.547260935010854,
+      "source": "TODS",
+      "split": "evaluation",
+      "n": 5000,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.5370574639817148,
+          "events": 84,
+          "detected": 81,
+          "alerts": 455,
+          "matched": 102,
+          "event_precision": 0.22417582417582418,
+          "event_coverage": 0.9642857142857143
+        },
+        "temporal": {
+          "vus_pr": 0.8715777036199446,
+          "events": 84,
+          "detected": 69,
+          "alerts": 82,
+          "matched": 80,
+          "event_precision": 0.975609756097561,
+          "event_coverage": 0.8214285714285714
+        },
+        "robust": {
+          "vus_pr": 0.502538656945836,
+          "events": 84,
+          "detected": 0,
+          "alerts": 0,
+          "matched": 0,
+          "event_precision": null,
+          "event_coverage": 0.0
+        },
+        "agreement": {
+          "vus_pr": 0.8713234855527465,
+          "events": 84,
+          "detected": 67,
+          "alerts": 78,
+          "matched": 78,
+          "event_precision": 1.0,
+          "event_coverage": 0.7976190476190477
+        }
+      },
+      "seconds": {
+        "retrospective": 19.4772060799296,
+        "temporal": 5.6758427859749645,
+        "robust": 0.002157107985112816,
+        "agreement": 25.154568530910183
+      },
+      "windows": 5,
+      "first_seconds": {
+        "retrospective": 3.4271835439722054,
+        "temporal": 0.8920015399926342,
+        "robust": 0.0005523220170289278,
+        "agreement": 0.0003384780138731003
+      }
+    },
+    "TSB-AD-U/291_TODS_id_5_Synthetic_tr_500_1st_11.csv": {
+      "missing": 0,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "peak_kib": 134128,
+      "elapsed": 42.42589782498544,
+      "source": "TODS",
+      "split": "dev",
+      "n": 5000,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.7888401714942848,
+          "events": 247,
+          "detected": 219,
+          "alerts": 490,
+          "matched": 164,
+          "event_precision": 0.3346938775510204,
+          "event_coverage": 0.8866396761133604
+        },
+        "temporal": {
+          "vus_pr": 0.9814923688217372,
+          "events": 247,
+          "detected": 198,
+          "alerts": 203,
+          "matched": 198,
+          "event_precision": 0.9753694581280788,
+          "event_coverage": 0.8016194331983806
+        },
+        "robust": {
+          "vus_pr": 0.7819329303578708,
+          "events": 247,
+          "detected": 0,
+          "alerts": 0,
+          "matched": 0,
+          "event_precision": null,
+          "event_coverage": 0.0
+        },
+        "agreement": {
+          "vus_pr": 0.9795891022639716,
+          "events": 247,
+          "detected": 174,
+          "alerts": 177,
+          "matched": 174,
+          "event_precision": 0.9830508474576272,
+          "event_coverage": 0.7044534412955465
+        }
+      },
+      "seconds": {
+        "retrospective": 19.257007802079897,
+        "temporal": 5.261162510199938,
+        "robust": 0.006261860951781273,
+        "agreement": 24.51963918126421
+      },
+      "windows": 5,
+      "first_seconds": {
+        "retrospective": 3.574341027997434,
+        "temporal": 1.4274285640567541,
+        "robust": 0.0005052629858255386,
+        "agreement": 0.0003294310299679637
+      }
+    },
+    "TSB-AD-U/292_TODS_id_6_Synthetic_tr_500_1st_11.csv": {
+      "missing": 0,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "peak_kib": 133984,
+      "elapsed": 38.789692386984825,
+      "source": "TODS",
+      "split": "evaluation",
+      "n": 5000,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.9027710797306358,
+          "events": 247,
+          "detected": 241,
+          "alerts": 431,
+          "matched": 164,
+          "event_precision": 0.3805104408352668,
+          "event_coverage": 0.9757085020242915
+        },
+        "temporal": {
+          "vus_pr": 0.9847517678828254,
+          "events": 247,
+          "detected": 190,
+          "alerts": 199,
+          "matched": 190,
+          "event_precision": 0.9547738693467337,
+          "event_coverage": 0.7692307692307693
+        },
+        "robust": {
+          "vus_pr": 0.8482735810783615,
+          "events": 247,
+          "detected": 0,
+          "alerts": 0,
+          "matched": 0,
+          "event_precision": null,
+          "event_coverage": 0.0
+        },
+        "agreement": {
+          "vus_pr": 0.9818593615392823,
+          "events": 247,
+          "detected": 185,
+          "alerts": 193,
+          "matched": 185,
+          "event_precision": 0.9585492227979274,
+          "event_coverage": 0.7489878542510121
+        }
+      },
+      "seconds": {
+        "retrospective": 15.74715962499613,
+        "temporal": 4.874925433949102,
+        "robust": 0.002217934059444815,
+        "agreement": 20.62357436795719
+      },
+      "windows": 5,
+      "first_seconds": {
+        "retrospective": 3.3434345229761675,
+        "temporal": 0.9997763590072282,
+        "robust": 0.0004413219867274165,
+        "agreement": 0.000382291036657989
+      }
+    },
+    "TSB-AD-U/293_TODS_id_7_Synthetic_tr_500_1st_7.csv": {
+      "missing": 0,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "peak_kib": 134044,
+      "elapsed": 37.200399377034046,
+      "source": "TODS",
+      "split": "evaluation",
+      "n": 5000,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.1814043597633762,
+          "events": 24,
+          "detected": 18,
+          "alerts": 455,
+          "matched": 42,
+          "event_precision": 0.09230769230769231,
+          "event_coverage": 0.75
+        },
+        "temporal": {
+          "vus_pr": 0.7502156267747807,
+          "events": 24,
+          "detected": 22,
+          "alerts": 47,
+          "matched": 42,
+          "event_precision": 0.8936170212765957,
+          "event_coverage": 0.9166666666666666
+        },
+        "robust": {
+          "vus_pr": 0.17184954943678493,
+          "events": 24,
+          "detected": 0,
+          "alerts": 0,
+          "matched": 0,
+          "event_precision": null,
+          "event_coverage": 0.0
+        },
+        "agreement": {
+          "vus_pr": 0.7281138947786562,
+          "events": 24,
+          "detected": 13,
+          "alerts": 30,
+          "matched": 25,
+          "event_precision": 0.8333333333333334,
+          "event_coverage": 0.5416666666666666
+        }
+      },
+      "seconds": {
+        "retrospective": 17.16407526913099,
+        "temporal": 5.378023756900802,
+        "robust": 0.0021492739324457943,
+        "agreement": 22.544697759964038
+      },
+      "windows": 5,
+      "first_seconds": {
+        "retrospective": 3.1157499240362085,
+        "temporal": 1.5926570139708929,
+        "robust": 0.0004761279560625553,
+        "agreement": 0.00031633698381483555
+      }
+    },
+    "TSB-AD-U/294_TODS_id_8_Synthetic_tr_500_1st_200.csv": {
+      "missing": 0,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "peak_kib": 134004,
+      "elapsed": 37.29013600200415,
+      "source": "TODS",
+      "split": "evaluation",
+      "n": 5000,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.1892748990640185,
+          "events": 14,
+          "detected": 14,
+          "alerts": 473,
+          "matched": 65,
+          "event_precision": 0.13742071881606766,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.6168374766530467,
+          "events": 14,
+          "detected": 14,
+          "alerts": 32,
+          "matched": 31,
+          "event_precision": 0.96875,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.19617741344327436,
+          "events": 14,
+          "detected": 0,
+          "alerts": 0,
+          "matched": 0,
+          "event_precision": null,
+          "event_coverage": 0.0
+        },
+        "agreement": {
+          "vus_pr": 0.6155843881631042,
+          "events": 14,
+          "detected": 12,
+          "alerts": 26,
+          "matched": 25,
+          "event_precision": 0.9615384615384616,
+          "event_coverage": 0.8571428571428571
+        }
+      },
+      "seconds": {
+        "retrospective": 17.75457331899088,
+        "temporal": 4.592927074001636,
+        "robust": 0.002898415958043188,
+        "agreement": 22.349151557020377
+      },
+      "windows": 5,
+      "first_seconds": {
+        "retrospective": 2.9872252760105766,
+        "temporal": 1.0005766179529019,
+        "robust": 0.0005844620172865689,
+        "agreement": 0.00030160899041220546
+      }
+    },
+    "TSB-AD-U/295_TODS_id_9_Synthetic_tr_1250_1st_2046.csv": {
+      "missing": 0,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "peak_kib": 134092,
+      "elapsed": 38.76661031896947,
+      "source": "TODS",
+      "split": "evaluation",
+      "n": 5000,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.13885775260607564,
+          "events": 11,
+          "detected": 11,
+          "alerts": 315,
+          "matched": 24,
+          "event_precision": 0.0761904761904762,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.5315607846054045,
+          "events": 11,
+          "detected": 11,
+          "alerts": 39,
+          "matched": 29,
+          "event_precision": 0.7435897435897436,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.17349228463659733,
+          "events": 11,
+          "detected": 0,
+          "alerts": 0,
+          "matched": 0,
+          "event_precision": null,
+          "event_coverage": 0.0
+        },
+        "agreement": {
+          "vus_pr": 0.499168323540946,
+          "events": 11,
+          "detected": 9,
+          "alerts": 29,
+          "matched": 20,
+          "event_precision": 0.6896551724137931,
+          "event_coverage": 0.8181818181818182
+        }
+      },
+      "seconds": {
+        "retrospective": 19.732698669016827,
+        "temporal": 5.006626163958572,
+        "robust": 0.0022745400201529264,
+        "agreement": 24.740748678916134
+      },
+      "windows": 5,
+      "first_seconds": {
+        "retrospective": 4.140612552000675,
+        "temporal": 0.8503983659902588,
+        "robust": 0.000548935029655695,
+        "agreement": 0.0003060669987462461
+      }
+    },
+    "TSB-AD-U/296_TODS_id_10_Synthetic_tr_500_1st_26.csv": {
+      "missing": 0,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "peak_kib": 134060,
+      "elapsed": 38.44725780299632,
+      "source": "TODS",
+      "split": "evaluation",
+      "n": 5000,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.8210748354313007,
+          "events": 155,
+          "detected": 151,
+          "alerts": 516,
+          "matched": 124,
+          "event_precision": 0.24031007751937986,
+          "event_coverage": 0.9741935483870968
+        },
+        "temporal": {
+          "vus_pr": 0.9776675723369107,
+          "events": 155,
+          "detected": 127,
+          "alerts": 141,
+          "matched": 131,
+          "event_precision": 0.9290780141843972,
+          "event_coverage": 0.8193548387096774
+        },
+        "robust": {
+          "vus_pr": 0.6987990532571389,
+          "events": 155,
+          "detected": 0,
+          "alerts": 0,
+          "matched": 0,
+          "event_precision": null,
+          "event_coverage": 0.0
+        },
+        "agreement": {
+          "vus_pr": 0.9748220995496242,
+          "events": 155,
+          "detected": 124,
+          "alerts": 134,
+          "matched": 125,
+          "event_precision": 0.9328358208955224,
+          "event_coverage": 0.8
+        }
+      },
+      "seconds": {
+        "retrospective": 18.47754037595587,
+        "temporal": 4.712553941004444,
+        "robust": 0.0019447680097073317,
+        "agreement": 23.191428082005586
+      },
+      "windows": 5,
+      "first_seconds": {
+        "retrospective": 4.224384576024022,
+        "temporal": 0.9178844210109673,
+        "robust": 0.0004505600081756711,
+        "agreement": 0.00023877999046817422
+      }
+    },
+    "TSB-AD-U/297_TODS_id_11_Synthetic_tr_500_1st_7.csv": {
+      "missing": 0,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "peak_kib": 133792,
+      "elapsed": 39.10823379299836,
+      "source": "TODS",
+      "split": "evaluation",
+      "n": 5000,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.38767237084316203,
+          "events": 24,
+          "detected": 21,
+          "alerts": 116,
+          "matched": 22,
+          "event_precision": 0.1896551724137931,
+          "event_coverage": 0.875
+        },
+        "temporal": {
+          "vus_pr": 0.6403687639512714,
+          "events": 24,
+          "detected": 23,
+          "alerts": 63,
+          "matched": 35,
+          "event_precision": 0.5555555555555556,
+          "event_coverage": 0.9583333333333334
+        },
+        "robust": {
+          "vus_pr": 0.3405209874305038,
+          "events": 24,
+          "detected": 3,
+          "alerts": 3,
+          "matched": 2,
+          "event_precision": 0.6666666666666666,
+          "event_coverage": 0.125
+        },
+        "agreement": {
+          "vus_pr": 0.5740719249015124,
+          "events": 24,
+          "detected": 18,
+          "alerts": 48,
+          "matched": 28,
+          "event_precision": 0.5833333333333334,
+          "event_coverage": 0.75
+        }
+      },
+      "seconds": {
+        "retrospective": 19.693611352005973,
+        "temporal": 3.7144235760206357,
+        "robust": 0.009862534003332257,
+        "agreement": 23.413546655036043
+      },
+      "windows": 5,
+      "first_seconds": {
+        "retrospective": 3.7477703070035204,
+        "temporal": 0.8960971249616705,
+        "robust": 0.0004532950115390122,
+        "agreement": 0.0003108970122411847
+      }
+    },
+    "TSB-AD-U/298_TODS_id_12_Synthetic_tr_500_1st_0.csv": {
+      "missing": 0,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "peak_kib": 133840,
+      "elapsed": 36.55780081200646,
+      "source": "TODS",
+      "split": "evaluation",
+      "n": 5000,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.5658837923639624,
+          "events": 60,
+          "detected": 55,
+          "alerts": 419,
+          "matched": 77,
+          "event_precision": 0.18377088305489261,
+          "event_coverage": 0.9166666666666666
+        },
+        "temporal": {
+          "vus_pr": 0.914879370052695,
+          "events": 60,
+          "detected": 60,
+          "alerts": 81,
+          "matched": 68,
+          "event_precision": 0.8395061728395061,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.5136773020381454,
+          "events": 60,
+          "detected": 0,
+          "alerts": 0,
+          "matched": 0,
+          "event_precision": null,
+          "event_coverage": 0.0
+        },
+        "agreement": {
+          "vus_pr": 0.8860645200220427,
+          "events": 60,
+          "detected": 55,
+          "alerts": 78,
+          "matched": 70,
+          "event_precision": 0.8974358974358975,
+          "event_coverage": 0.9166666666666666
+        }
+      },
+      "seconds": {
+        "retrospective": 17.612432898953557,
+        "temporal": 3.9466455329675227,
+        "robust": 0.0020174849778413773,
+        "agreement": 21.56052192597417
+      },
+      "windows": 5,
+      "first_seconds": {
+        "retrospective": 4.287956729007419,
+        "temporal": 0.7401462339912541,
+        "robust": 0.0004384869826026261,
+        "agreement": 0.0002693579881452024
+      }
+    },
+    "TSB-AD-U/299_TODS_id_13_Synthetic_tr_500_1st_65.csv": {
+      "missing": 0,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "peak_kib": 133704,
+      "elapsed": 34.070596966019366,
+      "source": "TODS",
+      "split": "evaluation",
+      "n": 5000,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.755345527930149,
+          "events": 96,
+          "detected": 81,
+          "alerts": 354,
+          "matched": 88,
+          "event_precision": 0.24858757062146894,
+          "event_coverage": 0.84375
+        },
+        "temporal": {
+          "vus_pr": 0.9416708028321916,
+          "events": 96,
+          "detected": 93,
+          "alerts": 122,
+          "matched": 95,
+          "event_precision": 0.7786885245901639,
+          "event_coverage": 0.96875
+        },
+        "robust": {
+          "vus_pr": 0.6849957426614234,
+          "events": 96,
+          "detected": 15,
+          "alerts": 15,
+          "matched": 15,
+          "event_precision": 1.0,
+          "event_coverage": 0.15625
+        },
+        "agreement": {
+          "vus_pr": 0.9145266787762452,
+          "events": 96,
+          "detected": 78,
+          "alerts": 93,
+          "matched": 82,
+          "event_precision": 0.8817204301075269,
+          "event_coverage": 0.8125
+        }
+      },
+      "seconds": {
+        "retrospective": 16.360729512991384,
+        "temporal": 3.320557871076744,
+        "robust": 0.0042815449414774776,
+        "agreement": 19.682807472068816
+      },
+      "windows": 5,
+      "first_seconds": {
+        "retrospective": 2.8433053379994817,
+        "temporal": 0.7326370399678126,
+        "robust": 0.0005107829929329455,
+        "agreement": 0.0003521540202200413
+      }
+    },
+    "TSB-AD-U/300_TODS_id_14_Synthetic_tr_1250_1st_2555.csv": {
+      "missing": 0,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "peak_kib": 134044,
+      "elapsed": 37.170336431998294,
+      "source": "TODS",
+      "split": "dev",
+      "n": 5000,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.09964874601232811,
+          "events": 3,
+          "detected": 3,
+          "alerts": 462,
+          "matched": 44,
+          "event_precision": 0.09523809523809523,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.3804543868422943,
+          "events": 3,
+          "detected": 2,
+          "alerts": 19,
+          "matched": 16,
+          "event_precision": 0.8421052631578947,
+          "event_coverage": 0.6666666666666666
+        },
+        "robust": {
+          "vus_pr": 0.10403439234364328,
+          "events": 3,
+          "detected": 0,
+          "alerts": 0,
+          "matched": 0,
+          "event_precision": null,
+          "event_coverage": 0.0
+        },
+        "agreement": {
+          "vus_pr": 0.3805358343267923,
+          "events": 3,
+          "detected": 2,
+          "alerts": 18,
+          "matched": 16,
+          "event_precision": 0.8888888888888888,
+          "event_coverage": 0.6666666666666666
+        }
+      },
+      "seconds": {
+        "retrospective": 18.318931485002395,
+        "temporal": 4.02611862908816,
+        "robust": 0.002258980937767774,
+        "agreement": 22.34766223002225
+      },
+      "windows": 5,
+      "first_seconds": {
+        "retrospective": 3.6579041179502383,
+        "temporal": 0.8308478490216658,
+        "robust": 0.0004378759767860174,
+        "agreement": 0.0003605299862101674
+      }
+    },
+    "TSB-AD-U/301_TODS_id_15_Synthetic_tr_500_1st_245.csv": {
+      "missing": 0,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "peak_kib": 133964,
+      "elapsed": 34.730898364970926,
+      "source": "TODS",
+      "split": "evaluation",
+      "n": 5000,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.1794327932359923,
+          "events": 13,
+          "detected": 9,
+          "alerts": 249,
+          "matched": 22,
+          "event_precision": 0.08835341365461848,
+          "event_coverage": 0.6923076923076923
+        },
+        "temporal": {
+          "vus_pr": 0.48235304771740994,
+          "events": 13,
+          "detected": 12,
+          "alerts": 40,
+          "matched": 27,
+          "event_precision": 0.675,
+          "event_coverage": 0.9230769230769231
+        },
+        "robust": {
+          "vus_pr": 0.1954176792367457,
+          "events": 13,
+          "detected": 0,
+          "alerts": 0,
+          "matched": 0,
+          "event_precision": null,
+          "event_coverage": 0.0
+        },
+        "agreement": {
+          "vus_pr": 0.47001755507507237,
+          "events": 13,
+          "detected": 8,
+          "alerts": 28,
+          "matched": 17,
+          "event_precision": 0.6071428571428571,
+          "event_coverage": 0.6153846153846154
+        }
+      },
+      "seconds": {
+        "retrospective": 16.4050575059955,
+        "temporal": 3.492026613035705,
+        "robust": 0.0023472380125895143,
+        "agreement": 19.90086929796962
+      },
+      "windows": 5,
+      "first_seconds": {
+        "retrospective": 3.581431902013719,
+        "temporal": 0.70599318301538,
+        "robust": 0.0004623520071618259,
+        "agreement": 0.0005386159755289555
+      }
+    },
+    "TSB-AD-U/810_Exathlon_id_1_Facility_tr_10766_1st_12590.csv": {
+      "missing": 0,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "peak_kib": 133732,
+      "elapsed": 156.82706429995596,
+      "source": "Exathlon",
+      "split": "evaluation",
+      "n": 43066,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.1635870701613505,
+          "events": 3,
+          "detected": 3,
+          "alerts": 8556,
+          "matched": 943,
+          "event_precision": 0.11021505376344086,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.12872740500901744,
+          "events": 3,
+          "detected": 3,
+          "alerts": 2492,
+          "matched": 86,
+          "event_precision": 0.03451043338683788,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.10641008169998882,
+          "events": 3,
+          "detected": 3,
+          "alerts": 7329,
+          "matched": 54,
+          "event_precision": 0.007367990176013099,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.1387664959636506,
+          "events": 3,
+          "detected": 3,
+          "alerts": 2426,
+          "matched": 78,
+          "event_precision": 0.03215169002473207,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 114.18339685897809,
+        "temporal": 29.507736022991594,
+        "robust": 0.021243668044917285,
+        "agreement": 143.70634204609087
+      },
+      "windows": 43,
+      "first_seconds": {
+        "retrospective": 2.6174187349970452,
+        "temporal": 0.5870105369831435,
+        "robust": 0.0008533190120942891,
+        "agreement": 0.0003106449730694294
+      }
+    },
+    "TSB-AD-U/811_Exathlon_id_2_Facility_tr_10766_1st_12590.csv": {
+      "missing": 0,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "peak_kib": 133408,
+      "elapsed": 131.43468375701923,
+      "source": "Exathlon",
+      "split": "evaluation",
+      "n": 43066,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.21160482593052032,
+          "events": 3,
+          "detected": 3,
+          "alerts": 8650,
+          "matched": 887,
+          "event_precision": 0.10254335260115607,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.0998967842754225,
+          "events": 3,
+          "detected": 3,
+          "alerts": 8908,
+          "matched": 316,
+          "event_precision": 0.03547373147732375,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.11865596542159236,
+          "events": 3,
+          "detected": 3,
+          "alerts": 7764,
+          "matched": 262,
+          "event_precision": 0.03374549201442555,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.14666464402361476,
+          "events": 3,
+          "detected": 3,
+          "alerts": 6923,
+          "matched": 279,
+          "event_precision": 0.04030044778275314,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 97.78337756800465,
+        "temporal": 20.9451945911278,
+        "robust": 0.018526099855080247,
+        "agreement": 118.74093988293316
+      },
+      "windows": 43,
+      "first_seconds": {
+        "retrospective": 2.4056993490085006,
+        "temporal": 0.5977394350338727,
+        "robust": 0.00048191897803917527,
+        "agreement": 0.0003136519808322191
+      }
+    },
+    "TSB-AD-U/812_Exathlon_id_3_Facility_tr_10766_1st_12590.csv": {
+      "missing": 0,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "peak_kib": 133344,
+      "elapsed": 126.62195097201038,
+      "source": "Exathlon",
+      "split": "evaluation",
+      "n": 43066,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.23902243147312602,
+          "events": 3,
+          "detected": 3,
+          "alerts": 4179,
+          "matched": 962,
+          "event_precision": 0.23019861210815984,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.15357437572077562,
+          "events": 3,
+          "detected": 3,
+          "alerts": 6122,
+          "matched": 687,
+          "event_precision": 0.11221822933681803,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.2695158260710362,
+          "events": 3,
+          "detected": 3,
+          "alerts": 7592,
+          "matched": 842,
+          "event_precision": 0.11090621707060064,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.17669091692553704,
+          "events": 3,
+          "detected": 3,
+          "alerts": 3549,
+          "matched": 658,
+          "event_precision": 0.1854043392504931,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 95.92779353517108,
+        "temporal": 20.31437936401926,
+        "robust": 0.017193829000461847,
+        "agreement": 116.25439716124674
+      },
+      "windows": 43,
+      "first_seconds": {
+        "retrospective": 2.371264567016624,
+        "temporal": 0.7205650170217268,
+        "robust": 0.00042827799916267395,
+        "agreement": 0.00025752600049600005
+      }
+    },
+    "TSB-AD-U/813_Exathlon_id_4_Facility_tr_10766_1st_12590.csv": {
+      "missing": 0,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "peak_kib": 133664,
+      "elapsed": 125.75069329998223,
+      "source": "Exathlon",
+      "split": "dev",
+      "n": 43066,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.16376345488713526,
+          "events": 3,
+          "detected": 3,
+          "alerts": 2632,
+          "matched": 586,
+          "event_precision": 0.22264437689969604,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.10757659044028141,
+          "events": 3,
+          "detected": 3,
+          "alerts": 8465,
+          "matched": 277,
+          "event_precision": 0.03272297696396929,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.20776671588881257,
+          "events": 3,
+          "detected": 3,
+          "alerts": 907,
+          "matched": 147,
+          "event_precision": 0.16207276736493936,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.12246615312204838,
+          "events": 3,
+          "detected": 3,
+          "alerts": 2091,
+          "matched": 244,
+          "event_precision": 0.11669057867049258,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 92.79072316613747,
+        "temporal": 23.104085043014493,
+        "robust": 0.01716062385821715,
+        "agreement": 115.9063979111379
+      },
+      "windows": 43,
+      "first_seconds": {
+        "retrospective": 2.309191386040766,
+        "temporal": 0.40117032401030883,
+        "robust": 0.0004908559494651854,
+        "agreement": 0.00045966700417920947
+      }
+    },
+    "TSB-AD-U/814_Exathlon_id_5_Facility_tr_10766_1st_12590.csv": {
+      "missing": 0,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "peak_kib": 133392,
+      "elapsed": 109.63912131200777,
+      "source": "Exathlon",
+      "split": "evaluation",
+      "n": 43066,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.21160482593052032,
+          "events": 3,
+          "detected": 3,
+          "alerts": 8650,
+          "matched": 887,
+          "event_precision": 0.10254335260115607,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.0998967842754225,
+          "events": 3,
+          "detected": 3,
+          "alerts": 8908,
+          "matched": 316,
+          "event_precision": 0.03547373147732375,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.11865596542159236,
+          "events": 3,
+          "detected": 3,
+          "alerts": 7764,
+          "matched": 262,
+          "event_precision": 0.03374549201442555,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.14666464402361476,
+          "events": 3,
+          "detected": 3,
+          "alerts": 6923,
+          "matched": 279,
+          "event_precision": 0.04030044778275314,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 79.54489046195522,
+        "temporal": 20.818568098999094,
+        "robust": 0.0156520459568128,
+        "agreement": 100.37419286207296
+      },
+      "windows": 43,
+      "first_seconds": {
+        "retrospective": 1.819708138005808,
+        "temporal": 0.3711820500320755,
+        "robust": 0.0003922499599866569,
+        "agreement": 0.0003026910126209259
+      }
+    },
+    "TSB-AD-U/815_Exathlon_id_6_Facility_tr_10766_1st_12590.csv": {
+      "missing": 0,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "peak_kib": 133508,
+      "elapsed": 110.46911034901859,
+      "source": "Exathlon",
+      "split": "evaluation",
+      "n": 43066,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.23902243147312602,
+          "events": 3,
+          "detected": 3,
+          "alerts": 4179,
+          "matched": 962,
+          "event_precision": 0.23019861210815984,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.15357437572077562,
+          "events": 3,
+          "detected": 3,
+          "alerts": 6122,
+          "matched": 687,
+          "event_precision": 0.11221822933681803,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.2695158260710362,
+          "events": 3,
+          "detected": 3,
+          "alerts": 7592,
+          "matched": 842,
+          "event_precision": 0.11090621707060064,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.17669091692553704,
+          "events": 3,
+          "detected": 3,
+          "alerts": 3549,
+          "matched": 658,
+          "event_precision": 0.1854043392504931,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 83.12538465007674,
+        "temporal": 18.243456191732548,
+        "robust": 0.016153656761161983,
+        "agreement": 101.37926543480717
+      },
+      "windows": 43,
+      "first_seconds": {
+        "retrospective": 2.1401380239985883,
+        "temporal": 0.4446210449677892,
+        "robust": 0.0004120970261283219,
+        "agreement": 0.00032126600854098797
+      }
+    },
+    "TSB-AD-U/816_Exathlon_id_7_Facility_tr_10766_1st_12590.csv": {
+      "missing": 0,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "peak_kib": 133268,
+      "elapsed": 115.51329060300486,
+      "source": "Exathlon",
+      "split": "evaluation",
+      "n": 43066,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.1638744765536176,
+          "events": 3,
+          "detected": 3,
+          "alerts": 3965,
+          "matched": 641,
+          "event_precision": 0.16166456494325346,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.1583230906351658,
+          "events": 3,
+          "detected": 3,
+          "alerts": 2101,
+          "matched": 366,
+          "event_precision": 0.17420276059019515,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.16154884321870527,
+          "events": 3,
+          "detected": 3,
+          "alerts": 2210,
+          "matched": 313,
+          "event_precision": 0.1416289592760181,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.17431514493620803,
+          "events": 3,
+          "detected": 3,
+          "alerts": 2070,
+          "matched": 358,
+          "event_precision": 0.17294685990338166,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 84.70447432505898,
+        "temporal": 21.30351491586771,
+        "robust": 0.018102715897839516,
+        "agreement": 106.020330892934
+      },
+      "windows": 43,
+      "first_seconds": {
+        "retrospective": 2.2357748840004206,
+        "temporal": 0.5076546680065803,
+        "robust": 0.0004919380298815668,
+        "agreement": 0.000314913981128484
+      }
+    },
+    "TSB-AD-U/817_Exathlon_id_8_Facility_tr_10766_1st_12590.csv": {
+      "missing": 0,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "peak_kib": 132516,
+      "elapsed": 118.27388316299766,
+      "source": "Exathlon",
+      "split": "evaluation",
+      "n": 43066,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.20167461105661483,
+          "events": 3,
+          "detected": 3,
+          "alerts": 3569,
+          "matched": 633,
+          "event_precision": 0.17736060521154384,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.1853529572250697,
+          "events": 3,
+          "detected": 3,
+          "alerts": 6640,
+          "matched": 1318,
+          "event_precision": 0.19849397590361445,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.13692394668456218,
+          "events": 3,
+          "detected": 3,
+          "alerts": 7855,
+          "matched": 154,
+          "event_precision": 0.0196053469127944,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.17892326120545543,
+          "events": 3,
+          "detected": 3,
+          "alerts": 2706,
+          "matched": 590,
+          "event_precision": 0.2180339985218034,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 87.01591984578408,
+        "temporal": 20.78479006519774,
+        "robust": 0.016209417954087257,
+        "agreement": 107.81271937862039
+      },
+      "windows": 43,
+      "first_seconds": {
+        "retrospective": 1.820282139990013,
+        "temporal": 0.5719805900007486,
+        "robust": 0.0006344559951685369,
+        "agreement": 0.00026217399863526225
+      }
+    },
+    "TSB-AD-U/818_Exathlon_id_9_Facility_tr_11665_1st_13484.csv": {
+      "missing": 0,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "peak_kib": 133724,
+      "elapsed": 118.96693621698068,
+      "source": "Exathlon",
+      "split": "evaluation",
+      "n": 46660,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.09885724543676254,
+          "events": 3,
+          "detected": 3,
+          "alerts": 3509,
+          "matched": 103,
+          "event_precision": 0.029353092049016812,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.08055701000765422,
+          "events": 3,
+          "detected": 3,
+          "alerts": 3078,
+          "matched": 150,
+          "event_precision": 0.04873294346978557,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.1869812221600144,
+          "events": 3,
+          "detected": 3,
+          "alerts": 435,
+          "matched": 5,
+          "event_precision": 0.011494252873563218,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.11960530853699977,
+          "events": 3,
+          "detected": 3,
+          "alerts": 1784,
+          "matched": 83,
+          "event_precision": 0.04652466367713005,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 88.8360266170348,
+        "temporal": 20.575411174213514,
+        "robust": 0.018378493085037917,
+        "agreement": 109.42338413413381
+      },
+      "windows": 46,
+      "first_seconds": {
+        "retrospective": 1.7610946019995026,
+        "temporal": 0.49687622499186546,
+        "robust": 0.0004125190316699445,
+        "agreement": 0.00020025798585265875
+      }
+    },
+    "TSB-AD-U/819_Exathlon_id_10_Facility_tr_10766_1st_12590.csv": {
+      "missing": 0,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "peak_kib": 133168,
+      "elapsed": 98.70647911098786,
+      "source": "Exathlon",
+      "split": "evaluation",
+      "n": 43066,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.18095608154779244,
+          "events": 3,
+          "detected": 3,
+          "alerts": 4408,
+          "matched": 633,
+          "event_precision": 0.14360254083484575,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.13201042288299608,
+          "events": 3,
+          "detected": 3,
+          "alerts": 6824,
+          "matched": 303,
+          "event_precision": 0.0444021101992966,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.13967219026834107,
+          "events": 3,
+          "detected": 3,
+          "alerts": 6509,
+          "matched": 203,
+          "event_precision": 0.03118758641880473,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.14703674476298453,
+          "events": 3,
+          "detected": 3,
+          "alerts": 2855,
+          "matched": 278,
+          "event_precision": 0.09737302977232924,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 74.16348601615755,
+        "temporal": 16.449832470156252,
+        "robust": 0.01427534595131874,
+        "agreement": 90.62285715015605
+      },
+      "windows": 43,
+      "first_seconds": {
+        "retrospective": 1.6869334299699403,
+        "temporal": 0.4674611290101893,
+        "robust": 0.0003666119882836938,
+        "agreement": 0.00019598996732383966
+      }
+    },
+    "TSB-AD-U/820_Exathlon_id_11_Facility_tr_11665_1st_13484.csv": {
+      "missing": 0,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "peak_kib": 133368,
+      "elapsed": 107.02663578902138,
+      "source": "Exathlon",
+      "split": "evaluation",
+      "n": 46660,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.07143294327460496,
+          "events": 3,
+          "detected": 3,
+          "alerts": 1142,
+          "matched": 180,
+          "event_precision": 0.15761821366024517,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.12524581716203875,
+          "events": 3,
+          "detected": 3,
+          "alerts": 876,
+          "matched": 212,
+          "event_precision": 0.2420091324200913,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.14978353092664556,
+          "events": 3,
+          "detected": 3,
+          "alerts": 233,
+          "matched": 69,
+          "event_precision": 0.296137339055794,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.11126193356121239,
+          "events": 3,
+          "detected": 3,
+          "alerts": 692,
+          "matched": 182,
+          "event_precision": 0.2630057803468208,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 80.29634892113972,
+        "temporal": 18.071589708852116,
+        "robust": 0.015468095138203353,
+        "agreement": 98.37854464288102
+      },
+      "windows": 46,
+      "first_seconds": {
+        "retrospective": 1.6508051230339333,
+        "temporal": 0.3581732449820265,
+        "robust": 0.00040910299867391586,
+        "agreement": 0.0002146149636246264
+      }
+    },
+    "TSB-AD-U/821_Exathlon_id_12_Facility_tr_6985_1st_7085.csv": {
+      "missing": 0,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "peak_kib": 134716,
+      "elapsed": 113.88871469901642,
+      "source": "Exathlon",
+      "split": "evaluation",
+      "n": 46649,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.14531630880582386,
+          "events": 5,
+          "detected": 5,
+          "alerts": 1801,
+          "matched": 112,
+          "event_precision": 0.06218767351471405,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.13817026306357513,
+          "events": 5,
+          "detected": 5,
+          "alerts": 832,
+          "matched": 75,
+          "event_precision": 0.09014423076923077,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.2770736849593467,
+          "events": 5,
+          "detected": 5,
+          "alerts": 209,
+          "matched": 19,
+          "event_precision": 0.09090909090909091,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.1406480748406962,
+          "events": 5,
+          "detected": 5,
+          "alerts": 604,
+          "matched": 68,
+          "event_precision": 0.11258278145695365,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 82.55954800901236,
+        "temporal": 21.640546949813142,
+        "robust": 0.015422530996147543,
+        "agreement": 104.21052155690268
+      },
+      "windows": 46,
+      "first_seconds": {
+        "retrospective": 1.867237936006859,
+        "temporal": 0.6527067229617387,
+        "robust": 0.00047999597154557705,
+        "agreement": 0.00029676000121980906
+      }
+    },
+    "TSB-AD-U/822_Exathlon_id_13_Facility_tr_10766_1st_12590.csv": {
+      "missing": 0,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "peak_kib": 132452,
+      "elapsed": 102.53828564699506,
+      "source": "Exathlon",
+      "split": "evaluation",
+      "n": 43066,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.20167461105661483,
+          "events": 3,
+          "detected": 3,
+          "alerts": 3569,
+          "matched": 633,
+          "event_precision": 0.17736060521154384,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.1853529572250697,
+          "events": 3,
+          "detected": 3,
+          "alerts": 6640,
+          "matched": 1318,
+          "event_precision": 0.19849397590361445,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.13692394668456218,
+          "events": 3,
+          "detected": 3,
+          "alerts": 7855,
+          "matched": 154,
+          "event_precision": 0.0196053469127944,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.17892326120545543,
+          "events": 3,
+          "detected": 3,
+          "alerts": 2706,
+          "matched": 590,
+          "event_precision": 0.2180339985218034,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 73.51712379907258,
+        "temporal": 20.68875126115745,
+        "robust": 0.014072784048039466,
+        "agreement": 94.21599415148376
+      },
+      "windows": 43,
+      "first_seconds": {
+        "retrospective": 1.7093728969921358,
+        "temporal": 0.43572805903386325,
+        "robust": 0.00035358796594664454,
+        "agreement": 0.0002965099993161857
+      }
+    },
+    "TSB-AD-U/823_Exathlon_id_14_Facility_tr_10766_1st_12590.csv": {
+      "missing": 0,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "peak_kib": 133740,
+      "elapsed": 107.13433860096848,
+      "source": "Exathlon",
+      "split": "evaluation",
+      "n": 43066,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.16101343553267186,
+          "events": 3,
+          "detected": 3,
+          "alerts": 4215,
+          "matched": 876,
+          "event_precision": 0.20782918149466192,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.1238116556753373,
+          "events": 3,
+          "detected": 3,
+          "alerts": 3811,
+          "matched": 382,
+          "event_precision": 0.10023615848858568,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.12984710024929647,
+          "events": 3,
+          "detected": 3,
+          "alerts": 518,
+          "matched": 9,
+          "event_precision": 0.017374517374517374,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.1562022465505032,
+          "events": 3,
+          "detected": 3,
+          "alerts": 2055,
+          "matched": 267,
+          "event_precision": 0.12992700729927006,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 79.76726391923148,
+        "temporal": 18.915061254869215,
+        "robust": 0.015343369857873768,
+        "agreement": 98.69249921734445
+      },
+      "windows": 43,
+      "first_seconds": {
+        "retrospective": 1.8871294040000066,
+        "temporal": 0.3774968209909275,
+        "robust": 0.000405524973757565,
+        "agreement": 0.0003483869950287044
+      }
+    },
+    "TSB-AD-U/824_Exathlon_id_15_Facility_tr_10766_1st_12590.csv": {
+      "missing": 0,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "peak_kib": 132484,
+      "elapsed": 94.56387773196911,
+      "source": "Exathlon",
+      "split": "evaluation",
+      "n": 43066,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.17724284657605877,
+          "events": 3,
+          "detected": 3,
+          "alerts": 7658,
+          "matched": 1222,
+          "event_precision": 0.15957168973622357,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.16189625937584493,
+          "events": 3,
+          "detected": 3,
+          "alerts": 5783,
+          "matched": 1279,
+          "event_precision": 0.22116548504236555,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.2253090683784429,
+          "events": 3,
+          "detected": 2,
+          "alerts": 6654,
+          "matched": 43,
+          "event_precision": 0.006462278328824767,
+          "event_coverage": 0.6666666666666666
+        },
+        "agreement": {
+          "vus_pr": 0.20176079028317012,
+          "events": 3,
+          "detected": 3,
+          "alerts": 5129,
+          "matched": 1056,
+          "event_precision": 0.2058880873464613,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 72.11828953499207,
+        "temporal": 14.202285059087444,
+        "robust": 0.013965400750748813,
+        "agreement": 86.32975983218057
+      },
+      "windows": 43,
+      "first_seconds": {
+        "retrospective": 1.8039649309939705,
+        "temporal": 0.36449565895600244,
+        "robust": 0.0005460309912450612,
+        "agreement": 0.0003093439736403525
+      }
+    },
+    "TSB-AD-U/825_Exathlon_id_16_Facility_tr_10766_1st_12590.csv": {
+      "missing": 0,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "peak_kib": 133372,
+      "elapsed": 97.6909072669805,
+      "source": "Exathlon",
+      "split": "dev",
+      "n": 43066,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.21160482593052032,
+          "events": 3,
+          "detected": 3,
+          "alerts": 8650,
+          "matched": 887,
+          "event_precision": 0.10254335260115607,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.0998967842754225,
+          "events": 3,
+          "detected": 3,
+          "alerts": 8908,
+          "matched": 316,
+          "event_precision": 0.03547373147732375,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.11865596542159236,
+          "events": 3,
+          "detected": 3,
+          "alerts": 7764,
+          "matched": 262,
+          "event_precision": 0.03374549201442555,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.14666464402361476,
+          "events": 3,
+          "detected": 3,
+          "alerts": 6923,
+          "matched": 279,
+          "event_precision": 0.04030044778275314,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 73.03928422089666,
+        "temporal": 16.303847344883252,
+        "robust": 0.014520319062285125,
+        "agreement": 89.35241672053235
+      },
+      "windows": 43,
+      "first_seconds": {
+        "retrospective": 1.555178946990054,
+        "temporal": 0.3580663840402849,
+        "robust": 0.00037922500632703304,
+        "agreement": 0.0002568549825809896
+      }
+    },
+    "TSB-AD-U/826_Exathlon_id_17_Facility_tr_11665_1st_13484.csv": {
+      "missing": 0,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "peak_kib": 133852,
+      "elapsed": 105.48140317597426,
+      "source": "Exathlon",
+      "split": "evaluation",
+      "n": 46660,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.07143294327460496,
+          "events": 3,
+          "detected": 3,
+          "alerts": 1142,
+          "matched": 180,
+          "event_precision": 0.15761821366024517,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.12524581716203875,
+          "events": 3,
+          "detected": 3,
+          "alerts": 876,
+          "matched": 212,
+          "event_precision": 0.2420091324200913,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.14978353092664556,
+          "events": 3,
+          "detected": 3,
+          "alerts": 233,
+          "matched": 69,
+          "event_precision": 0.296137339055794,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.11126193356121239,
+          "events": 3,
+          "detected": 3,
+          "alerts": 692,
+          "matched": 182,
+          "event_precision": 0.2630057803468208,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 77.44876763090724,
+        "temporal": 20.00484573189169,
+        "robust": 0.0150601991917938,
+        "agreement": 97.46423913107719
+      },
+      "windows": 46,
+      "first_seconds": {
+        "retrospective": 1.7241498699877411,
+        "temporal": 0.9427039669826627,
+        "robust": 0.0004313040408305824,
+        "agreement": 0.0001927139819599688
+      }
+    },
+    "TSB-AD-U/827_Exathlon_id_18_Facility_tr_10766_1st_12590.csv": {
+      "missing": 0,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "peak_kib": 132464,
+      "elapsed": 93.30079034302616,
+      "source": "Exathlon",
+      "split": "evaluation",
+      "n": 43066,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.17724284657605877,
+          "events": 3,
+          "detected": 3,
+          "alerts": 7658,
+          "matched": 1222,
+          "event_precision": 0.15957168973622357,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.16189625937584493,
+          "events": 3,
+          "detected": 3,
+          "alerts": 5783,
+          "matched": 1279,
+          "event_precision": 0.22116548504236555,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.2253090683784429,
+          "events": 3,
+          "detected": 2,
+          "alerts": 6654,
+          "matched": 43,
+          "event_precision": 0.006462278328824767,
+          "event_coverage": 0.6666666666666666
+        },
+        "agreement": {
+          "vus_pr": 0.20176079028317012,
+          "events": 3,
+          "detected": 3,
+          "alerts": 5129,
+          "matched": 1056,
+          "event_precision": 0.2058880873464613,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 70.86906462116167,
+        "temporal": 14.205041449924465,
+        "robust": 0.013410207931883633,
+        "agreement": 85.08337560395012
+      },
+      "windows": 43,
+      "first_seconds": {
+        "retrospective": 1.52278722403571,
+        "temporal": 0.615627701045014,
+        "robust": 0.00036982796154916286,
+        "agreement": 0.00019044900545850396
+      }
+    },
+    "TSB-AD-U/828_Exathlon_id_19_Facility_tr_11663_1st_13482.csv": {
+      "missing": 0,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "peak_kib": 133460,
+      "elapsed": 101.31564508099109,
+      "source": "Exathlon",
+      "split": "evaluation",
+      "n": 46655,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.06642374540227564,
+          "events": 3,
+          "detected": 3,
+          "alerts": 1483,
+          "matched": 224,
+          "event_precision": 0.15104517869184086,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.10124086976931783,
+          "events": 3,
+          "detected": 3,
+          "alerts": 897,
+          "matched": 227,
+          "event_precision": 0.2530657748049052,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.09516034276116778,
+          "events": 3,
+          "detected": 3,
+          "alerts": 166,
+          "matched": 52,
+          "event_precision": 0.3132530120481928,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.10395683508990299,
+          "events": 3,
+          "detected": 3,
+          "alerts": 655,
+          "matched": 192,
+          "event_precision": 0.2931297709923664,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 77.3958806899609,
+        "temporal": 15.819716795929708,
+        "robust": 0.01567998598329723,
+        "agreement": 93.226443820633
+      },
+      "windows": 46,
+      "first_seconds": {
+        "retrospective": 1.6855954939965159,
+        "temporal": 0.32393044797936454,
+        "robust": 0.00035451899748295546,
+        "agreement": 0.0002004090347327292
+      }
+    },
+    "TSB-AD-U/829_Exathlon_id_20_Facility_tr_10766_1st_12590.csv": {
+      "missing": 0,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "peak_kib": 133324,
+      "elapsed": 97.32548790395958,
+      "source": "Exathlon",
+      "split": "evaluation",
+      "n": 43066,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.1638744765536176,
+          "events": 3,
+          "detected": 3,
+          "alerts": 3965,
+          "matched": 641,
+          "event_precision": 0.16166456494325346,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.1583230906351658,
+          "events": 3,
+          "detected": 3,
+          "alerts": 2101,
+          "matched": 366,
+          "event_precision": 0.17420276059019515,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.16154884321870527,
+          "events": 3,
+          "detected": 3,
+          "alerts": 2210,
+          "matched": 313,
+          "event_precision": 0.1416289592760181,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.17431514493620803,
+          "events": 3,
+          "detected": 3,
+          "alerts": 2070,
+          "matched": 358,
+          "event_precision": 0.17294685990338166,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 72.92973888316192,
+        "temporal": 16.027018404041883,
+        "robust": 0.015480051399208605,
+        "agreement": 88.96672692452557
+      },
+      "windows": 43,
+      "first_seconds": {
+        "retrospective": 1.7252038780134171,
+        "temporal": 0.3840976000064984,
+        "robust": 0.00038779102033004165,
+        "agreement": 0.00031502399360761046
+      }
+    },
+    "TSB-AD-U/831_Exathlon_id_22_Facility_tr_11665_1st_13484.csv": {
+      "missing": 0,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "peak_kib": 133264,
+      "elapsed": 95.08383806300117,
+      "source": "Exathlon",
+      "split": "evaluation",
+      "n": 46660,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.07143294327460496,
+          "events": 3,
+          "detected": 3,
+          "alerts": 1142,
+          "matched": 180,
+          "event_precision": 0.15761821366024517,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.12524581716203875,
+          "events": 3,
+          "detected": 3,
+          "alerts": 876,
+          "matched": 212,
+          "event_precision": 0.2420091324200913,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.14978353092664556,
+          "events": 3,
+          "detected": 3,
+          "alerts": 233,
+          "matched": 69,
+          "event_precision": 0.296137339055794,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.11126193356121239,
+          "events": 3,
+          "detected": 3,
+          "alerts": 692,
+          "matched": 182,
+          "event_precision": 0.2630057803468208,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 73.29200491501251,
+        "temporal": 14.141560083255172,
+        "robust": 0.022008050931617618,
+        "agreement": 87.44325186713831
+      },
+      "windows": 46,
+      "first_seconds": {
+        "retrospective": 1.6511823550099507,
+        "temporal": 0.32973211602075025,
+        "robust": 0.008694871969055384,
+        "agreement": 0.00019681197591125965
+      }
+    },
+    "TSB-AD-U/832_Exathlon_id_23_Facility_tr_10766_1st_12590.csv": {
+      "missing": 0,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "peak_kib": 133292,
+      "elapsed": 92.1997607399826,
+      "source": "Exathlon",
+      "split": "evaluation",
+      "n": 43066,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.1638744765536176,
+          "events": 3,
+          "detected": 3,
+          "alerts": 3965,
+          "matched": 641,
+          "event_precision": 0.16166456494325346,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.1583230906351658,
+          "events": 3,
+          "detected": 3,
+          "alerts": 2101,
+          "matched": 366,
+          "event_precision": 0.17420276059019515,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.16154884321870527,
+          "events": 3,
+          "detected": 3,
+          "alerts": 2210,
+          "matched": 313,
+          "event_precision": 0.1416289592760181,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.17431514493620803,
+          "events": 3,
+          "detected": 3,
+          "alerts": 2070,
+          "matched": 358,
+          "event_precision": 0.17294685990338166,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 69.62763914692914,
+        "temporal": 15.051207613723818,
+        "robust": 0.014601884293369949,
+        "agreement": 84.68830484978389
+      },
+      "windows": 43,
+      "first_seconds": {
+        "retrospective": 1.5367720720241778,
+        "temporal": 0.3508789970073849,
+        "robust": 0.0004780209856107831,
+        "agreement": 0.00020874402252957225
+      }
+    },
+    "TSB-AD-U/833_Exathlon_id_24_Facility_tr_10766_1st_12590.csv": {
+      "missing": 0,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "peak_kib": 133496,
+      "elapsed": 87.14900276699336,
+      "source": "Exathlon",
+      "split": "evaluation",
+      "n": 43066,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.23902243147312602,
+          "events": 3,
+          "detected": 3,
+          "alerts": 4179,
+          "matched": 962,
+          "event_precision": 0.23019861210815984,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.15357437572077562,
+          "events": 3,
+          "detected": 3,
+          "alerts": 6122,
+          "matched": 687,
+          "event_precision": 0.11221822933681803,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.2695158260710362,
+          "events": 3,
+          "detected": 3,
+          "alerts": 7592,
+          "matched": 842,
+          "event_precision": 0.11090621707060064,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.17669091692553704,
+          "events": 3,
+          "detected": 3,
+          "alerts": 3549,
+          "matched": 658,
+          "event_precision": 0.1854043392504931,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 66.39208401320502,
+        "temporal": 13.271382803970482,
+        "robust": 0.013123586250003427,
+        "agreement": 79.67321220139274
+      },
+      "windows": 43,
+      "first_seconds": {
+        "retrospective": 1.5207993009826168,
+        "temporal": 0.3295118699898012,
+        "robust": 0.00036194303538650274,
+        "agreement": 0.00019267399329692125
+      }
+    },
+    "TSB-AD-U/834_Exathlon_id_25_Facility_tr_11665_1st_13484.csv": {
+      "missing": 0,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "peak_kib": 133344,
+      "elapsed": 93.49970605195267,
+      "source": "Exathlon",
+      "split": "evaluation",
+      "n": 46660,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.07143294327460496,
+          "events": 3,
+          "detected": 3,
+          "alerts": 1142,
+          "matched": 180,
+          "event_precision": 0.15761821366024517,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.12524581716203875,
+          "events": 3,
+          "detected": 3,
+          "alerts": 876,
+          "matched": 212,
+          "event_precision": 0.2420091324200913,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.14978353092664556,
+          "events": 3,
+          "detected": 3,
+          "alerts": 233,
+          "matched": 69,
+          "event_precision": 0.296137339055794,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.11126193356121239,
+          "events": 3,
+          "detected": 3,
+          "alerts": 692,
+          "matched": 182,
+          "event_precision": 0.2630057803468208,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 71.82057735614944,
+        "temporal": 14.14022097614361,
+        "robust": 0.013428882870357484,
+        "agreement": 85.97025496215792
+      },
+      "windows": 46,
+      "first_seconds": {
+        "retrospective": 1.4738975149812177,
+        "temporal": 0.31666337297065184,
+        "robust": 0.0003640269860625267,
+        "agreement": 0.0002996849943883717
+      }
+    },
+    "TSB-AD-U/835_Exathlon_id_26_Facility_tr_10766_1st_12590.csv": {
+      "missing": 0,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "peak_kib": 133196,
+      "elapsed": 88.53073388995836,
+      "source": "Exathlon",
+      "split": "evaluation",
+      "n": 43066,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.1183978813507129,
+          "events": 3,
+          "detected": 3,
+          "alerts": 7900,
+          "matched": 662,
+          "event_precision": 0.08379746835443037,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.16563418057982116,
+          "events": 3,
+          "detected": 3,
+          "alerts": 1772,
+          "matched": 251,
+          "event_precision": 0.14164785553047404,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.1166980496715124,
+          "events": 3,
+          "detected": 3,
+          "alerts": 6424,
+          "matched": 254,
+          "event_precision": 0.03953922789539228,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.15725375722461007,
+          "events": 3,
+          "detected": 3,
+          "alerts": 1696,
+          "matched": 246,
+          "event_precision": 0.14504716981132076,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 66.63866996287834,
+        "temporal": 14.538353096693754,
+        "robust": 0.012924730137456208,
+        "agreement": 81.18515334447147
+      },
+      "windows": 43,
+      "first_seconds": {
+        "retrospective": 1.515197042026557,
+        "temporal": 0.33697193302214146,
+        "robust": 0.00036901596467942,
+        "agreement": 0.00020047795260325074
+      }
+    },
+    "TSB-AD-U/836_Exathlon_id_27_Facility_tr_10766_1st_12590.csv": {
+      "missing": 0,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "peak_kib": 133348,
+      "elapsed": 86.15288811904611,
+      "source": "Exathlon",
+      "split": "evaluation",
+      "n": 43066,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.23902243147312602,
+          "events": 3,
+          "detected": 3,
+          "alerts": 4179,
+          "matched": 962,
+          "event_precision": 0.23019861210815984,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.15357437572077562,
+          "events": 3,
+          "detected": 3,
+          "alerts": 6122,
+          "matched": 687,
+          "event_precision": 0.11221822933681803,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.2695158260710362,
+          "events": 3,
+          "detected": 3,
+          "alerts": 7592,
+          "matched": 842,
+          "event_precision": 0.11090621707060064,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.17669091692553704,
+          "events": 3,
+          "detected": 3,
+          "alerts": 3549,
+          "matched": 658,
+          "event_precision": 0.1854043392504931,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 65.826645631867,
+        "temporal": 13.019719705102034,
+        "robust": 0.01294759992742911,
+        "agreement": 78.85531942301895
+      },
+      "windows": 43,
+      "first_seconds": {
+        "retrospective": 1.578967178997118,
+        "temporal": 0.3126379089662805,
+        "robust": 0.00035613204818218946,
+        "agreement": 0.0003028910141438246
+      }
+    },
+    "TSB-AD-U/837_Exathlon_id_28_Facility_tr_8898_1st_8998.csv": {
+      "missing": 0,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "peak_kib": 133248,
+      "elapsed": 94.6097875359701,
+      "source": "Exathlon",
+      "split": "evaluation",
+      "n": 46650,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.08618162812036845,
+          "events": 4,
+          "detected": 4,
+          "alerts": 959,
+          "matched": 68,
+          "event_precision": 0.07090719499478623,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.09599715603564726,
+          "events": 4,
+          "detected": 4,
+          "alerts": 647,
+          "matched": 44,
+          "event_precision": 0.06800618238021638,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.18880024551359534,
+          "events": 4,
+          "detected": 4,
+          "alerts": 119,
+          "matched": 25,
+          "event_precision": 0.21008403361344538,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.08461530788949871,
+          "events": 4,
+          "detected": 4,
+          "alerts": 473,
+          "matched": 36,
+          "event_precision": 0.07610993657505286,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 72.52198768901872,
+        "temporal": 14.988683630945161,
+        "robust": 0.013736719090957195,
+        "agreement": 87.52041103201918
+      },
+      "windows": 46,
+      "first_seconds": {
+        "retrospective": 1.4357752120122313,
+        "temporal": 0.31771788198966533,
+        "robust": 0.0003422660520300269,
+        "agreement": 0.0002147550112567842
+      }
+    },
+    "TSB-AD-U/838_Exathlon_id_29_Facility_tr_10766_1st_12590.csv": {
+      "missing": 0,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "peak_kib": 132472,
+      "elapsed": 88.44201141397934,
+      "source": "Exathlon",
+      "split": "evaluation",
+      "n": 43066,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.20167461105661483,
+          "events": 3,
+          "detected": 3,
+          "alerts": 3569,
+          "matched": 633,
+          "event_precision": 0.17736060521154384,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.1853529572250697,
+          "events": 3,
+          "detected": 3,
+          "alerts": 6640,
+          "matched": 1318,
+          "event_precision": 0.19849397590361445,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.13692394668456218,
+          "events": 3,
+          "detected": 3,
+          "alerts": 7855,
+          "matched": 154,
+          "event_precision": 0.0196053469127944,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.17892326120545543,
+          "events": 3,
+          "detected": 3,
+          "alerts": 2706,
+          "matched": 590,
+          "event_precision": 0.2180339985218034,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 66.92144291498698,
+        "temporal": 13.90917120774975,
+        "robust": 0.013513974263332784,
+        "agreement": 80.83941095881164
+      },
+      "windows": 43,
+      "first_seconds": {
+        "retrospective": 1.6161036730045453,
+        "temporal": 0.3103859109687619,
+        "robust": 0.00036759302020072937,
+        "agreement": 0.00021870294585824013
+      }
+    },
+    "TSB-AD-U/839_Exathlon_id_30_Facility_tr_10766_1st_12590.csv": {
+      "missing": 0,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "peak_kib": 133492,
+      "elapsed": 90.07596319401637,
+      "source": "Exathlon",
+      "split": "evaluation",
+      "n": 43066,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.1638744765536176,
+          "events": 3,
+          "detected": 3,
+          "alerts": 3965,
+          "matched": 641,
+          "event_precision": 0.16166456494325346,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.1583230906351658,
+          "events": 3,
+          "detected": 3,
+          "alerts": 2101,
+          "matched": 366,
+          "event_precision": 0.17420276059019515,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.16154884321870527,
+          "events": 3,
+          "detected": 3,
+          "alerts": 2210,
+          "matched": 313,
+          "event_precision": 0.1416289592760181,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.17431514493620803,
+          "events": 3,
+          "detected": 3,
+          "alerts": 2070,
+          "matched": 358,
+          "event_precision": 0.17294685990338166,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 67.43816605221946,
+        "temporal": 15.429818990000058,
+        "robust": 0.014732722076587379,
+        "agreement": 82.87683068716433
+      },
+      "windows": 43,
+      "first_seconds": {
+        "retrospective": 1.4799499430228025,
+        "temporal": 0.3640942259808071,
+        "robust": 0.001288391009438783,
+        "agreement": 0.0001941260416060686
+      }
+    },
+    "TSB-AD-U/840_Exathlon_id_31_Facility_tr_10766_1st_12590.csv": {
+      "missing": 0,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "peak_kib": 132480,
+      "elapsed": 84.8153234019992,
+      "source": "Exathlon",
+      "split": "evaluation",
+      "n": 43066,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.17724284657605877,
+          "events": 3,
+          "detected": 3,
+          "alerts": 7658,
+          "matched": 1222,
+          "event_precision": 0.15957168973622357,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.16189625937584493,
+          "events": 3,
+          "detected": 3,
+          "alerts": 5783,
+          "matched": 1279,
+          "event_precision": 0.22116548504236555,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.2253090683784429,
+          "events": 3,
+          "detected": 2,
+          "alerts": 6654,
+          "matched": 43,
+          "event_precision": 0.006462278328824767,
+          "event_coverage": 0.6666666666666666
+        },
+        "agreement": {
+          "vus_pr": 0.20176079028317012,
+          "events": 3,
+          "detected": 3,
+          "alerts": 5129,
+          "matched": 1056,
+          "event_precision": 0.2058880873464613,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 63.96708917093929,
+        "temporal": 13.45191934495233,
+        "robust": 0.012907562137115747,
+        "agreement": 77.42779158061603
+      },
+      "windows": 43,
+      "first_seconds": {
+        "retrospective": 1.6246537909610197,
+        "temporal": 0.2660014340071939,
+        "robust": 0.0003394099767319858,
+        "agreement": 0.0003138320171274245
+      }
+    },
+    "TSB-AD-U/841_Exathlon_id_32_Facility_tr_11663_1st_13482.csv": {
+      "missing": 0,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "peak_kib": 133528,
+      "elapsed": 95.62346884101862,
+      "source": "Exathlon",
+      "split": "evaluation",
+      "n": 46655,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.08802206982512,
+          "events": 3,
+          "detected": 3,
+          "alerts": 3609,
+          "matched": 154,
+          "event_precision": 0.042671100027708506,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.09838909504806255,
+          "events": 3,
+          "detected": 3,
+          "alerts": 1936,
+          "matched": 141,
+          "event_precision": 0.07283057851239669,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.16161525809651947,
+          "events": 3,
+          "detected": 3,
+          "alerts": 506,
+          "matched": 6,
+          "event_precision": 0.011857707509881422,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.12857166430975286,
+          "events": 3,
+          "detected": 3,
+          "alerts": 1136,
+          "matched": 79,
+          "event_precision": 0.06954225352112677,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 71.9091986498097,
+        "temporal": 16.662970955192577,
+        "robust": 0.013791383884381503,
+        "agreement": 88.58113390789367
+      },
+      "windows": 46,
+      "first_seconds": {
+        "retrospective": 1.5096380360191688,
+        "temporal": 0.34561850398313254,
+        "robust": 0.00034376897383481264,
+        "agreement": 0.0002607320202514529
+      }
+    }
+  },
+  "groups": {
+    "Exathlon": {
+      "dev": {
+        "series": 2,
+        "observations": 86132,
+        "temporal_missing": 0,
+        "methods": {
+          "retrospective": {
+            "events": 6,
+            "detected": 6,
+            "alerts": 11282,
+            "matched": 1473,
+            "macro_vus_pr": 0.1876841404088278,
+            "improved": 0,
+            "worse": 0,
+            "seconds": 165.83000738703413
+          },
+          "temporal": {
+            "events": 6,
+            "detected": 6,
+            "alerts": 17373,
+            "matched": 593,
+            "macro_vus_pr": 0.10373668735785196,
+            "improved": 0,
+            "worse": 2,
+            "seconds": 39.407932387897745
+          },
+          "robust": {
+            "events": 6,
+            "detected": 6,
+            "alerts": 8671,
+            "matched": 409,
+            "macro_vus_pr": 0.16321134065520246,
+            "improved": 1,
+            "worse": 1,
+            "seconds": 0.031680942920502275
+          },
+          "agreement": {
+            "events": 6,
+            "detected": 6,
+            "alerts": 9014,
+            "matched": 523,
+            "macro_vus_pr": 0.13456539857283156,
+            "improved": 0,
+            "worse": 2,
+            "seconds": 205.25881463167025
+          }
+        }
+      },
+      "evaluation": {
+        "series": 29,
+        "observations": 1281229,
+        "temporal_missing": 0,
+        "methods": {
+          "retrospective": {
+            "events": 90,
+            "detected": 90,
+            "alerts": 124565,
+            "matched": 18246,
+            "macro_vus_pr": 0.15744954814301151,
+            "improved": 0,
+            "worse": 0,
+            "seconds": 2248.5422813898767
+          },
+          "temporal": {
+            "events": 90,
+            "detected": 90,
+            "alerts": 113770,
+            "matched": 15142,
+            "macro_vus_pr": 0.1398156003619634,
+            "improved": 8,
+            "worse": 21,
+            "seconds": 507.1227479176014
+          },
+          "robust": {
+            "events": 90,
+            "detected": 87,
+            "alerts": 121410,
+            "matched": 6638,
+            "macro_vus_pr": 0.17412627421646656,
+            "improved": 16,
+            "worse": 13,
+            "seconds": 0.4473549936665222
+          },
+          "agreement": {
+            "events": 90,
+            "detected": 90,
+            "alerts": 76279,
+            "matched": 11615,
+            "macro_vus_pr": 0.15383137446115636,
+            "improved": 15,
+            "worse": 14,
+            "seconds": 2755.9636086384417
+          }
+        }
+      }
+    },
+    "SMD": {
+      "dev": {
+        "series": 5,
+        "observations": 128501,
+        "temporal_missing": 48,
+        "methods": {
+          "retrospective": {
+            "events": 9,
+            "detected": 8,
+            "alerts": 9610,
+            "matched": 36,
+            "macro_vus_pr": 0.07797816312928114,
+            "improved": 0,
+            "worse": 0,
+            "seconds": 338.6843001496163
+          },
+          "temporal": {
+            "events": 9,
+            "detected": 7,
+            "alerts": 1052,
+            "matched": 112,
+            "macro_vus_pr": 0.28417192941370023,
+            "improved": 3,
+            "worse": 2,
+            "seconds": 71.87354553322075
+          },
+          "robust": {
+            "events": 9,
+            "detected": 6,
+            "alerts": 404,
+            "matched": 24,
+            "macro_vus_pr": 0.46822563999944034,
+            "improved": 4,
+            "worse": 1,
+            "seconds": 0.07002878724597394
+          },
+          "agreement": {
+            "events": 9,
+            "detected": 7,
+            "alerts": 936,
+            "matched": 115,
+            "macro_vus_pr": 0.20543025887637728,
+            "improved": 3,
+            "worse": 2,
+            "seconds": 410.59477507689735
+          }
+        }
+      },
+      "evaluation": {
+        "series": 33,
+        "observations": 791393,
+        "temporal_missing": 96,
+        "methods": {
+          "retrospective": {
+            "events": 82,
+            "detected": 77,
+            "alerts": 45248,
+            "matched": 1431,
+            "macro_vus_pr": 0.08717841695972901,
+            "improved": 0,
+            "worse": 0,
+            "seconds": 2261.693808649783
+          },
+          "temporal": {
+            "events": 82,
+            "detected": 77,
+            "alerts": 23429,
+            "matched": 1591,
+            "macro_vus_pr": 0.2548775806695729,
+            "improved": 21,
+            "worse": 12,
+            "seconds": 488.4604748702841
+          },
+          "robust": {
+            "events": 82,
+            "detected": 68,
+            "alerts": 8933,
+            "matched": 636,
+            "macro_vus_pr": 0.3479680788378759,
+            "improved": 18,
+            "worse": 15,
+            "seconds": 0.38350144401192665
+          },
+          "agreement": {
+            "events": 82,
+            "detected": 77,
+            "alerts": 16416,
+            "matched": 1350,
+            "macro_vus_pr": 0.18404726578834502,
+            "improved": 26,
+            "worse": 7,
+            "seconds": 2750.413139850076
+          }
+        }
+      }
+    },
+    "TODS": {
+      "dev": {
+        "series": 2,
+        "observations": 10000,
+        "temporal_missing": 0,
+        "methods": {
+          "retrospective": {
+            "events": 250,
+            "detected": 222,
+            "alerts": 952,
+            "matched": 208,
+            "macro_vus_pr": 0.4442444587533064,
+            "improved": 0,
+            "worse": 0,
+            "seconds": 37.57593928708229
+          },
+          "temporal": {
+            "events": 250,
+            "detected": 200,
+            "alerts": 222,
+            "matched": 214,
+            "macro_vus_pr": 0.6809733778320157,
+            "improved": 2,
+            "worse": 0,
+            "seconds": 9.287281139288098
+          },
+          "robust": {
+            "events": 250,
+            "detected": 0,
+            "alerts": 0,
+            "matched": 0,
+            "macro_vus_pr": 0.44298366135075706,
+            "improved": 1,
+            "worse": 1,
+            "seconds": 0.008520841889549047
+          },
+          "agreement": {
+            "events": 250,
+            "detected": 176,
+            "alerts": 195,
+            "matched": 190,
+            "macro_vus_pr": 0.680062468295382,
+            "improved": 2,
+            "worse": 0,
+            "seconds": 46.86730141128646
+          }
+        }
+      },
+      "evaluation": {
+        "series": 13,
+        "observations": 65000,
+        "temporal_missing": 0,
+        "methods": {
+          "retrospective": {
+            "events": 1210,
+            "detected": 1159,
+            "alerts": 5093,
+            "matched": 1097,
+            "macro_vus_pr": 0.5304031710534942,
+            "improved": 0,
+            "worse": 0,
+            "seconds": 245.1328912160243
+          },
+          "temporal": {
+            "events": 1210,
+            "detected": 1004,
+            "alerts": 1281,
+            "matched": 1134,
+            "macro_vus_pr": 0.8143399922921782,
+            "improved": 13,
+            "worse": 0,
+            "seconds": 58.90624967397889
+          },
+          "robust": {
+            "events": 1210,
+            "detected": 18,
+            "alerts": 18,
+            "matched": 17,
+            "macro_vus_pr": 0.4913598664424344,
+            "improved": 3,
+            "worse": 10,
+            "seconds": 0.07338160101789981
+          },
+          "agreement": {
+            "events": 1210,
+            "detected": 947,
+            "alerts": 1160,
+            "matched": 1049,
+            "macro_vus_pr": 0.7993622196532137,
+            "improved": 13,
+            "worse": 0,
+            "seconds": 304.06592087401077
+          }
+        }
+      }
+    }
+  },
+  "recovery": {
+    "original": "33cf3b9d0ef477c40d722bf67c2d88ee6a9991222930915766e5aa318be0743e",
+    "adapter": "2174f45098241b5d9dc4b67d5da804e499e3adc2e3b22a389eabce3449e43aa8",
+    "log": "5b0a914bd87bcf820114db18eb67e909519985075c0b9212e215d85fc21e0fbc",
+    "calls": 7827,
+    "accounted": 7801,
+    "failure": "TSB-AD-U/830_Exathlon_id_21_Facility_tr_10766_1st_12590.csv",
+    "observations": 43066,
+    "reason": "SIGTERM before saving the in-flight series. No retries. Report coverage over all 85 series and scores on the 84 completed series.",
+    "manifest": "86a2087ffad58f0c24a5f4be27fcac476c0d5166ff42616f9f75cb32ae42bea4",
+    "preserved": 73
+  }
+}

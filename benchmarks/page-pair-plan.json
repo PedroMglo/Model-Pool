@@ -1,0 +1,60 @@
+{
+  "case_seconds": 120,
+  "dataset": "c78b2d23d1abd98cf307e020476d6b50dad211b576f9bc8e1e2fa0317ee3913a",
+  "design": "One lowest SHA256 PDF per D01 group. First page PNG via PDFium using D01 scale for OCR. English input language held fixed for both instruction languages. Alternate language order by group. Preview and actual ask, fresh per-request file grants. Evaluate upstream properties including baseline after sealing all predictions. Missing pages fail every check. No promotion or independent transfer claim.",
+  "engine": "6e8871e3da9332e144ea2573cf0ad94c6fb43ebdcafe90d66adff907f2be31f0",
+  "hardware": "1ef47d20f0211de6ea03a85c8100c358aff2a4c8af851ab6080a75660a178166",
+  "helpers": {
+    "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+    "context_migration.py": "1eb64558a732ccbcd448c2e835911bfb0ddd84bd9fbf2e90b524cd063e57e007",
+    "disconnected_trial.py": "18ed05971ff11b4a8f7e2cee97759c37c1d5014a044ba06bf9c381dc67f3299b",
+    "horizon_trial.py": "ee6ecf12a09179ec96192abd9e2ccca4a44a953bb4bbc184da49025f294ea1e4",
+    "isolation_probe.py": "baef16422f7bd164c8f02a5336391f901839c1f31cd77c6bbf5c66bc3d551c55",
+    "math_titles.py": "136b6b62c6a21fb3a9ee69d6f309470b4e49e4604f0dec2062c78d394e054a1b",
+    "observation/sitecustomize.py": "26a6d6947dd04ee680b497ec7c1fb10d3ef3a7e7a5737e3db4ec78085bd0c235",
+    "page_pair.py": "6ea489765e7d4e7080bbf94b84e72bf84291656c4694456f4d2adc9230283b37",
+    "wheel_inventory.py": "8595fb0f888b196663d1b4e627a05354fbd7be9a54e8d30b737b4022580b4d59"
+  },
+  "installed_files": 56,
+  "models": {
+    "docling-heron": "8f39ad3c0b4c58e9c2d2c84a38465abf757272d8",
+    "docling-tableformer": "2199320848bb9a8a519d22e4b528185a4f9a6f64",
+    "tesseract-fast": "87416418657359cb625c412a48b6e1d6d41c29bd"
+  },
+  "network": {
+    "external_ipv6_routes": 0,
+    "interfaces": [
+      "lo"
+    ],
+    "ipv4_routes": 0
+  },
+  "official": "2ba9aa93994c382b0abc3effe6e7788fa2ed514b3fc70b18ee0c9f6183840ce2",
+  "policy": {
+    "max_mib": 6144,
+    "max_seconds": 60,
+    "max_steps": 4,
+    "max_threads": 1
+  },
+  "prompts": {
+    "analyze_document": {
+      "en": "Analyze the layout of this PDF.",
+      "pt": "Analisa o layout deste PDF."
+    },
+    "ocr": {
+      "en": "Run OCR on this image.",
+      "pt": "Extrai por OCR o texto vis\u00edvel."
+    }
+  },
+  "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "sample": {
+    "arxiv_math": "00674867144f2bc992201b6e1505446f18efa7a6eefaea530931c4b7acac3b40",
+    "headers_footers": "00b70553f8cd24e65e5844e0b78d6b2d0a2a1c82725fdd239ce53ffff23f89e9",
+    "long_tiny_text": "0dd4ec0c70d3217cbe46d76eee9451d435b1fbb7fa4a2867eb5c2e94ccfaa4a6",
+    "multi_column": "02ba9ea4512697238d292ae01fdccef7721bcaf04cd35a236762541ffdc8b2a4",
+    "old_scans": "08e9dedce22dfc447085c5226eb3a7bc3f29bed1f5ee2b4120f7c5f4cab31a93",
+    "old_scans_math": "0842d029e735a57ee1828aec6e6ab23ca0684d9f87f8a1a439227639be5ae3c5",
+    "table_tests": "022af9d446d694d770917db9a3bd902f98e955b4fb903fb6347016d337c4982a"
+  },
+  "score": "b95bc0a3cd2559c65b2ab34647ac1995bc52a448292732282c512dc79e453cc2",
+  "worker_wheel": "b7b069d20c469af77af796472466e31125ec8de0fd00f30d9a8d2c759dc1fa81"
+}

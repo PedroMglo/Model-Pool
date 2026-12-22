@@ -1,0 +1,109 @@
+{
+  "daily": [
+    {
+      "accepted": 269,
+      "by_detected_language": {
+        "en": {
+          "accepted": 108,
+          "correct": 108,
+          "requests": 178
+        },
+        "pt": {
+          "accepted": 161,
+          "correct": 161,
+          "requests": 164
+        }
+      },
+      "coverage": 0.7865497076023392,
+      "coverage_eligible": 1.0,
+      "eligibility": 0.7865497076023392,
+      "failed": [],
+      "generations": 0,
+      "loads": 0,
+      "n": 342,
+      "p50_ms": 31.29971348971594,
+      "p95_ms": 210.18714498495683,
+      "passed": 342,
+      "peak_tree_kib": 76620,
+      "precision": 1.0,
+      "receipt": {
+        "engine": "001f79557e9023deccdb1175cb495ace3185a07e0110e30be2eef01842ccaafc",
+        "evaluator": "99ec2fec56c9fdd45fe2e6f31cba2821c8d5f5c6a6c6bc3b76aa7e42e9f5bb4c",
+        "partition": "a70eca307d321c9f4deb57a0524526da37eb568a71a1b94fe191699ebfd3c834",
+        "protocol": "2025-11-25"
+      },
+      "requests_per_second": 28.52944755818677,
+      "resolved_without_generation": 1.0,
+      "selection": 1.0,
+      "split": "dev",
+      "statuses": {
+        "clarify": 19,
+        "ok": 269,
+        "partial": 54
+      },
+      "supported": 269,
+      "total_ms": 11987.613826117013,
+      "traced_results": 323
+    },
+    {
+      "accepted": 411,
+      "by_detected_language": {
+        "en": {
+          "accepted": 231,
+          "correct": 231,
+          "requests": 248
+        },
+        "pt": {
+          "accepted": 180,
+          "correct": 180,
+          "requests": 269
+        }
+      },
+      "coverage": 0.7949709864603481,
+      "coverage_eligible": 1.0,
+      "eligibility": 0.7949709864603481,
+      "failed": [],
+      "generations": 0,
+      "loads": 0,
+      "n": 517,
+      "p50_ms": 32.61715397820808,
+      "p95_ms": 53.438708011526614,
+      "passed": 517,
+      "peak_tree_kib": 72352,
+      "precision": 1.0,
+      "receipt": {
+        "engine": "001f79557e9023deccdb1175cb495ace3185a07e0110e30be2eef01842ccaafc",
+        "evaluator": "99ec2fec56c9fdd45fe2e6f31cba2821c8d5f5c6a6c6bc3b76aa7e42e9f5bb4c",
+        "partition": "d55bc88e508239e7bde6de98d77cab25ad7d6f46e6cacca96f5e6afdf93aa55b",
+        "protocol": "2025-11-25"
+      },
+      "requests_per_second": 31.73258071046364,
+      "resolved_without_generation": 1.0,
+      "selection": 1.0,
+      "split": "final",
+      "statuses": {
+        "clarify": 17,
+        "ok": 411,
+        "partial": 89
+      },
+      "supported": 411,
+      "total_ms": 16292.403215396916,
+      "traced_results": 500
+    }
+  ],
+  "files": {
+    "benchmarks/direction_controls.py": "001da3b5121fbc43737fe6cc44d2ae12903bac517dc47d644e0a16fb7b69b3cf",
+    "benchmarks/direction_delivery.py": "71d48603dd21273ef2366caed73ecff00d8c7d7231696714c24c1b5a19bf3d29",
+    "benchmarks/results/controls-pairlimit.json": "1ffbca309c79b74371de447dff741c3c9c1fcfd17067bc5d061bbe69b0baa747",
+    "benchmarks/results/daily-direction.json": "c30e1703e3273a08b16ad86d021c58f063b01a57d3415b45b63e68f94d85ecc0",
+    "benchmarks/results/delivery-pairlimit.json": "72e921a3c2437b2dd4f3d865875a5340a7e49640510ae4cf6779eaa721d09e2d",
+    "benchmarks/results/direction-controls.json": "16bc62ceac5b46d723aa61c90c999cd2aa9968b0952ff6d4be866500f874f471",
+    "benchmarks/results/offline-pairlimit.json": "2ec3b7cbbf8a76cfbd8111e825ca5b89cbbad37e3b2cac3c4a430fa369d2ea7a",
+    "benchmarks/results/readme-direction.json": "bece0ff8a6a1087a2442d2d1e6ba73a0f9463322af50362ff130ac88110d1687",
+    "benchmarks/results/rebuilt-pairlimit.json": "232da786956f9e11912a82476d9f8692a93f67c01325a98b1fe937f35059393c",
+    "benchmarks/results/stores-pairlimit.json": "17891fa976ce939bfae6c0ac6007cc0d2fe76922a91c39446a5d948c98246cfd",
+    "docs/operations.md": "3f618b1a517551d91da01bed796864655e7ed78b610ed446a2da3705440b43ef"
+  },
+  "scope": "Same host, repeated installation, store checks, rebuild and rollback after adding ten benchmark tests. Same package and three identical historical receipts. Daily regression rerun after editing reproduction instructions.",
+  "wheel": "19a99bc73d8fa3ee083d0b3051c169fd7668c47f775c18178c2ba12b98a32fa1"
+}

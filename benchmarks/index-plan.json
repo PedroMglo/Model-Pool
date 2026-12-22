@@ -1,0 +1,32 @@
+{
+  "files": {
+    "benchmarks/faquad-plan.json": "58a06f3c75ea2c524227182fa23ad24772904facfd75e1065fc58d152acd9dce",
+    "benchmarks/faquad.py": "7b4ac6032908bd91dfd825f90ce934c524a61cccd899c370df27f054d5106ce8",
+    "benchmarks/index_trial.py": "16c6411c4c34524ca872b593d24683490494cfdf28589052f27eae43777c693c",
+    "benchmarks/paired.py": "ee9014bfa4bc4918b30dd8bed73a5e658c404b1938ca7122a8039216bfe34516",
+    "benchmarks/squad-context-plan.json": "f8ed62b765ae0850ea3965e7eb048569ac7498e2ecfc6797676862664774b144",
+    "benchmarks/squad_context.py": "d4abc48ff869805537ed151fafa7b5f400dac7a16ddb95d5ad4cf0b434986170",
+    "benchmarks/support-plan.json": "87bb28608f2e042bee13e8a5b663f194b4c237b5018fdac01498ba420c649a20",
+    "examples/passage_index.py": "a3d53e6e30b20ae95bdc3d2d51bb90ed55eac288bf1bf8ff02031e9c98658b3d",
+    "src/model_pool_mcp/retrieval.py": "7c5b8bc2bf615df2bb060a52a12919b18d93f1ed903d20f8b8dd5deb6e8fb515"
+  },
+  "isolation": {
+    "external_ipv6_routes": 0,
+    "interfaces": [
+      "lo"
+    ],
+    "ipv4_routes": 0
+  },
+  "max_mib": 1024,
+  "max_seconds": 120,
+  "methods": "BM25 word index versus same index plus adjacent word pairs and within-word four-character fragments, each additional score scaled to a quarter of the maximum word score (or one before weighting if no word matched). Natural ties in stable passage hash order. Only positive scores.",
+  "primary": "SQuAD v1.1 dev question ID hash positions 3 to 18 per article. Measure source recall at 8. Require a positive lower bound on paired improvement by article, plus no net losses on the previously used 48 second questions and FaQuAD dev.",
+  "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "samples": {
+    "faquad": "1465236ba0b571d93d3f443d3e752f1fd6ce646a18692a23e5c34c3008363864",
+    "squad": "025fc13b9445e745df31fe77843625a62dc3de134ba4c85c40ad041d07fee268",
+    "support": "7110b1e9db7860fc16a3c9d60604015ac9b83b89a8e72ab0627f4277dedd8756"
+  },
+  "scope": "Consumer component only. No model. No promotion. Previous SQuAD articles, new question IDs. FaQuAD is retrospective.",
+  "secondary": "Recall at 1 and 16. Identify recovered misses and lost hits. Count changed lists and short lists. No downstream answer claim."
+}

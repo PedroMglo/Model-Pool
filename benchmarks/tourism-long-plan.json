@@ -1,0 +1,79 @@
+{
+  "case_seconds": 300,
+  "credit": "Godahewa, Bergmeir, Webb, Hyndman and Montero-Manso. Tourism Monthly and Quarterly, Monash repository, CC BY 4.0. Two-year analysis by Model Pool.",
+  "engine": "595ec4570063a84eaa72d2a17900df014d629c8a4fd919a6564723854b98ad80",
+  "helpers": {
+    "tourism_audit.py": "a56f68ab7dfc46e88548335db6d64eb726349c9d51690cb7b67d06fe3dd96422",
+    "tourism_long.py": "6ebd6b3ab771b5b04954b84a05690631d074e68ab02193be80c52f6c28622b79",
+    "tourism_long_score.py": "8b89ee3194d33a01f5297c02fbae6bb6fe48cd75ad3662bd44f9b0e3eeadd544"
+  },
+  "inputs": "Same 18 training years. Four half-year rounds, shifting the input by own point projections only, never actuals. Constant training maximum as capacity. Direct rolling predicts 2 years at once. No interpretation of recursive bands as calibrated uncertainty.",
+  "metric": "Primary mean sMAPE per series over months 7-24 vs single and direct rolling. Secondary all 24 months and each half, descriptive paired 95% resampling by series. No pooling frequencies. Include all controls and total service seconds, count participant switches.",
+  "modes": [
+    "seasonal_pair",
+    "seasonal_single",
+    "rolling",
+    "phase",
+    "last",
+    "seasonal_naive",
+    "seasonal_median",
+    "level_transfer",
+    "history_median",
+    "rolling_direct"
+  ],
+  "parity": "All calls preview, analyze, ask PT/EN. First segment of first series per arm per frequency also critical refusal and CLI. Synthetic warmup, rotated order. No retries.",
+  "pilot": "e9bd6c74f9be9f0a3e549a1b7e9912612ba5ade28dc0cbe35e9208239b455347",
+  "policy": {
+    "max_mib": 1024,
+    "max_seconds": 60,
+    "max_steps": 2,
+    "max_threads": 1
+  },
+  "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "sample": "First 12 in prior hashed order per frequency. Known first six months. Small engineering pilot only, no promotion.",
+  "sources": {
+    "monthly": {
+      "count": 366,
+      "doi": "10.5281/zenodo.4656096",
+      "period": 12,
+      "sha256": "6e434ad8a0ef6acb55ebee0e1d1ffe22707ea4e62c05e091326267f3a5b4a93c"
+    },
+    "quarterly": {
+      "count": 427,
+      "doi": "10.5281/zenodo.4656093",
+      "period": 4,
+      "sha256": "fa16da64f29aa04df447756cb65a5d58f8bc3d860fc22751c76850a3ffb048c3"
+    }
+  },
+  "subset": {
+    "monthly": [
+      "T7",
+      "T22",
+      "T20",
+      "T57",
+      "T305",
+      "T307",
+      "T188",
+      "T64",
+      "T331",
+      "T257",
+      "T358",
+      "T295"
+    ],
+    "quarterly": [
+      "T362",
+      "T274",
+      "T234",
+      "T155",
+      "T43",
+      "T321",
+      "T312",
+      "T391",
+      "T260",
+      "T363",
+      "T31",
+      "T247"
+    ]
+  },
+  "wheel": "d13434f68eb2ad0cd9060e3f6083a110b894bf4d5984294222f9181fed035550"
+}

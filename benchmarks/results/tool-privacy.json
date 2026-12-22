@@ -1,0 +1,65 @@
+{
+  "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "adapter": "864509eb0a875942bf2409131d3625e3051942a3fbde78f409a893f74ea43209",
+  "client": "baef16422f7bd164c8f02a5336391f901839c1f31cd77c6bbf5c66bc3d551c55",
+  "wait_ms": 1000,
+  "observer": "26a6d6947dd04ee680b497ec7c1fb10d3ef3a7e7a5737e3db4ec78085bd0c235",
+  "tools": [
+    "analyze",
+    "ask",
+    "classify",
+    "embed",
+    "inspect_python",
+    "preview",
+    "rerank",
+    "specialized",
+    "verify_claim"
+  ],
+  "arms": {
+    "audioinfo": {
+      "wheel": "3a47d07a24f73ecf1d5b1ef8627641a0882ee62a7229964a5de6d99a3c75c884",
+      "files": 56,
+      "mcp": "1.30.0",
+      "consumers": [
+        {
+          "rejected": 9,
+          "echoed": 9,
+          "input_details": 9,
+          "recovered": true,
+          "workers": 1
+        },
+        {
+          "rejected": 9,
+          "echoed": 9,
+          "input_details": 9,
+          "recovered": true,
+          "workers": 1
+        }
+      ],
+      "stderr_marker": false
+    },
+    "toolprivacy": {
+      "wheel": "eee2e65871daf663e97adc22d91d292f6ab84f68a9de9a516f416ee58184df33",
+      "files": 56,
+      "mcp": "1.30.0",
+      "consumers": [
+        {
+          "rejected": 9,
+          "echoed": 0,
+          "input_details": 0,
+          "recovered": true,
+          "workers": 1
+        },
+        {
+          "rejected": 9,
+          "echoed": 0,
+          "input_details": 0,
+          "recovered": true,
+          "workers": 1
+        }
+      ],
+      "stderr_marker": false
+    }
+  },
+  "scope": "Two concurrent local stdio consumers per build. One malformed argument set per tool. Only synthetic markers, normal logging. Excludes malformed JSON-RPC envelopes."
+}

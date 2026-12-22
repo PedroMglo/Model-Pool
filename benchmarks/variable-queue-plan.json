@@ -1,0 +1,58 @@
+{
+  "protocol": "2025-11-25",
+  "launcher": "2f41bffd446b3157cf505b8c2d05c1dd342bfd96dfb419bcee3b59e684e354d6",
+  "model": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+  "lock": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "adapter": "2afab3da5e1b5eef8a95eafdd94afae812388e57a05c3c0d49a017b1ba7638ae",
+  "helpers": {
+    "mixed_queue.py": "8f6fc16f2963e0898a8a6eea837e6fa625d7bbc4e6cd699f87181285e4df57e7",
+    "saturation.py": "2dca7f2e38a57b22e7e63d3219fdadd034364e996b2dc7d7c6ad5ec4852fca21",
+    "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+    "isolation_inference.py": "cf8990ad38585288a98a0e40ccd1a70f936d3343c7df2f8c29c26aaddcd3b5ed",
+    "isolation_probe.py": "baef16422f7bd164c8f02a5336391f901839c1f31cd77c6bbf5c66bc3d551c55",
+    "isolation_soak.py": "1d05d0068b5ebee3ff20c1b43defb981e3256e8e3b9df7fde89e470feb4a008a",
+    "disconnected_trial.py": "18ed05971ff11b4a8f7e2cee97759c37c1d5014a044ba06bf9c381dc67f3299b"
+  },
+  "isolation": {
+    "interfaces": [
+      "lo"
+    ],
+    "ipv4_routes": 0,
+    "external_ipv6_routes": 0
+  },
+  "order": [
+    [
+      0,
+      0
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      0,
+      1
+    ]
+  ],
+  "owners": [
+    0,
+    0,
+    1
+  ],
+  "queue_ms": 15000,
+  "policy": {
+    "max_steps": 1,
+    "max_threads": 1,
+    "max_mib": 2048,
+    "max_seconds": 20
+  },
+  "sizes": [
+    1,
+    8
+  ],
+  "workload": "Two connections for A and one for B. Each offers exactly four single requests and four batches of eight. Each connection switches size halfway through its own stream, no synchronisation or retry. Rotate queue policy and initial heavy owner. Verify against six serial controls per window and retain refusals. Compare time to serve each consumer, time through common demand and total time. Loopback only. No throughput guarantee."
+}

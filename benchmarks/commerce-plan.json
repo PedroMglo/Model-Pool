@@ -1,0 +1,209 @@
+{
+  "lock": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "dataset": {
+    "dataset": "CohereLabs/Global-MMLU",
+    "license": "Apache-2.0",
+    "revision": "0e619dbeb34206cd48705a1a0ea7fb21cae09993",
+    "files": {
+      "en": {
+        "sha256": "5baec81ba97243728cc9557b2cba2f03aaeedf8232473db9f20cf995c6b0a1a9",
+        "size": 3910925,
+        "pointerSize": 132,
+        "file": "en/test-00000-of-00001.parquet"
+      },
+      "pt": {
+        "sha256": "15dda0dd7dbd8eebbe66b6f8ce6087c1f0d29b18e48b7e3b225b6dba375c1048",
+        "size": 4211041,
+        "pointerSize": 132,
+        "file": "pt/test-00000-of-00001.parquet"
+      }
+    },
+    "subjects": [
+      "business_ethics",
+      "management",
+      "marketing",
+      "public_relations",
+      "professional_accounting",
+      "sociology"
+    ],
+    "population": "All test rows in these six subjects. Join sample_id only for constructing and scoring cases. No answer or metadata supplied for inference. Collapse whitespace, independently sort four options per language. Exclude missing translations, empty fields and strings longer than 900 characters, exact duplicate five-field records within either language, report counts. Retain repeated questions with different options.",
+    "partition": "Within subject order by SHA256 of UTF-8 'v1/parallel-history/' plus sample_id, breaking ties by sample_id. Form consecutive pairs and alternate the two roles. If odd, hold out last unpaired row. Distribute pairs round-robin across ceil(pair count / 48) blocks. For each block, English first members, Portuguese matches to first members at even positions and second members elsewhere. Disjoint view uses all second members as targets. Independently sort sides by hash. No scores until all results are sealed.",
+    "primary": "New subjects from the same translation corpus. Primary policy is record_review with E5 on headings and fields, plus separate unverified MiniLM suggestions on unresolved heading pairs when the primary set is nonempty. Compare the potential of reviewing all suggestions with E5 initial, both fields-only single encoders, unopposed field union, both lexical controls, exact and defer. Charge the complete inference cost even when a suggestion is wrong. Also evaluate a fixed conservative trigger of at least three initial pairs and at least one eighth of the longer list. No automatic credit for review. No human acceptance. No promotion.",
+    "budget": "Use one MCP analyze per arm, record_review and the two fields-only encoders. Rotate three arms in partial and disjoint blocks. Use all competitors with four field matches required. At most 64 total steps for each strategy, <=120 seconds, 3500 MiB and two threads per request. Budget 1200 seconds for each block across views, comparisons and controls. Preview and both critical and insufficient step denials per arm. On first partial block compare CLI and ask PT/EN with analyze for each arm and check a capped primary-only call. No retries. No scoring until sealed.",
+    "gates": "Potential suggestions plus initial links must beat initial links, each fields-only single, unopposed field union and every deterministic baseline in partial loss at ten omissions per error. Require lower 95% paired bootstrap limit above zero vs initial and both singles over six subjects, 2000 draws. At least one decision per partial block with >=98% precision, zero disjoint links. Score initial, reviewed, conservative, union and solos separately. Descriptive paired results only, no promotion. Field union excludes conflicts on either endpoint."
+  },
+  "inputs": "721f41a23a1275147407d1ccb18f4eaa0520d9c0316bf41dc2effa91cff46191",
+  "counts": {
+    "total": {
+      "missing": 0,
+      "invalid": 0,
+      "duplicate": 4,
+      "excluded": 4,
+      "universe": 1030
+    },
+    "subjects": {
+      "business_ethics": {
+        "total": 100,
+        "excluded": 0,
+        "unpaired": 0,
+        "sizes": [
+          25,
+          25
+        ]
+      },
+      "management": {
+        "total": 103,
+        "excluded": 0,
+        "unpaired": 1,
+        "sizes": [
+          26,
+          25
+        ]
+      },
+      "marketing": {
+        "total": 234,
+        "excluded": 0,
+        "unpaired": 0,
+        "sizes": [
+          39,
+          39,
+          39
+        ]
+      },
+      "public_relations": {
+        "total": 110,
+        "excluded": 4,
+        "unpaired": 0,
+        "sizes": [
+          27,
+          26
+        ]
+      },
+      "professional_accounting": {
+        "total": 282,
+        "excluded": 0,
+        "unpaired": 0,
+        "sizes": [
+          47,
+          47,
+          47
+        ]
+      },
+      "sociology": {
+        "total": 201,
+        "excluded": 0,
+        "unpaired": 1,
+        "sizes": [
+          34,
+          33,
+          33
+        ]
+      }
+    }
+  },
+  "pyarrow": "26.0.1",
+  "engine": "a7a359652d178b386230af2e7c58348aac632400b123d72c599870d022e7fa10",
+  "pin": {
+    "e5-small": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "paraphrase-minilm": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
+    "mmarco-minilm": "1427fd652930e4ba29e8149678df786c240d8825"
+  },
+  "consumer": "parallel-catalogue",
+  "partition": "6f1a7c8663b17f60e51f5a8750ef5af810d7ac5ff6b5e254e1aae892c55b4a29",
+  "blocks": 15,
+  "requests": {
+    "review": {
+      "inputs": {
+        "alignment_mode": "record_review",
+        "alignment_unit": "line",
+        "alignment_records": {
+          "size": 4,
+          "minimum": 4
+        },
+        "alignment_overflow": "pool"
+      },
+      "policy": {
+        "max_seconds": 120,
+        "max_mib": 3500,
+        "max_threads": 2,
+        "max_steps": 64
+      }
+    },
+    "e5-small": {
+      "inputs": {
+        "alignment_mode": "reciprocal",
+        "alignment_overflow": "pool",
+        "alignment_records": {
+          "size": 4,
+          "minimum": 4
+        }
+      },
+      "policy": {
+        "max_seconds": 120,
+        "max_mib": 3500,
+        "max_threads": 2,
+        "max_steps": 64,
+        "exclude_models": [
+          "paraphrase-minilm"
+        ]
+      }
+    },
+    "paraphrase-minilm": {
+      "inputs": {
+        "alignment_mode": "reciprocal",
+        "alignment_overflow": "pool",
+        "alignment_records": {
+          "size": 4,
+          "minimum": 4
+        }
+      },
+      "policy": {
+        "max_seconds": 120,
+        "max_mib": 3500,
+        "max_threads": 2,
+        "max_steps": 64,
+        "exclude_models": [
+          "e5-small"
+        ]
+      }
+    }
+  },
+  "jobs": 4,
+  "timeout": 1200,
+  "interface": {
+    "interfaces": [
+      "lo"
+    ],
+    "ipv4_routes": 0,
+    "external_ipv6_routes": 0
+  },
+  "helpers": {
+    "keyed_trial": "60e8efb0640c273d9d3b0f10c8d2c2c7745b1ce13e015f7bb4794cee502a320e",
+    "field_ablation": "5a7a96780fd609446c0c40fc782f01ece9f3d1f447ab43b93bac4ad9f4647686",
+    "history_long": "a41a60fe99abdf534d2f1ca296ebc18438d6100a4c4787070beaafb771b1b118",
+    "history_trial": "5a91b2ab45ef210ad15054a3429357f5a097e613105a3702022271dbefc41954",
+    "history_score": "bb9d614ab3ea589974e0fad71564f37426641d79e9c8d13fb4a5c05a3d1a87c2",
+    "alternate_questions": "1a659b9f7389a25f27e08fdc1ff685d4689891439c175d82ff1e19adbb3e7046",
+    "field_rescue": "b9affc87a35c6d602f5db87aff2bfb034f9f9929f9c20e46235064c0c80c749c",
+    "whole_trial": "c034bde4ee4d8a1b76a965e4caef242a89c21290c46cbc0917d224a01713d03b",
+    "whole_score": "438553a3bd605b2d3bcb6a45a47667172a595f9edb8ba86bafdb905df6201733",
+    "option_fields": "86e13c0fb6e25e36f07066942728b9da1b420b501fbf23c9d102d610dfe4230c",
+    "belebele": "7d284e2cf8ebb0479701098922e15a051ddf7a6b7e7f85924e4b2921148f5975",
+    "belebele_score": "9507212798b62c586f7636c913c23ab7dbc8a83cd1ffa8ed9eaa09ca9944840b",
+    "check": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+    "bitext": "5086f4555add6872f75efa2f24ff61c3d6386e2e8e3fdc6e629716dfea6134e0",
+    "cascade_trial": "53702ba598401a6923da8543ed53b1f772a9d7b4396929b6313a08031006f551",
+    "assignment_trial": "85758760afaee4b6ef4c61815026dc27b596351820cf788eb69d07fffa08297e",
+    "adaptive_trial": "106bb353d01e73fad07314d8cc7147e3e75fdfff4413b2119d5f51df34fa21b7",
+    "overlap_trial": "ed19e4e2e95a19afccef50a2a69355ad6e0a31e56a22366ec52e76762dea452f",
+    "certainty_trial": "ac837072a38dc6fbddbdf5c5ff8a5f1f1420e08c0246332a2c7f769038a6b3a5",
+    "olm_review": "98690e3d0dcd8bcf43acbe21e33c7c2f72818ac4308ee40ba89f040860118780",
+    "disconnected_trial": "18ed05971ff11b4a8f7e2cee97759c37c1d5014a044ba06bf9c381dc67f3299b",
+    "retrieval_diagnostic": "6a0fb6d17b0e251ddd34afc5804bddab14dbec630474582d7b60989852fc87f7",
+    "paired": "ee9014bfa4bc4918b30dd8bed73a5e658c404b1938ca7122a8039216bfe34516",
+    "history_read": "2f6f3b8f40e78d263a274bd89975d42f834c3abc716e7a313f294af4b8f6adeb",
+    "commerce_trial": "174067895ae62109477a09ca958476e03ffca415713b10e10bf646778000dd8b",
+    "commerce_score": "1876fb54c48ee6412166721d9ec743c7ae411d701bfd403182fd9c48ba571684"
+  },
+  "hardware": "ccd1597cba349700eecdffedc077b05da104afcfb213135fa63c7ecb9238b021"
+}

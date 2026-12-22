@@ -1,0 +1,184 @@
+{
+  "arms": {
+    "coverage-e5-context": {
+      "models": [
+        "e5-small"
+      ],
+      "params": {
+        "bonus": 2,
+        "floor": 0.05,
+        "threshold": 1.325,
+        "weight": 0.125
+      }
+    },
+    "coverage-e5-plain": {
+      "models": [
+        "e5-small"
+      ],
+      "params": {
+        "bonus": 1.5,
+        "floor": 0.05,
+        "threshold": 1.05,
+        "weight": 0
+      }
+    },
+    "coverage-mini-context": {
+      "models": [
+        "paraphrase-minilm"
+      ],
+      "params": {
+        "bonus": 1.5,
+        "floor": 0,
+        "threshold": 1.475,
+        "weight": 0.125
+      }
+    },
+    "coverage-mini-plain": {
+      "models": [
+        "paraphrase-minilm"
+      ],
+      "params": {
+        "bonus": 2,
+        "floor": 0,
+        "threshold": 1.925,
+        "weight": 0
+      }
+    },
+    "coverage-team-context": {
+      "models": [
+        "e5-small",
+        "paraphrase-minilm"
+      ],
+      "params": {
+        "bonus": 2,
+        "floor": 0.1,
+        "threshold": 1.475,
+        "weight": 0.25
+      }
+    },
+    "coverage-team-plain": {
+      "models": [
+        "e5-small",
+        "paraphrase-minilm"
+      ],
+      "params": {
+        "bonus": 2,
+        "floor": 0.1,
+        "threshold": 1.6,
+        "weight": 0
+      }
+    },
+    "e5-supported": {
+      "models": [
+        "e5-small"
+      ],
+      "params": {
+        "bonus": 1.5,
+        "floor": 0.05,
+        "threshold": 1.05,
+        "weight": 0
+      }
+    },
+    "sparse-e5-context": {
+      "models": [
+        "e5-small"
+      ],
+      "params": {
+        "bonus": 1,
+        "floor": 0,
+        "threshold": 1.075,
+        "weight": 0.125
+      }
+    },
+    "sparse-e5-plain": {
+      "models": [
+        "e5-small"
+      ],
+      "params": {
+        "bonus": 0.5,
+        "floor": 0,
+        "threshold": 0.825,
+        "weight": 0
+      }
+    },
+    "sparse-mini-context": {
+      "models": [
+        "paraphrase-minilm"
+      ],
+      "params": {
+        "bonus": 0.5,
+        "floor": 0,
+        "threshold": 1.075,
+        "weight": 0.25
+      }
+    },
+    "sparse-mini-plain": {
+      "models": [
+        "paraphrase-minilm"
+      ],
+      "params": {
+        "bonus": 0,
+        "floor": 0,
+        "threshold": 0.875,
+        "weight": 0
+      }
+    },
+    "sparse-team-context": {
+      "models": [
+        "e5-small",
+        "paraphrase-minilm"
+      ],
+      "params": {
+        "bonus": 0.5,
+        "floor": 0,
+        "threshold": 0.975,
+        "weight": 0.125
+      }
+    },
+    "sparse-team-plain": {
+      "models": [
+        "e5-small",
+        "paraphrase-minilm"
+      ],
+      "params": {
+        "bonus": 1.5,
+        "floor": 0,
+        "threshold": 1.475,
+        "weight": 0
+      }
+    }
+  },
+  "budget": "At most 20 MCP batches of 16 for 80+80 passages per arm per block and view, each one step, 60s, 3500MiB, one worker thread. Use a shared private index, built once in at most 1200s wall time. Consumer matching under ten seconds per arm per block. Report shared costs separately from matching, no inference savings attributed to diagnostics.",
+  "controls": [
+    "defer",
+    "lexical",
+    "raw-e5",
+    "raw-mini",
+    "consensus",
+    "cascade",
+    "margin"
+  ],
+  "decision": "Primary coverage-team-context. For each of three applications require precision >=98%, source coverage >=50%, loss <=0.50 per source and strictly fewer loss units than every other method on both complete and partial. Require zero disjoint proposals. Report sparse as a separate diagnostic. Price ten per wrong link, one per skipped available source. No double charge on a wrong source. No promotion or tuning on these applications.",
+  "design": "Same two 80x80 blocks per application. Replace 0, 16, 64 or 80 targets with other messages. No pair labels or original ordering given to consumer. The contextual team uses only common reciprocal pairs with normalized separation >=0.25, at least eight anchors. Remove each tested endpoint from its own profile comparison. Compare each single alone, simple score averaging, both calibration criteria, conventional pair rules, lexical and defer. e5-supported approximates the current centered selector with its 60% support floor. Same MCP passage vectors for all applicable consumers. No scoring before seal.",
+  "development": "79b7438d41c2ed7d86b10610ab23296bee570b4f03650fed98aca37d265d9db5",
+  "index": "2b6a8265dbb2f63822363dc213752f3b65a9efe7b9b002b859272cea6505f423",
+  "partition": "248b2bf592745740eb1137eac871cdd3f0eab4fd60011d51482c311ad5e2ca0d",
+  "primary": "coverage-team-context",
+  "programs": {
+    "../examples/anchor_pairs.py": "0b70a82796365b56eb1ced4b325641f8dad473ba01525d5035a0145b78d45230",
+    "../examples/centered_pairs.py": "fb87d53b2ea24e430548666253fbf322f8e77758b78e59aa8727b97e0cc82e65",
+    "anchor_score.py": "229538256d28208f0ad3fe7ad3a32a0bd56751b044921ddffa56ec96f4883319",
+    "anchor_trial.py": "14f1692b4eb09893c84de1ede77a171361c7af334efcc069b65f87417dba0e91",
+    "anchor_vectors.py": "93ffe773c3775925b1de4884581cc48c9173e7519d2c9db43e9640d11d7b5b51",
+    "center_audit.py": "ec06d71f95fa61adf69e3d214ac99e88f705f7731e9fd52921f94806d179de68",
+    "reciprocal_score.py": "1a9d3f6e7f298d6b788a7fa81044ff1ce4ee6050ea342b88436389afbb8d7bb1",
+    "reciprocal_trial.py": "3918b4b258ae723be36a1312b8a3af654b59d71b0d9897db1c0416ee072ba1ce"
+  },
+  "vectors": "d4809daa869a3d6f968f5ccbb8fff12f1d96c8c3db21a100f0c2de7a15c7ea7d",
+  "views": {
+    "complete": 80,
+    "disjoint": 0,
+    "partial": 64,
+    "sparse": 16
+  }
+}

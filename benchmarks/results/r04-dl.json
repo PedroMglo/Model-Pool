@@ -1,0 +1,254 @@
+{
+  "receipt": {
+    "adapter": "0751a9aaa7d06302c7e871604e818592ab72211c42eba5dcb607040b8e0f5341",
+    "case_seconds": 600,
+    "engine": "8600f9bdbbd7a470d6637d6c74e142eae528ec32925e524c5e75fdde04ba166d",
+    "helpers": {
+      "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+      "code_corpus.py": "930ad1a5aee450835df12dc87ff245f15e76adfb68f9ef06ceffc8cc0d6a55cb",
+      "code_transfer_score.py": "60b7b4c949aaca8aab0074075c847a3d0e594f9332adf10437c29c7c1e60d697",
+      "m4_weekly.py": "7113847163b4a81f3375dc7a84e59fd88e416abbf64ca0721be888e72fda5dfc",
+      "paired.py": "ee9014bfa4bc4918b30dd8bed73a5e658c404b1938ca7122a8039216bfe34516",
+      "retrieval_diagnostic.py": "6a0fb6d17b0e251ddd34afc5804bddab14dbec630474582d7b60989852fc87f7"
+    },
+    "inventory": "73aa14c7f0f652a59126326fe27fc05a19fa2a8d5c4c3a209b0b4933cd7a0eb8",
+    "methods": "Word BM25 full corpus. Jina code pooled over contiguous chunks of <=480 tokens with equal weight and L2 renormalization. RRF k=60 over average tied ranks. mMARCO reranks RRF top 16 on prefixes up to 240 tokens each. Final RRF over those positions. No labels or framework hints.",
+    "metrics": "nDCG@10 primary and reciprocal rank on official IDs. Exact-text hit sensitivity separate. Cluster identical query texts. No generalization claim from one task.",
+    "models": {
+      "jina-code": "516f4baf13dec4ddddda8631e019b5737c8bc250",
+      "mmarco-minilm": "1427fd652930e4ba29e8149678df786c240d8825"
+    },
+    "policy": {
+      "max_mib": 3500,
+      "max_seconds": 90,
+      "max_steps": 1,
+      "max_threads": 2
+    },
+    "prompts": {
+      "embed_code": [
+        "Cria embeddings de c\u00f3digo",
+        "Create code embeddings"
+      ],
+      "rerank": [
+        "Reordena as passagens",
+        "Rerank the passages"
+      ]
+    },
+    "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+    "protocol_note": "Discovery, preview and analyze all batches. PT/EN ask and CLI every 25 batches or queries starting with zero. Include external indexing and tokenization amortized over queries.",
+    "scope": "All 180 test queries, all 816 records. Text alone. Independent SHA-256 order of opaque corpus IDs for ties. Never execute code."
+  },
+  "sealed": "3c743110e2149a44e789f699f9eed3f020166f0b3418fcabdbf2e3b5d50a9beb",
+  "queries": 180,
+  "query_groups": 50,
+  "corpus": 816,
+  "distinct_texts": 266,
+  "ambiguous_targets": 180,
+  "methods": {
+    "bm25": {
+      "ndcg10": 0.35129340329960257,
+      "rr": 0.2186157931574598,
+      "hit10": 0.8444444444444444,
+      "text_hit10": 0.9444444444444444,
+      "hit16": 0.9777777777777777,
+      "ndcg_interval": [
+        0.31522060411573505,
+        0.3854410701899498
+      ]
+    },
+    "jina": {
+      "ndcg10": 0.2898563668324413,
+      "rr": 0.18698671914807538,
+      "hit10": 0.7111111111111111,
+      "text_hit10": 0.7888888888888889,
+      "hit16": 0.9111111111111111,
+      "ndcg_interval": [
+        0.2503358080441924,
+        0.3288456488750109
+      ]
+    },
+    "rrf": {
+      "ndcg10": 0.3306697544309938,
+      "rr": 0.21248377637632024,
+      "hit10": 0.7888888888888889,
+      "text_hit10": 0.8888888888888888,
+      "hit16": 0.9722222222222222,
+      "ndcg_interval": [
+        0.2960615865305766,
+        0.365469806075862
+      ]
+    },
+    "cross": {
+      "ndcg10": 0.3303480573593143,
+      "rr": 0.23840694271615323,
+      "hit10": 0.7111111111111111,
+      "text_hit10": 0.8444444444444444,
+      "hit16": 0.9722222222222222,
+      "ndcg_interval": [
+        0.2890980115044803,
+        0.3691750685012326
+      ]
+    },
+    "consensus": {
+      "ndcg10": 0.3360723473426693,
+      "rr": 0.23291252972174026,
+      "hit10": 0.75,
+      "text_hit10": 0.8555555555555555,
+      "hit16": 0.9722222222222222,
+      "ndcg_interval": [
+        0.29844446615999887,
+        0.37223942743353117
+      ]
+    }
+  },
+  "contrasts": {
+    "jina_minus_bm25": {
+      "ndcg10": {
+        "n": 180,
+        "units": 50,
+        "improved": 40,
+        "worse": 74,
+        "unchanged": 66,
+        "delta": -0.06143703646716125,
+        "interval": [
+          -0.09393440151959914,
+          -0.031056257622422898
+        ]
+      },
+      "gained": 9,
+      "lost": 33,
+      "both_correct": 119,
+      "both_missed": 19
+    },
+    "rrf_minus_bm25": {
+      "ndcg10": {
+        "n": 180,
+        "units": 50,
+        "improved": 29,
+        "worse": 42,
+        "unchanged": 109,
+        "delta": -0.020623648868608818,
+        "interval": [
+          -0.039343551959712175,
+          -0.0023307683980888366
+        ]
+      },
+      "gained": 7,
+      "lost": 17,
+      "both_correct": 135,
+      "both_missed": 21
+    },
+    "rrf_minus_jina": {
+      "ndcg10": {
+        "n": 180,
+        "units": 50,
+        "improved": 45,
+        "worse": 24,
+        "unchanged": 111,
+        "delta": 0.04081338759855243,
+        "interval": [
+          0.018992291990408316,
+          0.06326678225397883
+        ]
+      },
+      "gained": 16,
+      "lost": 2,
+      "both_correct": 126,
+      "both_missed": 36
+    },
+    "cross_minus_rrf": {
+      "ndcg10": {
+        "n": 180,
+        "units": 50,
+        "improved": 65,
+        "worse": 72,
+        "unchanged": 43,
+        "delta": -0.000321697071679452,
+        "interval": [
+          -0.04586270036577373,
+          0.04723859763528547
+        ]
+      },
+      "gained": 21,
+      "lost": 35,
+      "both_correct": 107,
+      "both_missed": 17
+    },
+    "consensus_minus_rrf": {
+      "ndcg10": {
+        "n": 180,
+        "units": 50,
+        "improved": 40,
+        "worse": 54,
+        "unchanged": 86,
+        "delta": 0.005402592911675496,
+        "interval": [
+          -0.024862825644766315,
+          0.033949018037638626
+        ]
+      },
+      "gained": 15,
+      "lost": 22,
+      "both_correct": 120,
+      "both_missed": 23
+    },
+    "consensus_minus_cross": {
+      "ndcg10": {
+        "n": 180,
+        "units": 50,
+        "improved": 44,
+        "worse": 40,
+        "unchanged": 96,
+        "delta": 0.005724289983354947,
+        "interval": [
+          -0.022198069529987433,
+          0.029725485328582983
+        ]
+      },
+      "gained": 19,
+      "lost": 12,
+      "both_correct": 116,
+      "both_missed": 33
+    }
+  },
+  "setup": 1092.2896567879943,
+  "representation": "jinaai/jina-embeddings-v2-base-code@516f4baf13dec4ddddda8631e019b5737c8bc250:onnx-int8:jina-code-mean-l2-v1",
+  "chunks": {
+    "docs": 1338,
+    "queries": 360
+  },
+  "execution": {
+    "docs": {
+      "calls": 84,
+      "audits": 4,
+      "traced": 96,
+      "seconds": 754.767244739749,
+      "p50": 8.702426167030353,
+      "p95": 12.141991751035675,
+      "peak_kib": 394964,
+      "loads": 84
+    },
+    "queries": {
+      "calls": 23,
+      "audits": 1,
+      "traced": 26,
+      "seconds": 186.62597643287154,
+      "p50": 8.352209131990094,
+      "p95": 9.153924937010743,
+      "peak_kib": 390964,
+      "loads": 23
+    },
+    "rerank": {
+      "calls": 180,
+      "audits": 8,
+      "traced": 204,
+      "seconds": 1417.1616990767652,
+      "p50": 7.383136860968079,
+      "p95": 10.892170394014101,
+      "peak_kib": 1203256,
+      "loads": 180
+    }
+  },
+  "shortened": 2576,
+  "max_case_seconds": 43.71932705701135
+}

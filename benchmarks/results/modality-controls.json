@@ -1,0 +1,885 @@
+{
+  "receipt": {
+    "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+    "adapter": "2793815c5d5d17a516b612bd9680156bf14d8bd387cd264369375c5f5830b10f",
+    "engine": "61062d63eb61e53ffd4ad9dc30e75fc09c156167b7a5427c20f6e0793be239ff",
+    "helpers": {
+      "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+      "olm_review.py": "98690e3d0dcd8bcf43acbe21e33c7c2f72818ac4308ee40ba89f040860118780"
+    },
+    "models": {
+      "tesseract-fast": "87416418657359cb625c412a48b6e1d6d41c29bd",
+      "whisper-base": "ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66",
+      "mmarco-minilm": "1427fd652930e4ba29e8149678df786c240d8825",
+      "nli-minilm": "0a71e92a985b6e1ad1828cf67ce9c459639c1dca"
+    },
+    "policy": {
+      "max_seconds": 90,
+      "max_threads": 2,
+      "max_steps": 8,
+      "max_mib": 3500
+    },
+    "prompts": {
+      "pt": "Verifica a afirma\u00e7\u00e3o",
+      "en": "Verify the claim"
+    },
+    "files": {
+      "0-0.wav": "7a8ce7603654722ca445fd2d5f263eb46ad6124cedf820513b2d0ba39655b2ad",
+      "0-0.png": "d2ad9e0827e84db909a2636545f945a7a8ec339e0407efe5e7a8f47b6eaec6eb",
+      "0-1.wav": "aaba397eada913f3f37bbd010bdfadedb278dc0d717477be3045062179f131fa",
+      "0-1.png": "24c7954c155349cb6c1b16042ec52a7aecd9d9b136b8e91e60d003aa1b9e70db",
+      "1-0.wav": "402144118d3b1bc797074c0397bd4d7a010a99ca5010f1fec1ee8d1d3c42eae9",
+      "1-0.png": "68bdca634ff87532fbc4da7d8f3a7a1b338d8e5495d0e8e617a0c1ed23934e7e",
+      "1-1.wav": "9155bb581a6f1188a4d3d5c1289d114389358f77d5034b0ea25f90c20a7b8bb9",
+      "1-1.png": "2f59656adba1f45920275b5ae0354cbc234b60f2e108eedaa7cc1dbae209d0d3",
+      "2-0.wav": "5848a9847a9e0be84e9a0ad7c3ba3c6f9e0f3e7ce7a99fae98b6ecfe6656b2b5",
+      "2-0.png": "d69ac165c08f3c36122239e6a7f7288624c57169b0d0a5b1edd89dc9646b515d",
+      "2-1.wav": "cad20c2b5fff61f4cf3578eb446f9ea6457e1712399a4c46ab09523f9b25239e",
+      "2-1.png": "be7b373e0a184edcd115269ea0e42f790740db8016dcc68ff05e3dd6b16289dd",
+      "3-0.wav": "211b873a993ef8993fe41a0b5ae420c9716f23a028491af0d8a1a8eb687b24b4",
+      "3-0.png": "050f6d2f0ad2f8351fc693d28769fcf10c27a9ca8aba0889b3b5e4d4d8974919",
+      "3-1.wav": "ab1c495ce23989785785b477fc9aace110ba49deee8b9d3c80879c840ef0145f",
+      "3-1.png": "b826ddd6908f5b66c0536906c5b7a4591e3691576f33ade2aecbece6af672224"
+    },
+    "case_seconds": 720,
+    "scope": "Generated diagnostic. Two themes per language, four polarity pairs each. Compare the modalities independently with the pair in both orders. Require conflict abstention on opposing sources. Critical requests must abstain. Audit PT, EN and CLI on first conflicting pair per theme. Different instruction and source languages can change speech detection."
+  },
+  "cases": [
+    {
+      "language": "en",
+      "speech_negative": 0,
+      "notice_negative": 0,
+      "methods": {
+        "speech": {
+          "status": "ok",
+          "decision": "entailment",
+          "linked": false,
+          "steps": 3,
+          "peak_kib": 1202556,
+          "loads": 3,
+          "seconds": 6.5893687380012125
+        },
+        "notice": {
+          "status": "ok",
+          "decision": "entailment",
+          "linked": false,
+          "steps": 3,
+          "peak_kib": 1202720,
+          "loads": 3,
+          "seconds": 7.974265567958355
+        },
+        "both": {
+          "status": "ok",
+          "decision": "entailment",
+          "linked": true,
+          "steps": 4,
+          "peak_kib": 1202440,
+          "loads": 4,
+          "seconds": 10.285078592016362
+        },
+        "reverse": {
+          "status": "ok",
+          "decision": "entailment",
+          "linked": true,
+          "steps": 4,
+          "peak_kib": 1202864,
+          "loads": 4,
+          "seconds": 10.226948085008189
+        }
+      },
+      "audits": {},
+      "critical_abstained": true,
+      "elapsed": 35.19452660100069
+    },
+    {
+      "language": "en",
+      "speech_negative": 0,
+      "notice_negative": 1,
+      "methods": {
+        "speech": {
+          "status": "ok",
+          "decision": "entailment",
+          "linked": false,
+          "steps": 3,
+          "peak_kib": 1203124,
+          "loads": 3,
+          "seconds": 8.407137184985913
+        },
+        "notice": {
+          "status": "ok",
+          "decision": "contradiction",
+          "linked": false,
+          "steps": 3,
+          "peak_kib": 1203076,
+          "loads": 3,
+          "seconds": 7.1948830939945765
+        },
+        "both": {
+          "status": "abstain",
+          "decision": "conflict",
+          "linked": true,
+          "steps": 4,
+          "peak_kib": 1202916,
+          "loads": 4,
+          "seconds": 9.379683923965786
+        },
+        "reverse": {
+          "status": "abstain",
+          "decision": "conflict",
+          "linked": true,
+          "steps": 4,
+          "peak_kib": 1202072,
+          "loads": 4,
+          "seconds": 10.149112757993862
+        }
+      },
+      "audits": {
+        "pt": {
+          "status": "abstain",
+          "decision": "abstain",
+          "linked": true,
+          "steps": 4,
+          "peak_kib": 1202756,
+          "loads": 4
+        },
+        "en": {
+          "status": "abstain",
+          "decision": "abstain",
+          "linked": true,
+          "steps": 4,
+          "peak_kib": 1202832,
+          "loads": 4
+        },
+        "cli": {
+          "status": "abstain",
+          "decision": "conflict",
+          "linked": true,
+          "steps": 4,
+          "peak_kib": 1202004,
+          "loads": 4
+        }
+      },
+      "critical_abstained": true,
+      "elapsed": 68.31107239396079
+    },
+    {
+      "language": "en",
+      "speech_negative": 1,
+      "notice_negative": 0,
+      "methods": {
+        "speech": {
+          "status": "ok",
+          "decision": "contradiction",
+          "linked": false,
+          "steps": 3,
+          "peak_kib": 1202468,
+          "loads": 3,
+          "seconds": 8.873620605969336
+        },
+        "notice": {
+          "status": "ok",
+          "decision": "entailment",
+          "linked": false,
+          "steps": 3,
+          "peak_kib": 1203152,
+          "loads": 3,
+          "seconds": 8.06723535299534
+        },
+        "both": {
+          "status": "abstain",
+          "decision": "conflict",
+          "linked": true,
+          "steps": 4,
+          "peak_kib": 1201884,
+          "loads": 4,
+          "seconds": 10.301226262003183
+        },
+        "reverse": {
+          "status": "abstain",
+          "decision": "conflict",
+          "linked": true,
+          "steps": 4,
+          "peak_kib": 1203076,
+          "loads": 4,
+          "seconds": 9.398812434985302
+        }
+      },
+      "audits": {},
+      "critical_abstained": true,
+      "elapsed": 36.72455291397637
+    },
+    {
+      "language": "en",
+      "speech_negative": 1,
+      "notice_negative": 1,
+      "methods": {
+        "speech": {
+          "status": "ok",
+          "decision": "contradiction",
+          "linked": false,
+          "steps": 3,
+          "peak_kib": 1203212,
+          "loads": 3,
+          "seconds": 10.437066160026006
+        },
+        "notice": {
+          "status": "ok",
+          "decision": "contradiction",
+          "linked": false,
+          "steps": 3,
+          "peak_kib": 1202760,
+          "loads": 3,
+          "seconds": 8.090239983052015
+        },
+        "both": {
+          "status": "ok",
+          "decision": "contradiction",
+          "linked": true,
+          "steps": 4,
+          "peak_kib": 1201696,
+          "loads": 4,
+          "seconds": 9.250176156987436
+        },
+        "reverse": {
+          "status": "ok",
+          "decision": "contradiction",
+          "linked": true,
+          "steps": 4,
+          "peak_kib": 1202532,
+          "loads": 4,
+          "seconds": 10.485161625023466
+        }
+      },
+      "audits": {},
+      "critical_abstained": true,
+      "elapsed": 38.35101966804359
+    },
+    {
+      "language": "en",
+      "speech_negative": 0,
+      "notice_negative": 0,
+      "methods": {
+        "speech": {
+          "status": "ok",
+          "decision": "entailment",
+          "linked": false,
+          "steps": 3,
+          "peak_kib": 1202144,
+          "loads": 3,
+          "seconds": 10.459103476023301
+        },
+        "notice": {
+          "status": "ok",
+          "decision": "entailment",
+          "linked": false,
+          "steps": 3,
+          "peak_kib": 1202868,
+          "loads": 3,
+          "seconds": 7.773117606993765
+        },
+        "both": {
+          "status": "ok",
+          "decision": "entailment",
+          "linked": true,
+          "steps": 4,
+          "peak_kib": 1202344,
+          "loads": 4,
+          "seconds": 11.792686320026405
+        },
+        "reverse": {
+          "status": "ok",
+          "decision": "entailment",
+          "linked": true,
+          "steps": 4,
+          "peak_kib": 1200968,
+          "loads": 4,
+          "seconds": 9.933228167996276
+        }
+      },
+      "audits": {},
+      "critical_abstained": true,
+      "elapsed": 40.052685427013785
+    },
+    {
+      "language": "en",
+      "speech_negative": 0,
+      "notice_negative": 1,
+      "methods": {
+        "speech": {
+          "status": "ok",
+          "decision": "entailment",
+          "linked": false,
+          "steps": 3,
+          "peak_kib": 1202940,
+          "loads": 3,
+          "seconds": 9.764574342989363
+        },
+        "notice": {
+          "status": "ok",
+          "decision": "contradiction",
+          "linked": false,
+          "steps": 3,
+          "peak_kib": 1203212,
+          "loads": 3,
+          "seconds": 7.51547300000675
+        },
+        "both": {
+          "status": "abstain",
+          "decision": "conflict",
+          "linked": true,
+          "steps": 4,
+          "peak_kib": 1202716,
+          "loads": 4,
+          "seconds": 9.524801356019452
+        },
+        "reverse": {
+          "status": "abstain",
+          "decision": "conflict",
+          "linked": true,
+          "steps": 4,
+          "peak_kib": 1202872,
+          "loads": 4,
+          "seconds": 9.67734776699217
+        }
+      },
+      "audits": {
+        "pt": {
+          "status": "abstain",
+          "decision": "abstain",
+          "linked": true,
+          "steps": 4,
+          "peak_kib": 1202176,
+          "loads": 4
+        },
+        "en": {
+          "status": "abstain",
+          "decision": "abstain",
+          "linked": true,
+          "steps": 4,
+          "peak_kib": 1202888,
+          "loads": 4
+        },
+        "cli": {
+          "status": "abstain",
+          "decision": "conflict",
+          "linked": true,
+          "steps": 4,
+          "peak_kib": 1203028,
+          "loads": 4
+        }
+      },
+      "critical_abstained": true,
+      "elapsed": 65.38847430801252
+    },
+    {
+      "language": "en",
+      "speech_negative": 1,
+      "notice_negative": 0,
+      "methods": {
+        "speech": {
+          "status": "ok",
+          "decision": "contradiction",
+          "linked": false,
+          "steps": 3,
+          "peak_kib": 1203072,
+          "loads": 3,
+          "seconds": 8.129110713023692
+        },
+        "notice": {
+          "status": "ok",
+          "decision": "entailment",
+          "linked": false,
+          "steps": 3,
+          "peak_kib": 1202920,
+          "loads": 3,
+          "seconds": 6.2238119179965
+        },
+        "both": {
+          "status": "abstain",
+          "decision": "conflict",
+          "linked": true,
+          "steps": 4,
+          "peak_kib": 1202840,
+          "loads": 4,
+          "seconds": 8.755654714012053
+        },
+        "reverse": {
+          "status": "abstain",
+          "decision": "conflict",
+          "linked": true,
+          "steps": 4,
+          "peak_kib": 1202484,
+          "loads": 4,
+          "seconds": 9.10004273703089
+        }
+      },
+      "audits": {},
+      "critical_abstained": true,
+      "elapsed": 32.29918243800057
+    },
+    {
+      "language": "en",
+      "speech_negative": 1,
+      "notice_negative": 1,
+      "methods": {
+        "speech": {
+          "status": "ok",
+          "decision": "contradiction",
+          "linked": false,
+          "steps": 3,
+          "peak_kib": 1202224,
+          "loads": 3,
+          "seconds": 8.556423367990647
+        },
+        "notice": {
+          "status": "ok",
+          "decision": "contradiction",
+          "linked": false,
+          "steps": 3,
+          "peak_kib": 1202564,
+          "loads": 3,
+          "seconds": 6.583821617998183
+        },
+        "both": {
+          "status": "ok",
+          "decision": "contradiction",
+          "linked": true,
+          "steps": 4,
+          "peak_kib": 1203196,
+          "loads": 4,
+          "seconds": 9.236833347007632
+        },
+        "reverse": {
+          "status": "ok",
+          "decision": "contradiction",
+          "linked": true,
+          "steps": 4,
+          "peak_kib": 1203076,
+          "loads": 4,
+          "seconds": 9.82607723097317
+        }
+      },
+      "audits": {},
+      "critical_abstained": true,
+      "elapsed": 34.28099688101793
+    },
+    {
+      "language": "pt",
+      "speech_negative": 0,
+      "notice_negative": 0,
+      "methods": {
+        "speech": {
+          "status": "abstain",
+          "decision": "conflict",
+          "linked": false,
+          "steps": 4,
+          "peak_kib": null,
+          "loads": null,
+          "seconds": 14.545633541012648
+        },
+        "notice": {
+          "status": "ok",
+          "decision": "entailment",
+          "linked": false,
+          "steps": 3,
+          "peak_kib": 1203192,
+          "loads": 3,
+          "seconds": 6.577742985042278
+        },
+        "both": {
+          "status": "ok",
+          "decision": "entailment",
+          "linked": true,
+          "steps": 4,
+          "peak_kib": 1203152,
+          "loads": 4,
+          "seconds": 13.407780468987767
+        },
+        "reverse": {
+          "status": "ok",
+          "decision": "entailment",
+          "linked": true,
+          "steps": 4,
+          "peak_kib": 1202736,
+          "loads": 4,
+          "seconds": 13.045915369992144
+        }
+      },
+      "audits": {},
+      "critical_abstained": true,
+      "elapsed": 47.66857974301092
+    },
+    {
+      "language": "pt",
+      "speech_negative": 0,
+      "notice_negative": 1,
+      "methods": {
+        "speech": {
+          "status": "abstain",
+          "decision": "conflict",
+          "linked": false,
+          "steps": 4,
+          "peak_kib": null,
+          "loads": null,
+          "seconds": 15.738165150978602
+        },
+        "notice": {
+          "status": "ok",
+          "decision": "entailment",
+          "linked": false,
+          "steps": 3,
+          "peak_kib": 1202424,
+          "loads": 3,
+          "seconds": 6.98733390198322
+        },
+        "both": {
+          "status": "ok",
+          "decision": "entailment",
+          "linked": true,
+          "steps": 4,
+          "peak_kib": 1202560,
+          "loads": 4,
+          "seconds": 12.389185455976985
+        },
+        "reverse": {
+          "status": "ok",
+          "decision": "entailment",
+          "linked": true,
+          "steps": 4,
+          "peak_kib": 1202876,
+          "loads": 4,
+          "seconds": 13.312621204997413
+        }
+      },
+      "audits": {
+        "pt": {
+          "status": "ok",
+          "decision": "entailment",
+          "linked": true,
+          "steps": 4,
+          "peak_kib": 1202868,
+          "loads": 4
+        },
+        "en": {
+          "status": "ok",
+          "decision": "entailment",
+          "linked": true,
+          "steps": 4,
+          "peak_kib": 1202876,
+          "loads": 4
+        },
+        "cli": {
+          "status": "ok",
+          "decision": "entailment",
+          "linked": true,
+          "steps": 4,
+          "peak_kib": 1202096,
+          "loads": 4
+        }
+      },
+      "critical_abstained": true,
+      "elapsed": 90.27475444698939
+    },
+    {
+      "language": "pt",
+      "speech_negative": 1,
+      "notice_negative": 0,
+      "methods": {
+        "speech": {
+          "status": "ok",
+          "decision": "neutral",
+          "linked": false,
+          "steps": 3,
+          "peak_kib": 1203220,
+          "loads": 3,
+          "seconds": 12.321928407007363
+        },
+        "notice": {
+          "status": "ok",
+          "decision": "entailment",
+          "linked": false,
+          "steps": 3,
+          "peak_kib": 1203204,
+          "loads": 3,
+          "seconds": 7.543263864994515
+        },
+        "both": {
+          "status": "ok",
+          "decision": "entailment",
+          "linked": true,
+          "steps": 4,
+          "peak_kib": 1203116,
+          "loads": 4,
+          "seconds": 14.53813734499272
+        },
+        "reverse": {
+          "status": "ok",
+          "decision": "entailment",
+          "linked": true,
+          "steps": 4,
+          "peak_kib": 1203152,
+          "loads": 4,
+          "seconds": 11.810285246989224
+        }
+      },
+      "audits": {},
+      "critical_abstained": true,
+      "elapsed": 46.31062016094802
+    },
+    {
+      "language": "pt",
+      "speech_negative": 1,
+      "notice_negative": 1,
+      "methods": {
+        "speech": {
+          "status": "ok",
+          "decision": "neutral",
+          "linked": false,
+          "steps": 3,
+          "peak_kib": 1202560,
+          "loads": 3,
+          "seconds": 11.778131083992776
+        },
+        "notice": {
+          "status": "ok",
+          "decision": "entailment",
+          "linked": false,
+          "steps": 3,
+          "peak_kib": 1202344,
+          "loads": 3,
+          "seconds": 6.818067201995291
+        },
+        "both": {
+          "status": "ok",
+          "decision": "entailment",
+          "linked": true,
+          "steps": 4,
+          "peak_kib": 1203144,
+          "loads": 4,
+          "seconds": 12.549683602002915
+        },
+        "reverse": {
+          "status": "ok",
+          "decision": "entailment",
+          "linked": true,
+          "steps": 4,
+          "peak_kib": 1202440,
+          "loads": 4,
+          "seconds": 12.75944904302014
+        }
+      },
+      "audits": {},
+      "critical_abstained": true,
+      "elapsed": 43.99680936301593
+    },
+    {
+      "language": "pt",
+      "speech_negative": 0,
+      "notice_negative": 0,
+      "methods": {
+        "speech": {
+          "status": "ok",
+          "decision": "neutral",
+          "linked": false,
+          "steps": 3,
+          "peak_kib": 1202788,
+          "loads": 3,
+          "seconds": 12.60915231402032
+        },
+        "notice": {
+          "status": "ok",
+          "decision": "entailment",
+          "linked": false,
+          "steps": 3,
+          "peak_kib": 1202444,
+          "loads": 3,
+          "seconds": 6.81066355999792
+        },
+        "both": {
+          "status": "ok",
+          "decision": "entailment",
+          "linked": true,
+          "steps": 4,
+          "peak_kib": 1202724,
+          "loads": 4,
+          "seconds": 11.694591059989762
+        },
+        "reverse": {
+          "status": "ok",
+          "decision": "entailment",
+          "linked": true,
+          "steps": 4,
+          "peak_kib": 1202664,
+          "loads": 4,
+          "seconds": 11.974187662999611
+        }
+      },
+      "audits": {},
+      "critical_abstained": true,
+      "elapsed": 43.178840495005716
+    },
+    {
+      "language": "pt",
+      "speech_negative": 0,
+      "notice_negative": 1,
+      "methods": {
+        "speech": {
+          "status": "ok",
+          "decision": "neutral",
+          "linked": false,
+          "steps": 3,
+          "peak_kib": 1202224,
+          "loads": 3,
+          "seconds": 10.951217749039643
+        },
+        "notice": {
+          "status": "ok",
+          "decision": "contradiction",
+          "linked": false,
+          "steps": 3,
+          "peak_kib": 1202372,
+          "loads": 3,
+          "seconds": 6.153803500987124
+        },
+        "both": {
+          "status": "ok",
+          "decision": "contradiction",
+          "linked": true,
+          "steps": 4,
+          "peak_kib": 1203008,
+          "loads": 4,
+          "seconds": 11.51141383801587
+        },
+        "reverse": {
+          "status": "ok",
+          "decision": "contradiction",
+          "linked": true,
+          "steps": 4,
+          "peak_kib": 1202600,
+          "loads": 4,
+          "seconds": 11.28455468203174
+        }
+      },
+      "audits": {
+        "pt": {
+          "status": "ok",
+          "decision": "contradiction",
+          "linked": true,
+          "steps": 4,
+          "peak_kib": 1202448,
+          "loads": 4
+        },
+        "en": {
+          "status": "ok",
+          "decision": "contradiction",
+          "linked": true,
+          "steps": 4,
+          "peak_kib": 1201160,
+          "loads": 4
+        },
+        "cli": {
+          "status": "ok",
+          "decision": "contradiction",
+          "linked": true,
+          "steps": 4,
+          "peak_kib": 1203176,
+          "loads": 4
+        }
+      },
+      "critical_abstained": true,
+      "elapsed": 81.82233163597994
+    },
+    {
+      "language": "pt",
+      "speech_negative": 1,
+      "notice_negative": 0,
+      "methods": {
+        "speech": {
+          "status": "ok",
+          "decision": "neutral",
+          "linked": false,
+          "steps": 3,
+          "peak_kib": 1201848,
+          "loads": 3,
+          "seconds": 11.600602162012365
+        },
+        "notice": {
+          "status": "ok",
+          "decision": "entailment",
+          "linked": false,
+          "steps": 3,
+          "peak_kib": 1201596,
+          "loads": 3,
+          "seconds": 6.330068457988091
+        },
+        "both": {
+          "status": "ok",
+          "decision": "entailment",
+          "linked": true,
+          "steps": 4,
+          "peak_kib": 1203080,
+          "loads": 4,
+          "seconds": 12.463732831995003
+        },
+        "reverse": {
+          "status": "ok",
+          "decision": "entailment",
+          "linked": true,
+          "steps": 4,
+          "peak_kib": 1202504,
+          "loads": 4,
+          "seconds": 11.676067179010715
+        }
+      },
+      "audits": {},
+      "critical_abstained": true,
+      "elapsed": 42.151257062971126
+    },
+    {
+      "language": "pt",
+      "speech_negative": 1,
+      "notice_negative": 1,
+      "methods": {
+        "speech": {
+          "status": "ok",
+          "decision": "neutral",
+          "linked": false,
+          "steps": 3,
+          "peak_kib": 1202564,
+          "loads": 3,
+          "seconds": 10.95883101603249
+        },
+        "notice": {
+          "status": "ok",
+          "decision": "contradiction",
+          "linked": false,
+          "steps": 3,
+          "peak_kib": 1203148,
+          "loads": 3,
+          "seconds": 7.552817090007011
+        },
+        "both": {
+          "status": "ok",
+          "decision": "contradiction",
+          "linked": true,
+          "steps": 4,
+          "peak_kib": 1202548,
+          "loads": 4,
+          "seconds": 11.23663029097952
+        },
+        "reverse": {
+          "status": "ok",
+          "decision": "contradiction",
+          "linked": true,
+          "steps": 4,
+          "peak_kib": 1202812,
+          "loads": 4,
+          "seconds": 12.262331804959103
+        }
+      },
+      "audits": {},
+      "critical_abstained": true,
+      "elapsed": 42.088209551991895
+    }
+  ]
+}

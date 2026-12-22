@@ -1,0 +1,32 @@
+{
+  "dataset": "CohereLabs/Global-MMLU",
+  "license": "Apache-2.0",
+  "revision": "0e619dbeb34206cd48705a1a0ea7fb21cae09993",
+  "files": {
+    "en": {
+      "sha256": "5baec81ba97243728cc9557b2cba2f03aaeedf8232473db9f20cf995c6b0a1a9",
+      "size": 3910925,
+      "pointerSize": 132,
+      "file": "en/test-00000-of-00001.parquet"
+    },
+    "pt": {
+      "sha256": "15dda0dd7dbd8eebbe66b6f8ce6087c1f0d29b18e48b7e3b225b6dba375c1048",
+      "size": 4211041,
+      "pointerSize": 132,
+      "file": "pt/test-00000-of-00001.parquet"
+    }
+  },
+  "subjects": [
+    "business_ethics",
+    "management",
+    "marketing",
+    "public_relations",
+    "professional_accounting",
+    "sociology"
+  ],
+  "population": "All test rows in these six subjects. Join sample_id only for constructing and scoring cases. No answer or metadata supplied for inference. Collapse whitespace, independently sort four options per language. Exclude missing translations, empty fields and strings longer than 900 characters, exact duplicate five-field records within either language, report counts. Retain repeated questions with different options.",
+  "partition": "Within subject order by SHA256 of UTF-8 'v1/parallel-history/' plus sample_id, breaking ties by sample_id. Form consecutive pairs and alternate the two roles. If odd, hold out last unpaired row. Distribute pairs round-robin across ceil(pair count / 48) blocks. For each block, English first members, Portuguese matches to first members at even positions and second members elsewhere. Disjoint view uses all second members as targets. Independently sort sides by hash. No scores until all results are sealed.",
+  "primary": "New subjects from the same translation corpus. Primary policy is record_review with E5 on headings and fields, plus separate unverified MiniLM suggestions on unresolved heading pairs when the primary set is nonempty. Compare the potential of reviewing all suggestions with E5 initial, both fields-only single encoders, unopposed field union, both lexical controls, exact and defer. Charge the complete inference cost even when a suggestion is wrong. Also evaluate a fixed conservative trigger of at least three initial pairs and at least one eighth of the longer list. No automatic credit for review. No human acceptance. No promotion.",
+  "budget": "Use one MCP analyze per arm, record_review and the two fields-only encoders. Rotate three arms in partial and disjoint blocks. Use all competitors with four field matches required. At most 64 total steps for each strategy, <=120 seconds, 3500 MiB and two threads per request. Budget 1200 seconds for each block across views, comparisons and controls. Preview and both critical and insufficient step denials per arm. On first partial block compare CLI and ask PT/EN with analyze for each arm and check a capped primary-only call. No retries. No scoring until sealed.",
+  "gates": "Potential suggestions plus initial links must beat initial links, each fields-only single, unopposed field union and every deterministic baseline in partial loss at ten omissions per error. Require lower 95% paired bootstrap limit above zero vs initial and both singles over six subjects, 2000 draws. At least one decision per partial block with >=98% precision, zero disjoint links. Score initial, reviewed, conservative, union and solos separately. Descriptive paired results only, no promotion. Field union excludes conflicts on either endpoint."
+}

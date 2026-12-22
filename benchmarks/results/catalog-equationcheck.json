@@ -1,0 +1,2387 @@
+{
+  "engine": "b4fe80911732ecf4589b241011abb3a337d9ccbf46f52722a10746f860c15760",
+  "wheel": "46dcb9db460f1a6680d80949e5aea18479486fa18daec7792273c68212de1b60",
+  "plan": "6f2512dcba1a84af6f56fdc79d07ab3e3e4c5558615c82810247c5727bd53b39",
+  "events": {
+    "started": 105,
+    "server": 1,
+    "worker": 100,
+    "cli": 4
+  },
+  "isolation": {
+    "interfaces": [
+      "lo"
+    ],
+    "ipv4_routes": 0,
+    "external_ipv6_routes": 0
+  },
+  "stderr_bytes": 9675,
+  "preview": 32,
+  "denials": 96,
+  "cases": [
+    {
+      "budget": 32,
+      "best": 341,
+      "greedy": 324,
+      "routes": {
+        "analyze": {
+          "jobs": {
+            "recover": {
+              "seconds": 0.20289510000293376,
+              "peak": 58864,
+              "result": {
+                "rational_values": [
+                  "21268",
+                  "43284"
+                ],
+                "solution": "{(21268, 43284)}",
+                "consistent": true,
+                "limitations": [
+                  "Exact rational linear system; not arbitrary expression evaluation."
+                ],
+                "verification": {
+                  "method": "rational_substitution",
+                  "verified": true
+                }
+              },
+              "proof": "99cacbdce3438e812f3d208982ef2ce6587bd839276d98b0094f740ce3bb1940"
+            },
+            "choose": {
+              "seconds": 0.2274346729973331,
+              "peak": 98320,
+              "result": {
+                "status": "OPTIMAL",
+                "selected": [
+                  0,
+                  7
+                ],
+                "total_value": 341.0,
+                "limitations": [
+                  "Single bounded knapsack objective; only OPTIMAL is proven optimal."
+                ],
+                "verification": {
+                  "method": "knapsack_dp",
+                  "verified": true
+                }
+              },
+              "proof": "fb09d8639b926e670c3418472b2d278cf44b445e5f994dc55f1ce529f53042df"
+            },
+            "admit": {
+              "seconds": 0.065055922997999,
+              "peak": 59488,
+              "result": {
+                "status": "sat",
+                "witness": [
+                  30
+                ],
+                "verification": {
+                  "method": "integer_substitution",
+                  "verified": true
+                }
+              },
+              "proof": "ed158d9dd671ab406940abbe67683089e1fa784e0de8a9989740a0757a5ea74f"
+            },
+            "tight": {
+              "seconds": 0.07011428099940531,
+              "peak": 59488,
+              "result": {
+                "status": "unsat",
+                "witness": null,
+                "verification": {
+                  "method": "integer_bounds",
+                  "verified": true,
+                  "proof_rows": [
+                    1,
+                    2
+                  ]
+                }
+              },
+              "proof": "11de6fb9ae43cdf2e58c9c33c9b190fb28f729d27f82bf6bee948a175b6b5400"
+            }
+          },
+          "choice": {
+            "recovered": [
+              21268,
+              43284
+            ],
+            "selected": [
+              0,
+              7
+            ],
+            "used": 30,
+            "entries": 341
+          }
+        },
+        "pt": {
+          "jobs": {
+            "recover": {
+              "seconds": 0.19594498399965232,
+              "peak": 59488,
+              "result": {
+                "rational_values": [
+                  "21268",
+                  "43284"
+                ],
+                "solution": "{(21268, 43284)}",
+                "consistent": true,
+                "limitations": [
+                  "Exact rational linear system; not arbitrary expression evaluation."
+                ],
+                "variables": [
+                  "x",
+                  "y"
+                ],
+                "verification": {
+                  "method": "rational_substitution",
+                  "verified": true,
+                  "written_equations": true
+                }
+              },
+              "proof": "99cacbdce3438e812f3d208982ef2ce6587bd839276d98b0094f740ce3bb1940"
+            },
+            "choose": {
+              "seconds": 0.2098052090004785,
+              "peak": 98344,
+              "result": {
+                "status": "OPTIMAL",
+                "selected": [
+                  0,
+                  7
+                ],
+                "total_value": 341.0,
+                "limitations": [
+                  "Single bounded knapsack objective; only OPTIMAL is proven optimal."
+                ],
+                "verification": {
+                  "method": "knapsack_dp",
+                  "verified": true
+                }
+              },
+              "proof": "fb09d8639b926e670c3418472b2d278cf44b445e5f994dc55f1ce529f53042df"
+            },
+            "admit": {
+              "seconds": 0.05855318099929718,
+              "peak": 59680,
+              "result": {
+                "status": "sat",
+                "witness": [
+                  30
+                ],
+                "verification": {
+                  "method": "integer_substitution",
+                  "verified": true
+                }
+              },
+              "proof": "ed158d9dd671ab406940abbe67683089e1fa784e0de8a9989740a0757a5ea74f"
+            },
+            "tight": {
+              "seconds": 0.06971591999899829,
+              "peak": 59680,
+              "result": {
+                "status": "unsat",
+                "witness": null,
+                "verification": {
+                  "method": "integer_bounds",
+                  "verified": true,
+                  "proof_rows": [
+                    1,
+                    2
+                  ]
+                }
+              },
+              "proof": "11de6fb9ae43cdf2e58c9c33c9b190fb28f729d27f82bf6bee948a175b6b5400"
+            }
+          },
+          "choice": {
+            "recovered": [
+              21268,
+              43284
+            ],
+            "selected": [
+              0,
+              7
+            ],
+            "used": 30,
+            "entries": 341
+          }
+        },
+        "en": {
+          "jobs": {
+            "recover": {
+              "seconds": 0.2397749619995011,
+              "peak": 59680,
+              "result": {
+                "rational_values": [
+                  "21268",
+                  "43284"
+                ],
+                "solution": "{(21268, 43284)}",
+                "consistent": true,
+                "limitations": [
+                  "Exact rational linear system; not arbitrary expression evaluation."
+                ],
+                "variables": [
+                  "x",
+                  "y"
+                ],
+                "verification": {
+                  "method": "rational_substitution",
+                  "verified": true,
+                  "written_equations": true
+                }
+              },
+              "proof": "99cacbdce3438e812f3d208982ef2ce6587bd839276d98b0094f740ce3bb1940"
+            },
+            "choose": {
+              "seconds": 0.20532238700252492,
+              "peak": 98348,
+              "result": {
+                "status": "OPTIMAL",
+                "selected": [
+                  0,
+                  7
+                ],
+                "total_value": 341.0,
+                "limitations": [
+                  "Single bounded knapsack objective; only OPTIMAL is proven optimal."
+                ],
+                "verification": {
+                  "method": "knapsack_dp",
+                  "verified": true
+                }
+              },
+              "proof": "fb09d8639b926e670c3418472b2d278cf44b445e5f994dc55f1ce529f53042df"
+            },
+            "admit": {
+              "seconds": 0.06139132200041786,
+              "peak": 59680,
+              "result": {
+                "status": "sat",
+                "witness": [
+                  30
+                ],
+                "verification": {
+                  "method": "integer_substitution",
+                  "verified": true
+                }
+              },
+              "proof": "ed158d9dd671ab406940abbe67683089e1fa784e0de8a9989740a0757a5ea74f"
+            },
+            "tight": {
+              "seconds": 0.05328297300002305,
+              "peak": 59680,
+              "result": {
+                "status": "unsat",
+                "witness": null,
+                "verification": {
+                  "method": "integer_bounds",
+                  "verified": true,
+                  "proof_rows": [
+                    1,
+                    2
+                  ]
+                }
+              },
+              "proof": "11de6fb9ae43cdf2e58c9c33c9b190fb28f729d27f82bf6bee948a175b6b5400"
+            }
+          },
+          "choice": {
+            "recovered": [
+              21268,
+              43284
+            ],
+            "selected": [
+              0,
+              7
+            ],
+            "used": 30,
+            "entries": 341
+          }
+        }
+      },
+      "elapsed": 2.6959712539974134
+    },
+    {
+      "budget": 64,
+      "best": 780,
+      "greedy": 780,
+      "routes": {
+        "pt": {
+          "jobs": {
+            "recover": {
+              "seconds": 0.20830925900372677,
+              "peak": 59680,
+              "result": {
+                "rational_values": [
+                  "43284",
+                  "498032"
+                ],
+                "solution": "{(43284, 498032)}",
+                "consistent": true,
+                "limitations": [
+                  "Exact rational linear system; not arbitrary expression evaluation."
+                ],
+                "variables": [
+                  "x",
+                  "y"
+                ],
+                "verification": {
+                  "method": "rational_substitution",
+                  "verified": true,
+                  "written_equations": true
+                }
+              },
+              "proof": "99cacbdce3438e812f3d208982ef2ce6587bd839276d98b0094f740ce3bb1940"
+            },
+            "choose": {
+              "seconds": 0.21067263599979924,
+              "peak": 98324,
+              "result": {
+                "status": "OPTIMAL",
+                "selected": [
+                  4,
+                  5,
+                  7
+                ],
+                "total_value": 780.0,
+                "limitations": [
+                  "Single bounded knapsack objective; only OPTIMAL is proven optimal."
+                ],
+                "verification": {
+                  "method": "knapsack_dp",
+                  "verified": true
+                }
+              },
+              "proof": "fb09d8639b926e670c3418472b2d278cf44b445e5f994dc55f1ce529f53042df"
+            },
+            "admit": {
+              "seconds": 0.05333056300150929,
+              "peak": 59680,
+              "result": {
+                "status": "sat",
+                "witness": [
+                  61
+                ],
+                "verification": {
+                  "method": "integer_substitution",
+                  "verified": true
+                }
+              },
+              "proof": "ed158d9dd671ab406940abbe67683089e1fa784e0de8a9989740a0757a5ea74f"
+            },
+            "tight": {
+              "seconds": 0.06114383599924622,
+              "peak": 59680,
+              "result": {
+                "status": "unsat",
+                "witness": null,
+                "verification": {
+                  "method": "integer_bounds",
+                  "verified": true,
+                  "proof_rows": [
+                    1,
+                    2
+                  ]
+                }
+              },
+              "proof": "11de6fb9ae43cdf2e58c9c33c9b190fb28f729d27f82bf6bee948a175b6b5400"
+            }
+          },
+          "choice": {
+            "recovered": [
+              43284,
+              498032
+            ],
+            "selected": [
+              4,
+              5,
+              7
+            ],
+            "used": 61,
+            "entries": 780
+          }
+        },
+        "en": {
+          "jobs": {
+            "recover": {
+              "seconds": 0.1915503069976694,
+              "peak": 59680,
+              "result": {
+                "rational_values": [
+                  "43284",
+                  "498032"
+                ],
+                "solution": "{(43284, 498032)}",
+                "consistent": true,
+                "limitations": [
+                  "Exact rational linear system; not arbitrary expression evaluation."
+                ],
+                "variables": [
+                  "x",
+                  "y"
+                ],
+                "verification": {
+                  "method": "rational_substitution",
+                  "verified": true,
+                  "written_equations": true
+                }
+              },
+              "proof": "99cacbdce3438e812f3d208982ef2ce6587bd839276d98b0094f740ce3bb1940"
+            },
+            "choose": {
+              "seconds": 0.20685226099885767,
+              "peak": 98164,
+              "result": {
+                "status": "OPTIMAL",
+                "selected": [
+                  4,
+                  5,
+                  7
+                ],
+                "total_value": 780.0,
+                "limitations": [
+                  "Single bounded knapsack objective; only OPTIMAL is proven optimal."
+                ],
+                "verification": {
+                  "method": "knapsack_dp",
+                  "verified": true
+                }
+              },
+              "proof": "fb09d8639b926e670c3418472b2d278cf44b445e5f994dc55f1ce529f53042df"
+            },
+            "admit": {
+              "seconds": 0.0797747469987371,
+              "peak": 59680,
+              "result": {
+                "status": "sat",
+                "witness": [
+                  61
+                ],
+                "verification": {
+                  "method": "integer_substitution",
+                  "verified": true
+                }
+              },
+              "proof": "ed158d9dd671ab406940abbe67683089e1fa784e0de8a9989740a0757a5ea74f"
+            },
+            "tight": {
+              "seconds": 0.057645720000436995,
+              "peak": 59680,
+              "result": {
+                "status": "unsat",
+                "witness": null,
+                "verification": {
+                  "method": "integer_bounds",
+                  "verified": true,
+                  "proof_rows": [
+                    1,
+                    2
+                  ]
+                }
+              },
+              "proof": "11de6fb9ae43cdf2e58c9c33c9b190fb28f729d27f82bf6bee948a175b6b5400"
+            }
+          },
+          "choice": {
+            "recovered": [
+              43284,
+              498032
+            ],
+            "selected": [
+              4,
+              5,
+              7
+            ],
+            "used": 61,
+            "entries": 780
+          }
+        },
+        "analyze": {
+          "jobs": {
+            "recover": {
+              "seconds": 0.2085058599986951,
+              "peak": 59680,
+              "result": {
+                "rational_values": [
+                  "43284",
+                  "498032"
+                ],
+                "solution": "{(43284, 498032)}",
+                "consistent": true,
+                "limitations": [
+                  "Exact rational linear system; not arbitrary expression evaluation."
+                ],
+                "verification": {
+                  "method": "rational_substitution",
+                  "verified": true
+                }
+              },
+              "proof": "99cacbdce3438e812f3d208982ef2ce6587bd839276d98b0094f740ce3bb1940"
+            },
+            "choose": {
+              "seconds": 0.22445231899473583,
+              "peak": 98224,
+              "result": {
+                "status": "OPTIMAL",
+                "selected": [
+                  4,
+                  5,
+                  7
+                ],
+                "total_value": 780.0,
+                "limitations": [
+                  "Single bounded knapsack objective; only OPTIMAL is proven optimal."
+                ],
+                "verification": {
+                  "method": "knapsack_dp",
+                  "verified": true
+                }
+              },
+              "proof": "fb09d8639b926e670c3418472b2d278cf44b445e5f994dc55f1ce529f53042df"
+            },
+            "admit": {
+              "seconds": 0.05487658800120698,
+              "peak": 59680,
+              "result": {
+                "status": "sat",
+                "witness": [
+                  61
+                ],
+                "verification": {
+                  "method": "integer_substitution",
+                  "verified": true
+                }
+              },
+              "proof": "ed158d9dd671ab406940abbe67683089e1fa784e0de8a9989740a0757a5ea74f"
+            },
+            "tight": {
+              "seconds": 0.05658532999950694,
+              "peak": 59680,
+              "result": {
+                "status": "unsat",
+                "witness": null,
+                "verification": {
+                  "method": "integer_bounds",
+                  "verified": true,
+                  "proof_rows": [
+                    1,
+                    2
+                  ]
+                }
+              },
+              "proof": "11de6fb9ae43cdf2e58c9c33c9b190fb28f729d27f82bf6bee948a175b6b5400"
+            }
+          },
+          "choice": {
+            "recovered": [
+              43284,
+              498032
+            ],
+            "selected": [
+              4,
+              5,
+              7
+            ],
+            "used": 61,
+            "entries": 780
+          }
+        }
+      },
+      "elapsed": 1.634936752001522
+    },
+    {
+      "budget": 96,
+      "best": 1037,
+      "greedy": 1037,
+      "routes": {
+        "en": {
+          "jobs": {
+            "recover": {
+              "seconds": 0.18099126699962653,
+              "peak": 59680,
+              "result": {
+                "rational_values": [
+                  "498032",
+                  "6193"
+                ],
+                "solution": "{(498032, 6193)}",
+                "consistent": true,
+                "limitations": [
+                  "Exact rational linear system; not arbitrary expression evaluation."
+                ],
+                "variables": [
+                  "x",
+                  "y"
+                ],
+                "verification": {
+                  "method": "rational_substitution",
+                  "verified": true,
+                  "written_equations": true
+                }
+              },
+              "proof": "99cacbdce3438e812f3d208982ef2ce6587bd839276d98b0094f740ce3bb1940"
+            },
+            "choose": {
+              "seconds": 0.21442961000138894,
+              "peak": 98296,
+              "result": {
+                "status": "OPTIMAL",
+                "selected": [
+                  0,
+                  3,
+                  4,
+                  5,
+                  7
+                ],
+                "total_value": 1037.0,
+                "limitations": [
+                  "Single bounded knapsack objective; only OPTIMAL is proven optimal."
+                ],
+                "verification": {
+                  "method": "knapsack_dp",
+                  "verified": true
+                }
+              },
+              "proof": "fb09d8639b926e670c3418472b2d278cf44b445e5f994dc55f1ce529f53042df"
+            },
+            "admit": {
+              "seconds": 0.06975399200018728,
+              "peak": 59680,
+              "result": {
+                "status": "sat",
+                "witness": [
+                  89
+                ],
+                "verification": {
+                  "method": "integer_substitution",
+                  "verified": true
+                }
+              },
+              "proof": "ed158d9dd671ab406940abbe67683089e1fa784e0de8a9989740a0757a5ea74f"
+            },
+            "tight": {
+              "seconds": 0.08133181300217984,
+              "peak": 59680,
+              "result": {
+                "status": "unsat",
+                "witness": null,
+                "verification": {
+                  "method": "integer_bounds",
+                  "verified": true,
+                  "proof_rows": [
+                    1,
+                    2
+                  ]
+                }
+              },
+              "proof": "11de6fb9ae43cdf2e58c9c33c9b190fb28f729d27f82bf6bee948a175b6b5400"
+            }
+          },
+          "choice": {
+            "recovered": [
+              498032,
+              6193
+            ],
+            "selected": [
+              0,
+              3,
+              4,
+              5,
+              7
+            ],
+            "used": 89,
+            "entries": 1037
+          }
+        },
+        "analyze": {
+          "jobs": {
+            "recover": {
+              "seconds": 0.2071172009964357,
+              "peak": 59680,
+              "result": {
+                "rational_values": [
+                  "498032",
+                  "6193"
+                ],
+                "solution": "{(498032, 6193)}",
+                "consistent": true,
+                "limitations": [
+                  "Exact rational linear system; not arbitrary expression evaluation."
+                ],
+                "verification": {
+                  "method": "rational_substitution",
+                  "verified": true
+                }
+              },
+              "proof": "99cacbdce3438e812f3d208982ef2ce6587bd839276d98b0094f740ce3bb1940"
+            },
+            "choose": {
+              "seconds": 0.20445517099869903,
+              "peak": 98232,
+              "result": {
+                "status": "OPTIMAL",
+                "selected": [
+                  0,
+                  3,
+                  4,
+                  5,
+                  7
+                ],
+                "total_value": 1037.0,
+                "limitations": [
+                  "Single bounded knapsack objective; only OPTIMAL is proven optimal."
+                ],
+                "verification": {
+                  "method": "knapsack_dp",
+                  "verified": true
+                }
+              },
+              "proof": "fb09d8639b926e670c3418472b2d278cf44b445e5f994dc55f1ce529f53042df"
+            },
+            "admit": {
+              "seconds": 0.05631117300072219,
+              "peak": 59680,
+              "result": {
+                "status": "sat",
+                "witness": [
+                  89
+                ],
+                "verification": {
+                  "method": "integer_substitution",
+                  "verified": true
+                }
+              },
+              "proof": "ed158d9dd671ab406940abbe67683089e1fa784e0de8a9989740a0757a5ea74f"
+            },
+            "tight": {
+              "seconds": 0.07839770099963062,
+              "peak": 59680,
+              "result": {
+                "status": "unsat",
+                "witness": null,
+                "verification": {
+                  "method": "integer_bounds",
+                  "verified": true,
+                  "proof_rows": [
+                    1,
+                    2
+                  ]
+                }
+              },
+              "proof": "11de6fb9ae43cdf2e58c9c33c9b190fb28f729d27f82bf6bee948a175b6b5400"
+            }
+          },
+          "choice": {
+            "recovered": [
+              498032,
+              6193
+            ],
+            "selected": [
+              0,
+              3,
+              4,
+              5,
+              7
+            ],
+            "used": 89,
+            "entries": 1037
+          }
+        },
+        "pt": {
+          "jobs": {
+            "recover": {
+              "seconds": 0.18391999899904476,
+              "peak": 59680,
+              "result": {
+                "rational_values": [
+                  "498032",
+                  "6193"
+                ],
+                "solution": "{(498032, 6193)}",
+                "consistent": true,
+                "limitations": [
+                  "Exact rational linear system; not arbitrary expression evaluation."
+                ],
+                "variables": [
+                  "x",
+                  "y"
+                ],
+                "verification": {
+                  "method": "rational_substitution",
+                  "verified": true,
+                  "written_equations": true
+                }
+              },
+              "proof": "99cacbdce3438e812f3d208982ef2ce6587bd839276d98b0094f740ce3bb1940"
+            },
+            "choose": {
+              "seconds": 0.239680213999236,
+              "peak": 97868,
+              "result": {
+                "status": "OPTIMAL",
+                "selected": [
+                  0,
+                  3,
+                  4,
+                  5,
+                  7
+                ],
+                "total_value": 1037.0,
+                "limitations": [
+                  "Single bounded knapsack objective; only OPTIMAL is proven optimal."
+                ],
+                "verification": {
+                  "method": "knapsack_dp",
+                  "verified": true
+                }
+              },
+              "proof": "fb09d8639b926e670c3418472b2d278cf44b445e5f994dc55f1ce529f53042df"
+            },
+            "admit": {
+              "seconds": 0.07414698600041447,
+              "peak": 59680,
+              "result": {
+                "status": "sat",
+                "witness": [
+                  89
+                ],
+                "verification": {
+                  "method": "integer_substitution",
+                  "verified": true
+                }
+              },
+              "proof": "ed158d9dd671ab406940abbe67683089e1fa784e0de8a9989740a0757a5ea74f"
+            },
+            "tight": {
+              "seconds": 0.05429194599855691,
+              "peak": 59680,
+              "result": {
+                "status": "unsat",
+                "witness": null,
+                "verification": {
+                  "method": "integer_bounds",
+                  "verified": true,
+                  "proof_rows": [
+                    1,
+                    2
+                  ]
+                }
+              },
+              "proof": "11de6fb9ae43cdf2e58c9c33c9b190fb28f729d27f82bf6bee948a175b6b5400"
+            }
+          },
+          "choice": {
+            "recovered": [
+              498032,
+              6193
+            ],
+            "selected": [
+              0,
+              3,
+              4,
+              5,
+              7
+            ],
+            "used": 89,
+            "entries": 1037
+          }
+        }
+      },
+      "elapsed": 1.664012618995912
+    },
+    {
+      "budget": 128,
+      "best": 1255,
+      "greedy": 1255,
+      "routes": {
+        "analyze": {
+          "jobs": {
+            "recover": {
+              "seconds": 0.18303643300168915,
+              "peak": 59680,
+              "result": {
+                "rational_values": [
+                  "6193",
+                  "16319"
+                ],
+                "solution": "{(6193, 16319)}",
+                "consistent": true,
+                "limitations": [
+                  "Exact rational linear system; not arbitrary expression evaluation."
+                ],
+                "verification": {
+                  "method": "rational_substitution",
+                  "verified": true
+                }
+              },
+              "proof": "99cacbdce3438e812f3d208982ef2ce6587bd839276d98b0094f740ce3bb1940"
+            },
+            "choose": {
+              "seconds": 0.2493210030006594,
+              "peak": 97936,
+              "result": {
+                "status": "OPTIMAL",
+                "selected": [
+                  0,
+                  1,
+                  4,
+                  5,
+                  7
+                ],
+                "total_value": 1255.0,
+                "limitations": [
+                  "Single bounded knapsack objective; only OPTIMAL is proven optimal."
+                ],
+                "verification": {
+                  "method": "knapsack_dp",
+                  "verified": true
+                }
+              },
+              "proof": "fb09d8639b926e670c3418472b2d278cf44b445e5f994dc55f1ce529f53042df"
+            },
+            "admit": {
+              "seconds": 0.0699610820011003,
+              "peak": 59680,
+              "result": {
+                "status": "sat",
+                "witness": [
+                  125
+                ],
+                "verification": {
+                  "method": "integer_substitution",
+                  "verified": true
+                }
+              },
+              "proof": "ed158d9dd671ab406940abbe67683089e1fa784e0de8a9989740a0757a5ea74f"
+            },
+            "tight": {
+              "seconds": 0.05117341600271175,
+              "peak": 59680,
+              "result": {
+                "status": "unsat",
+                "witness": null,
+                "verification": {
+                  "method": "integer_bounds",
+                  "verified": true,
+                  "proof_rows": [
+                    1,
+                    2
+                  ]
+                }
+              },
+              "proof": "11de6fb9ae43cdf2e58c9c33c9b190fb28f729d27f82bf6bee948a175b6b5400"
+            }
+          },
+          "choice": {
+            "recovered": [
+              6193,
+              16319
+            ],
+            "selected": [
+              0,
+              1,
+              4,
+              5,
+              7
+            ],
+            "used": 125,
+            "entries": 1255
+          }
+        },
+        "pt": {
+          "jobs": {
+            "recover": {
+              "seconds": 0.19017698699462926,
+              "peak": 59680,
+              "result": {
+                "rational_values": [
+                  "6193",
+                  "16319"
+                ],
+                "solution": "{(6193, 16319)}",
+                "consistent": true,
+                "limitations": [
+                  "Exact rational linear system; not arbitrary expression evaluation."
+                ],
+                "variables": [
+                  "x",
+                  "y"
+                ],
+                "verification": {
+                  "method": "rational_substitution",
+                  "verified": true,
+                  "written_equations": true
+                }
+              },
+              "proof": "99cacbdce3438e812f3d208982ef2ce6587bd839276d98b0094f740ce3bb1940"
+            },
+            "choose": {
+              "seconds": 0.20652128800429637,
+              "peak": 98372,
+              "result": {
+                "status": "OPTIMAL",
+                "selected": [
+                  0,
+                  1,
+                  4,
+                  5,
+                  7
+                ],
+                "total_value": 1255.0,
+                "limitations": [
+                  "Single bounded knapsack objective; only OPTIMAL is proven optimal."
+                ],
+                "verification": {
+                  "method": "knapsack_dp",
+                  "verified": true
+                }
+              },
+              "proof": "fb09d8639b926e670c3418472b2d278cf44b445e5f994dc55f1ce529f53042df"
+            },
+            "admit": {
+              "seconds": 0.05747135099954903,
+              "peak": 59680,
+              "result": {
+                "status": "sat",
+                "witness": [
+                  125
+                ],
+                "verification": {
+                  "method": "integer_substitution",
+                  "verified": true
+                }
+              },
+              "proof": "ed158d9dd671ab406940abbe67683089e1fa784e0de8a9989740a0757a5ea74f"
+            },
+            "tight": {
+              "seconds": 0.06086426800175104,
+              "peak": 59680,
+              "result": {
+                "status": "unsat",
+                "witness": null,
+                "verification": {
+                  "method": "integer_bounds",
+                  "verified": true,
+                  "proof_rows": [
+                    1,
+                    2
+                  ]
+                }
+              },
+              "proof": "11de6fb9ae43cdf2e58c9c33c9b190fb28f729d27f82bf6bee948a175b6b5400"
+            }
+          },
+          "choice": {
+            "recovered": [
+              6193,
+              16319
+            ],
+            "selected": [
+              0,
+              1,
+              4,
+              5,
+              7
+            ],
+            "used": 125,
+            "entries": 1255
+          }
+        },
+        "en": {
+          "jobs": {
+            "recover": {
+              "seconds": 0.21465704900037963,
+              "peak": 59680,
+              "result": {
+                "rational_values": [
+                  "6193",
+                  "16319"
+                ],
+                "solution": "{(6193, 16319)}",
+                "consistent": true,
+                "limitations": [
+                  "Exact rational linear system; not arbitrary expression evaluation."
+                ],
+                "variables": [
+                  "x",
+                  "y"
+                ],
+                "verification": {
+                  "method": "rational_substitution",
+                  "verified": true,
+                  "written_equations": true
+                }
+              },
+              "proof": "99cacbdce3438e812f3d208982ef2ce6587bd839276d98b0094f740ce3bb1940"
+            },
+            "choose": {
+              "seconds": 0.21352509400458075,
+              "peak": 98276,
+              "result": {
+                "status": "OPTIMAL",
+                "selected": [
+                  0,
+                  1,
+                  4,
+                  5,
+                  7
+                ],
+                "total_value": 1255.0,
+                "limitations": [
+                  "Single bounded knapsack objective; only OPTIMAL is proven optimal."
+                ],
+                "verification": {
+                  "method": "knapsack_dp",
+                  "verified": true
+                }
+              },
+              "proof": "fb09d8639b926e670c3418472b2d278cf44b445e5f994dc55f1ce529f53042df"
+            },
+            "admit": {
+              "seconds": 0.06333443600306055,
+              "peak": 59680,
+              "result": {
+                "status": "sat",
+                "witness": [
+                  125
+                ],
+                "verification": {
+                  "method": "integer_substitution",
+                  "verified": true
+                }
+              },
+              "proof": "ed158d9dd671ab406940abbe67683089e1fa784e0de8a9989740a0757a5ea74f"
+            },
+            "tight": {
+              "seconds": 0.08106749499711441,
+              "peak": 59680,
+              "result": {
+                "status": "unsat",
+                "witness": null,
+                "verification": {
+                  "method": "integer_bounds",
+                  "verified": true,
+                  "proof_rows": [
+                    1,
+                    2
+                  ]
+                }
+              },
+              "proof": "11de6fb9ae43cdf2e58c9c33c9b190fb28f729d27f82bf6bee948a175b6b5400"
+            }
+          },
+          "choice": {
+            "recovered": [
+              6193,
+              16319
+            ],
+            "selected": [
+              0,
+              1,
+              4,
+              5,
+              7
+            ],
+            "used": 125,
+            "entries": 1255
+          }
+        }
+      },
+      "elapsed": 1.661441371004912
+    },
+    {
+      "budget": 512,
+      "best": 5339,
+      "greedy": 1286,
+      "routes": {
+        "pt": {
+          "jobs": {
+            "recover": {
+              "seconds": 0.1848565550026251,
+              "peak": 59680,
+              "result": {
+                "rational_values": [
+                  "16319",
+                  "36800"
+                ],
+                "solution": "{(16319, 36800)}",
+                "consistent": true,
+                "limitations": [
+                  "Exact rational linear system; not arbitrary expression evaluation."
+                ],
+                "variables": [
+                  "x",
+                  "y"
+                ],
+                "verification": {
+                  "method": "rational_substitution",
+                  "verified": true,
+                  "written_equations": true
+                }
+              },
+              "proof": "99cacbdce3438e812f3d208982ef2ce6587bd839276d98b0094f740ce3bb1940"
+            },
+            "choose": {
+              "seconds": 0.2178920090009342,
+              "peak": 98160,
+              "result": {
+                "status": "OPTIMAL",
+                "selected": [
+                  2,
+                  4,
+                  7
+                ],
+                "total_value": 5339.0,
+                "limitations": [
+                  "Single bounded knapsack objective; only OPTIMAL is proven optimal."
+                ],
+                "verification": {
+                  "method": "knapsack_dp",
+                  "verified": true
+                }
+              },
+              "proof": "fb09d8639b926e670c3418472b2d278cf44b445e5f994dc55f1ce529f53042df"
+            },
+            "admit": {
+              "seconds": 0.09268571300344774,
+              "peak": 59680,
+              "result": {
+                "status": "sat",
+                "witness": [
+                  512
+                ],
+                "verification": {
+                  "method": "integer_substitution",
+                  "verified": true
+                }
+              },
+              "proof": "ed158d9dd671ab406940abbe67683089e1fa784e0de8a9989740a0757a5ea74f"
+            },
+            "tight": {
+              "seconds": 0.06325384499359643,
+              "peak": 59680,
+              "result": {
+                "status": "unsat",
+                "witness": null,
+                "verification": {
+                  "method": "integer_bounds",
+                  "verified": true,
+                  "proof_rows": [
+                    1,
+                    2
+                  ]
+                }
+              },
+              "proof": "11de6fb9ae43cdf2e58c9c33c9b190fb28f729d27f82bf6bee948a175b6b5400"
+            }
+          },
+          "choice": {
+            "recovered": [
+              16319,
+              36800
+            ],
+            "selected": [
+              2,
+              4,
+              7
+            ],
+            "used": 512,
+            "entries": 5339
+          }
+        },
+        "en": {
+          "jobs": {
+            "recover": {
+              "seconds": 0.1887013650048175,
+              "peak": 59680,
+              "result": {
+                "rational_values": [
+                  "16319",
+                  "36800"
+                ],
+                "solution": "{(16319, 36800)}",
+                "consistent": true,
+                "limitations": [
+                  "Exact rational linear system; not arbitrary expression evaluation."
+                ],
+                "variables": [
+                  "x",
+                  "y"
+                ],
+                "verification": {
+                  "method": "rational_substitution",
+                  "verified": true,
+                  "written_equations": true
+                }
+              },
+              "proof": "99cacbdce3438e812f3d208982ef2ce6587bd839276d98b0094f740ce3bb1940"
+            },
+            "choose": {
+              "seconds": 0.22746035199816106,
+              "peak": 98080,
+              "result": {
+                "status": "OPTIMAL",
+                "selected": [
+                  2,
+                  4,
+                  7
+                ],
+                "total_value": 5339.0,
+                "limitations": [
+                  "Single bounded knapsack objective; only OPTIMAL is proven optimal."
+                ],
+                "verification": {
+                  "method": "knapsack_dp",
+                  "verified": true
+                }
+              },
+              "proof": "fb09d8639b926e670c3418472b2d278cf44b445e5f994dc55f1ce529f53042df"
+            },
+            "admit": {
+              "seconds": 0.061194171001261566,
+              "peak": 59680,
+              "result": {
+                "status": "sat",
+                "witness": [
+                  512
+                ],
+                "verification": {
+                  "method": "integer_substitution",
+                  "verified": true
+                }
+              },
+              "proof": "ed158d9dd671ab406940abbe67683089e1fa784e0de8a9989740a0757a5ea74f"
+            },
+            "tight": {
+              "seconds": 0.0668982969946228,
+              "peak": 59680,
+              "result": {
+                "status": "unsat",
+                "witness": null,
+                "verification": {
+                  "method": "integer_bounds",
+                  "verified": true,
+                  "proof_rows": [
+                    1,
+                    2
+                  ]
+                }
+              },
+              "proof": "11de6fb9ae43cdf2e58c9c33c9b190fb28f729d27f82bf6bee948a175b6b5400"
+            }
+          },
+          "choice": {
+            "recovered": [
+              16319,
+              36800
+            ],
+            "selected": [
+              2,
+              4,
+              7
+            ],
+            "used": 512,
+            "entries": 5339
+          }
+        },
+        "analyze": {
+          "jobs": {
+            "recover": {
+              "seconds": 0.21775200399861205,
+              "peak": 59680,
+              "result": {
+                "rational_values": [
+                  "16319",
+                  "36800"
+                ],
+                "solution": "{(16319, 36800)}",
+                "consistent": true,
+                "limitations": [
+                  "Exact rational linear system; not arbitrary expression evaluation."
+                ],
+                "verification": {
+                  "method": "rational_substitution",
+                  "verified": true
+                }
+              },
+              "proof": "99cacbdce3438e812f3d208982ef2ce6587bd839276d98b0094f740ce3bb1940"
+            },
+            "choose": {
+              "seconds": 0.2566189540011692,
+              "peak": 96952,
+              "result": {
+                "status": "OPTIMAL",
+                "selected": [
+                  2,
+                  4,
+                  7
+                ],
+                "total_value": 5339.0,
+                "limitations": [
+                  "Single bounded knapsack objective; only OPTIMAL is proven optimal."
+                ],
+                "verification": {
+                  "method": "knapsack_dp",
+                  "verified": true
+                }
+              },
+              "proof": "fb09d8639b926e670c3418472b2d278cf44b445e5f994dc55f1ce529f53042df"
+            },
+            "admit": {
+              "seconds": 0.07368180900084553,
+              "peak": 59680,
+              "result": {
+                "status": "sat",
+                "witness": [
+                  512
+                ],
+                "verification": {
+                  "method": "integer_substitution",
+                  "verified": true
+                }
+              },
+              "proof": "ed158d9dd671ab406940abbe67683089e1fa784e0de8a9989740a0757a5ea74f"
+            },
+            "tight": {
+              "seconds": 0.06872599299822468,
+              "peak": 59680,
+              "result": {
+                "status": "unsat",
+                "witness": null,
+                "verification": {
+                  "method": "integer_bounds",
+                  "verified": true,
+                  "proof_rows": [
+                    1,
+                    2
+                  ]
+                }
+              },
+              "proof": "11de6fb9ae43cdf2e58c9c33c9b190fb28f729d27f82bf6bee948a175b6b5400"
+            }
+          },
+          "choice": {
+            "recovered": [
+              16319,
+              36800
+            ],
+            "selected": [
+              2,
+              4,
+              7
+            ],
+            "used": 512,
+            "entries": 5339
+          }
+        }
+      },
+      "elapsed": 1.745009439997375
+    },
+    {
+      "budget": 896,
+      "best": 8410,
+      "greedy": 6332,
+      "routes": {
+        "en": {
+          "jobs": {
+            "recover": {
+              "seconds": 0.24210341300204163,
+              "peak": 59680,
+              "result": {
+                "rational_values": [
+                  "36800",
+                  "876207"
+                ],
+                "solution": "{(36800, 876207)}",
+                "consistent": true,
+                "limitations": [
+                  "Exact rational linear system; not arbitrary expression evaluation."
+                ],
+                "variables": [
+                  "x",
+                  "y"
+                ],
+                "verification": {
+                  "method": "rational_substitution",
+                  "verified": true,
+                  "written_equations": true
+                }
+              },
+              "proof": "99cacbdce3438e812f3d208982ef2ce6587bd839276d98b0094f740ce3bb1940"
+            },
+            "choose": {
+              "seconds": 0.256477207003627,
+              "peak": 97848,
+              "result": {
+                "status": "OPTIMAL",
+                "selected": [
+                  5,
+                  6
+                ],
+                "total_value": 8410.0,
+                "limitations": [
+                  "Single bounded knapsack objective; only OPTIMAL is proven optimal."
+                ],
+                "verification": {
+                  "method": "knapsack_dp",
+                  "verified": true
+                }
+              },
+              "proof": "fb09d8639b926e670c3418472b2d278cf44b445e5f994dc55f1ce529f53042df"
+            },
+            "admit": {
+              "seconds": 0.07993264499964425,
+              "peak": 59680,
+              "result": {
+                "status": "sat",
+                "witness": [
+                  892
+                ],
+                "verification": {
+                  "method": "integer_substitution",
+                  "verified": true
+                }
+              },
+              "proof": "ed158d9dd671ab406940abbe67683089e1fa784e0de8a9989740a0757a5ea74f"
+            },
+            "tight": {
+              "seconds": 0.06832979599857936,
+              "peak": 59680,
+              "result": {
+                "status": "unsat",
+                "witness": null,
+                "verification": {
+                  "method": "integer_bounds",
+                  "verified": true,
+                  "proof_rows": [
+                    1,
+                    2
+                  ]
+                }
+              },
+              "proof": "11de6fb9ae43cdf2e58c9c33c9b190fb28f729d27f82bf6bee948a175b6b5400"
+            }
+          },
+          "choice": {
+            "recovered": [
+              36800,
+              876207
+            ],
+            "selected": [
+              5,
+              6
+            ],
+            "used": 892,
+            "entries": 8410
+          }
+        },
+        "analyze": {
+          "jobs": {
+            "recover": {
+              "seconds": 0.25580958699720213,
+              "peak": 59680,
+              "result": {
+                "rational_values": [
+                  "36800",
+                  "876207"
+                ],
+                "solution": "{(36800, 876207)}",
+                "consistent": true,
+                "limitations": [
+                  "Exact rational linear system; not arbitrary expression evaluation."
+                ],
+                "verification": {
+                  "method": "rational_substitution",
+                  "verified": true
+                }
+              },
+              "proof": "99cacbdce3438e812f3d208982ef2ce6587bd839276d98b0094f740ce3bb1940"
+            },
+            "choose": {
+              "seconds": 0.283167746005347,
+              "peak": 97756,
+              "result": {
+                "status": "OPTIMAL",
+                "selected": [
+                  5,
+                  6
+                ],
+                "total_value": 8410.0,
+                "limitations": [
+                  "Single bounded knapsack objective; only OPTIMAL is proven optimal."
+                ],
+                "verification": {
+                  "method": "knapsack_dp",
+                  "verified": true
+                }
+              },
+              "proof": "fb09d8639b926e670c3418472b2d278cf44b445e5f994dc55f1ce529f53042df"
+            },
+            "admit": {
+              "seconds": 0.09616846000426449,
+              "peak": 59680,
+              "result": {
+                "status": "sat",
+                "witness": [
+                  892
+                ],
+                "verification": {
+                  "method": "integer_substitution",
+                  "verified": true
+                }
+              },
+              "proof": "ed158d9dd671ab406940abbe67683089e1fa784e0de8a9989740a0757a5ea74f"
+            },
+            "tight": {
+              "seconds": 0.06726710200018715,
+              "peak": 59680,
+              "result": {
+                "status": "unsat",
+                "witness": null,
+                "verification": {
+                  "method": "integer_bounds",
+                  "verified": true,
+                  "proof_rows": [
+                    1,
+                    2
+                  ]
+                }
+              },
+              "proof": "11de6fb9ae43cdf2e58c9c33c9b190fb28f729d27f82bf6bee948a175b6b5400"
+            }
+          },
+          "choice": {
+            "recovered": [
+              36800,
+              876207
+            ],
+            "selected": [
+              5,
+              6
+            ],
+            "used": 892,
+            "entries": 8410
+          }
+        },
+        "pt": {
+          "jobs": {
+            "recover": {
+              "seconds": 0.295087712998793,
+              "peak": 59680,
+              "result": {
+                "rational_values": [
+                  "36800",
+                  "876207"
+                ],
+                "solution": "{(36800, 876207)}",
+                "consistent": true,
+                "limitations": [
+                  "Exact rational linear system; not arbitrary expression evaluation."
+                ],
+                "variables": [
+                  "x",
+                  "y"
+                ],
+                "verification": {
+                  "method": "rational_substitution",
+                  "verified": true,
+                  "written_equations": true
+                }
+              },
+              "proof": "99cacbdce3438e812f3d208982ef2ce6587bd839276d98b0094f740ce3bb1940"
+            },
+            "choose": {
+              "seconds": 0.29014918000029866,
+              "peak": 98536,
+              "result": {
+                "status": "OPTIMAL",
+                "selected": [
+                  5,
+                  6
+                ],
+                "total_value": 8410.0,
+                "limitations": [
+                  "Single bounded knapsack objective; only OPTIMAL is proven optimal."
+                ],
+                "verification": {
+                  "method": "knapsack_dp",
+                  "verified": true
+                }
+              },
+              "proof": "fb09d8639b926e670c3418472b2d278cf44b445e5f994dc55f1ce529f53042df"
+            },
+            "admit": {
+              "seconds": 0.0772654859974864,
+              "peak": 59680,
+              "result": {
+                "status": "sat",
+                "witness": [
+                  892
+                ],
+                "verification": {
+                  "method": "integer_substitution",
+                  "verified": true
+                }
+              },
+              "proof": "ed158d9dd671ab406940abbe67683089e1fa784e0de8a9989740a0757a5ea74f"
+            },
+            "tight": {
+              "seconds": 0.07442105300287949,
+              "peak": 59680,
+              "result": {
+                "status": "unsat",
+                "witness": null,
+                "verification": {
+                  "method": "integer_bounds",
+                  "verified": true,
+                  "proof_rows": [
+                    1,
+                    2
+                  ]
+                }
+              },
+              "proof": "11de6fb9ae43cdf2e58c9c33c9b190fb28f729d27f82bf6bee948a175b6b5400"
+            }
+          },
+          "choice": {
+            "recovered": [
+              36800,
+              876207
+            ],
+            "selected": [
+              5,
+              6
+            ],
+            "used": 892,
+            "entries": 8410
+          }
+        }
+      },
+      "elapsed": 2.11201797099784
+    },
+    {
+      "budget": 1024,
+      "best": 9209,
+      "greedy": 6332,
+      "routes": {
+        "analyze": {
+          "jobs": {
+            "recover": {
+              "seconds": 0.2367374740060768,
+              "peak": 59680,
+              "result": {
+                "rational_values": [
+                  "876207",
+                  "8486"
+                ],
+                "solution": "{(876207, 8486)}",
+                "consistent": true,
+                "limitations": [
+                  "Exact rational linear system; not arbitrary expression evaluation."
+                ],
+                "verification": {
+                  "method": "rational_substitution",
+                  "verified": true
+                }
+              },
+              "proof": "99cacbdce3438e812f3d208982ef2ce6587bd839276d98b0094f740ce3bb1940"
+            },
+            "choose": {
+              "seconds": 0.2631024590009474,
+              "peak": 98092,
+              "result": {
+                "status": "OPTIMAL",
+                "selected": [
+                  0,
+                  1,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "total_value": 9209.0,
+                "limitations": [
+                  "Single bounded knapsack objective; only OPTIMAL is proven optimal."
+                ],
+                "verification": {
+                  "method": "knapsack_dp",
+                  "verified": true
+                }
+              },
+              "proof": "fb09d8639b926e670c3418472b2d278cf44b445e5f994dc55f1ce529f53042df"
+            },
+            "admit": {
+              "seconds": 0.06569386499904795,
+              "peak": 59680,
+              "result": {
+                "status": "sat",
+                "witness": [
+                  988
+                ],
+                "verification": {
+                  "method": "integer_substitution",
+                  "verified": true
+                }
+              },
+              "proof": "ed158d9dd671ab406940abbe67683089e1fa784e0de8a9989740a0757a5ea74f"
+            },
+            "tight": {
+              "seconds": 0.08496968299732544,
+              "peak": 59680,
+              "result": {
+                "status": "unsat",
+                "witness": null,
+                "verification": {
+                  "method": "integer_bounds",
+                  "verified": true,
+                  "proof_rows": [
+                    1,
+                    2
+                  ]
+                }
+              },
+              "proof": "11de6fb9ae43cdf2e58c9c33c9b190fb28f729d27f82bf6bee948a175b6b5400"
+            }
+          },
+          "choice": {
+            "recovered": [
+              876207,
+              8486
+            ],
+            "selected": [
+              0,
+              1,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "used": 988,
+            "entries": 9209
+          }
+        },
+        "pt": {
+          "jobs": {
+            "recover": {
+              "seconds": 0.23786112400557613,
+              "peak": 59680,
+              "result": {
+                "rational_values": [
+                  "876207",
+                  "8486"
+                ],
+                "solution": "{(876207, 8486)}",
+                "consistent": true,
+                "limitations": [
+                  "Exact rational linear system; not arbitrary expression evaluation."
+                ],
+                "variables": [
+                  "x",
+                  "y"
+                ],
+                "verification": {
+                  "method": "rational_substitution",
+                  "verified": true,
+                  "written_equations": true
+                }
+              },
+              "proof": "99cacbdce3438e812f3d208982ef2ce6587bd839276d98b0094f740ce3bb1940"
+            },
+            "choose": {
+              "seconds": 0.22979091500019422,
+              "peak": 98220,
+              "result": {
+                "status": "OPTIMAL",
+                "selected": [
+                  0,
+                  1,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "total_value": 9209.0,
+                "limitations": [
+                  "Single bounded knapsack objective; only OPTIMAL is proven optimal."
+                ],
+                "verification": {
+                  "method": "knapsack_dp",
+                  "verified": true
+                }
+              },
+              "proof": "fb09d8639b926e670c3418472b2d278cf44b445e5f994dc55f1ce529f53042df"
+            },
+            "admit": {
+              "seconds": 0.09504564300004859,
+              "peak": 59680,
+              "result": {
+                "status": "sat",
+                "witness": [
+                  988
+                ],
+                "verification": {
+                  "method": "integer_substitution",
+                  "verified": true
+                }
+              },
+              "proof": "ed158d9dd671ab406940abbe67683089e1fa784e0de8a9989740a0757a5ea74f"
+            },
+            "tight": {
+              "seconds": 0.057238641995354556,
+              "peak": 59680,
+              "result": {
+                "status": "unsat",
+                "witness": null,
+                "verification": {
+                  "method": "integer_bounds",
+                  "verified": true,
+                  "proof_rows": [
+                    1,
+                    2
+                  ]
+                }
+              },
+              "proof": "11de6fb9ae43cdf2e58c9c33c9b190fb28f729d27f82bf6bee948a175b6b5400"
+            }
+          },
+          "choice": {
+            "recovered": [
+              876207,
+              8486
+            ],
+            "selected": [
+              0,
+              1,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "used": 988,
+            "entries": 9209
+          }
+        },
+        "en": {
+          "jobs": {
+            "recover": {
+              "seconds": 0.19623289700393798,
+              "peak": 59680,
+              "result": {
+                "rational_values": [
+                  "876207",
+                  "8486"
+                ],
+                "solution": "{(876207, 8486)}",
+                "consistent": true,
+                "limitations": [
+                  "Exact rational linear system; not arbitrary expression evaluation."
+                ],
+                "variables": [
+                  "x",
+                  "y"
+                ],
+                "verification": {
+                  "method": "rational_substitution",
+                  "verified": true,
+                  "written_equations": true
+                }
+              },
+              "proof": "99cacbdce3438e812f3d208982ef2ce6587bd839276d98b0094f740ce3bb1940"
+            },
+            "choose": {
+              "seconds": 0.2523776669986546,
+              "peak": 97588,
+              "result": {
+                "status": "OPTIMAL",
+                "selected": [
+                  0,
+                  1,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "total_value": 9209.0,
+                "limitations": [
+                  "Single bounded knapsack objective; only OPTIMAL is proven optimal."
+                ],
+                "verification": {
+                  "method": "knapsack_dp",
+                  "verified": true
+                }
+              },
+              "proof": "fb09d8639b926e670c3418472b2d278cf44b445e5f994dc55f1ce529f53042df"
+            },
+            "admit": {
+              "seconds": 0.058052086002135184,
+              "peak": 59680,
+              "result": {
+                "status": "sat",
+                "witness": [
+                  988
+                ],
+                "verification": {
+                  "method": "integer_substitution",
+                  "verified": true
+                }
+              },
+              "proof": "ed158d9dd671ab406940abbe67683089e1fa784e0de8a9989740a0757a5ea74f"
+            },
+            "tight": {
+              "seconds": 0.0579248260037275,
+              "peak": 59680,
+              "result": {
+                "status": "unsat",
+                "witness": null,
+                "verification": {
+                  "method": "integer_bounds",
+                  "verified": true,
+                  "proof_rows": [
+                    1,
+                    2
+                  ]
+                }
+              },
+              "proof": "11de6fb9ae43cdf2e58c9c33c9b190fb28f729d27f82bf6bee948a175b6b5400"
+            }
+          },
+          "choice": {
+            "recovered": [
+              876207,
+              8486
+            ],
+            "selected": [
+              0,
+              1,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "used": 988,
+            "entries": 9209
+          }
+        }
+      },
+      "elapsed": 1.8689190309960395
+    },
+    {
+      "budget": 1440,
+      "best": 14006,
+      "greedy": 14006,
+      "routes": {
+        "pt": {
+          "jobs": {
+            "recover": {
+              "seconds": 0.2025537660010741,
+              "peak": 59680,
+              "result": {
+                "rational_values": [
+                  "21268",
+                  "8486"
+                ],
+                "solution": "{(21268, 8486)}",
+                "consistent": true,
+                "limitations": [
+                  "Exact rational linear system; not arbitrary expression evaluation."
+                ],
+                "variables": [
+                  "x",
+                  "y"
+                ],
+                "verification": {
+                  "method": "rational_substitution",
+                  "verified": true,
+                  "written_equations": true
+                }
+              },
+              "proof": "99cacbdce3438e812f3d208982ef2ce6587bd839276d98b0094f740ce3bb1940"
+            },
+            "choose": {
+              "seconds": 0.23086863799835555,
+              "peak": 98256,
+              "result": {
+                "status": "OPTIMAL",
+                "selected": [
+                  0,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "total_value": 14006.0,
+                "limitations": [
+                  "Single bounded knapsack objective; only OPTIMAL is proven optimal."
+                ],
+                "verification": {
+                  "method": "knapsack_dp",
+                  "verified": true
+                }
+              },
+              "proof": "fb09d8639b926e670c3418472b2d278cf44b445e5f994dc55f1ce529f53042df"
+            },
+            "admit": {
+              "seconds": 0.06396993499947712,
+              "peak": 59680,
+              "result": {
+                "status": "sat",
+                "witness": [
+                  1432
+                ],
+                "verification": {
+                  "method": "integer_substitution",
+                  "verified": true
+                }
+              },
+              "proof": "ed158d9dd671ab406940abbe67683089e1fa784e0de8a9989740a0757a5ea74f"
+            },
+            "tight": {
+              "seconds": 0.06927830499625998,
+              "peak": 59680,
+              "result": {
+                "status": "unsat",
+                "witness": null,
+                "verification": {
+                  "method": "integer_bounds",
+                  "verified": true,
+                  "proof_rows": [
+                    1,
+                    2
+                  ]
+                }
+              },
+              "proof": "11de6fb9ae43cdf2e58c9c33c9b190fb28f729d27f82bf6bee948a175b6b5400"
+            }
+          },
+          "choice": {
+            "recovered": [
+              21268,
+              8486
+            ],
+            "selected": [
+              0,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "used": 1432,
+            "entries": 14006
+          }
+        },
+        "en": {
+          "jobs": {
+            "recover": {
+              "seconds": 0.22286353299568873,
+              "peak": 59680,
+              "result": {
+                "rational_values": [
+                  "21268",
+                  "8486"
+                ],
+                "solution": "{(21268, 8486)}",
+                "consistent": true,
+                "limitations": [
+                  "Exact rational linear system; not arbitrary expression evaluation."
+                ],
+                "variables": [
+                  "x",
+                  "y"
+                ],
+                "verification": {
+                  "method": "rational_substitution",
+                  "verified": true,
+                  "written_equations": true
+                }
+              },
+              "proof": "99cacbdce3438e812f3d208982ef2ce6587bd839276d98b0094f740ce3bb1940"
+            },
+            "choose": {
+              "seconds": 0.23813173399685184,
+              "peak": 98272,
+              "result": {
+                "status": "OPTIMAL",
+                "selected": [
+                  0,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "total_value": 14006.0,
+                "limitations": [
+                  "Single bounded knapsack objective; only OPTIMAL is proven optimal."
+                ],
+                "verification": {
+                  "method": "knapsack_dp",
+                  "verified": true
+                }
+              },
+              "proof": "fb09d8639b926e670c3418472b2d278cf44b445e5f994dc55f1ce529f53042df"
+            },
+            "admit": {
+              "seconds": 0.05938417799916351,
+              "peak": 59680,
+              "result": {
+                "status": "sat",
+                "witness": [
+                  1432
+                ],
+                "verification": {
+                  "method": "integer_substitution",
+                  "verified": true
+                }
+              },
+              "proof": "ed158d9dd671ab406940abbe67683089e1fa784e0de8a9989740a0757a5ea74f"
+            },
+            "tight": {
+              "seconds": 0.06981596900004661,
+              "peak": 59680,
+              "result": {
+                "status": "unsat",
+                "witness": null,
+                "verification": {
+                  "method": "integer_bounds",
+                  "verified": true,
+                  "proof_rows": [
+                    1,
+                    2
+                  ]
+                }
+              },
+              "proof": "11de6fb9ae43cdf2e58c9c33c9b190fb28f729d27f82bf6bee948a175b6b5400"
+            }
+          },
+          "choice": {
+            "recovered": [
+              21268,
+              8486
+            ],
+            "selected": [
+              0,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "used": 1432,
+            "entries": 14006
+          }
+        },
+        "analyze": {
+          "jobs": {
+            "recover": {
+              "seconds": 0.188900189998094,
+              "peak": 59680,
+              "result": {
+                "rational_values": [
+                  "21268",
+                  "8486"
+                ],
+                "solution": "{(21268, 8486)}",
+                "consistent": true,
+                "limitations": [
+                  "Exact rational linear system; not arbitrary expression evaluation."
+                ],
+                "verification": {
+                  "method": "rational_substitution",
+                  "verified": true
+                }
+              },
+              "proof": "99cacbdce3438e812f3d208982ef2ce6587bd839276d98b0094f740ce3bb1940"
+            },
+            "choose": {
+              "seconds": 0.2166631319996668,
+              "peak": 98168,
+              "result": {
+                "status": "OPTIMAL",
+                "selected": [
+                  0,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "total_value": 14006.0,
+                "limitations": [
+                  "Single bounded knapsack objective; only OPTIMAL is proven optimal."
+                ],
+                "verification": {
+                  "method": "knapsack_dp",
+                  "verified": true
+                }
+              },
+              "proof": "fb09d8639b926e670c3418472b2d278cf44b445e5f994dc55f1ce529f53042df"
+            },
+            "admit": {
+              "seconds": 0.056439475003571715,
+              "peak": 59680,
+              "result": {
+                "status": "sat",
+                "witness": [
+                  1432
+                ],
+                "verification": {
+                  "method": "integer_substitution",
+                  "verified": true
+                }
+              },
+              "proof": "ed158d9dd671ab406940abbe67683089e1fa784e0de8a9989740a0757a5ea74f"
+            },
+            "tight": {
+              "seconds": 0.05742243900022004,
+              "peak": 59680,
+              "result": {
+                "status": "unsat",
+                "witness": null,
+                "verification": {
+                  "method": "integer_bounds",
+                  "verified": true,
+                  "proof_rows": [
+                    1,
+                    2
+                  ]
+                }
+              },
+              "proof": "11de6fb9ae43cdf2e58c9c33c9b190fb28f729d27f82bf6bee948a175b6b5400"
+            }
+          },
+          "choice": {
+            "recovered": [
+              21268,
+              8486
+            ],
+            "selected": [
+              0,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "used": 1432,
+            "entries": 14006
+          }
+        }
+      },
+      "elapsed": 1.709792304005532
+    }
+  ]
+}

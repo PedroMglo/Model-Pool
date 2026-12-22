@@ -1,0 +1,103 @@
+{
+  "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "adapter": "99c2082de2008ea9f3e013ea3ca501fd46cab8bab5b4bf3f484386327fff6002",
+  "isolation": {
+    "interfaces": [
+      "lo"
+    ],
+    "ipv4_routes": 0,
+    "external_ipv6_routes": 0
+  },
+  "revisions": {
+    "e5-small": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "paraphrase-minilm": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42"
+  },
+  "policy": {
+    "max_seconds": 90,
+    "max_threads": 2,
+    "max_mib": 3500
+  },
+  "scope": "Synthetic 129 vs 3 passages. CLI analyze and PT/EN MCP ask preview, MCP ask execution. Admission and accounting only. No timing profile or quality promotion.",
+  "events": {
+    "started": 31,
+    "server": 1,
+    "cli": 6,
+    "worker": 24
+  },
+  "rows": [
+    {
+      "language": "pt",
+      "max_steps": 20,
+      "excluded": false,
+      "review_steps_total": 21,
+      "fits_steps": false,
+      "blockers": [
+        "step_budget"
+      ],
+      "decision": "step_budget",
+      "steps_used": 11,
+      "worker_starts": 3
+    },
+    {
+      "language": "en",
+      "max_steps": 21,
+      "excluded": false,
+      "review_steps_total": 21,
+      "fits_steps": true,
+      "blockers": [],
+      "decision": "reviewed",
+      "steps_used": 21,
+      "worker_starts": 6
+    },
+    {
+      "language": "pt",
+      "max_steps": 21,
+      "excluded": true,
+      "review_steps_total": 21,
+      "fits_steps": true,
+      "blockers": [
+        "model_excluded"
+      ],
+      "decision": "model_excluded",
+      "steps_used": 11,
+      "worker_starts": 3
+    },
+    {
+      "language": "en",
+      "max_steps": 20,
+      "excluded": false,
+      "review_steps_total": 21,
+      "fits_steps": false,
+      "blockers": [
+        "step_budget"
+      ],
+      "decision": "step_budget",
+      "steps_used": 11,
+      "worker_starts": 3
+    },
+    {
+      "language": "pt",
+      "max_steps": 21,
+      "excluded": false,
+      "review_steps_total": 21,
+      "fits_steps": true,
+      "blockers": [],
+      "decision": "reviewed",
+      "steps_used": 21,
+      "worker_starts": 6
+    },
+    {
+      "language": "en",
+      "max_steps": 21,
+      "excluded": true,
+      "review_steps_total": 21,
+      "fits_steps": true,
+      "blockers": [
+        "model_excluded"
+      ],
+      "decision": "model_excluded",
+      "steps_used": 11,
+      "worker_starts": 3
+    }
+  ]
+}

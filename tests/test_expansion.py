@@ -66,6 +66,24 @@ class Expansion(unittest.TestCase):
         with self.assertRaises(PoolError):
             posterior([1, 2])
 
+    def test_reserve_breach_terminates_process(self):
+        from model_pool_mcp.resources import WorkerBudget
+
+        with patch("model_pool_mcp.resources.available_mib", return_value=5):
+            worker = subprocess.Popen(
+                [sys.executable, "-c", "import time; time.sleep(20)"],
+                start_new_session=True,
+                stdin=subprocess.PIPE,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
+                text=True,
+            )
+            with self.assertRaises(WorkerBudget) as err:
+                supervise(worker, "", 5, 512, 6)
+            self.assertIsNotNone(worker.poll())
+            self.assertEqual(err.exception.details["cause"], "reserve")
+            self.assertEqual(err.exception.details["budget_mib"], 512)
+
     def test_monitor_large_stdin_and_deadline(self):
         def proc(code):
             return subprocess.Popen(
@@ -129,7 +147,7 @@ class Expansion(unittest.TestCase):
             capabilities=["verify_claim"], inputs={"claim": "C", "query": "Q", "passages": ["x", "y"]}
         )
         self.assertEqual(plan(req), ["rerank", "verify_claim"])
-        with patch("model_pool_mcp.service._run_step") as run:
+        with patch("model_pool_mcp.service.resolve"), patch("model_pool_mcp.service._run_step") as run:
             run.side_effect = [
                 {"capability": "rerank", "result": {"ranking": [{"index": 1}]}},
                 {"capability": "verify_claim", "result": {"limitations": []}, "provenance": {}},

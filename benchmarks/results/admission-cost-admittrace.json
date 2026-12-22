@@ -1,0 +1,81 @@
+{
+  "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "isolation": {
+    "interfaces": [
+      "lo"
+    ],
+    "ipv4_routes": 0,
+    "external_ipv6_routes": 0
+  },
+  "adapter": "edff8abd1418f1c0944ed9afebb6b68c62567a2ef6c9781b47d2f544be02e240",
+  "helpers": {
+    "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+    "disconnected_trial.py": "18ed05971ff11b4a8f7e2cee97759c37c1d5014a044ba06bf9c381dc67f3299b",
+    "context_migration.py": "1eb64558a732ccbcd448c2e835911bfb0ddd84bd9fbf2e90b524cd063e57e007",
+    "provider_dependencies.py": "4e617cdd093bcedb8d69fe747de6fe0bdbd3c93132cb2aeb7e2561581a6a19a4"
+  },
+  "installation": "bacd60a58d3b82ee5bc5c66d1490b2bd9c462755ae3d08ce4786d9f172579d81",
+  "wheel": "dcdb21c18ab96af8ffc97cddf26dbf507589b5561b426fa494d2f07f7a9d96e0",
+  "files": 46,
+  "denials": {
+    "protocol": "2025-11-25",
+    "parity": 4,
+    "cases": {
+      "model_unavailable": {
+        "loads": 0,
+        "steps": 1,
+        "error": "model_unavailable"
+      },
+      "model_excluded": {
+        "loads": 0,
+        "steps": 1,
+        "error": "model_excluded"
+      },
+      "quality_threshold": {
+        "loads": 0,
+        "steps": 1,
+        "error": "quality_threshold"
+      },
+      "resource_budget": {
+        "loads": 0,
+        "steps": 1,
+        "error": "resource_budget"
+      }
+    }
+  },
+  "repeat": {
+    "protocol": "2025-11-25",
+    "revisions": {
+      "gliner-multi": "443d26d654e0324125a96bebd8e796c14ff2efe6",
+      "gliner-backbone": "a0484667b22365f84929a935b5e50a51f71f159d"
+    },
+    "cases": {
+      "absent": {
+        "ready": [],
+        "status": "error",
+        "error": "model_unavailable",
+        "loads": 0,
+        "steps": 1
+      },
+      "excluded": {
+        "ready": [
+          "gliner-multi"
+        ],
+        "status": "error",
+        "error": "model_excluded",
+        "loads": 0,
+        "steps": 1
+      },
+      "restored": {
+        "ready": [
+          "gliner-multi"
+        ],
+        "status": "ok",
+        "error": null,
+        "loads": 1,
+        "steps": 1
+      }
+    }
+  },
+  "scope": "Actual dependency restoration and four pre-worker denials. One charged step per analyze attempt. The earlier build reported unknown loads for three denials. The client never equates missing data with zero. No model promotion."
+}

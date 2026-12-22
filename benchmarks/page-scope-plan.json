@@ -1,0 +1,90 @@
+{
+  "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "helpers": {
+    "page_scope.py": "31dd2a16008d1a493794208ee2bcee35415011b5506e37b608d40d28bcf39c3a",
+    "isolation_probe.py": "baef16422f7bd164c8f02a5336391f901839c1f31cd77c6bbf5c66bc3d551c55",
+    "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+    "disconnected_trial.py": "18ed05971ff11b4a8f7e2cee97759c37c1d5014a044ba06bf9c381dc67f3299b",
+    "wheel_inventory.py": "8595fb0f888b196663d1b4e627a05354fbd7be9a54e8d30b737b4022580b4d59",
+    "observation/sitecustomize.py": "26a6d6947dd04ee680b497ec7c1fb10d3ef3a7e7a5737e3db4ec78085bd0c235"
+  },
+  "tools": {
+    "pdfinfo": "3d708d07660d712cfe976d31c4531343e07c4b5d165e783e64062d654fdd5366",
+    "pdftotext": "530cd1f5e948557aacea33ec227bbfa9c2543cf8f260a2fc9a9e28024da51b03"
+  },
+  "wheels": {
+    "equationcheck": "46dcb9db460f1a6680d80949e5aea18479486fa18daec7792273c68212de1b60",
+    "pagelimits": "f91b908d680b71ac77ac7501a7912b2bf3c906a32dfbd3bcdfafbad492a430bd"
+  },
+  "hardware": "1ef47d20f0211de6ea03a85c8100c358aff2a4c8af851ab6080a75660a178166",
+  "files": {
+    "bzip2": {
+      "file": "bzip2-devel/manual.pdf",
+      "sha256": "1dd1f12b3dcb0894481708881ed8d052c769f3820c06839c702c8cfad973d7d3",
+      "pages": 38,
+      "anchors": {
+        "2": "47ccad55c912b7daeec42e936d198cee6dbe394ab811d4d3b3937b5fb3597f03",
+        "14": "33d04bd775e7b6c6436742508b41fa693a15bd2c902fcd994253392abd717740",
+        "26": "0bd05beb5661e81b59ed13fd7017ccb7c49ef01a03cd461153abf3d4464781af"
+      }
+    },
+    "hwloc": {
+      "file": "hwloc/hwloc-a4.pdf",
+      "sha256": "78dc6c9be7aa454aabee44037b1adfea30f721a200447dac3594b81e1d68dfe7",
+      "pages": 314,
+      "anchors": {
+        "27": "8bb75c4405faa6d30c22b1c0ce06e88ac9a11847aa235fc13464d69428b95968",
+        "106": "b162eedf30a91c29914fc4c689956ec13a67c3b82f18f09aeed550439a69df81",
+        "211": "d1a0353bb2e1837a342b78bbb71447accf24940485491348b00a99d3cb4ee511"
+      }
+    },
+    "padauk": {
+      "file": "sil-padauk-fonts/documentation/Padauk-features.pdf",
+      "sha256": "dccccc10827a9584b30d52979dec9cf44730714e355e25863fcffb46866ebe3e",
+      "pages": 4,
+      "anchors": {
+        "2": "8836865e60e9218644afbe7d9177f4337d415ae05868886fcabf3c0fe4e42f0c",
+        "3": "e4ba386172daf56b25d6bc8ee61b319875b2fd455d1dd54e85d08c43129cd7a0",
+        "4": "25c7e3a25198ed22c203dd243d923195461996a50a8751a29031589c57bcc2c6"
+      }
+    }
+  },
+  "scan": "66b3647c34b6853879831f09d1394f573fb6c26aee650f68b321e8f1e1557795",
+  "ocr": {
+    "model": "tesseract-fast",
+    "revision": "87416418657359cb625c412a48b6e1d6d41c29bd",
+    "checks": {
+      "eng.traineddata": true,
+      "por.traineddata": true,
+      "osd.traineddata": true
+    },
+    "status": "ok"
+  },
+  "policy": {
+    "max_steps": 4,
+    "max_mib": 2048,
+    "max_seconds": 60,
+    "max_threads": 1,
+    "exclude": [
+      "ocr"
+    ]
+  },
+  "prompts": {
+    "read_page": {
+      "pt": "L\u00ea a p\u00e1gina {}",
+      "en": "Read page {}"
+    },
+    "count_pages": {
+      "pt": "Quantas p\u00e1ginas tem o documento?",
+      "en": "How many pages are in the document?"
+    }
+  },
+  "arms": [
+    "ask.pt",
+    "analyze.en",
+    "ask.en",
+    "analyze.pt"
+  ],
+  "scope": "Three public PDF manuals. Count pages and identify three non-cover pages per document by number, trace and a Poppler token exclusive to that page. Text fidelity beyond that token is not tested. No independent replicates across languages or interfaces.",
+  "controls": "Baseline diagnostic after observing the addressing defect. Evaluate candidate on the same documents. No page field, no OCR in primary jobs. Cross-consumer denial, exclusion, revocation, CLI and empty bounded search. Also probe two whole-document overruns and a synthetic scan with OCR off/on. No promotion."
+}

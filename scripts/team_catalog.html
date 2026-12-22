@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="pt-PT">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Model Pool · Equipas de especialistas</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f2;color:#173732;font:15px/1.48 system-ui,sans-serif}
+main,header>div{max-width:1390px;margin:auto;padding:26px 4%}header{background:#113831;color:white}
+h1{font-size:clamp(26px,4vw,46px);margin:10px 0;letter-spacing:-.04em}header p{max-width:76ch;color:#dbefe8}
+small,.eyebrow{font-size:12px;letter-spacing:.04em}.eyebrow{color:#8ae5be;text-transform:uppercase;font-weight:700}
+h2{font-size:18px;margin:0 0 10px}.controls,nav{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+input,select,button{font:inherit;border:1px solid #aac2b8;border-radius:7px;background:white;padding:9px;color:inherit;min-width:0}
+label{display:grid;gap:4px;font-size:13px;font-weight:600;flex:auto}label:first-child{flex:3 1 200px}
+input[type=checkbox]{width:19px;height:19px;accent-color:#086a56;cursor:pointer}
+button{color:#005c49;cursor:pointer;font-size:14px}button:hover,button[aria-pressed=true]{background:#075849;color:white}
+section{margin:18px 0;background:#e1eee7;border-radius:10px;padding:18px}#summary{font-size:14px;margin:10px 0}
+#total{margin:20px 0 8px;display:block;font-weight:700}table{width:100%;border-collapse:collapse;text-align:left;background:white}
+td,th{padding:14px 10px;border-bottom:1px solid #e1e9e5;vertical-align:top}th{position:sticky;top:0;background:#1a493e;color:white;font-size:13px}
+td:nth-child(2){width:28%;overflow-wrap:anywhere}td:nth-child(4){width:18%}td:last-child{width:37%}
+tr:has(:checked){background:#e8f7ed}td small{display:block;color:#48635e;margin-top:4px}
+a{color:#086657;text-underline-offset:3px;font-weight:650}summary{cursor:pointer}details{max-width:94ch;margin:15px 0}#members{display:flex;flex-wrap:wrap;gap:6px}
+#members button{font-size:12px;padding:5px 7px;overflow-wrap:anywhere}.warning{color:#87350a;font-weight:600}
+@media(max-width:780px){table,tbody,td,tr{display:block}tr{padding:8px 14px;border-bottom:1px solid #aac2b8}td:nth-child(n){width:auto;border:0;padding:4px}thead{display:none}td:first-child{float:right}td small{display:inline;padding-left:4px}}
+
+.lab{margin-top:0;padding:20px;background:#fff;border:1px solid #d5e0dc;border-radius:12px;margin-bottom:24px}
+.lab h2{margin-bottom:14px}.lab p{font-size:14px;max-width:95ch;margin:12px 0 0}.plot{display:grid;grid-template-columns:minmax(105px,1fr) 3fr minmax(74px,auto);align-items:center;gap:8px 14px;margin-top:18px;font-size:13px;font-weight:600}
+.track{height:13px;background:#ecf0ed;border-radius:3px;overflow:hidden}.bar{height:100%;background:#16715c}
+#figure button{font-size:13px;padding:6px 11px}#figure strong{display:block;margin-top:16px}
+</style>
+<header><div><div class="eyebrow">Model Pool MCP &nbsp; / &nbsp; Estudo local &nbsp; / &nbsp; 18 dez 2026</div>
+<h1>Equipas de especialistas</h1>
+<p>Explore as funções de cada modelo, compare custos e identifique limitações antes de ensaiar uma combinação. As seleções ficam nesta página. Apenas os links das fontes usam a Internet.</p></div></header>
+<main>
+<div class="lab" id="figure"><h2>O que mudou com a equipa?</h2>
+<nav id="views"></nav><p id="split"><label style="display:inline">Lote do arquivo <select id="sample"><option value="archive">Avaliação</option><option value="development">Desenvolvimento</option></select></label></p><div aria-live="polite"><strong id="metric"></strong><div id="plot" class="plot"></div><p id="interpretation"></p></div></div>
+<div class="controls">
+<label>Pesquisa<input type="search" id="query" placeholder="Português, tabelas, Whisper…"></label>
+<label>Função<select id="cat"><option value="">Todas</option></select></label>
+<label>Dimensão<select id="size"><option value="">Todas</option></select></label>
+<label>Estado<select id="stage"><option value="">Todos</option></select></label>
+<label>Licença declarada<select id="license"><option value="">Todas</option></select></label>
+<button id="reset">Limpar filtros</button></div>
+<section><h2>Comparar uma equipa</h2><nav id="teams"></nav><label style="display:flex;align-items:center;margin-top:12px"><input type="checkbox" id="selected">Ver apenas os modelos selecionados na tabela</label>
+<p id="summary" aria-live="polite"></p><div id="members"></div></section>
+<details><summary>Como interpretar os custos e as decisões</summary>
+<p>Classes de trabalho pelo número de parâmetros reportado em Safetensors. Micro abaixo de 50 milhões, pequeno até menos de 300 milhões, médio até menos de mil milhões, grande até menos de 10 mil milhões e XL daí em diante. Sem contagem quando a fonte não a publicou neste formato. Uma conversão e o modelo original podem pertencer à mesma família.</p>
+<p>FP16 é uma estimativa aritmética dos pesos a dois bytes por parâmetro. A soma não inclui contexto, ativações, conversões nem dependências. Os MiB locais são tamanhos de ficheiros. Nenhum destes números mede a memória em execução. As licenças são metadados dos repositórios. Verifique cada componente, sobretudo OmniParser, modelos derivados e vozes. A prioridade de ensaio não atesta qualidade nem autoriza uso.</p></details>
+<output id="total"></output>
+<table><thead><tr><th>Usar</th><th>Fonte e função</th><th>Escala</th><th>Estado e licença</th><th>Contributo e verificação</th></tr></thead><tbody id="results"></tbody></table>
+</main>
+<script>
+const data=/*DATA*/null;
+const el=id=>document.getElementById(id);
+const classes=['Micro','Pequeno','Médio','Grande','XL','Sem contagem'];
+const stages={L:'Local',A:'Prioritário',B:'Alternativa',C:'Referência de escala',R:'Restrições a rever'};
+const fold=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const num=n=>n.toLocaleString('pt-PT',{maximumFractionDigits:2});
+const chosen=new Set();
+const equivalent={
+ 'Systran/faster-whisper-base':'openai/whisper-base',
+ 'Systran/faster-whisper-small':'openai/whisper-small',
+ 'Xenova/yolos-tiny':'hustvl/yolos-tiny',
+ 'Xenova/clip-vit-base-patch32':'openai/clip-vit-base-patch32'
+};
+const rows=data.models;
+for(const r of rows){
+ r.scale=classes[r.parameters?[5e7,3e8,1e9,1e10,Infinity].findIndex(x=>r.parameters<x):5];
+ r.terms=[r.license||'Por confirmar'].flat().join(' + ').replace('Apache','apache');
+ r.key=fold([r.id,r.purpose,r.category,r.local?.id,r.pipeline,r.terms].join(' '));
+}
+function options(id,values){for(const v of new Set(values))el(id).add(new Option(v,v))}
+options('cat',rows.map(r=>r.category).sort((a,b)=>a.localeCompare(b,'pt')));
+options('size',classes);options('stage',Object.values(stages));options('license',rows.map(r=>r.terms).sort());
+function add(parent,tag,text){const node=document.createElement(tag);node.textContent=text;parent.append(node);return node}
+function selectTeam(ids){chosen.clear();for(const id of ids)chosen.add(id);if(!ids.length)el('selected').checked=false;render()}
+const teams={
+ 'Arquivo bilingue':['tesseract-ocr/tessdata_fast','Systran/faster-whisper-small','intfloat/multilingual-e5-small','cross-encoder/mmarco-mMiniLMv2-L12-H384-v1'],
+ 'Voz PT':['Systran/faster-whisper-small','nvidia/parakeet-tdt-0.6b-v3','Qwen/Qwen3-ForcedAligner-0.6B'],
+ 'Documentos':['docling-project/docling-layout-heron','tesseract-ocr/tessdata_fast','ibm-granite/granite-docling-258M'],
+ 'Vídeo':['google/siglip2-base-patch16-224','IDEA-Research/grounding-dino-tiny','facebook/sam2.1-hiera-tiny'],
+ 'Previsão':['amazon/chronos-3-mini','ibm-granite/granite-timeseries-ttm-r2'],
+ 'Pesquisa PT':['PORTULAN/serafim-335m-portuguese-pt-sentence-encoder-ir','cross-encoder/mmarco-mMiniLMv2-L12-H384-v1'],
+ 'Esvaziar':[]};
+for(const [name,ids] of Object.entries(teams)){
+ if(ids.some(id=>!rows.some(r=>r.id===id)))throw Error(name);
+ add(el('teams'),'button',name).onclick=()=>selectTeam(ids)
+}
+function render(){
+ const body=el('results');body.replaceChildren();let visible=0;
+ const selection=rows.filter(r=>chosen.has(r.id));
+ const known=selection.filter(r=>r.parameters);
+ el('summary').textContent=selection.length?
+ selection.length+' selecionados · '+selection.filter(r=>r.local).length+' locais · '+num(known.reduce((s,r)=>s+r.parameters,0)*2/2**30)+' GiB teóricos em FP16 para '+known.length+' de '+selection.length+' entradas. Verifique o custo medido e a licença de cada componente.':
+ 'Escolha uma proposta ou marque as linhas para criar uma comparação. As propostas são hipóteses de investigação.';
+ if(selection.some(r=>chosen.has(equivalent[r.id])))add(el('summary'),'p','A seleção contém o original e uma conversão. Os seus erros podem coincidir.').className='warning';
+ if(selection.some(r=>r.terms.includes('-nc-')))add(el('summary'),'p','A equipa inclui pelo menos uma licença com restrição não comercial.').className='warning';
+ if(selection.some(r=>r.gated))add(el('summary'),'p','Há um modelo com acesso condicionado.').className='warning';
+ el('members').replaceChildren();
+ for(const r of selection)add(el('members'),'button',r.id+' ×').onclick=()=>{chosen.delete(r.id);render()};
+ for(const r of rows){
+  if(el('selected').checked&&!chosen.has(r.id))continue;
+  if(!fold(el('query').value).split(/\s+/).every(w=>r.key.includes(w)))continue;
+  if([['cat',r.category],['size',r.scale],['stage',stages[r.priority]],['license',r.terms]].some(([id,v])=>el(id).value&&el(id).value!==v))continue;
+  visible++;
+  const tr=body.insertRow(),check=add(tr.insertCell(),'input','');check.type='checkbox';check.checked=chosen.has(r.id);
+  check.setAttribute('aria-label','Comparar '+r.id);
+  check.onchange=()=>{check.checked?chosen.add(r.id):chosen.delete(r.id);render()};
+  const name=tr.insertCell(),link=add(name,'a',r.id);link.href=r.source;link.target='_blank';link.rel='noopener noreferrer';
+  add(name,'small',r.category+' · '+r.revision.slice(0,8));
+  const size=tr.insertCell();add(size,'b',r.scale);
+  if(r.parameters)add(size,'small',num(r.parameters/1e6)+' M');
+  if(r.local)add(size,'small',num(r.local.bytes/2**20)+' MiB locais');
+  if(equivalent[r.id])add(name,'small','Conversão de '+equivalent[r.id]);
+  const state=tr.insertCell();add(state,'b',stages[r.priority]);add(state,'small',r.terms);
+  if(r.gated)add(state,'small','Acesso condicionado').className='warning';
+  if(r.local?.opt_in)add(state,'small','Ativação opcional');
+  tr.insertCell().textContent=r.purpose
+ }
+ el('total').textContent=visible+' de '+rows.length+' entradas · '+new Set(rows.map(r=>r.category)).size+' categorias';
+}
+function show(view){
+ const {index,forecast}=data.experiments;
+ const archive=data.experiments[el('sample').value];
+ el('split').hidden=['Termos de voz','Previsão'].includes(view);
+ el('sample').onchange=()=>show(view);
+ const bars=el('plot');bars.replaceChildren();
+ function chart(metric,description,values,limit,unit){
+  el('metric').textContent=metric;el('interpretation').textContent=description;
+  for(const [label,value] of Object.entries(values)){
+   add(bars,'div',label);const track=add(bars,'div','');track.className='track';
+   const bar=add(track,'div','');bar.className='bar';bar.style.width=(100*value/limit)+'%';
+   add(bars,'div',num(value)+unit)
+  }
+ }
+ const systems={lexical:'Palavras',e5:'E5',mmarco:'mMARCO',classify:'Classificador',fusion:'E5 + mMARCO',fusion_with_labels:'Três sinais'};
+ const subset=(rows,metric)=>Object.fromEntries(Object.entries(systems).map(([id,label])=>[label,rows[id][metric]]));
+ if(view==='Arquivo completo'){
+  chart('Ligações corretas em 12 fichas · mais é melhor','Todas as vias receberam o mesmo OCR e a mesma transcrição de áudio parlamentar. As fichas são simulações bilingues. Estes resultados incluem a atribuição global de um ficheiro por ficha.',subset(archive.systems,'joint'),12,' / 12')
+ }else if(view==='Ficheiros em falta'){
+  systems.agreement='Acordo estrito';
+  chart('Cenários com alguma ligação errada · menos é melhor','Foram retiradas duas das doze gravações de cada vez. As 66 combinações reutilizam os mesmos áudios. Uma equipa pode evitar erros abstendo-se. Consulte também as ligações recuperadas.',subset(archive.all_pairs_missing,'scenarios_with_false_link'),66,' / 66')
+ }else if(view==='Ligações recuperadas'){
+  systems.agreement='Acordo estrito';
+  chart('Ligações certas em todos os cenários · mais é melhor','Cada uma das 66 configurações tem dez ligações possíveis. O acordo estrito aceita apenas propostas coincidentes de E5 e mMARCO. Os cenários são correlacionados.',subset(archive.all_pairs_missing,'correct_links'),660,' / 660')
+ }else if(view==='Termos de voz'){
+  chart('F1 da pesquisa por palavra e gravação · mais é melhor','239 pares de referência. Só entram palavras com seis ou mais letras. Unir as saídas recuperou quatro pares adicionais face ao Small e introduziu 44 falsos positivos.',{'Whisper Base':index.base.f1*100,'Whisper Small':index.small.f1*100,'Acordo estrito':index.agreement.f1*100,'União':index.union.f1*100},100,'%')
+ }else{
+  const f=forecast.smape;
+  chart('Erro médio sMAPE em 1.142 séries mensais · menos é melhor','Horizonte de 18 meses. A regressão foi treinada separadamente em séries de desenvolvimento. A média pondera os dois previsores por igual. Escala do gráfico de 0 a 20%.',{'Último valor':f.last,'Ano anterior':f.seasonal,'Motor atual':f.installed,'Ridge global':f.pooled_ridge,'Média':f.team},20,'%')
+ }
+ for(const button of el('views').children)button.setAttribute('aria-pressed',String(button.textContent===view));
+}
+for(const v of ['Arquivo completo','Ficheiros em falta','Ligações recuperadas','Termos de voz','Previsão'])add(el('views'),'button',v).onclick=()=>show(v);
+show('Arquivo completo');
+const controls=['query','cat','size','stage','license'];
+for(const id of controls)el(id).oninput=render;
+el('selected').onchange=render;
+el('reset').onclick=()=>{el('selected').checked=false;for(const id of controls)el(id).value='';render()};
+render();
+</script>
+</html>

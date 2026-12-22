@@ -6,7 +6,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageOps
 
-from .contracts import PoolError
+from .errors import PoolError
 
 
 def unit(vector):

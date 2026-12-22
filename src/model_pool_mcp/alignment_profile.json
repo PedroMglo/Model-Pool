@@ -1,0 +1,163 @@
+{
+  "adapter": "1a798b4471418afd1bbeca8de331de3c6375aa1705ba22565475b730eb1a421a",
+  "counts": {
+    "ark": {
+      "anchor": {
+        "correct": 22,
+        "wrong": 0
+      },
+      "assignment": {
+        "correct": 108,
+        "wrong": 1
+      },
+      "center_only": {
+        "correct": 6,
+        "wrong": 2
+      },
+      "consensus": {
+        "correct": 124,
+        "wrong": 0
+      },
+      "corroborated": {
+        "correct": 10,
+        "wrong": 0
+      }
+    },
+    "diffutils": {
+      "anchor": {
+        "correct": 3,
+        "wrong": 0
+      },
+      "assignment": {
+        "correct": 66,
+        "wrong": 0
+      },
+      "center_only": {
+        "correct": 4,
+        "wrong": 1
+      },
+      "consensus": {
+        "correct": 59,
+        "wrong": 0
+      },
+      "corroborated": {
+        "correct": 8,
+        "wrong": 0
+      }
+    },
+    "gnome-calculator": {
+      "anchor": {
+        "correct": 63,
+        "wrong": 1
+      },
+      "assignment": {
+        "correct": 129,
+        "wrong": 1
+      },
+      "center_only": {
+        "correct": 9,
+        "wrong": 6
+      },
+      "consensus": {
+        "correct": 315,
+        "wrong": 0
+      },
+      "corroborated": {
+        "correct": 16,
+        "wrong": 0
+      }
+    },
+    "gnome-contacts": {
+      "anchor": {
+        "correct": 11,
+        "wrong": 0
+      },
+      "assignment": {
+        "correct": 51,
+        "wrong": 1
+      },
+      "center_only": {
+        "correct": 4,
+        "wrong": 2
+      },
+      "consensus": {
+        "correct": 66,
+        "wrong": 0
+      },
+      "corroborated": {
+        "correct": 4,
+        "wrong": 0
+      }
+    },
+    "konsole": {
+      "anchor": {
+        "correct": 85,
+        "wrong": 0
+      },
+      "assignment": {
+        "correct": 192,
+        "wrong": 1
+      },
+      "center_only": {
+        "correct": 13,
+        "wrong": 17
+      },
+      "consensus": {
+        "correct": 273,
+        "wrong": 0
+      },
+      "corroborated": {
+        "correct": 14,
+        "wrong": 0
+      }
+    },
+    "tar": {
+      "anchor": {
+        "correct": 38,
+        "wrong": 0
+      },
+      "assignment": {
+        "correct": 155,
+        "wrong": 0
+      },
+      "center_only": {
+        "correct": 8,
+        "wrong": 3
+      },
+      "consensus": {
+        "correct": 283,
+        "wrong": 0
+      },
+      "corroborated": {
+        "correct": 17,
+        "wrong": 0
+      }
+    }
+  },
+  "encoders": [
+    [
+      "e5-small",
+      "614241f622f53c4eeff9890bdc4f31cfecc418b3"
+    ],
+    [
+      "paraphrase-minilm",
+      "e8f8c211226b894fcb81acc59f3b34ba3efd5f42"
+    ]
+  ],
+  "inputs": {
+    "assignment.json": "d2fe780717298f8965901692941c9b1960d1a97fe0ab36a65f22135fc47c878d",
+    "link-cost.json": "1ba8ddf4c4b824d7bda0c11d40aeb39d776061e3c0409fe4bd9be44ca2756740"
+  },
+  "max_error_cost": {
+    "anchor": 68,
+    "assignment": 109,
+    "center_only": 0,
+    "consensus": 805,
+    "corroborated": 52
+  },
+  "method": "Count a source once per tier across complete and missing views. Any false link in that tier counts as an error. Omit one application at a time. In each remaining set require measured precision >= 98%, then charge one extra possible error. Cap each error price at the smallest floor(correct / (wrong + 1)). No confidence or independence claim.",
+  "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "scope": "EN to PT software messages",
+  "status": "experimental",
+  "version": 1
+}

@@ -1,0 +1,37 @@
+{
+  "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "manifest": "72ee79d98f3c5613777638e995df75fdacf3ab5dba8ecb0d7f91c99608e571d5",
+  "models": {
+    "tesseract-fast": "87416418657359cb625c412a48b6e1d6d41c29bd",
+    "whisper-base": "ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66"
+  },
+  "engine": "fb3a09b5f28e908c991f5ef307620c3c712389fa1a278a613014eda1a1ad3aaf",
+  "adapter": "7371acb053755d7aa14014a44862caf674a069ff57406c7d630adba33041a582",
+  "helpers": {
+    "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+    "olm_review.py": "98690e3d0dcd8bcf43acbe21e33c7c2f72818ac4308ee40ba89f040860118780",
+    "ocw_score.py": "061a91701e110b27d2bac29e47448bb2853ee2bbad37bc96a340d232eeae35a6",
+    "falar_score.py": "d745fd96b1fe10667703e9c962c1c362a14e38815fcefa8f67e6f30f3b41987c"
+  },
+  "modes": [
+    "adaptive",
+    "uniform"
+  ],
+  "policy": {
+    "max_seconds": 120,
+    "max_mib": 4096,
+    "max_threads": 2,
+    "max_steps": 4,
+    "exclude": [
+      "detect_objects"
+    ]
+  },
+  "prompts": [
+    "An\u00e1lise de v\u00eddeo com fala em ingl\u00eas",
+    "Video analysis with English speech"
+  ],
+  "case_seconds": 1200,
+  "clock": "Reconstruct stream times separately from packet offsets. Consecutive non-overlapping 30s bins. One query per bin, first official caption by start time with at least four tokens. Include short tail. No overlap exclusion.",
+  "metrics": "English WER over the concatenated sequence. BM25 on speech, OCR or reciprocal rank fusion k=60. Only positive scores. Hit@1, Hit@5 and absolute bin-start error when ranked. Diagnostics only. One lecture. No adaptation.",
+  "audit": "Preview and analyze every mode per clip. Ask PT/EN and CLI first and last. Speech decoding fixed. No object detector. Paired order alternates. Score after sealing both tracks."
+}

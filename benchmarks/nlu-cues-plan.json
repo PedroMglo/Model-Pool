@@ -1,0 +1,18 @@
+{
+  "baseline": [
+    "bm25+e5+mini.agreement",
+    "bm25+e5+mini.quorum",
+    "e5.majority",
+    "mini.majority"
+  ],
+  "criterion": "Guided vs original three-way agreement must recover more exact requests than it spoils in each domain, with no change in proposal count. No automatic decision.",
+  "helpers": {
+    "../examples/intent_cues.py": "f27c2f59907d453d625059b7fcd0859cec4c5868fb5ece1c88657284c70db59f",
+    "nlu_cues.py": "2238dc1396fe6b0bed3e99efe437e06671b56e3652979070dab20dca18a39bf0"
+  },
+  "plan": "ac15b326eb9f4aa42515b3a84eec9d20206b139b4bbe8be06cf996af328e5300",
+  "rule": "Withhold unchanged if the baseline withheld. For each missing label consider words and consecutive pairs or triples found in >=3 support examples with >=80% positive, at least double the prior. Ungated adds all such labels. Guided also requires an example of the label in top 16 from two or more providers. Flagged abstains on a guided warning. Report changes, added true and false labels and exact-set losses at 1,10,50.",
+  "scope": "Diagnostic after seeing the original mistakes. English NLU++ same folds and previous model results. No promotion or tuning. Per-domain and aggregate, all requests and multi-intent. Recheck original results before measuring.",
+  "seconds": 900,
+  "source": "ddc16b9b72e5c3f54178793607dbd05d8d04948440a24349bafab739cea8b1ce"
+}

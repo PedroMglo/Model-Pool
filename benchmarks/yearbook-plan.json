@@ -1,0 +1,150 @@
+{
+  "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "publisher": "U.S. Bureau of Economic Analysis",
+  "terms": "https://www.bea.gov/help/faq/145",
+  "sources": {
+    "gdp": {
+      "release": "2025-01-30",
+      "pages": 17,
+      "article": "https://www.bea.gov/news/2025/gross-domestic-product-4th-quarter-and-year-2024-advance-estimate",
+      "file": "https://www.bea.gov/sites/default/files/2025-01/gdp4q24-adv",
+      "tables": {
+        "1": [
+          43,
+          19
+        ],
+        "2": [
+          60,
+          19
+        ],
+        "3": [
+          72,
+          15
+        ],
+        "4": [
+          39,
+          19
+        ],
+        "5": [
+          42,
+          16
+        ],
+        "6": [
+          42,
+          16
+        ],
+        "7": [
+          20,
+          8
+        ],
+        "8": [
+          49,
+          8
+        ],
+        "A": [
+          12,
+          19
+        ],
+        "B": [
+          9,
+          19
+        ]
+      }
+    },
+    "income": {
+      "release": "2025-06-27",
+      "pages": 10,
+      "article": "https://www.bea.gov/news/2025/personal-income-and-outlays-may-2025",
+      "file": "https://www.bea.gov/sites/default/files/2025-06/pi0525",
+      "tables": {
+        "1": [
+          49,
+          8
+        ],
+        "2": [
+          45,
+          8
+        ],
+        "3": [
+          20,
+          8
+        ],
+        "4": [
+          15,
+          8
+        ],
+        "5": [
+          20,
+          8
+        ],
+        "6": [
+          6,
+          8
+        ],
+        "7": [
+          10,
+          8
+        ]
+      }
+    }
+  },
+  "files": {
+    "gdp.html": "fdd97541f1c46cbc22aa1e9b5a749978e68cd005e3628c3ab500a9a89cc924a0",
+    "gdp.pdf": "65cdc63c9f33ec1ec0933c369494bf99e7f549c3381c9095d52a51e69b7d7af1",
+    "gdp.xlsx": "c08bbccea680481249bcd1ec96f2759d385c34890abddb0ef40d3e612a5f560f",
+    "income.html": "db65ddca353a259674568ca955b510d6f87c0533d11609af50e921a04a8434eb",
+    "income.pdf": "9f4502943fca1dbe1e8691cbebd13ea2aceb3d747425d82d06f091cadefd766a",
+    "income.xlsx": "70cab17b1788261f9754c923ea032ca9eaf6bfac2e8344ebde73a4b1bc7516a8"
+  },
+  "helpers": {
+    "yearbook.py": "fe3801d6a6bec54388c5dca5bcab73c4e6e274d1f7496a573c9f45482a884a04",
+    "yearbook_score.py": "7491b35c843885f94c6eece6da71c911461cfd8a0b401394c1a0c437f2acc3aa",
+    "bulletin.py": "a951e8c29594a8eb5cd7e507cc9fcc364590f59fd0ee1f7a5473abbb9fc50575",
+    "bulletin_audit.py": "a4f4f19b626067a2d1ea920b8cf981bf7994356b2f58f50fc47f5d8f63616a1e",
+    "bulletin_score.py": "34ccae52bbea5ba95d87b438e9b92c31f6d0c8ee4cb104006475a619161b9d0f",
+    "isolation_probe.py": "baef16422f7bd164c8f02a5336391f901839c1f31cd77c6bbf5c66bc3d551c55",
+    "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+    "disconnected_trial.py": "18ed05971ff11b4a8f7e2cee97759c37c1d5014a044ba06bf9c381dc67f3299b",
+    "olm_review.py": "98690e3d0dcd8bcf43acbe21e33c7c2f72818ac4308ee40ba89f040860118780"
+  },
+  "engine": "6093e3bc622d220c60162a9e7b166935e719ed78a8b1d8e6e37db5070c31ed9b",
+  "hardware": "b078f061d1ed280272af558b93dc7cc4d228cc19f3b5f96227f49dd222c991ad",
+  "isolation": {
+    "interfaces": [
+      "lo"
+    ],
+    "ipv4_routes": 0,
+    "external_ipv6_routes": 0
+  },
+  "raster": [
+    "5.15.2",
+    "159.0.8149.0@sourcebuild-toolchained",
+    "11.3.0",
+    3
+  ],
+  "xlsx": "3.1.5",
+  "ocr": "87416418657359cb625c412a48b6e1d6d41c29bd",
+  "binary": "4ab01762901ae42ce8b18c408022c413c22bf60f672b56ff68a8d559c679bc43",
+  "policy": {
+    "max_seconds": 60,
+    "max_mib": 2048,
+    "max_threads": 1,
+    "max_steps": 2
+  },
+  "case_seconds": 1200,
+  "modes": [
+    "native",
+    "raster",
+    "agreement",
+    "complement",
+    "row",
+    "column",
+    "both",
+    "guard_ocr",
+    "raster_both"
+  ],
+  "primary": "both",
+  "scope": "Two releases from one publisher. GDP table 1 for adapting the layout. All other numbered rows in all tables for evaluation. XLSX dimensions and row identifiers known. Exclude contents, headings, footnotes and nonnumeric placeholders from numeric denominators. No table to page map. Not C01.",
+  "budget": "One document per case. Whole PDF, one native and one rendered OCR pass per page, no retries. MCP preview then analyze, CLI parity on first and last pages for both modes, OCR exclusion checks and PT/EN ask for native on both. Charge common reads once. Same upper budget. Score after sealing both reports.",
+  "method": "Line numbers bound rows. Only unique rows of expected width. No supplied values. Baselines native and OCR separately, agreement and complement abstaining on conflicts. Transfer previous row, column and joint scale votes unchanged. Also guard only unilateral OCR with both votes and test missing native text. Preserve decimal precision. Primary metric correct eligible cells by exact numeric equality to XLSX, also accepted precision and coverage per table. Record wrong proposals on placeholders. Compare recovered, lost and common misses against native and complement. No promotion from joint evaluation."
+}

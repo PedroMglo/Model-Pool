@@ -1,0 +1,121 @@
+{
+  "receipt": {
+    "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+    "engine": "03d25569f4ea75dc2e895681ba3abcb55ea64510b3b3ec580094a833d926a2b0",
+    "adapter": "4012b2a47aa9b49c1a6a088837721068b5072696d9002dbdd6805333d5157c58",
+    "transport": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+    "scorer": "d745fd96b1fe10667703e9c962c1c362a14e38815fcefa8f67e6f30f3b41987c",
+    "inputs": "322ab4740a195c929a3790f90bb8098843cacb73353d31050154e903d0c9f3bd",
+    "model": "ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66",
+    "workers": 2,
+    "prompts": {
+      "pt": "Transcreve o \u00e1udio em portugu\u00eas europeu e procura a express\u00e3o literal 'n\u00e3o' na fala.",
+      "en": "Transcribe the European Portuguese audio and find the literal expression 'n\u00e3o' in the spoken transcript."
+    },
+    "language": "pt",
+    "policy": {
+      "max_seconds": 90,
+      "max_threads": 1,
+      "max_mib": 2048,
+      "max_steps": 2
+    },
+    "case_seconds": 600,
+    "query": "n\u00e3o",
+    "search": "case-sensitive substring on unmodified segments, counts per clip compared with wrd. FP is surplus occurrences.",
+    "scope": "test only. All candidates disjoint from prior sample, with linked groups removed. Empty references excluded from scoring with counts.",
+    "comparisons": "isolated ASR and ASR with literal search for every clip. Every tenth clip by hash also via ask PT, EN and CLI."
+  },
+  "sealed": "0edb830cab0a6f3779b2ec350ab9421e9fdad4717ad046eebfa1d298fef54fc7",
+  "seconds": 5100.745,
+  "clips": 223,
+  "without_reference": 0,
+  "methods": {
+    "alone": {
+      "traced": 223,
+      "loads": 223,
+      "words": 11770,
+      "edits": 3558,
+      "substitutions": 1882,
+      "deletions": 609,
+      "insertions": 1067,
+      "negation": 108,
+      "negation_errors": 6,
+      "number": 448,
+      "number_errors": 230,
+      "capitalized": 1031,
+      "capitalized_errors": 301,
+      "time_errors": 0,
+      "tp": 73,
+      "fn": 3,
+      "fp": 12,
+      "wer": 0.3022939677145285,
+      "interval": [
+        0.26038763617937677,
+        0.3621812767541411
+      ],
+      "components": 6,
+      "false_positives_per_hour": 8.469351045778607,
+      "statuses": {
+        "ok": 223
+      },
+      "peak_kib": 540760,
+      "p50": 7.809498072019778,
+      "p95": 13.54438077204395,
+      "wall_sum": 1901.728750582086
+    },
+    "joint": {
+      "traced": 223,
+      "loads": 223,
+      "words": 11770,
+      "edits": 3558,
+      "substitutions": 1882,
+      "deletions": 609,
+      "insertions": 1067,
+      "negation": 108,
+      "negation_errors": 6,
+      "number": 448,
+      "number_errors": 230,
+      "capitalized": 1031,
+      "capitalized_errors": 301,
+      "time_errors": 0,
+      "tp": 73,
+      "fn": 3,
+      "fp": 12,
+      "wer": 0.3022939677145285,
+      "interval": [
+        0.26038763617937677,
+        0.3621812767541411
+      ],
+      "components": 6,
+      "false_positives_per_hour": 8.469351045778607,
+      "statuses": {
+        "ok": 223
+      },
+      "peak_kib": 524400,
+      "p50": 7.771120626013726,
+      "p95": 13.693404896010179,
+      "wall_sum": 1907.3020152355311
+    }
+  },
+  "parity": {
+    "alone": {
+      "cases": 223,
+      "agreed": 222
+    },
+    "pt": {
+      "cases": 23,
+      "agreed": 23
+    },
+    "en": {
+      "cases": 23,
+      "agreed": 23
+    },
+    "cli": {
+      "cases": 23,
+      "agreed": 23
+    }
+  },
+  "case_max": 69.50286288699135,
+  "interval_helper": "2ba9aa93994c382b0abc3effe6e7788fa2ed514b3fc70b18ee0c9f6183840ce2",
+  "limitations": "Capitalized non-initial words proxy names. The number lexicon includes ambiguous articles. Search counts per clip have no word-level timing labels."
+}

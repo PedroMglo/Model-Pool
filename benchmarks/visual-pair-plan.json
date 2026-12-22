@@ -1,0 +1,194 @@
+{
+  "case_seconds": 60,
+  "dataset": "93cc95f69dad8f190e2d8dc8d15bea8215e7b392e32f253a16fe403584a02aef",
+  "design": "Diagnostic on known images in ascending JPEG SHA256 order. Alternate task and language order. Seal all predictions before scoring. YOLOS micro F1 at IoU 0.5 on explicit shared categories with crowd control, ignoring unassessed predictions. Report external duplicate filter separately. CLIP nearest other image by cosine, first hash for ties. Compare count sharing a positive human class against first other by hash. Keep the text query constant and report pairwise person ranking only on explicit human labels. No promotion.",
+  "engine": "7402ca5cd6ed4cb23444dee3f1ac67d5156a3a67cb0ab4bd65af3bd37d33a524",
+  "files": {
+    "../examples/box_review.py": "6ef1a5e255976e23339547581a356ab2f8bfe418c13a94c9fad835c2883a25b5",
+    "av_refs.py": "be58490ee01fe3e0362700394fe9625fd20a5e2d438bee1c560e3ff92cb82233",
+    "coco_errors.py": "3755ebcf81f5ba4309984e76c1b68c6c439b4c563340801c357c34f27b474c63",
+    "coco_score.py": "ba7f8bb21c2836ed77c0aed8d8bcf5a6a61bcddee03a03320a0776955e940663",
+    "open-boxes-plan.json": "8d79988ed83bec4540b15b533d1d8625f900e5e99cadca9c41b709f86473f6d1",
+    "open_box_score.py": "88cdd67c24fce522608a5136d7ca6274011f98ad0895b97da4110b0ff095601f",
+    "open_boxes.py": "be207d33dd014e3f85ab2dda78eb8e2a49d67a9b32c7edfa0abc0216b75a29bf",
+    "open_image_score.py": "c53daa4306d7aca1f294628eca453e2cc9f9ff70f7d7284f9414558a5107a265",
+    "open_image_source.py": "37a22744e807d025da451434ec50e337878e5b4ed04d5f3edcdff0618a2e5a4e",
+    "paired.py": "ee9014bfa4bc4918b30dd8bed73a5e658c404b1938ca7122a8039216bfe34516",
+    "visual_pair.py": "463de0edccb291e0d7b9801ef0e84d8b15ac3c52b7e76f9887008564e1621ff7",
+    "visual_score.py": "9ba2098b116adba980a1a64a8ca23f56b28f67116426d98cf8cd266238ebb121"
+  },
+  "hardware": "1ef47d20f0211de6ea03a85c8100c358aff2a4c8af851ab6080a75660a178166",
+  "helpers": {
+    "av_pair.py": "396faaa75d7678a0d418ea339d7fb6641fbd1af3db8e8429a2c2b3fae3cca99a",
+    "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+    "context_migration.py": "1eb64558a732ccbcd448c2e835911bfb0ddd84bd9fbf2e90b524cd063e57e007",
+    "disconnected_trial.py": "18ed05971ff11b4a8f7e2cee97759c37c1d5014a044ba06bf9c381dc67f3299b",
+    "horizon_trial.py": "ee6ecf12a09179ec96192abd9e2ccca4a44a953bb4bbc184da49025f294ea1e4",
+    "isolation_probe.py": "baef16422f7bd164c8f02a5336391f901839c1f31cd77c6bbf5c66bc3d551c55",
+    "math_titles.py": "136b6b62c6a21fb3a9ee69d6f309470b4e49e4604f0dec2062c78d394e054a1b",
+    "observation/sitecustomize.py": "26a6d6947dd04ee680b497ec7c1fb10d3ef3a7e7a5737e3db4ec78085bd0c235",
+    "page_pair.py": "6ea489765e7d4e7080bbf94b84e72bf84291656c4694456f4d2adc9230283b37",
+    "wheel_inventory.py": "8595fb0f888b196663d1b4e627a05354fbd7be9a54e8d30b737b4022580b4d59"
+  },
+  "installed": 56,
+  "models": {
+    "clip-int8": "6b7c523703ae26e39be4b03774966f8571c7f523",
+    "yolos-int8": "4c9a10a995f309a4183e74e0f5e9963418e7462d"
+  },
+  "network": {
+    "external_ipv6_routes": 0,
+    "interfaces": [
+      "lo"
+    ],
+    "ipv4_routes": 0
+  },
+  "policy": {
+    "max_mib": 2048,
+    "max_seconds": 45,
+    "max_steps": 1,
+    "max_threads": 1
+  },
+  "prompts": {
+    "objects": {
+      "en": "Identify objects in the image.",
+      "pt": "Identifica os objetos na imagem."
+    },
+    "visual": {
+      "en": "Visual search in this image.",
+      "pt": "Pesquisa visual desta imagem."
+    }
+  },
+  "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "query": "a photo of a person",
+  "sample": [
+    [
+      "0ade21b81c467b29",
+      "024256e2a9c78bb0714043feedf19e12fe2cd9ca581fbd406eacb75d822b30c6"
+    ],
+    [
+      "6dd4278eedb92d97",
+      "028a7f754aaed988b2104d96393b1b982e21e330427456c2410743e2e0c1618e"
+    ],
+    [
+      "37be58c352e71243",
+      "05d900dde6620505467f9e77486b34d9fe185700150c9f2051e6e70b0748635c"
+    ],
+    [
+      "e56b89906a82c334",
+      "0631c355e889ef8d36f5465bf59c21a125dbbd10e0c5f3554b28435d2afca912"
+    ],
+    [
+      "27b4b85b7067b224",
+      "090a6dc27b69799a9494884bb19393b6a967df1ae9efd381f849eba3f5f9cac3"
+    ],
+    [
+      "6cc8a02edb52727d",
+      "090d5614d4f13d0e111d9a3106e4429f6f851a626359bd9bb5ae4b7dcf9da266"
+    ],
+    [
+      "7644a1f9bd2492ad",
+      "0a187bd0fbd37c5ce592e720dce003c3e546c29925caaab00402aca86d8edd66"
+    ],
+    [
+      "3630cff3409dc382",
+      "0af38b7cbb01e7599579a576f5d97049ac7d2b987e79db26d65907215d3e5b2e"
+    ],
+    [
+      "645bda49cc66beaa",
+      "0b54f7939a5c1829b30256da99f3820686ee5fbb6a0ad1ddfa83d95ea6cb4660"
+    ],
+    [
+      "454c075ada1e29ae",
+      "0bc6bd8dac6b11e43f861f8f4b5383402eb4b472d77c457535601484db352b62"
+    ],
+    [
+      "b304f977eb083ba7",
+      "0c760d051f32fe8b406a31c5276394322bc59ce4642084e0f2850f170f9af0a4"
+    ],
+    [
+      "fea234629eea3827",
+      "0c7f60f8cea951ea548995ffaf7318d29f4ef54b3bc47ea903b717465a8291a4"
+    ],
+    [
+      "d59b7a0ff294e3be",
+      "0dc5d16ea8cc5b27199d4150b7a828714072fc8dd6bc8a7bf70ba2eac9fd69b3"
+    ],
+    [
+      "27097a1c8a24ce2e",
+      "0ec7cdd125e1bb13fc6c9ab6656e23431dde080eba3732d32b0a7f85c714684e"
+    ],
+    [
+      "5c011cf8e20fd2d9",
+      "105200c56a5e896bd45b3b2b436448562b3eada2c07ef5d57dd3cd473269a939"
+    ],
+    [
+      "70c972a3b61223b2",
+      "118a3182458160dfb798cb29ab37acbb8dc78e761a0af7cf9fa48a7477fd06e3"
+    ],
+    [
+      "50918ee38906c902",
+      "11e5ba53fc409ae123194d7182b3e17ff3f597254732862ae205e64583be5507"
+    ],
+    [
+      "e7c10f2e1cfc866c",
+      "148f7daf282ebb68c44954c091f15c93ee24afb01040178dd883d2bc2cd3e9b2"
+    ],
+    [
+      "e0e8f7a6aa018b38",
+      "155a7fcf94069ed5b50a88d435a54b73f4e19b26c80bc03ed674f1dadd1240db"
+    ],
+    [
+      "d42ff462dcf15fa4",
+      "18a2956c0bae880542dadc5a9e904b3fd2428d06eba3dbebde51910cdaef3850"
+    ],
+    [
+      "667686f6f8b13021",
+      "18ebf155963ed3515e07cb9807415355bdd0066e260014ed1053305dde3d9a1e"
+    ],
+    [
+      "1ab75f42286ff3ee",
+      "18f398bb35254fea640a388170626f83abed4f28afcaf9b874d1b0b6d4f2c017"
+    ],
+    [
+      "a870736711af0440",
+      "1a702d4df896307c2f0889584cdea3b7d0ab38de8722301c2b8ad8989a53425f"
+    ],
+    [
+      "8e72808537176248",
+      "1a9b4e684a30fb90c61a73f4385b02b49b52e56d19fcf94966470e69733618b6"
+    ],
+    [
+      "eabdcab26503786c",
+      "1a9c38cc94b849d5da2ef7b9179f7c52a6c2004e56ab1480fe0e89ba32bdfe4d"
+    ],
+    [
+      "1f0f066d2deceee6",
+      "1c9bf865759a7394b93bcfd6df3ffeea95f9837b9dde00ffafa9e89c2d6d1bc0"
+    ],
+    [
+      "fe4013fc841988c9",
+      "1d098f0c51c646496efce3a12ba116c763969df26e401a62d4258464d7802716"
+    ],
+    [
+      "b1c8e982baf404be",
+      "1db16ea5f9edea7f31981095a2ad199793666a883f2eedf6f948faa3fae49fce"
+    ],
+    [
+      "faa0ba7a9caa5894",
+      "1ea9769f5bb75137b56c638f21373382397ae80548dc5f4c91876b403128e86b"
+    ],
+    [
+      "394e4061105eae3c",
+      "1f6f902f18d56a92bdf775439a4ee9391863a746baec13125c2bec48b2b4d3a8"
+    ],
+    [
+      "616452c4d84e6d60",
+      "1fbf359fd27dcfb985eb93122c6b9f2fd50ee86bf059ac6df2e2a6898692ba6f"
+    ],
+    [
+      "33334fc1df5b2536",
+      "20b652a0ae233af304447a34dc3eeca65bd26bc7ed7c6f3243c1e194b428a7e0"
+    ]
+  ],
+  "wheel": "b2046e839f52782f7c3ad695ec5207e14d9260f65e277cbaa16f037316c46db0"
+}

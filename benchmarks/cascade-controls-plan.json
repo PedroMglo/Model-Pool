@@ -1,0 +1,15 @@
+{
+  "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "adapter": "6f6c29e7f971a252a4a47e8f4ad3f9560831136062f33baf38d4bd0b95509581",
+  "trial": "aa458f664dbe5e10e412fa1e426fd09cc538977dd6f331b59ce863df7493527f",
+  "engine": "b66e8532bec16a1659012e47b14c687d16a24d2c18503ee23643b0454101797c",
+  "absent_engine": "38ed895fcc880b22648b6796cdcf813fa01588f16c1a46efbceddc2e2fbcf876",
+  "arms": [
+    "budget",
+    "exclude_peer",
+    "absent_peer",
+    "exclude_primary"
+  ],
+  "scope": "Robustness replay only. All batches of the sealed trial. One pass with each encoder excluded, a one-encoder step budget and a physically absent reviewer. Same case deadline, offline stdio. Also deny one mandatory step before any batch. No tuning or new qualification evidence.",
+  "cost": "Compare against identical full cascade inputs. Charge setup, evaluation and every variant against the original block deadline. Count stage decisions, exclusive correct links, shared false positives and cost per net additional hit."
+}

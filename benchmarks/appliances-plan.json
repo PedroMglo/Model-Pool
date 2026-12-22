@@ -1,0 +1,53 @@
+{
+  "adapter": "f5b807f74610592082cf56fa0ccc26dc32b4955b850eb862ba01928e442d1f65",
+  "case_seconds": 300,
+  "costs": {
+    "cost_1": {
+      "false_alarm": 1,
+      "miss": 1
+    },
+    "cost_20": {
+      "false_alarm": 1,
+      "miss": 20
+    },
+    "cost_5": {
+      "false_alarm": 1,
+      "miss": 5
+    }
+  },
+  "credit": "Candanedo, 2017, UCI, CC BY 4.0",
+  "doi": "https://doi.org/10.24432/C5VC8G",
+  "engine": "aa05c66bea823994864badf65363559856b36ed50d32aa6efd9707de2b60527d",
+  "helpers": {
+    "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+    "household.py": "1d49c119e857ece54b5c2f297e8201528e58db3cac65c6af286094b80835c989",
+    "household_score.py": "97ddd5bd43900fa07b76a7e82719e16ef280fba398147703ada5d961a8d73076",
+    "olm_review.py": "98690e3d0dcd8bcf43acbe21e33c7c2f72818ac4308ee40ba89f040860118780"
+  },
+  "lock": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "method": "Rotate seven modes including prior four controls. All previews and analyze, PT and EN ask and CLI every 40 origins starting at zero. Also five individual phase components and four omissions. Primary cost FP + w * FN at each prespecified w. F1, peak MAE and band coverage descriptive. One origin source, no tuning, one deadline per case incl shared setup.",
+  "modes": [
+    "rolling",
+    "local",
+    "phase",
+    "phase_peak",
+    "cost_1",
+    "cost_5",
+    "cost_20"
+  ],
+  "n": 436,
+  "partition": "8036e34c452fe08d1860685787202bf9f45a387a430b5b01a743316525f0c4c3",
+  "policy": {
+    "max_mib": 1024,
+    "max_seconds": 60,
+    "max_steps": 2,
+    "max_threads": 1
+  },
+  "prompts": [
+    "Previs\u00e3o e folga de capacidade",
+    "Forecast and headroom"
+  ],
+  "scope": "Appliances only, all 19735 ten-minute records in source order. Sum three Wh values per half-hour, multiply by 2/1000 to obtain mean kW. Calibrate once on first 28 days, nearest-rank p95. Use every complete following non-overlapping six hours, previous seven days only. One remaining ten-minute record and two complete half-hours do not form another case.",
+  "sha256": "2fccf354445d886e7917620b0195db1f3e3e34d5a067a93b844694a4c561255a",
+  "text": "2820bf712ad0275cb18b85a05250926100d8e65ebb9f4d2d016ca91ea152a25d"
+}

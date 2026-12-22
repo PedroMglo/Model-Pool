@@ -1,0 +1,37 @@
+{
+  "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "adapter": "d8722e1eef400b05bfd75a3e8cffe132081c997f75ecb0a56b95eab583b51718",
+  "helpers": {
+    "package_review_score.py": "a0cf1bfc9286256d5c5d37fd7b600cf0d8dbbe9721c6bd668665dc20b94360b0",
+    "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+    "exact_controls.py": "75fe8f7cf7f8704c69e73520d5ca29fcfae026485615115c1288c0ab799ccfa7",
+    "selection_stdio.py": "d20ede191b4dc8db9ed256fee8e1f778f485d339745cd08c74122bbe54563b03",
+    "olm_review.py": "98690e3d0dcd8bcf43acbe21e33c7c2f72818ac4308ee40ba89f040860118780",
+    "disconnected_trial.py": "18ed05971ff11b4a8f7e2cee97759c37c1d5014a044ba06bf9c381dc67f3299b"
+  },
+  "lock": "0903b3fc9387c78134dc00ca8b10f12c75c272369cb38b467ee2f5e6c0651975",
+  "inventory": "0afa5bf3ad22cd52c6d1f92bd2752b5803ee9ec7e6793b2396a5b68d416b77a0",
+  "tasks": "649ef80b4935d3313412f48efa3946bc027398d774c954e80b5883eb01df8b86",
+  "engine": "64017cc7d56c6ab6ae4ec9ccdd0e31fbb5f4a30fdf75743d0de4516e8eb8d3aa",
+  "network": {
+    "interfaces": [
+      "lo"
+    ],
+    "ipv4_routes": 0,
+    "external_ipv6_routes": 0
+  },
+  "policy": {
+    "risk": "standard",
+    "max_steps": 2,
+    "max_seconds": 30,
+    "max_mib": 2048,
+    "max_threads": 1
+  },
+  "slots": 4,
+  "count": 130,
+  "block_bytes": 65536,
+  "case_seconds": 180,
+  "scope": "Private read-only wheel metadata from the local offline installation. Plan inspection of archive members. No unpacking, installation or deployment. Simulated review budgets. Separate from KPLIB.",
+  "design": "Sort by locked digest, round-robin into eight disjoint queues. Each queue measured at 15% and 50% of total 64 KiB transfer blocks rounded down, at least the smallest package weight. Objective is file count covered under both byte and four-package limits. Also request capacity alone. Force critical via service policy; preview, analyze, PT and EN ask, CLI, one-step denial for both. Seal before exhaustive scoring. No retries.",
+  "criterion": "Compare exact capped result to enumeration, ratio greedy and taking first four most valuable packages of the uncapped optimum. Validate uncapped result separately. Require all accepted decisions optimal, objective parity, evidence, no models or generation and verified refusal at one step. No promotion."
+}

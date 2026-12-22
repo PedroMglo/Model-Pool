@@ -1,0 +1,62 @@
+{
+  "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "dataset": "0903b3fc9387c78134dc00ca8b10f12c75c272369cb38b467ee2f5e6c0651975",
+  "engine": "10b4210411543c915e29b93ac3cf5c21d94420e54331f6c1ef461f58a34c8955",
+  "isolation": {
+    "interfaces": [
+      "lo"
+    ],
+    "ipv4_routes": 0,
+    "external_ipv6_routes": 0
+  },
+  "helpers": {
+    "manifest_audit.py": "2dae3b17268729c8fbe02fd8b0dd6f9beb6f074f7bdf92cb412250ed6c45d0ae",
+    "wheel_inventory.py": "8595fb0f888b196663d1b4e627a05354fbd7be9a54e8d30b737b4022580b4d59",
+    "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+    "disconnected_trial.py": "18ed05971ff11b4a8f7e2cee97759c37c1d5014a044ba06bf9c381dc67f3299b",
+    "isolation_probe.py": "baef16422f7bd164c8f02a5336391f901839c1f31cd77c6bbf5c66bc3d551c55"
+  },
+  "hardware": "9eb1cfbbda615065bf03003a804b4a22738e5358ad142ed6187afd41d85c4972",
+  "population": 130,
+  "partition": "56a91a69234a06eb7af7277081f95c09a53badf66510f894b8ee70fa3332b855",
+  "nested": 12,
+  "policy": {
+    "max_steps": 2,
+    "max_mib": 1024,
+    "max_seconds": 20,
+    "max_threads": 1
+  },
+  "case_seconds": 90,
+  "prompts": {
+    "pt": "Extrai os campos e conta as linhas",
+    "en": "Extract the fields and count the lines"
+  },
+  "filters": [
+    [
+      "pure",
+      "=",
+      "false",
+      "bytes"
+    ],
+    [
+      "pure",
+      "=",
+      "true",
+      "tags"
+    ],
+    [
+      "tags",
+      ">",
+      "1",
+      "bytes"
+    ],
+    [
+      "bytes",
+      ">=",
+      "100",
+      "tags"
+    ]
+  ],
+  "scope": "Known offline dependencies. All 130 pinned archives and their installed top-level WHEEL descriptors. Ignore vendored metadata. Audit headers with duplicates, counts, line equality and a diagnostic substitution of the first Tag on a copy. No installation changes or package imports. Equality requires explicit zero count. No binary integrity claim.",
+  "method": "Single operations through analyze. Also combine fields with count via ask in Portuguese and English and require one shared text source. Compare extracted headers to a direct line split. Build the table only from verified outputs. Check four filters in both languages through ask against independent source records. Include an empty filter and revoked access. One isolated server, no model files. Timings for distinct primary calls, high water mark for server."
+}

@@ -1,0 +1,70 @@
+{
+  "baseline": {
+    "open-box-parity.json": "0ffaa79464cc0093478017f21b709f8e3da9d6cd213cef8dc2711ee038c626fb",
+    "open-boxes.json": "b0252f3b251b5ad4ebb40538ea36a0445bbf817dff5bca8d8fa2cea7c8ada96c",
+    "open-image.json": "369b895cfe745bf27b2bd1ca841ffddce7f3717fec0025226554d49299648f54"
+  },
+  "case_seconds": 500,
+  "cases": 256,
+  "engine": "3dd5295e4b6a35fa6232876f87df583f01e8c0ccb729d715e3858e5ee609d03a",
+  "entity_control": {
+    "labels": [
+      "person"
+    ],
+    "scope": "Additional local bilingual negative control, no quality credit.",
+    "texts": [
+      "It is quiet here.",
+      "Est\u00e1 tudo calmo."
+    ]
+  },
+  "hardware": "b078f061d1ed280272af558b93dc7cc4d228cc19f3b5f96227f49dd222c991ad",
+  "helpers": {
+    "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+    "disconnected_trial.py": "18ed05971ff11b4a8f7e2cee97759c37c1d5014a044ba06bf9c381dc67f3299b",
+    "horizon_trial.py": "ee6ecf12a09179ec96192abd9e2ccca4a44a953bb4bbc184da49025f294ea1e4",
+    "isolation_probe.py": "baef16422f7bd164c8f02a5336391f901839c1f31cd77c6bbf5c66bc3d551c55",
+    "no_match_trial.py": "49c4132bfce31af3886a59d39b2aa431a8e66e4099787e653781f240d4d355fd",
+    "open_boxes.py": "be207d33dd014e3f85ab2dda78eb8e2a49d67a9b32c7edfa0abc0216b75a29bf",
+    "open_image_source.py": "37a22744e807d025da451434ec50e337878e5b4ed04d5f3edcdff0618a2e5a4e",
+    "open_image_trial.py": "bfb4d392979a9c9d57303f441b16bdb8b44918ae736690f5ab9fdd0efb620b98"
+  },
+  "isolation": {
+    "external_ipv6_routes": 0,
+    "interfaces": [
+      "lo"
+    ],
+    "ipv4_routes": 0
+  },
+  "models": {
+    "gliner-backbone": "a0484667b22365f84929a935b5e50a51f71f159d",
+    "gliner-multi": "443d26d654e0324125a96bebd8e796c14ff2efe6",
+    "yolos-int8": "4c9a10a995f309a4183e74e0f5e9963418e7462d"
+  },
+  "partition": "80038ec686dd17effd10126ff94418234e300ed250bf6a19a35e229c6b74856b",
+  "policy": {
+    "detect_objects": {
+      "max_mib": 2048,
+      "max_seconds": 90,
+      "max_steps": 1,
+      "max_threads": 1
+    },
+    "extract_entities": {
+      "max_mib": 6000,
+      "max_seconds": 90,
+      "max_steps": 1,
+      "max_threads": 1
+    }
+  },
+  "prompts": {
+    "detect_objects": {
+      "en": "Identify objects in the image.",
+      "pt": "Identifica os objetos na imagem."
+    },
+    "extract_entities": {
+      "en": "Extract entities",
+      "pt": "Extrai entidades"
+    }
+  },
+  "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "scope": "Diagnostic replay. All 256 previous Open Images predictions by hash. Verify preview routing, measured provider, trace, refusal status, unchanged boxes and cost separately. Compare ask PT/EN and CLI on every previous refusal and every 64th image. No gain, no promotion."
+}

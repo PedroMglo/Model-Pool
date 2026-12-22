@@ -1,0 +1,33 @@
+{
+  "dataset": "CohereLabs/Global-MMLU",
+  "license": "Apache-2.0",
+  "revision": "0e619dbeb34206cd48705a1a0ea7fb21cae09993",
+  "files": {
+    "en": {
+      "sha256": "5baec81ba97243728cc9557b2cba2f03aaeedf8232473db9f20cf995c6b0a1a9",
+      "size": 3910925,
+      "pointerSize": 132,
+      "file": "en/test-00000-of-00001.parquet"
+    },
+    "pt": {
+      "sha256": "15dda0dd7dbd8eebbe66b6f8ce6087c1f0d29b18e48b7e3b225b6dba375c1048",
+      "size": 4211041,
+      "pointerSize": 132,
+      "file": "pt/test-00000-of-00001.parquet"
+    }
+  },
+  "subjects": [
+    "high_school_geography",
+    "high_school_world_history",
+    "high_school_european_history",
+    "high_school_us_history",
+    "world_religions",
+    "prehistory"
+  ],
+  "population": "Companion stratum with every question excluded by the short trial solely because at least one of its two versions exceeds 900 characters, with the same six subjects. Lines up to 4096 characters including spaces. No truncation. No answer or metadata in inference. The same whitespace normalization, duplicates, options and view rules apply. This is supplementary, not a revision of history-design.json.",
+  "partition": "Within subject order by SHA256 of UTF-8 'v1/parallel-history/' plus sample_id, breaking ties by sample_id. Form consecutive pairs and alternate the two roles. If odd, hold out last unpaired row. Distribute pairs round-robin across ceil(pair count / 24) blocks. For each block, English first members, Portuguese matches to first members at even positions and second members elsewhere. Disjoint view uses all second members as targets. Independently sort sides by hash. No scores until all results are sealed.",
+  "primary": "E5 proposes question links. Keep only links with all four reciprocal unordered fields confirmed by E5. Test MiniLM field recovery exclusively among remaining proposals. Primary change vs E5 solo and MiniLM solo at 10 omissions per error. Measure recovery alone as a review queue. Never auto-accept additional links. Show disagreement, marginal correct and wrong, shared errors, exact options, lexical reciprocal question and field controls, both model orders, consensus, defer, and an additional MiniLM question check on recovery. Compare escalation costs even when all competitors are required.",
+  "budget": "Single block and view per composition. At most 64 total steps, each real stdio request <=120 seconds, 2 threads, 3500 MiB. Whole block including all alternatives, views, controls, preparation and evaluation <=1200s. Full lists up to 24 per side, no retries after seeing results. Reuse component evidence for joint controls. Compare CLI and ask PT/EN with analyze on each kind of input and encoder in first partial block. Verify budget/denial controls before execution.",
+  "gates": "No promotion. Partial precision >=98% in each block with decisions, strictly lower loss than both single pipelines, lexical, exact and defer, positive lower bounds for loss savings per source vs both singles with 2000 paired subject resamples, zero links on disjoint lists. A review queue gets separate counts and no acceptance credit. As a secondary check, count reviewed links and true links if review capacity per block is at most 5. Sort queue by independent MiniLM question confirmation first, then by a hash of observed row indices.",
+  "extra": "Opt in to alignment_unit=line with token pooling on both documents. Count every split and confirm that the original lines reach alignment intact. Each subject uses the same fixed criteria. No pooling with the short stratum. Each composition is joint with the evaluator."
+}

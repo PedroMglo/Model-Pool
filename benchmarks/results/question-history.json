@@ -1,0 +1,283 @@
+{
+  "files": {
+    "global-plan.json": "23848222c16d804f0087e95ae5805b202527caf6a2aedb1c82287592132ada16",
+    "global_trial.py": "cf4a32f5319669ca85d668ff11d3718c56fec99a554ba1017c194d6f2c238c10",
+    "index-plan.json": "6ee09926d77bd2c1714875b4e967a97a7e41f285fec1df3cb115d8b69d5ee120",
+    "question_history.py": "3beebfac91520233f543ae95a5ea9f477a55f52d7f5ea165a94237da51ca1d62",
+    "reading-stop-plan.json": "ec7c2c3b1f5336f7b8080b66389b86849d8a03d7ca9b6bb354e2d21bacd8ccc6",
+    "reading_stop.py": "76cff27d7fb623ca916716f4e6def5e8ccbe3e8a1fd5ca15d261854bbe41f8b2",
+    "results/index-trial.json": "e52e605d468c9790bb1e0abc596487753df282e880f2e50a68e0e52449ae57bc",
+    "results/support.json": "723cc3ea30ed67d6c2df356a80bdcd049a9f7db4fa20d2560b256f8acad1ae30",
+    "squad-context-plan.json": "f8ed62b765ae0850ea3965e7eb048569ac7498e2ecfc6797676862664774b144",
+    "support-plan.json": "87bb28608f2e042bee13e8a5b663f194b4c237b5018fdac01498ba420c649a20"
+  },
+  "history": {
+    "context": {
+      "fresh": 48,
+      "n": 48,
+      "partition": "baaa8c5b62c31ec421fb4833d8a20cf6dcb55887adda1cf66f0f309b30c58680",
+      "prior_id": 0,
+      "prior_text": 0,
+      "within_text": 0
+    },
+    "global": {
+      "fresh": 95,
+      "n": 96,
+      "partition": "2d1db99c09db26198705452df61b1554c00e29135f9816ac861596517e4851a2",
+      "prior_id": 1,
+      "prior_text": 1,
+      "within_text": 0
+    },
+    "index": {
+      "fresh": 764,
+      "n": 768,
+      "partition": "439959da62600b8b4480a2b6ce24ed57f9be2526bd1adcdb7e958d921d4a611f",
+      "prior_id": 2,
+      "prior_text": 3,
+      "within_text": 1
+    },
+    "stop": {
+      "fresh": 48,
+      "n": 48,
+      "partition": "558be294eea64df97b54de8a029f8d3ac20d26897b542c1a0fad42570f0a2038",
+      "prior_id": 0,
+      "prior_text": 0,
+      "within_text": 0
+    },
+    "support": {
+      "fresh": 47,
+      "n": 48,
+      "partition": "5b54b2e139cae8d6b11b637f7e29e6ec1fe2b1ed974abee53629e3107a50eff5",
+      "prior_id": 1,
+      "prior_text": 1,
+      "within_text": 0
+    }
+  },
+  "index": {
+    "1": {
+      "expanded": 603,
+      "paired": {
+        "delta": 0.03534031413612566,
+        "improved": 36,
+        "interval": [
+          0.02091503267973856,
+          0.050980392156862744
+        ],
+        "n": 764,
+        "unchanged": 719,
+        "units": 48,
+        "worse": 9
+      },
+      "words": 576
+    },
+    "16": {
+      "expanded": 732,
+      "paired": {
+        "delta": 0.007853403141361256,
+        "improved": 7,
+        "interval": [
+          0.001310615989515072,
+          0.01568627450980392
+        ],
+        "n": 764,
+        "unchanged": 756,
+        "units": 48,
+        "worse": 1
+      },
+      "words": 726
+    },
+    "8": {
+      "expanded": 723,
+      "paired": {
+        "delta": 0.006544502617801047,
+        "improved": 7,
+        "interval": [
+          0.0,
+          0.01445466491458607
+        ],
+        "n": 764,
+        "unchanged": 755,
+        "units": 48,
+        "worse": 2
+      },
+      "words": 718
+    }
+  },
+  "isolation": {
+    "external_ipv6_routes": 0,
+    "interfaces": [
+      "lo"
+    ],
+    "ipv4_routes": 0
+  },
+  "promotion": false,
+  "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "scope": "Post hoc. Exclude prior IDs or case-folded whitespace-normalized queries, then keep first occurrence per batch by ID digest. Same articles. Full reports remain primary diagnostics.",
+  "support": {
+    "loads": [
+      73,
+      58
+    ],
+    "methods": {
+      "bm25": {
+        "correct": 22,
+        "cost": {
+          "1": 25,
+          "10": 250,
+          "50": 1250
+        },
+        "coverage": 1.0,
+        "precision": 0.46808510638297873,
+        "withheld": 0,
+        "wrong": 25
+      },
+      "bounded": {
+        "correct": 28,
+        "cost": {
+          "1": 19,
+          "10": 46,
+          "50": 166
+        },
+        "coverage": 0.6595744680851063,
+        "precision": 0.9032258064516129,
+        "withheld": 16,
+        "wrong": 3
+      },
+      "preferred": {
+        "correct": 37,
+        "cost": {
+          "1": 10,
+          "10": 100,
+          "50": 500
+        },
+        "coverage": 1.0,
+        "precision": 0.7872340425531915,
+        "withheld": 0,
+        "wrong": 10
+      },
+      "preferred_lexical": {
+        "correct": 20,
+        "cost": {
+          "1": 27,
+          "10": 36,
+          "50": 76
+        },
+        "coverage": 0.44680851063829785,
+        "precision": 0.9523809523809523,
+        "withheld": 26,
+        "wrong": 1
+      },
+      "preferred_supported": {
+        "correct": 36,
+        "cost": {
+          "1": 11,
+          "10": 47,
+          "50": 207
+        },
+        "coverage": 0.851063829787234,
+        "precision": 0.9,
+        "withheld": 7,
+        "wrong": 4
+      },
+      "supported": {
+        "correct": 35,
+        "cost": {
+          "1": 12,
+          "10": 48,
+          "50": 208
+        },
+        "coverage": 0.8297872340425532,
+        "precision": 0.8974358974358975,
+        "withheld": 8,
+        "wrong": 4
+      },
+      "unanimous": {
+        "correct": 20,
+        "cost": {
+          "1": 27,
+          "10": 36,
+          "50": 76
+        },
+        "coverage": 0.44680851063829785,
+        "precision": 0.9523809523809523,
+        "withheld": 26,
+        "wrong": 1
+      },
+      "unique": {
+        "correct": 37,
+        "cost": {
+          "1": 10,
+          "10": 100,
+          "50": 500
+        },
+        "coverage": 1.0,
+        "precision": 0.7872340425531915,
+        "withheld": 0,
+        "wrong": 10
+      },
+      "withhold": {
+        "correct": 0,
+        "cost": {
+          "1": 47,
+          "10": 47,
+          "50": 47
+        },
+        "coverage": 0.0,
+        "precision": null,
+        "withheld": 47,
+        "wrong": 0
+      }
+    },
+    "n": 47,
+    "saved_loss": {
+      "preferred": {
+        "delta": 1.148936170212766,
+        "improved": 7,
+        "interval": [
+          0.2553191489361702,
+          2.1702127659574466
+        ],
+        "n": 47,
+        "unchanged": 31,
+        "units": 47,
+        "worse": 9
+      },
+      "preferred_lexical": {
+        "delta": -0.2127659574468085,
+        "improved": 8,
+        "interval": [
+          -0.8297872340425532,
+          0.23404255319148937
+        ],
+        "n": 47,
+        "unchanged": 37,
+        "units": 47,
+        "worse": 2
+      },
+      "preferred_supported": {
+        "delta": 0.02127659574468085,
+        "improved": 1,
+        "interval": [
+          -0.2553191489361702,
+          0.44680851063829785
+        ],
+        "n": 47,
+        "unchanged": 38,
+        "units": 47,
+        "worse": 8
+      },
+      "withhold": {
+        "delta": 0.02127659574468085,
+        "improved": 28,
+        "interval": [
+          -0.7872340425531915,
+          0.6170212765957447
+        ],
+        "n": 47,
+        "unchanged": 16,
+        "units": 47,
+        "worse": 3
+      }
+    }
+  }
+}

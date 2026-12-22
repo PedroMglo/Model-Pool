@@ -1,0 +1,339 @@
+{
+  "arms": {
+    "balanced-e5": {
+      "models": [
+        "e5-small"
+      ],
+      "params": {
+        "balanced": true,
+        "first_weight": 1,
+        "null": 0.3,
+        "support": 0.3,
+        "temperature": 0.06,
+        "threshold": 0.65
+      }
+    },
+    "balanced-mini": {
+      "models": [
+        "paraphrase-minilm"
+      ],
+      "params": {
+        "balanced": true,
+        "first_weight": 1,
+        "null": 0.3,
+        "support": 0.3,
+        "temperature": 0.06,
+        "threshold": 0.75
+      }
+    },
+    "balanced-team": {
+      "models": [
+        "e5-small",
+        "paraphrase-minilm"
+      ],
+      "params": {
+        "balanced": true,
+        "first_weight": 0.75,
+        "null": 0.4,
+        "support": 0.3,
+        "temperature": 0.06,
+        "threshold": 0.55
+      }
+    },
+    "balanced-team-equal": {
+      "models": [
+        "e5-small",
+        "paraphrase-minilm"
+      ],
+      "params": {
+        "balanced": true,
+        "first_weight": 0.5,
+        "null": 0.5,
+        "support": 0.4,
+        "temperature": 0.025,
+        "threshold": 0.55
+      }
+    },
+    "fixed-e5": {
+      "models": [
+        "e5-small"
+      ],
+      "params": {
+        "balanced": true,
+        "first_weight": 1,
+        "null": 0.4,
+        "support": 0.3,
+        "temperature": 0.06,
+        "threshold": 0.55
+      }
+    },
+    "fixed-local": {
+      "models": [
+        "e5-small",
+        "paraphrase-minilm"
+      ],
+      "params": {
+        "balanced": false,
+        "first_weight": 0.75,
+        "null": 0.4,
+        "support": 0.3,
+        "temperature": 0.06,
+        "threshold": 0.55
+      }
+    },
+    "fixed-mini": {
+      "models": [
+        "paraphrase-minilm"
+      ],
+      "params": {
+        "balanced": true,
+        "first_weight": 1,
+        "null": 0.4,
+        "support": 0.3,
+        "temperature": 0.06,
+        "threshold": 0.55
+      }
+    },
+    "local-e5": {
+      "models": [
+        "e5-small"
+      ],
+      "params": {
+        "balanced": false,
+        "first_weight": 1,
+        "null": 0.4,
+        "support": 0.4,
+        "temperature": 0.025,
+        "threshold": 0.8
+      }
+    },
+    "local-mini": {
+      "models": [
+        "paraphrase-minilm"
+      ],
+      "params": {
+        "balanced": false,
+        "first_weight": 1,
+        "null": 0.4,
+        "support": 0.3,
+        "temperature": 0.06,
+        "threshold": 0.75
+      }
+    },
+    "local-team": {
+      "models": [
+        "e5-small",
+        "paraphrase-minilm"
+      ],
+      "params": {
+        "balanced": false,
+        "first_weight": 0.75,
+        "null": 0.2,
+        "support": 0.3,
+        "temperature": 0.09,
+        "threshold": 0.51
+      }
+    },
+    "local-team-equal": {
+      "models": [
+        "e5-small",
+        "paraphrase-minilm"
+      ],
+      "params": {
+        "balanced": false,
+        "first_weight": 0.5,
+        "null": 0.5,
+        "support": 0.4,
+        "temperature": 0.04,
+        "threshold": 0.6
+      }
+    }
+  },
+  "baselines": {
+    "coverage-e5-context": {
+      "models": [
+        "e5-small"
+      ],
+      "params": {
+        "bonus": 2,
+        "floor": 0.05,
+        "threshold": 1.325,
+        "weight": 0.125
+      }
+    },
+    "coverage-e5-plain": {
+      "models": [
+        "e5-small"
+      ],
+      "params": {
+        "bonus": 1.5,
+        "floor": 0.05,
+        "threshold": 1.05,
+        "weight": 0
+      }
+    },
+    "coverage-mini-context": {
+      "models": [
+        "paraphrase-minilm"
+      ],
+      "params": {
+        "bonus": 1.5,
+        "floor": 0,
+        "threshold": 1.475,
+        "weight": 0.125
+      }
+    },
+    "coverage-mini-plain": {
+      "models": [
+        "paraphrase-minilm"
+      ],
+      "params": {
+        "bonus": 2,
+        "floor": 0,
+        "threshold": 1.925,
+        "weight": 0
+      }
+    },
+    "coverage-team-context": {
+      "models": [
+        "e5-small",
+        "paraphrase-minilm"
+      ],
+      "params": {
+        "bonus": 2,
+        "floor": 0.1,
+        "threshold": 1.475,
+        "weight": 0.25
+      }
+    },
+    "coverage-team-plain": {
+      "models": [
+        "e5-small",
+        "paraphrase-minilm"
+      ],
+      "params": {
+        "bonus": 2,
+        "floor": 0.1,
+        "threshold": 1.6,
+        "weight": 0
+      }
+    },
+    "e5-supported": {
+      "models": [
+        "e5-small"
+      ],
+      "params": {
+        "bonus": 1.5,
+        "floor": 0.05,
+        "threshold": 1.05,
+        "weight": 0
+      }
+    },
+    "sparse-e5-context": {
+      "models": [
+        "e5-small"
+      ],
+      "params": {
+        "bonus": 1,
+        "floor": 0,
+        "threshold": 1.075,
+        "weight": 0.125
+      }
+    },
+    "sparse-e5-plain": {
+      "models": [
+        "e5-small"
+      ],
+      "params": {
+        "bonus": 0.5,
+        "floor": 0,
+        "threshold": 0.825,
+        "weight": 0
+      }
+    },
+    "sparse-mini-context": {
+      "models": [
+        "paraphrase-minilm"
+      ],
+      "params": {
+        "bonus": 0.5,
+        "floor": 0,
+        "threshold": 1.075,
+        "weight": 0.25
+      }
+    },
+    "sparse-mini-plain": {
+      "models": [
+        "paraphrase-minilm"
+      ],
+      "params": {
+        "bonus": 0,
+        "floor": 0,
+        "threshold": 0.875,
+        "weight": 0
+      }
+    },
+    "sparse-team-context": {
+      "models": [
+        "e5-small",
+        "paraphrase-minilm"
+      ],
+      "params": {
+        "bonus": 0.5,
+        "floor": 0,
+        "threshold": 0.975,
+        "weight": 0.125
+      }
+    },
+    "sparse-team-plain": {
+      "models": [
+        "e5-small",
+        "paraphrase-minilm"
+      ],
+      "params": {
+        "bonus": 1.5,
+        "floor": 0,
+        "threshold": 1.475,
+        "weight": 0
+      }
+    }
+  },
+  "budget": "One shared MCP vector build up to 1200s. Maximum 20 batches of 16 per 80x80 panel per method. Each up to 60s, 3500 MiB, one worker thread and one step. At most ten seconds per matching method per panel. No model re-inference. Shared cost reported separately.",
+  "controls": [
+    "defer",
+    "lexical",
+    "raw-e5",
+    "raw-mini",
+    "consensus",
+    "cascade",
+    "margin"
+  ],
+  "decision": "Calibrated balanced pair must beat every alternative in each complete and partial application, achieve at least 98% precision and 50% coverage with loss <=0.5/source. Charge 10 per wrong and 1 per skipped available, once per source. No disjoint proposals. Report sparse stress separately. No retuning, no promotion.",
+  "design": "Two blocks per application. Four views of each block. Withhold hidden pair keys, labels and view from selectors. Compare calibrated singles, calibrated and equal blends, local substitution and participant removal at fixed parameters, all 20 controls from the previous trial. Each single has 1872 settings per method. The team considers three weights, with equal-weight control at 1872 settings.",
+  "development": "b6f43928a640e5c27f32e3d9f85520463b949938dcd9f0040eb572512b723271",
+  "earlier": "d111f18e828ae171c57077d31508d3497e95a6888721f0398d864640bf55df58",
+  "index": "463c0d4b1868570a4cc962abc750c38e83ea8e77244d4e797e47edfaa7499b98",
+  "partition": "380255a1b5294c28c3629cb11ac529f63dd50f72c77cbe56d3d6754ee3592644",
+  "primary": "balanced-team",
+  "programs": {
+    "../examples/anchor_pairs.py": "0b70a82796365b56eb1ced4b325641f8dad473ba01525d5035a0145b78d45230",
+    "../examples/balanced_pairs.py": "3a91bbf7ee573e573c97db7cc7f4c6ac3ca4c074453bcceab4b17d2d7ae5f2b7",
+    "../examples/centered_pairs.py": "fb87d53b2ea24e430548666253fbf322f8e77758b78e59aa8727b97e0cc82e65",
+    "anchor_score.py": "229538256d28208f0ad3fe7ad3a32a0bd56751b044921ddffa56ec96f4883319",
+    "anchor_trial.py": "14f1692b4eb09893c84de1ede77a171361c7af334efcc069b65f87417dba0e91",
+    "balance_dev.py": "6c1f4ad0b152b0459a023b81e1c916b9946e58212611344358b972e39a089f3c",
+    "balance_score.py": "55ead88b25df18ab325f7fed77abd5ee63432759cf23f7d3604d6375816142dd",
+    "balance_trial.py": "815f6217cca3714c7dde3d7a163557695c04c0a92754a2849f3e549705a8b0ff",
+    "balance_vectors.py": "d98468849e65ef6900e1573cf0798c71f0a7ec64c32ee40806639bea5a0ba985",
+    "center_audit.py": "ec06d71f95fa61adf69e3d214ac99e88f705f7731e9fd52921f94806d179de68",
+    "reciprocal_score.py": "1a9d3f6e7f298d6b788a7fa81044ff1ce4ee6050ea342b88436389afbb8d7bb1",
+    "reciprocal_trial.py": "3918b4b258ae723be36a1312b8a3af654b59d71b0d9897db1c0416ee072ba1ce"
+  },
+  "vectors": "f7157e89c7a32e6c2bd365223ab119fcf4d64cec4d69a4dfb3ea93bb15f4c3df",
+  "views": {
+    "complete": 80,
+    "disjoint": 0,
+    "partial": 64,
+    "sparse": 16
+  }
+}

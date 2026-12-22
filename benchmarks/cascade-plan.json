@@ -1,0 +1,118 @@
+{
+  "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "helpers": {
+    "cascade_trial.py": "53702ba598401a6923da8543ed53b1f772a9d7b4396929b6313a08031006f551",
+    "localization.py": "1dac23da873e2839d43070b45ab4d58efec3bc018b1e01864bd165ac1188f215",
+    "localization-plan.json": "a5236032f7dda5641a63931613eb17f352e8abf7ba5e0f70134f4131be5d6509",
+    "bitext.py": "5086f4555add6872f75efa2f24ff61c3d6386e2e8e3fdc6e629716dfea6134e0",
+    "bitext_score.py": "a612b0ef0e0d0a971a2e3e0993b1f3f81ed3c153534cd6640dd3edc83de82614",
+    "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+    "retrieval_diagnostic.py": "6a0fb6d17b0e251ddd34afc5804bddab14dbec630474582d7b60989852fc87f7",
+    "olm_review.py": "98690e3d0dcd8bcf43acbe21e33c7c2f72818ac4308ee40ba89f040860118780",
+    "isolation_probe.py": "baef16422f7bd164c8f02a5336391f901839c1f31cd77c6bbf5c66bc3d551c55",
+    "disconnected_trial.py": "18ed05971ff11b4a8f7e2cee97759c37c1d5014a044ba06bf9c381dc67f3299b"
+  },
+  "sources": {
+    "gnome-logs": {
+      "package": "gnome-logs 50.0-1.fc44 GPL-3.0-or-later AND CC0-1.0 AND CC-BY-3.0",
+      "dataset": "29828b6af9e3fb463d557a05a95f21202efbc44f0e1eb4eb7a0d09384198b7d6",
+      "universe": 127,
+      "counts": {
+        "identical": 15,
+        "ambiguous": 8,
+        "eligible": 93,
+        "seen": 11
+      },
+      "partition": "812a22aa3dcaa1bbb8df6b2f4abff3cdf3e836d2eaea3f0b604b81cc9b603a83"
+    },
+    "findutils": {
+      "package": "findutils 4.10.0-7.fc44 GPL-3.0-or-later",
+      "dataset": "fd1e93313ecfa713a972494e87265b3c0bc562cbe13b511d347da70be8294c7c",
+      "universe": 194,
+      "counts": {
+        "identical": 3,
+        "plural_forms": 2,
+        "eligible": 183,
+        "seen": 6
+      },
+      "partition": "1607b9edc24aa8f67e37d39ec31b82599f0c8096a45e47d606a11ab59d41caca"
+    },
+    "meld": {
+      "package": "meld 3.24.1-1.fc44 GPL-2.0-or-later",
+      "dataset": "0364a90534d40d92582b4592c4e1e9203afb7df3ead5301dabdbdef1eed3e424",
+      "universe": 550,
+      "counts": {
+        "plural_forms": 4,
+        "identical": 20,
+        "ambiguous": 58,
+        "eligible": 454,
+        "seen": 14
+      },
+      "partition": "7ab0a1980813763e1e87da300593838e7186d0dc6b2ec4c05c5dfd1f1301c31e"
+    }
+  },
+  "hardware": "9eb1cfbbda615065bf03003a804b4a22738e5358ad142ed6187afd41d85c4972",
+  "engines": {
+    "e5-small": "b66e8532bec16a1659012e47b14c687d16a24d2c18503ee23643b0454101797c",
+    "paraphrase-minilm": "b66e8532bec16a1659012e47b14c687d16a24d2c18503ee23643b0454101797c",
+    "dual_cosine": "b66e8532bec16a1659012e47b14c687d16a24d2c18503ee23643b0454101797c",
+    "consensus": "b66e8532bec16a1659012e47b14c687d16a24d2c18503ee23643b0454101797c",
+    "cascade": "b66e8532bec16a1659012e47b14c687d16a24d2c18503ee23643b0454101797c"
+  },
+  "models": {
+    "e5-small": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "paraphrase-minilm": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42"
+  },
+  "policy": {
+    "max_seconds": 120,
+    "max_mib": 3500,
+    "max_threads": 2,
+    "max_steps": 36
+  },
+  "case_seconds": 1200,
+  "prompts": [
+    "Alinha as passagens",
+    "Align the passages"
+  ],
+  "configurations": {
+    "e5-small": {
+      "max_seconds": 120,
+      "max_mib": 3500,
+      "max_threads": 2,
+      "max_steps": 36,
+      "exclude_models": [
+        "paraphrase-minilm"
+      ]
+    },
+    "paraphrase-minilm": {
+      "max_seconds": 120,
+      "max_mib": 3500,
+      "max_threads": 2,
+      "max_steps": 36,
+      "exclude_models": [
+        "e5-small"
+      ]
+    },
+    "dual_cosine": {
+      "max_seconds": 120,
+      "max_mib": 3500,
+      "max_threads": 2,
+      "max_steps": 36
+    },
+    "consensus": {
+      "max_seconds": 120,
+      "max_mib": 3500,
+      "max_threads": 2,
+      "max_steps": 36
+    },
+    "cascade": {
+      "max_seconds": 120,
+      "max_mib": 3500,
+      "max_threads": 2,
+      "max_steps": 36
+    }
+  },
+  "scope": "Supplement. Installed public UI catalogues, English to Portuguese. One group per application. Exclude prior text on either side, plurals, identical, overlong, nonprintable and ambiguous pairs. All eligible pairs, no training or tuning. No redistribution of text.",
+  "method": "Balanced blocks up to 128, sorted by hash independently on each side. Rotate per block. Jaccard reference, E5, MiniLM, mean cosine, strict consensus, conditional cascade. Pool overflow. Same installation, E5 or MiniLM ablated via request policy. Link F1, precision and coverage. Compare each against all alternatives per application.",
+  "audit": "Preview, deny both encoders and analyze each model arm. First block of each source and method also via ask PT/EN and CLI. Charge end-to-end to the block. Check steps, memory, coordinates, identity, provenance, execution markers and parity. One session, external network disabled."
+}

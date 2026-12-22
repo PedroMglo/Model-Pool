@@ -1,0 +1,116 @@
+{
+  "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "engine": "d5ac6bf14b447b5e0d60895f952e5b8d2f6e0e7182a675b7e3258fd887dd9dda",
+  "hardware": "ed4160d1548258c98cb0cbfe74aa148eb8003adab7783c30e297a2f48207301c",
+  "isolation": {
+    "interfaces": [
+      "lo"
+    ],
+    "ipv4_routes": 0,
+    "external_ipv6_routes": 0
+  },
+  "adapter": "c034bde4ee4d8a1b76a965e4caef242a89c21290c46cbc0917d224a01713d03b",
+  "reference": "c819c60f4ade41bb12281b5a6bf9e576498c24376668618342b21df39897f330",
+  "helpers": {
+    "belebele.py": "7d284e2cf8ebb0479701098922e15a051ddf7a6b7e7f85924e4b2921148f5975",
+    "belebele_score.py": "9507212798b62c586f7636c913c23ab7dbc8a83cd1ffa8ed9eaa09ca9944840b",
+    "bitext.py": "5086f4555add6872f75efa2f24ff61c3d6386e2e8e3fdc6e629716dfea6134e0",
+    "record_probe.py": "4094673a87236b9de39fccd5ab7a108a22859aaf654b1f27176d1736d25d9803",
+    "quota_score.py": "2362231dacb6d65ca39f6e70032dda5f1d263f49e0f737222db7397941a1abf1",
+    "option_fields.py": "86e13c0fb6e25e36f07066942728b9da1b420b501fbf23c9d102d610dfe4230c",
+    "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+    "paired.py": "ee9014bfa4bc4918b30dd8bed73a5e658c404b1938ca7122a8039216bfe34516"
+  },
+  "groups": "b1758d294f627fd52a3749da8dfd376afdceea84b30ead117ee2b8eb0a0b5b8a",
+  "fields": "fcca3d4856ab16632306769d6e375e99ac918ee90148a388e02a086de46108ae",
+  "jobs": 4,
+  "arms": {
+    "e5-small": {
+      "inputs": {
+        "alignment_mode": "reciprocal",
+        "alignment_overflow": "pool"
+      },
+      "policy": {
+        "max_seconds": 120,
+        "max_mib": 3500,
+        "max_threads": 2,
+        "max_steps": 36,
+        "exclude_models": [
+          "paraphrase-minilm"
+        ]
+      }
+    },
+    "paraphrase-minilm": {
+      "inputs": {
+        "alignment_mode": "reciprocal",
+        "alignment_overflow": "pool"
+      },
+      "policy": {
+        "max_seconds": 120,
+        "max_mib": 3500,
+        "max_threads": 2,
+        "max_steps": 36,
+        "exclude_models": [
+          "e5-small"
+        ]
+      }
+    },
+    "consensus": {
+      "inputs": {
+        "alignment_mode": "consensus",
+        "alignment_overflow": "pool"
+      },
+      "policy": {
+        "max_seconds": 120,
+        "max_mib": 3500,
+        "max_threads": 2,
+        "max_steps": 36
+      }
+    }
+  },
+  "rule": {
+    "size": 4,
+    "minimum": 4
+  },
+  "tasks": [
+    [
+      "question",
+      "e5-small",
+      0
+    ],
+    [
+      "question",
+      "paraphrase-minilm",
+      0
+    ],
+    [
+      "question",
+      "consensus",
+      0
+    ],
+    [
+      "fields",
+      "e5-small",
+      0
+    ],
+    [
+      "fields",
+      "paraphrase-minilm",
+      0
+    ],
+    [
+      "fields",
+      "e5-small",
+      1
+    ],
+    [
+      "fields",
+      "e5-small",
+      2
+    ]
+  ],
+  "max_steps_per_method": 64,
+  "seconds_per_block": 1200,
+  "design": "Same known partial and disjoint question blocks. Blind question proposals with E5, MiniLM and consensus. Every field verifier sees the full same list, no shortlist or pairing. Require all four reciprocal links, then intersect with each proposal. Both single encoders verify. Repeat whole E5 after side-specific circular shifts and independent permutations by hash. Verify identical source and target evidence after undoing both. Rotate order, preview and at least one denial each call, parity for first partial E5 field verification. Seal before joining labels. No retries.",
+  "primary": "Compare consensus then E5 to each solo using its own verifier under 64 total steps per block/view, 10 per wrong and one per omitted available source. Require lower partial loss than both and defer, paired bootstrap lower bounds above zero, >=98% precision with decisions each partial block, no disjoint links, stable controls and original question parity. Report every cross and verifier alone, costs and marginal errors. No promotion."
+}

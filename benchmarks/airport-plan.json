@@ -1,0 +1,45 @@
+{
+  "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "helpers": {
+    "airport_inventory.py": "88f343e529736747791d7c47465597a7e508274fb7b1766b690eaaddf6e659a1",
+    "airport_reference.py": "4d6cf2321b1216c61ae645ac36cb79b2947792bfd12874b54e7fdedeaccc4672",
+    "wheel_inventory.py": "8595fb0f888b196663d1b4e627a05354fbd7be9a54e8d30b737b4022580b4d59",
+    "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+    "isolation_probe.py": "baef16422f7bd164c8f02a5336391f901839c1f31cd77c6bbf5c66bc3d551c55",
+    "disconnected_trial.py": "18ed05971ff11b4a8f7e2cee97759c37c1d5014a044ba06bf9c381dc67f3299b"
+  },
+  "dataset": "d8a9cee539e81664fd926483579c010b4d0f861da198e9b13f66f2938a931f89",
+  "revision": "d1f7235c9ac8b4356cc8626fd2d70604a241a25a",
+  "license": "Public Domain",
+  "source": "https://raw.githubusercontent.com/davidmegginson/ourairports-data/d1f7235c9ac8b4356cc8626fd2d70604a241a25a/airports.csv",
+  "engine": "8e0483c52375cca8781738d9197d6e43057c5a4d90cb8d9f01e22f1ae8b173a6",
+  "admission": {
+    "MODEL_POOL_CONSUMER": "inventory",
+    "MODEL_POOL_MIN_RISK": "critical",
+    "MODEL_POOL_EXCLUDE": "embed"
+  },
+  "other": {
+    "MODEL_POOL_CONSUMER": "separate",
+    "MODEL_POOL_MIN_RISK": "critical",
+    "MODEL_POOL_EXCLUDE": "classify"
+  },
+  "hardware": "9eb1cfbbda615065bf03003a804b4a22738e5358ad142ed6187afd41d85c4972",
+  "partition": "e9211253850979541b36c9cafc6fb18daef3d890da2e7f5d50c20127bb63d7fe",
+  "reference": "f3b7c8bf11f6a3c810d64d6143acdf8813dab5bf66cf08256eb04ac0bbb74985",
+  "arrow": "26.0.1",
+  "entries": 86582,
+  "cases": 17,
+  "policy": {
+    "max_seconds": 20,
+    "max_mib": 1024,
+    "max_threads": 1,
+    "max_steps": 2
+  },
+  "case_seconds": 240,
+  "prompts": {
+    "pt": "Calcula as estat\u00edsticas",
+    "en": "Calculate statistics"
+  },
+  "scope": "All rows, every continent, every type and each scheduled service flag separately. One connected group. Count by iso_country with unique id. Overlapping queries. No tuning. Unmodified CSV. No aviation use.",
+  "audit": "Preview, analyze and automatic PT/EN with CLI on all. Two stdio identities, one shared empty store in isolated network. Verify recount, wrong consumer, exclusion, step limit, wrong coverage and revocation. Check stderr and RPC markers. Measure main Linux VmHWM and wall time."
+}

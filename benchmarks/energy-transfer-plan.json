@@ -1,0 +1,122 @@
+{
+  "lock": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "engine": "5a436d18010b7a6064d7c92569c5dd82554086f297bc67f0b7d5008199030649",
+  "sources": {
+    "tetouan": {
+      "id": 849,
+      "file": "Tetuan City power consumption.csv",
+      "url": "https://archive.ics.uci.edu/static/public/849/power+consumption+of+tetouan+city.zip",
+      "doi": "https://doi.org/10.24432/C5B034",
+      "credit": "A. Salam and A. El Hibaoui. Power Consumption of Tetouan City. UCI, 2018. CC BY 4.0.",
+      "zip": "3c4bf684161180937043a9fb65701a83d44b740b0d42f0492b6e7aec57ddbbfe",
+      "csv": "ca8b2f30cf07dd872cb7f2aa45dac110ee38dbe5fc5910a6ff4bcc530dae3a40",
+      "rows": 52416,
+      "minutes": 10,
+      "series": [
+        "zone1",
+        "zone2",
+        "zone3"
+      ],
+      "conversion": "Six consecutive readings per hour, arithmetic mean per zone in original power units. All zones count as one origin."
+    },
+    "steel": {
+      "id": 851,
+      "file": "Steel_industry_data.csv",
+      "url": "https://archive.ics.uci.edu/static/public/851/steel+industry+energy+consumption.zip",
+      "doi": "https://doi.org/10.24432/C52G8C",
+      "credit": "Sathishkumar V E, C. Shin and Y. Cho. Steel Industry Energy Consumption. UCI, 2021. CC BY 4.0.",
+      "zip": "d82d28b33780ff1582507fcf08ae764ff648af459d58234370c551e62aadeaef",
+      "csv": "9b1cee6f9cb9cd9df2b95814ca90a9a2ff15b7f5f1fba0fae3c643e82072eacc",
+      "rows": 35040,
+      "minutes": 15,
+      "series": [
+        "steel"
+      ],
+      "conversion": "Sum four consecutive Usage_kWh values per hour. Treat midnight at end of each group of 96 records as the last interval of that reporting day. Verify date, time and NSM before use."
+    }
+  },
+  "helpers": {
+    "energy_transfer.py": "abca52be4096a6dbf1f280f8a7c2c926e3e6e8b0e66d45f621b247896667ae7a",
+    "energy_score.py": "eb74131e7d6360b55af094920009ade40dca29cee3d77a1c68266c4bae36234a",
+    "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+    "disconnected_trial.py": "18ed05971ff11b4a8f7e2cee97759c37c1d5014a044ba06bf9c381dc67f3299b",
+    "isolation_probe.py": "baef16422f7bd164c8f02a5336391f901839c1f31cd77c6bbf5c66bc3d551c55",
+    "olm_review.py": "98690e3d0dcd8bcf43acbe21e33c7c2f72818ac4308ee40ba89f040860118780",
+    "paired.py": "ee9014bfa4bc4918b30dd8bed73a5e658c404b1938ca7122a8039216bfe34516"
+  },
+  "hardware": "9eb1cfbbda615065bf03003a804b4a22738e5358ad142ed6187afd41d85c4972",
+  "population": {
+    "zone1": {
+      "hours": 8736,
+      "cases": 1316,
+      "tail": 0,
+      "partition": "fa58a55a0fa3949a335707ba6e21e755b474faaa51f5697616ac84c56d30945a"
+    },
+    "zone2": {
+      "hours": 8736,
+      "cases": 1316,
+      "tail": 0,
+      "partition": "fa58a55a0fa3949a335707ba6e21e755b474faaa51f5697616ac84c56d30945a"
+    },
+    "zone3": {
+      "hours": 8736,
+      "cases": 1316,
+      "tail": 0,
+      "partition": "fa58a55a0fa3949a335707ba6e21e755b474faaa51f5697616ac84c56d30945a"
+    },
+    "steel": {
+      "hours": 8760,
+      "cases": 1320,
+      "tail": 0,
+      "partition": "3b74b4945643ca56f687ba86f6cbd1e8d27f4e5f60d36b773cd003664876b798"
+    }
+  },
+  "history": 840,
+  "step": 6,
+  "period": 24,
+  "policy": {
+    "max_seconds": 60,
+    "max_threads": 1,
+    "max_mib": 1024,
+    "max_steps": 2
+  },
+  "case_seconds": 300,
+  "clients": 4,
+  "modes": [
+    "capacity_alert",
+    "capacity_cost"
+  ],
+  "costs": [
+    {
+      "miss": 5,
+      "false_alarm": 1
+    },
+    {
+      "miss": 1,
+      "false_alarm": 1
+    },
+    {
+      "miss": 20,
+      "false_alarm": 1
+    }
+  ],
+  "rules": [
+    "point",
+    "band",
+    "level_transfer",
+    "analog",
+    "seasonal_naive",
+    "phase_rate",
+    "observed",
+    "phase_residual",
+    "residual",
+    "neighbors"
+  ],
+  "prompts": [
+    "Previs\u00e3o e folga de capacidade",
+    "Forecast and headroom"
+  ],
+  "scope": "Supplement to Q01, two new sources. All complete six-hour windows after first 35 days. No future, calendar, load labels or exogenous variables. Fixed 95th order quantile on initial hourly observations by series. No tuning. A strict excess at any future step is one event.",
+  "comparison": "Primary cost FP + 5 FN per horizon. Same input and budget. Alternate the order of the current selector and the new horizon alert. Sensitivity to miss prices 1 and 20 in same new call. Compare each issued rule, silence and constant alert. Replay leave-one-rule-out selection from historical losses only. Report policy controls as joint analysis, no latency credit for shared outputs. Count newly correct, lost and common errors. Unit of replication is source.",
+  "audit": "Preview and analyze every request over isolated stdio. One client per series. First window and every 112th thereafter via PT and EN ask and CLI too. Test critical refusal in audits. Verify reconstruction, dependencies, proponent count, peaks, step and resource limits. Seal predictions before outcome comparison. Total deadline includes setup and scoring. No failed case may be silently dropped."
+}

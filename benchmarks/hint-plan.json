@@ -1,0 +1,52 @@
+{
+  "arms": {
+    "single": "ed226eaa3b4323ef382fb2bee79067ffb8c78347faee74bb99d025c3a0738a08",
+    "team": "c61ea8bf5e8ed9f6258f34690aa7c1ee4bd0d46895d7f52e0032d32e272f2d1b"
+  },
+  "build": "1571b68181612ce25bf6c93c421edcb0b901340441e7571a621a548dd4a17295",
+  "controls": [
+    "e5.unanimous",
+    "bm25.unanimous"
+  ],
+  "deciders": [
+    "e5.majority",
+    "e5.unanimous",
+    "bm25.majority",
+    "bm25.unanimous",
+    "pair.majority",
+    "pair.unanimous",
+    "sparse",
+    "withhold"
+  ],
+  "evaluation": "Exact trimmed labels, unseen means unsupported. Report case-only differences separately. Both full and casefold whitespace disjoint views. Pair savings by true intent, 2000 cluster bootstrap samples. True positive costs 0, abstention on supported costs 1, all errors cost 1, 10 or 50. Require build primary on each service and view. No training or actions.",
+  "helpers": {
+    "../examples/example_vote.py": "3374e914fc4fa1218fdb3f1cfa1f63f1d98215bd942871e3665dc186808042d2",
+    "../examples/field_search.py": "2a34387c53b837395762a06a739d5cb5d50bec3c43c03f1a6d171a14c08b9a2e",
+    "../examples/passage_index.py": "a3d53e6e30b20ae95bdc3d2d51bb90ed55eac288bf1bf8ff02031e9c98658b3d",
+    "../examples/semantic_index.py": "97bc156467fffc5cc2375f0055b39e5ebb2a854a6c108253d9060177d0af418f",
+    "../examples/sparse_vote.py": "565ebbf9da2c0863e57aeac3704c8df05fb5cfab24665fc796ce94bacf2beb81",
+    "banking_score.py": "485f3146a3788b1cfe4241b07eed15e9d18d3aea7089da2c1c99a1f84940c4eb",
+    "hint_score.py": "45d9a1aa5dbfbab50662ce6494963e6a0a734afa5cb64d33a03f695d551996f9",
+    "hint_trial.py": "257b3e18905dacf6ea6b3623656eb97392126c106708ac4fc024186c80143c83",
+    "minds_replay.py": "ba922024e898d4781a9782c4fbce06b5e8e99952d8c5363b14edb257b94ed797",
+    "minds_trial.py": "1fabf544eb6fca53e3a082269620ab333d31888e787e0661e83c89b1e178d3df",
+    "paired.py": "ee9014bfa4bc4918b30dd8bed73a5e658c404b1938ca7122a8039216bfe34516"
+  },
+  "implementation": "bed23e4a5487d431914ee6095a5609ebe9b5285d60c4c3c399006691c8126203",
+  "policy": {
+    "exclude": [
+      "embed"
+    ],
+    "max_mib": 2048,
+    "max_seconds": 60,
+    "max_steps": 1,
+    "max_threads": 1
+  },
+  "primary": "pair.unanimous",
+  "prompts": [
+    "Reordena as listas",
+    "Rerank the lists"
+  ],
+  "retrieval": "Top 16 stable positions per provider. MCP rank_fusion without reservation returns eight. Compare to local reference, audit all ranks and evidence. PT, EN and CLI on first and last query per service. Compare E5 ranks across independent builds.",
+  "voting": "First eight distinct uncontested texts required for majority (>4) or unanimity. Sparse secondary requires both leading prefixes of length min(8, uncontested distinct examples in class), minimum three, to be distinct, uncontested and unanimous for the same label. No minimum-score tuning."
+}

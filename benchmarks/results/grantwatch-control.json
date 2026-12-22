@@ -1,0 +1,103 @@
+{
+  "events": [
+    {
+      "server": 1,
+      "started": 7,
+      "worker": 6
+    },
+    {
+      "server": 1,
+      "started": 7,
+      "worker": 6
+    }
+  ],
+  "foreign_denied": 8,
+  "helpers": {
+    "audited_pairs.py": "b9be25d5b47f1234538b3b86f6258d9f8d82f09f976ef40e0a520da63a8e6fbf",
+    "bitext.py": "5086f4555add6872f75efa2f24ff61c3d6386e2e8e3fdc6e629716dfea6134e0",
+    "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+    "context_isolation.py": "9c26d03f011f7aaf3c57eadfc8c8c2a19549fbdeb2c73318ffd283e0e59aa9af",
+    "context_migration.py": "1eb64558a732ccbcd448c2e835911bfb0ddd84bd9fbf2e90b524cd063e57e007",
+    "disconnected_trial.py": "18ed05971ff11b4a8f7e2cee97759c37c1d5014a044ba06bf9c381dc67f3299b",
+    "grant_watch.py": "470dc6503721a17c3659802d3455fab6274b54bcb98f7083067e8bfe146b909c",
+    "isolation_probe.py": "baef16422f7bd164c8f02a5336391f901839c1f31cd77c6bbf5c66bc3d551c55",
+    "observation/sitecustomize.py": "26a6d6947dd04ee680b497ec7c1fb10d3ef3a7e7a5737e3db4ec78085bd0c235"
+  },
+  "inputs": "0fe5f518dd7abecf52df878a34519d2981c0fa4d1aa5f9b2116af9e56bd2ea94",
+  "models": {
+    "e5-small": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "paraphrase-minilm": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42"
+  },
+  "network": {
+    "external_ipv6_routes": 0,
+    "interfaces": [
+      "lo"
+    ],
+    "ipv4_routes": 0
+  },
+  "peer_busy": 4,
+  "peer_native": 4,
+  "policy": {
+    "include_intermediate": true,
+    "max_mib": 3500,
+    "max_seconds": 120,
+    "max_steps": 36,
+    "max_threads": 2
+  },
+  "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "restored": [
+    "paraphrase-minilm",
+    "e5-small"
+  ],
+  "revocations": [
+    {
+      "owner": 0,
+      "phase": "return",
+      "return_ms": 2589.798,
+      "revoked_index": 1,
+      "workers": 2
+    },
+    {
+      "owner": 1,
+      "phase": "return",
+      "return_ms": 2830.589,
+      "revoked_index": 1,
+      "workers": 2
+    },
+    {
+      "owner": 0,
+      "phase": "return",
+      "return_ms": 2472.802,
+      "revoked_index": 0,
+      "workers": 2
+    },
+    {
+      "owner": 1,
+      "phase": "return",
+      "return_ms": 2884.84,
+      "revoked_index": 0,
+      "workers": 2
+    }
+  ],
+  "revoked_denied": 8,
+  "scope": "Two local stdio processes, trusted launcher, synthetic TXT inputs and real CPU weights. Return time is measured from withdrawal to the RPC response. No same-user OS isolation claim.",
+  "settings": [
+    {
+      "MODEL_POOL_CONSUMER": "audit-first",
+      "MODEL_POOL_EXCLUDE_MODELS": "e5-small",
+      "MODEL_POOL_NATIVE_SLOT": "1",
+      "MODEL_POOL_QUEUE_MS": "0",
+      "MODEL_POOL_QUEUE_PER_CONSUMER": "0",
+      "MODEL_POOL_WAIT_MS": "0"
+    },
+    {
+      "MODEL_POOL_CONSUMER": "audit-second",
+      "MODEL_POOL_EXCLUDE_MODELS": "paraphrase-minilm",
+      "MODEL_POOL_NATIVE_SLOT": "1",
+      "MODEL_POOL_QUEUE_MS": "0",
+      "MODEL_POOL_QUEUE_PER_CONSUMER": "0",
+      "MODEL_POOL_WAIT_MS": "0"
+    }
+  ],
+  "wheel": "340c81cc9173b2e72b687fe14efb764dc1a9018070d9f96545fdaac3cbd2f522"
+}

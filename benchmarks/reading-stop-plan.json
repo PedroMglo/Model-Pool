@@ -1,0 +1,61 @@
+{
+  "adapter": "76cff27d7fb623ca916716f4e6def5e8ccbe3e8a1fd5ca15d261854bbe41f8b2",
+  "arms": [
+    "lexical",
+    "pool",
+    "stop"
+  ],
+  "articles": 48,
+  "base": "d4abc48ff869805537ed151fafa7b5f400dac7a16ddb95d5ad4cf0b434986170",
+  "case_seconds": 660,
+  "design": "Same article, English question and policy for all three real MCP arms. Cooperative + pool, with embeddings disabled, default escalation, or optional lexical margin stop. Preview each. Rotate order by article. Every twelfth case checks ask PT/EN and CLI parity for stop. Four separate stores, one stdio connection each. No retries. Seal before scoring.",
+  "development": "8035b1f63ff803b5ad2511ebf725959ed978d5eebb912eab2cfd43040f79a321",
+  "engine": "4ff3c6a636fb714be044dbe7b6f6155eb8a7052ee69103a7586bcdaa8655b0f4",
+  "hardware": "b078f061d1ed280272af558b93dc7cc4d228cc19f3b5f96227f49dd222c991ad",
+  "helpers": {
+    "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+    "disconnected_trial.py": "18ed05971ff11b4a8f7e2cee97759c37c1d5014a044ba06bf9c381dc67f3299b",
+    "mmlong_rank.py": "fd47c9f8e890b2f40492ec9fd6d9b11c9548d0a6ec41859c674bdede94011aff",
+    "olm_review.py": "98690e3d0dcd8bcf43acbe21e33c7c2f72818ac4308ee40ba89f040860118780",
+    "paired.py": "ee9014bfa4bc4918b30dd8bed73a5e658c404b1938ca7122a8039216bfe34516",
+    "retrieval_diagnostic.py": "6a0fb6d17b0e251ddd34afc5804bddab14dbec630474582d7b60989852fc87f7",
+    "squad_context_score.py": "f6552ffdf1e420078dde9fb30b2f900c0d7fb35476677397bd8dad21b9dfecf4"
+  },
+  "inventory": "b0e1608c017dfae7b412f9345391c73dd5ad7f8f3d79bca8a14cd1a389445fa6",
+  "isolation": {
+    "external_ipv6_routes": 0,
+    "interfaces": [
+      "lo"
+    ],
+    "ipv4_routes": 0
+  },
+  "jobs": 4,
+  "license": "SQuAD 1.1 by Rajpurkar et al., CC BY-SA 4.0. Local analysis only. Line breaks replaced by single spaces without changing offsets.",
+  "metrics": "Primary count with a complete answer span inside three neighbouring passages. Compare stop to default escalation and lexical. Report first passage, loads, steps, timing, article bootstrap and terminal errors. Require no lost spans or additional failures, parity, fewer loads and lower total latency. Require >=98% precision among automatic lexical stops, with coverage. Secondary screen all unused questions via deterministic function alone for false stops. No promotion.",
+  "pins": {
+    "e5-small": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "mmarco-minilm": "1427fd652930e4ba29e8149678df786c240d8825",
+    "paraphrase-minilm": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42"
+  },
+  "policy": {
+    "max_mib": 3500,
+    "max_seconds": 90,
+    "max_steps": 3,
+    "max_threads": 2
+  },
+  "policy_stop": {
+    "maximum_document_fraction": 0.25,
+    "minimum_passages": 4,
+    "minimum_rare": 2,
+    "minimum_score_ratio": 1.75,
+    "minimum_terms": 3,
+    "name": "lexical_margin",
+    "status": "experimental"
+  },
+  "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "sample": "2fd98dd725569241317417a0c532a753c3b7d8cb8bdfe5c4551b9124d4c15f7b",
+  "scope": "SQuAD 1.1 development articles reused. Remove every query matching any previous selected question after strip and casefold. One new question per article by lowest hash of [stop, hashed ID]. No claim of independent domains or model training isolation.",
+  "sha256": "95aa6a52d5d6a735563366753ca50492a658031da74f301ac5238b03966972c9",
+  "source": "https://raw.githubusercontent.com/rajpurkar/SQuAD-explorer/240e165ab706d95bd4323653bb92421f446208cf/dataset/dev-v1.1.json",
+  "unused": 10521
+}

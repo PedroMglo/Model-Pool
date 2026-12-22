@@ -1,0 +1,39 @@
+{
+  "lock": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "attribution": "SciFact, Wadden et al. (2020). BEIR, Thakur et al. (2021). S2ORC, Lo et al. (2020).",
+  "terms": "https://github.com/allenai/scifact/blob/master/LICENSE.md",
+  "licenses": {"claims": "CC BY 4.0", "corpus": "ODC-By 1.0"},
+  "archives": {
+    "scifact.zip": {
+      "url": "https://public.ukp.informatik.tu-darmstadt.de/thakur/BEIR/datasets/scifact.zip",
+      "bytes": 2816079,
+      "sha256": "536e14446a0ba56ed1398ab1055f39fe852686ecad24a6306c80c490fa8e0165",
+      "members": {
+        "scifact/qrels/test.tsv": "0864bb985e0ca2367ba217977e72004d549054b2b06666ed9d4825ac7c21284c",
+        "scifact/queries.jsonl": "8ff84a7c903f722981cd8d595c022660140c51867b27608a6d4910db86080313",
+        "scifact/corpus.jsonl": "dec31c8182f3d744c7d2c09423756fd1d17cbef75808db13ba01cc0aab4d1ac6"
+      }
+    },
+    "data.tar.gz": {
+      "url": "https://scifact.s3-us-west-2.amazonaws.com/release/latest/data.tar.gz?versionId=8LiW3OUBLBvhehDzrRdGD1ibIaXL.6PQ",
+      "bytes": 3115079,
+      "sha256": "11c621288d41ac144d29b13b0f8503b3820b7d6e8b1f6ff24dff335c196d76be",
+      "members": {
+        "data/claims_dev.jsonl": "86f0435d08fdb65d1aa41d1472684f57e6e71930626497bdf4d7a9ec1a632217",
+        "data/corpus.jsonl": "b8d6c89624cb2ed74dee8938effc4f5d8bd2086887880af8110d64be4ceade62"
+      }
+    }
+  },
+  "split": "BEIR test 300. SciFact dev 300. Separate tasks with shared claims.",
+  "retrieval": {
+    "engine": "97aebea802bf084c1ced330002e027d1d82ca24ce5c1fdb4a61d0b8a5f320967",
+    "embed": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "rerank": "1427fd652930e4ba29e8149678df786c240d8825",
+    "policy": {"max_steps": 1, "max_seconds": 60, "max_threads": 1, "max_mib": 3072},
+    "case_seconds": 1200,
+    "cost_rule": "Total CPU worker wall time for indexing and query batches divided by 300, plus per-query reranking and evaluator time. Every request runs cold.",
+    "methods": "BM25 k1=1.2 b=0.75. Max E5 cosine over consecutive passages up to 360 tokens. Reorder best 16 documents with mMARCO on their winning passage. Title followed by abstract. No labels or identifiers in the input.",
+    "language": "en",
+    "workers": 4
+  }
+}

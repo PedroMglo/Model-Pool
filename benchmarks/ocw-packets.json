@@ -1,0 +1,373 @@
+{
+  "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "adapter": "7e1e9e000a760a5bfb3823dd17c194f694ecec007b2ec4b62bcac166b7ef9b09",
+  "tools": {
+    "ffmpeg": "757a44ee07cab8e00a991643feb5d471305bb9baf045c79c69b03e42ff0a1256",
+    "ffprobe": "4e45d165d7fb8777d8e8d2d8cbee36b42600b0c3a3835e760d1602e81526900d"
+  },
+  "video": "https://archive.org/download/MIT6.0001F16/MIT6_0001F16_Lecture_01_300k.mp4",
+  "captions": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/a746f6bc380f5e6d807ffff5f56cd877_nykOeWgQcHM.vtt",
+  "license": "CC BY-NC-SA 4.0, MIT OpenCourseWare. 6.0001 Fall 2016, Lecture 1, Ana Bell.",
+  "original": "06236664b370ca2309aa5e74918a36a39512fad690ad9938d50b776217c02dcf",
+  "reference": "404eb34eff454f97932952f677ce4bec0457488616dc5548ed8be81f70210a9f",
+  "duration": 2585.964,
+  "command": "ffmpeg -v error -nostdin -n -i lecture.mp4 -map 0:v:0 -map 0:a:0 -map_metadata -1 -map_chapters -1 -sn -dn -c copy -f segment -segment_time 120 -reset_timestamps 1 clips/%03d.mp4",
+  "totals": {
+    "a": 121215,
+    "v": 77498
+  },
+  "clips": [
+    {
+      "file": "000.mp4",
+      "sha256": "00937ef4a1af1ca0f6f13cde6b2f7e3df9e6aff31b660044f35a441baaf271df",
+      "start": 0.022,
+      "duration": 121.632133,
+      "a": {
+        "packets": 5699,
+        "offset": 0.0,
+        "drift": 0.0
+      },
+      "v": {
+        "packets": 3644,
+        "offset": -0.0,
+        "drift": 0.0
+      }
+    },
+    {
+      "file": "001.mp4",
+      "sha256": "a6c118ab63772301641b2823dfebfa0fc4959ac1afb0a159ef32ff25fb7be52c",
+      "start": 0.0,
+      "duration": 118.9188,
+      "a": {
+        "packets": 5574,
+        "offset": 121.632125,
+        "drift": 0.0
+      },
+      "v": {
+        "packets": 3564,
+        "offset": 121.632133,
+        "drift": 9.999999974752427e-07
+      }
+    },
+    {
+      "file": "002.mp4",
+      "sha256": "9a7c5b71860961425b12bd503a782b352696288c6ae6cd32747186d04d2bab0f",
+      "start": 0.0,
+      "duration": 128.9288,
+      "a": {
+        "packets": 6044,
+        "offset": 240.550916,
+        "drift": 9.999999974752427e-07
+      },
+      "v": {
+        "packets": 3864,
+        "offset": 240.550933,
+        "drift": 1.0000000258969521e-06
+      }
+    },
+    {
+      "file": "003.mp4",
+      "sha256": "acda68b2cccce57b6cae4986649a514ac6473a09186d416c439ca5e1fc4a4644",
+      "start": 0.0,
+      "duration": 117.6175,
+      "a": {
+        "packets": 5513,
+        "offset": 369.479708,
+        "drift": 9.999999974752427e-07
+      },
+      "v": {
+        "packets": 3525,
+        "offset": 369.479733,
+        "drift": 9.999999974752427e-07
+      }
+    },
+    {
+      "file": "004.mp4",
+      "sha256": "5694bc762f68e61d43b7a1346d166f207a774a409ea2d599a8be736e95ab3154",
+      "start": 0.0,
+      "duration": 113.513,
+      "a": {
+        "packets": 5321,
+        "offset": 487.097208,
+        "drift": 9.999999974752427e-07
+      },
+      "v": {
+        "packets": 3402,
+        "offset": 487.097233,
+        "drift": 9.999999974752427e-07
+      }
+    },
+    {
+      "file": "005.mp4",
+      "sha256": "fd41503785426c8316dfe77bbb6303f2e8554fd5b7e5102e789cae5e3df75099",
+      "start": 0.0,
+      "duration": 123.056267,
+      "a": {
+        "packets": 5768,
+        "offset": 600.610625,
+        "drift": 0.0
+      },
+      "v": {
+        "packets": 3688,
+        "offset": 600.610633,
+        "drift": 9.999999974752427e-07
+      }
+    },
+    {
+      "file": "006.mp4",
+      "sha256": "95f1041c63bd427216b50ee6e1db57d4ddf9eeb457997cb2f7c2b2f4b039eb92",
+      "start": 0.0,
+      "duration": 119.152367,
+      "a": {
+        "packets": 5586,
+        "offset": 723.666875,
+        "drift": 0.0
+      },
+      "v": {
+        "packets": 3571,
+        "offset": 723.6669,
+        "drift": 0.0
+      }
+    },
+    {
+      "file": "007.mp4",
+      "sha256": "073030735288393ebca9b2848833db53bba78cb844ee38c90c9aa672604a07e5",
+      "start": 0.0,
+      "duration": 120.086633,
+      "a": {
+        "packets": 5629,
+        "offset": 842.81925,
+        "drift": 0.0
+      },
+      "v": {
+        "packets": 3599,
+        "offset": 842.819266,
+        "drift": 9.999999974752427e-07
+      }
+    },
+    {
+      "file": "008.mp4",
+      "sha256": "d40d62ad1868335950730b29f3c017ed2a2cb0617b38a21ee095beaeb854debc",
+      "start": 0.0,
+      "duration": 123.256467,
+      "a": {
+        "packets": 5777,
+        "offset": 962.905875,
+        "drift": 0.0
+      },
+      "v": {
+        "packets": 3694,
+        "offset": 962.9059,
+        "drift": 0.0
+      }
+    },
+    {
+      "file": "009.mp4",
+      "sha256": "911f9f82d6637bda8b3dd4f290ab8c4520513d63061c179d802a5665694e8758",
+      "start": 0.0,
+      "duration": 115.348,
+      "a": {
+        "packets": 5407,
+        "offset": 1086.162354,
+        "drift": 9.99999883788405e-07
+      },
+      "v": {
+        "packets": 3457,
+        "offset": 1086.162366,
+        "drift": 9.99999883788405e-07
+      }
+    },
+    {
+      "file": "010.mp4",
+      "sha256": "76e2e4e2f577aff515632d683c21bbf76beecb8026bc7b310be06c2f448821fe",
+      "start": 0.0,
+      "duration": 119.786333,
+      "a": {
+        "packets": 5615,
+        "offset": 1201.510916,
+        "drift": 1.0000001111620804e-06
+      },
+      "v": {
+        "packets": 3590,
+        "offset": 1201.510933,
+        "drift": 9.99999883788405e-07
+      }
+    },
+    {
+      "file": "011.mp4",
+      "sha256": "4a9f8234e33c7bb1d75d94f4a4d31c07decdb81b7d36a67cca87c77db6013ebd",
+      "start": 0.0,
+      "duration": 125.7256,
+      "a": {
+        "packets": 5894,
+        "offset": 1321.29725,
+        "drift": 0.0
+      },
+      "v": {
+        "packets": 3768,
+        "offset": 1321.297266,
+        "drift": 9.99999883788405e-07
+      }
+    },
+    {
+      "file": "012.mp4",
+      "sha256": "2f41e710ebd14b40416fc91410367e678e9e7bf56bd38ab5cbdd7a59064f9cbc",
+      "start": 0.0,
+      "duration": 114.6145,
+      "a": {
+        "packets": 5372,
+        "offset": 1447.022854,
+        "drift": 9.99999883788405e-07
+      },
+      "v": {
+        "packets": 3435,
+        "offset": 1447.022866,
+        "drift": 9.99999883788405e-07
+      }
+    },
+    {
+      "file": "013.mp4",
+      "sha256": "3552f7c6acfff9d20b806344af6859d1b9cecd90afe16b4eae7b83d321766b67",
+      "start": 0.0,
+      "duration": 120.7206,
+      "a": {
+        "packets": 5659,
+        "offset": 1561.637354,
+        "drift": 1.0000001111620804e-06
+      },
+      "v": {
+        "packets": 3618,
+        "offset": 1561.637366,
+        "drift": 1.0000001111620804e-06
+      }
+    },
+    {
+      "file": "014.mp4",
+      "sha256": "61cc3ed69d6105b2e5b9b82bd5c50141b1e07932ce6c11619a2cfeaf77c8d75a",
+      "start": 0.0,
+      "duration": 125.158367,
+      "a": {
+        "packets": 5867,
+        "offset": 1682.357958,
+        "drift": 9.99999883788405e-07
+      },
+      "v": {
+        "packets": 3751,
+        "offset": 1682.357966,
+        "drift": 9.99999883788405e-07
+      }
+    },
+    {
+      "file": "015.mp4",
+      "sha256": "46b759d798c4ce4958a68137997f989b84272226b6084f5838c5b6083a7edcea",
+      "start": 0.0,
+      "duration": 112.579133,
+      "a": {
+        "packets": 5277,
+        "offset": 1807.516312,
+        "drift": 1.0000001111620804e-06
+      },
+      "v": {
+        "packets": 3374,
+        "offset": 1807.516333,
+        "drift": 9.99999883788405e-07
+      }
+    },
+    {
+      "file": "016.mp4",
+      "sha256": "6345f502acf3520ebeaec552a7bfbe9c84eb4298f7a32d94589e3acb7b0dbf85",
+      "start": 0.0,
+      "duration": 120.4203,
+      "a": {
+        "packets": 5645,
+        "offset": 1920.095458,
+        "drift": 9.99999883788405e-07
+      },
+      "v": {
+        "packets": 3609,
+        "offset": 1920.095466,
+        "drift": 1.0000001111620804e-06
+      }
+    },
+    {
+      "file": "017.mp4",
+      "sha256": "7ea9cff8ddedab7532fdc668cfa007eb5f7b1691119a78e909882a6eff22750b",
+      "start": 0.0,
+      "duration": 123.6235,
+      "a": {
+        "packets": 5794,
+        "offset": 2040.51575,
+        "drift": 0.0
+      },
+      "v": {
+        "packets": 3705,
+        "offset": 2040.515766,
+        "drift": 1.0000001111620804e-06
+      }
+    },
+    {
+      "file": "018.mp4",
+      "sha256": "e6681e1382fdbba442930530c6d6a99be11234ca20828ca9a158454ec3bb0b29",
+      "start": 0.0,
+      "duration": 121.588133,
+      "a": {
+        "packets": 5700,
+        "offset": 2164.13925,
+        "drift": 0.0
+      },
+      "v": {
+        "packets": 3644,
+        "offset": 2164.139266,
+        "drift": 9.99999883788405e-07
+      }
+    },
+    {
+      "file": "019.mp4",
+      "sha256": "6b93402cff8afc558cca23d8947529de0d9509aa7c2425bca07ddb5f85e5020b",
+      "start": 0.0,
+      "duration": 116.0159,
+      "a": {
+        "packets": 5438,
+        "offset": 2285.727375,
+        "drift": 0.0
+      },
+      "v": {
+        "packets": 3477,
+        "offset": 2285.7274,
+        "drift": 0.0
+      }
+    },
+    {
+      "file": "020.mp4",
+      "sha256": "86634ea3bdaafd33b727a089c140586ee9b338f8e154250a0309fe8cdc564ad8",
+      "start": 0.0,
+      "duration": 122.655867,
+      "a": {
+        "packets": 5750,
+        "offset": 2401.743291,
+        "drift": 9.99999883788405e-07
+      },
+      "v": {
+        "packets": 3676,
+        "offset": 2401.7433,
+        "drift": 0.0
+      }
+    },
+    {
+      "file": "021.mp4",
+      "sha256": "0117cc2a7c3cfe4cbb555662e2b256c8b4e7d70c0ca4d5a4e9df291179b2d69f",
+      "start": 0.0,
+      "duration": 61.564,
+      "a": {
+        "packets": 2886,
+        "offset": 2524.399145,
+        "drift": 1.0000003385357559e-06
+      },
+      "v": {
+        "packets": 1843,
+        "offset": 2524.399166,
+        "drift": 9.99999883788405e-07
+      }
+    }
+  ]
+}

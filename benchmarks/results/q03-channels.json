@@ -1,0 +1,3380 @@
+{
+  "receipt": {
+    "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+    "engine": "4c5295f8223ab3e91a9f0d5434947e34099111fde497c3c678382898e0ad595c",
+    "adapter": "4db127233da5abff5d873cceb0049c7feff077accfdce491c4823193ef37f243",
+    "inventory": "8002e9d8ca846306a81e4b33ce7458e1680543fff9f2dc74bab478584c34c109",
+    "metric": {
+      "window": 100,
+      "version": "opt",
+      "thresholds": 250,
+      "mad_threshold": 3.0
+    },
+    "metric_sha256": "1fcddedf5ada1d5221f39ee568c7fddb9e7181bd7e1c19636c2cbecf40c97707",
+    "policy": {
+      "max_seconds": 60,
+      "max_steps": 1,
+      "max_mib": 1024,
+      "max_threads": 1
+    },
+    "case_seconds": 3600,
+    "prompts": [
+      "Deteta anomalias",
+      "Detect anomalies"
+    ],
+    "helpers": {
+      "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+      "tsb_channels.py": "dc0e66d838993e68417f29e203743625fa4da0465e4accda75b8e3ff79785256",
+      "tsb_inventory.py": "9a8b9355008a68dc56a597d2d08381ae051810f36ad8a0a9ba7f5ff4f21ba8b2",
+      "tsb_review.py": "67fc055267827766a0dd8063ffeb131c747cbc8dd81ed57a2f06cb90270deb0d",
+      "tsb_transfer.py": "ac61f63b637d6e2aeec7552f86dc1e425c726da281f8879e051f57ca4f052457",
+      "tsb_score.py": "09f3b67b59b054cb4dd75fd7f36f91a3e49dd344cec2ad492f7a8bec92d92676",
+      "m4_weekly.py": "7113847163b4a81f3375dc7a84e59fd88e416abbf64ca0721be888e72fda5dfc"
+    },
+    "scope": "All channel manifest series, official splits, 1024 consecutive rows. Exathlon and CATSv2 can share other representations. No independence assumed across channels or series from the same source.",
+    "inputs": "Any channel exceeding 1e9 in absolute value within a window is divided by a power of two until in range. Same input for all methods. No labels or tuning.",
+    "interfaces": "MCP preview and analyze both modes on each block. PT, EN and CLI parity first window. Missing short block scores neutral.",
+    "fusion": "Evaluator minimum of negative isolation score / 0.1 and negative temporal score / 6. Robust reference maximum absolute MAD deviation. Alert above 0 for detectors and fusion or 3 for reference."
+  },
+  "sealed": "45eee154fe55bce241ffb62a0e95d9840ee25a9d6c8479c32c738e09a356f800",
+  "series": {
+    "TSB-AD-M/001_Genesis_id_1_Sensor_tr_4055_1st_15538.csv": {
+      "source": "Genesis",
+      "split": "evaluation",
+      "kind": "M",
+      "n": 16220,
+      "channels": 18,
+      "missing": 0,
+      "scaled_channels": 0,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.009261266346140296,
+          "events": 3,
+          "detected": 3,
+          "alerts": 437,
+          "matched": 4,
+          "event_precision": 0.009153318077803204,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.016544937320493152,
+          "events": 3,
+          "detected": 3,
+          "alerts": 759,
+          "matched": 2,
+          "event_precision": 0.002635046113306983,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.10383699911845005,
+          "events": 3,
+          "detected": 3,
+          "alerts": 620,
+          "matched": 2,
+          "event_precision": 0.0032258064516129032,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.013424786580187129,
+          "events": 3,
+          "detected": 3,
+          "alerts": 359,
+          "matched": 4,
+          "event_precision": 0.011142061281337047,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 42.93094790307805,
+        "temporal": 10.911526098148897,
+        "robust": 0.028688550111837685,
+        "agreement": 53.847490144195035
+      },
+      "windows": 16,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "elapsed": 70.57700378703885,
+      "peak_kib": 134412,
+      "latency": {
+        "retrospective": {
+          "first": 3.2016685710405,
+          "p50": 2.6675590109662153,
+          "p95": 3.2016685710405
+        },
+        "temporal": {
+          "first": 0.8490056139999069,
+          "p50": 0.6451162000303157,
+          "p95": 0.9805083560058847
+        }
+      }
+    },
+    "TSB-AD-M/115_PSM_id_1_Facility_tr_50000_1st_129872.csv": {
+      "source": "PSM",
+      "split": "evaluation",
+      "kind": "M",
+      "n": 217624,
+      "channels": 25,
+      "missing": 0,
+      "scaled_channels": 0,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.13533126977212465,
+          "events": 72,
+          "detected": 59,
+          "alerts": 10790,
+          "matched": 1367,
+          "event_precision": 0.12669138090824839,
+          "event_coverage": 0.8194444444444444
+        },
+        "temporal": {
+          "vus_pr": 0.13392424615877302,
+          "events": 72,
+          "detected": 67,
+          "alerts": 28501,
+          "matched": 3455,
+          "event_precision": 0.12122381670818567,
+          "event_coverage": 0.9305555555555556
+        },
+        "robust": {
+          "vus_pr": 0.12761908991411827,
+          "events": 72,
+          "detected": 66,
+          "alerts": 12766,
+          "matched": 1465,
+          "event_precision": 0.11475795080683064,
+          "event_coverage": 0.9166666666666666
+        },
+        "agreement": {
+          "vus_pr": 0.14013992183893229,
+          "events": 72,
+          "detected": 59,
+          "alerts": 9072,
+          "matched": 1294,
+          "event_precision": 0.14263668430335097,
+          "event_coverage": 0.8194444444444444
+        }
+      },
+      "seconds": {
+        "retrospective": 381.93612837122055,
+        "temporal": 93.77508977102116,
+        "robust": 0.2627482316456735,
+        "agreement": 475.76052496535704
+      },
+      "windows": 213,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "elapsed": 501.83110153704183,
+      "peak_kib": 134840,
+      "latency": {
+        "retrospective": {
+          "first": 1.7042617340339348,
+          "p50": 1.6642898810096085,
+          "p95": 2.657575871970039
+        },
+        "temporal": {
+          "first": 0.48051948996726424,
+          "p50": 0.399071307037957,
+          "p95": 0.6698169609881006
+        }
+      }
+    },
+    "TSB-AD-M/138_CATSv2_id_1_Sensor_tr_16568_1st_16668.csv": {
+      "source": "CATSv2",
+      "split": "evaluation",
+      "kind": "M",
+      "n": 100000,
+      "channels": 17,
+      "missing": 0,
+      "scaled_channels": 0,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.016577561099172838,
+          "events": 3,
+          "detected": 3,
+          "alerts": 2172,
+          "matched": 68,
+          "event_precision": 0.03130755064456722,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.025196512042734247,
+          "events": 3,
+          "detected": 3,
+          "alerts": 2498,
+          "matched": 77,
+          "event_precision": 0.030824659727782224,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.021483199915813534,
+          "events": 3,
+          "detected": 3,
+          "alerts": 693,
+          "matched": 19,
+          "event_precision": 0.027417027417027416,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.02126282862774331,
+          "events": 3,
+          "detected": 3,
+          "alerts": 2346,
+          "matched": 68,
+          "event_precision": 0.028985507246376812,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 177.6182021489949,
+        "temporal": 42.44565586716635,
+        "robust": 0.07527774723712355,
+        "agreement": 220.088795646152
+      },
+      "windows": 98,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "elapsed": 234.72818721900694,
+      "peak_kib": 134848,
+      "latency": {
+        "retrospective": {
+          "first": 1.74200218799524,
+          "p50": 1.7797674559988081,
+          "p95": 2.065988791990094
+        },
+        "temporal": {
+          "first": 0.7038763810414821,
+          "p50": 0.4008630970492959,
+          "p95": 0.7038763810414821
+        }
+      }
+    },
+    "TSB-AD-M/139_CATSv2_id_2_Sensor_tr_5592_1st_5692.csv": {
+      "source": "CATSv2",
+      "split": "evaluation",
+      "kind": "M",
+      "n": 195000,
+      "channels": 17,
+      "missing": 0,
+      "scaled_channels": 0,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.03754385124325421,
+          "events": 10,
+          "detected": 10,
+          "alerts": 4380,
+          "matched": 136,
+          "event_precision": 0.031050228310502283,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.04741977562657621,
+          "events": 10,
+          "detected": 10,
+          "alerts": 5161,
+          "matched": 172,
+          "event_precision": 0.03332687463669831,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.03318393159992327,
+          "events": 10,
+          "detected": 10,
+          "alerts": 1452,
+          "matched": 60,
+          "event_precision": 0.04132231404958678,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.03937665690819806,
+          "events": 10,
+          "detected": 10,
+          "alerts": 4688,
+          "matched": 179,
+          "event_precision": 0.03818259385665529,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 296.1920068868203,
+        "temporal": 66.2014157838421,
+        "robust": 0.12298145570093766,
+        "agreement": 362.43094012106303
+      },
+      "windows": 191,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "elapsed": 380.3045727100107,
+      "peak_kib": 134832,
+      "latency": {
+        "retrospective": {
+          "first": 1.5175113480072469,
+          "p50": 1.5371094879810698,
+          "p95": 1.7434460810036398
+        },
+        "temporal": {
+          "first": 0.34254331298870966,
+          "p50": 0.3348207349772565,
+          "p95": 0.43903345201397315
+        }
+      }
+    },
+    "TSB-AD-M/140_CATSv2_id_3_Sensor_tr_28307_1st_28407.csv": {
+      "source": "CATSv2",
+      "split": "dev",
+      "kind": "M",
+      "n": 400000,
+      "channels": 17,
+      "missing": 0,
+      "scaled_channels": 0,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.07695607827063786,
+          "events": 25,
+          "detected": 25,
+          "alerts": 8797,
+          "matched": 642,
+          "event_precision": 0.07297942480391043,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.07508051963049665,
+          "events": 25,
+          "detected": 25,
+          "alerts": 10563,
+          "matched": 763,
+          "event_precision": 0.07223326706428099,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.07562668986486577,
+          "events": 25,
+          "detected": 25,
+          "alerts": 2921,
+          "matched": 225,
+          "event_precision": 0.07702841492639508,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.07732528535729183,
+          "events": 25,
+          "detected": 25,
+          "alerts": 9365,
+          "matched": 696,
+          "event_precision": 0.07431927389215162,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 860.5238314128364,
+        "temporal": 184.40775335027138,
+        "robust": 0.32669526239624247,
+        "agreement": 1045.0374672333128
+      },
+      "windows": 391,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "elapsed": 1090.7649926079903,
+      "peak_kib": 135384,
+      "latency": {
+        "retrospective": {
+          "first": 2.402828235004563,
+          "p50": 2.178440119023435,
+          "p95": 2.644621070008725
+        },
+        "temporal": {
+          "first": 0.5328498029848561,
+          "p50": 0.44909728603670374,
+          "p95": 0.664478290011175
+        }
+      }
+    },
+    "TSB-AD-M/141_CATSv2_id_4_Sensor_tr_41727_1st_41827.csv": {
+      "source": "CATSv2",
+      "split": "evaluation",
+      "kind": "M",
+      "n": 195000,
+      "channels": 17,
+      "missing": 0,
+      "scaled_channels": 0,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.03902445144092119,
+          "events": 11,
+          "detected": 11,
+          "alerts": 4284,
+          "matched": 114,
+          "event_precision": 0.02661064425770308,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.03670767246585761,
+          "events": 11,
+          "detected": 11,
+          "alerts": 5304,
+          "matched": 149,
+          "event_precision": 0.028092006033182505,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.03342324922426257,
+          "events": 11,
+          "detected": 11,
+          "alerts": 1498,
+          "matched": 48,
+          "event_precision": 0.03204272363150868,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.04393593472912181,
+          "events": 11,
+          "detected": 11,
+          "alerts": 4608,
+          "matched": 139,
+          "event_precision": 0.030164930555555556,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 300.37808944645803,
+        "temporal": 66.29450597288087,
+        "robust": 0.12540232588071376,
+        "agreement": 366.71003901801305
+      },
+      "windows": 191,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "elapsed": 384.71833791199606,
+      "peak_kib": 134864,
+      "latency": {
+        "retrospective": {
+          "first": 1.5399813760304824,
+          "p50": 1.568945212988183,
+          "p95": 1.7161770410020836
+        },
+        "temporal": {
+          "first": 0.44591413100715727,
+          "p50": 0.34104285202920437,
+          "p95": 0.4387813449720852
+        }
+      }
+    },
+    "TSB-AD-M/142_CATSv2_id_5_Sensor_tr_30704_1st_30804.csv": {
+      "source": "CATSv2",
+      "split": "evaluation",
+      "kind": "M",
+      "n": 350000,
+      "channels": 17,
+      "missing": 0,
+      "scaled_channels": 0,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.05092021505396676,
+          "events": 13,
+          "detected": 13,
+          "alerts": 7904,
+          "matched": 434,
+          "event_precision": 0.05490890688259109,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.05164389688570142,
+          "events": 13,
+          "detected": 13,
+          "alerts": 9574,
+          "matched": 509,
+          "event_precision": 0.05316482139126802,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.05126749943045973,
+          "events": 13,
+          "detected": 13,
+          "alerts": 2640,
+          "matched": 161,
+          "event_precision": 0.06098484848484848,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.05350919646022175,
+          "events": 13,
+          "detected": 13,
+          "alerts": 8541,
+          "matched": 472,
+          "event_precision": 0.05526284978339773,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 762.7424293455551,
+        "temporal": 160.6759916000883,
+        "robust": 0.2910084864124656,
+        "agreement": 923.5126902103657
+      },
+      "windows": 342,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "elapsed": 965.6618861270254,
+      "peak_kib": 134956,
+      "latency": {
+        "retrospective": {
+          "first": 2.6659785610390827,
+          "p50": 2.2166209149872884,
+          "p95": 2.7021964080049656
+        },
+        "temporal": {
+          "first": 0.5180473569780588,
+          "p50": 0.45419550297083333,
+          "p95": 0.6377727460348979
+        }
+      }
+    },
+    "TSB-AD-M/143_CATSv2_id_6_Sensor_tr_50000_1st_60232.csv": {
+      "source": "CATSv2",
+      "split": "evaluation",
+      "kind": "M",
+      "n": 200000,
+      "channels": 17,
+      "missing": 0,
+      "scaled_channels": 0,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.025295041818097292,
+          "events": 7,
+          "detected": 7,
+          "alerts": 4437,
+          "matched": 79,
+          "event_precision": 0.01780482307865675,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.025586493550345275,
+          "events": 7,
+          "detected": 7,
+          "alerts": 5432,
+          "matched": 113,
+          "event_precision": 0.02080265095729013,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.03667784942742879,
+          "events": 7,
+          "detected": 7,
+          "alerts": 1499,
+          "matched": 32,
+          "event_precision": 0.02134756504336224,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.02679662541864511,
+          "events": 7,
+          "detected": 7,
+          "alerts": 4810,
+          "matched": 112,
+          "event_precision": 0.023284823284823286,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 304.1750968778506,
+        "temporal": 64.47460958868032,
+        "robust": 0.12473493121797219,
+        "agreement": 368.6880463702837
+      },
+      "windows": 196,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "elapsed": 387.01049834600417,
+      "peak_kib": 134840,
+      "latency": {
+        "retrospective": {
+          "first": 1.4525752329500392,
+          "p50": 1.5480681299814023,
+          "p95": 1.6815028520068154
+        },
+        "temporal": {
+          "first": 0.44436514895642176,
+          "p50": 0.31656646000919864,
+          "p95": 0.39692217303672805
+        }
+      }
+    },
+    "TSB-AD-M/173_GECCO_id_1_Sensor_tr_16165_1st_16265.csv": {
+      "source": "GECCO",
+      "split": "evaluation",
+      "kind": "M",
+      "n": 138521,
+      "channels": 9,
+      "missing": 0,
+      "scaled_channels": 0,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.18828431923108693,
+          "events": 51,
+          "detected": 51,
+          "alerts": 9191,
+          "matched": 89,
+          "event_precision": 0.009683385921009683,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.04729205638560463,
+          "events": 51,
+          "detected": 51,
+          "alerts": 16976,
+          "matched": 96,
+          "event_precision": 0.005655042412818096,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.04221832721976223,
+          "events": 51,
+          "detected": 51,
+          "alerts": 6676,
+          "matched": 50,
+          "event_precision": 0.007489514679448772,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.1830288037047202,
+          "events": 51,
+          "detected": 51,
+          "alerts": 9546,
+          "matched": 115,
+          "event_precision": 0.012046930651581814,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 210.83527082932414,
+        "temporal": 49.23098099150229,
+        "robust": 0.07093953597359359,
+        "agreement": 260.0940466999891
+      },
+      "windows": 136,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "elapsed": 272.3620734020369,
+      "peak_kib": 134136,
+      "latency": {
+        "retrospective": {
+          "first": 1.5631969600217417,
+          "p50": 1.5417247349978425,
+          "p95": 1.6719733150093816
+        },
+        "temporal": {
+          "first": 0.37265890202252194,
+          "p50": 0.34800530603388324,
+          "p95": 0.45398239098722115
+        }
+      }
+    },
+    "TSB-AD-M/174_Exathlon_id_1_Facility_tr_10766_1st_12590.csv": {
+      "source": "Exathlon",
+      "split": "evaluation",
+      "kind": "M",
+      "n": 43066,
+      "channels": 18,
+      "missing": 0,
+      "scaled_channels": 129,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.19505719149624218,
+          "events": 3,
+          "detected": 3,
+          "alerts": 4832,
+          "matched": 579,
+          "event_precision": 0.11982615894039735,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.1887547651683014,
+          "events": 3,
+          "detected": 3,
+          "alerts": 4297,
+          "matched": 829,
+          "event_precision": 0.19292529671864092,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.3810825527265634,
+          "events": 3,
+          "detected": 3,
+          "alerts": 6854,
+          "matched": 284,
+          "event_precision": 0.04143565800992122,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.19239491735376532,
+          "events": 3,
+          "detected": 3,
+          "alerts": 4787,
+          "matched": 559,
+          "event_precision": 0.11677459786922917,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 117.6955185229308,
+        "temporal": 30.45342905074358,
+        "robust": 0.0666037870105356,
+        "agreement": 148.1680924797547
+      },
+      "windows": 43,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "elapsed": 164.3913979040226,
+      "peak_kib": 134368,
+      "latency": {
+        "retrospective": {
+          "first": 2.5740540510159917,
+          "p50": 2.7114762350101955,
+          "p95": 3.0613847320200875
+        },
+        "temporal": {
+          "first": 0.7298501960467547,
+          "p50": 0.6634787869988941,
+          "p95": 1.1074110910412855
+        }
+      }
+    },
+    "TSB-AD-M/175_Exathlon_id_2_Facility_tr_10684_1st_10784.csv": {
+      "source": "Exathlon",
+      "split": "evaluation",
+      "kind": "M",
+      "n": 46656,
+      "channels": 8,
+      "missing": 0,
+      "scaled_channels": 0,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.14908932536992126,
+          "events": 4,
+          "detected": 4,
+          "alerts": 5796,
+          "matched": 206,
+          "event_precision": 0.03554175293305728,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.22551421720744524,
+          "events": 4,
+          "detected": 4,
+          "alerts": 2813,
+          "matched": 80,
+          "event_precision": 0.028439388553146108,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.07690324345936397,
+          "events": 4,
+          "detected": 4,
+          "alerts": 2801,
+          "matched": 147,
+          "event_precision": 0.052481256694037845,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.17195912796690094,
+          "events": 4,
+          "detected": 4,
+          "alerts": 2846,
+          "matched": 151,
+          "event_precision": 0.05305692199578355,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 105.84539183677407,
+        "temporal": 24.50866779923672,
+        "robust": 0.03234612493542954,
+        "agreement": 130.3699461192591
+      },
+      "windows": 46,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "elapsed": 142.87654163799016,
+      "peak_kib": 134288,
+      "latency": {
+        "retrospective": {
+          "first": 2.118705921981018,
+          "p50": 2.2856391330133192,
+          "p95": 2.6264045229763724
+        },
+        "temporal": {
+          "first": 0.5224058059975505,
+          "p50": 0.5224058059975505,
+          "p95": 0.6782160150469281
+        }
+      }
+    },
+    "TSB-AD-M/176_Exathlon_id_3_Facility_tr_10766_1st_12590.csv": {
+      "source": "Exathlon",
+      "split": "evaluation",
+      "kind": "M",
+      "n": 43066,
+      "channels": 31,
+      "missing": 0,
+      "scaled_channels": 251,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.16545234673964632,
+          "events": 3,
+          "detected": 3,
+          "alerts": 3896,
+          "matched": 285,
+          "event_precision": 0.07315195071868583,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.219099146053321,
+          "events": 3,
+          "detected": 3,
+          "alerts": 3339,
+          "matched": 456,
+          "event_precision": 0.13656783468104222,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.2776220985514121,
+          "events": 3,
+          "detected": 3,
+          "alerts": 5180,
+          "matched": 478,
+          "event_precision": 0.09227799227799227,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.165541572658701,
+          "events": 3,
+          "detected": 3,
+          "alerts": 3893,
+          "matched": 285,
+          "event_precision": 0.07320832263036219,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 125.61125361622544,
+        "temporal": 35.923609233868774,
+        "robust": 0.09285605105105788,
+        "agreement": 161.55307102116058
+      },
+      "windows": 43,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "elapsed": 179.31287372403312,
+      "peak_kib": 134972,
+      "latency": {
+        "retrospective": {
+          "first": 2.9334525580052286,
+          "p50": 2.892203103052452,
+          "p95": 3.4939425109769218
+        },
+        "temporal": {
+          "first": 0.9803294719895348,
+          "p50": 0.7566488469601609,
+          "p95": 1.3535192249692045
+        }
+      }
+    },
+    "TSB-AD-M/177_Exathlon_id_4_Facility_tr_11665_1st_13484.csv": {
+      "source": "Exathlon",
+      "split": "evaluation",
+      "kind": "M",
+      "n": 46660,
+      "channels": 18,
+      "missing": 0,
+      "scaled_channels": 138,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.19551920009876314,
+          "events": 3,
+          "detected": 3,
+          "alerts": 3814,
+          "matched": 275,
+          "event_precision": 0.07210277923439957,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.14615179413782717,
+          "events": 3,
+          "detected": 3,
+          "alerts": 5377,
+          "matched": 371,
+          "event_precision": 0.06899758229496002,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.49278118524776005,
+          "events": 3,
+          "detected": 3,
+          "alerts": 6310,
+          "matched": 97,
+          "event_precision": 0.015372424722662441,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.19230206439816291,
+          "events": 3,
+          "detected": 3,
+          "alerts": 3782,
+          "matched": 278,
+          "event_precision": 0.07350608143839238,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 104.45297099684831,
+        "temporal": 29.134979996306356,
+        "robust": 0.05933626595651731,
+        "agreement": 133.60411968099652
+      },
+      "windows": 46,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "elapsed": 147.1016411529854,
+      "peak_kib": 134276,
+      "latency": {
+        "retrospective": {
+          "first": 1.9977660260046832,
+          "p50": 2.265548822004348,
+          "p95": 2.736614835972432
+        },
+        "temporal": {
+          "first": 0.5696586099802516,
+          "p50": 0.5935323470039293,
+          "p95": 0.9300913509796374
+        }
+      }
+    },
+    "TSB-AD-M/178_Exathlon_id_5_Facility_tr_12538_1st_12638.csv": {
+      "source": "Exathlon",
+      "split": "dev",
+      "kind": "M",
+      "n": 129197,
+      "channels": 19,
+      "missing": 0,
+      "scaled_channels": 479,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.1827701210893432,
+          "events": 9,
+          "detected": 9,
+          "alerts": 12794,
+          "matched": 1445,
+          "event_precision": 0.11294356729717055,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.183105397554032,
+          "events": 9,
+          "detected": 9,
+          "alerts": 10725,
+          "matched": 1529,
+          "event_precision": 0.14256410256410257,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.25319124466767046,
+          "events": 9,
+          "detected": 9,
+          "alerts": 13132,
+          "matched": 1359,
+          "event_precision": 0.1034876637222053,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.18217481563419208,
+          "events": 9,
+          "detected": 9,
+          "alerts": 12778,
+          "matched": 1453,
+          "event_precision": 0.11371106589450618,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 217.8814072139212,
+        "temporal": 58.217254724761005,
+        "robust": 0.12846326176077127,
+        "agreement": 276.12760132871335
+      },
+      "windows": 127,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "elapsed": 291.59389453800395,
+      "peak_kib": 134436,
+      "latency": {
+        "retrospective": {
+          "first": 1.5135051329853013,
+          "p50": 1.6998773730010726,
+          "p95": 1.9118391170050018
+        },
+        "temporal": {
+          "first": 0.4402821449912153,
+          "p50": 0.4263336259755306,
+          "p95": 0.7003901299904101
+        }
+      }
+    },
+    "TSB-AD-M/179_Exathlon_id_6_Facility_tr_11665_1st_13484.csv": {
+      "source": "Exathlon",
+      "split": "evaluation",
+      "kind": "M",
+      "n": 46660,
+      "channels": 31,
+      "missing": 0,
+      "scaled_channels": 293,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.11123138195448956,
+          "events": 3,
+          "detected": 3,
+          "alerts": 3433,
+          "matched": 164,
+          "event_precision": 0.04777162831342849,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.10320031990476815,
+          "events": 3,
+          "detected": 3,
+          "alerts": 4212,
+          "matched": 222,
+          "event_precision": 0.05270655270655271,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.1829281409004389,
+          "events": 3,
+          "detected": 3,
+          "alerts": 4859,
+          "matched": 38,
+          "event_precision": 0.00782053920559786,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.11133830055646196,
+          "events": 3,
+          "detected": 3,
+          "alerts": 3429,
+          "matched": 164,
+          "event_precision": 0.04782735491396909,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 87.0382579920115,
+        "temporal": 27.391173089912627,
+        "robust": 0.0745211179018952,
+        "agreement": 114.44224825286074
+      },
+      "windows": 46,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "elapsed": 126.6669725549873,
+      "peak_kib": 135456,
+      "latency": {
+        "retrospective": {
+          "first": 2.1036986699909903,
+          "p50": 1.8899270260008052,
+          "p95": 2.166596658003982
+        },
+        "temporal": {
+          "first": 0.4322682110359892,
+          "p50": 0.5641129579744302,
+          "p95": 0.8685598010197282
+        }
+      }
+    },
+    "TSB-AD-M/180_Exathlon_id_7_Facility_tr_10766_1st_12590.csv": {
+      "source": "Exathlon",
+      "split": "evaluation",
+      "kind": "M",
+      "n": 43066,
+      "channels": 31,
+      "missing": 0,
+      "scaled_channels": 251,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.16545234673964632,
+          "events": 3,
+          "detected": 3,
+          "alerts": 3896,
+          "matched": 285,
+          "event_precision": 0.07315195071868583,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.219099146053321,
+          "events": 3,
+          "detected": 3,
+          "alerts": 3339,
+          "matched": 456,
+          "event_precision": 0.13656783468104222,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.2776220985514121,
+          "events": 3,
+          "detected": 3,
+          "alerts": 5180,
+          "matched": 478,
+          "event_precision": 0.09227799227799227,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.165541572658701,
+          "events": 3,
+          "detected": 3,
+          "alerts": 3893,
+          "matched": 285,
+          "event_precision": 0.07320832263036219,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 126.3812025131192,
+        "temporal": 35.47405720409006,
+        "robust": 0.10172820516163483,
+        "agreement": 161.8720235261717
+      },
+      "windows": 43,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "elapsed": 180.92704231804237,
+      "peak_kib": 134904,
+      "latency": {
+        "retrospective": {
+          "first": 3.136897961026989,
+          "p50": 2.92348103702534,
+          "p95": 3.2631729900022037
+        },
+        "temporal": {
+          "first": 0.752973587019369,
+          "p50": 0.8015411809901707,
+          "p95": 1.2024352680309676
+        }
+      }
+    },
+    "TSB-AD-M/181_Exathlon_id_8_Facility_tr_11663_1st_13482.csv": {
+      "source": "Exathlon",
+      "split": "evaluation",
+      "kind": "M",
+      "n": 46655,
+      "channels": 12,
+      "missing": 0,
+      "scaled_channels": 138,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.14521352532385784,
+          "events": 3,
+          "detected": 3,
+          "alerts": 4499,
+          "matched": 239,
+          "event_precision": 0.0531229162036008,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.14677394302587768,
+          "events": 3,
+          "detected": 3,
+          "alerts": 8003,
+          "matched": 452,
+          "event_precision": 0.05647882044233413,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.540021950255087,
+          "events": 3,
+          "detected": 3,
+          "alerts": 10602,
+          "matched": 477,
+          "event_precision": 0.04499151103565365,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.14187624914763436,
+          "events": 3,
+          "detected": 3,
+          "alerts": 4021,
+          "matched": 208,
+          "event_precision": 0.05172842576473514,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 133.21316908602603,
+        "temporal": 35.402468255197164,
+        "robust": 0.05331729009049013,
+        "agreement": 168.63328615098726
+      },
+      "windows": 46,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "elapsed": 188.4901002870174,
+      "peak_kib": 134156,
+      "latency": {
+        "retrospective": {
+          "first": 4.410853186040185,
+          "p50": 2.8348504150053486,
+          "p95": 3.512388474016916
+        },
+        "temporal": {
+          "first": 0.9531104619964026,
+          "p50": 0.6727412830223329,
+          "p95": 1.396893525030464
+        }
+      }
+    },
+    "TSB-AD-M/182_Exathlon_id_9_Facility_tr_10766_1st_12590.csv": {
+      "source": "Exathlon",
+      "split": "evaluation",
+      "kind": "M",
+      "n": 43066,
+      "channels": 31,
+      "missing": 0,
+      "scaled_channels": 251,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.16545234673964632,
+          "events": 3,
+          "detected": 3,
+          "alerts": 3896,
+          "matched": 285,
+          "event_precision": 0.07315195071868583,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.219099146053321,
+          "events": 3,
+          "detected": 3,
+          "alerts": 3339,
+          "matched": 456,
+          "event_precision": 0.13656783468104222,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.2776220985514121,
+          "events": 3,
+          "detected": 3,
+          "alerts": 5180,
+          "matched": 478,
+          "event_precision": 0.09227799227799227,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.165541572658701,
+          "events": 3,
+          "detected": 3,
+          "alerts": 3893,
+          "matched": 285,
+          "event_precision": 0.07320832263036219,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 135.47286896023434,
+        "temporal": 41.723489784810226,
+        "robust": 0.10573106410447508,
+        "agreement": 177.21620667009847
+      },
+      "windows": 43,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "elapsed": 196.1727877780213,
+      "peak_kib": 134892,
+      "latency": {
+        "retrospective": {
+          "first": 2.692075797007419,
+          "p50": 2.9894948250148445,
+          "p95": 4.215452945034485
+        },
+        "temporal": {
+          "first": 0.7407132110092789,
+          "p50": 0.8733348359819502,
+          "p95": 1.5745046979864128
+        }
+      }
+    },
+    "TSB-AD-M/183_Exathlon_id_10_Facility_tr_11665_1st_13484.csv": {
+      "source": "Exathlon",
+      "split": "evaluation",
+      "kind": "M",
+      "n": 46660,
+      "channels": 18,
+      "missing": 0,
+      "scaled_channels": 138,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.19551920009876314,
+          "events": 3,
+          "detected": 3,
+          "alerts": 3814,
+          "matched": 275,
+          "event_precision": 0.07210277923439957,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.14615179413782717,
+          "events": 3,
+          "detected": 3,
+          "alerts": 5377,
+          "matched": 371,
+          "event_precision": 0.06899758229496002,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.49278118524776005,
+          "events": 3,
+          "detected": 3,
+          "alerts": 6310,
+          "matched": 97,
+          "event_precision": 0.015372424722662441,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.19230206439816291,
+          "events": 3,
+          "detected": 3,
+          "alerts": 3782,
+          "matched": 278,
+          "event_precision": 0.07350608143839238,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 88.93317601719173,
+        "temporal": 23.456890865869354,
+        "robust": 0.05090659100096673,
+        "agreement": 112.40228106477298
+      },
+      "windows": 46,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "elapsed": 124.85769703995902,
+      "peak_kib": 134424,
+      "latency": {
+        "retrospective": {
+          "first": 1.6266570840380155,
+          "p50": 1.9358787959790789,
+          "p95": 2.3537316609872505
+        },
+        "temporal": {
+          "first": 0.5831041749916039,
+          "p50": 0.4932129039661959,
+          "p95": 0.7056838429998606
+        }
+      }
+    },
+    "TSB-AD-M/184_Exathlon_id_11_Facility_tr_11665_1st_13484.csv": {
+      "source": "Exathlon",
+      "split": "evaluation",
+      "kind": "M",
+      "n": 46660,
+      "channels": 18,
+      "missing": 0,
+      "scaled_channels": 138,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.19551920009876314,
+          "events": 3,
+          "detected": 3,
+          "alerts": 3814,
+          "matched": 275,
+          "event_precision": 0.07210277923439957,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.14615179413782717,
+          "events": 3,
+          "detected": 3,
+          "alerts": 5377,
+          "matched": 371,
+          "event_precision": 0.06899758229496002,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.49278118524776005,
+          "events": 3,
+          "detected": 3,
+          "alerts": 6310,
+          "matched": 97,
+          "event_precision": 0.015372424722662441,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.19230206439816291,
+          "events": 3,
+          "detected": 3,
+          "alerts": 3782,
+          "matched": 278,
+          "event_precision": 0.07350608143839238,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 93.45050190697657,
+        "temporal": 24.770787631045096,
+        "robust": 0.05295072088483721,
+        "agreement": 118.23390186909819
+      },
+      "windows": 46,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "elapsed": 130.26698955404572,
+      "peak_kib": 134288,
+      "latency": {
+        "retrospective": {
+          "first": 2.3721091210027225,
+          "p50": 2.012324821029324,
+          "p95": 2.3976226819795556
+        },
+        "temporal": {
+          "first": 0.587685959006194,
+          "p50": 0.5134371879976243,
+          "p95": 0.7227991310064681
+        }
+      }
+    },
+    "TSB-AD-M/185_Exathlon_id_12_Facility_tr_11665_1st_13484.csv": {
+      "source": "Exathlon",
+      "split": "evaluation",
+      "kind": "M",
+      "n": 46660,
+      "channels": 18,
+      "missing": 0,
+      "scaled_channels": 138,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.19551920009876314,
+          "events": 3,
+          "detected": 3,
+          "alerts": 3814,
+          "matched": 275,
+          "event_precision": 0.07210277923439957,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.14615179413782717,
+          "events": 3,
+          "detected": 3,
+          "alerts": 5377,
+          "matched": 371,
+          "event_precision": 0.06899758229496002,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.49278118524776005,
+          "events": 3,
+          "detected": 3,
+          "alerts": 6310,
+          "matched": 97,
+          "event_precision": 0.015372424722662441,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.19230206439816291,
+          "events": 3,
+          "detected": 3,
+          "alerts": 3782,
+          "matched": 278,
+          "event_precision": 0.07350608143839238,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 93.3543075499474,
+        "temporal": 28.11968058918137,
+        "robust": 0.05292818869929761,
+        "agreement": 121.48847804620164
+      },
+      "windows": 46,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "elapsed": 134.44285767298425,
+      "peak_kib": 134328,
+      "latency": {
+        "retrospective": {
+          "first": 2.2086416860111058,
+          "p50": 2.042027365998365,
+          "p95": 2.2953297040075995
+        },
+        "temporal": {
+          "first": 0.6755426910240203,
+          "p50": 0.5841861460357904,
+          "p95": 0.863882708013989
+        }
+      }
+    },
+    "TSB-AD-M/186_Exathlon_id_13_Facility_tr_10766_1st_12590.csv": {
+      "source": "Exathlon",
+      "split": "evaluation",
+      "kind": "M",
+      "n": 43066,
+      "channels": 31,
+      "missing": 0,
+      "scaled_channels": 251,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.16545234673964632,
+          "events": 3,
+          "detected": 3,
+          "alerts": 3896,
+          "matched": 285,
+          "event_precision": 0.07315195071868583,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.219099146053321,
+          "events": 3,
+          "detected": 3,
+          "alerts": 3339,
+          "matched": 456,
+          "event_precision": 0.13656783468104222,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.2776220985514121,
+          "events": 3,
+          "detected": 3,
+          "alerts": 5180,
+          "matched": 478,
+          "event_precision": 0.09227799227799227,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.165541572658701,
+          "events": 3,
+          "detected": 3,
+          "alerts": 3893,
+          "matched": 285,
+          "event_precision": 0.07320832263036219,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 145.7070181230083,
+        "temporal": 40.577827680972405,
+        "robust": 0.09841823700116947,
+        "agreement": 186.30819116096245
+      },
+      "windows": 43,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "elapsed": 207.78657142800512,
+      "peak_kib": 134872,
+      "latency": {
+        "retrospective": {
+          "first": 3.4353247079998255,
+          "p50": 3.4748240730259567,
+          "p95": 4.2430533050210215
+        },
+        "temporal": {
+          "first": 0.7513310500071384,
+          "p50": 0.9001674779574387,
+          "p95": 1.5386085369973443
+        }
+      }
+    },
+    "TSB-AD-M/187_Exathlon_id_14_Facility_tr_6193_1st_6293.csv": {
+      "source": "Exathlon",
+      "split": "evaluation",
+      "kind": "M",
+      "n": 46660,
+      "channels": 16,
+      "missing": 0,
+      "scaled_channels": 189,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.20375549339523885,
+          "events": 6,
+          "detected": 6,
+          "alerts": 3460,
+          "matched": 387,
+          "event_precision": 0.11184971098265896,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.17227462603997232,
+          "events": 6,
+          "detected": 6,
+          "alerts": 6845,
+          "matched": 1126,
+          "event_precision": 0.16449963476990503,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.1449258319968168,
+          "events": 6,
+          "detected": 6,
+          "alerts": 6832,
+          "matched": 1049,
+          "event_precision": 0.15354215456674472,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.2267773637507831,
+          "events": 6,
+          "detected": 6,
+          "alerts": 2854,
+          "matched": 373,
+          "event_precision": 0.1306937631394534,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 86.55272754991893,
+        "temporal": 21.66883789107669,
+        "robust": 0.03959755593677983,
+        "agreement": 108.23344076512149
+      },
+      "windows": 46,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "elapsed": 119.90810116997454,
+      "peak_kib": 134468,
+      "latency": {
+        "retrospective": {
+          "first": 2.3653001050115563,
+          "p50": 1.8714126260019839,
+          "p95": 2.211320389993489
+        },
+        "temporal": {
+          "first": 0.5221438920125365,
+          "p50": 0.43794678803533316,
+          "p95": 0.6996562160202302
+        }
+      }
+    },
+    "TSB-AD-M/188_Exathlon_id_15_Facility_tr_12538_1st_12638.csv": {
+      "source": "Exathlon",
+      "split": "evaluation",
+      "kind": "M",
+      "n": 129197,
+      "channels": 19,
+      "missing": 0,
+      "scaled_channels": 479,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.1827701210893432,
+          "events": 9,
+          "detected": 9,
+          "alerts": 12794,
+          "matched": 1445,
+          "event_precision": 0.11294356729717055,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.183105397554032,
+          "events": 9,
+          "detected": 9,
+          "alerts": 10725,
+          "matched": 1529,
+          "event_precision": 0.14256410256410257,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.25319124466767046,
+          "events": 9,
+          "detected": 9,
+          "alerts": 13132,
+          "matched": 1359,
+          "event_precision": 0.1034876637222053,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.18217481563419208,
+          "events": 9,
+          "detected": 9,
+          "alerts": 12778,
+          "matched": 1453,
+          "event_precision": 0.11371106589450618,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 216.62364945805166,
+        "temporal": 51.918886513100006,
+        "robust": 0.13099234778201208,
+        "agreement": 268.5718807949452
+      },
+      "windows": 127,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "elapsed": 284.40063513297355,
+      "peak_kib": 134408,
+      "latency": {
+        "retrospective": {
+          "first": 1.8163337979931384,
+          "p50": 1.7055030550109223,
+          "p95": 1.876080561953131
+        },
+        "temporal": {
+          "first": 0.4864547519828193,
+          "p50": 0.4044614000013098,
+          "p95": 0.4768886909587309
+        }
+      }
+    },
+    "TSB-AD-M/189_Exathlon_id_16_Facility_tr_11663_1st_13482.csv": {
+      "source": "Exathlon",
+      "split": "evaluation",
+      "kind": "M",
+      "n": 46655,
+      "channels": 12,
+      "missing": 0,
+      "scaled_channels": 138,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.14521352532385784,
+          "events": 3,
+          "detected": 3,
+          "alerts": 4499,
+          "matched": 239,
+          "event_precision": 0.0531229162036008,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.14677394302587768,
+          "events": 3,
+          "detected": 3,
+          "alerts": 8003,
+          "matched": 452,
+          "event_precision": 0.05647882044233413,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.540021950255087,
+          "events": 3,
+          "detected": 3,
+          "alerts": 10602,
+          "matched": 477,
+          "event_precision": 0.04499151103565365,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.14187624914763436,
+          "events": 3,
+          "detected": 3,
+          "alerts": 4021,
+          "matched": 208,
+          "event_precision": 0.05172842576473514,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 114.47527915786486,
+        "temporal": 30.031107608112507,
+        "robust": 0.04490688577061519,
+        "agreement": 144.5209135270561
+      },
+      "windows": 46,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "elapsed": 161.4536787730176,
+      "peak_kib": 134156,
+      "latency": {
+        "retrospective": {
+          "first": 2.974961670988705,
+          "p50": 2.4802913780440576,
+          "p95": 2.974961670988705
+        },
+        "temporal": {
+          "first": 1.1924287849687971,
+          "p50": 0.5783789010019973,
+          "p95": 1.0712516420171596
+        }
+      }
+    },
+    "TSB-AD-M/190_Exathlon_id_17_Facility_tr_12538_1st_12638.csv": {
+      "source": "Exathlon",
+      "split": "evaluation",
+      "kind": "M",
+      "n": 129197,
+      "channels": 19,
+      "missing": 0,
+      "scaled_channels": 479,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.1827701210893432,
+          "events": 9,
+          "detected": 9,
+          "alerts": 12794,
+          "matched": 1445,
+          "event_precision": 0.11294356729717055,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.183105397554032,
+          "events": 9,
+          "detected": 9,
+          "alerts": 10725,
+          "matched": 1529,
+          "event_precision": 0.14256410256410257,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.25319124466767046,
+          "events": 9,
+          "detected": 9,
+          "alerts": 13132,
+          "matched": 1359,
+          "event_precision": 0.1034876637222053,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.18217481563419208,
+          "events": 9,
+          "detected": 9,
+          "alerts": 12778,
+          "matched": 1453,
+          "event_precision": 0.11371106589450618,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 206.67077301145764,
+        "temporal": 48.43495863676071,
+        "robust": 0.12525075615849346,
+        "agreement": 255.13404568331316
+      },
+      "windows": 127,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "elapsed": 269.5726553729619,
+      "peak_kib": 134432,
+      "latency": {
+        "retrospective": {
+          "first": 1.7066432969877496,
+          "p50": 1.6160151259973645,
+          "p95": 1.7838756470009685
+        },
+        "temporal": {
+          "first": 0.39280667999992147,
+          "p50": 0.3772291340283118,
+          "p95": 0.4394220850081183
+        }
+      }
+    },
+    "TSB-AD-M/191_Exathlon_id_18_Facility_tr_11665_1st_13484.csv": {
+      "source": "Exathlon",
+      "split": "evaluation",
+      "kind": "M",
+      "n": 46660,
+      "channels": 18,
+      "missing": 0,
+      "scaled_channels": 138,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.19551920009876314,
+          "events": 3,
+          "detected": 3,
+          "alerts": 3814,
+          "matched": 275,
+          "event_precision": 0.07210277923439957,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.14615179413782717,
+          "events": 3,
+          "detected": 3,
+          "alerts": 5377,
+          "matched": 371,
+          "event_precision": 0.06899758229496002,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.49278118524776005,
+          "events": 3,
+          "detected": 3,
+          "alerts": 6310,
+          "matched": 97,
+          "event_precision": 0.015372424722662441,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.19230206439816291,
+          "events": 3,
+          "detected": 3,
+          "alerts": 3782,
+          "matched": 278,
+          "event_precision": 0.07350608143839238,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 79.17124688497279,
+        "temporal": 21.55083695380017,
+        "robust": 0.046363098022993654,
+        "agreement": 100.7328736364143
+      },
+      "windows": 46,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "elapsed": 110.79305518901674,
+      "peak_kib": 134260,
+      "latency": {
+        "retrospective": {
+          "first": 2.107589449035004,
+          "p50": 1.732037890003994,
+          "p95": 1.884309260000009
+        },
+        "temporal": {
+          "first": 0.41684679803438485,
+          "p50": 0.4482520599849522,
+          "p95": 0.6292322009685449
+        }
+      }
+    },
+    "TSB-AD-M/192_Exathlon_id_19_Facility_tr_11665_1st_13484.csv": {
+      "source": "Exathlon",
+      "split": "evaluation",
+      "kind": "M",
+      "n": 46660,
+      "channels": 18,
+      "missing": 0,
+      "scaled_channels": 138,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.19551920009876314,
+          "events": 3,
+          "detected": 3,
+          "alerts": 3814,
+          "matched": 275,
+          "event_precision": 0.07210277923439957,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.14615179413782717,
+          "events": 3,
+          "detected": 3,
+          "alerts": 5377,
+          "matched": 371,
+          "event_precision": 0.06899758229496002,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.49278118524776005,
+          "events": 3,
+          "detected": 3,
+          "alerts": 6310,
+          "matched": 97,
+          "event_precision": 0.015372424722662441,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.19230206439816291,
+          "events": 3,
+          "detected": 3,
+          "alerts": 3782,
+          "matched": 278,
+          "event_precision": 0.07350608143839238,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 84.15763780887937,
+        "temporal": 25.60584915993968,
+        "robust": 0.047955569927580655,
+        "agreement": 109.77558259194484
+      },
+      "windows": 46,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "elapsed": 120.69430914701661,
+      "peak_kib": 134300,
+      "latency": {
+        "retrospective": {
+          "first": 1.794527577003464,
+          "p50": 1.8224003000068478,
+          "p95": 2.0965657000197098
+        },
+        "temporal": {
+          "first": 0.40855067799566314,
+          "p50": 0.5110371540067717,
+          "p95": 0.8767464240081608
+        }
+      }
+    },
+    "TSB-AD-M/193_Exathlon_id_20_Facility_tr_8898_1st_8998.csv": {
+      "source": "Exathlon",
+      "split": "evaluation",
+      "kind": "M",
+      "n": 46650,
+      "channels": 7,
+      "missing": 0,
+      "scaled_channels": 0,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.13213621458637892,
+          "events": 4,
+          "detected": 4,
+          "alerts": 5316,
+          "matched": 90,
+          "event_precision": 0.016930022573363433,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.1096260548873872,
+          "events": 4,
+          "detected": 4,
+          "alerts": 1657,
+          "matched": 29,
+          "event_precision": 0.017501508750754374,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.07311977504168368,
+          "events": 4,
+          "detected": 4,
+          "alerts": 2303,
+          "matched": 30,
+          "event_precision": 0.013026487190620929,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.15594463270986,
+          "events": 4,
+          "detected": 4,
+          "alerts": 2075,
+          "matched": 56,
+          "event_precision": 0.026987951807228915,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 131.93372235976858,
+        "temporal": 33.97848159482237,
+        "robust": 0.0420847037457861,
+        "agreement": 165.94371023518033
+      },
+      "windows": 46,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "elapsed": 183.11873124004342,
+      "peak_kib": 134288,
+      "latency": {
+        "retrospective": {
+          "first": 3.035093717975542,
+          "p50": 2.793407714983914,
+          "p95": 3.674694068962708
+        },
+        "temporal": {
+          "first": 0.8138953560264781,
+          "p50": 0.7234314029919915,
+          "p95": 1.057887528964784
+        }
+      }
+    },
+    "TSB-AD-M/194_Exathlon_id_21_Facility_tr_6985_1st_7085.csv": {
+      "source": "Exathlon",
+      "split": "evaluation",
+      "kind": "M",
+      "n": 46649,
+      "channels": 12,
+      "missing": 0,
+      "scaled_channels": 191,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.15742173438234747,
+          "events": 5,
+          "detected": 5,
+          "alerts": 2196,
+          "matched": 246,
+          "event_precision": 0.11202185792349727,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.2514808391771381,
+          "events": 5,
+          "detected": 5,
+          "alerts": 3142,
+          "matched": 404,
+          "event_precision": 0.12858052196053468,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.3072550247753115,
+          "events": 5,
+          "detected": 5,
+          "alerts": 1256,
+          "matched": 105,
+          "event_precision": 0.08359872611464968,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.24135663585438857,
+          "events": 5,
+          "detected": 5,
+          "alerts": 1669,
+          "matched": 234,
+          "event_precision": 0.140203714799281,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 139.2790946799796,
+        "temporal": 36.63095520011848,
+        "robust": 0.04663846793118864,
+        "agreement": 175.9325944199809
+      },
+      "windows": 46,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "elapsed": 193.23090570198838,
+      "peak_kib": 134216,
+      "latency": {
+        "retrospective": {
+          "first": 3.2793914990033954,
+          "p50": 3.007636594993528,
+          "p95": 3.6812601319979876
+        },
+        "temporal": {
+          "first": 0.898212616040837,
+          "p50": 0.7801839970052242,
+          "p95": 1.1730623350013047
+        }
+      }
+    },
+    "TSB-AD-M/195_Exathlon_id_22_Facility_tr_10766_1st_12590.csv": {
+      "source": "Exathlon",
+      "split": "dev",
+      "kind": "M",
+      "n": 43066,
+      "channels": 31,
+      "missing": 0,
+      "scaled_channels": 251,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.16545234673964632,
+          "events": 3,
+          "detected": 3,
+          "alerts": 3896,
+          "matched": 285,
+          "event_precision": 0.07315195071868583,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.219099146053321,
+          "events": 3,
+          "detected": 3,
+          "alerts": 3339,
+          "matched": 456,
+          "event_precision": 0.13656783468104222,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.2776220985514121,
+          "events": 3,
+          "detected": 3,
+          "alerts": 5180,
+          "matched": 478,
+          "event_precision": 0.09227799227799227,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.165541572658701,
+          "events": 3,
+          "detected": 3,
+          "alerts": 3893,
+          "matched": 285,
+          "event_precision": 0.07320832263036219,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 122.54628765408415,
+        "temporal": 31.605038637004327,
+        "robust": 0.09440080809872597,
+        "agreement": 154.1718009148026
+      },
+      "windows": 43,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "elapsed": 172.7788201229996,
+      "peak_kib": 134932,
+      "latency": {
+        "retrospective": {
+          "first": 2.922204812988639,
+          "p50": 2.760923621011898,
+          "p95": 3.4554599890252575
+        },
+        "temporal": {
+          "first": 0.60930280899629,
+          "p50": 0.7164476219913922,
+          "p95": 1.05710331001319
+        }
+      }
+    },
+    "TSB-AD-M/196_Exathlon_id_23_Facility_tr_11665_1st_13484.csv": {
+      "source": "Exathlon",
+      "split": "evaluation",
+      "kind": "M",
+      "n": 46660,
+      "channels": 18,
+      "missing": 0,
+      "scaled_channels": 138,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.19551920009876314,
+          "events": 3,
+          "detected": 3,
+          "alerts": 3814,
+          "matched": 275,
+          "event_precision": 0.07210277923439957,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.14615179413782717,
+          "events": 3,
+          "detected": 3,
+          "alerts": 5377,
+          "matched": 371,
+          "event_precision": 0.06899758229496002,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.49278118524776005,
+          "events": 3,
+          "detected": 3,
+          "alerts": 6310,
+          "matched": 97,
+          "event_precision": 0.015372424722662441,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.19230206439816291,
+          "events": 3,
+          "detected": 3,
+          "alerts": 3782,
+          "matched": 278,
+          "event_precision": 0.07350608143839238,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 82.08632698294241,
+        "temporal": 24.413371559872758,
+        "robust": 0.047870762238744646,
+        "agreement": 106.51023033080855
+      },
+      "windows": 46,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "elapsed": 116.64362577500287,
+      "peak_kib": 135332,
+      "latency": {
+        "retrospective": {
+          "first": 1.5787246630061418,
+          "p50": 1.7509404810261913,
+          "p95": 2.0331843299791217
+        },
+        "temporal": {
+          "first": 0.3997074259677902,
+          "p50": 0.5109993430087343,
+          "p95": 0.7514408649876714
+        }
+      }
+    },
+    "TSB-AD-M/197_Exathlon_id_24_Facility_tr_10766_1st_12590.csv": {
+      "source": "Exathlon",
+      "split": "evaluation",
+      "kind": "M",
+      "n": 43066,
+      "channels": 31,
+      "missing": 0,
+      "scaled_channels": 251,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.16545234673964632,
+          "events": 3,
+          "detected": 3,
+          "alerts": 3896,
+          "matched": 285,
+          "event_precision": 0.07315195071868583,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.219099146053321,
+          "events": 3,
+          "detected": 3,
+          "alerts": 3339,
+          "matched": 456,
+          "event_precision": 0.13656783468104222,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.2776220985514121,
+          "events": 3,
+          "detected": 3,
+          "alerts": 5180,
+          "matched": 478,
+          "event_precision": 0.09227799227799227,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.165541572658701,
+          "events": 3,
+          "detected": 3,
+          "alerts": 3893,
+          "matched": 285,
+          "event_precision": 0.07320832263036219,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 111.21750073315343,
+        "temporal": 27.71535093273269,
+        "robust": 0.08042310393648222,
+        "agreement": 138.94884288311005
+      },
+      "windows": 43,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "elapsed": 153.55822617502417,
+      "peak_kib": 134784,
+      "latency": {
+        "retrospective": {
+          "first": 1.9652171889902093,
+          "p50": 2.557557768013794,
+          "p95": 3.0590462630498223
+        },
+        "temporal": {
+          "first": 0.5126525899977423,
+          "p50": 0.6324134860187769,
+          "p95": 0.8856620959704742
+        }
+      }
+    },
+    "TSB-AD-M/198_Exathlon_id_25_Facility_tr_12538_1st_12638.csv": {
+      "source": "Exathlon",
+      "split": "evaluation",
+      "kind": "M",
+      "n": 129197,
+      "channels": 19,
+      "missing": 0,
+      "scaled_channels": 479,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.1827701210893432,
+          "events": 9,
+          "detected": 9,
+          "alerts": 12794,
+          "matched": 1445,
+          "event_precision": 0.11294356729717055,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.183105397554032,
+          "events": 9,
+          "detected": 9,
+          "alerts": 10725,
+          "matched": 1529,
+          "event_precision": 0.14256410256410257,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.25319124466767046,
+          "events": 9,
+          "detected": 9,
+          "alerts": 13132,
+          "matched": 1359,
+          "event_precision": 0.1034876637222053,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.18217481563419208,
+          "events": 9,
+          "detected": 9,
+          "alerts": 12778,
+          "matched": 1453,
+          "event_precision": 0.11371106589450618,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 201.0806800343562,
+        "temporal": 47.11032569670351,
+        "robust": 0.12481031514471397,
+        "agreement": 248.2175376198138
+      },
+      "windows": 127,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "elapsed": 262.4530203170143,
+      "peak_kib": 134380,
+      "latency": {
+        "retrospective": {
+          "first": 1.5837485170341097,
+          "p50": 1.570530823955778,
+          "p95": 1.7467994570033625
+        },
+        "temporal": {
+          "first": 0.421270121994894,
+          "p50": 0.3714513650047593,
+          "p95": 0.41799457400338724
+        }
+      }
+    },
+    "TSB-AD-M/199_Exathlon_id_26_Facility_tr_12538_1st_12638.csv": {
+      "source": "Exathlon",
+      "split": "evaluation",
+      "kind": "M",
+      "n": 129197,
+      "channels": 19,
+      "missing": 0,
+      "scaled_channels": 479,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.1827701210893432,
+          "events": 9,
+          "detected": 9,
+          "alerts": 12794,
+          "matched": 1445,
+          "event_precision": 0.11294356729717055,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.183105397554032,
+          "events": 9,
+          "detected": 9,
+          "alerts": 10725,
+          "matched": 1529,
+          "event_precision": 0.14256410256410257,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.25319124466767046,
+          "events": 9,
+          "detected": 9,
+          "alerts": 13132,
+          "matched": 1359,
+          "event_precision": 0.1034876637222053,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.18217481563419208,
+          "events": 9,
+          "detected": 9,
+          "alerts": 12778,
+          "matched": 1453,
+          "event_precision": 0.11371106589450618,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 199.4230333683663,
+        "temporal": 47.75099479535129,
+        "robust": 0.12334596435539424,
+        "agreement": 247.19974772451678
+      },
+      "windows": 127,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "elapsed": 261.09903993300395,
+      "peak_kib": 135328,
+      "latency": {
+        "retrospective": {
+          "first": 1.5400743310456164,
+          "p50": 1.5611308020306751,
+          "p95": 1.7084752320079133
+        },
+        "temporal": {
+          "first": 0.3659228259930387,
+          "p50": 0.36984541499987245,
+          "p95": 0.4323496530414559
+        }
+      }
+    },
+    "TSB-AD-M/200_Exathlon_id_27_Facility_tr_10766_1st_12590.csv": {
+      "source": "Exathlon",
+      "split": "evaluation",
+      "kind": "M",
+      "n": 43066,
+      "channels": 31,
+      "missing": 0,
+      "scaled_channels": 251,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.16545234673964632,
+          "events": 3,
+          "detected": 3,
+          "alerts": 3896,
+          "matched": 285,
+          "event_precision": 0.07315195071868583,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.219099146053321,
+          "events": 3,
+          "detected": 3,
+          "alerts": 3339,
+          "matched": 456,
+          "event_precision": 0.13656783468104222,
+          "event_coverage": 1.0
+        },
+        "robust": {
+          "vus_pr": 0.2776220985514121,
+          "events": 3,
+          "detected": 3,
+          "alerts": 5180,
+          "matched": 478,
+          "event_precision": 0.09227799227799227,
+          "event_coverage": 1.0
+        },
+        "agreement": {
+          "vus_pr": 0.165541572658701,
+          "events": 3,
+          "detected": 3,
+          "alerts": 3893,
+          "matched": 285,
+          "event_precision": 0.07320832263036219,
+          "event_coverage": 1.0
+        }
+      },
+      "seconds": {
+        "retrospective": 119.51862209907267,
+        "temporal": 32.719677686051,
+        "robust": 0.07913911482319236,
+        "agreement": 152.25472270417958
+      },
+      "windows": 43,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "elapsed": 169.77823453501333,
+      "peak_kib": 134968,
+      "latency": {
+        "retrospective": {
+          "first": 2.739654397009872,
+          "p50": 2.7976828690152615,
+          "p95": 3.1145002769771963
+        },
+        "temporal": {
+          "first": 0.6550906639895402,
+          "p50": 0.7113692739512771,
+          "p95": 1.213195906020701
+        }
+      }
+    },
+    "TSB-AD-U/286_CATSv2_id_1_Sensor_tr_17792_1st_17892.csv": {
+      "source": "CATSv2",
+      "split": "evaluation",
+      "kind": "U",
+      "n": 300000,
+      "channels": 1,
+      "missing": 0,
+      "scaled_channels": 0,
+      "metrics": {
+        "retrospective": {
+          "vus_pr": 0.04588575434736922,
+          "events": 19,
+          "detected": 19,
+          "alerts": 13517,
+          "matched": 544,
+          "event_precision": 0.040245616630909226,
+          "event_coverage": 1.0
+        },
+        "temporal": {
+          "vus_pr": 0.07070805798041607,
+          "events": 19,
+          "detected": 18,
+          "alerts": 2204,
+          "matched": 345,
+          "event_precision": 0.15653357531760437,
+          "event_coverage": 0.9473684210526315
+        },
+        "robust": {
+          "vus_pr": 0.07332022252027817,
+          "events": 19,
+          "detected": 5,
+          "alerts": 187,
+          "matched": 187,
+          "event_precision": 1.0,
+          "event_coverage": 0.2631578947368421
+        },
+        "agreement": {
+          "vus_pr": 0.059059606720419544,
+          "events": 19,
+          "detected": 17,
+          "alerts": 1441,
+          "matched": 256,
+          "event_precision": 0.17765440666204024,
+          "event_coverage": 0.8947368421052632
+        }
+      },
+      "seconds": {
+        "retrospective": 681.7670516772196,
+        "temporal": 139.3450807479676,
+        "robust": 0.11202097596833482,
+        "agreement": 821.2182823008625
+      },
+      "windows": 293,
+      "parity": {
+        "retrospective": [
+          true,
+          true,
+          true
+        ],
+        "temporal": [
+          true,
+          true,
+          true
+        ]
+      },
+      "elapsed": 845.0328897220315,
+      "peak_kib": 134196,
+      "latency": {
+        "retrospective": {
+          "first": 2.284144061966799,
+          "p50": 2.334294253960252,
+          "p95": 2.886411366984248
+        },
+        "temporal": {
+          "first": 0.49712885200278834,
+          "p50": 0.46271876100217924,
+          "p95": 0.6915788800106384
+        }
+      }
+    }
+  },
+  "groups": {
+    "Genesis/M/evaluation": {
+      "series": 1,
+      "observations": 16220,
+      "temporal_missing": 0,
+      "methods": {
+        "retrospective": {
+          "events": 3,
+          "detected": 3,
+          "alerts": 437,
+          "matched": 4,
+          "macro_vus_pr": 0.009261266346140296,
+          "improved": 0,
+          "worse": 0,
+          "seconds": 42.93094790307805
+        },
+        "temporal": {
+          "events": 3,
+          "detected": 3,
+          "alerts": 759,
+          "matched": 2,
+          "macro_vus_pr": 0.016544937320493152,
+          "improved": 1,
+          "worse": 0,
+          "seconds": 10.911526098148897
+        },
+        "robust": {
+          "events": 3,
+          "detected": 3,
+          "alerts": 620,
+          "matched": 2,
+          "macro_vus_pr": 0.10383699911845005,
+          "improved": 1,
+          "worse": 0,
+          "seconds": 0.028688550111837685
+        },
+        "agreement": {
+          "events": 3,
+          "detected": 3,
+          "alerts": 359,
+          "matched": 4,
+          "macro_vus_pr": 0.013424786580187129,
+          "improved": 1,
+          "worse": 0,
+          "seconds": 53.847490144195035
+        }
+      }
+    },
+    "PSM/M/evaluation": {
+      "series": 1,
+      "observations": 217624,
+      "temporal_missing": 0,
+      "methods": {
+        "retrospective": {
+          "events": 72,
+          "detected": 59,
+          "alerts": 10790,
+          "matched": 1367,
+          "macro_vus_pr": 0.13533126977212465,
+          "improved": 0,
+          "worse": 0,
+          "seconds": 381.93612837122055
+        },
+        "temporal": {
+          "events": 72,
+          "detected": 67,
+          "alerts": 28501,
+          "matched": 3455,
+          "macro_vus_pr": 0.13392424615877302,
+          "improved": 0,
+          "worse": 1,
+          "seconds": 93.77508977102116
+        },
+        "robust": {
+          "events": 72,
+          "detected": 66,
+          "alerts": 12766,
+          "matched": 1465,
+          "macro_vus_pr": 0.12761908991411827,
+          "improved": 0,
+          "worse": 1,
+          "seconds": 0.2627482316456735
+        },
+        "agreement": {
+          "events": 72,
+          "detected": 59,
+          "alerts": 9072,
+          "matched": 1294,
+          "macro_vus_pr": 0.14013992183893229,
+          "improved": 1,
+          "worse": 0,
+          "seconds": 475.76052496535704
+        }
+      }
+    },
+    "CATSv2/M/evaluation": {
+      "series": 5,
+      "observations": 1040000,
+      "temporal_missing": 0,
+      "methods": {
+        "retrospective": {
+          "events": 44,
+          "detected": 44,
+          "alerts": 23177,
+          "matched": 831,
+          "macro_vus_pr": 0.03387222413108246,
+          "improved": 0,
+          "worse": 0,
+          "seconds": 1841.105824705679
+        },
+        "temporal": {
+          "events": 44,
+          "detected": 44,
+          "alerts": 27969,
+          "matched": 1020,
+          "macro_vus_pr": 0.03731087011424296,
+          "improved": 4,
+          "worse": 1,
+          "seconds": 400.09217881265795
+        },
+        "robust": {
+          "events": 44,
+          "detected": 44,
+          "alerts": 7782,
+          "matched": 320,
+          "macro_vus_pr": 0.03520714591957758,
+          "improved": 3,
+          "worse": 2,
+          "seconds": 0.7394049464492127
+        },
+        "agreement": {
+          "events": 44,
+          "detected": 44,
+          "alerts": 24993,
+          "matched": 970,
+          "macro_vus_pr": 0.03697624842878601,
+          "improved": 5,
+          "worse": 0,
+          "seconds": 2241.4305113658775
+        }
+      }
+    },
+    "CATSv2/M/dev": {
+      "series": 1,
+      "observations": 400000,
+      "temporal_missing": 0,
+      "methods": {
+        "retrospective": {
+          "events": 25,
+          "detected": 25,
+          "alerts": 8797,
+          "matched": 642,
+          "macro_vus_pr": 0.07695607827063786,
+          "improved": 0,
+          "worse": 0,
+          "seconds": 860.5238314128364
+        },
+        "temporal": {
+          "events": 25,
+          "detected": 25,
+          "alerts": 10563,
+          "matched": 763,
+          "macro_vus_pr": 0.07508051963049665,
+          "improved": 0,
+          "worse": 1,
+          "seconds": 184.40775335027138
+        },
+        "robust": {
+          "events": 25,
+          "detected": 25,
+          "alerts": 2921,
+          "matched": 225,
+          "macro_vus_pr": 0.07562668986486577,
+          "improved": 0,
+          "worse": 1,
+          "seconds": 0.32669526239624247
+        },
+        "agreement": {
+          "events": 25,
+          "detected": 25,
+          "alerts": 9365,
+          "matched": 696,
+          "macro_vus_pr": 0.07732528535729183,
+          "improved": 1,
+          "worse": 0,
+          "seconds": 1045.0374672333128
+        }
+      }
+    },
+    "GECCO/M/evaluation": {
+      "series": 1,
+      "observations": 138521,
+      "temporal_missing": 0,
+      "methods": {
+        "retrospective": {
+          "events": 51,
+          "detected": 51,
+          "alerts": 9191,
+          "matched": 89,
+          "macro_vus_pr": 0.18828431923108693,
+          "improved": 0,
+          "worse": 0,
+          "seconds": 210.83527082932414
+        },
+        "temporal": {
+          "events": 51,
+          "detected": 51,
+          "alerts": 16976,
+          "matched": 96,
+          "macro_vus_pr": 0.04729205638560463,
+          "improved": 0,
+          "worse": 1,
+          "seconds": 49.23098099150229
+        },
+        "robust": {
+          "events": 51,
+          "detected": 51,
+          "alerts": 6676,
+          "matched": 50,
+          "macro_vus_pr": 0.04221832721976223,
+          "improved": 0,
+          "worse": 1,
+          "seconds": 0.07093953597359359
+        },
+        "agreement": {
+          "events": 51,
+          "detected": 51,
+          "alerts": 9546,
+          "matched": 115,
+          "macro_vus_pr": 0.1830288037047202,
+          "improved": 0,
+          "worse": 1,
+          "seconds": 260.0940466999891
+        }
+      }
+    },
+    "Exathlon/M/evaluation": {
+      "series": 25,
+      "observations": 1471455,
+      "temporal_missing": 0,
+      "methods": {
+        "retrospective": {
+          "events": 106,
+          "detected": 106,
+          "alerts": 135281,
+          "matched": 11565,
+          "macro_vus_pr": 0.17326189429275707,
+          "improved": 0,
+          "worse": 0,
+          "seconds": 3129.345931250078
+        },
+        "temporal": {
+          "events": 106,
+          "detected": 106,
+          "alerts": 139545,
+          "matched": 15043,
+          "macro_vus_pr": 0.17657910935750448,
+          "improved": 14,
+          "worse": 11,
+          "seconds": 826.4666954096756
+        },
+        "robust": {
+          "events": 106,
+          "detected": 106,
+          "alerts": 173887,
+          "matched": 11590,
+          "macro_vus_pr": 0.3349689734449531,
+          "improved": 22,
+          "worse": 3,
+          "seconds": 1.8210222895722836
+        },
+        "agreement": {
+          "events": 106,
+          "detected": 106,
+          "alerts": 126646,
+          "matched": 11421,
+          "macro_vus_pr": 0.1780634650305417,
+          "improved": 11,
+          "worse": 14,
+          "seconds": 3956.2679689587094
+        }
+      }
+    },
+    "Exathlon/M/dev": {
+      "series": 2,
+      "observations": 172263,
+      "temporal_missing": 0,
+      "methods": {
+        "retrospective": {
+          "events": 12,
+          "detected": 12,
+          "alerts": 16690,
+          "matched": 1730,
+          "macro_vus_pr": 0.17411123391449476,
+          "improved": 0,
+          "worse": 0,
+          "seconds": 340.42769486800535
+        },
+        "temporal": {
+          "events": 12,
+          "detected": 12,
+          "alerts": 14064,
+          "matched": 1985,
+          "macro_vus_pr": 0.2011022718036765,
+          "improved": 2,
+          "worse": 0,
+          "seconds": 89.82229336176533
+        },
+        "robust": {
+          "events": 12,
+          "detected": 12,
+          "alerts": 18312,
+          "matched": 1837,
+          "macro_vus_pr": 0.2654066716095413,
+          "improved": 2,
+          "worse": 0,
+          "seconds": 0.22286406985949725
+        },
+        "agreement": {
+          "events": 12,
+          "detected": 12,
+          "alerts": 16671,
+          "matched": 1738,
+          "macro_vus_pr": 0.17385819414644654,
+          "improved": 1,
+          "worse": 1,
+          "seconds": 430.29940224351594
+        }
+      }
+    },
+    "CATSv2/U/evaluation": {
+      "series": 1,
+      "observations": 300000,
+      "temporal_missing": 0,
+      "methods": {
+        "retrospective": {
+          "events": 19,
+          "detected": 19,
+          "alerts": 13517,
+          "matched": 544,
+          "macro_vus_pr": 0.04588575434736922,
+          "improved": 0,
+          "worse": 0,
+          "seconds": 681.7670516772196
+        },
+        "temporal": {
+          "events": 19,
+          "detected": 18,
+          "alerts": 2204,
+          "matched": 345,
+          "macro_vus_pr": 0.07070805798041607,
+          "improved": 1,
+          "worse": 0,
+          "seconds": 139.3450807479676
+        },
+        "robust": {
+          "events": 19,
+          "detected": 5,
+          "alerts": 187,
+          "matched": 187,
+          "macro_vus_pr": 0.07332022252027817,
+          "improved": 1,
+          "worse": 0,
+          "seconds": 0.11202097596833482
+        },
+        "agreement": {
+          "events": 19,
+          "detected": 17,
+          "alerts": 1441,
+          "matched": 256,
+          "macro_vus_pr": 0.059059606720419544,
+          "improved": 1,
+          "worse": 0,
+          "seconds": 821.2182823008625
+        }
+      }
+    }
+  }
+}

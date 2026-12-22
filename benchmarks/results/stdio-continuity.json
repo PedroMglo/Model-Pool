@@ -1,0 +1,85 @@
+{
+  "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "network": {
+    "interfaces": [
+      "lo"
+    ],
+    "ipv4_routes": 0,
+    "external_ipv6_routes": 0
+  },
+  "wheel": "22a4bbd2c5c2a34e39e63de61075342f98fd6b3989d3b6405a6fff5d6ed489c9",
+  "files": 56,
+  "helpers": {
+    "stdio_continuity.py": "b8ffd58ab4cbf6c23364d36f2419cefc2d32b962813b9beae7d7cdadb2a35d71",
+    "stdio_protocols.py": "d9aa548ccd249cccd0f06a5928c920b06db3eb192135b90a479d220d28c56f29",
+    "stdio_start.py": "edd694ad539ec6bc13ae83c318afba675adce30aec4036fb68dfecbb7711fa24",
+    "isolation_probe.py": "baef16422f7bd164c8f02a5336391f901839c1f31cd77c6bbf5c66bc3d551c55",
+    "context_migration.py": "1eb64558a732ccbcd448c2e835911bfb0ddd84bd9fbf2e90b524cd063e57e007",
+    "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+    "disconnected_trial.py": "18ed05971ff11b4a8f7e2cee97759c37c1d5014a044ba06bf9c381dc67f3299b"
+  },
+  "deadline": 2,
+  "trials": {
+    "batch": {
+      "normal": {
+        "outcome": "ok",
+        "seconds": 0.0028447950026020408,
+        "cleanup": {
+          "primary": "exited",
+          "fresh": "exited",
+          "peer": "exited"
+        },
+        "peer_after": 2,
+        "foreign_denied": 3,
+        "revoked_denied": 2,
+        "automatic_replays": 0,
+        "marker_disclosures": 0
+      },
+      "interrupted": {
+        "outcome": "timeout",
+        "seconds": 2.0012867680052295,
+        "cleanup": {
+          "primary": "terminated",
+          "fresh": "exited",
+          "peer": "exited"
+        },
+        "peer_after": 2,
+        "foreign_denied": 3,
+        "revoked_denied": 2,
+        "automatic_replays": 0,
+        "marker_disclosures": 0
+      }
+    },
+    "interactive": {
+      "interrupted": {
+        "outcome": "timeout",
+        "seconds": 2.0012599440015038,
+        "cleanup": {
+          "primary": "terminated",
+          "fresh": "exited",
+          "peer": "exited"
+        },
+        "peer_after": 2,
+        "foreign_denied": 3,
+        "revoked_denied": 2,
+        "automatic_replays": 0,
+        "marker_disclosures": 0
+      },
+      "normal": {
+        "outcome": "ok",
+        "seconds": 0.0026758870008052327,
+        "cleanup": {
+          "primary": "exited",
+          "fresh": "exited",
+          "peer": "exited"
+        },
+        "peer_after": 2,
+        "foreign_denied": 3,
+        "revoked_denied": 2,
+        "automatic_replays": 0,
+        "marker_disclosures": 0
+      }
+    }
+  },
+  "scope": "Two local stdio processes, one synthetic denial per identity after successful calls. Timeouts are unresolved requests. Only the test client bounds waiting, revokes grants and replaces the affected process. No retries or service-level guarantee."
+}

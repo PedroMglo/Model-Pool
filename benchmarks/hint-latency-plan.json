@@ -1,0 +1,55 @@
+{
+  "adapter": "d0f61c4549a927d7ce85e4ce25dc1c52ec45331f7e8c6f69796c34b5c1cc8233",
+  "analysis": "Only after sealing, split times by supported versus unsupported. Report nearest-rank p50 and p95 including cold queries. Compare E5 and pair at error price 10 with observed 98% precision and coverage floors 1 and 30 percent. Check latency caps 1000, 3000 and 60000 ms. No quality qualification. Compare predictions to historical batch run.",
+  "delivery": "1721bbfa9d4fc143a28685a25113bcd2aec372e2e02acd557d8c75e1d28ca581",
+  "design": "Post hoc diagnostic. Smallest full HINT3 set. Five concurrent warm sessions, fixed corpus index from earlier team build. Every query embedded separately. Full E5 prefix charged to both paths. Time BM25 plus MCP fusion, audit and unanimous vote as alternative suffix. Measure worker tree peak for each request. No CLI edge controls or repeated prompts inside timing. No timing threshold tuned to results.",
+  "engine": "d7d38a028daa05f7f159cc60bb0011a7ae0dca154bd4affa0dbcaa9eda393e47",
+  "fusion_policy": {
+    "exclude": [
+      "embed"
+    ],
+    "max_mib": 2048,
+    "max_seconds": 60,
+    "max_steps": 1,
+    "max_threads": 1
+  },
+  "hardware": "ff9ecd8e2b9b9e25400caadb9cb748448d61d369f5d72f30ef46746c46d0cf22",
+  "jobs": 5,
+  "model": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+  "ordering": "1d0ad9014419aa9497940bf116792cd06c7669f199b412e57900320ba6fcc437",
+  "passages": [
+    "1250c6ef6bc854627da80b43894896843efe540f17d190e1a0e578e28da26017",
+    "e68b67940fb9d8069d147516d6b5cf6d1eb8a5cd292a96191933bb3088c9a4f6",
+    "c45c0a95d5351adb27e007ce06681cb129e597a8abb8e334223219e48deee6cb",
+    "aa8893615f1aa8208898304236eb9ee9dde92ae3de7d16ef2808abeaf2219857",
+    "fdb2056b9d939fb1ebc1258fb4ca2e5b1955aa04c3270d0eb6b1517cf860c203",
+    "fa807265b6720a4f08b003d3e03fdd8c8c3a9ed04ee204c0ec1c0fa2bd140f0f",
+    "b1c65e4e2d977d0bedfccdb4eb1f682152358bd817947fa0da7856e9ab60e4df",
+    "403f67c12982c43ce9a17c4b0c3160d1fe28c03fb1b6dcb9aa52bccd5f0c5cde",
+    "94945f211d46fdd7ec9f4d5d829349bf36a0d17c4d91be618c9a9225b6012858",
+    "4fd2961c23e325591b88da3dd5d3a3284e3773195d60198368bc242b837a6e6e",
+    "ad137d5bd1c41450e3d5731bc3eec6cde2c97e83c9732375d0a3be4ab5df4be8",
+    "967939f1ce0987c5213c3f9b6840e4183e3222d9436e9e46bdfabb95885884d2",
+    "97552aa86e19689e97e12d872aeeb17070ba29c47711fafeb79fe84d37474582",
+    "88b8449c226045e31d59d6e1c569da1b0c9257475ed3bc3edd3f8b21e849db63",
+    "55ea7eabd0de77f91c0d2fcf227c3b3f8f1e7502f2bfb08db5347dc664cc65d5",
+    "0f7a058d05569b2631705eee59d28c2c60ead3dc4ba20820e1cd2f4723f17902",
+    "3d62d5aca338d86b084eaeb833626428388efb25cb7269515cc8f911afc15fcf",
+    "49056fae85ee731ba8d2637950aa7602eebcf807cb0a0044fc0c29cf04c9cc2a",
+    "f4bad4c0d0889ec0d481eb92de4d452f011ac6f42c425ceb560d6dfdfd85d6dc",
+    "499735e8b0f8c626a98ee146b9fd365894638e964b9b814384db90f25bb8562a",
+    "df11c75d01877864695bee78a2f83e83d7e5150834ca7289aad11ae2c2f58126"
+  ],
+  "policy": {
+    "max_mib": 3500,
+    "max_seconds": 60,
+    "max_steps": 1,
+    "max_threads": 1
+  },
+  "query_seconds": 120,
+  "requests": 397,
+  "seconds": 900,
+  "service": "sofmattress",
+  "source": "39ff9dc70e5c22c78a41ec61d02ee4465488693d401046838f71d8e706a372a8",
+  "trial": "dac2ad3d9a88d0046e7b8ae83bc6d3d278a69c97242f8046394ea442f639421f"
+}

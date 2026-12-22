@@ -1,0 +1,420 @@
+{
+  "receipt": {
+    "lock": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+    "engine": "a6363899013f62961499d73adc155cef08a92b6811dbf8fb103f3feaa2c8e90b",
+    "pins": {
+      "tesseract-fast": "87416418657359cb625c412a48b6e1d6d41c29bd",
+      "docling-tableformer": "2199320848bb9a8a519d22e4b528185a4f9a6f64",
+      "docling-heron": "8f39ad3c0b4c58e9c2d2c84a38465abf757272d8"
+    },
+    "tesseract": "4ab01762901ae42ce8b18c408022c413c22bf60f672b56ff68a8d559c679bc43",
+    "inventory": "c78b2d23d1abd98cf307e020476d6b50dad211b576f9bc8e1e2fa0317ee3913a",
+    "adapter": "eba971de36bdb436105ae3d282784b0c77b037f844d0ccb8e74d4e65332d27ae",
+    "transport": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+    "arm": "read_page",
+    "language": "en",
+    "policy": {
+      "max_seconds": 120,
+      "max_threads": 1,
+      "max_mib": 6144,
+      "max_steps": 4
+    },
+    "jobs": 4,
+    "case_seconds": 1200,
+    "arm_seconds": 420,
+    "parity": "first of every 100 in SHA256 order, read_page only, ask PT/EN with inferred language and CLI",
+    "prompts": [
+      "L\u00ea a p\u00e1gina 1",
+      "Read page 1"
+    ],
+    "score": "upstream single test on unmodified output, mandatory baseline per PDF, missing output fails all properties. Native component retains only pdfium_text.",
+    "ocr_input": "page one PNG, PDFium scale min(3,2400/long edge)"
+  },
+  "sealed": "07fd4cbecb6237ecfa292fbe75a382e2845a377dcc768163c4a205ebaaf11c13",
+  "wall": 312.53520860901335,
+  "scorer": "2ba9aa93994c382b0abc3effe6e7788fa2ed514b3fc70b18ee0c9f6183840ce2",
+  "versions": {
+    "typing_extensions": "4.16.0",
+    "fuzzysearch": "0.8.1",
+    "soupsieve": "4.1.5",
+    "greenlet": "3.5.6",
+    "beautifulsoup4": "4.15.0",
+    "attrs": "26.1.0",
+    "tqdm": "4.70.2",
+    "RapidFuzz": "4.0.1",
+    "pyee": "13.0.1",
+    "playwright": "1.61.0",
+    "lxml": "6.2.1"
+  },
+  "calls": {
+    "statuses": {
+      "ok": 1392,
+      "error": 11
+    },
+    "errors": {
+      "empty_document": 11
+    },
+    "preview": {
+      "preview": 1403
+    },
+    "methods": {
+      "pdfium_text": 1225,
+      "tesseract": 167
+    },
+    "known_loads": 167,
+    "unknown_loads": 11,
+    "traced": 1392,
+    "truncated": 0,
+    "peak_kib": 213388,
+    "seconds": {
+      "p50": 0.35371850099181756,
+      "p95": 2.9582612889935263,
+      "sum": 991.5803256318322,
+      "max_case": 20.16461217799224
+    },
+    "parity": {
+      "cli": {
+        "checks": 15,
+        "equal": 15,
+        "traced": 15
+      },
+      "en": {
+        "checks": 15,
+        "equal": 12,
+        "traced": 15
+      },
+      "pt": {
+        "checks": 15,
+        "equal": 12,
+        "traced": 15
+      }
+    }
+  },
+  "groups": {
+    "arxiv_math": {
+      "read_page": {
+        "pdfs": 522,
+        "empty": 0,
+        "checks": 3449,
+        "correct": 522,
+        "rate": 0.15134821687445638,
+        "pdf_interval": [
+          0.14508060033351863,
+          0.15842185128983308
+        ],
+        "properties": {
+          "baseline": {
+            "checks": 522,
+            "correct": 522
+          },
+          "math": {
+            "checks": 2927,
+            "correct": 0
+          }
+        }
+      },
+      "native": {
+        "pdfs": 522,
+        "empty": 0,
+        "checks": 3449,
+        "correct": 522,
+        "rate": 0.15134821687445638,
+        "pdf_interval": [
+          0.14508060033351863,
+          0.15842185128983308
+        ],
+        "properties": {
+          "baseline": {
+            "checks": 522,
+            "correct": 522
+          },
+          "math": {
+            "checks": 2927,
+            "correct": 0
+          }
+        }
+      }
+    },
+    "headers_footers": {
+      "read_page": {
+        "pdfs": 266,
+        "empty": 0,
+        "checks": 1019,
+        "correct": 546,
+        "rate": 0.535819430814524,
+        "pdf_interval": [
+          0.5034280117531832,
+          0.5704365079365079
+        ],
+        "properties": {
+          "absent": {
+            "checks": 753,
+            "correct": 280
+          },
+          "baseline": {
+            "checks": 266,
+            "correct": 266
+          }
+        }
+      },
+      "native": {
+        "pdfs": 266,
+        "empty": 13,
+        "checks": 1019,
+        "correct": 513,
+        "rate": 0.5034347399411188,
+        "pdf_interval": [
+          0.46808510638297873,
+          0.5396975425330813
+        ],
+        "properties": {
+          "absent": {
+            "checks": 753,
+            "correct": 260
+          },
+          "baseline": {
+            "checks": 266,
+            "correct": 253
+          }
+        }
+      }
+    },
+    "long_tiny_text": {
+      "read_page": {
+        "pdfs": 62,
+        "empty": 0,
+        "checks": 504,
+        "correct": 337,
+        "rate": 0.6686507936507936,
+        "pdf_interval": [
+          0.5621301775147929,
+          0.7727272727272727
+        ],
+        "properties": {
+          "baseline": {
+            "checks": 62,
+            "correct": 62
+          },
+          "present": {
+            "checks": 442,
+            "correct": 275
+          }
+        }
+      },
+      "native": {
+        "pdfs": 62,
+        "empty": 23,
+        "checks": 504,
+        "correct": 252,
+        "rate": 0.5,
+        "pdf_interval": [
+          0.3720538720538721,
+          0.6343873517786561
+        ],
+        "properties": {
+          "baseline": {
+            "checks": 62,
+            "correct": 39
+          },
+          "present": {
+            "checks": 442,
+            "correct": 213
+          }
+        }
+      }
+    },
+    "multi_column": {
+      "read_page": {
+        "pdfs": 231,
+        "empty": 0,
+        "checks": 1115,
+        "correct": 819,
+        "rate": 0.7345291479820628,
+        "pdf_interval": [
+          0.6995433789954338,
+          0.7693710118505014
+        ],
+        "properties": {
+          "baseline": {
+            "checks": 231,
+            "correct": 231
+          },
+          "order": {
+            "checks": 884,
+            "correct": 588
+          }
+        }
+      },
+      "native": {
+        "pdfs": 231,
+        "empty": 11,
+        "checks": 1115,
+        "correct": 800,
+        "rate": 0.7174887892376681,
+        "pdf_interval": [
+          0.6785388127853881,
+          0.7559471365638767
+        ],
+        "properties": {
+          "baseline": {
+            "checks": 231,
+            "correct": 220
+          },
+          "order": {
+            "checks": 884,
+            "correct": 580
+          }
+        }
+      }
+    },
+    "old_scans": {
+      "read_page": {
+        "pdfs": 98,
+        "empty": 11,
+        "checks": 624,
+        "correct": 192,
+        "rate": 0.3076923076923077,
+        "pdf_interval": [
+          0.25949367088607594,
+          0.3587662337662338
+        ],
+        "properties": {
+          "absent": {
+            "checks": 70,
+            "correct": 49
+          },
+          "baseline": {
+            "checks": 98,
+            "correct": 87
+          },
+          "order": {
+            "checks": 177,
+            "correct": 16
+          },
+          "present": {
+            "checks": 279,
+            "correct": 40
+          }
+        }
+      },
+      "native": {
+        "pdfs": 98,
+        "empty": 98,
+        "checks": 624,
+        "correct": 0,
+        "rate": 0.0,
+        "pdf_interval": [
+          0.0,
+          0.0
+        ],
+        "properties": {
+          "absent": {
+            "checks": 70,
+            "correct": 0
+          },
+          "baseline": {
+            "checks": 98,
+            "correct": 0
+          },
+          "order": {
+            "checks": 177,
+            "correct": 0
+          },
+          "present": {
+            "checks": 279,
+            "correct": 0
+          }
+        }
+      }
+    },
+    "old_scans_math": {
+      "read_page": {
+        "pdfs": 36,
+        "empty": 0,
+        "checks": 494,
+        "correct": 36,
+        "rate": 0.0728744939271255,
+        "pdf_interval": [
+          0.06228373702422145,
+          0.08530805687203792
+        ],
+        "properties": {
+          "baseline": {
+            "checks": 36,
+            "correct": 36
+          },
+          "math": {
+            "checks": 458,
+            "correct": 0
+          }
+        }
+      },
+      "native": {
+        "pdfs": 36,
+        "empty": 21,
+        "checks": 494,
+        "correct": 15,
+        "rate": 0.030364372469635626,
+        "pdf_interval": [
+          0.018691588785046728,
+          0.04275092936802974
+        ],
+        "properties": {
+          "baseline": {
+            "checks": 36,
+            "correct": 15
+          },
+          "math": {
+            "checks": 458,
+            "correct": 0
+          }
+        }
+      }
+    },
+    "table_tests": {
+      "read_page": {
+        "pdfs": 188,
+        "empty": 0,
+        "checks": 1208,
+        "correct": 188,
+        "rate": 0.15562913907284767,
+        "pdf_interval": [
+          0.1470125786163522,
+          0.16437177280550774
+        ],
+        "properties": {
+          "baseline": {
+            "checks": 188,
+            "correct": 187
+          },
+          "table": {
+            "checks": 1020,
+            "correct": 1
+          }
+        }
+      },
+      "native": {
+        "pdfs": 188,
+        "empty": 12,
+        "checks": 1208,
+        "correct": 175,
+        "rate": 0.14486754966887416,
+        "pdf_interval": [
+          0.13500404203718674,
+          0.15473032714412024
+        ],
+        "properties": {
+          "baseline": {
+            "checks": 188,
+            "correct": 175
+          },
+          "table": {
+            "checks": 1020,
+            "correct": 0
+          }
+        }
+      }
+    }
+  },
+  "scoring_seconds": 369.17849016498076
+}

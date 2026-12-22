@@ -1,0 +1,58 @@
+{
+  "adapters": {
+    "benchmarks/check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+    "benchmarks/context_migration.py": "1eb64558a732ccbcd448c2e835911bfb0ddd84bd9fbf2e90b524cd063e57e007",
+    "benchmarks/direction-sources.json": "72f5b7a52b37695b8a49349681ba8ca29143fa9cb8edc4418211f56b6b5f4f6f",
+    "benchmarks/direction_trial.py": "2241b127ee3cac8aaa8afb27555888a0bc79d43b162082cca6dad5548af2ae55",
+    "benchmarks/disconnected_trial.py": "18ed05971ff11b4a8f7e2cee97759c37c1d5014a044ba06bf9c381dc67f3299b",
+    "benchmarks/inference_score.py": "68278cd25dc5c2a15eb37d3871c30d2f0d382e787fb7d919ee038a45fefece1c",
+    "benchmarks/inference_transfer.py": "63e140152be4693aed0903039bd9b0b359342ff83d98e8566dc26fb7b78e8ab6",
+    "benchmarks/results/source-pairlimit.json": "02c2d2999198be6675a041a42a7f52a90f32e5eea9cfb257ca8d4ca9a4fdafdf",
+    "examples/contradiction_review.py": "1f17976a88d53c502cbd37c57734969ea1a81ca60e12ea4a9ac4024cc33f6be7",
+    "examples/paired_claims.py": "81cb0b35365e57c8008a1c4f39360403f88755843046b53d53980694c817cbe4"
+  },
+  "arms": [
+    "forward",
+    "reverse",
+    "displaced"
+  ],
+  "cases": 10000,
+  "comparison": "Three-way forward, neutral constant, word containment and forward winner at .98. Separately flag contradictions only. Compare forward .98 to forward and reverse .98, and forward .98 vetoed if displaced also flags contradiction at .98. All decisions use at most two steps per case. Report precision, coverage, recall and counts, matched-volume forward ranked by contradiction score descending then source row ascending. Compare counts of unique correct and wrong alerts. Loss = 10 per wrong alert plus 1 per missed actual contradiction.",
+  "consumer": "Fresh forward pass, reverse only .98 contradiction candidates. Require identical flags to dense bidirectional rule on all rows, never use displaced input for live review. No tuning, independent verifier claim or promotion.",
+  "control": "Report retention of the forward strong label at .98 on displaced text per class. Not an accuracy estimate or proof of error.",
+  "engine": "8f0bf167b3427f1a185dba07738b5a6d9731db068f2ccff0f920590f3419ac09",
+  "inputs": "Forward premise to hypothesis. Reverse swaps the two. Displaced uses same hypothesis with a different premise at +5000 modulo 10000, advance to next distinct if necessary. No new gold for swapped inputs. No content retries.",
+  "installed": "19a99bc73d8fa3ee083d0b3051c169fd7668c47f775c18178c2ba12b98a32fa1",
+  "labels": [
+    "entailment",
+    "neutral",
+    "contradiction"
+  ],
+  "languages": [
+    "en"
+  ],
+  "manifest": "4d4e39247fc9a7f7a6035d0fd978d7ad46563dd8b49fabab20fe0ae3939a48be",
+  "network": {
+    "external_ipv6_routes": 0,
+    "interfaces": [
+      "lo"
+    ],
+    "ipv4_routes": 0
+  },
+  "policy": {
+    "include_intermediate": true,
+    "max_mib": 3072,
+    "max_seconds": 90,
+    "max_steps": 64,
+    "max_threads": 1
+  },
+  "population": "SNLI validation, every row in source order. Process all 10000 without labels. Exclude only label -1 from quality metrics after sealing, count all expenditure and report missing. Cluster by exact original premise.",
+  "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "provider": "nli-minilm",
+  "python": "3.12.13",
+  "reader": "pyarrow 26.0.1",
+  "revision": "0a71e92a985b6e1ad1828cf67ce9c459639c1dca",
+  "total_seconds": 2400,
+  "transport": "2025-11-25",
+  "workers": 4
+}

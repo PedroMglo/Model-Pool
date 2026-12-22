@@ -1,0 +1,123 @@
+{
+  "arms": {
+    "cross": [
+      "mmarco-minilm"
+    ],
+    "duo": [
+      "e5-small",
+      "paraphrase-minilm"
+    ],
+    "e5": [
+      "e5-small"
+    ],
+    "mini": [
+      "paraphrase-minilm"
+    ]
+  },
+  "consumer": "shortlist-probe",
+  "cost": "For primary, charge duo plus cross including both previews and transport. Same cumulative ceiling for each method. Max worker peak and summed steps. Fit median analyze wall time per arm and language on make. Compare absolute time error on the two other apps against preview where all selected profiles exist. No timing exclusions. No runtime changes. Report p50 and nearest rank p95. One host and tiny samples.",
+  "decision": "Primary consumer accepts the unique first choice only when both encoders and the default reranker agree. Compare to each unique individual, fusion, agreement of encoders only, margin-only cross and abstain-all. Calibrate strict cross logit gap above largest wrong unique winner (floor zero) on make only. No calibration on evaluation. Charge 10 per wrong and one per available omission. Require strictly lower loss than every control, precision >=98%, coverage >=50%, zero proposals on missing in each of gparted and gnome-shell. Report marginal gains and reversals. No promotion.",
+  "design": "Each application has 16 disjoint queries in alternating EN/PT direction, two absent out of eight per direction. Remove overlap with 54 catalogues and repeated translations. Hash order. No lexical overlap across languages. Eight candidates, distractors from nearest same-language Jaccard within each app, no query key reused as a distractor. Constructed lists with access to hidden pairs, not end-to-end search. Rotate four arms sequentially in one MCP session. No retries. Verify all arm ranks against individual calls. Seal before scoring.",
+  "engine": "ad48f0309b315df9fde1fe56d9a9c27ffae6fa36d34a80c2a9ecca5191a4a547",
+  "hardware": "88095849e105cc7f2144d356dcce01317e1d1020ed7b288c40483d1a89cf99b5",
+  "models": {
+    "e5-small": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "mmarco-minilm": "1427fd652930e4ba29e8149678df786c240d8825",
+    "paraphrase-minilm": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42"
+  },
+  "network": {
+    "external_ipv6_routes": 0,
+    "interfaces": [
+      "lo"
+    ],
+    "ipv4_routes": 0
+  },
+  "partition": "9b22d4bf17da1df9aeaaf9338da5dc934118f116656bb82631d23c662a0d7e19",
+  "policy": {
+    "max_mib": 3500,
+    "max_seconds": 60,
+    "max_steps": 4,
+    "max_threads": 1
+  },
+  "previous": 54,
+  "programs": {
+    "adaptive-plan.json": "3b3877e95b68d65ec65b91f0c53b23706309db0f61e34a80633b979d9e83bd38",
+    "assignment-plan.json": "68831602bae13c5e9a894571f3034c5e6316bb7e8fc241f84eba05f8d5cd07b5",
+    "audited-pairs-plan.json": "d2d540637c155407b4ddf67ff1145a023260eaa21cbe3e3df102f663583b21cd",
+    "bitext.py": "5086f4555add6872f75efa2f24ff61c3d6386e2e8e3fdc6e629716dfea6134e0",
+    "cascade-plan.json": "aa458f664dbe5e10e412fa1e426fd09cc538977dd6f331b59ce863df7493527f",
+    "center-transfer-plan.json": "fc3087c5fb2e8c2307e686e25cc9ef94a29a8c66f6a41ae7b5e6a52ad93fb834",
+    "center_transfer.py": "324df43c9cae7dcfa26d683f94b290c98a0914b7d622e1d8922110d4adabe5fd",
+    "centering-vectors-plan.json": "5a8ae86172f23ace3da9ee3414692523532cbcad0ea69a7d366fce2233853ab3",
+    "certainty-plan.json": "fa0430b907b2c414f48f03f16f576795dc6d51bb80ee730ec68a06eebe505490",
+    "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+    "choice-transfer-plan.json": "727047834bdf4527707d83dba26f3ea884b86c7b64298746925654f0ca64cd15",
+    "context_migration.py": "1eb64558a732ccbcd448c2e835911bfb0ddd84bd9fbf2e90b524cd063e57e007",
+    "dense-plan.json": "ee2374f892531b31dbdc363fe44986fc9043b734e4f786ba6bc955cd6f1bef57",
+    "disconnected_trial.py": "18ed05971ff11b4a8f7e2cee97759c37c1d5014a044ba06bf9c381dc67f3299b",
+    "distractors-plan.json": "79ccd2f8a5416181c0ccbc62667c8ef62b21a3db656fc3d928da0b3b79790490",
+    "horizon_trial.py": "ee6ecf12a09179ec96192abd9e2ccca4a44a953bb4bbc184da49025f294ea1e4",
+    "isolation_probe.py": "baef16422f7bd164c8f02a5336391f901839c1f31cd77c6bbf5c66bc3d551c55",
+    "link-cost-plan.json": "b23da2474d8bad46b3f638be82d39b52df6fb1e2983989e980be15612d75c184",
+    "link_cost_trial.py": "8b849a6ec935d6b6fd581cb731b4c938737edddb1489f7c9924981d045dc0171",
+    "localization-plan.json": "a5236032f7dda5641a63931613eb17f352e8abf7ba5e0f70134f4131be5d6509",
+    "localization.py": "1dac23da873e2839d43070b45ab4d58efec3bc018b1e01864bd165ac1188f215",
+    "observation/sitecustomize.py": "26a6d6947dd04ee680b497ec7c1fb10d3ef3a7e7a5737e3db4ec78085bd0c235",
+    "overlap-plan.json": "76bf3831f27f04d859a10b12398c60e06709af24716c9fe3c6840d8eb24b36e2",
+    "price-transfer-plan.json": "ab79147fa90fd2db977f41837a9eef569039c7a314592a659bc78a14d8e46384",
+    "priced-pairs-plan.json": "26631c16168fbfff8b71ccd5cd93a936c3a36e2276160b92e06c94f38c6b6511",
+    "priced-validation-plan.json": "4545c218b20124da5c08740a1625dea4710de2b05f7c3b541d79c53c635f9a0c",
+    "reciprocal-repeat-vectors-plan.json": "190abbe459b2d1507fa8192b9455b692fb7b4f85d1dafc8f34834b13e00c4614",
+    "reciprocal-vectors-plan.json": "73d3ee2d4f7d0cfe7351d451290eca63761cbaf2e88a358e658ec7b49607fed6",
+    "results/delivery-costplan.json": "08828a0f6b0f0a6aa954ba6e1ef6f20b67790dc418a220fd1527dad0bd6f8691",
+    "retrieval_diagnostic.py": "6a0fb6d17b0e251ddd34afc5804bddab14dbec630474582d7b60989852fc87f7",
+    "route_matrix.py": "851044544bdaa7c9981b5eecfc6c58a8ec8327b72311ec01db91ca79349c4433",
+    "shortlist_trial.py": "b40c285e657946ea2fbd2023a7f89a3bd5c5501001b1840598311e6b5da550a8",
+    "squad_context.py": "d4abc48ff869805537ed151fafa7b5f400dac7a16ddb95d5ad4cf0b434986170"
+  },
+  "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "sources": {
+    "gnome-shell": {
+      "counts": {
+        "ambiguous": 75,
+        "eligible": 490,
+        "identical": 18,
+        "plural_forms": 70,
+        "seen": 131
+      },
+      "dataset": "62bd1c5430e1e9e77df317ced4e26721890da7864ee3fe99ea36b783dd7114ec",
+      "package": "gnome-shell-50.6-1.fc44.x86_64 GPL-2.0-or-later",
+      "partition": "aa38f640a8a86f2da5c3f962a66b07dcd4e437e1bf216f971c5c3645fd5796a6",
+      "short_disjoint": 254,
+      "universe": 784
+    },
+    "gparted": {
+      "counts": {
+        "ambiguous": 28,
+        "eligible": 380,
+        "identical": 13,
+        "plural_forms": 14,
+        "seen": 52
+      },
+      "dataset": "707cd79c3bfb421bccf435f884e5e0f43df257e2dc273e094c8dc115475cfd8d",
+      "package": "gparted-1.7.0-3.fc44.x86_64 GPL-2.0-or-later",
+      "partition": "ab28baca9fea4b0038847f1cde99a2c8daf358ccead5e38748fda989390034c1",
+      "short_disjoint": 122,
+      "universe": 487
+    },
+    "make": {
+      "counts": {
+        "ambiguous": 6,
+        "eligible": 324,
+        "identical": 10,
+        "seen": 47
+      },
+      "dataset": "a093700ce1de3d9b5fbe61a7f8194b9f9ebeb5f041c516361ce8ef3dad8efe2b",
+      "package": "make-4.4.1-12.fc44.x86_64 GPL-3.0-or-later AND LGPL-2.1-or-later AND GFDL-1.3-or-later AND FSFULLR",
+      "partition": "b9a32f059569773ecbeeeb28c737235c34c4933340ec54b2746ef67a973bf868",
+      "short_disjoint": 59,
+      "universe": 387
+    }
+  },
+  "wheel": "40b7ccb25a597786f2d5c784eea89e31e6ec45e1857f98411f2a313c8802da86"
+}

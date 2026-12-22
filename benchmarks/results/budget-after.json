@@ -1,0 +1,145 @@
+{
+  "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "isolation": {
+    "interfaces": [
+      "lo"
+    ],
+    "ipv4_routes": 0,
+    "external_ipv6_routes": 0
+  },
+  "engine": "c50c3788d34d1f149237e61cb485cd214064be0b99206555ef5c1573129d3d71",
+  "models": {
+    "e5-small": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "paraphrase-minilm": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42"
+  },
+  "script": "2ec1747aebb989e62edd2531e49831636575828c4d51b1ae2f28864a6ac0bb84",
+  "scope": "Offline fault injection, real workers with synthetic memory readings. No actual exhaustion or quality claims.",
+  "limit_mib": 3500,
+  "rows": {
+    "admission": {
+      "status": "ok",
+      "code": null,
+      "calls": [],
+      "steps": 1,
+      "loads": 0,
+      "evidence": true,
+      "participants": [
+        "bm25"
+      ],
+      "memory": null
+    },
+    "boundary": {
+      "status": "ok",
+      "code": null,
+      "calls": [
+        "embed",
+        "embed"
+      ],
+      "steps": 3,
+      "loads": 2,
+      "evidence": true,
+      "participants": [
+        "e5-small",
+        "paraphrase-minilm"
+      ],
+      "memory": null
+    },
+    "first": {
+      "status": "error",
+      "code": "resource_budget",
+      "calls": [
+        "embed"
+      ],
+      "steps": 2,
+      "loads": null,
+      "evidence": false,
+      "participants": [],
+      "memory": {
+        "cause": "worker",
+        "budget_mib": 3500,
+        "peak_tree_rss_kib": 3584001
+      }
+    },
+    "partial": {
+      "status": "error",
+      "code": "resource_budget",
+      "calls": [
+        "embed"
+      ],
+      "steps": 2,
+      "loads": null,
+      "evidence": false,
+      "participants": [],
+      "memory": {
+        "cause": "worker",
+        "budget_mib": 3500,
+        "peak_tree_rss_kib": 3584001
+      }
+    },
+    "ask": {
+      "status": "error",
+      "code": "resource_budget",
+      "calls": [
+        "embed"
+      ],
+      "steps": 2,
+      "loads": null,
+      "evidence": false,
+      "participants": [],
+      "memory": {
+        "cause": "worker",
+        "budget_mib": 3500,
+        "peak_tree_rss_kib": 3584001
+      }
+    },
+    "second": {
+      "status": "error",
+      "code": "resource_budget",
+      "calls": [
+        "embed",
+        "embed"
+      ],
+      "steps": 3,
+      "loads": null,
+      "evidence": false,
+      "participants": [],
+      "memory": {
+        "cause": "worker",
+        "budget_mib": 3500,
+        "peak_tree_rss_kib": 3584001
+      }
+    },
+    "tree": {
+      "status": "error",
+      "code": "resource_budget",
+      "calls": [
+        "embed"
+      ],
+      "steps": 2,
+      "loads": null,
+      "evidence": false,
+      "participants": [],
+      "memory": {
+        "cause": "tree",
+        "budget_mib": 3500,
+        "peak_tree_rss_kib": 3584001
+      }
+    },
+    "recovery": {
+      "status": "ok",
+      "code": null,
+      "calls": [
+        "embed",
+        "embed"
+      ],
+      "steps": 3,
+      "loads": 2,
+      "evidence": true,
+      "participants": [
+        "e5-small",
+        "paraphrase-minilm"
+      ],
+      "memory": null
+    }
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "engine": "0961ab94947b0bf766e3239c9f8fa79f7bc9e93f9abb5658933aef9eb49273ee",
+  "hardware": "ed4160d1548258c98cb0cbfe74aa148eb8003adab7783c30e297a2f48207301c",
+  "isolation": {
+    "interfaces": [
+      "lo"
+    ],
+    "ipv4_routes": 0,
+    "external_ipv6_routes": 0
+  },
+  "helpers": {
+    "alternate_questions.py": "1a659b9f7389a25f27e08fdc1ff685d4689891439c175d82ff1e19adbb3e7046",
+    "field_rescue.py": "b9affc87a35c6d602f5db87aff2bfb034f9f9929f9c20e46235064c0c80c749c",
+    "field-rescue-design.json": "65b5556744ef9b19449383b25cdcf30d3274b30385b2d80c0ab0ccc2fa2ff3b7",
+    "whole_trial.py": "c034bde4ee4d8a1b76a965e4caef242a89c21290c46cbc0917d224a01713d03b",
+    "whole_score.py": "438553a3bd605b2d3bcb6a45a47667172a595f9edb8ba86bafdb905df6201733",
+    "option_fields.py": "86e13c0fb6e25e36f07066942728b9da1b420b501fbf23c9d102d610dfe4230c",
+    "belebele.py": "7d284e2cf8ebb0479701098922e15a051ddf7a6b7e7f85924e4b2921148f5975",
+    "belebele_score.py": "9507212798b62c586f7636c913c23ab7dbc8a83cd1ffa8ed9eaa09ca9944840b",
+    "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+    "paired.py": "ee9014bfa4bc4918b30dd8bed73a5e658c404b1938ca7122a8039216bfe34516",
+    "bitext.py": "5086f4555add6872f75efa2f24ff61c3d6386e2e8e3fdc6e629716dfea6134e0",
+    "record_probe.py": "4094673a87236b9de39fccd5ab7a108a22859aaf654b1f27176d1736d25d9803"
+  },
+  "reference": "b4b2bc80754a7709b366e918c02824e40fd50181d3cd9a8beafdc8e9cb2aa119",
+  "groups": "c0fc2ce0499d9d2666758609a26065eac6db963e59a33385a9c78b67a44617f0",
+  "fields": "fcca3d4856ab16632306769d6e375e99ac918ee90148a388e02a086de46108ae",
+  "jobs": 3,
+  "arms": {
+    "e5-small": {
+      "inputs": {
+        "alignment_mode": "reciprocal",
+        "alignment_overflow": "pool"
+      },
+      "policy": {
+        "max_seconds": 120,
+        "max_mib": 3500,
+        "max_threads": 2,
+        "max_steps": 36,
+        "exclude_models": [
+          "paraphrase-minilm"
+        ]
+      }
+    },
+    "paraphrase-minilm": {
+      "inputs": {
+        "alignment_mode": "reciprocal",
+        "alignment_overflow": "pool"
+      },
+      "policy": {
+        "max_seconds": 120,
+        "max_mib": 3500,
+        "max_threads": 2,
+        "max_steps": 36,
+        "exclude_models": [
+          "e5-small"
+        ]
+      }
+    }
+  },
+  "rule": {
+    "size": 4,
+    "minimum": 4
+  },
+  "tasks": [
+    [
+      "question",
+      "e5-small",
+      0
+    ],
+    [
+      "question",
+      "paraphrase-minilm",
+      0
+    ],
+    [
+      "fields",
+      "e5-small",
+      0
+    ],
+    [
+      "fields",
+      "paraphrase-minilm",
+      0
+    ]
+  ],
+  "max_steps_per_method": 64,
+  "seconds_per_block": 1200,
+  "design": "Same 412 topics, other English question from each topic. Replace both sides by the companion question and sort each side independently. No overlap of English questions with the original partial list. Same balanced omissions, disjoint control, unordered fields and full competition. Known dataset and related topics, no independent release claim.",
+  "decision": {
+    "scope": "Retrospective replay only. Use both sealed views and all eight Belebele blocks from whole-plan.json. Reuse observable MCP links from the same complete competitor lists. No new inference, no parameter fitting or promotion.",
+    "primary": "E5 questions intersected with E5 fields, then recover previously unmatched question links confirmed by MiniLM fields. Never replace a link or reuse an occupied row or column. No second charge when no eligible unmatched proposal remains. Contrast this to using E5 questions and E5 fields alone, MiniLM questions and MiniLM fields alone, MiniLM fields on E5 questions alone and abstention. Report the mirrored run and agreement-only control separately.",
+    "controls": "At most 64 total steps per case and 1200 seconds. Both full individual pipelines together need 72 so never combine their final lists. Charge the complete measured cost of each input call used, with all competitors. Do not claim a conditional computation saving within a call.",
+    "evaluation": "Price ten for a false link, one for an omitted available source, as before. Report accuracy and coverage, marginal correct and incorrect links, total loss, per-block pass counts, per-block bootstrap on paired loss saving per source and total measured input costs. Require lower loss than both individuals and abstention, 98% precision per partial block, positive lower bounds and zero disjoint proposals."
+  },
+  "primary": "e5-small/rescue"
+}

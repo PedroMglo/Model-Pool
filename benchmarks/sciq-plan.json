@@ -1,0 +1,90 @@
+{
+  "arms": {
+    "adaptive": {},
+    "native": {
+      "exclude": [
+        "embed"
+      ]
+    },
+    "primary": {
+      "exclude_models": [
+        "paraphrase-minilm"
+      ]
+    },
+    "secondary": {
+      "exclude_models": [
+        "e5-small"
+      ]
+    }
+  },
+  "card": "f16f71b220a0e205672f6f0c8afb40e37f7a158541f759593745fe52162f8ad8",
+  "case_seconds": 1200,
+  "development": "7cda056acb397227da87c4ada42f83a6cd3a9486f295ad233007c621ca2b2561",
+  "engine": "5938b867a2e00385c61b9337569b0b25c66c5a6c5fe1489d36b941f18dbf4cbe",
+  "execution": "Four isolated stdio stores. Discovery then preview and analyze for each rotated arm on every question. Diagnostic ask PT and EN and CLI on the adaptive path. No retries. Include shared preparation conservatively in every case budget. Charge all measured models. Separate first cases from subsequent ones.",
+  "file": "validation-00000-of-00001.parquet",
+  "hardware": "248cd6cb9410d3e66cdc642e837c7c6aee5009e0dfe7f05a6da70b30e93b1391",
+  "helpers": {
+    "benchmarks/bitext.py": "5086f4555add6872f75efa2f24ff61c3d6386e2e8e3fdc6e629716dfea6134e0",
+    "benchmarks/check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+    "benchmarks/disconnected_trial.py": "18ed05971ff11b4a8f7e2cee97759c37c1d5014a044ba06bf9c381dc67f3299b",
+    "benchmarks/entity_validation.py": "5f9d534b102ff66fa8899bcf85ec971ee860a12bd334714c55bd7384a2f5c1da",
+    "benchmarks/faquad.py": "7b4ac6032908bd91dfd825f90ce934c524a61cccd899c370df27f054d5106ce8",
+    "benchmarks/faquad_score.py": "b37f127d42be7e205c2d9073c0169b9226e374ec4a5e17657f976f377ed54058",
+    "benchmarks/global_trial.py": "cf4a32f5319669ca85d668ff11d3718c56fec99a554ba1017c194d6f2c238c10",
+    "benchmarks/horizon_trial.py": "ee6ecf12a09179ec96192abd9e2ccca4a44a953bb4bbc184da49025f294ea1e4",
+    "benchmarks/index_trial.py": "16c6411c4c34524ca872b593d24683490494cfdf28589052f27eae43777c693c",
+    "benchmarks/paired.py": "ee9014bfa4bc4918b30dd8bed73a5e658c404b1938ca7122a8039216bfe34516",
+    "benchmarks/passage_score.py": "53b70c954e89798f2101279c917dd489e28e792f89e5e588c80ac74752c2219c",
+    "benchmarks/passage_trial.py": "9f175199e50b1ddbfdb4b5e360930d76aff1525e354154ab05c89c45f9e36834",
+    "benchmarks/peer_passages.py": "4f681072af3c34b6e357e8dbc0cd0ad0702e8d2d8f718746746ae87a18fe793f",
+    "benchmarks/peer_passages_score.py": "123b9ff83d1c98c3cce2bf2ae4b1eb8f25a9d113b10707afd950c2271a941936",
+    "benchmarks/route_matrix.py": "851044544bdaa7c9981b5eecfc6c58a8ec8327b72311ec01db91ca79349c4433",
+    "benchmarks/sciq_read.py": "4c693cacafb7dcbb0fd6158b19de43cd8346350a650a2c4aaa6a10513b35d2c6",
+    "benchmarks/sciq_score.py": "b5c937be65697896f205ea9471d96bb950b612c52085a370130e78960f847ccd",
+    "benchmarks/sciq_trial.py": "f9cbfae28d510e4ac58ab0f00aca7c1581f1edab7ab7fabbacb73f88980b624c",
+    "benchmarks/squad_context.py": "d4abc48ff869805537ed151fafa7b5f400dac7a16ddb95d5ad4cf0b434986170",
+    "benchmarks/support_trial.py": "f933e5c6158f8a2913fa3aa07bbfb0faa5249c7f8b637e96aa4ec55411e9f416",
+    "benchmarks/title_retrieval_score.py": "55bdf16568cbe43b65b031c7fd67f5de96e467fdd37fb038f93742833067168a",
+    "examples/index_review.py": "de5e36d957eb17ec49c5357d1652a50b2773cd03db1b95eb3ba49da11b8bc25d",
+    "examples/passage_index.py": "a3d53e6e30b20ae95bdc3d2d51bb90ed55eac288bf1bf8ff02031e9c98658b3d",
+    "examples/passage_review.py": "4cc92ebe44dd50947c16aaa282f84d3d402ef7d1390b97c62780c6549f1d2794",
+    "examples/peer_review.py": "7fd5861c5335b96cafd5f518c3674290e23ab147b107dbc2b99d35a260ed708a"
+  },
+  "isolation": {
+    "external_ipv6_routes": 0,
+    "interfaces": [
+      "lo"
+    ],
+    "ipv4_routes": 0
+  },
+  "jobs": 4,
+  "known": 887,
+  "license": "SciQ by Welbl, Liu and Gardner. CC BY-NC 3.0. Local noncommercial research only.",
+  "models": {
+    "e5-small": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "paraphrase-minilm": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42"
+  },
+  "n": 1000,
+  "partition": "da8235354ad29cda5e4605c190b6929e23fe8adf1f574c6d6ddf35a0fc2bcea9",
+  "policy": {
+    "max_mib": 3500,
+    "max_seconds": 120,
+    "max_steps": 3,
+    "max_threads": 1
+  },
+  "previous": "23848222c16d804f0087e95ae5805b202527caf6a2aedb1c82287592132ada16",
+  "primary": "Compare global confirmation and local confirmation of E5 on the same primary-only ballot. Require precision >=0.98, higher coverage and strictly positive lower paired savings on 887 designated sources. Loss ten for a wrong source and one for omission. A missing shortlist hit is an error when proposed. Pair by distinct reference support.",
+  "prompts": [
+    "Ordena as passagens por relev\u00e2ncia",
+    "Sort the excerpts by relevance"
+  ],
+  "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "pyarrow": "26.0.1",
+  "revision": "2c94ad3e1aafab77146f384e23536f97a4849815",
+  "scope": "Supplemental joint retrieval study, not multiple-choice accuracy. English science questions. PT and EN refer to the instruction. All policies are for human review.",
+  "secondary": "Compare native, both individual model rankings, both model and lexical fusions, model pair, complete and adaptive votes, MiniLM confirmation and always abstain. Costs at 1 and 50. Report unknown outcomes and precision bounds on all 1000. No automatic decision or promotion.",
+  "selection": "All 1000 validation questions. One common list of eight BM25 candidates across 887 distinct nonempty validation supports. Passage hash tie order. Withhold on tied global winners. Shuffle by question and passage hashes. No choices, answer, row position or label supplied.",
+  "sha256": "455dd9f1d725cd3ecbce369799a2fbbdbbfecf51ab84a86d56ba3370dc847b8a",
+  "source": "https://huggingface.co/datasets/allenai/sciq/tree/2c94ad3e1aafab77146f384e23536f97a4849815"
+}

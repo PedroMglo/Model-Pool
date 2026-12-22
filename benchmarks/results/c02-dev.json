@@ -1,0 +1,348 @@
+{
+  "receipt": {
+    "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+    "engine": "d1b95fc9c8bea8950e507dfe43f893d7de594dcb1cd3ace7b73970fed321d4e0",
+    "inventory": "683c87bc09bc52435641416b65ab7de6c3d2b46c75de4bf83c5039e5d9487aa5",
+    "adapter": "720755e4cc335191b42e024de09c020315e5412e8475551a1708c348cd31a937",
+    "dependencies": {
+      "m4_weekly.py": "7113847163b4a81f3375dc7a84e59fd88e416abbf64ca0721be888e72fda5dfc",
+      "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+      "compound_inventory.py": "c5220e840b82751b18a09a621e6a6e087d87bd4f6010d4461f7e41591edaf3c9",
+      "dab_score.py": "7f70effbeedf288695d6a26f9ffb8b9422b75a31efae926ddb30a846000d16cc"
+    },
+    "policy": {
+      "max_seconds": 60,
+      "max_threads": 1,
+      "max_steps": 1,
+      "max_mib": 1024
+    },
+    "prompts": [
+      "Calcula as estat\u00edsticas",
+      "Calculate statistics"
+    ],
+    "suite_seconds": 1200,
+    "scope": "10 public development questions only. Hand-translated joint workflow. All tables preview/analyze/ask PT and EN/CLI. Reference aggregates recomputed by independent dictionary scan.",
+    "assumptions": "Volume-weighted fraud. No stipulated fine threshold. Empty lists and null are wildcards. Equal weight per rule for hypothetical fees. All matching rules additive. Full natural month for volume and disputes. Reassign disputed payments only to each ACI A-G, total cost of those payments only. No automated action."
+  },
+  "seconds": 41.57076232600957,
+  "initial_serialization_failure_seconds_upper": 50,
+  "sealed": "6f1d2904412c5b3a6ddbc6fcdb9672d385175afefbb998a8b35f6c7e33c6fc52",
+  "audit": [
+    {
+      "source": "payments.csv",
+      "sha256": "5fbb26210a45427d7a6560cfab3a362a08e4067f27cd03695f211a51c47ffc25",
+      "spec": {
+        "group_by": [
+          "issuing_country"
+        ],
+        "sum_column": null,
+        "equals": {}
+      },
+      "scanned": 138236,
+      "matched": 138236,
+      "groups": 8,
+      "seconds": 1.2347290249890648,
+      "control_seconds": 1.5128822649712674,
+      "parity": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "source": "payments.csv",
+      "sha256": "5fbb26210a45427d7a6560cfab3a362a08e4067f27cd03695f211a51c47ffc25",
+      "spec": {
+        "group_by": [
+          "ip_country",
+          "has_fraudulent_dispute"
+        ],
+        "sum_column": "eur_amount",
+        "equals": {}
+      },
+      "scanned": 138236,
+      "matched": 138236,
+      "groups": 16,
+      "seconds": 1.5887248169747181,
+      "control_seconds": 2.072423047036864,
+      "parity": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "source": "payments.csv",
+      "sha256": "5fbb26210a45427d7a6560cfab3a362a08e4067f27cd03695f211a51c47ffc25",
+      "spec": {
+        "group_by": [
+          "has_fraudulent_dispute"
+        ],
+        "sum_column": "eur_amount",
+        "equals": {
+          "merchant": "Martinis_Fine_Steakhouse"
+        }
+      },
+      "scanned": 138236,
+      "matched": 13805,
+      "groups": 2,
+      "seconds": 1.0928896099794656,
+      "control_seconds": 1.3850989570491947,
+      "parity": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "source": "rules.csv",
+      "sha256": "f4aa38a9c0ed942533dbb84c58228ec91f85aa89b5daffcbe4c54e3eb9470282",
+      "spec": {
+        "group_by": [
+          "condition"
+        ],
+        "sum_column": "fee",
+        "equals": {}
+      },
+      "scanned": 606,
+      "matched": 606,
+      "groups": 3,
+      "seconds": 0.015319207974243909,
+      "control_seconds": 0.004438740026671439,
+      "parity": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "source": "rules.csv",
+      "sha256": "f4aa38a9c0ed942533dbb84c58228ec91f85aa89b5daffcbe4c54e3eb9470282",
+      "spec": {
+        "group_by": [
+          "id"
+        ],
+        "sum_column": null,
+        "equals": {
+          "condition": "1464"
+        }
+      },
+      "scanned": 606,
+      "matched": 416,
+      "groups": 416,
+      "seconds": 0.038244049006607383,
+      "control_seconds": 0.006281635025516152,
+      "parity": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "source": "selected.csv",
+      "sha256": "72eea6cdfa63a091599475cdf68e0c5d467076661fdeb82d838a4b5c4dc5c90b",
+      "spec": {
+        "group_by": [
+          "month",
+          "fraud"
+        ],
+        "sum_column": "amount",
+        "equals": {}
+      },
+      "scanned": 2478,
+      "matched": 2478,
+      "groups": 4,
+      "seconds": 0.0583710340433754,
+      "control_seconds": 0.04322283802321181,
+      "parity": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "source": "selected.csv",
+      "sha256": "72eea6cdfa63a091599475cdf68e0c5d467076661fdeb82d838a4b5c4dc5c90b",
+      "spec": {
+        "group_by": [
+          "scheme",
+          "credit",
+          "aci",
+          "domestic"
+        ],
+        "sum_column": "amount",
+        "equals": {
+          "month": "1",
+          "day": "10"
+        }
+      },
+      "scanned": 2478,
+      "matched": 37,
+      "groups": 17,
+      "seconds": 0.06305553700076416,
+      "control_seconds": 0.020882318960502744,
+      "parity": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "source": "selected.csv",
+      "sha256": "72eea6cdfa63a091599475cdf68e0c5d467076661fdeb82d838a4b5c4dc5c90b",
+      "spec": {
+        "group_by": [
+          "scheme",
+          "credit",
+          "aci",
+          "domestic"
+        ],
+        "sum_column": "amount",
+        "equals": {
+          "month": "3"
+        }
+      },
+      "scanned": 2478,
+      "matched": 1277,
+      "groups": 46,
+      "seconds": 0.1393035639775917,
+      "control_seconds": 0.09073532500769943,
+      "parity": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "source": "selected.csv",
+      "sha256": "72eea6cdfa63a091599475cdf68e0c5d467076661fdeb82d838a4b5c4dc5c90b",
+      "spec": {
+        "group_by": [
+          "scheme",
+          "credit",
+          "aci",
+          "domestic"
+        ],
+        "sum_column": "amount",
+        "equals": {
+          "month": "1"
+        }
+      },
+      "scanned": 2478,
+      "matched": 1201,
+      "groups": 46,
+      "seconds": 0.028351665008813143,
+      "control_seconds": 0.011872328992467374,
+      "parity": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "source": "selected.csv",
+      "sha256": "72eea6cdfa63a091599475cdf68e0c5d467076661fdeb82d838a4b5c4dc5c90b",
+      "spec": {
+        "group_by": [
+          "scheme",
+          "credit",
+          "aci",
+          "domestic"
+        ],
+        "sum_column": "amount",
+        "equals": {
+          "month": "1",
+          "fraud": "True"
+        }
+      },
+      "scanned": 2478,
+      "matched": 94,
+      "groups": 4,
+      "seconds": 0.018709721975028515,
+      "control_seconds": 0.022957521956413984,
+      "parity": [
+        true,
+        true,
+        true
+      ]
+    }
+  ],
+  "unmatched_rows": {
+    "1681": 21,
+    "1753": 703,
+    "1871": 679,
+    "A": 0,
+    "B": 0,
+    "C": 0,
+    "D": 50,
+    "E": 50,
+    "F": 64,
+    "G": 64
+  },
+  "evaluator": "https://huggingface.co/spaces/adyen/DABstep/blob/f0189a616c81f8ea47ac1231d71f4d189588cef2/dabstep_benchmark/evaluation/scorer.py",
+  "sha256": "229c04ecaa249ccc5b555dee11c85fe93d073d41eee61b6c3584065ae33c9df3",
+  "summary": {
+    "easy": {
+      "n": 3,
+      "official": 3,
+      "strict": 3
+    },
+    "hard": {
+      "n": 7,
+      "official": 6,
+      "strict": 5
+    }
+  },
+  "tasks": {
+    "5": {
+      "level": "easy",
+      "official": true,
+      "strict": true
+    },
+    "49": {
+      "level": "easy",
+      "official": true,
+      "strict": true
+    },
+    "70": {
+      "level": "easy",
+      "official": true,
+      "strict": true
+    },
+    "1273": {
+      "level": "hard",
+      "official": true,
+      "strict": true
+    },
+    "1305": {
+      "level": "hard",
+      "official": true,
+      "strict": true
+    },
+    "1464": {
+      "level": "hard",
+      "official": true,
+      "strict": true
+    },
+    "1681": {
+      "level": "hard",
+      "official": true,
+      "strict": true
+    },
+    "1753": {
+      "level": "hard",
+      "official": true,
+      "strict": true
+    },
+    "1871": {
+      "level": "hard",
+      "official": true,
+      "strict": false
+    },
+    "2697": {
+      "level": "hard",
+      "official": false,
+      "strict": false
+    }
+  }
+}

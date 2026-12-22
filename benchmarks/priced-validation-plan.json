@@ -1,0 +1,1649 @@
+{
+  "arms": [
+    "e5-small",
+    "paraphrase-minilm",
+    "consensus",
+    "cascade",
+    "assignment",
+    "dual_cosine",
+    "adaptive",
+    "e5-small-centered",
+    "paraphrase-minilm-centered"
+  ],
+  "case_seconds": 1200,
+  "consumer": "pair-audit",
+  "criterion": "Train --tradeoff only on the previous three applications. Freeze p95 ceilings 6 and 15 seconds (post-run eligibility on each pair of requests, not execution timeouts), value each saved unit of loss at 1000 or 5000 ms, error 10, omission of an available translation 1. Each choice must meet precision >=98%, coverage >=50%, loss <=0.50 per source, p95 and full audit on each application in both views. Primary question: at 15s and 5000ms, does assignment improve on centered MiniLM without greater loss or negative net benefit on any application or view and with positive net benefit on complete lists? Also compare all controls. No promotion.",
+  "denials": [
+    [
+      {
+        "exclude_models": [
+          "e5-small",
+          "paraphrase-minilm"
+        ]
+      },
+      "model_excluded"
+    ],
+    [
+      {
+        "risk": "critical"
+      },
+      "independent_verification_unavailable"
+    ],
+    [
+      {
+        "max_steps": 1
+      },
+      "step_budget"
+    ]
+  ],
+  "design": "Independent applications glib20, fwupd and pulseaudio. Exclude both languages from 48 earlier catalogs. Keep both proposed methods, prices, limits, controls and endpoint from the interrupted run. Identical 80-line bilingual ask blocks and paired replacement of 16 targets. Require charged alignment and encoding steps on traced abstentions, no result or evidence, count all eligible omissions. No retries. Interrupted study is separate.",
+  "engine": "824d666230822d2498ef3c399e3d494fbb161aa64f2d77d2d4e442a13f431cdc",
+  "hardware": "1ef47d20f0211de6ea03a85c8100c358aff2a4c8af851ab6080a75660a178166",
+  "jobs": 4,
+  "limits": "Short EN to PT catalogs. Two routing decisions per origin, method and view. Network namespace plus Python event observer, offline worker flags, pinned weights before and after. No native syscall tracing. Leakage checks cover refs, paths, private markers on wire and stderr, not all possible disclosures. Peak is worker-tree only. Concurrent jobs may affect timing. Training measurements use the earlier build. Compare code separately. Values and deadlines are illustrative and informed by training measurements, not user commitments.",
+  "models": {
+    "e5-small": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "paraphrase-minilm": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42"
+  },
+  "network": {
+    "external_ipv6_routes": 0,
+    "interfaces": [
+      "lo"
+    ],
+    "ipv4_routes": 0
+  },
+  "parity": [
+    "assignment",
+    "e5-small-centered"
+  ],
+  "partition": "5810196ff29605d0e6da9c2e444411c2a2e41db8eb309e13f8f91fa8c16df6d9",
+  "policy": {
+    "max_mib": 3500,
+    "max_seconds": 120,
+    "max_steps": 36,
+    "max_threads": 2
+  },
+  "profiles": {
+    "15s-1000ms": {
+      "choice": "paraphrase-minilm-centered",
+      "direction": "min",
+      "evaluation_choice": "paraphrase-minilm",
+      "fastest_choice": "paraphrase-minilm-centered",
+      "limits": {
+        "max_p95_ms": 15000.0,
+        "max_peak_mib": null,
+        "mean_loss_metric": "loss_per_source_10",
+        "minimum_coverage": 0.5,
+        "ms_per_loss_unit": 1000.0,
+        "score_limit": 0.5
+      },
+      "metric": "loss_per_source_10",
+      "mode": "offline_only",
+      "options": {
+        "adaptive": {
+          "configuration_sha256": "527842fcb7cfe67d4cfae3fe63fc0b072edfa6ff87dfb1b98e401045aec74c75",
+          "records": {
+            "dpkg": "0de8590e3b7c0a98666c9b4c8d30fe179c5e20e54bf06f199256e5dce1ad9885",
+            "remmina": "54f55e88e5becee09751b107992d3c65b04b055fab44c8edf6d33d83dd90b2df",
+            "rhythmbox": "9d81ae1731c7ec6131e0e93c01afe05a283e1fd6e84deec6208afcb9efb1642f"
+          },
+          "rejected": {
+            "rhythmbox": [
+              "stress.precision"
+            ]
+          },
+          "stress_records": {
+            "dpkg": "681d3d9c62dea6974a73d1ec9fbadde03bebfd405d1c9db4f98c162de5c37280",
+            "remmina": "84fcaa3b1e909b0cb4392dc3f232f9152ba44ac3008942646f196c09f38918d1",
+            "rhythmbox": "bdc479d1f3f9aef183bf6316d46abdfb0ee1e2baddd1e88d7e1365034e695f08"
+          },
+          "stress_total_ms": 55757.25937500465,
+          "total_ms": 56917.63933100083
+        },
+        "assignment": {
+          "configuration_sha256": "71ac595331f8c309082923d97bb7d78158473389c29b86e215c7cee70316c908",
+          "net_ms": -17696.59501800561,
+          "records": {
+            "dpkg": "592accc8dd5e0a2c6ddbf96bec4c62d51b1a801569fbd7c66c702e0b4c4e1341",
+            "remmina": "2cbd6e3379e9e3430b0008a53aabfc8710683c14af75675d1d13dc606c26f08e",
+            "rhythmbox": "c1d9b2d1d90da13ed10795007a5e3b566dfe1edf4e5187417b0d60ce29bda012"
+          },
+          "rejected": {},
+          "stress_records": {
+            "dpkg": "ec59cc280710d36ce84cbc93fb9010cae1644e26d7eb16c5fffd72d90e6d69c5",
+            "remmina": "a9031b3ed3f5c96c1d9f59f119775151ef777c4e42f5ea2706503d55a0db973e",
+            "rhythmbox": "c872e6f5c289dff72397c61e42d2bd22a4f42413ad12c140299094bfe14c5847"
+          },
+          "stress_total_ms": 56631.04021899926,
+          "total_ms": 56161.96134000347,
+          "tradeoff_veto": {
+            "dpkg": [
+              "evaluation"
+            ],
+            "remmina": [
+              "evaluation",
+              "diagnostic"
+            ],
+            "rhythmbox": [
+              "evaluation",
+              "diagnostic"
+            ]
+          },
+          "vs_fastest": {
+            "dpkg": {
+              "diagnostic": {
+                "acceptable": true,
+                "cases": 160,
+                "extra_ms": 10028.058034993592,
+                "loss_saved": 10.999999999999998,
+                "net_ms": 971.9419650064065
+              },
+              "evaluation": {
+                "acceptable": false,
+                "cases": 160,
+                "extra_ms": 9784.024168002361,
+                "loss_saved": 2.000000000000001,
+                "net_ms": -7784.02416800236
+              }
+            },
+            "remmina": {
+              "diagnostic": {
+                "acceptable": false,
+                "cases": 160,
+                "extra_ms": 10220.804939002846,
+                "loss_saved": 5.0,
+                "net_ms": -5220.804939002846
+              },
+              "evaluation": {
+                "acceptable": false,
+                "cases": 160,
+                "extra_ms": 9979.035988002579,
+                "loss_saved": 6.000000000000001,
+                "net_ms": -3979.035988002578
+              }
+            },
+            "rhythmbox": {
+              "diagnostic": {
+                "acceptable": false,
+                "cases": 160,
+                "extra_ms": 9280.535628000507,
+                "loss_saved": 3.000000000000007,
+                "net_ms": -6280.5356280005
+              },
+              "evaluation": {
+                "acceptable": false,
+                "cases": 160,
+                "extra_ms": 7933.53486200067,
+                "loss_saved": 1.9999999999999973,
+                "net_ms": -5933.534862000673
+              }
+            }
+          }
+        },
+        "cascade": {
+          "configuration_sha256": "3aab9038a7b13239c13d484502bdd2c1a2afddd89bb1533b316a0609b1f08bcd",
+          "records": {
+            "dpkg": "c7016cdee2c1a44ac595b0385a04b787da20baee1f78424ffe8e4902b80fbd6e",
+            "remmina": "b67d8a231a968a0673b94da790f9d2660b68ff1b1c213cea3e71c40467526084",
+            "rhythmbox": "027b5730bfaf89bde42063194bda5bcc8137ee06285530b4cd774543e1d0cd02"
+          },
+          "rejected": {
+            "remmina": [
+              "stress.precision"
+            ],
+            "rhythmbox": [
+              "stress.precision"
+            ]
+          },
+          "stress_records": {
+            "dpkg": "d466036c1eb0a1a7fbcbecedc2399b5fc997fca852c250971244c5b109b3bf24",
+            "remmina": "96de2ed702610e96fffced7862de0df89fcd631003f78b3bec9bb59af8a89082",
+            "rhythmbox": "777244940a779d18b1ebbf28db6d9a608230947279653cac985cac209d835cd9"
+          },
+          "stress_total_ms": 56220.05052199165,
+          "total_ms": 55712.90941100233
+        },
+        "consensus": {
+          "configuration_sha256": "636f8fa0a76039545e63af62a36115c45bc7d7e0694a45b6a2a40a477236007e",
+          "records": {
+            "dpkg": "59619bbdf6b41071f73ce47efc9506afdf8c04c3c6f4f69dfbe0763f1552e498",
+            "remmina": "bff4dfe1516a95fe233157b82ee9ac42186f569bdbcc2626c3d81488140a2df0",
+            "rhythmbox": "9f11164cc8acf22d01064c8c75bb0ea906ee81d294d5d156553b940ca939e571"
+          },
+          "rejected": {
+            "dpkg": [
+              "stress.coverage_limit"
+            ],
+            "rhythmbox": [
+              "stress.coverage_limit"
+            ]
+          },
+          "stress_records": {
+            "dpkg": "23653ad8b780f47719d2a88b53be4ac769d8e448afe36e4454af17aaa9a803f4",
+            "remmina": "81a4c4e648d416b36a46457eae742f83e3222ae280d813a9102c7eeac69ed2e2",
+            "rhythmbox": "ea6dba6061104ba5c30db144b96cc68374898bb92a69afbb07f58461cbb2ef79"
+          },
+          "stress_total_ms": 54939.76797799769,
+          "total_ms": 56729.45606599387
+        },
+        "dual_cosine": {
+          "configuration_sha256": "440d6298fa20fedde20f753e5ace817b2f76243a9a8128da21050205e0ad8ef9",
+          "records": {
+            "dpkg": "f2b7904dca66fd41f807bce20a8a6417acd4ab4151444d6863e6d0c4fc00a6b9",
+            "remmina": "93db31e94fdfb2e5fac218fa7ba8917a94f4c304433039f442343a587ab2fa55",
+            "rhythmbox": "16e219207869b767773eef8dc70d0189f29da89b353bb0ae05da2e6fac9f4193"
+          },
+          "rejected": {
+            "remmina": [
+              "stress.precision"
+            ],
+            "rhythmbox": [
+              "stress.precision"
+            ]
+          },
+          "stress_records": {
+            "dpkg": "3fcb9c7d0707e2ded4cd19d03a966b3418159a260b7ce18d18dd6c04408ee7ce",
+            "remmina": "8e209538ae089a1d0f3c6856acfbdc373a065338ac229fff8eb49e33796539c9",
+            "rhythmbox": "f5265592f3c2e1e0f8dce3ae4cbb0fdb991dfee4e3cfc1c3ea56f9b88812549d"
+          },
+          "stress_total_ms": 56690.642724995996,
+          "total_ms": 55699.771898995095
+        },
+        "e5-small": {
+          "configuration_sha256": "678bd49691b56cc381f1659062497f41c6da77a13d4a605f5dd4e1b2c6cbf3f6",
+          "records": {
+            "dpkg": "7d4a24e40d33aa48e36698bb7b3a784dc34a5281f6305ed075e44e04e7b53ee0",
+            "remmina": "c2dc83d34e859cb48f8fea4ccc2e5ae3d356a11d7cc83aded76eaccd1d42a3f3",
+            "rhythmbox": "eccd581090de589a929d32f48e6e737659b04d139e19eb374a9a57d780172cda"
+          },
+          "rejected": {
+            "rhythmbox": [
+              "stress.precision",
+              "stress.score_limit"
+            ]
+          },
+          "stress_records": {
+            "dpkg": "ee0e540c37f4cfaed81eed4180edfb4b41d50eeef9d464d958561bfdfd304ccc",
+            "remmina": "23e6e02ea1f705eb5c3cca6200fd78190e984c165a7c1c868f80c29238bcf940",
+            "rhythmbox": "58e9a7884e46fc614f62de35757c8ba9b2c2f4d7eaee492e3b3293e21ea1a1d4"
+          },
+          "stress_total_ms": 28228.5845860024,
+          "total_ms": 28401.71613700295
+        },
+        "e5-small-centered": {
+          "configuration_sha256": "4754bb7d01461cb55625851c23273bdc067ef5436cecd6035fbc5814e5b2e5d1",
+          "records": {
+            "dpkg": "b5d0389c9b1c8b300e4abe3f9673ba855a601d5d364fdea79aa6d030360e05d7",
+            "remmina": "0aeebf2064cf326fcd8746fca2b10a6cfb5a9b72e31a6af49c41249aeeaaabbc",
+            "rhythmbox": "a1840afbf1f84601e5ef5add5c8810ae1b1bbe34fee1005bbcaf32d664f73f4f"
+          },
+          "rejected": {
+            "remmina": [
+              "stress.precision"
+            ],
+            "rhythmbox": [
+              "stress.precision"
+            ]
+          },
+          "stress_records": {
+            "dpkg": "9a9a9e00110853d9c303e39e7a9b2f4efd247492999596af6b178a883411f668",
+            "remmina": "5dff286649e8eec0124574f31a07f83205b2dae9600a4c11ec5e75da8854ac6c",
+            "rhythmbox": "00bbf6b483a0045a3b15c3391b35b254af91e33f35a6e25766982bcb451f1a65"
+          },
+          "stress_total_ms": 27906.72732299936,
+          "total_ms": 28104.18749100063
+        },
+        "paraphrase-minilm": {
+          "configuration_sha256": "633278113607c6b3313f00bea04351f9f8bc1f34e24598a9ac21ff9bef0c72a3",
+          "records": {
+            "dpkg": "cc9b643ba3285dbe47efefdf85664a4f285818426c3a3e82d6b3660e93fc524c",
+            "remmina": "2422100421592b5a3c28e63e1b940103448421f09b81987db3e14f6988daa49f",
+            "rhythmbox": "80f6baa5839ee41429bd1981e54d8d4896fb9ec30de8cca1665fbd1ed2e8a77d"
+          },
+          "rejected": {
+            "remmina": [
+              "stress.precision"
+            ],
+            "rhythmbox": [
+              "stress.precision"
+            ]
+          },
+          "stress_records": {
+            "dpkg": "bac7b058dfda209cf53a9a13e72975cfce6914eb1c8f5c105edbd6f9c4f498e2",
+            "remmina": "d476a49775c362b7dcb0b310e4e3ea2f7a26111ef1cecf882ef748e2589f060c",
+            "rhythmbox": "0d2829126ad3e4deebfc587dc46975f240ca94d037f7cbce2ecadd218fa82779"
+          },
+          "stress_total_ms": 28186.2089440001,
+          "total_ms": 27394.03024899366
+        },
+        "paraphrase-minilm-centered": {
+          "configuration_sha256": "56f1d3920b97b174a38461d9958904633eac73f940c68264420d3400f42c6da6",
+          "net_ms": 0.0,
+          "records": {
+            "dpkg": "586ecc20548485968b0b66c38881694dcdcc2355b379fee36fc36bedfb990d17",
+            "remmina": "61e585550a4ebadefcf4e19b361af8201bead068898fddb2793cdc71eeb1611a",
+            "rhythmbox": "b454b2dc2fc8c4c7296312077e703f483914b840a225777a230b1c40a04d9a0c"
+          },
+          "rejected": {},
+          "stress_records": {
+            "dpkg": "e3011a420b84b5de8719d6c600527271eb1ddbc94aae2f6ee7ffbc15bb6290ec",
+            "remmina": "50c639f86a5b0ff7e1f86dc3836ccdedd4e1d7ecebb5a63b4f1afbb1d6a65995",
+            "rhythmbox": "e0bafd0fbd5467a40fb4ccee011460e52ce5b120048555b22eeabeb51db47fc9"
+          },
+          "stress_total_ms": 27101.641617002315,
+          "total_ms": 28465.366321997863,
+          "tradeoff_veto": {},
+          "vs_fastest": {
+            "dpkg": {
+              "diagnostic": {
+                "acceptable": true,
+                "cases": 160,
+                "extra_ms": 0.0,
+                "loss_saved": 0.0,
+                "net_ms": 0.0
+              },
+              "evaluation": {
+                "acceptable": true,
+                "cases": 160,
+                "extra_ms": 0.0,
+                "loss_saved": 0.0,
+                "net_ms": 0.0
+              }
+            },
+            "remmina": {
+              "diagnostic": {
+                "acceptable": true,
+                "cases": 160,
+                "extra_ms": 0.0,
+                "loss_saved": 0.0,
+                "net_ms": 0.0
+              },
+              "evaluation": {
+                "acceptable": true,
+                "cases": 160,
+                "extra_ms": 0.0,
+                "loss_saved": 0.0,
+                "net_ms": 0.0
+              }
+            },
+            "rhythmbox": {
+              "diagnostic": {
+                "acceptable": true,
+                "cases": 160,
+                "extra_ms": 0.0,
+                "loss_saved": 0.0,
+                "net_ms": 0.0
+              },
+              "evaluation": {
+                "acceptable": true,
+                "cases": 160,
+                "extra_ms": 0.0,
+                "loss_saved": 0.0,
+                "net_ms": 0.0
+              }
+            }
+          }
+        }
+      },
+      "origins": [
+        "dpkg",
+        "remmina",
+        "rhythmbox"
+      ],
+      "promotion": false,
+      "reason": null,
+      "target": {
+        "budget": {
+          "case_seconds": 1200,
+          "mib": 3500,
+          "seconds": 120,
+          "steps": 36,
+          "threads": 2
+        },
+        "capability": "align",
+        "channel": "ask",
+        "difficulty": "2-3",
+        "domain": "short_lines",
+        "engine": "37e968986594f126b3fc74de16d8e82d08773cda0f8ef4b2bd58726856b7a0a9",
+        "evaluator": "1027f113bf3bca8a4edd7b117b0b0301aa42120316b8379b279bbb710e7824c8",
+        "hardware": "1ef47d20f0211de6ea03a85c8100c358aff2a4c8af851ab6080a75660a178166",
+        "language": "en-pt",
+        "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+        "risk": "standard"
+      }
+    },
+    "15s-5000ms": {
+      "choice": "assignment",
+      "direction": "min",
+      "evaluation_choice": "paraphrase-minilm",
+      "fastest_choice": "paraphrase-minilm-centered",
+      "limits": {
+        "max_p95_ms": 15000.0,
+        "max_peak_mib": null,
+        "mean_loss_metric": "loss_per_source_10",
+        "minimum_coverage": 0.5,
+        "ms_per_loss_unit": 5000.0,
+        "score_limit": 0.5
+      },
+      "metric": "loss_per_source_10",
+      "mode": "offline_only",
+      "options": {
+        "adaptive": {
+          "configuration_sha256": "527842fcb7cfe67d4cfae3fe63fc0b072edfa6ff87dfb1b98e401045aec74c75",
+          "records": {
+            "dpkg": "0de8590e3b7c0a98666c9b4c8d30fe179c5e20e54bf06f199256e5dce1ad9885",
+            "remmina": "54f55e88e5becee09751b107992d3c65b04b055fab44c8edf6d33d83dd90b2df",
+            "rhythmbox": "9d81ae1731c7ec6131e0e93c01afe05a283e1fd6e84deec6208afcb9efb1642f"
+          },
+          "rejected": {
+            "rhythmbox": [
+              "stress.precision"
+            ]
+          },
+          "stress_records": {
+            "dpkg": "681d3d9c62dea6974a73d1ec9fbadde03bebfd405d1c9db4f98c162de5c37280",
+            "remmina": "84fcaa3b1e909b0cb4392dc3f232f9152ba44ac3008942646f196c09f38918d1",
+            "rhythmbox": "bdc479d1f3f9aef183bf6316d46abdfb0ee1e2baddd1e88d7e1365034e695f08"
+          },
+          "stress_total_ms": 55757.25937500465,
+          "total_ms": 56917.63933100083
+        },
+        "assignment": {
+          "configuration_sha256": "71ac595331f8c309082923d97bb7d78158473389c29b86e215c7cee70316c908",
+          "net_ms": 22303.404981994383,
+          "records": {
+            "dpkg": "592accc8dd5e0a2c6ddbf96bec4c62d51b1a801569fbd7c66c702e0b4c4e1341",
+            "remmina": "2cbd6e3379e9e3430b0008a53aabfc8710683c14af75675d1d13dc606c26f08e",
+            "rhythmbox": "c1d9b2d1d90da13ed10795007a5e3b566dfe1edf4e5187417b0d60ce29bda012"
+          },
+          "rejected": {},
+          "stress_records": {
+            "dpkg": "ec59cc280710d36ce84cbc93fb9010cae1644e26d7eb16c5fffd72d90e6d69c5",
+            "remmina": "a9031b3ed3f5c96c1d9f59f119775151ef777c4e42f5ea2706503d55a0db973e",
+            "rhythmbox": "c872e6f5c289dff72397c61e42d2bd22a4f42413ad12c140299094bfe14c5847"
+          },
+          "stress_total_ms": 56631.04021899926,
+          "total_ms": 56161.96134000347,
+          "tradeoff_veto": {},
+          "vs_fastest": {
+            "dpkg": {
+              "diagnostic": {
+                "acceptable": true,
+                "cases": 160,
+                "extra_ms": 10028.058034993592,
+                "loss_saved": 10.999999999999998,
+                "net_ms": 44971.9419650064
+              },
+              "evaluation": {
+                "acceptable": true,
+                "cases": 160,
+                "extra_ms": 9784.024168002361,
+                "loss_saved": 2.000000000000001,
+                "net_ms": 215.97583199764267
+              }
+            },
+            "remmina": {
+              "diagnostic": {
+                "acceptable": true,
+                "cases": 160,
+                "extra_ms": 10220.804939002846,
+                "loss_saved": 5.0,
+                "net_ms": 14779.195060997154
+              },
+              "evaluation": {
+                "acceptable": true,
+                "cases": 160,
+                "extra_ms": 9979.035988002579,
+                "loss_saved": 6.000000000000001,
+                "net_ms": 20020.964011997425
+              }
+            },
+            "rhythmbox": {
+              "diagnostic": {
+                "acceptable": true,
+                "cases": 160,
+                "extra_ms": 9280.535628000507,
+                "loss_saved": 3.000000000000007,
+                "net_ms": 5719.464371999529
+              },
+              "evaluation": {
+                "acceptable": true,
+                "cases": 160,
+                "extra_ms": 7933.53486200067,
+                "loss_saved": 1.9999999999999973,
+                "net_ms": 2066.4651379993174
+              }
+            }
+          }
+        },
+        "cascade": {
+          "configuration_sha256": "3aab9038a7b13239c13d484502bdd2c1a2afddd89bb1533b316a0609b1f08bcd",
+          "records": {
+            "dpkg": "c7016cdee2c1a44ac595b0385a04b787da20baee1f78424ffe8e4902b80fbd6e",
+            "remmina": "b67d8a231a968a0673b94da790f9d2660b68ff1b1c213cea3e71c40467526084",
+            "rhythmbox": "027b5730bfaf89bde42063194bda5bcc8137ee06285530b4cd774543e1d0cd02"
+          },
+          "rejected": {
+            "remmina": [
+              "stress.precision"
+            ],
+            "rhythmbox": [
+              "stress.precision"
+            ]
+          },
+          "stress_records": {
+            "dpkg": "d466036c1eb0a1a7fbcbecedc2399b5fc997fca852c250971244c5b109b3bf24",
+            "remmina": "96de2ed702610e96fffced7862de0df89fcd631003f78b3bec9bb59af8a89082",
+            "rhythmbox": "777244940a779d18b1ebbf28db6d9a608230947279653cac985cac209d835cd9"
+          },
+          "stress_total_ms": 56220.05052199165,
+          "total_ms": 55712.90941100233
+        },
+        "consensus": {
+          "configuration_sha256": "636f8fa0a76039545e63af62a36115c45bc7d7e0694a45b6a2a40a477236007e",
+          "records": {
+            "dpkg": "59619bbdf6b41071f73ce47efc9506afdf8c04c3c6f4f69dfbe0763f1552e498",
+            "remmina": "bff4dfe1516a95fe233157b82ee9ac42186f569bdbcc2626c3d81488140a2df0",
+            "rhythmbox": "9f11164cc8acf22d01064c8c75bb0ea906ee81d294d5d156553b940ca939e571"
+          },
+          "rejected": {
+            "dpkg": [
+              "stress.coverage_limit"
+            ],
+            "rhythmbox": [
+              "stress.coverage_limit"
+            ]
+          },
+          "stress_records": {
+            "dpkg": "23653ad8b780f47719d2a88b53be4ac769d8e448afe36e4454af17aaa9a803f4",
+            "remmina": "81a4c4e648d416b36a46457eae742f83e3222ae280d813a9102c7eeac69ed2e2",
+            "rhythmbox": "ea6dba6061104ba5c30db144b96cc68374898bb92a69afbb07f58461cbb2ef79"
+          },
+          "stress_total_ms": 54939.76797799769,
+          "total_ms": 56729.45606599387
+        },
+        "dual_cosine": {
+          "configuration_sha256": "440d6298fa20fedde20f753e5ace817b2f76243a9a8128da21050205e0ad8ef9",
+          "records": {
+            "dpkg": "f2b7904dca66fd41f807bce20a8a6417acd4ab4151444d6863e6d0c4fc00a6b9",
+            "remmina": "93db31e94fdfb2e5fac218fa7ba8917a94f4c304433039f442343a587ab2fa55",
+            "rhythmbox": "16e219207869b767773eef8dc70d0189f29da89b353bb0ae05da2e6fac9f4193"
+          },
+          "rejected": {
+            "remmina": [
+              "stress.precision"
+            ],
+            "rhythmbox": [
+              "stress.precision"
+            ]
+          },
+          "stress_records": {
+            "dpkg": "3fcb9c7d0707e2ded4cd19d03a966b3418159a260b7ce18d18dd6c04408ee7ce",
+            "remmina": "8e209538ae089a1d0f3c6856acfbdc373a065338ac229fff8eb49e33796539c9",
+            "rhythmbox": "f5265592f3c2e1e0f8dce3ae4cbb0fdb991dfee4e3cfc1c3ea56f9b88812549d"
+          },
+          "stress_total_ms": 56690.642724995996,
+          "total_ms": 55699.771898995095
+        },
+        "e5-small": {
+          "configuration_sha256": "678bd49691b56cc381f1659062497f41c6da77a13d4a605f5dd4e1b2c6cbf3f6",
+          "records": {
+            "dpkg": "7d4a24e40d33aa48e36698bb7b3a784dc34a5281f6305ed075e44e04e7b53ee0",
+            "remmina": "c2dc83d34e859cb48f8fea4ccc2e5ae3d356a11d7cc83aded76eaccd1d42a3f3",
+            "rhythmbox": "eccd581090de589a929d32f48e6e737659b04d139e19eb374a9a57d780172cda"
+          },
+          "rejected": {
+            "rhythmbox": [
+              "stress.precision",
+              "stress.score_limit"
+            ]
+          },
+          "stress_records": {
+            "dpkg": "ee0e540c37f4cfaed81eed4180edfb4b41d50eeef9d464d958561bfdfd304ccc",
+            "remmina": "23e6e02ea1f705eb5c3cca6200fd78190e984c165a7c1c868f80c29238bcf940",
+            "rhythmbox": "58e9a7884e46fc614f62de35757c8ba9b2c2f4d7eaee492e3b3293e21ea1a1d4"
+          },
+          "stress_total_ms": 28228.5845860024,
+          "total_ms": 28401.71613700295
+        },
+        "e5-small-centered": {
+          "configuration_sha256": "4754bb7d01461cb55625851c23273bdc067ef5436cecd6035fbc5814e5b2e5d1",
+          "records": {
+            "dpkg": "b5d0389c9b1c8b300e4abe3f9673ba855a601d5d364fdea79aa6d030360e05d7",
+            "remmina": "0aeebf2064cf326fcd8746fca2b10a6cfb5a9b72e31a6af49c41249aeeaaabbc",
+            "rhythmbox": "a1840afbf1f84601e5ef5add5c8810ae1b1bbe34fee1005bbcaf32d664f73f4f"
+          },
+          "rejected": {
+            "remmina": [
+              "stress.precision"
+            ],
+            "rhythmbox": [
+              "stress.precision"
+            ]
+          },
+          "stress_records": {
+            "dpkg": "9a9a9e00110853d9c303e39e7a9b2f4efd247492999596af6b178a883411f668",
+            "remmina": "5dff286649e8eec0124574f31a07f83205b2dae9600a4c11ec5e75da8854ac6c",
+            "rhythmbox": "00bbf6b483a0045a3b15c3391b35b254af91e33f35a6e25766982bcb451f1a65"
+          },
+          "stress_total_ms": 27906.72732299936,
+          "total_ms": 28104.18749100063
+        },
+        "paraphrase-minilm": {
+          "configuration_sha256": "633278113607c6b3313f00bea04351f9f8bc1f34e24598a9ac21ff9bef0c72a3",
+          "records": {
+            "dpkg": "cc9b643ba3285dbe47efefdf85664a4f285818426c3a3e82d6b3660e93fc524c",
+            "remmina": "2422100421592b5a3c28e63e1b940103448421f09b81987db3e14f6988daa49f",
+            "rhythmbox": "80f6baa5839ee41429bd1981e54d8d4896fb9ec30de8cca1665fbd1ed2e8a77d"
+          },
+          "rejected": {
+            "remmina": [
+              "stress.precision"
+            ],
+            "rhythmbox": [
+              "stress.precision"
+            ]
+          },
+          "stress_records": {
+            "dpkg": "bac7b058dfda209cf53a9a13e72975cfce6914eb1c8f5c105edbd6f9c4f498e2",
+            "remmina": "d476a49775c362b7dcb0b310e4e3ea2f7a26111ef1cecf882ef748e2589f060c",
+            "rhythmbox": "0d2829126ad3e4deebfc587dc46975f240ca94d037f7cbce2ecadd218fa82779"
+          },
+          "stress_total_ms": 28186.2089440001,
+          "total_ms": 27394.03024899366
+        },
+        "paraphrase-minilm-centered": {
+          "configuration_sha256": "56f1d3920b97b174a38461d9958904633eac73f940c68264420d3400f42c6da6",
+          "net_ms": 0.0,
+          "records": {
+            "dpkg": "586ecc20548485968b0b66c38881694dcdcc2355b379fee36fc36bedfb990d17",
+            "remmina": "61e585550a4ebadefcf4e19b361af8201bead068898fddb2793cdc71eeb1611a",
+            "rhythmbox": "b454b2dc2fc8c4c7296312077e703f483914b840a225777a230b1c40a04d9a0c"
+          },
+          "rejected": {},
+          "stress_records": {
+            "dpkg": "e3011a420b84b5de8719d6c600527271eb1ddbc94aae2f6ee7ffbc15bb6290ec",
+            "remmina": "50c639f86a5b0ff7e1f86dc3836ccdedd4e1d7ecebb5a63b4f1afbb1d6a65995",
+            "rhythmbox": "e0bafd0fbd5467a40fb4ccee011460e52ce5b120048555b22eeabeb51db47fc9"
+          },
+          "stress_total_ms": 27101.641617002315,
+          "total_ms": 28465.366321997863,
+          "tradeoff_veto": {},
+          "vs_fastest": {
+            "dpkg": {
+              "diagnostic": {
+                "acceptable": true,
+                "cases": 160,
+                "extra_ms": 0.0,
+                "loss_saved": 0.0,
+                "net_ms": 0.0
+              },
+              "evaluation": {
+                "acceptable": true,
+                "cases": 160,
+                "extra_ms": 0.0,
+                "loss_saved": 0.0,
+                "net_ms": 0.0
+              }
+            },
+            "remmina": {
+              "diagnostic": {
+                "acceptable": true,
+                "cases": 160,
+                "extra_ms": 0.0,
+                "loss_saved": 0.0,
+                "net_ms": 0.0
+              },
+              "evaluation": {
+                "acceptable": true,
+                "cases": 160,
+                "extra_ms": 0.0,
+                "loss_saved": 0.0,
+                "net_ms": 0.0
+              }
+            },
+            "rhythmbox": {
+              "diagnostic": {
+                "acceptable": true,
+                "cases": 160,
+                "extra_ms": 0.0,
+                "loss_saved": 0.0,
+                "net_ms": 0.0
+              },
+              "evaluation": {
+                "acceptable": true,
+                "cases": 160,
+                "extra_ms": 0.0,
+                "loss_saved": 0.0,
+                "net_ms": 0.0
+              }
+            }
+          }
+        }
+      },
+      "origins": [
+        "dpkg",
+        "remmina",
+        "rhythmbox"
+      ],
+      "promotion": false,
+      "reason": null,
+      "target": {
+        "budget": {
+          "case_seconds": 1200,
+          "mib": 3500,
+          "seconds": 120,
+          "steps": 36,
+          "threads": 2
+        },
+        "capability": "align",
+        "channel": "ask",
+        "difficulty": "2-3",
+        "domain": "short_lines",
+        "engine": "37e968986594f126b3fc74de16d8e82d08773cda0f8ef4b2bd58726856b7a0a9",
+        "evaluator": "1027f113bf3bca8a4edd7b117b0b0301aa42120316b8379b279bbb710e7824c8",
+        "hardware": "1ef47d20f0211de6ea03a85c8100c358aff2a4c8af851ab6080a75660a178166",
+        "language": "en-pt",
+        "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+        "risk": "standard"
+      }
+    },
+    "6s-1000ms": {
+      "choice": "paraphrase-minilm-centered",
+      "direction": "min",
+      "evaluation_choice": "paraphrase-minilm",
+      "fastest_choice": "paraphrase-minilm-centered",
+      "limits": {
+        "max_p95_ms": 6000.0,
+        "max_peak_mib": null,
+        "mean_loss_metric": "loss_per_source_10",
+        "minimum_coverage": 0.5,
+        "ms_per_loss_unit": 1000.0,
+        "score_limit": 0.5
+      },
+      "metric": "loss_per_source_10",
+      "mode": "offline_only",
+      "options": {
+        "adaptive": {
+          "configuration_sha256": "527842fcb7cfe67d4cfae3fe63fc0b072edfa6ff87dfb1b98e401045aec74c75",
+          "records": {
+            "dpkg": "0de8590e3b7c0a98666c9b4c8d30fe179c5e20e54bf06f199256e5dce1ad9885",
+            "remmina": "54f55e88e5becee09751b107992d3c65b04b055fab44c8edf6d33d83dd90b2df",
+            "rhythmbox": "9d81ae1731c7ec6131e0e93c01afe05a283e1fd6e84deec6208afcb9efb1642f"
+          },
+          "rejected": {
+            "dpkg": [
+              "latency_limit",
+              "stress.latency_limit"
+            ],
+            "remmina": [
+              "latency_limit",
+              "stress.latency_limit"
+            ],
+            "rhythmbox": [
+              "latency_limit",
+              "stress.precision",
+              "stress.latency_limit"
+            ]
+          },
+          "stress_records": {
+            "dpkg": "681d3d9c62dea6974a73d1ec9fbadde03bebfd405d1c9db4f98c162de5c37280",
+            "remmina": "84fcaa3b1e909b0cb4392dc3f232f9152ba44ac3008942646f196c09f38918d1",
+            "rhythmbox": "bdc479d1f3f9aef183bf6316d46abdfb0ee1e2baddd1e88d7e1365034e695f08"
+          },
+          "stress_total_ms": 55757.25937500465,
+          "total_ms": 56917.63933100083
+        },
+        "assignment": {
+          "configuration_sha256": "71ac595331f8c309082923d97bb7d78158473389c29b86e215c7cee70316c908",
+          "records": {
+            "dpkg": "592accc8dd5e0a2c6ddbf96bec4c62d51b1a801569fbd7c66c702e0b4c4e1341",
+            "remmina": "2cbd6e3379e9e3430b0008a53aabfc8710683c14af75675d1d13dc606c26f08e",
+            "rhythmbox": "c1d9b2d1d90da13ed10795007a5e3b566dfe1edf4e5187417b0d60ce29bda012"
+          },
+          "rejected": {
+            "dpkg": [
+              "latency_limit",
+              "stress.latency_limit"
+            ],
+            "remmina": [
+              "latency_limit",
+              "stress.latency_limit"
+            ],
+            "rhythmbox": [
+              "latency_limit",
+              "stress.latency_limit"
+            ]
+          },
+          "stress_records": {
+            "dpkg": "ec59cc280710d36ce84cbc93fb9010cae1644e26d7eb16c5fffd72d90e6d69c5",
+            "remmina": "a9031b3ed3f5c96c1d9f59f119775151ef777c4e42f5ea2706503d55a0db973e",
+            "rhythmbox": "c872e6f5c289dff72397c61e42d2bd22a4f42413ad12c140299094bfe14c5847"
+          },
+          "stress_total_ms": 56631.04021899926,
+          "total_ms": 56161.96134000347
+        },
+        "cascade": {
+          "configuration_sha256": "3aab9038a7b13239c13d484502bdd2c1a2afddd89bb1533b316a0609b1f08bcd",
+          "records": {
+            "dpkg": "c7016cdee2c1a44ac595b0385a04b787da20baee1f78424ffe8e4902b80fbd6e",
+            "remmina": "b67d8a231a968a0673b94da790f9d2660b68ff1b1c213cea3e71c40467526084",
+            "rhythmbox": "027b5730bfaf89bde42063194bda5bcc8137ee06285530b4cd774543e1d0cd02"
+          },
+          "rejected": {
+            "dpkg": [
+              "latency_limit",
+              "stress.latency_limit"
+            ],
+            "remmina": [
+              "latency_limit",
+              "stress.precision",
+              "stress.latency_limit"
+            ],
+            "rhythmbox": [
+              "latency_limit",
+              "stress.precision",
+              "stress.latency_limit"
+            ]
+          },
+          "stress_records": {
+            "dpkg": "d466036c1eb0a1a7fbcbecedc2399b5fc997fca852c250971244c5b109b3bf24",
+            "remmina": "96de2ed702610e96fffced7862de0df89fcd631003f78b3bec9bb59af8a89082",
+            "rhythmbox": "777244940a779d18b1ebbf28db6d9a608230947279653cac985cac209d835cd9"
+          },
+          "stress_total_ms": 56220.05052199165,
+          "total_ms": 55712.90941100233
+        },
+        "consensus": {
+          "configuration_sha256": "636f8fa0a76039545e63af62a36115c45bc7d7e0694a45b6a2a40a477236007e",
+          "records": {
+            "dpkg": "59619bbdf6b41071f73ce47efc9506afdf8c04c3c6f4f69dfbe0763f1552e498",
+            "remmina": "bff4dfe1516a95fe233157b82ee9ac42186f569bdbcc2626c3d81488140a2df0",
+            "rhythmbox": "9f11164cc8acf22d01064c8c75bb0ea906ee81d294d5d156553b940ca939e571"
+          },
+          "rejected": {
+            "dpkg": [
+              "latency_limit",
+              "stress.coverage_limit",
+              "stress.latency_limit"
+            ],
+            "remmina": [
+              "latency_limit",
+              "stress.latency_limit"
+            ],
+            "rhythmbox": [
+              "latency_limit",
+              "stress.coverage_limit",
+              "stress.latency_limit"
+            ]
+          },
+          "stress_records": {
+            "dpkg": "23653ad8b780f47719d2a88b53be4ac769d8e448afe36e4454af17aaa9a803f4",
+            "remmina": "81a4c4e648d416b36a46457eae742f83e3222ae280d813a9102c7eeac69ed2e2",
+            "rhythmbox": "ea6dba6061104ba5c30db144b96cc68374898bb92a69afbb07f58461cbb2ef79"
+          },
+          "stress_total_ms": 54939.76797799769,
+          "total_ms": 56729.45606599387
+        },
+        "dual_cosine": {
+          "configuration_sha256": "440d6298fa20fedde20f753e5ace817b2f76243a9a8128da21050205e0ad8ef9",
+          "records": {
+            "dpkg": "f2b7904dca66fd41f807bce20a8a6417acd4ab4151444d6863e6d0c4fc00a6b9",
+            "remmina": "93db31e94fdfb2e5fac218fa7ba8917a94f4c304433039f442343a587ab2fa55",
+            "rhythmbox": "16e219207869b767773eef8dc70d0189f29da89b353bb0ae05da2e6fac9f4193"
+          },
+          "rejected": {
+            "dpkg": [
+              "latency_limit",
+              "stress.latency_limit"
+            ],
+            "remmina": [
+              "latency_limit",
+              "stress.precision",
+              "stress.latency_limit"
+            ],
+            "rhythmbox": [
+              "latency_limit",
+              "stress.precision",
+              "stress.latency_limit"
+            ]
+          },
+          "stress_records": {
+            "dpkg": "3fcb9c7d0707e2ded4cd19d03a966b3418159a260b7ce18d18dd6c04408ee7ce",
+            "remmina": "8e209538ae089a1d0f3c6856acfbdc373a065338ac229fff8eb49e33796539c9",
+            "rhythmbox": "f5265592f3c2e1e0f8dce3ae4cbb0fdb991dfee4e3cfc1c3ea56f9b88812549d"
+          },
+          "stress_total_ms": 56690.642724995996,
+          "total_ms": 55699.771898995095
+        },
+        "e5-small": {
+          "configuration_sha256": "678bd49691b56cc381f1659062497f41c6da77a13d4a605f5dd4e1b2c6cbf3f6",
+          "records": {
+            "dpkg": "7d4a24e40d33aa48e36698bb7b3a784dc34a5281f6305ed075e44e04e7b53ee0",
+            "remmina": "c2dc83d34e859cb48f8fea4ccc2e5ae3d356a11d7cc83aded76eaccd1d42a3f3",
+            "rhythmbox": "eccd581090de589a929d32f48e6e737659b04d139e19eb374a9a57d780172cda"
+          },
+          "rejected": {
+            "rhythmbox": [
+              "stress.precision",
+              "stress.score_limit"
+            ]
+          },
+          "stress_records": {
+            "dpkg": "ee0e540c37f4cfaed81eed4180edfb4b41d50eeef9d464d958561bfdfd304ccc",
+            "remmina": "23e6e02ea1f705eb5c3cca6200fd78190e984c165a7c1c868f80c29238bcf940",
+            "rhythmbox": "58e9a7884e46fc614f62de35757c8ba9b2c2f4d7eaee492e3b3293e21ea1a1d4"
+          },
+          "stress_total_ms": 28228.5845860024,
+          "total_ms": 28401.71613700295
+        },
+        "e5-small-centered": {
+          "configuration_sha256": "4754bb7d01461cb55625851c23273bdc067ef5436cecd6035fbc5814e5b2e5d1",
+          "records": {
+            "dpkg": "b5d0389c9b1c8b300e4abe3f9673ba855a601d5d364fdea79aa6d030360e05d7",
+            "remmina": "0aeebf2064cf326fcd8746fca2b10a6cfb5a9b72e31a6af49c41249aeeaaabbc",
+            "rhythmbox": "a1840afbf1f84601e5ef5add5c8810ae1b1bbe34fee1005bbcaf32d664f73f4f"
+          },
+          "rejected": {
+            "remmina": [
+              "stress.precision"
+            ],
+            "rhythmbox": [
+              "stress.precision"
+            ]
+          },
+          "stress_records": {
+            "dpkg": "9a9a9e00110853d9c303e39e7a9b2f4efd247492999596af6b178a883411f668",
+            "remmina": "5dff286649e8eec0124574f31a07f83205b2dae9600a4c11ec5e75da8854ac6c",
+            "rhythmbox": "00bbf6b483a0045a3b15c3391b35b254af91e33f35a6e25766982bcb451f1a65"
+          },
+          "stress_total_ms": 27906.72732299936,
+          "total_ms": 28104.18749100063
+        },
+        "paraphrase-minilm": {
+          "configuration_sha256": "633278113607c6b3313f00bea04351f9f8bc1f34e24598a9ac21ff9bef0c72a3",
+          "records": {
+            "dpkg": "cc9b643ba3285dbe47efefdf85664a4f285818426c3a3e82d6b3660e93fc524c",
+            "remmina": "2422100421592b5a3c28e63e1b940103448421f09b81987db3e14f6988daa49f",
+            "rhythmbox": "80f6baa5839ee41429bd1981e54d8d4896fb9ec30de8cca1665fbd1ed2e8a77d"
+          },
+          "rejected": {
+            "remmina": [
+              "stress.precision"
+            ],
+            "rhythmbox": [
+              "stress.precision"
+            ]
+          },
+          "stress_records": {
+            "dpkg": "bac7b058dfda209cf53a9a13e72975cfce6914eb1c8f5c105edbd6f9c4f498e2",
+            "remmina": "d476a49775c362b7dcb0b310e4e3ea2f7a26111ef1cecf882ef748e2589f060c",
+            "rhythmbox": "0d2829126ad3e4deebfc587dc46975f240ca94d037f7cbce2ecadd218fa82779"
+          },
+          "stress_total_ms": 28186.2089440001,
+          "total_ms": 27394.03024899366
+        },
+        "paraphrase-minilm-centered": {
+          "configuration_sha256": "56f1d3920b97b174a38461d9958904633eac73f940c68264420d3400f42c6da6",
+          "net_ms": 0.0,
+          "records": {
+            "dpkg": "586ecc20548485968b0b66c38881694dcdcc2355b379fee36fc36bedfb990d17",
+            "remmina": "61e585550a4ebadefcf4e19b361af8201bead068898fddb2793cdc71eeb1611a",
+            "rhythmbox": "b454b2dc2fc8c4c7296312077e703f483914b840a225777a230b1c40a04d9a0c"
+          },
+          "rejected": {},
+          "stress_records": {
+            "dpkg": "e3011a420b84b5de8719d6c600527271eb1ddbc94aae2f6ee7ffbc15bb6290ec",
+            "remmina": "50c639f86a5b0ff7e1f86dc3836ccdedd4e1d7ecebb5a63b4f1afbb1d6a65995",
+            "rhythmbox": "e0bafd0fbd5467a40fb4ccee011460e52ce5b120048555b22eeabeb51db47fc9"
+          },
+          "stress_total_ms": 27101.641617002315,
+          "total_ms": 28465.366321997863,
+          "tradeoff_veto": {},
+          "vs_fastest": {
+            "dpkg": {
+              "diagnostic": {
+                "acceptable": true,
+                "cases": 160,
+                "extra_ms": 0.0,
+                "loss_saved": 0.0,
+                "net_ms": 0.0
+              },
+              "evaluation": {
+                "acceptable": true,
+                "cases": 160,
+                "extra_ms": 0.0,
+                "loss_saved": 0.0,
+                "net_ms": 0.0
+              }
+            },
+            "remmina": {
+              "diagnostic": {
+                "acceptable": true,
+                "cases": 160,
+                "extra_ms": 0.0,
+                "loss_saved": 0.0,
+                "net_ms": 0.0
+              },
+              "evaluation": {
+                "acceptable": true,
+                "cases": 160,
+                "extra_ms": 0.0,
+                "loss_saved": 0.0,
+                "net_ms": 0.0
+              }
+            },
+            "rhythmbox": {
+              "diagnostic": {
+                "acceptable": true,
+                "cases": 160,
+                "extra_ms": 0.0,
+                "loss_saved": 0.0,
+                "net_ms": 0.0
+              },
+              "evaluation": {
+                "acceptable": true,
+                "cases": 160,
+                "extra_ms": 0.0,
+                "loss_saved": 0.0,
+                "net_ms": 0.0
+              }
+            }
+          }
+        }
+      },
+      "origins": [
+        "dpkg",
+        "remmina",
+        "rhythmbox"
+      ],
+      "promotion": false,
+      "reason": null,
+      "target": {
+        "budget": {
+          "case_seconds": 1200,
+          "mib": 3500,
+          "seconds": 120,
+          "steps": 36,
+          "threads": 2
+        },
+        "capability": "align",
+        "channel": "ask",
+        "difficulty": "2-3",
+        "domain": "short_lines",
+        "engine": "37e968986594f126b3fc74de16d8e82d08773cda0f8ef4b2bd58726856b7a0a9",
+        "evaluator": "1027f113bf3bca8a4edd7b117b0b0301aa42120316b8379b279bbb710e7824c8",
+        "hardware": "1ef47d20f0211de6ea03a85c8100c358aff2a4c8af851ab6080a75660a178166",
+        "language": "en-pt",
+        "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+        "risk": "standard"
+      }
+    },
+    "6s-5000ms": {
+      "choice": "paraphrase-minilm-centered",
+      "direction": "min",
+      "evaluation_choice": "paraphrase-minilm",
+      "fastest_choice": "paraphrase-minilm-centered",
+      "limits": {
+        "max_p95_ms": 6000.0,
+        "max_peak_mib": null,
+        "mean_loss_metric": "loss_per_source_10",
+        "minimum_coverage": 0.5,
+        "ms_per_loss_unit": 5000.0,
+        "score_limit": 0.5
+      },
+      "metric": "loss_per_source_10",
+      "mode": "offline_only",
+      "options": {
+        "adaptive": {
+          "configuration_sha256": "527842fcb7cfe67d4cfae3fe63fc0b072edfa6ff87dfb1b98e401045aec74c75",
+          "records": {
+            "dpkg": "0de8590e3b7c0a98666c9b4c8d30fe179c5e20e54bf06f199256e5dce1ad9885",
+            "remmina": "54f55e88e5becee09751b107992d3c65b04b055fab44c8edf6d33d83dd90b2df",
+            "rhythmbox": "9d81ae1731c7ec6131e0e93c01afe05a283e1fd6e84deec6208afcb9efb1642f"
+          },
+          "rejected": {
+            "dpkg": [
+              "latency_limit",
+              "stress.latency_limit"
+            ],
+            "remmina": [
+              "latency_limit",
+              "stress.latency_limit"
+            ],
+            "rhythmbox": [
+              "latency_limit",
+              "stress.precision",
+              "stress.latency_limit"
+            ]
+          },
+          "stress_records": {
+            "dpkg": "681d3d9c62dea6974a73d1ec9fbadde03bebfd405d1c9db4f98c162de5c37280",
+            "remmina": "84fcaa3b1e909b0cb4392dc3f232f9152ba44ac3008942646f196c09f38918d1",
+            "rhythmbox": "bdc479d1f3f9aef183bf6316d46abdfb0ee1e2baddd1e88d7e1365034e695f08"
+          },
+          "stress_total_ms": 55757.25937500465,
+          "total_ms": 56917.63933100083
+        },
+        "assignment": {
+          "configuration_sha256": "71ac595331f8c309082923d97bb7d78158473389c29b86e215c7cee70316c908",
+          "records": {
+            "dpkg": "592accc8dd5e0a2c6ddbf96bec4c62d51b1a801569fbd7c66c702e0b4c4e1341",
+            "remmina": "2cbd6e3379e9e3430b0008a53aabfc8710683c14af75675d1d13dc606c26f08e",
+            "rhythmbox": "c1d9b2d1d90da13ed10795007a5e3b566dfe1edf4e5187417b0d60ce29bda012"
+          },
+          "rejected": {
+            "dpkg": [
+              "latency_limit",
+              "stress.latency_limit"
+            ],
+            "remmina": [
+              "latency_limit",
+              "stress.latency_limit"
+            ],
+            "rhythmbox": [
+              "latency_limit",
+              "stress.latency_limit"
+            ]
+          },
+          "stress_records": {
+            "dpkg": "ec59cc280710d36ce84cbc93fb9010cae1644e26d7eb16c5fffd72d90e6d69c5",
+            "remmina": "a9031b3ed3f5c96c1d9f59f119775151ef777c4e42f5ea2706503d55a0db973e",
+            "rhythmbox": "c872e6f5c289dff72397c61e42d2bd22a4f42413ad12c140299094bfe14c5847"
+          },
+          "stress_total_ms": 56631.04021899926,
+          "total_ms": 56161.96134000347
+        },
+        "cascade": {
+          "configuration_sha256": "3aab9038a7b13239c13d484502bdd2c1a2afddd89bb1533b316a0609b1f08bcd",
+          "records": {
+            "dpkg": "c7016cdee2c1a44ac595b0385a04b787da20baee1f78424ffe8e4902b80fbd6e",
+            "remmina": "b67d8a231a968a0673b94da790f9d2660b68ff1b1c213cea3e71c40467526084",
+            "rhythmbox": "027b5730bfaf89bde42063194bda5bcc8137ee06285530b4cd774543e1d0cd02"
+          },
+          "rejected": {
+            "dpkg": [
+              "latency_limit",
+              "stress.latency_limit"
+            ],
+            "remmina": [
+              "latency_limit",
+              "stress.precision",
+              "stress.latency_limit"
+            ],
+            "rhythmbox": [
+              "latency_limit",
+              "stress.precision",
+              "stress.latency_limit"
+            ]
+          },
+          "stress_records": {
+            "dpkg": "d466036c1eb0a1a7fbcbecedc2399b5fc997fca852c250971244c5b109b3bf24",
+            "remmina": "96de2ed702610e96fffced7862de0df89fcd631003f78b3bec9bb59af8a89082",
+            "rhythmbox": "777244940a779d18b1ebbf28db6d9a608230947279653cac985cac209d835cd9"
+          },
+          "stress_total_ms": 56220.05052199165,
+          "total_ms": 55712.90941100233
+        },
+        "consensus": {
+          "configuration_sha256": "636f8fa0a76039545e63af62a36115c45bc7d7e0694a45b6a2a40a477236007e",
+          "records": {
+            "dpkg": "59619bbdf6b41071f73ce47efc9506afdf8c04c3c6f4f69dfbe0763f1552e498",
+            "remmina": "bff4dfe1516a95fe233157b82ee9ac42186f569bdbcc2626c3d81488140a2df0",
+            "rhythmbox": "9f11164cc8acf22d01064c8c75bb0ea906ee81d294d5d156553b940ca939e571"
+          },
+          "rejected": {
+            "dpkg": [
+              "latency_limit",
+              "stress.coverage_limit",
+              "stress.latency_limit"
+            ],
+            "remmina": [
+              "latency_limit",
+              "stress.latency_limit"
+            ],
+            "rhythmbox": [
+              "latency_limit",
+              "stress.coverage_limit",
+              "stress.latency_limit"
+            ]
+          },
+          "stress_records": {
+            "dpkg": "23653ad8b780f47719d2a88b53be4ac769d8e448afe36e4454af17aaa9a803f4",
+            "remmina": "81a4c4e648d416b36a46457eae742f83e3222ae280d813a9102c7eeac69ed2e2",
+            "rhythmbox": "ea6dba6061104ba5c30db144b96cc68374898bb92a69afbb07f58461cbb2ef79"
+          },
+          "stress_total_ms": 54939.76797799769,
+          "total_ms": 56729.45606599387
+        },
+        "dual_cosine": {
+          "configuration_sha256": "440d6298fa20fedde20f753e5ace817b2f76243a9a8128da21050205e0ad8ef9",
+          "records": {
+            "dpkg": "f2b7904dca66fd41f807bce20a8a6417acd4ab4151444d6863e6d0c4fc00a6b9",
+            "remmina": "93db31e94fdfb2e5fac218fa7ba8917a94f4c304433039f442343a587ab2fa55",
+            "rhythmbox": "16e219207869b767773eef8dc70d0189f29da89b353bb0ae05da2e6fac9f4193"
+          },
+          "rejected": {
+            "dpkg": [
+              "latency_limit",
+              "stress.latency_limit"
+            ],
+            "remmina": [
+              "latency_limit",
+              "stress.precision",
+              "stress.latency_limit"
+            ],
+            "rhythmbox": [
+              "latency_limit",
+              "stress.precision",
+              "stress.latency_limit"
+            ]
+          },
+          "stress_records": {
+            "dpkg": "3fcb9c7d0707e2ded4cd19d03a966b3418159a260b7ce18d18dd6c04408ee7ce",
+            "remmina": "8e209538ae089a1d0f3c6856acfbdc373a065338ac229fff8eb49e33796539c9",
+            "rhythmbox": "f5265592f3c2e1e0f8dce3ae4cbb0fdb991dfee4e3cfc1c3ea56f9b88812549d"
+          },
+          "stress_total_ms": 56690.642724995996,
+          "total_ms": 55699.771898995095
+        },
+        "e5-small": {
+          "configuration_sha256": "678bd49691b56cc381f1659062497f41c6da77a13d4a605f5dd4e1b2c6cbf3f6",
+          "records": {
+            "dpkg": "7d4a24e40d33aa48e36698bb7b3a784dc34a5281f6305ed075e44e04e7b53ee0",
+            "remmina": "c2dc83d34e859cb48f8fea4ccc2e5ae3d356a11d7cc83aded76eaccd1d42a3f3",
+            "rhythmbox": "eccd581090de589a929d32f48e6e737659b04d139e19eb374a9a57d780172cda"
+          },
+          "rejected": {
+            "rhythmbox": [
+              "stress.precision",
+              "stress.score_limit"
+            ]
+          },
+          "stress_records": {
+            "dpkg": "ee0e540c37f4cfaed81eed4180edfb4b41d50eeef9d464d958561bfdfd304ccc",
+            "remmina": "23e6e02ea1f705eb5c3cca6200fd78190e984c165a7c1c868f80c29238bcf940",
+            "rhythmbox": "58e9a7884e46fc614f62de35757c8ba9b2c2f4d7eaee492e3b3293e21ea1a1d4"
+          },
+          "stress_total_ms": 28228.5845860024,
+          "total_ms": 28401.71613700295
+        },
+        "e5-small-centered": {
+          "configuration_sha256": "4754bb7d01461cb55625851c23273bdc067ef5436cecd6035fbc5814e5b2e5d1",
+          "records": {
+            "dpkg": "b5d0389c9b1c8b300e4abe3f9673ba855a601d5d364fdea79aa6d030360e05d7",
+            "remmina": "0aeebf2064cf326fcd8746fca2b10a6cfb5a9b72e31a6af49c41249aeeaaabbc",
+            "rhythmbox": "a1840afbf1f84601e5ef5add5c8810ae1b1bbe34fee1005bbcaf32d664f73f4f"
+          },
+          "rejected": {
+            "remmina": [
+              "stress.precision"
+            ],
+            "rhythmbox": [
+              "stress.precision"
+            ]
+          },
+          "stress_records": {
+            "dpkg": "9a9a9e00110853d9c303e39e7a9b2f4efd247492999596af6b178a883411f668",
+            "remmina": "5dff286649e8eec0124574f31a07f83205b2dae9600a4c11ec5e75da8854ac6c",
+            "rhythmbox": "00bbf6b483a0045a3b15c3391b35b254af91e33f35a6e25766982bcb451f1a65"
+          },
+          "stress_total_ms": 27906.72732299936,
+          "total_ms": 28104.18749100063
+        },
+        "paraphrase-minilm": {
+          "configuration_sha256": "633278113607c6b3313f00bea04351f9f8bc1f34e24598a9ac21ff9bef0c72a3",
+          "records": {
+            "dpkg": "cc9b643ba3285dbe47efefdf85664a4f285818426c3a3e82d6b3660e93fc524c",
+            "remmina": "2422100421592b5a3c28e63e1b940103448421f09b81987db3e14f6988daa49f",
+            "rhythmbox": "80f6baa5839ee41429bd1981e54d8d4896fb9ec30de8cca1665fbd1ed2e8a77d"
+          },
+          "rejected": {
+            "remmina": [
+              "stress.precision"
+            ],
+            "rhythmbox": [
+              "stress.precision"
+            ]
+          },
+          "stress_records": {
+            "dpkg": "bac7b058dfda209cf53a9a13e72975cfce6914eb1c8f5c105edbd6f9c4f498e2",
+            "remmina": "d476a49775c362b7dcb0b310e4e3ea2f7a26111ef1cecf882ef748e2589f060c",
+            "rhythmbox": "0d2829126ad3e4deebfc587dc46975f240ca94d037f7cbce2ecadd218fa82779"
+          },
+          "stress_total_ms": 28186.2089440001,
+          "total_ms": 27394.03024899366
+        },
+        "paraphrase-minilm-centered": {
+          "configuration_sha256": "56f1d3920b97b174a38461d9958904633eac73f940c68264420d3400f42c6da6",
+          "net_ms": 0.0,
+          "records": {
+            "dpkg": "586ecc20548485968b0b66c38881694dcdcc2355b379fee36fc36bedfb990d17",
+            "remmina": "61e585550a4ebadefcf4e19b361af8201bead068898fddb2793cdc71eeb1611a",
+            "rhythmbox": "b454b2dc2fc8c4c7296312077e703f483914b840a225777a230b1c40a04d9a0c"
+          },
+          "rejected": {},
+          "stress_records": {
+            "dpkg": "e3011a420b84b5de8719d6c600527271eb1ddbc94aae2f6ee7ffbc15bb6290ec",
+            "remmina": "50c639f86a5b0ff7e1f86dc3836ccdedd4e1d7ecebb5a63b4f1afbb1d6a65995",
+            "rhythmbox": "e0bafd0fbd5467a40fb4ccee011460e52ce5b120048555b22eeabeb51db47fc9"
+          },
+          "stress_total_ms": 27101.641617002315,
+          "total_ms": 28465.366321997863,
+          "tradeoff_veto": {},
+          "vs_fastest": {
+            "dpkg": {
+              "diagnostic": {
+                "acceptable": true,
+                "cases": 160,
+                "extra_ms": 0.0,
+                "loss_saved": 0.0,
+                "net_ms": 0.0
+              },
+              "evaluation": {
+                "acceptable": true,
+                "cases": 160,
+                "extra_ms": 0.0,
+                "loss_saved": 0.0,
+                "net_ms": 0.0
+              }
+            },
+            "remmina": {
+              "diagnostic": {
+                "acceptable": true,
+                "cases": 160,
+                "extra_ms": 0.0,
+                "loss_saved": 0.0,
+                "net_ms": 0.0
+              },
+              "evaluation": {
+                "acceptable": true,
+                "cases": 160,
+                "extra_ms": 0.0,
+                "loss_saved": 0.0,
+                "net_ms": 0.0
+              }
+            },
+            "rhythmbox": {
+              "diagnostic": {
+                "acceptable": true,
+                "cases": 160,
+                "extra_ms": 0.0,
+                "loss_saved": 0.0,
+                "net_ms": 0.0
+              },
+              "evaluation": {
+                "acceptable": true,
+                "cases": 160,
+                "extra_ms": 0.0,
+                "loss_saved": 0.0,
+                "net_ms": 0.0
+              }
+            }
+          }
+        }
+      },
+      "origins": [
+        "dpkg",
+        "remmina",
+        "rhythmbox"
+      ],
+      "promotion": false,
+      "reason": null,
+      "target": {
+        "budget": {
+          "case_seconds": 1200,
+          "mib": 3500,
+          "seconds": 120,
+          "steps": 36,
+          "threads": 2
+        },
+        "capability": "align",
+        "channel": "ask",
+        "difficulty": "2-3",
+        "domain": "short_lines",
+        "engine": "37e968986594f126b3fc74de16d8e82d08773cda0f8ef4b2bd58726856b7a0a9",
+        "evaluator": "1027f113bf3bca8a4edd7b117b0b0301aa42120316b8379b279bbb710e7824c8",
+        "hardware": "1ef47d20f0211de6ea03a85c8100c358aff2a4c8af851ab6080a75660a178166",
+        "language": "en-pt",
+        "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+        "risk": "standard"
+      }
+    }
+  },
+  "programs": {
+    "adaptive-plan.json": "3b3877e95b68d65ec65b91f0c53b23706309db0f61e34a80633b979d9e83bd38",
+    "adaptive_trial.py": "106bb353d01e73fad07314d8cc7147e3e75fdfff4413b2119d5f51df34fa21b7",
+    "assignment-plan.json": "68831602bae13c5e9a894571f3034c5e6316bb7e8fc241f84eba05f8d5cd07b5",
+    "assignment_trial.py": "85758760afaee4b6ef4c61815026dc27b596351820cf788eb69d07fffa08297e",
+    "audited-pairs-plan.json": "d2d540637c155407b4ddf67ff1145a023260eaa21cbe3e3df102f663583b21cd",
+    "audited_pairs.py": "b9be25d5b47f1234538b3b86f6258d9f8d82f09f976ef40e0a520da63a8e6fbf",
+    "audited_records.py": "1629687b330b38254317a86aa2c06579788c43104b91bc4fe56628dc8d54d222",
+    "audited_score.py": "1027f113bf3bca8a4edd7b117b0b0301aa42120316b8379b279bbb710e7824c8",
+    "audited_selection.py": "d75e3f4691c9b380bcb283e6d719942963b5baa47ef24ec8eb92f92fc5f7a355",
+    "belebele.py": "7d284e2cf8ebb0479701098922e15a051ddf7a6b7e7f85924e4b2921148f5975",
+    "bitext.py": "5086f4555add6872f75efa2f24ff61c3d6386e2e8e3fdc6e629716dfea6134e0",
+    "cascade-plan.json": "aa458f664dbe5e10e412fa1e426fd09cc538977dd6f331b59ce863df7493527f",
+    "cascade_trial.py": "53702ba598401a6923da8543ed53b1f772a9d7b4396929b6313a08031006f551",
+    "centering-vectors-plan.json": "5a8ae86172f23ace3da9ee3414692523532cbcad0ea69a7d366fce2233853ab3",
+    "certainty-plan.json": "fa0430b907b2c414f48f03f16f576795dc6d51bb80ee730ec68a06eebe505490",
+    "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+    "choice-transfer-plan.json": "727047834bdf4527707d83dba26f3ea884b86c7b64298746925654f0ca64cd15",
+    "choice_records.py": "773c5e1dabcb0077b730423ef7a82cf19ea189df536a80dfb0d711db56376428",
+    "choice_transfer.py": "216e5e6721b074802b50dce5608a7a5f3d5809aa721e60599a0790bce7d73dce",
+    "choice_transfer_score.py": "8758a6fc0a721c740fb3ccf3d7293ea1ce303ae49e4f83adb04537df70b380d8",
+    "context_migration.py": "1eb64558a732ccbcd448c2e835911bfb0ddd84bd9fbf2e90b524cd063e57e007",
+    "dense-plan.json": "ee2374f892531b31dbdc363fe44986fc9043b734e4f786ba6bc955cd6f1bef57",
+    "dense_trial.py": "90e6d7e1d671391d559505236bf3e128fba96377c4e5e83258bcb9bb85a653b9",
+    "disconnected_trial.py": "18ed05971ff11b4a8f7e2cee97759c37c1d5014a044ba06bf9c381dc67f3299b",
+    "distractors-plan.json": "79ccd2f8a5416181c0ccbc62667c8ef62b21a3db656fc3d928da0b3b79790490",
+    "horizon_trial.py": "ee6ecf12a09179ec96192abd9e2ccca4a44a953bb4bbc184da49025f294ea1e4",
+    "isolation_probe.py": "baef16422f7bd164c8f02a5336391f901839c1f31cd77c6bbf5c66bc3d551c55",
+    "link-cost-plan.json": "b23da2474d8bad46b3f638be82d39b52df6fb1e2983989e980be15612d75c184",
+    "link_cost_trial.py": "8b849a6ec935d6b6fd581cb731b4c938737edddb1489f7c9924981d045dc0171",
+    "localization-plan.json": "a5236032f7dda5641a63931613eb17f352e8abf7ba5e0f70134f4131be5d6509",
+    "localization.py": "1dac23da873e2839d43070b45ab4d58efec3bc018b1e01864bd165ac1188f215",
+    "observation/sitecustomize.py": "26a6d6947dd04ee680b497ec7c1fb10d3ef3a7e7a5737e3db4ec78085bd0c235",
+    "olm_review.py": "98690e3d0dcd8bcf43acbe21e33c7c2f72818ac4308ee40ba89f040860118780",
+    "overlap-plan.json": "76bf3831f27f04d859a10b12398c60e06709af24716c9fe3c6840d8eb24b36e2",
+    "overlap_trial.py": "ed19e4e2e95a19afccef50a2a69355ad6e0a31e56a22366ec52e76762dea452f",
+    "price-transfer-plan.json": "ab79147fa90fd2db977f41837a9eef569039c7a314592a659bc78a14d8e46384",
+    "priced-interruption.json": "2dd13a082583cdf21f518a6cd3c92404cc3711acdd3f35d30f6649b67fc50b3d",
+    "priced-pairs-plan.json": "26631c16168fbfff8b71ccd5cd93a936c3a36e2276160b92e06c94f38c6b6511",
+    "priced_pairs.py": "9a4e95210e82d2759e0e4121fa0e95248c90460bb5bb72df457d1bd9621a8eba",
+    "priced_validation.py": "a504146d065c15c1e33578671c18cd8c9249f57137a8efbce9f71c3c3699efb2",
+    "reciprocal-repeat-vectors-plan.json": "190abbe459b2d1507fa8192b9455b692fb7b4f85d1dafc8f34834b13e00c4614",
+    "reciprocal-vectors-plan.json": "73d3ee2d4f7d0cfe7351d451290eca63761cbaf2e88a358e658ec7b49607fed6",
+    "reciprocal_score.py": "1a9d3f6e7f298d6b788a7fa81044ff1ce4ee6050ea342b88436389afbb8d7bb1",
+    "reciprocal_trial.py": "3918b4b258ae723be36a1312b8a3af654b59d71b0d9897db1c0416ee072ba1ce",
+    "reciprocal_vectors.py": "619bcc1bf9c1ac2e2b47ab44149bab89478eb3a68984311376bc6f318c2dcf25",
+    "results/audited-pairs.json": "23e4927c49cf7f1c0e1ec34f41fb7b341d8451090222d77a15a2f4db5d774a3e",
+    "results/stress-choice.json": "5f7967c4d832e98a0e40c7430d320b18f870ac624406bbd7dc3e6ea11acc8a2d",
+    "squad_context.py": "d4abc48ff869805537ed151fafa7b5f400dac7a16ddb95d5ad4cf0b434986170",
+    "stress-choice-plan.json": "a32342f101734e2aa0846979397b2f7d77b0a24cb3c7543222ed53c372c36a98",
+    "stress_choice.py": "b6a8f343a9f931be592dba95740f31f227f4e826d445326201a16f9cf882409c"
+  },
+  "prompts": [
+    "Alinha as passagens",
+    "Align the passages"
+  ],
+  "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "requests": {
+    "adaptive": {
+      "inputs": {
+        "alignment_error_cost": 10,
+        "alignment_mode": "adaptive",
+        "alignment_overflow": "pool"
+      },
+      "policy": {
+        "max_mib": 3500,
+        "max_seconds": 120,
+        "max_steps": 36,
+        "max_threads": 2
+      }
+    },
+    "assignment": {
+      "inputs": {
+        "alignment_mode": "assignment",
+        "alignment_overflow": "pool"
+      },
+      "policy": {
+        "max_mib": 3500,
+        "max_seconds": 120,
+        "max_steps": 36,
+        "max_threads": 2
+      }
+    },
+    "cascade": {
+      "inputs": {
+        "alignment_mode": "cascade",
+        "alignment_overflow": "pool"
+      },
+      "policy": {
+        "max_mib": 3500,
+        "max_seconds": 120,
+        "max_steps": 36,
+        "max_threads": 2
+      }
+    },
+    "consensus": {
+      "inputs": {
+        "alignment_mode": "consensus",
+        "alignment_overflow": "pool"
+      },
+      "policy": {
+        "max_mib": 3500,
+        "max_seconds": 120,
+        "max_steps": 36,
+        "max_threads": 2
+      }
+    },
+    "dual_cosine": {
+      "inputs": {
+        "alignment_mode": "dual_cosine",
+        "alignment_overflow": "pool"
+      },
+      "policy": {
+        "max_mib": 3500,
+        "max_seconds": 120,
+        "max_steps": 36,
+        "max_threads": 2
+      }
+    },
+    "e5-small": {
+      "inputs": {
+        "alignment_mode": "reciprocal",
+        "alignment_overflow": "pool"
+      },
+      "policy": {
+        "exclude_models": [
+          "paraphrase-minilm"
+        ],
+        "max_mib": 3500,
+        "max_seconds": 120,
+        "max_steps": 36,
+        "max_threads": 2
+      }
+    },
+    "e5-small-centered": {
+      "inputs": {
+        "alignment_mode": "centered",
+        "alignment_overflow": "pool",
+        "alignment_unit": "line"
+      },
+      "policy": {
+        "exclude_models": [
+          "paraphrase-minilm"
+        ],
+        "max_mib": 3500,
+        "max_seconds": 120,
+        "max_steps": 36,
+        "max_threads": 2
+      }
+    },
+    "paraphrase-minilm": {
+      "inputs": {
+        "alignment_mode": "reciprocal",
+        "alignment_overflow": "pool"
+      },
+      "policy": {
+        "exclude_models": [
+          "e5-small"
+        ],
+        "max_mib": 3500,
+        "max_seconds": 120,
+        "max_steps": 36,
+        "max_threads": 2
+      }
+    },
+    "paraphrase-minilm-centered": {
+      "inputs": {
+        "alignment_mode": "centered",
+        "alignment_overflow": "pool",
+        "alignment_unit": "line"
+      },
+      "policy": {
+        "exclude_models": [
+          "e5-small"
+        ],
+        "max_mib": 3500,
+        "max_seconds": 120,
+        "max_steps": 36,
+        "max_threads": 2
+      }
+    }
+  },
+  "sources": {
+    "fwupd": {
+      "counts": {
+        "ambiguous": 61,
+        "eligible": 735,
+        "identical": 12,
+        "plural_forms": 51,
+        "seen": 98
+      },
+      "dataset": "8a9e4cb19ef3e70d66b178d428752b5a195492b54eb6df968738207c030272c9",
+      "package": "fwupd 2.1.9-1.fc44 LGPL-2.1-or-later",
+      "partition": "26d3da7f3e6032e270f073bb7ae8015515ce615d46516c3ecd8bc558eb48ff69",
+      "selected": 320,
+      "short": 723,
+      "universe": 957
+    },
+    "glib20": {
+      "counts": {
+        "ambiguous": 67,
+        "eligible": 1087,
+        "identical": 56,
+        "plural_forms": 20,
+        "seen": 43
+      },
+      "dataset": "cc6387620c4c2dd4844db7be07f1b977357773e8b7ba142c84cc01543a8bf24d",
+      "package": "glib2 2.88.4-1.fc44 LGPL-2.1-or-later\nglib2 2.88.4-1.fc44 LGPL-2.1-or-later",
+      "partition": "1dc88344b2bc0a901ec71a62c4b0800d3f08eb7d7c682daa162550aa8fba91c2",
+      "selected": 320,
+      "short": 1060,
+      "universe": 1273
+    },
+    "pulseaudio": {
+      "counts": {
+        "ambiguous": 73,
+        "eligible": 398,
+        "format": 2,
+        "identical": 57,
+        "plural_forms": 12,
+        "seen": 37
+      },
+      "dataset": "1bdc948513bc87da27d19bfb70169df49dd760a3ad4b1b09f284216eed31f470",
+      "package": "pulseaudio-libs 17.0-9.fc44 LGPL-2.1-or-later\npulseaudio-libs 17.0-9.fc44 LGPL-2.1-or-later",
+      "partition": "aab825ade7eee2f9560d4ebdf54a12df869329ccd0a51074e6f0ad379772f6cd",
+      "selected": 320,
+      "short": 382,
+      "universe": 579
+    }
+  },
+  "views": {
+    "complete": 80,
+    "partial": 64
+  },
+  "wheel": "b3ba2a92af59f2feba2d36eb944b44c389e1c2062b85ef5d7cd46f6ce970633b"
+}

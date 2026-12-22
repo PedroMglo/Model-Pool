@@ -1,0 +1,156 @@
+--- coco_detect.py
++++ original_detect.py
+@@ -53,9 +53,7 @@
+ 
+ def extract(out):
+     ex = out["execution"]
+-    require(
+-        not ex["generative_calls"] and ex["models_loaded"] in (None, 0, 1), "Execution"
+-    )
++    require(not ex["generative_calls"] and ex["models_loaded"] <= 1, "Execution")
+     ok = out["status"] == "ok"
+     result = out.get("result") or {}
+     objects = result.get("objects") or []
+@@ -133,7 +131,6 @@
+             "error": (out.get("error") or {}).get("code"),
+             "objects": objects,
+             "traced": bool(objects),
+-            "loads": out["execution"]["models_loaded"],
+             "seconds": elapsed,
+             "case_seconds": cost,
+             "peak": out["execution"].get("peak_tree_rss_kib"),
+@@ -176,76 +173,16 @@
+     asyncio.run(shard(*args))
+ 
+ 
+-def carry_forward(folder, items, pin):
+-    """Keep initial shards intact. Each worker stopped once before writing a row."""
+-    first = DATA / "detect-furdcokm"
+-    original = json.loads((first / "freeze.json").read_text())
+-    old = dict(
+-        pin,
+-        adapter=digest(DATA / "original_detect.py"),
+-        helpers={**pin["helpers"], "coco_score.py": digest(DATA / "original_score.py")},
+-    )
+-    require(
+-        original == old and not (first / "predictions.json").exists(), "Different run"
+-    )
+-    stops = [370, 113]
+-    saved = {
+-        name: digest(first / (name + ".json"))
+-        for i, (name, _) in items
+-        if i < stops[i % JOBS]
+-    }
+-    require(
+-        len(saved) == len(list(first.glob("*.jpg.json"))) == 241, "Unexpected prefix"
+-    )
+-    for name, sha in saved.items():
+-        target = folder / (name + ".json")
+-        target.write_bytes((first / target.name).read_bytes())
+-        require(digest(target) == sha, "Carry forward")
+-    for i in stops:
+-        target = folder / (items[i][1][0] + ".json")
+-        with target.open("x") as stream:
+-            json.dump(
+-                {
+-                    "status": "adapter_error",
+-                    "error": "unknown_loads",
+-                    "objects": [],
+-                    "loads": None,
+-                    "traced": False,
+-                    "seconds": None,
+-                    "case_seconds": None,
+-                    "peak": None,
+-                    "parity": {},
+-                },
+-                stream,
+-            )
+-    return {
+-        "original": original,
+-        "log": digest(DATA / "first.log"),
+-        "stopped_indices": stops,
+-        "preserved": len(saved),
+-        "prefix": hashlib.sha256(
+-            json.dumps(saved, sort_keys=True).encode()
+-        ).hexdigest(),
+-    }
+-
+-
+-def run(resume=False):
++def run():
+     pin = freeze()
+     items = list(enumerate(sorted(json.loads(INDEX.read_text())["entries"].items())))
+     folder = Path(tempfile.mkdtemp(dir=DATA, prefix="detect-"))
+     print(folder.name, file=sys.stderr, flush=True)
+-    jobs = [items[i::JOBS] for i in range(JOBS)]
+-    if resume:
+-        pin["recovery"] = carry_forward(folder, items, pin)
+-        jobs = [
+-            [item for item in job if item[0] > stop]
+-            for job, stop in zip(jobs, pin["recovery"]["stopped_indices"], strict=True)
+-        ]
+     (folder / "freeze.json").write_text(json.dumps(pin, sort_keys=True))
+     start = time.monotonic()
+     with ProcessPoolExecutor(max_workers=JOBS) as pool:
+-        list(pool.map(execute, [(job, folder, pin) for job in jobs]))
+-    require(freeze() == {k: v for k, v in pin.items() if k != "recovery"}, "Drift")
++        list(pool.map(execute, [(items[i::JOBS], folder, pin) for i in range(JOBS)]))
++    require(freeze() == pin, "Drift")
+     seal = folder / "predictions.json"
+     seal.write_text(
+         json.dumps(
+@@ -253,13 +190,8 @@
+             sort_keys=True,
+         )
+     )
+-    return {
+-        "receipt": pin,
+-        "sealed": digest(seal),
+-        "seconds_since_start_or_resume": time.monotonic() - start,
+-    }
++    return {"receipt": pin, "sealed": digest(seal), "seconds": time.monotonic() - start}
+ 
+ 
+ if __name__ == "__main__":
+-    require(sys.argv[1:] in ([], ["--resume-initial"]), "Arguments")
+-    print(json.dumps(run(bool(sys.argv[1:])), indent=2))
++    print(json.dumps(run(), indent=2))
+--- coco_score.py
++++ original_score.py
+@@ -1,7 +1,6 @@
+ """Adapted M02. Score sealed detections with one-to-one class-aware IoU."""
+ 
+ import json
+-import math
+ from collections import Counter, defaultdict
+ from pathlib import Path
+ from zipfile import ZipFile
+@@ -135,7 +134,7 @@
+     require(set(entries) == set(results), "Missing cases")
+     with ZipFile(checked(ANNOTATIONS)) as z:
+         instances = json.loads(z.read(MEMBER))
+-    costs = sorted(r["seconds"] for r in results.values() if r["seconds"] is not None)
++    costs = sorted(r["seconds"] for r in results.values())
+     audits = [r["parity"] for r in results.values() if r["parity"]]
+     return {
+         **report,
+@@ -145,16 +144,10 @@
+         "traces": sum(r["traced"] for r in results.values()),
+         "audited": len(audits),
+         "equal": {k: sum(r[k] for r in audits) for k in ("pt", "en", "cli")},
+-        "timed": len(costs),
+-        "unknown_loads": sum(
+-            r.get("loads", 1 if r["traced"] else None) is None for r in results.values()
+-        ),
+-        "p50": costs[math.ceil(0.5 * len(costs)) - 1],
+-        "p95": costs[math.ceil(0.95 * len(costs)) - 1],
++        "p50": costs[2499],
++        "p95": costs[4749],
+         "sum_seconds": sum(costs),
+-        "case_max": max(
+-            r["case_seconds"] for r in results.values() if r["case_seconds"] is not None
+-        ),
++        "case_max": max(r["case_seconds"] for r in results.values()),
+         "peak_kib": max(r["peak"] or 0 for r in results.values()),
+     }
+ 

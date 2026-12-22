@@ -1,0 +1,24 @@
+{
+  "amortized_input_seconds": 4.008463578956151,
+  "code": {
+    "benchmarks/context_pages.py": "99ad958208fb80b7e7961eb2186872d81f86e8805bf4fa79d97903a669110ee7",
+    "benchmarks/horizon_trial.py": "ee6ecf12a09179ec96192abd9e2ccca4a44a953bb4bbc184da49025f294ea1e4",
+    "benchmarks/mmlong_inventory.py": "e5e15a0ebffb4e96501c7c4b71e180a9f7af3deb7fe646caaca548bedef9cd7d",
+    "benchmarks/mmlong_rank.py": "fd47c9f8e890b2f40492ec9fd6d9b11c9548d0a6ec41859c674bdede94011aff",
+    "benchmarks/mmlong_score.py": "c0cbc3f702292ebfe6951495a8d4ca0b86ed1a50266e51ee10febf5ea3225cba",
+    "benchmarks/paired.py": "ee9014bfa4bc4918b30dd8bed73a5e658c404b1938ca7122a8039216bfe34516",
+    "examples/field_search.py": "2a34387c53b837395762a06a739d5cb5d50bec3c43c03f1a6d171a14c08b9a2e",
+    "examples/passage_index.py": "a3d53e6e30b20ae95bdc3d2d51bb90ed55eac288bf1bf8ff02031e9c98658b3d",
+    "examples/source_search.py": "39c8f9b269d64413c896a83bfe37f093f0b90c2ffa977d035d6eb26c162cb9aa"
+  },
+  "criterion": "Mean reference recall by answerable query, paired descriptive interval over document hashes. Report complete sets, any hit, introduced and lost references. Repeat independently only if both lower bounds are positive. Report unanswerable queue load separately.",
+  "inventory": "9b41b2a3ac66fb03a142bb821599be9347ade57f052c689d6b256031cdf5051b",
+  "pages": "94b5e6ad2f84eb2e89c9bf90c13f166ffe7dff9e2244b150df9169a40cff55b5",
+  "peak_kib": 3584000,
+  "previous": "f9cd0da62939d8952b807af7ec237439b4a368cfe86d2159cd062741e11a0ce5",
+  "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "rule": "Equal maximum BM25 word score for the individual page and its entire source. Only positive page matches may enter. Compare the same page index without context and the exact frozen BM25 control. Stable ties by input order. Cut at 16.",
+  "scope": "Secondary, previously evaluated D03 population. Only the original MCP page material is shared. No reranking, answers, extra model calls or promotion. Keep every question and every reference, including invalid references. No PDF identifier provided in a query.",
+  "seconds": 180,
+  "threads": 1
+}

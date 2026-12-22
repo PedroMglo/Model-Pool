@@ -1,0 +1,116 @@
+{
+  "arms": [
+    [
+      "bm25",
+      null
+    ],
+    [
+      "e5",
+      "e5-small"
+    ],
+    [
+      "pair",
+      "e5-small"
+    ],
+    [
+      "mini",
+      "paraphrase-minilm"
+    ],
+    [
+      "adaptive",
+      "e5-small"
+    ]
+  ],
+  "delivery": "d24cb404d59bef6cba9226f0b17d3fe196aab4110a5e2e69e12ea7985f3bf63a",
+  "design": "Same independent builds as Snips per site and rule. BM25 local, E5, MiniLM, pair BM25+E5 via MCP RRF and adaptive BM25 then pair unless lexical unanimity. Fixed 8 vs fixed 3. First k distinct uncontested texts must agree. Skip every provider if no eligible label. Never discard an ineligible label from the retrieval index. Explicit preview and analyze all batches, CLI and PT/EN ask at endpoints. Costs include parity and startup.",
+  "engines": {
+    "e5-small": "0145a229bcfecff77db16b6f66e79b6c4be2774950efdf6d4591c0426d0af938",
+    "paraphrase-minilm": "aaa42b308f67b746201cc4faae27a73ff8eea10292d28de2cccaaec878d9303b"
+  },
+  "files": {
+    "AskUbuntuCorpus.json": "2eaac51ed3d53e06bc90f48d29367214ecf788965c6f540992250a0f12447b49",
+    "LICENSE": "81c302f4c6c76af09ca8883a9159c218eb044205c7a211efd77d6961115415a0",
+    "README.md": "8180f16a3e84bd5c3b19be6eb163128277d0ede3f37e266085fd087a622aa382",
+    "WebApplicationsCorpus.json": "da737aa784a065e39a000f436a43337621d5e86bc1d87edd6a338843ea913463"
+  },
+  "hardware": "1ef47d20f0211de6ea03a85c8100c358aff2a4c8af851ab6080a75660a178166",
+  "helpers": {
+    "../examples/example_vote.py": "3374e914fc4fa1218fdb3f1cfa1f63f1d98215bd942871e3665dc186808042d2",
+    "../examples/field_search.py": "2a34387c53b837395762a06a739d5cb5d50bec3c43c03f1a6d171a14c08b9a2e",
+    "../examples/passage_index.py": "a3d53e6e30b20ae95bdc3d2d51bb90ed55eac288bf1bf8ff02031e9c98658b3d",
+    "../examples/semantic_index.py": "97bc156467fffc5cc2375f0055b39e5ebb2a854a6c108253d9060177d0af418f",
+    "../examples/sparse_vote.py": "565ebbf9da2c0863e57aeac3704c8df05fb5cfab24665fc796ce94bacf2beb81",
+    "../examples/support_vote.py": "8db0df6620772b9a95c98efe600cbc12b342c724c06a5fd968987b5efc01daf9",
+    "bitext.py": "5086f4555add6872f75efa2f24ff61c3d6386e2e8e3fdc6e629716dfea6134e0",
+    "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+    "delivery.py": "06ab2c9727b7c3846c3221c542baf79835f334df91221da8a9a28727eb98235b",
+    "disconnected_trial.py": "18ed05971ff11b4a8f7e2cee97759c37c1d5014a044ba06bf9c381dc67f3299b",
+    "entity_validation.py": "5f9d534b102ff66fa8899bcf85ec971ee860a12bd334714c55bd7384a2f5c1da",
+    "faquad_score.py": "b37f127d42be7e205c2d9073c0169b9226e374ec4a5e17657f976f377ed54058",
+    "hint_trial.py": "257b3e18905dacf6ea6b3623656eb97392126c106708ac4fc024186c80143c83",
+    "horizon_trial.py": "ee6ecf12a09179ec96192abd9e2ccca4a44a953bb4bbc184da49025f294ea1e4",
+    "minds_replay.py": "ba922024e898d4781a9782c4fbce06b5e8e99952d8c5363b14edb257b94ed797",
+    "observation/sitecustomize.py": "26a6d6947dd04ee680b497ec7c1fb10d3ef3a7e7a5737e3db4ec78085bd0c235",
+    "paired.py": "ee9014bfa4bc4918b30dd8bed73a5e658c404b1938ca7122a8039216bfe34516",
+    "snips_score.py": "dc839542b51f88a3ad32ab4c0c8ed3ba979088bda4a088057284db0e7a5cf7bc",
+    "snips_trial.py": "21aacadf14ff682ba2977a32168ec2a03a3d7268932d362f8aee84195fc2747b",
+    "squad_context.py": "d4abc48ff869805537ed151fafa7b5f400dac7a16ddb95d5ad4cf0b434986170",
+    "support_transfer.py": "fd5b419e4070ec8bd53293f0bc53f7c5a685c5f9ce186317a8cff64c8f543b02",
+    "title_rank.py": "e4ca1e5d81ededaa780b84edf75f553c3a889c1c928d6173dd5cd2254d8e38f9",
+    "title_vectors.py": "5601c10124cd046a5ed0b5648792e8a1cbefab6ba69c1f2329df2bb4bb55553f"
+  },
+  "jobs": 2,
+  "network": {
+    "external_ipv6_routes": 0,
+    "interfaces": [
+      "lo"
+    ],
+    "ipv4_routes": 0
+  },
+  "partitions": {
+    "ubuntu": "165bd0a400cb4c80e73ead62652b8cd64f77c76ed26647794303eca9f8e0383a",
+    "webapps": "ca10dc0ea5f4fe87d41477479a3721fbd761faf2aaa740c29b570c8bea30670c"
+  },
+  "policy": [
+    {
+      "max_mib": 3500,
+      "max_seconds": 60,
+      "max_steps": 1,
+      "max_threads": 1
+    },
+    {
+      "exclude": [
+        "embed"
+      ],
+      "max_mib": 2048,
+      "max_seconds": 60,
+      "max_steps": 1,
+      "max_threads": 1
+    }
+  ],
+  "population": "Keep all official test requests, including None. Remove only None from support. Stable order by source index digest. Only text sent to MCP. Report full and disjoint from casefold/whitespace-normalized training. One benchmark family, two services, no tuning.",
+  "primary": "Pair at 3 vs each individual at 3 on both services and both views. Require >=98% precision, >=30% coverage, loss at price 10 below withholding, positive lower 95% paired savings bound vs all singles and at least one passing neural single. Cluster by intent, 2000 replicates. Report 1 and 50 sensitivity. No promotion.",
+  "prompts": [
+    [
+      "Vetoriza os textos",
+      "Embed the texts"
+    ],
+    [
+      "Reordena as listas",
+      "Rerank the lists"
+    ]
+  ],
+  "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "revision": "9bac08b980f0f570c4166e2d7243c2971df50d8f",
+  "secondary": "Adaptive at 3 must pass, not increase mistakes or loss vs pair, and encode fewer queries and batches. Eight-vote reference assessed separately. If all categories lack support, require zero provider activity, abstain on every test item and report zero coverage.",
+  "seconds_per_arm": 240,
+  "source": "Braun et al. SIGDIAL 2017, sebischair/NLU-Evaluation-Corpora, CC BY-SA 3.0. English Ask Ubuntu and Web Applications. Local study of intent routing, no entity task or execution of requests.",
+  "votes": [
+    8,
+    3
+  ],
+  "weights": {
+    "e5-small": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "paraphrase-minilm": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42"
+  }
+}

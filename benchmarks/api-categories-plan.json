@@ -1,0 +1,59 @@
+{
+  "original": "a9b6dc555f56c888d5fc4dbd79f9b6f050a08808a5d68e22a28629c150401786",
+  "adapter": "3c86f8f52e389db9cc5c03240091e1fdc942ef04ffb73458907e792c5e174ce3",
+  "base": {
+    "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+    "dataset": "25dbc5d99c66ab3cf725671638145df62266403950ea8f233ae9f473c6bbcf39",
+    "engine": "9d0e77ae22f2c3497f756e63d40bdce0aea6d828289e203998c858b8de57536a",
+    "hardware": "9eb1cfbbda615065bf03003a804b4a22738e5358ad142ed6187afd41d85c4972",
+    "isolation": {
+      "interfaces": [
+        "lo"
+      ],
+      "ipv4_routes": 0,
+      "external_ipv6_routes": 0
+    },
+    "helpers": {
+      "api_search.py": "b1ef5f3a40e8cd7833ccc0f6da098df8c59e2bd8e340baff6e0d210a02ff5193",
+      "symbol_inventory.py": "d82f29268816577a201793771a812ee44d5df27fc31bcfbf578c41edaeeb3ad7",
+      "symbols-plan.json": "d26c98829f4eddf623795a1a934b8c1ee453db695fb8d86f8e12e5b1004f244e",
+      "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+      "disconnected_trial.py": "18ed05971ff11b4a8f7e2cee97759c37c1d5014a044ba06bf9c381dc67f3299b",
+      "isolation_probe.py": "baef16422f7bd164c8f02a5336391f901839c1f31cd77c6bbf5c66bc3d551c55",
+      "wheel_inventory.py": "8595fb0f888b196663d1b4e627a05354fbd7be9a54e8d30b737b4022580b4d59"
+    },
+    "pool": {
+      "jinja2": 88,
+      "packaging": 28
+    },
+    "partition": "46415a8bd78c1b15da7fe406bbbaef75d24043d6ad7e286d68f68084e39cb5b4",
+    "labels": {
+      "jinja2": "rendering templates and processing text",
+      "packaging": "packaging Python software and managing versions"
+    },
+    "models": {
+      "e5-small": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+      "jina-code": "516f4baf13dec4ddddda8631e019b5737c8bc250",
+      "mmarco-minilm": "1427fd652930e4ba29e8149678df786c240d8825",
+      "nli-minilm": "0a71e92a985b6e1ad1828cf67ce9c459639c1dca"
+    },
+    "providers": {
+      "embed": "e5-small",
+      "embed_code": "jina-code",
+      "classify": "nli-minilm",
+      "rerank": "mmarco-minilm",
+      "semantic": "e5-small"
+    },
+    "blocks": 2,
+    "policy": {
+      "max_seconds": 45,
+      "max_steps": 3,
+      "max_threads": 1,
+      "max_mib": 3500
+    },
+    "case_seconds": 360,
+    "scope": "Known modules. Top-level public functions, first documentation paragraph 30-200 chars excluding own literal name, decommented and unparsed code 35-800 chars without decorator or own docstring. Deduplicate names, queries and code by hash order. Up to two blocks of eight functions per package. Shuffle passages independently from queries. No imports, project changes or automatic execution.",
+    "method": "Find implementation from English documentation. Primary unique top-one match. Native mMARCO rerank vs cooperative semantic BM25/E5. Separate diagnostics from two batched embedding roles per encoder per block, BM25 and equal rank fusion with Jina. A score tie at the top abstains. Also measure package association from the first classification label and exact locations via literal on the same snippets with a supplied function name. Only literal locations represent exact answers. This is a replay, with no qualification."
+  },
+  "method": "Diagnostic on known English queries. Reverse the original pair of descriptions without changing their text and measure changes relative to the original order. Also present 16 other English descriptions, eight per library from the opposite block, as exemplars for each embedding model. Assign the library with the higher mean cosine to the eight descriptions. Never use code or the supplied function name. Record both agreement and shared errors. Queries appear once per method. No new qualification data."
+}

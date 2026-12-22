@@ -1,0 +1,525 @@
+{
+  "files": {
+    "faquad_score.py": "b37f127d42be7e205c2d9073c0169b9226e374ec4a5e17657f976f377ed54058",
+    "peer_passages_score.py": "123b9ff83d1c98c3cce2bf2ae4b1eb8f25a9d113b10707afd950c2271a941936",
+    "results/faquad.json": "6097507d28bf91646a829eb91e01b445adb381dc5b3ad8aeaa8cc0f764fc406c",
+    "results/peer-passages.json": "eaee59ead3ad333c944e28b9511110970ba2b59da91103b20468f6ed12b09ca4",
+    "results/title-retrieval.json": "6acdb0a39165e7987fcce2351f1c48091863e3efcaba89670976baefad8db4ce",
+    "support_replay.py": "c51a076de58cdf270d02299bbe1fe5111ef208dbe57e8528b713acea53e19c33",
+    "support_score.py": "6ec48fc6ec49bdcd65a494e3610c00373e864b495fa36647f6573b1639f06535",
+    "title_retrieval_score.py": "55bdf16568cbe43b65b031c7fd67f5de96e467fdd37fb038f93742833067168a"
+  },
+  "isolation": {
+    "external_ipv6_routes": 0,
+    "interfaces": [
+      "lo"
+    ],
+    "ipv4_routes": 0
+  },
+  "promotion": false,
+  "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "results": {
+    "eng": {
+      "current_loads": 225,
+      "limits": {
+        "1": {
+          "confirmed": 158,
+          "cost": {
+            "1": [
+              34,
+              34
+            ],
+            "10": [
+              43,
+              43
+            ],
+            "50": [
+              83,
+              83
+            ]
+          },
+          "coverage": 0.828125,
+          "loads": 192,
+          "negative": 1,
+          "precision": [
+            0.9937106918238994,
+            0.9937106918238994
+          ],
+          "reasons": {
+            "bm25": 159,
+            "outside_limit": 33
+          },
+          "unknown": 0,
+          "withheld": 33
+        },
+        "2": {
+          "confirmed": 167,
+          "cost": {
+            "1": [
+              25,
+              25
+            ],
+            "10": [
+              34,
+              34
+            ],
+            "50": [
+              74,
+              74
+            ]
+          },
+          "coverage": 0.875,
+          "loads": 203,
+          "negative": 1,
+          "precision": [
+            0.9940476190476191,
+            0.9940476190476191
+          ],
+          "reasons": {
+            "bm25": 159,
+            "outside_limit": 22,
+            "paraphrase-minilm": 9,
+            "unconfirmed": 2
+          },
+          "unknown": 0,
+          "withheld": 24
+        },
+        "8": {
+          "confirmed": 182,
+          "cost": {
+            "1": [
+              10,
+              10
+            ],
+            "10": [
+              37,
+              37
+            ],
+            "50": [
+              157,
+              157
+            ]
+          },
+          "coverage": 0.9635416666666666,
+          "loads": 225,
+          "negative": 3,
+          "precision": [
+            0.9837837837837838,
+            0.9837837837837838
+          ],
+          "reasons": {
+            "bm25": 159,
+            "paraphrase-minilm": 26,
+            "unconfirmed": 7
+          },
+          "unknown": 0,
+          "withheld": 7
+        }
+      },
+      "n": 192
+    },
+    "faquad": {
+      "current_loads": 95,
+      "limits": {
+        "1": {
+          "confirmed": 28,
+          "cost": {
+            "1": [
+              35,
+              35
+            ],
+            "10": [
+              62,
+              62
+            ],
+            "50": [
+              182,
+              182
+            ]
+          },
+          "coverage": 0.49206349206349204,
+          "loads": 56,
+          "negative": 3,
+          "precision": [
+            0.9032258064516129,
+            0.9032258064516129
+          ],
+          "reasons": {
+            "bm25": 31,
+            "no_lexical_support": 7,
+            "outside_limit": 25
+          },
+          "unknown": 0,
+          "withheld": 32
+        },
+        "2": {
+          "confirmed": 29,
+          "cost": {
+            "1": [
+              34,
+              34
+            ],
+            "10": [
+              70,
+              70
+            ],
+            "50": [
+              230,
+              230
+            ]
+          },
+          "coverage": 0.5238095238095238,
+          "loads": 74,
+          "negative": 4,
+          "precision": [
+            0.8787878787878788,
+            0.8787878787878788
+          ],
+          "reasons": {
+            "bm25": 31,
+            "outside_limit": 21,
+            "paraphrase-minilm": 2,
+            "unconfirmed": 9
+          },
+          "unknown": 0,
+          "withheld": 30
+        },
+        "8": {
+          "confirmed": 29,
+          "cost": {
+            "1": [
+              34,
+              34
+            ],
+            "10": [
+              97,
+              97
+            ],
+            "50": [
+              377,
+              377
+            ]
+          },
+          "coverage": 0.5714285714285714,
+          "loads": 95,
+          "negative": 7,
+          "precision": [
+            0.8055555555555556,
+            0.8055555555555556
+          ],
+          "reasons": {
+            "bm25": 31,
+            "paraphrase-minilm": 5,
+            "unconfirmed": 27
+          },
+          "unknown": 0,
+          "withheld": 27
+        }
+      },
+      "n": 63
+    },
+    "por": {
+      "current_loads": 230,
+      "limits": {
+        "1": {
+          "confirmed": 151,
+          "cost": {
+            "1": [
+              41,
+              41
+            ],
+            "10": [
+              68,
+              68
+            ],
+            "50": [
+              188,
+              188
+            ]
+          },
+          "coverage": 0.8020833333333334,
+          "loads": 192,
+          "negative": 3,
+          "precision": [
+            0.9805194805194806,
+            0.9805194805194806
+          ],
+          "reasons": {
+            "bm25": 154,
+            "outside_limit": 38
+          },
+          "unknown": 0,
+          "withheld": 38
+        },
+        "2": {
+          "confirmed": 162,
+          "cost": {
+            "1": [
+              30,
+              30
+            ],
+            "10": [
+              57,
+              57
+            ],
+            "50": [
+              177,
+              177
+            ]
+          },
+          "coverage": 0.859375,
+          "loads": 205,
+          "negative": 3,
+          "precision": [
+            0.9818181818181818,
+            0.9818181818181818
+          ],
+          "reasons": {
+            "bm25": 154,
+            "outside_limit": 25,
+            "paraphrase-minilm": 11,
+            "unconfirmed": 2
+          },
+          "unknown": 0,
+          "withheld": 27
+        },
+        "8": {
+          "confirmed": 176,
+          "cost": {
+            "1": [
+              16,
+              16
+            ],
+            "10": [
+              70,
+              70
+            ],
+            "50": [
+              310,
+              310
+            ]
+          },
+          "coverage": 0.9479166666666666,
+          "loads": 230,
+          "negative": 6,
+          "precision": [
+            0.967032967032967,
+            0.967032967032967
+          ],
+          "reasons": {
+            "bm25": 154,
+            "paraphrase-minilm": 28,
+            "unconfirmed": 10
+          },
+          "unknown": 0,
+          "withheld": 10
+        }
+      },
+      "n": 192
+    },
+    "titles_dev": {
+      "current_loads": 25,
+      "limits": {
+        "1": {
+          "confirmed": 2,
+          "cost": {
+            "1": [
+              10,
+              14
+            ],
+            "10": [
+              19,
+              59
+            ],
+            "50": [
+              59,
+              259
+            ]
+          },
+          "coverage": 0.4375,
+          "loads": 12,
+          "negative": 1,
+          "precision": [
+            0.2857142857142857,
+            0.8571428571428571
+          ],
+          "reasons": {
+            "bm25": 7,
+            "no_lexical_support": 4,
+            "outside_limit": 5
+          },
+          "unknown": 4,
+          "withheld": 9
+        },
+        "2": {
+          "confirmed": 2,
+          "cost": {
+            "1": [
+              10,
+              14
+            ],
+            "10": [
+              19,
+              59
+            ],
+            "50": [
+              59,
+              259
+            ]
+          },
+          "coverage": 0.4375,
+          "loads": 14,
+          "negative": 1,
+          "precision": [
+            0.2857142857142857,
+            0.8571428571428571
+          ],
+          "reasons": {
+            "bm25": 7,
+            "no_lexical_support": 4,
+            "outside_limit": 3,
+            "unconfirmed": 2
+          },
+          "unknown": 4,
+          "withheld": 9
+        },
+        "8": {
+          "confirmed": 3,
+          "cost": {
+            "1": [
+              8,
+              13
+            ],
+            "10": [
+              17,
+              67
+            ],
+            "50": [
+              57,
+              307
+            ]
+          },
+          "coverage": 0.5625,
+          "loads": 19,
+          "negative": 1,
+          "precision": [
+            0.3333333333333333,
+            0.8888888888888888
+          ],
+          "reasons": {
+            "bm25": 7,
+            "no_lexical_support": 3,
+            "paraphrase-minilm": 2,
+            "unconfirmed": 4
+          },
+          "unknown": 5,
+          "withheld": 7
+        }
+      },
+      "n": 16
+    },
+    "titles_evaluation": {
+      "current_loads": 109,
+      "limits": {
+        "1": {
+          "confirmed": 16,
+          "cost": {
+            "1": [
+              46,
+              48
+            ],
+            "10": [
+              55,
+              75
+            ],
+            "50": [
+              95,
+              195
+            ]
+          },
+          "coverage": 0.296875,
+          "loads": 48,
+          "negative": 1,
+          "precision": [
+            0.8421052631578947,
+            0.9473684210526315
+          ],
+          "reasons": {
+            "bm25": 19,
+            "no_lexical_support": 16,
+            "outside_limit": 29
+          },
+          "unknown": 2,
+          "withheld": 45
+        },
+        "2": {
+          "confirmed": 17,
+          "cost": {
+            "1": [
+              43,
+              47
+            ],
+            "10": [
+              52,
+              92
+            ],
+            "50": [
+              92,
+              292
+            ]
+          },
+          "coverage": 0.34375,
+          "loads": 70,
+          "negative": 1,
+          "precision": [
+            0.7727272727272727,
+            0.9545454545454546
+          ],
+          "reasons": {
+            "bm25": 19,
+            "no_lexical_support": 8,
+            "outside_limit": 23,
+            "paraphrase-minilm": 3,
+            "unconfirmed": 11
+          },
+          "unknown": 4,
+          "withheld": 42
+        },
+        "8": {
+          "confirmed": 21,
+          "cost": {
+            "1": [
+              33,
+              43
+            ],
+            "10": [
+              42,
+              142
+            ],
+            "50": [
+              82,
+              582
+            ]
+          },
+          "coverage": 0.5,
+          "loads": 99,
+          "negative": 1,
+          "precision": [
+            0.65625,
+            0.96875
+          ],
+          "reasons": {
+            "bm25": 19,
+            "no_lexical_support": 5,
+            "paraphrase-minilm": 13,
+            "unconfirmed": 27
+          },
+          "unknown": 10,
+          "withheld": 32
+        }
+      },
+      "n": 64
+    }
+  },
+  "scope": "Post hoc. Only votes available in existing receipts. Eight still requires positive lexical support. Projected model calls, no measured timing. Partial title annotations give ranges."
+}

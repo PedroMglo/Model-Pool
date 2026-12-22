@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Project-local profile. The non-commercial model requires a separate opt-in.
+set -euo pipefail
+project="$(cd "$(dirname "$0")/.." && pwd)"
+export MODEL_POOL_HOME="${MODEL_POOL_HOME:-$project/artifacts/full-pt}"
+export MODEL_POOL_PT_UPGRADE=1
+if [[ "${1:-}" == mcp ]]; then
+    shift
+    exec "$project/.venv/bin/model-pool-mcp" "$@"
+fi
+exec "$project/.venv/bin/model-pool" "$@"

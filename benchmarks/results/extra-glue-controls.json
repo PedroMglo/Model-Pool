@@ -1,0 +1,193 @@
+{
+  "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "adapter": "0c26f43a3a0e47e2ca881dbd1425fcf8c42a6d592976c4631b58f3b36058a48e",
+  "original": "7be4f195d2103b298911148285ec09decf6aee7000031095ec1e11999c51ed74",
+  "sealed": "fb611ac93d9a7b538ecb4e862d2bdf0632c7aedc3fc9ab80686caa745d698a72",
+  "scope": "Post-hoc, same labels and same model outputs. Equal arithmetic mean of cosines or mean percentile ranks. Recompute ranks within each stratum before resampling fixed scores. No predictions or model selection.",
+  "strata": {
+    "validation": {
+      "pairs": 1500,
+      "groups": 1373,
+      "methods": {
+        "raw_e5-small": {
+          "pearson": 0.8289208170578503,
+          "spearman": 0.8310381227264247,
+          "pearson_interval": [
+            0.8085981711098891,
+            0.8469179253628029
+          ]
+        },
+        "raw_paraphrase-minilm": {
+          "pearson": 0.8435543721773433,
+          "spearman": 0.8472307107443035,
+          "pearson_interval": [
+            0.8238589428799207,
+            0.8597836341289811
+          ]
+        },
+        "raw_e5-small+raw_paraphrase-minilm": {
+          "pearson": 0.8537152683112181,
+          "spearman": 0.8557651157283526,
+          "pearson_interval": [
+            0.8352975089567629,
+            0.8689651596932576
+          ]
+        },
+        "rank_e5-small": {
+          "pearson": 0.8327926596701417,
+          "spearman": 0.8310381227264247,
+          "pearson_interval": [
+            0.8114355328958794,
+            0.8519553287716372
+          ]
+        },
+        "rank_paraphrase-minilm": {
+          "pearson": 0.8499653973164585,
+          "spearman": 0.8472307107443035,
+          "pearson_interval": [
+            0.8270470473803089,
+            0.868735169248872
+          ]
+        },
+        "rank_e5-small+rank_paraphrase-minilm": {
+          "pearson": 0.8662271204117233,
+          "spearman": 0.8638954042285142,
+          "pearson_interval": [
+            0.8464264804935642,
+            0.8835212912226688
+          ]
+        }
+      },
+      "marginal_pearson": {
+        "raw_e5-small+raw_paraphrase-minilm": {
+          "raw_e5-small": {
+            "over": "raw_paraphrase-minilm",
+            "delta": 0.01016089613387483,
+            "interval": [
+              0.008267646977948906,
+              0.012261810549098029
+            ]
+          },
+          "raw_paraphrase-minilm": {
+            "over": "raw_e5-small",
+            "delta": 0.024794451253367877,
+            "interval": [
+              0.012551682214412607,
+              0.03692134915021872
+            ]
+          }
+        },
+        "rank_e5-small+rank_paraphrase-minilm": {
+          "rank_e5-small": {
+            "over": "rank_paraphrase-minilm",
+            "delta": 0.016261723095264857,
+            "interval": [
+              0.009258457220613803,
+              0.02392230674287954
+            ]
+          },
+          "rank_paraphrase-minilm": {
+            "over": "rank_e5-small",
+            "delta": 0.03343446074158163,
+            "interval": [
+              0.025298750178801677,
+              0.04151386557244052
+            ]
+          }
+        }
+      }
+    },
+    "without_train_overlap": {
+      "pairs": 1270,
+      "groups": 1258,
+      "methods": {
+        "raw_e5-small": {
+          "pearson": 0.8218626849728691,
+          "spearman": 0.8213637329812833,
+          "pearson_interval": [
+            0.8010816490722129,
+            0.8404628945768783
+          ]
+        },
+        "raw_paraphrase-minilm": {
+          "pearson": 0.836322612526766,
+          "spearman": 0.8365575308850631,
+          "pearson_interval": [
+            0.8193878655125899,
+            0.8518976377119375
+          ]
+        },
+        "raw_e5-small+raw_paraphrase-minilm": {
+          "pearson": 0.8466952266287442,
+          "spearman": 0.8449654667991172,
+          "pearson_interval": [
+            0.8303801745953764,
+            0.8616149421470766
+          ]
+        },
+        "rank_e5-small": {
+          "pearson": 0.8240745143592902,
+          "spearman": 0.8213637329812833,
+          "pearson_interval": [
+            0.8027256655827927,
+            0.8434125724671122
+          ]
+        },
+        "rank_paraphrase-minilm": {
+          "pearson": 0.8403433335574675,
+          "spearman": 0.8365575308850631,
+          "pearson_interval": [
+            0.822427244864288,
+            0.8574475155549577
+          ]
+        },
+        "rank_e5-small+rank_paraphrase-minilm": {
+          "pearson": 0.8562664338073788,
+          "spearman": 0.8527708747518812,
+          "pearson_interval": [
+            0.8389130390784882,
+            0.8723665983843103
+          ]
+        }
+      },
+      "marginal_pearson": {
+        "raw_e5-small+raw_paraphrase-minilm": {
+          "raw_e5-small": {
+            "over": "raw_paraphrase-minilm",
+            "delta": 0.010372614101978206,
+            "interval": [
+              0.008517501021732765,
+              0.012464310491718034
+            ]
+          },
+          "raw_paraphrase-minilm": {
+            "over": "raw_e5-small",
+            "delta": 0.024832541655875118,
+            "interval": [
+              0.011197215560732499,
+              0.038251900770531644
+            ]
+          }
+        },
+        "rank_e5-small+rank_paraphrase-minilm": {
+          "rank_e5-small": {
+            "over": "rank_paraphrase-minilm",
+            "delta": 0.01592310024991128,
+            "interval": [
+              0.008523723091507396,
+              0.02368748697261236
+            ]
+          },
+          "rank_paraphrase-minilm": {
+            "over": "rank_e5-small",
+            "delta": 0.032191919448088524,
+            "interval": [
+              0.02422075274535984,
+              0.04075989784804768
+            ]
+          }
+        }
+      }
+    }
+  }
+}

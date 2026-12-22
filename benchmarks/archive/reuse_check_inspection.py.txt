@@ -1,0 +1,118 @@
+"""Verify a regression receipt separately from the last clean installation."""
+
+import argparse
+import hashlib
+import json
+from pathlib import Path
+
+from check import HERE, LOCK, digest, require, verify
+from delivery import PACKAGE, ROOT, compare, read, tree
+from rebuild_wheel import payload
+
+RESULTS = HERE / "results"
+
+
+def suite_hash(folder):
+    files = {f.name: digest(f) for f in (ROOT / folder).glob("test_*.py")}
+    return hashlib.sha256(
+        json.dumps(files, sort_keys=True, separators=(",", ":")).encode()
+    ).hexdigest()
+
+
+def check(wheel=None):
+    verify()
+    trial = RESULTS / "reuse-inspection.json"
+    review = RESULTS / "python-review.json"
+    parity = RESULTS / "inspection-parity.json"
+    plan = HERE / "python-review-plan.json"
+    matrix = read(trial)
+    spec = read(plan)
+    interfaces = read(parity)
+    require(
+        read(review)["plan"] == digest(plan)
+        and spec["wheel"] == matrix["wheel"] == interfaces["wheel"]
+        and spec["ruff"] == interfaces["binary"]
+        and interfaces["adapter"] == digest(HERE / "inspection_parity.py")
+        and interfaces["network"] == matrix["isolation"]
+        and interfaces["protocol"] == LOCK
+        and all(
+            digest(HERE / file) == value for file, value in spec["helpers"].items()
+        ),
+        "Different audit or engine",
+    )
+    require(
+        matrix["protocol"] == spec["protocol"] == LOCK
+        and matrix["adapter"] == digest(HERE / "reuse_validation.py")
+        and matrix["isolation"]
+        == {"interfaces": ["lo"], "ipv4_routes": 0, "external_ipv6_routes": 0},
+        "Regression adapter or network",
+    )
+    tests, evaluations = suite_hash("tests"), suite_hash("benchmarks")
+    profiles = matrix["profiles"]
+    require(set(profiles) == {"full", "ci311", "ci312", "ci313"}, "Incomplete matrix")
+    total = profiles["full"]["suites"]["tests"]["ran"]
+    for name, p in profiles.items():
+        suite = p["suites"]["tests"]
+        require(
+            total > 0
+            and p["wheel"] == matrix["wheel"]
+            and suite["tests"] == tests
+            and suite["ran"] == total
+            and suite["passed"] + len(suite["skipped"]) == total
+            and len(suite["skipped"]) == (0 if name == "full" else 7),
+            "Engine test drift",
+        )
+        if name != "full":
+            ev = p["suites"]["benchmarks"]
+            require(
+                p["python"].startswith(f"3.{name[3:]}.")
+                and p["adapter"] == digest(HERE / "ci_matrix.py")
+                and ev["tests"] == evaluations
+                and not ev["skipped"]
+                and ev["ran"] == ev["passed"] > 0,
+                "Reduced profile",
+            )
+    package = tree(PACKAGE)
+    if wheel:
+        require(digest(wheel) == matrix["wheel"], "Wrong wheel")
+        contents = {
+            k.removeprefix("model_pool_mcp/"): v
+            for k, v in payload(wheel).items()
+            if k.startswith("model_pool_mcp/")
+        }
+        require(contents == package, "Source differs from wheel")
+    prior = read(RESULTS / "source-teamcost.json")
+    require(
+        prior["adapter"] == digest(HERE / "archive/reuse_check_teamcost.py.txt")
+        and prior["matrix"] == digest(RESULTS / "reuse-teamcost.json")
+        and prior["review"] == digest(RESULTS / "review-budget.json"),
+        "Previous regression receipt",
+    )
+    return {
+        "scope": "Development regression with shared dependencies. No fresh installation or rollback qualification.",
+        "adapter": digest(Path(__file__)),
+        "pyproject": digest(ROOT / "pyproject.toml"),
+        "matrix": digest(trial),
+        "review": digest(review),
+        "parity": digest(parity),
+        "wheel": matrix["wheel"],
+        "previous": prior["wheel"],
+        "changes": compare(package, prior["package"]),
+        "package": package,
+        "tests": tests,
+        "benchmarks": evaluations,
+    }
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--wheel", type=Path)
+    parser.add_argument("--create", action="store_true")
+    args = parser.parse_args()
+    require(not args.create or args.wheel, "Expected tested wheel")
+    current = check(args.wheel)
+    if args.create:
+        print(json.dumps(current, indent=2))
+    else:
+        require(current == read(RESULTS / "source-inspection.json"), "Receipt mismatch")
+        print("Regression sources match", current["wheel"])

@@ -1,0 +1,189 @@
+{
+  "adapter": "24f06cbf2b18d00ba4ed9fd977b4976baaf65b21d3f4f36da549f713cbd10ebf",
+  "additional": {
+    "belebele.py": "7d284e2cf8ebb0479701098922e15a051ddf7a6b7e7f85924e4b2921148f5975",
+    "intent_examples.py": "5f17a8e1a2381ad2b30b8efac8c157095980d7fbc28dd7bfc6ab6dfac944a057",
+    "massive.py": "8fd323931bd8cf3761978a9dc91c07982ef8a3f503069f1291d10a45c21bfb6f",
+    "pair_floor.py": "54dbc02ef9e265ffb7b64b516ad989dbef1f4e4f61fb71c6068bbe62179e68c3",
+    "pair_floor_fit.py": "c21f54d3132a0f35959e4a1dc6265cff8ce68db8df778d9d43834ec7f5036f84",
+    "results/pair-floor-fit.json": "96d76fca442c1cd4c23f5800266a8fed18d27b89651ebbb91fdd8fc12b0bd5a3"
+  },
+  "arms": {
+    "consensus": {
+      "inputs": {
+        "alignment_mode": "consensus",
+        "alignment_overflow": "pool"
+      },
+      "policy": {
+        "max_mib": 3500,
+        "max_seconds": 120,
+        "max_steps": 36,
+        "max_threads": 2
+      }
+    },
+    "e5-small": {
+      "inputs": {
+        "alignment_mode": "reciprocal",
+        "alignment_overflow": "pool"
+      },
+      "policy": {
+        "exclude_models": [
+          "paraphrase-minilm"
+        ],
+        "max_mib": 3500,
+        "max_seconds": 120,
+        "max_steps": 36,
+        "max_threads": 2
+      }
+    },
+    "paraphrase-minilm": {
+      "inputs": {
+        "alignment_mode": "reciprocal",
+        "alignment_overflow": "pool"
+      },
+      "policy": {
+        "exclude_models": [
+          "e5-small"
+        ],
+        "max_mib": 3500,
+        "max_seconds": 120,
+        "max_steps": 36,
+        "max_threads": 2
+      }
+    }
+  },
+  "case_seconds": 720,
+  "design": "Exclude both prior sets of MASSIVE scenarios and all normalized duplicates in either language, counting across all splits. Group test by intent. Greedily pair by highest English token Jaccard, SHA256 tie break, skip odd singleton. Eight disjoint blocks. Independently ordered sides. Partial replaces half of destinations by the paired alternative, disjoint replaces all. Views dependent. Rotate methods, one analysis each, fixed individual and block budgets. Preview every model arm. No rescoring before seals.",
+  "engine": "da8418eb250733058c349182a0aa3108d6f8c81b155f1989ed647376ccf61370",
+  "excluded": [
+    "alarm",
+    "audio",
+    "calendar",
+    "email",
+    "lists",
+    "news",
+    "social",
+    "takeaway",
+    "transport"
+  ],
+  "floor": [
+    50,
+    93
+  ],
+  "hardware": "ed4160d1548258c98cb0cbfe74aa148eb8003adab7783c30e297a2f48207301c",
+  "helpers": {
+    "adaptive_trial.py": "106bb353d01e73fad07314d8cc7147e3e75fdfff4413b2119d5f51df34fa21b7",
+    "assignment_trial.py": "85758760afaee4b6ef4c61815026dc27b596351820cf788eb69d07fffa08297e",
+    "belebele_score.py": "9507212798b62c586f7636c913c23ab7dbc8a83cd1ffa8ed9eaa09ca9944840b",
+    "bitext.py": "5086f4555add6872f75efa2f24ff61c3d6386e2e8e3fdc6e629716dfea6134e0",
+    "cascade_trial.py": "53702ba598401a6923da8543ed53b1f772a9d7b4396929b6313a08031006f551",
+    "certainty_trial.py": "ac837072a38dc6fbddbdf5c5ff8a5f1f1420e08c0246332a2c7f769038a6b3a5",
+    "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+    "disconnected_trial.py": "18ed05971ff11b4a8f7e2cee97759c37c1d5014a044ba06bf9c381dc67f3299b",
+    "olm_review.py": "98690e3d0dcd8bcf43acbe21e33c7c2f72818ac4308ee40ba89f040860118780",
+    "overlap_trial.py": "ed19e4e2e95a19afccef50a2a69355ad6e0a31e56a22366ec52e76762dea452f",
+    "paired.py": "ee9014bfa4bc4918b30dd8bed73a5e658c404b1938ca7122a8039216bfe34516",
+    "retrieval_diagnostic.py": "6a0fb6d17b0e251ddd34afc5804bddab14dbec630474582d7b60989852fc87f7"
+  },
+  "isolation": {
+    "external_ipv6_routes": 0,
+    "interfaces": [
+      "lo"
+    ],
+    "ipv4_routes": 0
+  },
+  "jobs": 4,
+  "license": "CC BY 4.0, Amazon MASSIVE 1.0 based on SLURP. Utterances stripped. No text redistribution.",
+  "metric": "Primary partial loss = 10*wrong + missed, compare filtered consensus to raw consensus, individuals including MiniLM with the same floor, lexical and defer all. Paired 95% block bootstrap of savings. Require precision >=98%, decisions in every partial block, improvement against all alternatives, no disjoint links. Filters applied by evaluator to actual returned cosines. No promotion or tuning.",
+  "partition": "331a163312486d1b3bbcb8671af8f91f10e47c515b2cf2e1f7d56a72c0aa5fb3",
+  "pins": {
+    "e5-small": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "paraphrase-minilm": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42"
+  },
+  "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "rows": "30b14c9f2d3ff9e35461f4aaa2686221e4ed669ab1fe1549a52761e325bf8933",
+  "scenarios": {
+    "cooking": 36,
+    "datetime": 39,
+    "general": 91,
+    "iot": 83,
+    "music": 34,
+    "play": 176,
+    "qa": 137,
+    "recommendation": 45,
+    "weather": 63
+  },
+  "scope": "Supplement. Recover exact utterance ID, en-US to pt-PT. Local adaptations and multiple equivalent phrasings may make identity unresolvable. New scenarios for this project. Unknown model exposure. No commands executed. Not an official intent score.",
+  "sha": "7df623fd2d300a4d235d6ee5bd396c9a28258d3a0ccb29abdb054506eba153f8",
+  "source": "https://amazon-massive-nlu-dataset.s3.amazonaws.com/amazon-massive-dataset-1.0.tar.gz",
+  "views": {
+    "disjoint": [
+      [
+        88,
+        0
+      ],
+      [
+        88,
+        0
+      ],
+      [
+        88,
+        0
+      ],
+      [
+        88,
+        0
+      ],
+      [
+        88,
+        0
+      ],
+      [
+        88,
+        0
+      ],
+      [
+        88,
+        0
+      ],
+      [
+        88,
+        0
+      ]
+    ],
+    "partial": [
+      [
+        88,
+        44
+      ],
+      [
+        88,
+        44
+      ],
+      [
+        88,
+        44
+      ],
+      [
+        88,
+        44
+      ],
+      [
+        88,
+        44
+      ],
+      [
+        88,
+        44
+      ],
+      [
+        88,
+        44
+      ],
+      [
+        88,
+        44
+      ]
+    ]
+  }
+}

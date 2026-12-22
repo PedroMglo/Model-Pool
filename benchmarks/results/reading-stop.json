@@ -1,0 +1,3928 @@
+{
+  "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "plan": "ec7c2c3b1f5336f7b8080b66389b86849d8a03d7ca9b6bb354e2d21bacd8ccc6",
+  "scorer": "c3a670c0783a1d20a43a14603aed7baa3aa2f3daf4c497b6e77b1683e9442137",
+  "seal": "4a6a7f749b5e711f404184d5c03a4101cffa65678c13965d7a6903df32da5d53",
+  "gates": {
+    "no_lost_context": true,
+    "no_new_failures": true,
+    "parity": true,
+    "fewer_loads": true,
+    "faster": true,
+    "stop_precision": true,
+    "all_precision": true
+  },
+  "direct": {
+    "methods": {
+      "lexical": {
+        "context": 40,
+        "ranked": 40,
+        "first": 39,
+        "accepted": 48,
+        "paragraph": 40,
+        "context_chars": 92635,
+        "ranked_chars": 98542,
+        "steps": 48,
+        "split": 0,
+        "errors": {},
+        "skipped": {
+          "excluded": 96
+        },
+        "models": {},
+        "unknown_loads": 0,
+        "known_loads": 0,
+        "seconds": 0.4415932839856396,
+        "p50": 0.009289748999435687,
+        "p95": 0.012063119000231382,
+        "peak": 0,
+        "unknown_peaks": 0,
+        "context_minus_ranked": {
+          "n": 48,
+          "units": 48,
+          "improved": 1,
+          "worse": 1,
+          "unchanged": 46,
+          "delta": 0.0,
+          "interval": [
+            -0.0625,
+            0.0625
+          ]
+        },
+        "versus": {
+          "pool": {
+            "n": 48,
+            "units": 48,
+            "improved": 3,
+            "worse": 2,
+            "unchanged": 43,
+            "delta": 0.020833333333333332,
+            "interval": [
+              -0.0625,
+              0.10416666666666667
+            ]
+          },
+          "stop": {
+            "n": 48,
+            "units": 48,
+            "improved": 2,
+            "worse": 2,
+            "unchanged": 44,
+            "delta": 0.0,
+            "interval": [
+              -0.08333333333333333,
+              0.08333333333333333
+            ]
+          }
+        }
+      },
+      "pool": {
+        "context": 39,
+        "ranked": 44,
+        "first": 37,
+        "accepted": 48,
+        "paragraph": 39,
+        "context_chars": 90563,
+        "ranked_chars": 103185,
+        "steps": 110,
+        "split": 588,
+        "errors": {},
+        "skipped": {
+          "consensus": 34
+        },
+        "models": {
+          "e5-small": 48,
+          "paraphrase-minilm": 14
+        },
+        "unknown_loads": 0,
+        "known_loads": 62,
+        "seconds": 388.5969814180007,
+        "p50": 5.652024467999581,
+        "p95": 20.179931267999564,
+        "peak": 1203528,
+        "unknown_peaks": 0,
+        "context_minus_ranked": {
+          "n": 48,
+          "units": 48,
+          "improved": 0,
+          "worse": 5,
+          "unchanged": 43,
+          "delta": -0.10416666666666667,
+          "interval": [
+            -0.20833333333333334,
+            -0.020833333333333332
+          ]
+        },
+        "versus": {
+          "lexical": {
+            "n": 48,
+            "units": 48,
+            "improved": 2,
+            "worse": 3,
+            "unchanged": 43,
+            "delta": -0.020833333333333332,
+            "interval": [
+              -0.10416666666666667,
+              0.0625
+            ]
+          },
+          "stop": {
+            "n": 48,
+            "units": 48,
+            "improved": 0,
+            "worse": 1,
+            "unchanged": 47,
+            "delta": -0.020833333333333332,
+            "interval": [
+              -0.0625,
+              0.0
+            ]
+          }
+        }
+      },
+      "stop": {
+        "context": 40,
+        "ranked": 44,
+        "first": 38,
+        "accepted": 48,
+        "paragraph": 40,
+        "context_chars": 90689,
+        "ranked_chars": 100904,
+        "steps": 94,
+        "split": 537,
+        "errors": {},
+        "skipped": {
+          "consensus": 20,
+          "lexical_margin": 30
+        },
+        "models": {
+          "e5-small": 33,
+          "paraphrase-minilm": 13
+        },
+        "unknown_loads": 0,
+        "known_loads": 46,
+        "seconds": 312.77346899600343,
+        "p50": 5.167776747500284,
+        "p95": 21.268848077001167,
+        "peak": 1203296,
+        "unknown_peaks": 0,
+        "context_minus_ranked": {
+          "n": 48,
+          "units": 48,
+          "improved": 0,
+          "worse": 4,
+          "unchanged": 44,
+          "delta": -0.08333333333333333,
+          "interval": [
+            -0.16666666666666666,
+            -0.020833333333333332
+          ]
+        },
+        "versus": {
+          "lexical": {
+            "n": 48,
+            "units": 48,
+            "improved": 2,
+            "worse": 2,
+            "unchanged": 44,
+            "delta": 0.0,
+            "interval": [
+              -0.08333333333333333,
+              0.08333333333333333
+            ]
+          },
+          "pool": {
+            "n": 48,
+            "units": 48,
+            "improved": 1,
+            "worse": 0,
+            "unchanged": 47,
+            "delta": 0.020833333333333332,
+            "interval": [
+              0.0,
+              0.0625
+            ]
+          }
+        }
+      }
+    },
+    "stops": {
+      "n": 48,
+      "stops": 15,
+      "first": 15,
+      "context": 15,
+      "paragraph": 15,
+      "coverage": 0.3125,
+      "context_precision": 1.0,
+      "first_precision": 1.0,
+      "articles_with_errors": 0,
+      "coverage_interval": [
+        0.1875,
+        0.4583333333333333
+      ]
+    },
+    "delta": {
+      "saved_seconds": 75.8235124219973,
+      "seconds_per_case_interval": [
+        0.2182592146459683,
+        3.0224464308124652
+      ],
+      "saved_steps": 16,
+      "saved_loads": 16,
+      "additional_failures": 0,
+      "first_lost": 0,
+      "p50_if_stopped": 0.008464732998618274,
+      "parity": 12,
+      "mismatch": 0
+    }
+  },
+  "screen": {
+    "n": 10521,
+    "stops": 3935,
+    "first": 3876,
+    "context": 3895,
+    "paragraph": 3895,
+    "coverage": 0.37401387700788896,
+    "context_precision": 0.9898348157560356,
+    "first_precision": 0.9850063532401525,
+    "articles_with_errors": 25,
+    "coverage_interval": [
+      0.33524134985049125,
+      0.41812481035703447
+    ]
+  },
+  "articles": [
+    {
+      "n": 181,
+      "stops": 48,
+      "first": 48,
+      "context": 48,
+      "paragraph": 48
+    },
+    {
+      "n": 105,
+      "stops": 54,
+      "first": 54,
+      "context": 54,
+      "paragraph": 54
+    },
+    {
+      "n": 188,
+      "stops": 88,
+      "first": 88,
+      "context": 88,
+      "paragraph": 88
+    },
+    {
+      "n": 104,
+      "stops": 35,
+      "first": 34,
+      "context": 34,
+      "paragraph": 34
+    },
+    {
+      "n": 227,
+      "stops": 54,
+      "first": 53,
+      "context": 53,
+      "paragraph": 53
+    },
+    {
+      "n": 216,
+      "stops": 59,
+      "first": 56,
+      "context": 56,
+      "paragraph": 56
+    },
+    {
+      "n": 246,
+      "stops": 136,
+      "first": 136,
+      "context": 136,
+      "paragraph": 136
+    },
+    {
+      "n": 107,
+      "stops": 37,
+      "first": 37,
+      "context": 37,
+      "paragraph": 37
+    },
+    {
+      "n": 242,
+      "stops": 96,
+      "first": 95,
+      "context": 96,
+      "paragraph": 96
+    },
+    {
+      "n": 237,
+      "stops": 115,
+      "first": 114,
+      "context": 114,
+      "paragraph": 114
+    },
+    {
+      "n": 263,
+      "stops": 151,
+      "first": 151,
+      "context": 151,
+      "paragraph": 151
+    },
+    {
+      "n": 267,
+      "stops": 77,
+      "first": 76,
+      "context": 76,
+      "paragraph": 76
+    },
+    {
+      "n": 294,
+      "stops": 107,
+      "first": 106,
+      "context": 106,
+      "paragraph": 106
+    },
+    {
+      "n": 406,
+      "stops": 174,
+      "first": 172,
+      "context": 173,
+      "paragraph": 173
+    },
+    {
+      "n": 179,
+      "stops": 84,
+      "first": 80,
+      "context": 82,
+      "paragraph": 82
+    },
+    {
+      "n": 809,
+      "stops": 191,
+      "first": 186,
+      "context": 190,
+      "paragraph": 190
+    },
+    {
+      "n": 478,
+      "stops": 131,
+      "first": 130,
+      "context": 130,
+      "paragraph": 130
+    },
+    {
+      "n": 199,
+      "stops": 110,
+      "first": 109,
+      "context": 109,
+      "paragraph": 109
+    },
+    {
+      "n": 318,
+      "stops": 92,
+      "first": 88,
+      "context": 90,
+      "paragraph": 90
+    },
+    {
+      "n": 111,
+      "stops": 34,
+      "first": 31,
+      "context": 31,
+      "paragraph": 31
+    },
+    {
+      "n": 196,
+      "stops": 40,
+      "first": 39,
+      "context": 39,
+      "paragraph": 39
+    },
+    {
+      "n": 171,
+      "stops": 34,
+      "first": 31,
+      "context": 32,
+      "paragraph": 32
+    },
+    {
+      "n": 175,
+      "stops": 74,
+      "first": 74,
+      "context": 74,
+      "paragraph": 74
+    },
+    {
+      "n": 246,
+      "stops": 85,
+      "first": 83,
+      "context": 83,
+      "paragraph": 83
+    },
+    {
+      "n": 152,
+      "stops": 72,
+      "first": 72,
+      "context": 72,
+      "paragraph": 72
+    },
+    {
+      "n": 230,
+      "stops": 100,
+      "first": 99,
+      "context": 99,
+      "paragraph": 99
+    },
+    {
+      "n": 135,
+      "stops": 74,
+      "first": 74,
+      "context": 74,
+      "paragraph": 74
+    },
+    {
+      "n": 290,
+      "stops": 93,
+      "first": 93,
+      "context": 93,
+      "paragraph": 93
+    },
+    {
+      "n": 294,
+      "stops": 82,
+      "first": 79,
+      "context": 80,
+      "paragraph": 80
+    },
+    {
+      "n": 112,
+      "stops": 39,
+      "first": 38,
+      "context": 38,
+      "paragraph": 38
+    },
+    {
+      "n": 241,
+      "stops": 80,
+      "first": 78,
+      "context": 78,
+      "paragraph": 78
+    },
+    {
+      "n": 296,
+      "stops": 151,
+      "first": 150,
+      "context": 150,
+      "paragraph": 150
+    },
+    {
+      "n": 244,
+      "stops": 79,
+      "first": 77,
+      "context": 77,
+      "paragraph": 77
+    },
+    {
+      "n": 186,
+      "stops": 57,
+      "first": 57,
+      "context": 57,
+      "paragraph": 57
+    },
+    {
+      "n": 95,
+      "stops": 24,
+      "first": 24,
+      "context": 24,
+      "paragraph": 24
+    },
+    {
+      "n": 196,
+      "stops": 44,
+      "first": 43,
+      "context": 44,
+      "paragraph": 44
+    },
+    {
+      "n": 510,
+      "stops": 110,
+      "first": 104,
+      "context": 105,
+      "paragraph": 105
+    },
+    {
+      "n": 115,
+      "stops": 82,
+      "first": 81,
+      "context": 82,
+      "paragraph": 82
+    },
+    {
+      "n": 128,
+      "stops": 50,
+      "first": 49,
+      "context": 50,
+      "paragraph": 50
+    },
+    {
+      "n": 214,
+      "stops": 86,
+      "first": 85,
+      "context": 85,
+      "paragraph": 85
+    },
+    {
+      "n": 205,
+      "stops": 85,
+      "first": 85,
+      "context": 85,
+      "paragraph": 85
+    },
+    {
+      "n": 107,
+      "stops": 64,
+      "first": 64,
+      "context": 64,
+      "paragraph": 64
+    },
+    {
+      "n": 111,
+      "stops": 48,
+      "first": 48,
+      "context": 48,
+      "paragraph": 48
+    },
+    {
+      "n": 97,
+      "stops": 81,
+      "first": 81,
+      "context": 81,
+      "paragraph": 81
+    },
+    {
+      "n": 182,
+      "stops": 103,
+      "first": 101,
+      "context": 103,
+      "paragraph": 103
+    },
+    {
+      "n": 190,
+      "stops": 127,
+      "first": 126,
+      "context": 127,
+      "paragraph": 127
+    },
+    {
+      "n": 123,
+      "stops": 51,
+      "first": 51,
+      "context": 51,
+      "paragraph": 51
+    },
+    {
+      "n": 103,
+      "stops": 47,
+      "first": 46,
+      "context": 46,
+      "paragraph": 46
+    }
+  ],
+  "cases": [
+    {
+      "stopped": false,
+      "arms": {
+        "lexical": {
+          "accepted": 1,
+          "context": 0,
+          "ranked": 1,
+          "first": 0,
+          "paragraph": 0,
+          "context_chars": 2330,
+          "ranked_chars": 2690,
+          "steps": 1,
+          "loads": 0,
+          "peak": 0,
+          "seconds": 0.011472735999632278,
+          "split": 0,
+          "models": [],
+          "skipped": {
+            "e5-small": "excluded",
+            "paraphrase-minilm": "excluded"
+          },
+          "error": null
+        },
+        "pool": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 1,
+          "first": 1,
+          "paragraph": 1,
+          "context_chars": 1428,
+          "ranked_chars": 2690,
+          "steps": 3,
+          "loads": 2,
+          "peak": 1201540,
+          "seconds": 10.775288214001193,
+          "split": 35,
+          "models": [
+            "e5-small",
+            "paraphrase-minilm"
+          ],
+          "skipped": {},
+          "error": null
+        },
+        "stop": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 1,
+          "first": 1,
+          "paragraph": 1,
+          "context_chars": 1428,
+          "ranked_chars": 2690,
+          "steps": 3,
+          "loads": 2,
+          "peak": 1203176,
+          "seconds": 10.506710593999742,
+          "split": 35,
+          "models": [
+            "e5-small",
+            "paraphrase-minilm"
+          ],
+          "skipped": {},
+          "error": null
+        }
+      },
+      "parity": [
+        true,
+        true,
+        true
+      ],
+      "seconds": 72.65383142799874,
+      "protocol": "2025-11-25"
+    },
+    {
+      "stopped": false,
+      "arms": {
+        "pool": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 1,
+          "first": 1,
+          "paragraph": 1,
+          "context_chars": 1719,
+          "ranked_chars": 1891,
+          "steps": 2,
+          "loads": 1,
+          "peak": 1202204,
+          "seconds": 3.480334118999963,
+          "split": 0,
+          "models": [
+            "e5-small"
+          ],
+          "skipped": {
+            "paraphrase-minilm": "consensus"
+          },
+          "error": null
+        },
+        "stop": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 1,
+          "first": 1,
+          "paragraph": 1,
+          "context_chars": 1719,
+          "ranked_chars": 1891,
+          "steps": 2,
+          "loads": 1,
+          "peak": 1202988,
+          "seconds": 3.858332092000637,
+          "split": 0,
+          "models": [
+            "e5-small"
+          ],
+          "skipped": {
+            "paraphrase-minilm": "consensus"
+          },
+          "error": null
+        },
+        "lexical": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 1,
+          "first": 1,
+          "paragraph": 1,
+          "context_chars": 1719,
+          "ranked_chars": 2035,
+          "steps": 1,
+          "loads": 0,
+          "peak": 0,
+          "seconds": 0.0082485059992905,
+          "split": 0,
+          "models": [],
+          "skipped": {
+            "e5-small": "excluded",
+            "paraphrase-minilm": "excluded"
+          },
+          "error": null
+        }
+      },
+      "parity": [],
+      "seconds": 7.384450392999497,
+      "protocol": "2025-11-25"
+    },
+    {
+      "stopped": false,
+      "arms": {
+        "stop": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 1,
+          "first": 1,
+          "paragraph": 1,
+          "context_chars": 1814,
+          "ranked_chars": 1814,
+          "steps": 2,
+          "loads": 1,
+          "peak": 1202688,
+          "seconds": 5.18588801199985,
+          "split": 0,
+          "models": [
+            "e5-small"
+          ],
+          "skipped": {
+            "paraphrase-minilm": "consensus"
+          },
+          "error": null
+        },
+        "lexical": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 1,
+          "first": 1,
+          "paragraph": 1,
+          "context_chars": 1814,
+          "ranked_chars": 1771,
+          "steps": 1,
+          "loads": 0,
+          "peak": 0,
+          "seconds": 0.00900433099923248,
+          "split": 0,
+          "models": [],
+          "skipped": {
+            "e5-small": "excluded",
+            "paraphrase-minilm": "excluded"
+          },
+          "error": null
+        },
+        "pool": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 1,
+          "first": 1,
+          "paragraph": 1,
+          "context_chars": 1814,
+          "ranked_chars": 1814,
+          "steps": 2,
+          "loads": 1,
+          "peak": 1202460,
+          "seconds": 4.560071366999182,
+          "split": 0,
+          "models": [
+            "e5-small"
+          ],
+          "skipped": {
+            "paraphrase-minilm": "consensus"
+          },
+          "error": null
+        }
+      },
+      "parity": [],
+      "seconds": 9.785361837000892,
+      "protocol": "2025-11-25"
+    },
+    {
+      "stopped": false,
+      "arms": {
+        "lexical": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 1,
+          "first": 1,
+          "paragraph": 1,
+          "context_chars": 1827,
+          "ranked_chars": 2161,
+          "steps": 1,
+          "loads": 0,
+          "peak": 0,
+          "seconds": 0.009974931001124787,
+          "split": 0,
+          "models": [],
+          "skipped": {
+            "e5-small": "excluded",
+            "paraphrase-minilm": "excluded"
+          },
+          "error": null
+        },
+        "pool": {
+          "accepted": 1,
+          "context": 0,
+          "ranked": 1,
+          "first": 0,
+          "paragraph": 0,
+          "context_chars": 1610,
+          "ranked_chars": 2161,
+          "steps": 3,
+          "loads": 2,
+          "peak": 1202728,
+          "seconds": 7.282172260000152,
+          "split": 23,
+          "models": [
+            "e5-small",
+            "paraphrase-minilm"
+          ],
+          "skipped": {},
+          "error": null
+        },
+        "stop": {
+          "accepted": 1,
+          "context": 0,
+          "ranked": 1,
+          "first": 0,
+          "paragraph": 0,
+          "context_chars": 1610,
+          "ranked_chars": 2161,
+          "steps": 3,
+          "loads": 2,
+          "peak": 1202860,
+          "seconds": 9.371597753999595,
+          "split": 23,
+          "models": [
+            "e5-small",
+            "paraphrase-minilm"
+          ],
+          "skipped": {},
+          "error": null
+        }
+      },
+      "parity": [],
+      "seconds": 16.695015578001403,
+      "protocol": "2025-11-25"
+    },
+    {
+      "stopped": false,
+      "arms": {
+        "pool": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 1,
+          "first": 1,
+          "paragraph": 1,
+          "context_chars": 2329,
+          "ranked_chars": 2350,
+          "steps": 2,
+          "loads": 1,
+          "peak": 1202360,
+          "seconds": 12.62050024400014,
+          "split": 0,
+          "models": [
+            "e5-small"
+          ],
+          "skipped": {
+            "paraphrase-minilm": "consensus"
+          },
+          "error": null
+        },
+        "stop": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 1,
+          "first": 1,
+          "paragraph": 1,
+          "context_chars": 2329,
+          "ranked_chars": 2350,
+          "steps": 2,
+          "loads": 1,
+          "peak": 1202788,
+          "seconds": 17.10658126599992,
+          "split": 0,
+          "models": [
+            "e5-small"
+          ],
+          "skipped": {
+            "paraphrase-minilm": "consensus"
+          },
+          "error": null
+        },
+        "lexical": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 1,
+          "first": 1,
+          "paragraph": 1,
+          "context_chars": 2329,
+          "ranked_chars": 2273,
+          "steps": 1,
+          "loads": 0,
+          "peak": 0,
+          "seconds": 0.01102282799911336,
+          "split": 0,
+          "models": [],
+          "skipped": {
+            "e5-small": "excluded",
+            "paraphrase-minilm": "excluded"
+          },
+          "error": null
+        }
+      },
+      "parity": [],
+      "seconds": 29.783261857999605,
+      "protocol": "2025-11-25"
+    },
+    {
+      "stopped": false,
+      "arms": {
+        "stop": {
+          "accepted": 1,
+          "context": 0,
+          "ranked": 0,
+          "first": 0,
+          "paragraph": 0,
+          "context_chars": 1899,
+          "ranked_chars": 2357,
+          "steps": 3,
+          "loads": 2,
+          "peak": 1202396,
+          "seconds": 11.044839150999906,
+          "split": 40,
+          "models": [
+            "e5-small",
+            "paraphrase-minilm"
+          ],
+          "skipped": {},
+          "error": null
+        },
+        "lexical": {
+          "accepted": 1,
+          "context": 0,
+          "ranked": 0,
+          "first": 0,
+          "paragraph": 0,
+          "context_chars": 2181,
+          "ranked_chars": 2282,
+          "steps": 1,
+          "loads": 0,
+          "peak": 0,
+          "seconds": 0.009305187999416376,
+          "split": 0,
+          "models": [],
+          "skipped": {
+            "e5-small": "excluded",
+            "paraphrase-minilm": "excluded"
+          },
+          "error": null
+        },
+        "pool": {
+          "accepted": 1,
+          "context": 0,
+          "ranked": 0,
+          "first": 0,
+          "paragraph": 0,
+          "context_chars": 1899,
+          "ranked_chars": 2357,
+          "steps": 3,
+          "loads": 2,
+          "peak": 1203400,
+          "seconds": 24.222809908998897,
+          "split": 40,
+          "models": [
+            "e5-small",
+            "paraphrase-minilm"
+          ],
+          "skipped": {},
+          "error": null
+        }
+      },
+      "parity": [],
+      "seconds": 35.300464084999476,
+      "protocol": "2025-11-25"
+    },
+    {
+      "stopped": false,
+      "arms": {
+        "lexical": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 1,
+          "first": 1,
+          "paragraph": 1,
+          "context_chars": 1853,
+          "ranked_chars": 2384,
+          "steps": 1,
+          "loads": 0,
+          "peak": 0,
+          "seconds": 0.009355864000099245,
+          "split": 0,
+          "models": [],
+          "skipped": {
+            "e5-small": "excluded",
+            "paraphrase-minilm": "excluded"
+          },
+          "error": null
+        },
+        "pool": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 1,
+          "first": 1,
+          "paragraph": 1,
+          "context_chars": 1853,
+          "ranked_chars": 1791,
+          "steps": 2,
+          "loads": 1,
+          "peak": 1202236,
+          "seconds": 6.6337727879999875,
+          "split": 0,
+          "models": [
+            "e5-small"
+          ],
+          "skipped": {
+            "paraphrase-minilm": "consensus"
+          },
+          "error": null
+        },
+        "stop": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 1,
+          "first": 1,
+          "paragraph": 1,
+          "context_chars": 1853,
+          "ranked_chars": 1791,
+          "steps": 2,
+          "loads": 1,
+          "peak": 1203000,
+          "seconds": 10.372562237998864,
+          "split": 0,
+          "models": [
+            "e5-small"
+          ],
+          "skipped": {
+            "paraphrase-minilm": "consensus"
+          },
+          "error": null
+        }
+      },
+      "parity": [],
+      "seconds": 17.03952233200107,
+      "protocol": "2025-11-25"
+    },
+    {
+      "stopped": false,
+      "arms": {
+        "pool": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 1,
+          "first": 1,
+          "paragraph": 1,
+          "context_chars": 2095,
+          "ranked_chars": 2664,
+          "steps": 2,
+          "loads": 1,
+          "peak": 1202532,
+          "seconds": 5.419707904999086,
+          "split": 0,
+          "models": [
+            "e5-small"
+          ],
+          "skipped": {
+            "paraphrase-minilm": "consensus"
+          },
+          "error": null
+        },
+        "stop": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 1,
+          "first": 1,
+          "paragraph": 1,
+          "context_chars": 2095,
+          "ranked_chars": 2664,
+          "steps": 2,
+          "loads": 1,
+          "peak": 1203172,
+          "seconds": 12.065473669999847,
+          "split": 0,
+          "models": [
+            "e5-small"
+          ],
+          "skipped": {
+            "paraphrase-minilm": "consensus"
+          },
+          "error": null
+        },
+        "lexical": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 1,
+          "first": 1,
+          "paragraph": 1,
+          "context_chars": 2095,
+          "ranked_chars": 2084,
+          "steps": 1,
+          "loads": 0,
+          "peak": 0,
+          "seconds": 0.010343896999984281,
+          "split": 0,
+          "models": [],
+          "skipped": {
+            "e5-small": "excluded",
+            "paraphrase-minilm": "excluded"
+          },
+          "error": null
+        }
+      },
+      "parity": [],
+      "seconds": 17.52782928200031,
+      "protocol": "2025-11-25"
+    },
+    {
+      "stopped": false,
+      "arms": {
+        "stop": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 1,
+          "first": 1,
+          "paragraph": 1,
+          "context_chars": 2290,
+          "ranked_chars": 2284,
+          "steps": 2,
+          "loads": 1,
+          "peak": 1202812,
+          "seconds": 10.344284890999916,
+          "split": 0,
+          "models": [
+            "e5-small"
+          ],
+          "skipped": {
+            "paraphrase-minilm": "consensus"
+          },
+          "error": null
+        },
+        "lexical": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 1,
+          "first": 1,
+          "paragraph": 1,
+          "context_chars": 2290,
+          "ranked_chars": 2083,
+          "steps": 1,
+          "loads": 0,
+          "peak": 0,
+          "seconds": 0.01293703800001822,
+          "split": 0,
+          "models": [],
+          "skipped": {
+            "e5-small": "excluded",
+            "paraphrase-minilm": "excluded"
+          },
+          "error": null
+        },
+        "pool": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 1,
+          "first": 1,
+          "paragraph": 1,
+          "context_chars": 2290,
+          "ranked_chars": 2284,
+          "steps": 2,
+          "loads": 1,
+          "peak": 1203016,
+          "seconds": 8.716117738000321,
+          "split": 0,
+          "models": [
+            "e5-small"
+          ],
+          "skipped": {
+            "paraphrase-minilm": "consensus"
+          },
+          "error": null
+        }
+      },
+      "parity": [],
+      "seconds": 19.096205387000737,
+      "protocol": "2025-11-25"
+    },
+    {
+      "stopped": false,
+      "arms": {
+        "lexical": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 1,
+          "first": 1,
+          "paragraph": 1,
+          "context_chars": 2373,
+          "ranked_chars": 1985,
+          "steps": 1,
+          "loads": 0,
+          "peak": 0,
+          "seconds": 0.010102091000590008,
+          "split": 0,
+          "models": [],
+          "skipped": {
+            "e5-small": "excluded",
+            "paraphrase-minilm": "excluded"
+          },
+          "error": null
+        },
+        "pool": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 1,
+          "first": 0,
+          "paragraph": 1,
+          "context_chars": 2044,
+          "ranked_chars": 2090,
+          "steps": 3,
+          "loads": 2,
+          "peak": 1202592,
+          "seconds": 15.785652602999107,
+          "split": 50,
+          "models": [
+            "e5-small",
+            "paraphrase-minilm"
+          ],
+          "skipped": {},
+          "error": null
+        },
+        "stop": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 1,
+          "first": 0,
+          "paragraph": 1,
+          "context_chars": 2044,
+          "ranked_chars": 2090,
+          "steps": 3,
+          "loads": 2,
+          "peak": 1202664,
+          "seconds": 21.268848077001167,
+          "split": 50,
+          "models": [
+            "e5-small",
+            "paraphrase-minilm"
+          ],
+          "skipped": {},
+          "error": null
+        }
+      },
+      "parity": [],
+      "seconds": 37.08674325600077,
+      "protocol": "2025-11-25"
+    },
+    {
+      "stopped": true,
+      "arms": {
+        "pool": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 1,
+          "first": 1,
+          "paragraph": 1,
+          "context_chars": 2172,
+          "ranked_chars": 2325,
+          "steps": 2,
+          "loads": 1,
+          "peak": 1203100,
+          "seconds": 16.30038814499858,
+          "split": 0,
+          "models": [
+            "e5-small"
+          ],
+          "skipped": {
+            "paraphrase-minilm": "consensus"
+          },
+          "error": null
+        },
+        "stop": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 1,
+          "first": 1,
+          "paragraph": 1,
+          "context_chars": 2172,
+          "ranked_chars": 2385,
+          "steps": 1,
+          "loads": 0,
+          "peak": 0,
+          "seconds": 0.012621092000699718,
+          "split": 0,
+          "models": [],
+          "skipped": {
+            "e5-small": "lexical_margin",
+            "paraphrase-minilm": "lexical_margin"
+          },
+          "error": null
+        },
+        "lexical": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 1,
+          "first": 1,
+          "paragraph": 1,
+          "context_chars": 2172,
+          "ranked_chars": 2385,
+          "steps": 1,
+          "loads": 0,
+          "peak": 0,
+          "seconds": 0.012063119000231382,
+          "split": 0,
+          "models": [],
+          "skipped": {
+            "e5-small": "excluded",
+            "paraphrase-minilm": "excluded"
+          },
+          "error": null
+        }
+      },
+      "parity": [],
+      "seconds": 16.353048295000917,
+      "protocol": "2025-11-25"
+    },
+    {
+      "stopped": false,
+      "arms": {
+        "stop": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 1,
+          "first": 1,
+          "paragraph": 1,
+          "context_chars": 1261,
+          "ranked_chars": 1576,
+          "steps": 2,
+          "loads": 1,
+          "peak": 1202424,
+          "seconds": 8.963637315999222,
+          "split": 0,
+          "models": [
+            "e5-small"
+          ],
+          "skipped": {
+            "paraphrase-minilm": "consensus"
+          },
+          "error": null
+        },
+        "lexical": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 1,
+          "first": 1,
+          "paragraph": 1,
+          "context_chars": 1261,
+          "ranked_chars": 1654,
+          "steps": 1,
+          "loads": 0,
+          "peak": 0,
+          "seconds": 0.010225382999124122,
+          "split": 0,
+          "models": [],
+          "skipped": {
+            "e5-small": "excluded",
+            "paraphrase-minilm": "excluded"
+          },
+          "error": null
+        },
+        "pool": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 1,
+          "first": 1,
+          "paragraph": 1,
+          "context_chars": 1261,
+          "ranked_chars": 1576,
+          "steps": 2,
+          "loads": 1,
+          "peak": 1203192,
+          "seconds": 5.727930901999571,
+          "split": 0,
+          "models": [
+            "e5-small"
+          ],
+          "skipped": {
+            "paraphrase-minilm": "consensus"
+          },
+          "error": null
+        }
+      },
+      "parity": [],
+      "seconds": 14.732828830001381,
+      "protocol": "2025-11-25"
+    },
+    {
+      "stopped": true,
+      "arms": {
+        "lexical": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 1,
+          "first": 1,
+          "paragraph": 1,
+          "context_chars": 2119,
+          "ranked_chars": 2567,
+          "steps": 1,
+          "loads": 0,
+          "peak": 0,
+          "seconds": 0.011249004999626777,
+          "split": 0,
+          "models": [],
+          "skipped": {
+            "e5-small": "excluded",
+            "paraphrase-minilm": "excluded"
+          },
+          "error": null
+        },
+        "pool": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 1,
+          "first": 1,
+          "paragraph": 1,
+          "context_chars": 2119,
+          "ranked_chars": 2567,
+          "steps": 2,
+          "loads": 1,
+          "peak": 1203048,
+          "seconds": 7.692191652000474,
+          "split": 0,
+          "models": [
+            "e5-small"
+          ],
+          "skipped": {
+            "paraphrase-minilm": "consensus"
+          },
+          "error": null
+        },
+        "stop": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 1,
+          "first": 1,
+          "paragraph": 1,
+          "context_chars": 2119,
+          "ranked_chars": 2567,
+          "steps": 1,
+          "loads": 0,
+          "peak": 0,
+          "seconds": 0.017683157999272225,
+          "split": 0,
+          "models": [],
+          "skipped": {
+            "e5-small": "lexical_margin",
+            "paraphrase-minilm": "lexical_margin"
+          },
+          "error": null
+        }
+      },
+      "parity": [
+        true,
+        true,
+        true
+      ],
+      "seconds": 7.972527447000175,
+      "protocol": "2025-11-25"
+    },
+    {
+      "stopped": false,
+      "arms": {
+        "pool": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 1,
+          "first": 1,
+          "paragraph": 1,
+          "context_chars": 1804,
+          "ranked_chars": 2115,
+          "steps": 3,
+          "loads": 2,
+          "peak": 1202824,
+          "seconds": 32.83675596499961,
+          "split": 93,
+          "models": [
+            "e5-small",
+            "paraphrase-minilm"
+          ],
+          "skipped": {},
+          "error": null
+        },
+        "stop": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 1,
+          "first": 1,
+          "paragraph": 1,
+          "context_chars": 1804,
+          "ranked_chars": 2115,
+          "steps": 3,
+          "loads": 2,
+          "peak": 1203208,
+          "seconds": 21.7192270609994,
+          "split": 93,
+          "models": [
+            "e5-small",
+            "paraphrase-minilm"
+          ],
+          "skipped": {},
+          "error": null
+        },
+        "lexical": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 1,
+          "first": 1,
+          "paragraph": 1,
+          "context_chars": 1804,
+          "ranked_chars": 2115,
+          "steps": 1,
+          "loads": 0,
+          "peak": 0,
+          "seconds": 0.012675173000388895,
+          "split": 0,
+          "models": [],
+          "skipped": {
+            "e5-small": "excluded",
+            "paraphrase-minilm": "excluded"
+          },
+          "error": null
+        }
+      },
+      "parity": [],
+      "seconds": 54.59159912300129,
+      "protocol": "2025-11-25"
+    },
+    {
+      "stopped": true,
+      "arms": {
+        "stop": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 1,
+          "first": 1,
+          "paragraph": 1,
+          "context_chars": 1098,
+          "ranked_chars": 1493,
+          "steps": 1,
+          "loads": 0,
+          "peak": 0,
+          "seconds": 0.008903370000552968,
+          "split": 0,
+          "models": [],
+          "skipped": {
+            "e5-small": "lexical_margin",
+            "paraphrase-minilm": "lexical_margin"
+          },
+          "error": null
+        },
+        "lexical": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 1,
+          "first": 1,
+          "paragraph": 1,
+          "context_chars": 1098,
+          "ranked_chars": 1493,
+          "steps": 1,
+          "loads": 0,
+          "peak": 0,
+          "seconds": 0.009031200999743305,
+          "split": 0,
+          "models": [],
+          "skipped": {
+            "e5-small": "excluded",
+            "paraphrase-minilm": "excluded"
+          },
+          "error": null
+        },
+        "pool": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 1,
+          "first": 1,
+          "paragraph": 1,
+          "context_chars": 1098,
+          "ranked_chars": 1954,
+          "steps": 2,
+          "loads": 1,
+          "peak": 1202908,
+          "seconds": 4.185679875999995,
+          "split": 0,
+          "models": [
+            "e5-small"
+          ],
+          "skipped": {
+            "paraphrase-minilm": "consensus"
+          },
+          "error": null
+        }
+      },
+      "parity": [],
+      "seconds": 4.229534448999402,
+      "protocol": "2025-11-25"
+    },
+    {
+      "stopped": false,
+      "arms": {
+        "lexical": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 1,
+          "first": 1,
+          "paragraph": 1,
+          "context_chars": 1376,
+          "ranked_chars": 1285,
+          "steps": 1,
+          "loads": 0,
+          "peak": 0,
+          "seconds": 0.010737368998888996,
+          "split": 0,
+          "models": [],
+          "skipped": {
+            "e5-small": "excluded",
+            "paraphrase-minilm": "excluded"
+          },
+          "error": null
+        },
+        "pool": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 1,
+          "first": 1,
+          "paragraph": 1,
+          "context_chars": 1376,
+          "ranked_chars": 1700,
+          "steps": 2,
+          "loads": 1,
+          "peak": 1202692,
+          "seconds": 7.4025734110000485,
+          "split": 0,
+          "models": [
+            "e5-small"
+          ],
+          "skipped": {
+            "paraphrase-minilm": "consensus"
+          },
+          "error": null
+        },
+        "stop": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 1,
+          "first": 1,
+          "paragraph": 1,
+          "context_chars": 1376,
+          "ranked_chars": 1700,
+          "steps": 2,
+          "loads": 1,
+          "peak": 1202568,
+          "seconds": 7.796250221999799,
+          "split": 0,
+          "models": [
+            "e5-small"
+          ],
+          "skipped": {
+            "paraphrase-minilm": "consensus"
+          },
+          "error": null
+        }
+      },
+      "parity": [],
+      "seconds": 15.239447595000456,
+      "protocol": "2025-11-25"
+    },
+    {
+      "stopped": true,
+      "arms": {
+        "pool": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 1,
+          "first": 1,
+          "paragraph": 1,
+          "context_chars": 1471,
+          "ranked_chars": 2167,
+          "steps": 2,
+          "loads": 1,
+          "peak": 1202280,
+          "seconds": 10.179600728999503,
+          "split": 0,
+          "models": [
+            "e5-small"
+          ],
+          "skipped": {
+            "paraphrase-minilm": "consensus"
+          },
+          "error": null
+        },
+        "stop": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 1,
+          "first": 1,
+          "paragraph": 1,
+          "context_chars": 1471,
+          "ranked_chars": 2174,
+          "steps": 1,
+          "loads": 0,
+          "peak": 0,
+          "seconds": 0.012206278999656206,
+          "split": 0,
+          "models": [],
+          "skipped": {
+            "e5-small": "lexical_margin",
+            "paraphrase-minilm": "lexical_margin"
+          },
+          "error": null
+        },
+        "lexical": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 1,
+          "first": 1,
+          "paragraph": 1,
+          "context_chars": 1471,
+          "ranked_chars": 2174,
+          "steps": 1,
+          "loads": 0,
+          "peak": 0,
+          "seconds": 0.010483049998583738,
+          "split": 0,
+          "models": [],
+          "skipped": {
+            "e5-small": "excluded",
+            "paraphrase-minilm": "excluded"
+          },
+          "error": null
+        }
+      },
+      "parity": [],
+      "seconds": 10.224967604000994,
+      "protocol": "2025-11-25"
+    },
+    {
+      "stopped": false,
+      "arms": {
+        "stop": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 1,
+          "first": 1,
+          "paragraph": 1,
+          "context_chars": 1799,
+          "ranked_chars": 2013,
+          "steps": 2,
+          "loads": 1,
+          "peak": 1202524,
+          "seconds": 5.155155345000821,
+          "split": 0,
+          "models": [
+            "e5-small"
+          ],
+          "skipped": {
+            "paraphrase-minilm": "consensus"
+          },
+          "error": null
+        },
+        "lexical": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 1,
+          "first": 1,
+          "paragraph": 1,
+          "context_chars": 1799,
+          "ranked_chars": 1651,
+          "steps": 1,
+          "loads": 0,
+          "peak": 0,
+          "seconds": 0.009557624000080978,
+          "split": 0,
+          "models": [],
+          "skipped": {
+            "e5-small": "excluded",
+            "paraphrase-minilm": "excluded"
+          },
+          "error": null
+        },
+        "pool": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 1,
+          "first": 1,
+          "paragraph": 1,
+          "context_chars": 1799,
+          "ranked_chars": 2013,
+          "steps": 2,
+          "loads": 1,
+          "peak": 1202792,
+          "seconds": 4.651272580000295,
+          "split": 0,
+          "models": [
+            "e5-small"
+          ],
+          "skipped": {
+            "paraphrase-minilm": "consensus"
+          },
+          "error": null
+        }
+      },
+      "parity": [],
+      "seconds": 9.838953835000211,
+      "protocol": "2025-11-25"
+    },
+    {
+      "stopped": false,
+      "arms": {
+        "lexical": {
+          "accepted": 1,
+          "context": 0,
+          "ranked": 0,
+          "first": 0,
+          "paragraph": 0,
+          "context_chars": 2101,
+          "ranked_chars": 1479,
+          "steps": 1,
+          "loads": 0,
+          "peak": 0,
+          "seconds": 0.00882218699916848,
+          "split": 0,
+          "models": [],
+          "skipped": {
+            "e5-small": "excluded",
+            "paraphrase-minilm": "excluded"
+          },
+          "error": null
+        },
+        "pool": {
+          "accepted": 1,
+          "context": 0,
+          "ranked": 0,
+          "first": 0,
+          "paragraph": 0,
+          "context_chars": 2046,
+          "ranked_chars": 2166,
+          "steps": 3,
+          "loads": 2,
+          "peak": 1203044,
+          "seconds": 19.85405177299981,
+          "split": 60,
+          "models": [
+            "e5-small",
+            "paraphrase-minilm"
+          ],
+          "skipped": {},
+          "error": null
+        },
+        "stop": {
+          "accepted": 1,
+          "context": 0,
+          "ranked": 0,
+          "first": 0,
+          "paragraph": 0,
+          "context_chars": 2046,
+          "ranked_chars": 2166,
+          "steps": 3,
+          "loads": 2,
+          "peak": 1202820,
+          "seconds": 33.4703872379996,
+          "split": 60,
+          "models": [
+            "e5-small",
+            "paraphrase-minilm"
+          ],
+          "skipped": {},
+          "error": null
+        }
+      },
+      "parity": [],
+      "seconds": 53.364780228999734,
+      "protocol": "2025-11-25"
+    },
+    {
+      "stopped": false,
+      "arms": {
+        "pool": {
+          "accepted": 1,
+          "context": 0,
+          "ranked": 0,
+          "first": 0,
+          "paragraph": 0,
+          "context_chars": 2269,
+          "ranked_chars": 2283,
+          "steps": 3,
+          "loads": 2,
+          "peak": 1203528,
+          "seconds": 20.179931267999564,
+          "split": 32,
+          "models": [
+            "e5-small",
+            "paraphrase-minilm"
+          ],
+          "skipped": {},
+          "error": null
+        },
+        "stop": {
+          "accepted": 1,
+          "context": 0,
+          "ranked": 0,
+          "first": 0,
+          "paragraph": 0,
+          "context_chars": 2269,
+          "ranked_chars": 2283,
+          "steps": 3,
+          "loads": 2,
+          "peak": 1202596,
+          "seconds": 19.661734729001182,
+          "split": 32,
+          "models": [
+            "e5-small",
+            "paraphrase-minilm"
+          ],
+          "skipped": {},
+          "error": null
+        },
+        "lexical": {
+          "accepted": 1,
+          "context": 0,
+          "ranked": 0,
+          "first": 0,
+          "paragraph": 0,
+          "context_chars": 1903,
+          "ranked_chars": 1673,
+          "steps": 1,
+          "loads": 0,
+          "peak": 0,
+          "seconds": 0.007911008999144542,
+          "split": 0,
+          "models": [],
+          "skipped": {
+            "e5-small": "excluded",
+            "paraphrase-minilm": "excluded"
+          },
+          "error": null
+        }
+      },
+      "parity": [],
+      "seconds": 39.8730514050003,
+      "protocol": "2025-11-25"
+    },
+    {
+      "stopped": false,
+      "arms": {
+        "stop": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 1,
+          "first": 1,
+          "paragraph": 1,
+          "context_chars": 2062,
+          "ranked_chars": 1743,
+          "steps": 2,
+          "loads": 1,
+          "peak": 1201860,
+          "seconds": 4.564129881000554,
+          "split": 0,
+          "models": [
+            "e5-small"
+          ],
+          "skipped": {
+            "paraphrase-minilm": "consensus"
+          },
+          "error": null
+        },
+        "lexical": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 1,
+          "first": 1,
+          "paragraph": 1,
+          "context_chars": 2062,
+          "ranked_chars": 1430,
+          "steps": 1,
+          "loads": 0,
+          "peak": 0,
+          "seconds": 0.008911195000109728,
+          "split": 0,
+          "models": [],
+          "skipped": {
+            "e5-small": "excluded",
+            "paraphrase-minilm": "excluded"
+          },
+          "error": null
+        },
+        "pool": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 1,
+          "first": 1,
+          "paragraph": 1,
+          "context_chars": 2062,
+          "ranked_chars": 1743,
+          "steps": 2,
+          "loads": 1,
+          "peak": 1202984,
+          "seconds": 4.713071214000593,
+          "split": 0,
+          "models": [
+            "e5-small"
+          ],
+          "skipped": {
+            "paraphrase-minilm": "consensus"
+          },
+          "error": null
+        }
+      },
+      "parity": [],
+      "seconds": 9.30853259200012,
+      "protocol": "2025-11-25"
+    },
+    {
+      "stopped": false,
+      "arms": {
+        "lexical": {
+          "accepted": 1,
+          "context": 0,
+          "ranked": 0,
+          "first": 0,
+          "paragraph": 0,
+          "context_chars": 2166,
+          "ranked_chars": 2320,
+          "steps": 1,
+          "loads": 0,
+          "peak": 0,
+          "seconds": 0.00911502999952063,
+          "split": 0,
+          "models": [],
+          "skipped": {
+            "e5-small": "excluded",
+            "paraphrase-minilm": "excluded"
+          },
+          "error": null
+        },
+        "pool": {
+          "accepted": 1,
+          "context": 0,
+          "ranked": 1,
+          "first": 0,
+          "paragraph": 0,
+          "context_chars": 1710,
+          "ranked_chars": 2217,
+          "steps": 3,
+          "loads": 2,
+          "peak": 1203252,
+          "seconds": 12.179426939999757,
+          "split": 43,
+          "models": [
+            "e5-small",
+            "paraphrase-minilm"
+          ],
+          "skipped": {},
+          "error": null
+        },
+        "stop": {
+          "accepted": 1,
+          "context": 0,
+          "ranked": 1,
+          "first": 0,
+          "paragraph": 0,
+          "context_chars": 1710,
+          "ranked_chars": 2217,
+          "steps": 3,
+          "loads": 2,
+          "peak": 1202304,
+          "seconds": 10.373914597999828,
+          "split": 43,
+          "models": [
+            "e5-small",
+            "paraphrase-minilm"
+          ],
+          "skipped": {},
+          "error": null
+        }
+      },
+      "parity": [],
+      "seconds": 22.58316938000098,
+      "protocol": "2025-11-25"
+    },
+    {
+      "stopped": false,
+      "arms": {
+        "pool": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 1,
+          "first": 1,
+          "paragraph": 1,
+          "context_chars": 1540,
+          "ranked_chars": 1687,
+          "steps": 2,
+          "loads": 1,
+          "peak": 1202984,
+          "seconds": 5.587839829000586,
+          "split": 0,
+          "models": [
+            "e5-small"
+          ],
+          "skipped": {
+            "paraphrase-minilm": "consensus"
+          },
+          "error": null
+        },
+        "stop": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 1,
+          "first": 1,
+          "paragraph": 1,
+          "context_chars": 1540,
+          "ranked_chars": 1687,
+          "steps": 2,
+          "loads": 1,
+          "peak": 1202044,
+          "seconds": 4.754990989000362,
+          "split": 0,
+          "models": [
+            "e5-small"
+          ],
+          "skipped": {
+            "paraphrase-minilm": "consensus"
+          },
+          "error": null
+        },
+        "lexical": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 1,
+          "first": 1,
+          "paragraph": 1,
+          "context_chars": 1540,
+          "ranked_chars": 1687,
+          "steps": 1,
+          "loads": 0,
+          "peak": 0,
+          "seconds": 0.00976187899868819,
+          "split": 0,
+          "models": [],
+          "skipped": {
+            "e5-small": "excluded",
+            "paraphrase-minilm": "excluded"
+          },
+          "error": null
+        }
+      },
+      "parity": [],
+      "seconds": 10.396990365999955,
+      "protocol": "2025-11-25"
+    },
+    {
+      "stopped": false,
+      "arms": {
+        "stop": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 1,
+          "first": 1,
+          "paragraph": 1,
+          "context_chars": 1866,
+          "ranked_chars": 2236,
+          "steps": 2,
+          "loads": 1,
+          "peak": 1203104,
+          "seconds": 5.893998633000592,
+          "split": 0,
+          "models": [
+            "e5-small"
+          ],
+          "skipped": {
+            "paraphrase-minilm": "consensus"
+          },
+          "error": null
+        },
+        "lexical": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 1,
+          "first": 1,
+          "paragraph": 1,
+          "context_chars": 1866,
+          "ranked_chars": 2236,
+          "steps": 1,
+          "loads": 0,
+          "peak": 0,
+          "seconds": 0.00889293099862698,
+          "split": 0,
+          "models": [],
+          "skipped": {
+            "e5-small": "excluded",
+            "paraphrase-minilm": "excluded"
+          },
+          "error": null
+        },
+        "pool": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 1,
+          "first": 1,
+          "paragraph": 1,
+          "context_chars": 1866,
+          "ranked_chars": 2236,
+          "steps": 2,
+          "loads": 1,
+          "peak": 1203152,
+          "seconds": 5.302151048999804,
+          "split": 0,
+          "models": [
+            "e5-small"
+          ],
+          "skipped": {
+            "paraphrase-minilm": "consensus"
+          },
+          "error": null
+        }
+      },
+      "parity": [],
+      "seconds": 11.225404122000327,
+      "protocol": "2025-11-25"
+    },
+    {
+      "stopped": true,
+      "arms": {
+        "lexical": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 1,
+          "first": 1,
+          "paragraph": 1,
+          "context_chars": 2011,
+          "ranked_chars": 2100,
+          "steps": 1,
+          "loads": 0,
+          "peak": 0,
+          "seconds": 0.009250305000023218,
+          "split": 0,
+          "models": [],
+          "skipped": {
+            "e5-small": "excluded",
+            "paraphrase-minilm": "excluded"
+          },
+          "error": null
+        },
+        "pool": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 1,
+          "first": 1,
+          "paragraph": 1,
+          "context_chars": 2011,
+          "ranked_chars": 2077,
+          "steps": 2,
+          "loads": 1,
+          "peak": 1202792,
+          "seconds": 4.242544856000677,
+          "split": 0,
+          "models": [
+            "e5-small"
+          ],
+          "skipped": {
+            "paraphrase-minilm": "consensus"
+          },
+          "error": null
+        },
+        "stop": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 1,
+          "first": 1,
+          "paragraph": 1,
+          "context_chars": 2011,
+          "ranked_chars": 2100,
+          "steps": 1,
+          "loads": 0,
+          "peak": 0,
+          "seconds": 0.00954037199880986,
+          "split": 0,
+          "models": [],
+          "skipped": {
+            "e5-small": "lexical_margin",
+            "paraphrase-minilm": "lexical_margin"
+          },
+          "error": null
+        }
+      },
+      "parity": [
+        true,
+        true,
+        true
+      ],
+      "seconds": 4.485759395000059,
+      "protocol": "2025-11-25"
+    },
+    {
+      "stopped": true,
+      "arms": {
+        "pool": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 1,
+          "first": 1,
+          "paragraph": 1,
+          "context_chars": 1801,
+          "ranked_chars": 2393,
+          "steps": 2,
+          "loads": 1,
+          "peak": 1203052,
+          "seconds": 4.9060027270006685,
+          "split": 0,
+          "models": [
+            "e5-small"
+          ],
+          "skipped": {
+            "paraphrase-minilm": "consensus"
+          },
+          "error": null
+        },
+        "stop": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 1,
+          "first": 1,
+          "paragraph": 1,
+          "context_chars": 1801,
+          "ranked_chars": 2073,
+          "steps": 1,
+          "loads": 0,
+          "peak": 0,
+          "seconds": 0.008099855000182288,
+          "split": 0,
+          "models": [],
+          "skipped": {
+            "e5-small": "lexical_margin",
+            "paraphrase-minilm": "lexical_margin"
+          },
+          "error": null
+        },
+        "lexical": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 1,
+          "first": 1,
+          "paragraph": 1,
+          "context_chars": 1801,
+          "ranked_chars": 2073,
+          "steps": 1,
+          "loads": 0,
+          "peak": 0,
+          "seconds": 0.008080237999820383,
+          "split": 0,
+          "models": [],
+          "skipped": {
+            "e5-small": "excluded",
+            "paraphrase-minilm": "excluded"
+          },
+          "error": null
+        }
+      },
+      "parity": [],
+      "seconds": 4.942799550999553,
+      "protocol": "2025-11-25"
+    },
+    {
+      "stopped": false,
+      "arms": {
+        "stop": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 1,
+          "first": 1,
+          "paragraph": 1,
+          "context_chars": 1889,
+          "ranked_chars": 1658,
+          "steps": 2,
+          "loads": 1,
+          "peak": 1201952,
+          "seconds": 4.990988829000344,
+          "split": 0,
+          "models": [
+            "e5-small"
+          ],
+          "skipped": {
+            "paraphrase-minilm": "consensus"
+          },
+          "error": null
+        },
+        "lexical": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 1,
+          "first": 1,
+          "paragraph": 1,
+          "context_chars": 1889,
+          "ranked_chars": 2129,
+          "steps": 1,
+          "loads": 0,
+          "peak": 0,
+          "seconds": 0.00801354299983359,
+          "split": 0,
+          "models": [],
+          "skipped": {
+            "e5-small": "excluded",
+            "paraphrase-minilm": "excluded"
+          },
+          "error": null
+        },
+        "pool": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 1,
+          "first": 1,
+          "paragraph": 1,
+          "context_chars": 1889,
+          "ranked_chars": 1658,
+          "steps": 2,
+          "loads": 1,
+          "peak": 1202968,
+          "seconds": 4.039158366000265,
+          "split": 0,
+          "models": [
+            "e5-small"
+          ],
+          "skipped": {
+            "paraphrase-minilm": "consensus"
+          },
+          "error": null
+        }
+      },
+      "parity": [],
+      "seconds": 9.060879832000865,
+      "protocol": "2025-11-25"
+    },
+    {
+      "stopped": false,
+      "arms": {
+        "lexical": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 1,
+          "first": 1,
+          "paragraph": 1,
+          "context_chars": 1532,
+          "ranked_chars": 1293,
+          "steps": 1,
+          "loads": 0,
+          "peak": 0,
+          "seconds": 0.008077614000285394,
+          "split": 0,
+          "models": [],
+          "skipped": {
+            "e5-small": "excluded",
+            "paraphrase-minilm": "excluded"
+          },
+          "error": null
+        },
+        "pool": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 1,
+          "first": 1,
+          "paragraph": 1,
+          "context_chars": 1532,
+          "ranked_chars": 1461,
+          "steps": 2,
+          "loads": 1,
+          "peak": 1202236,
+          "seconds": 4.8909372849993815,
+          "split": 0,
+          "models": [
+            "e5-small"
+          ],
+          "skipped": {
+            "paraphrase-minilm": "consensus"
+          },
+          "error": null
+        },
+        "stop": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 1,
+          "first": 1,
+          "paragraph": 1,
+          "context_chars": 1532,
+          "ranked_chars": 1461,
+          "steps": 2,
+          "loads": 1,
+          "peak": 1202868,
+          "seconds": 5.180398149999746,
+          "split": 0,
+          "models": [
+            "e5-small"
+          ],
+          "skipped": {
+            "paraphrase-minilm": "consensus"
+          },
+          "error": null
+        }
+      },
+      "parity": [],
+      "seconds": 10.102923155000099,
+      "protocol": "2025-11-25"
+    },
+    {
+      "stopped": false,
+      "arms": {
+        "pool": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 1,
+          "first": 1,
+          "paragraph": 1,
+          "context_chars": 1986,
+          "ranked_chars": 2462,
+          "steps": 2,
+          "loads": 1,
+          "peak": 1203208,
+          "seconds": 6.612395442998604,
+          "split": 0,
+          "models": [
+            "e5-small"
+          ],
+          "skipped": {
+            "paraphrase-minilm": "consensus"
+          },
+          "error": null
+        },
+        "stop": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 1,
+          "first": 1,
+          "paragraph": 1,
+          "context_chars": 1986,
+          "ranked_chars": 2462,
+          "steps": 2,
+          "loads": 1,
+          "peak": 1202548,
+          "seconds": 6.578140642001017,
+          "split": 0,
+          "models": [
+            "e5-small"
+          ],
+          "skipped": {
+            "paraphrase-minilm": "consensus"
+          },
+          "error": null
+        },
+        "lexical": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 1,
+          "first": 1,
+          "paragraph": 1,
+          "context_chars": 1986,
+          "ranked_chars": 2546,
+          "steps": 1,
+          "loads": 0,
+          "peak": 0,
+          "seconds": 0.009305890000177897,
+          "split": 0,
+          "models": [],
+          "skipped": {
+            "e5-small": "excluded",
+            "paraphrase-minilm": "excluded"
+          },
+          "error": null
+        }
+      },
+      "parity": [],
+      "seconds": 13.221441308000067,
+      "protocol": "2025-11-25"
+    },
+    {
+      "stopped": true,
+      "arms": {
+        "stop": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 1,
+          "first": 1,
+          "paragraph": 1,
+          "context_chars": 1598,
+          "ranked_chars": 1897,
+          "steps": 1,
+          "loads": 0,
+          "peak": 0,
+          "seconds": 0.008146484000462806,
+          "split": 0,
+          "models": [],
+          "skipped": {
+            "e5-small": "lexical_margin",
+            "paraphrase-minilm": "lexical_margin"
+          },
+          "error": null
+        },
+        "lexical": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 1,
+          "first": 1,
+          "paragraph": 1,
+          "context_chars": 1598,
+          "ranked_chars": 1897,
+          "steps": 1,
+          "loads": 0,
+          "peak": 0,
+          "seconds": 0.0069452779989660485,
+          "split": 0,
+          "models": [],
+          "skipped": {
+            "e5-small": "excluded",
+            "paraphrase-minilm": "excluded"
+          },
+          "error": null
+        },
+        "pool": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 1,
+          "first": 1,
+          "paragraph": 1,
+          "context_chars": 1598,
+          "ranked_chars": 2676,
+          "steps": 2,
+          "loads": 1,
+          "peak": 1202964,
+          "seconds": 3.2026902300003712,
+          "split": 0,
+          "models": [
+            "e5-small"
+          ],
+          "skipped": {
+            "paraphrase-minilm": "consensus"
+          },
+          "error": null
+        }
+      },
+      "parity": [],
+      "seconds": 3.236896488000639,
+      "protocol": "2025-11-25"
+    },
+    {
+      "stopped": false,
+      "arms": {
+        "lexical": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 0,
+          "first": 0,
+          "paragraph": 1,
+          "context_chars": 2301,
+          "ranked_chars": 2173,
+          "steps": 1,
+          "loads": 0,
+          "peak": 0,
+          "seconds": 0.009494795998762129,
+          "split": 0,
+          "models": [],
+          "skipped": {
+            "e5-small": "excluded",
+            "paraphrase-minilm": "excluded"
+          },
+          "error": null
+        },
+        "pool": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 1,
+          "first": 0,
+          "paragraph": 1,
+          "context_chars": 2301,
+          "ranked_chars": 2310,
+          "steps": 2,
+          "loads": 1,
+          "peak": 1202812,
+          "seconds": 5.716209106998576,
+          "split": 0,
+          "models": [
+            "e5-small"
+          ],
+          "skipped": {
+            "paraphrase-minilm": "consensus"
+          },
+          "error": null
+        },
+        "stop": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 1,
+          "first": 0,
+          "paragraph": 1,
+          "context_chars": 2301,
+          "ranked_chars": 2310,
+          "steps": 2,
+          "loads": 1,
+          "peak": 1203104,
+          "seconds": 5.752853803000107,
+          "split": 0,
+          "models": [
+            "e5-small"
+          ],
+          "skipped": {
+            "paraphrase-minilm": "consensus"
+          },
+          "error": null
+        }
+      },
+      "parity": [],
+      "seconds": 11.50129512499916,
+      "protocol": "2025-11-25"
+    },
+    {
+      "stopped": true,
+      "arms": {
+        "pool": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 1,
+          "first": 1,
+          "paragraph": 1,
+          "context_chars": 2362,
+          "ranked_chars": 2579,
+          "steps": 2,
+          "loads": 1,
+          "peak": 1202496,
+          "seconds": 5.257361252000919,
+          "split": 0,
+          "models": [
+            "e5-small"
+          ],
+          "skipped": {
+            "paraphrase-minilm": "consensus"
+          },
+          "error": null
+        },
+        "stop": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 1,
+          "first": 1,
+          "paragraph": 1,
+          "context_chars": 2362,
+          "ranked_chars": 2583,
+          "steps": 1,
+          "loads": 0,
+          "peak": 0,
+          "seconds": 0.01073981400077173,
+          "split": 0,
+          "models": [],
+          "skipped": {
+            "e5-small": "lexical_margin",
+            "paraphrase-minilm": "lexical_margin"
+          },
+          "error": null
+        },
+        "lexical": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 1,
+          "first": 1,
+          "paragraph": 1,
+          "context_chars": 2362,
+          "ranked_chars": 2583,
+          "steps": 1,
+          "loads": 0,
+          "peak": 0,
+          "seconds": 0.010006681000959361,
+          "split": 0,
+          "models": [],
+          "skipped": {
+            "e5-small": "excluded",
+            "paraphrase-minilm": "excluded"
+          },
+          "error": null
+        }
+      },
+      "parity": [],
+      "seconds": 5.301369454999076,
+      "protocol": "2025-11-25"
+    },
+    {
+      "stopped": true,
+      "arms": {
+        "stop": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 1,
+          "first": 1,
+          "paragraph": 1,
+          "context_chars": 1862,
+          "ranked_chars": 1938,
+          "steps": 1,
+          "loads": 0,
+          "peak": 0,
+          "seconds": 0.007833363000827376,
+          "split": 0,
+          "models": [],
+          "skipped": {
+            "e5-small": "lexical_margin",
+            "paraphrase-minilm": "lexical_margin"
+          },
+          "error": null
+        },
+        "lexical": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 1,
+          "first": 1,
+          "paragraph": 1,
+          "context_chars": 1862,
+          "ranked_chars": 1938,
+          "steps": 1,
+          "loads": 0,
+          "peak": 0,
+          "seconds": 0.009654838000642485,
+          "split": 0,
+          "models": [],
+          "skipped": {
+            "e5-small": "excluded",
+            "paraphrase-minilm": "excluded"
+          },
+          "error": null
+        },
+        "pool": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 1,
+          "first": 1,
+          "paragraph": 1,
+          "context_chars": 1862,
+          "ranked_chars": 2476,
+          "steps": 2,
+          "loads": 1,
+          "peak": 1202864,
+          "seconds": 5.256356026000503,
+          "split": 0,
+          "models": [
+            "e5-small"
+          ],
+          "skipped": {
+            "paraphrase-minilm": "consensus"
+          },
+          "error": null
+        }
+      },
+      "parity": [],
+      "seconds": 5.2946648100005405,
+      "protocol": "2025-11-25"
+    },
+    {
+      "stopped": false,
+      "arms": {
+        "lexical": {
+          "accepted": 1,
+          "context": 0,
+          "ranked": 0,
+          "first": 0,
+          "paragraph": 0,
+          "context_chars": 1966,
+          "ranked_chars": 2265,
+          "steps": 1,
+          "loads": 0,
+          "peak": 0,
+          "seconds": 0.011054367001634091,
+          "split": 0,
+          "models": [],
+          "skipped": {
+            "e5-small": "excluded",
+            "paraphrase-minilm": "excluded"
+          },
+          "error": null
+        },
+        "pool": {
+          "accepted": 1,
+          "context": 0,
+          "ranked": 1,
+          "first": 0,
+          "paragraph": 0,
+          "context_chars": 1966,
+          "ranked_chars": 2350,
+          "steps": 3,
+          "loads": 2,
+          "peak": 1203088,
+          "seconds": 9.655301872000564,
+          "split": 40,
+          "models": [
+            "e5-small",
+            "paraphrase-minilm"
+          ],
+          "skipped": {},
+          "error": null
+        },
+        "stop": {
+          "accepted": 1,
+          "context": 0,
+          "ranked": 1,
+          "first": 0,
+          "paragraph": 0,
+          "context_chars": 1966,
+          "ranked_chars": 2350,
+          "steps": 3,
+          "loads": 2,
+          "peak": 1203076,
+          "seconds": 9.351737169999979,
+          "split": 40,
+          "models": [
+            "e5-small",
+            "paraphrase-minilm"
+          ],
+          "skipped": {},
+          "error": null
+        }
+      },
+      "parity": [],
+      "seconds": 19.042311100000006,
+      "protocol": "2025-11-25"
+    },
+    {
+      "stopped": false,
+      "arms": {
+        "pool": {
+          "accepted": 1,
+          "context": 0,
+          "ranked": 1,
+          "first": 0,
+          "paragraph": 0,
+          "context_chars": 2438,
+          "ranked_chars": 2337,
+          "steps": 3,
+          "loads": 2,
+          "peak": 1201928,
+          "seconds": 7.398776080000971,
+          "split": 20,
+          "models": [
+            "e5-small",
+            "paraphrase-minilm"
+          ],
+          "skipped": {},
+          "error": null
+        },
+        "stop": {
+          "accepted": 1,
+          "context": 0,
+          "ranked": 1,
+          "first": 0,
+          "paragraph": 0,
+          "context_chars": 2438,
+          "ranked_chars": 2337,
+          "steps": 3,
+          "loads": 2,
+          "peak": 1202848,
+          "seconds": 6.804720150999856,
+          "split": 20,
+          "models": [
+            "e5-small",
+            "paraphrase-minilm"
+          ],
+          "skipped": {},
+          "error": null
+        },
+        "lexical": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 1,
+          "first": 1,
+          "paragraph": 1,
+          "context_chars": 2268,
+          "ranked_chars": 2348,
+          "steps": 1,
+          "loads": 0,
+          "peak": 0,
+          "seconds": 0.005930995999733568,
+          "split": 0,
+          "models": [],
+          "skipped": {
+            "e5-small": "excluded",
+            "paraphrase-minilm": "excluded"
+          },
+          "error": null
+        }
+      },
+      "parity": [],
+      "seconds": 14.228707947000657,
+      "protocol": "2025-11-25"
+    },
+    {
+      "stopped": true,
+      "arms": {
+        "stop": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 1,
+          "first": 1,
+          "paragraph": 1,
+          "context_chars": 2170,
+          "ranked_chars": 2232,
+          "steps": 1,
+          "loads": 0,
+          "peak": 0,
+          "seconds": 0.007570064999526949,
+          "split": 0,
+          "models": [],
+          "skipped": {
+            "e5-small": "lexical_margin",
+            "paraphrase-minilm": "lexical_margin"
+          },
+          "error": null
+        },
+        "lexical": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 1,
+          "first": 1,
+          "paragraph": 1,
+          "context_chars": 2170,
+          "ranked_chars": 2232,
+          "steps": 1,
+          "loads": 0,
+          "peak": 0,
+          "seconds": 0.01035231300011219,
+          "split": 0,
+          "models": [],
+          "skipped": {
+            "e5-small": "excluded",
+            "paraphrase-minilm": "excluded"
+          },
+          "error": null
+        },
+        "pool": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 1,
+          "first": 1,
+          "paragraph": 1,
+          "context_chars": 2170,
+          "ranked_chars": 2232,
+          "steps": 2,
+          "loads": 1,
+          "peak": 1201584,
+          "seconds": 4.104995796000367,
+          "split": 0,
+          "models": [
+            "e5-small"
+          ],
+          "skipped": {
+            "paraphrase-minilm": "consensus"
+          },
+          "error": null
+        }
+      },
+      "parity": [],
+      "seconds": 4.144140558999425,
+      "protocol": "2025-11-25"
+    },
+    {
+      "stopped": false,
+      "arms": {
+        "lexical": {
+          "accepted": 1,
+          "context": 0,
+          "ranked": 0,
+          "first": 0,
+          "paragraph": 0,
+          "context_chars": 2080,
+          "ranked_chars": 1729,
+          "steps": 1,
+          "loads": 0,
+          "peak": 0,
+          "seconds": 0.007632855000338168,
+          "split": 0,
+          "models": [],
+          "skipped": {
+            "e5-small": "excluded",
+            "paraphrase-minilm": "excluded"
+          },
+          "error": null
+        },
+        "pool": {
+          "accepted": 1,
+          "context": 0,
+          "ranked": 0,
+          "first": 0,
+          "paragraph": 0,
+          "context_chars": 1979,
+          "ranked_chars": 2236,
+          "steps": 3,
+          "loads": 2,
+          "peak": 1202708,
+          "seconds": 12.585640785000578,
+          "split": 45,
+          "models": [
+            "e5-small",
+            "paraphrase-minilm"
+          ],
+          "skipped": {},
+          "error": null
+        },
+        "stop": {
+          "accepted": 1,
+          "context": 0,
+          "ranked": 0,
+          "first": 0,
+          "paragraph": 0,
+          "context_chars": 1979,
+          "ranked_chars": 2236,
+          "steps": 3,
+          "loads": 2,
+          "peak": 1203120,
+          "seconds": 12.106941172000006,
+          "split": 45,
+          "models": [
+            "e5-small",
+            "paraphrase-minilm"
+          ],
+          "skipped": {},
+          "error": null
+        }
+      },
+      "parity": [
+        true,
+        true,
+        true
+      ],
+      "seconds": 61.34345664200009,
+      "protocol": "2025-11-25"
+    },
+    {
+      "stopped": true,
+      "arms": {
+        "pool": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 1,
+          "first": 1,
+          "paragraph": 1,
+          "context_chars": 1857,
+          "ranked_chars": 2562,
+          "steps": 2,
+          "loads": 1,
+          "peak": 1202436,
+          "seconds": 3.1634803550005017,
+          "split": 0,
+          "models": [
+            "e5-small"
+          ],
+          "skipped": {
+            "paraphrase-minilm": "consensus"
+          },
+          "error": null
+        },
+        "stop": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 1,
+          "first": 1,
+          "paragraph": 1,
+          "context_chars": 1857,
+          "ranked_chars": 2129,
+          "steps": 1,
+          "loads": 0,
+          "peak": 0,
+          "seconds": 0.0070176040007936535,
+          "split": 0,
+          "models": [],
+          "skipped": {
+            "e5-small": "lexical_margin",
+            "paraphrase-minilm": "lexical_margin"
+          },
+          "error": null
+        },
+        "lexical": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 1,
+          "first": 1,
+          "paragraph": 1,
+          "context_chars": 1857,
+          "ranked_chars": 2129,
+          "steps": 1,
+          "loads": 0,
+          "peak": 0,
+          "seconds": 0.006168062000142527,
+          "split": 0,
+          "models": [],
+          "skipped": {
+            "e5-small": "excluded",
+            "paraphrase-minilm": "excluded"
+          },
+          "error": null
+        }
+      },
+      "parity": [],
+      "seconds": 3.197569543001009,
+      "protocol": "2025-11-25"
+    },
+    {
+      "stopped": true,
+      "arms": {
+        "stop": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 1,
+          "first": 1,
+          "paragraph": 1,
+          "context_chars": 2143,
+          "ranked_chars": 2194,
+          "steps": 1,
+          "loads": 0,
+          "peak": 0,
+          "seconds": 0.006944206001207931,
+          "split": 0,
+          "models": [],
+          "skipped": {
+            "e5-small": "lexical_margin",
+            "paraphrase-minilm": "lexical_margin"
+          },
+          "error": null
+        },
+        "lexical": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 1,
+          "first": 1,
+          "paragraph": 1,
+          "context_chars": 2143,
+          "ranked_chars": 2194,
+          "steps": 1,
+          "loads": 0,
+          "peak": 0,
+          "seconds": 0.006459421998442849,
+          "split": 0,
+          "models": [],
+          "skipped": {
+            "e5-small": "excluded",
+            "paraphrase-minilm": "excluded"
+          },
+          "error": null
+        },
+        "pool": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 1,
+          "first": 1,
+          "paragraph": 1,
+          "context_chars": 2143,
+          "ranked_chars": 2194,
+          "steps": 2,
+          "loads": 1,
+          "peak": 1202148,
+          "seconds": 3.5604084280003008,
+          "split": 0,
+          "models": [
+            "e5-small"
+          ],
+          "skipped": {
+            "paraphrase-minilm": "consensus"
+          },
+          "error": null
+        }
+      },
+      "parity": [],
+      "seconds": 3.5905792959983955,
+      "protocol": "2025-11-25"
+    },
+    {
+      "stopped": true,
+      "arms": {
+        "lexical": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 1,
+          "first": 1,
+          "paragraph": 1,
+          "context_chars": 2073,
+          "ranked_chars": 1846,
+          "steps": 1,
+          "loads": 0,
+          "peak": 0,
+          "seconds": 0.008593615999416215,
+          "split": 0,
+          "models": [],
+          "skipped": {
+            "e5-small": "excluded",
+            "paraphrase-minilm": "excluded"
+          },
+          "error": null
+        },
+        "pool": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 1,
+          "first": 1,
+          "paragraph": 1,
+          "context_chars": 2073,
+          "ranked_chars": 1688,
+          "steps": 2,
+          "loads": 1,
+          "peak": 1201932,
+          "seconds": 5.408381746001396,
+          "split": 0,
+          "models": [
+            "e5-small"
+          ],
+          "skipped": {
+            "paraphrase-minilm": "consensus"
+          },
+          "error": null
+        },
+        "stop": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 1,
+          "first": 1,
+          "paragraph": 1,
+          "context_chars": 2073,
+          "ranked_chars": 1846,
+          "steps": 1,
+          "loads": 0,
+          "peak": 0,
+          "seconds": 0.009353249000923824,
+          "split": 0,
+          "models": [],
+          "skipped": {
+            "e5-small": "lexical_margin",
+            "paraphrase-minilm": "lexical_margin"
+          },
+          "error": null
+        }
+      },
+      "parity": [],
+      "seconds": 5.450233202000163,
+      "protocol": "2025-11-25"
+    },
+    {
+      "stopped": false,
+      "arms": {
+        "pool": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 1,
+          "first": 1,
+          "paragraph": 1,
+          "context_chars": 1868,
+          "ranked_chars": 2527,
+          "steps": 3,
+          "loads": 2,
+          "peak": 1202740,
+          "seconds": 8.938093945000219,
+          "split": 39,
+          "models": [
+            "e5-small",
+            "paraphrase-minilm"
+          ],
+          "skipped": {},
+          "error": null
+        },
+        "stop": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 1,
+          "first": 1,
+          "paragraph": 1,
+          "context_chars": 1868,
+          "ranked_chars": 2527,
+          "steps": 3,
+          "loads": 2,
+          "peak": 1202668,
+          "seconds": 8.620171225000377,
+          "split": 39,
+          "models": [
+            "e5-small",
+            "paraphrase-minilm"
+          ],
+          "skipped": {},
+          "error": null
+        },
+        "lexical": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 1,
+          "first": 1,
+          "paragraph": 1,
+          "context_chars": 1868,
+          "ranked_chars": 2528,
+          "steps": 1,
+          "loads": 0,
+          "peak": 0,
+          "seconds": 0.009274309999455,
+          "split": 0,
+          "models": [],
+          "skipped": {
+            "e5-small": "excluded",
+            "paraphrase-minilm": "excluded"
+          },
+          "error": null
+        }
+      },
+      "parity": [],
+      "seconds": 17.59080764099963,
+      "protocol": "2025-11-25"
+    },
+    {
+      "stopped": false,
+      "arms": {
+        "stop": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 1,
+          "first": 1,
+          "paragraph": 1,
+          "context_chars": 1249,
+          "ranked_chars": 1605,
+          "steps": 2,
+          "loads": 1,
+          "peak": 1202568,
+          "seconds": 2.826056158999563,
+          "split": 0,
+          "models": [
+            "e5-small"
+          ],
+          "skipped": {
+            "paraphrase-minilm": "consensus"
+          },
+          "error": null
+        },
+        "lexical": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 1,
+          "first": 1,
+          "paragraph": 1,
+          "context_chars": 1249,
+          "ranked_chars": 1555,
+          "steps": 1,
+          "loads": 0,
+          "peak": 0,
+          "seconds": 0.006365424000250641,
+          "split": 0,
+          "models": [],
+          "skipped": {
+            "e5-small": "excluded",
+            "paraphrase-minilm": "excluded"
+          },
+          "error": null
+        },
+        "pool": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 1,
+          "first": 1,
+          "paragraph": 1,
+          "context_chars": 1249,
+          "ranked_chars": 1605,
+          "steps": 2,
+          "loads": 1,
+          "peak": 1202116,
+          "seconds": 2.855181464999987,
+          "split": 0,
+          "models": [
+            "e5-small"
+          ],
+          "skipped": {
+            "paraphrase-minilm": "consensus"
+          },
+          "error": null
+        }
+      },
+      "parity": [],
+      "seconds": 5.706437708999147,
+      "protocol": "2025-11-25"
+    },
+    {
+      "stopped": false,
+      "arms": {
+        "lexical": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 1,
+          "first": 1,
+          "paragraph": 1,
+          "context_chars": 1785,
+          "ranked_chars": 2070,
+          "steps": 1,
+          "loads": 0,
+          "peak": 0,
+          "seconds": 0.007265782998729264,
+          "split": 0,
+          "models": [],
+          "skipped": {
+            "e5-small": "excluded",
+            "paraphrase-minilm": "excluded"
+          },
+          "error": null
+        },
+        "pool": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 1,
+          "first": 1,
+          "paragraph": 1,
+          "context_chars": 1785,
+          "ranked_chars": 2070,
+          "steps": 2,
+          "loads": 1,
+          "peak": 1202872,
+          "seconds": 4.759455579000132,
+          "split": 0,
+          "models": [
+            "e5-small"
+          ],
+          "skipped": {
+            "paraphrase-minilm": "consensus"
+          },
+          "error": null
+        },
+        "stop": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 1,
+          "first": 1,
+          "paragraph": 1,
+          "context_chars": 1785,
+          "ranked_chars": 2070,
+          "steps": 2,
+          "loads": 1,
+          "peak": 1202924,
+          "seconds": 4.021236978000161,
+          "split": 0,
+          "models": [
+            "e5-small"
+          ],
+          "skipped": {
+            "paraphrase-minilm": "consensus"
+          },
+          "error": null
+        }
+      },
+      "parity": [],
+      "seconds": 8.806892516999142,
+      "protocol": "2025-11-25"
+    },
+    {
+      "stopped": false,
+      "arms": {
+        "pool": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 1,
+          "first": 1,
+          "paragraph": 1,
+          "context_chars": 2030,
+          "ranked_chars": 2030,
+          "steps": 3,
+          "loads": 2,
+          "peak": 1202820,
+          "seconds": 5.904061020000881,
+          "split": 17,
+          "models": [
+            "e5-small",
+            "paraphrase-minilm"
+          ],
+          "skipped": {},
+          "error": null
+        },
+        "stop": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 1,
+          "first": 1,
+          "paragraph": 1,
+          "context_chars": 2030,
+          "ranked_chars": 2030,
+          "steps": 3,
+          "loads": 2,
+          "peak": 1201944,
+          "seconds": 6.387485793000451,
+          "split": 17,
+          "models": [
+            "e5-small",
+            "paraphrase-minilm"
+          ],
+          "skipped": {},
+          "error": null
+        },
+        "lexical": {
+          "accepted": 1,
+          "context": 0,
+          "ranked": 0,
+          "first": 0,
+          "paragraph": 0,
+          "context_chars": 2170,
+          "ranked_chars": 2198,
+          "steps": 1,
+          "loads": 0,
+          "peak": 0,
+          "seconds": 0.007722233000095002,
+          "split": 0,
+          "models": [],
+          "skipped": {
+            "e5-small": "excluded",
+            "paraphrase-minilm": "excluded"
+          },
+          "error": null
+        }
+      },
+      "parity": [],
+      "seconds": 12.321471186000053,
+      "protocol": "2025-11-25"
+    },
+    {
+      "stopped": true,
+      "arms": {
+        "stop": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 1,
+          "first": 1,
+          "paragraph": 1,
+          "context_chars": 1716,
+          "ranked_chars": 2380,
+          "steps": 1,
+          "loads": 0,
+          "peak": 0,
+          "seconds": 0.008464732998618274,
+          "split": 0,
+          "models": [],
+          "skipped": {
+            "e5-small": "lexical_margin",
+            "paraphrase-minilm": "lexical_margin"
+          },
+          "error": null
+        },
+        "lexical": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 1,
+          "first": 1,
+          "paragraph": 1,
+          "context_chars": 1716,
+          "ranked_chars": 2380,
+          "steps": 1,
+          "loads": 0,
+          "peak": 0,
+          "seconds": 0.009668181999586523,
+          "split": 0,
+          "models": [],
+          "skipped": {
+            "e5-small": "excluded",
+            "paraphrase-minilm": "excluded"
+          },
+          "error": null
+        },
+        "pool": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 1,
+          "first": 1,
+          "paragraph": 1,
+          "context_chars": 1716,
+          "ranked_chars": 2380,
+          "steps": 2,
+          "loads": 1,
+          "peak": 1202976,
+          "seconds": 2.492471403000309,
+          "split": 0,
+          "models": [
+            "e5-small"
+          ],
+          "skipped": {
+            "paraphrase-minilm": "consensus"
+          },
+          "error": null
+        }
+      },
+      "parity": [],
+      "seconds": 2.534012504000202,
+      "protocol": "2025-11-25"
+    },
+    {
+      "stopped": true,
+      "arms": {
+        "lexical": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 1,
+          "first": 1,
+          "paragraph": 1,
+          "context_chars": 2456,
+          "ranked_chars": 2240,
+          "steps": 1,
+          "loads": 0,
+          "peak": 0,
+          "seconds": 0.009309395998570835,
+          "split": 0,
+          "models": [],
+          "skipped": {
+            "e5-small": "excluded",
+            "paraphrase-minilm": "excluded"
+          },
+          "error": null
+        },
+        "pool": {
+          "accepted": 1,
+          "context": 0,
+          "ranked": 1,
+          "first": 0,
+          "paragraph": 0,
+          "context_chars": 2330,
+          "ranked_chars": 2242,
+          "steps": 3,
+          "loads": 2,
+          "peak": 1201984,
+          "seconds": 10.615787818000172,
+          "split": 51,
+          "models": [
+            "e5-small",
+            "paraphrase-minilm"
+          ],
+          "skipped": {},
+          "error": null
+        },
+        "stop": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 1,
+          "first": 1,
+          "paragraph": 1,
+          "context_chars": 2456,
+          "ranked_chars": 2240,
+          "steps": 1,
+          "loads": 0,
+          "peak": 0,
+          "seconds": 0.006519875998492353,
+          "split": 0,
+          "models": [],
+          "skipped": {
+            "e5-small": "lexical_margin",
+            "paraphrase-minilm": "lexical_margin"
+          },
+          "error": null
+        }
+      },
+      "parity": [],
+      "seconds": 10.651568795999992,
+      "protocol": "2025-11-25"
+    },
+    {
+      "stopped": false,
+      "arms": {
+        "pool": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 1,
+          "first": 1,
+          "paragraph": 1,
+          "context_chars": 2018,
+          "ranked_chars": 1728,
+          "steps": 2,
+          "loads": 1,
+          "peak": 1202240,
+          "seconds": 3.033021777999238,
+          "split": 0,
+          "models": [
+            "e5-small"
+          ],
+          "skipped": {
+            "paraphrase-minilm": "consensus"
+          },
+          "error": null
+        },
+        "stop": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 1,
+          "first": 1,
+          "paragraph": 1,
+          "context_chars": 2018,
+          "ranked_chars": 1728,
+          "steps": 2,
+          "loads": 1,
+          "peak": 1203296,
+          "seconds": 3.0115626389997487,
+          "split": 0,
+          "models": [
+            "e5-small"
+          ],
+          "skipped": {
+            "paraphrase-minilm": "consensus"
+          },
+          "error": null
+        },
+        "lexical": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 1,
+          "first": 1,
+          "paragraph": 1,
+          "context_chars": 2018,
+          "ranked_chars": 2292,
+          "steps": 1,
+          "loads": 0,
+          "peak": 0,
+          "seconds": 0.008108440999421873,
+          "split": 0,
+          "models": [],
+          "skipped": {
+            "e5-small": "excluded",
+            "paraphrase-minilm": "excluded"
+          },
+          "error": null
+        }
+      },
+      "parity": [],
+      "seconds": 6.075810685999386,
+      "protocol": "2025-11-25"
+    },
+    {
+      "stopped": false,
+      "arms": {
+        "stop": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 1,
+          "first": 1,
+          "paragraph": 1,
+          "context_chars": 1925,
+          "ranked_chars": 2071,
+          "steps": 2,
+          "loads": 1,
+          "peak": 1202732,
+          "seconds": 3.5209890080004698,
+          "split": 0,
+          "models": [
+            "e5-small"
+          ],
+          "skipped": {
+            "paraphrase-minilm": "consensus"
+          },
+          "error": null
+        },
+        "lexical": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 1,
+          "first": 1,
+          "paragraph": 1,
+          "context_chars": 1925,
+          "ranked_chars": 1907,
+          "steps": 1,
+          "loads": 0,
+          "peak": 0,
+          "seconds": 0.007655135999812046,
+          "split": 0,
+          "models": [],
+          "skipped": {
+            "e5-small": "excluded",
+            "paraphrase-minilm": "excluded"
+          },
+          "error": null
+        },
+        "pool": {
+          "accepted": 1,
+          "context": 1,
+          "ranked": 1,
+          "first": 1,
+          "paragraph": 1,
+          "context_chars": 1925,
+          "ranked_chars": 2071,
+          "steps": 2,
+          "loads": 1,
+          "peak": 1203064,
+          "seconds": 3.7089755759989202,
+          "split": 0,
+          "models": [
+            "e5-small"
+          ],
+          "skipped": {
+            "paraphrase-minilm": "consensus"
+          },
+          "error": null
+        }
+      },
+      "parity": [],
+      "seconds": 7.258089884000583,
+      "protocol": "2025-11-25"
+    }
+  ],
+  "scope": "Real calls for the 48 sampled questions. The full deterministic screen includes these questions, with no second model assessment on the rest. Span containment is a retrieval metric only. The cold-start and CLI costs are not part of the paired analysis times. No promotion."
+}

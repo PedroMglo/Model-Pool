@@ -1,0 +1,25 @@
+{
+  "adapter": "4333598e3922745fb413420693143f637c17a673a8d13fe787d9e5b6dd29929b",
+  "consumer": "69e3cff80f73704b386ab0b6a10ffeeaf36c1f5a0f826b96ffe41ac3fd6b618c",
+  "inputs": {
+    "entity-gaps-plan.json": "375e78eafd6bca00078d0b5cc35178cd8184d94272f1a0ae38b3a80293f515eb",
+    "entity-validation-plan.json": "6bc5a7a8b4a6866e35b049d7a498caea68bfd9899344d2d17d7e4cf465761abc",
+    "entity-validation.json": "a19178844aaed016c95728a64f7c23d15d8ee1cfc17e70bfe9c689bb26ec1bd4",
+    "multinerd-pt-plan.json": "0780546ae2211ea874229e39ec1c75e8b0997387b0bdabbf673b358f027871c5"
+  },
+  "order": "Unseen rows only, preserving original file order and repeated occurrences inside the split. No source text in output.",
+  "primary": "Compare supported vs source at 10 proposals per 100 sentences, rounded down separately per domain. Count correct additions under the same review budget. No model selection or changes to its evidence.",
+  "priority": [
+    "source",
+    "supported",
+    "spread"
+  ],
+  "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "rates_per_100": [
+    5,
+    10,
+    20
+  ],
+  "scope": "Consumer simulation on known CrossNER data, PT policy fixed during inference before scoring MultiNERD. No real reviewer, timing or human acceptance measured. No promotion.",
+  "secondary": "Compare spread, number of rows touched, answers corrected or damaged by blind acceptance and upper bound for a perfect reviewer. Reconcile all suggestions against fill."
+}

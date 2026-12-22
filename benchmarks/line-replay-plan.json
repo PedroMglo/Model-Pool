@@ -1,0 +1,97 @@
+{
+  "adapter": "8b27aafe7e986424d091ed7d58db09180752c17852d0d58381af905292cdf5b1",
+  "arms": [
+    "e5-small",
+    "paraphrase-minilm",
+    "consensus"
+  ],
+  "baseline": "d4a21343ab987ad76b3b73029adede420f7476fb1c77fe01811c05ff0515a18a",
+  "case_seconds": 150,
+  "design": "Diagnostic on known PT to EN Tatoeba and FLORES rows. By hash select eight pairs sharing one visible integer plus 24 general pairs per source. Permute both lists independently. Repeat with that integer incremented in each of the eight English targets. On that track only the 24 unaffected targets count as valid. Compare reciprocal E5, reciprocal MiniLM and consensus at identical limits plus Jaccard control. Measure micro F1, wrong accepted on absent targets, coverage on all lines and PT/EN ask parity. After seal apply a separate deterministic single integer veto to all arms. Count its avoided errors and lost correct matches. No promotion or general numeric equivalence claim.",
+  "engines": {
+    "consensus": "576aff3e37a5b45afd2c0b2037fdee65e5cb5e3cee4db6c0781acfae434a9fe1",
+    "e5-small": "67c5b0b10266e4aefcab2c4321a6a9a9f44b35049e0602ec22a586742effffdc",
+    "paraphrase-minilm": "05b15c8c838b7765ad652b39863c416e75d57c421a7b6b80c4eaf0a0d3f55c27"
+  },
+  "files": {
+    "../examples/integer_review.py": "028b2cf95779b33d18e262764c3416e96dbd77b85d04cf7b5d15d221e23fa8cf",
+    "bitext.py": "5086f4555add6872f75efa2f24ff61c3d6386e2e8e3fdc6e629716dfea6134e0",
+    "line_pair.py": "e5665ba5d458c3899ec11807667d15691961abd7303c0aa1fa360219a72dfe48",
+    "natural_flores.py": "16eb9f86364277ad9f203f58dc614555dfd857d66b4da0948482934d7990628c",
+    "retrieval_diagnostic.py": "6a0fb6d17b0e251ddd34afc5804bddab14dbec630474582d7b60989852fc87f7"
+  },
+  "first_plan": "4d3a405082d37ab76fcbf84d6eee342186d258c24cdab472b247a9298318c533",
+  "hardware": "1ef47d20f0211de6ea03a85c8100c358aff2a4c8af851ab6080a75660a178166",
+  "helpers": {
+    "av_refs.py": "be58490ee01fe3e0362700394fe9625fd20a5e2d438bee1c560e3ff92cb82233",
+    "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+    "context_migration.py": "1eb64558a732ccbcd448c2e835911bfb0ddd84bd9fbf2e90b524cd063e57e007",
+    "disconnected_trial.py": "18ed05971ff11b4a8f7e2cee97759c37c1d5014a044ba06bf9c381dc67f3299b",
+    "horizon_trial.py": "ee6ecf12a09179ec96192abd9e2ccca4a44a953bb4bbc184da49025f294ea1e4",
+    "isolation_probe.py": "baef16422f7bd164c8f02a5336391f901839c1f31cd77c6bbf5c66bc3d551c55",
+    "math_titles.py": "136b6b62c6a21fb3a9ee69d6f309470b4e49e4604f0dec2062c78d394e054a1b",
+    "ner_pair.py": "6ec92ab47b43ba8fa80c2bada722285b6f72692de66d9223a72071c0db987d0e",
+    "observation/sitecustomize.py": "26a6d6947dd04ee680b497ec7c1fb10d3ef3a7e7a5737e3db4ec78085bd0c235",
+    "page_pair.py": "6ea489765e7d4e7080bbf94b84e72bf84291656c4694456f4d2adc9230283b37",
+    "symbol_inventory.py": "d82f29268816577a201793771a812ee44d5df27fc31bcfbf578c41edaeeb3ad7",
+    "wheel_inventory.py": "8595fb0f888b196663d1b4e627a05354fbd7be9a54e8d30b737b4022580b4d59"
+  },
+  "installed": 56,
+  "models": {
+    "e5-small": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "paraphrase-minilm": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42"
+  },
+  "network": {
+    "external_ipv6_routes": 0,
+    "interfaces": [
+      "lo"
+    ],
+    "ipv4_routes": 0
+  },
+  "policy": {
+    "max_mib": 3500,
+    "max_seconds": 90,
+    "max_steps": 9,
+    "max_threads": 2
+  },
+  "prompts": {
+    "en": [
+      "Align the passages.",
+      "Match passages."
+    ],
+    "pt": [
+      "Alinha as passagens.",
+      "Alinhar passagens."
+    ]
+  },
+  "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "sample": {
+    "flores": "cb5b6cc1567804953e195b7cbc7c41bffe6e1449f4e5c4542660c8950903b7dc",
+    "tatoeba": "ea9463c8a00141ee8e73b6c5c41a7fa181e48e9548a103b241b0ee96da1a9589"
+  },
+  "scorer": "61484534ed9219b5487e93e39fa073771f532d67f89a887cbbc7321d84937b73",
+  "sources": {
+    "flores": {
+      "license": "CC-BY-SA-4.0",
+      "path": "data/devtest-00000-of-00001.parquet",
+      "repo": "https://huggingface.co/datasets/mteb/FloresBitextMining",
+      "revision": "863ac039b06990daec7190e6af00ea12ec854cfa",
+      "rows": 1012,
+      "sha256": "9afae9ab5d7c7de09565d69c7b685bb4f25c8299b75e46b9f9488bcf885edba5"
+    },
+    "tatoeba": {
+      "license": "CC-BY-2.0",
+      "path": "test/por-eng.jsonl.gz",
+      "repo": "https://huggingface.co/datasets/mteb/tatoeba-bitext-mining",
+      "revision": "4f65d2990c55534b6aa84eeb7da78b1f13c97426",
+      "rows": 1000,
+      "sha256": "7c4ac9e395b249e06fe85a80022079bc2f5a0b94fe50c0d7ec60f47c8efcfd12"
+    }
+  },
+  "tracks": [
+    "original",
+    "changed"
+  ],
+  "transport": "2dea2a2f2ee71efe8da7c66f069b32ffe1003f536c0a5b010438793200c8bb5e",
+  "wheel": "af2c60c4d45c02012bc9a27592b5fa49df712066688eff406d395fbaf92bfa67"
+}

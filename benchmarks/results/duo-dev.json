@@ -1,0 +1,66 @@
+{
+  "adapter": "448cb3e8ab87a30c7a6f07a2b3bac708afb069fc0dfa35edb836e87c0ddc240a",
+  "base": "6e0134ae3f29f3aff2ac8570d58ed7b158cdb8ef3144b314e96a155bbe13a7f8",
+  "long": "5c90307eb89d26ef2864581182312530a93d3ca02d49758e59a414b870ba30fe",
+  "plan": "bda8b12939eaafec2ef606a7ba7386135f6aa21c59f889b60a858669cd04280d",
+  "results": {
+    "industry": {
+      "choices": {
+        "level_transfer": 2,
+        "seasonal_median": 12,
+        "seasonal_median+level_transfer": 14,
+        "seasonal_naive": 3,
+        "seasonal_naive+level_transfer": 17,
+        "seasonal_naive+seasonal_median": 8
+      },
+      "mae": {
+        "phase": 3.933085477860273,
+        "prequential": 4.408393607994547,
+        "rolling": 4.433049506932995,
+        "seasonal_pair": 4.285119047619046,
+        "seasonal_single": 4.873214285714285
+      },
+      "saved_vs_single": {
+        "delta": 0.5880952380952387,
+        "improved": 26,
+        "interval": [
+          0.17291666666666755,
+          1.2071428571428577
+        ],
+        "n": 56,
+        "unchanged": 18,
+        "units": 14,
+        "worse": 12
+      }
+    },
+    "tour": {
+      "choices": {
+        "level_transfer": 43,
+        "seasonal_median": 5,
+        "seasonal_median+level_transfer": 2,
+        "seasonal_naive": 1,
+        "seasonal_naive+level_transfer": 5
+      },
+      "mae": {
+        "phase": 474045.33364971774,
+        "prequential": 741074.865409206,
+        "rolling": 922955.7286877306,
+        "seasonal_pair": 478298.9613095238,
+        "seasonal_single": 479737.83928571426
+      },
+      "saved_vs_single": {
+        "delta": 1438.8779761904766,
+        "improved": 3,
+        "interval": [
+          -4075.7053571428564,
+          8141.535714285715
+        ],
+        "n": 56,
+        "unchanged": 49,
+        "units": 14,
+        "worse": 4
+      }
+    }
+  },
+  "scope": "Post-hoc component replay on known series. No new MCP requests or independent evidence."
+}

@@ -1,0 +1,72 @@
+{
+  "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "engine": "48eb96ede4daba7cb8ff8b34c5a9c6e74ad4e22b27abec54d40c0998603e86a7",
+  "helpers": {
+    "archive_budget.py": "c36ccac76779e5df6f146aff5b495f5df543b48259588a513a76c6c984b7388d",
+    "ami_mirror.py": "d175ffea2c86ddda4dc76b81724b80b79193c3b4b0435305ace93aa9665756aa",
+    "ami_download.py": "d0a3bd6ebc77a992713e127e290e39a571918ed21af915f9bc3a9c16d12b46c9",
+    "media_inventory.py": "f14a7de71e8161c669aec9a10817ba5c49e627bdedde5b9d8ee1140dcf355148",
+    "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+    "isolation_probe.py": "baef16422f7bd164c8f02a5336391f901839c1f31cd77c6bbf5c66bc3d551c55",
+    "olm_review.py": "98690e3d0dcd8bcf43acbe21e33c7c2f72818ac4308ee40ba89f040860118780",
+    "selection_review.py": "a4da6509dbf67dbce67fd8a4283ba8bcf519e40ca932d5ac88ed858762e0b046",
+    "selection_stdio.py": "d20ede191b4dc8db9ed256fee8e1f778f485d339745cd08c74122bbe54563b03",
+    "disconnected_trial.py": "18ed05971ff11b4a8f7e2cee97759c37c1d5014a044ba06bf9c381dc67f3299b"
+  },
+  "sources": {
+    "falar": {
+      "manifest": "322ab4740a195c929a3790f90bb8098843cacb73353d31050154e903d0c9f3bd",
+      "partition": "18e20fef2d941651b3c3ccd171151d886227cd6f6d666d971cb3fd00bce4a4ad",
+      "files": 223,
+      "groups": 19
+    },
+    "ami": {
+      "manifest": "5c5a9238c4ee71f1b69977f1fd0e19ef3dd5e54c9c8626d4de19a61a05cf8d6d",
+      "partition": "9d26ca8c239b92a87bb33e43214de7f87eef984b55c2d3efa7f90ff899434613",
+      "files": 137,
+      "groups": 12
+    },
+    "ocw": {
+      "manifest": "72ee79d98f3c5613777638e995df75fdacf3ab5dba8ecb0d7f91c99608e571d5",
+      "partition": "a3cf263e121acc4b84c1ddbb579cd42c1265deb1554c3e7a69eccc973e37365f",
+      "files": 22,
+      "groups": 2
+    }
+  },
+  "hardware": "0e343080f110eff79c872576443f13027ee51d4d2c04300d1e79a1a9ee67ef41",
+  "block_bytes": 65536,
+  "percentages": [
+    25,
+    50,
+    75
+  ],
+  "max_items": 12,
+  "policy": {
+    "media_info": {
+      "max_threads": 1,
+      "max_seconds": 30,
+      "max_mib": 2048,
+      "max_steps": 1
+    },
+    "optimize_selection": {
+      "max_threads": 1,
+      "max_seconds": 30,
+      "max_mib": 2048,
+      "max_steps": 2,
+      "risk": "critical"
+    }
+  },
+  "prompts": {
+    "media_info": [
+      "Metadados",
+      "Metadata"
+    ],
+    "optimize_selection": [
+      "Otimiza a sele\u00e7\u00e3o",
+      "Optimize selection"
+    ]
+  },
+  "case_seconds": 1200,
+  "scope": "Diagnostic crossover on previously used files. No transcript or reference duration in the request. Group by origin then file digest. Full items only. Charge 64 KiB blocks rounded up per file. Maximize playable deciseconds rounded to nearest, ties to even. Never create an archive.",
+  "controls": "Measure metadata against PCM sample counts or archived ffprobe duration (shared FFmpeg lineage for OCW, not independent). Critical selection requires CP-SAT with a separate DP proof. Compare density greedy and enumerate every subset using reference durations after sealing. Deny missing verification, test revoked grants, preview every request, PT/EN ask and CLI on first case of each source and capability. Unavailable inputs block the whole group. Count all failures."
+}

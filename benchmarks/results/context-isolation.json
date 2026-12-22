@@ -1,0 +1,45 @@
+{
+  "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "stdio": "2025-11-25",
+  "adapter": "9c26d03f011f7aaf3c57eadfc8c8c2a19549fbdeb2c73318ffd283e0e59aa9af",
+  "policy": {
+    "max_seconds": 45,
+    "max_mib": 2600,
+    "max_threads": 1,
+    "max_steps": 2,
+    "exclude_models": [
+      "e5-small"
+    ],
+    "include_intermediate": true
+  },
+  "helpers": {
+    "isolation_probe.py": "baef16422f7bd164c8f02a5336391f901839c1f31cd77c6bbf5c66bc3d551c55",
+    "mmlong_rank.py": "fd47c9f8e890b2f40492ec9fd6d9b11c9548d0a6ec41859c674bdede94011aff",
+    "retrieval_diagnostic.py": "6a0fb6d17b0e251ddd34afc5804bddab14dbec630474582d7b60989852fc87f7"
+  },
+  "isolation": {
+    "interfaces": [
+      "lo"
+    ],
+    "ipv4_routes": 0,
+    "external_ipv6_routes": 0
+  },
+  "model": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
+  "results": {
+    "engines": [
+      "9538f06146066a6425720c8b6423296802f65f260083a36803ae96b8617aeb23",
+      "42d64b52b54e640214bd3228c0cf4e55c71b36d07f446aa66ae5eb3b55110d94"
+    ],
+    "cross_denied": 4,
+    "cancel_exit_seconds": 0.1041462209996098,
+    "busy_observed": true,
+    "revoked_active": true,
+    "revoked_preview": true,
+    "recovered": 2,
+    "split_passages": 20,
+    "fragments": 40,
+    "checked_contexts": 5,
+    "opposite_marker_disclosures": 0
+  },
+  "scope": "Two local launchers and one shared store. Synthetic markers on stdout. One pooled encoder vs embedding forbidden. Cancel and revoke after observing child RSS of 80 MiB. No cross-host or malicious-user claim."
+}

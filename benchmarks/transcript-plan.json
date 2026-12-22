@@ -1,0 +1,65 @@
+{
+  "arms": [
+    "lexical",
+    "weak",
+    "strong",
+    "e5",
+    "mini",
+    "agreement",
+    "supported_e5",
+    "supported_mini",
+    "supported_agreement",
+    "extend_e5",
+    "extend_mini",
+    "review"
+  ],
+  "cases": "Split each group by deterministic hash into two equal folds, dropping a final odd row. Each fold supplies queries once per condition. Include all, floor(half) or none of their references. Fill the rest from the opposite fold. Independently hash-order references. Equal lengths within every comparison. Exact original clip or window identity is the only correct match.",
+  "combined_seconds": 240,
+  "delivery": "00ace6c2d8b346ad86225bf9b37810d578de57e2902a5b65a0a0e275ea21444f",
+  "design": "Same-language source identification. FalAR 223 archived standalone hypotheses, six connected speaker groups. AMI 20 archived 120 s central windows, five meeting groups. Assign reference words and ASR segments by midpoint to four 30 s windows per meeting. Count empty sides separately. One complete excerpt per line, whitespace collapsed. No text truncation.",
+  "encoders": {
+    "e5": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "mini": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42"
+  },
+  "engine": "b14aff6e976f57a152a8af11fb842765ae66f40d9b7310db27c406909c2a58b9",
+  "evaluation": "Seal predictions before scoring. Report TP, FP, recall on present, precision among proposed, coverage per query and unsupported links per absent query. Utility TP minus 49 FP. A gain needs >=98% precision, >=80% recall on present items and higher utility than every control within each language and overlap condition with positives. Require zero false links in disjoint lists. Also report component counts. No automatic promotion on reused data. Times exclude shared prior transcription, grants and preview. Count serial model times and shared lexical work. Report raw MCP costs separately.",
+  "methods": "Reciprocal E5 and research MiniLM through analyze, alternated, pooling on overflow. Word bigram Dice reciprocal maxima, positive unique ties only. Weak requires two bigrams and Dice >=0.08. Strong requires three and >=0.16. Review fills free endpoints after strong links using weakly supported agreement. Include individual extensions and individual vetoes. Use only list contents for decisions.",
+  "network": {
+    "external_ipv6_routes": 0,
+    "interfaces": [
+      "lo"
+    ],
+    "ipv4_routes": 0
+  },
+  "policy": {
+    "max_mib": 3500,
+    "max_seconds": 120,
+    "max_steps": 36,
+    "max_threads": 2
+  },
+  "programs": {
+    "../examples/transcript_review.py": "6f98d67c3f474e49c624f00654dc77609aa4cece2fff0b3c444a314e5c668c1c",
+    "ami_clock.py": "3cca3138a711ad20c5978d3046e89c3147a956476d0f9e4d3b68d19736229132",
+    "bitext.py": "5086f4555add6872f75efa2f24ff61c3d6386e2e8e3fdc6e629716dfea6134e0",
+    "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+    "context_migration.py": "1eb64558a732ccbcd448c2e835911bfb0ddd84bd9fbf2e90b524cd063e57e007",
+    "disconnected_trial.py": "18ed05971ff11b4a8f7e2cee97759c37c1d5014a044ba06bf9c381dc67f3299b",
+    "falar_audio.py": "a352b32ef2d7d78372909e7e2fe12b6f38aa1760ef61c6c311829f17ceee51cb",
+    "falar_inventory.py": "7ca90267dbb425bc46a9b23f45ab7a8cd615fbf5e22427ad663e5fd23f8999e5",
+    "horizon_trial.py": "ee6ecf12a09179ec96192abd9e2ccca4a44a953bb4bbc184da49025f294ea1e4",
+    "media_inventory.py": "f14a7de71e8161c669aec9a10817ba5c49e627bdedde5b9d8ee1140dcf355148",
+    "retrieval_diagnostic.py": "6a0fb6d17b0e251ddd34afc5804bddab14dbec630474582d7b60989852fc87f7",
+    "transcript_sources.py": "7cb809b5cceb8de0d7c0efc732ede1ea3adb1b8b525b0163f2872674982dab83",
+    "transcript_trial.py": "1dfee4f9a74dcd23245dc3386160e54e77d83fd1df8f10b60b6426a15eeb2569"
+  },
+  "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "scope": "Diagnostic on previously used local samples. No v1 score, release or change of defaults. No assumption of independent rows across conditions or within groups.",
+  "sources": {
+    "en": "448ca6b51dd331c16921f6d3784c1badfb67e18b1af6c0e824b341903afd0540",
+    "en_annotations": "b56e5babb2496b8795deeeda7e71178d7fbc9963f94276cf2a3f4b56ebbc9f9d",
+    "en_index": "1b9df8624a2a35cf7d594204ad408feeda0650f2e23b568918463118567ba6ac",
+    "pt": "0edb830cab0a6f3779b2ec350ab9421e9fdad4717ad046eebfa1d298fef54fc7",
+    "pt_index": "322ab4740a195c929a3790f90bb8098843cacb73353d31050154e903d0c9f3bd"
+  },
+  "wheel": "0ebc1f820dd6356ad3699ee3db45ae0dedf6024e3feb9d420a82a43a4d22b841"
+}

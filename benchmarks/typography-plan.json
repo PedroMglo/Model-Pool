@@ -1,0 +1,99 @@
+{
+  "arms": [
+    "ask.pt",
+    "analyze.en",
+    "ask.en",
+    "analyze.pt"
+  ],
+  "controls": "Reuse earlier artificial scan as separate diagnostic only, never for primary results. Three cross-client groups, 27 refusals for exclusions and access, bounded zero hit per file and limits for both overlong documents. No OCR and no models on any primary request.",
+  "engine": "3acdbffbe7c726d0801290680debc4d8395c1d937aae0e4ae01130e567da25e8",
+  "files": {
+    "iftex": {
+      "anchors": {
+        "2": "4fb8dd5090913d165e794610950d9044ecf0a668b6efdbd700556f1f832d1906",
+        "3": "f1287f202e32a520db7470ec301737017cdae5afe0e90b509e3d80a7a63a9b4b",
+        "4": "732af1ef6678be8743c00676d3742756acdd33395796a663f3c7dc14152e71de"
+      },
+      "file": "/usr/share/texlive/texmf-dist/doc/generic/iftex/iftex.pdf",
+      "pages": 5,
+      "sha256": "9d2dac476273dc2fb72fdd7e5c564e08a78875a9041db03426c9cca60ac2d45a"
+    },
+    "ltxcmds": {
+      "anchors": {
+        "19": "a1f9a124c6fe63659999c142b364313436584af4f466940a2d831a399531ab4c",
+        "22": "aebb4408d54023062bb844bf1b923aa0f50dce73ce9e69cffb95c22301384d33",
+        "3": "d15e4e6743af243c38ce8abe664bfb8671d1ae08926caf65215d2b8344cff964"
+      },
+      "file": "/usr/share/texlive/texmf-dist/doc/generic/ltxcmds/ltxcmds.pdf",
+      "pages": 32,
+      "sha256": "5b7efdeedb32a044d7c96f6340fb37af5e23ff9b196410c75e514f7699e3b2cf"
+    },
+    "pdftexcmds": {
+      "anchors": {
+        "13": "25c7e3a25198ed22c203dd243d923195461996a50a8751a29031589c57bcc2c6",
+        "2": "0f9822474bb8521896b60553aff89b21426c5172c93fee6ae8c1a017b929a306",
+        "25": "2dcec6b8b9893115c1d9f0f18276d4c1b0673623729472faaf38ad1d04c6db52"
+      },
+      "file": "/usr/share/texlive/texmf-dist/doc/generic/pdftexcmds/pdftexcmds.pdf",
+      "pages": 34,
+      "sha256": "a5972edaf52069bb119dbff72f58da90b5757111dd45c371d8f32630b42d9e90"
+    }
+  },
+  "hardware": "1ef47d20f0211de6ea03a85c8100c358aff2a4c8af851ab6080a75660a178166",
+  "helpers": {
+    "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+    "disconnected_trial.py": "18ed05971ff11b4a8f7e2cee97759c37c1d5014a044ba06bf9c381dc67f3299b",
+    "isolation_probe.py": "baef16422f7bd164c8f02a5336391f901839c1f31cd77c6bbf5c66bc3d551c55",
+    "observation/sitecustomize.py": "26a6d6947dd04ee680b497ec7c1fb10d3ef3a7e7a5737e3db4ec78085bd0c235",
+    "page_scope.py": "31dd2a16008d1a493794208ee2bcee35415011b5506e37b608d40d28bcf39c3a",
+    "typography_trial.py": "1d499c258a9d79a44c8162a6ce33c228eb27ac1ffca79090b1ce78ae9ba7bffd",
+    "wheel_inventory.py": "8595fb0f888b196663d1b4e627a05354fbd7be9a54e8d30b737b4022580b4d59"
+  },
+  "network": {
+    "external_ipv6_routes": 0,
+    "interfaces": [
+      "lo"
+    ],
+    "ipv4_routes": 0
+  },
+  "ocr": {
+    "checks": {
+      "eng.traineddata": true,
+      "osd.traineddata": true,
+      "por.traineddata": true
+    },
+    "model": "tesseract-fast",
+    "revision": "87416418657359cb625c412a48b6e1d6d41c29bd",
+    "status": "ok"
+  },
+  "policy": {
+    "exclude": [
+      "ocr"
+    ],
+    "max_mib": 2048,
+    "max_seconds": 60,
+    "max_steps": 4,
+    "max_threads": 1
+  },
+  "prompts": {
+    "count_pages": {
+      "en": "How many pages are in the document?",
+      "pt": "Quantas p\u00e1ginas tem o documento?"
+    },
+    "read_page": {
+      "en": "Read page {}",
+      "pt": "L\u00ea a p\u00e1gina {}"
+    }
+  },
+  "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "scan": "66b3647c34b6853879831f09d1394f573fb6c26aee650f68b321e8f1e1557795",
+  "scope": "Repeat frozen page addressing directly on 3 previously unused TeX Live command and engine manuals. Count each, then read 3 non-cover pages chosen by the unchanged Poppler anchor method. No claim beyond count, page and distinctive token. Require selection >=95%, exact precision >=98%, complete trace and CLI parity on counts and first page query. Four routes to same inputs. No tuning or promotion.",
+  "source": "TeX Live on Fedora, LPPL-1.3c. texlive-ltxcmds and texlive-pdftexcmds svn77682-4.fc44 and texlive-iftex svn77682-11.fc44. One source, three documents.",
+  "tools": {
+    "pdfinfo": "3d708d07660d712cfe976d31c4531343e07c4b5d165e783e64062d654fdd5366",
+    "pdftotext": "530cd1f5e948557aacea33ec227bbfa9c2543cf8f260a2fc9a9e28024da51b03"
+  },
+  "wheels": {
+    "naturalview": "af2c60c4d45c02012bc9a27592b5fa49df712066688eff406d395fbaf92bfa67"
+  }
+}

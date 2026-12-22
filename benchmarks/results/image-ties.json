@@ -1,0 +1,466 @@
+{
+  "max_request_with_setup": 12.27043644999867,
+  "promotion": false,
+  "receipt": {
+    "audit": "Single stdio client, fresh grants and revocations, preview every request, alternate specialist order. Every 64th beginning at zero also check exclusion and PT/EN ask and CLI. CLIP comparison uses only image vector and representation identity. No credit for missing outputs. Freeze all descriptors before opening class annotations.",
+    "case_seconds": 500,
+    "comparison": "Mean nDCG@10 vs both specialists, hash, RRF, rerank. First-place annotated overlap and repeat after excluding person. Descriptive paired bootstrap by query, correlated through shared candidates. Report losses as well as recoveries. Count every extraction once. Consumer computes rankings.",
+    "dataset": "698c5ecbbc6be7cc45db15eead906d4f21a7387e0cf111f360f3b71ec63ffc03",
+    "eligible": 857,
+    "engine": "03d54c8a82e3d3feebfe406ae6e67cbc60c33b87088b6e48df45ce8ba42cbc4d",
+    "hardware": "b078f061d1ed280272af558b93dc7cc4d228cc19f3b5f96227f49dd222c991ad",
+    "helpers": {
+      "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+      "coco_inventory.py": "62676ddbc608869c45612094593340af6a7357f2beb426ea62426a64141a1cde",
+      "disconnected_trial.py": "18ed05971ff11b4a8f7e2cee97759c37c1d5014a044ba06bf9c381dc67f3299b",
+      "horizon_trial.py": "ee6ecf12a09179ec96192abd9e2ccca4a44a953bb4bbc184da49025f294ea1e4",
+      "image_index.py": "ec7fa23d4776cbf5cc49905fda6b1ec9f856db846c1c7359ea7d06bfb5248a97",
+      "image_index_resume.py": "3b3bb6dd7b5eb3432a330bfbef6d14aec600a0e4e2491a918cd59f210021f1c4",
+      "image_index_score.py": "11e68d10a9695501220cb6e56497195e5cdaae924b58259a8d098ca1657b9a62",
+      "image_ties.py": "a61395c2a93a68c141d7f14aa9a51450cb3484044121fd4f6182d80ac4448784",
+      "isolation_probe.py": "baef16422f7bd164c8f02a5336391f901839c1f31cd77c6bbf5c66bc3d551c55",
+      "olm_review.py": "98690e3d0dcd8bcf43acbe21e33c7c2f72818ac4308ee40ba89f040860118780",
+      "paired.py": "ee9014bfa4bc4918b30dd8bed73a5e658c404b1938ca7122a8039216bfe34516"
+    },
+    "isolation": {
+      "external_ipv6_routes": 0,
+      "interfaces": [
+        "lo"
+      ],
+      "ipv4_routes": 0
+    },
+    "license": 4,
+    "method": "Reproduce the original five rankings. Primary ties ranks all positive predicted class overlaps by descending Jaccard, then CLIP cosine within ties, then hash. Append zero-overlap CLIP neighbors. Secondary ties_positive omits this fallback. All controls share the two descriptors and case limits. No class annotations or filenames supplied as hints. Same missing reply and query denominators as original.",
+    "models": {
+      "clip-int8": "6b7c523703ae26e39be4b03774966f8571c7f523",
+      "yolos-int8": "4c9a10a995f309a4183e74e0f5e9963418e7462d"
+    },
+    "partition": "30f2af18fb55eb7597edf1a88b6560a532bc86d74bcb190733ed9895de50bc12",
+    "policy": {
+      "max_mib": 2048,
+      "max_seconds": 55,
+      "max_steps": 1,
+      "max_threads": 1
+    },
+    "population": 256,
+    "prompts": {
+      "detect_objects": [
+        "Identifica os objetos na imagem.",
+        "Identify objects in the image."
+      ],
+      "embed_image": [
+        "Pesquisa visual \"a photograph\"",
+        "Visual search \"a photograph\""
+      ]
+    },
+    "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+    "scope": "Second 256 distinct images by original JPEG SHA256 from the same license 4 population. Disjoint from the previous retrieval index. Known COCO detection set. No independent promotion."
+  },
+  "resources": {
+    "detect_objects": {
+      "denied": 4,
+      "errors": {
+        "empty_result": 2
+      },
+      "max": 2.0484331480001856,
+      "n": 256,
+      "p50": 1.0645328985010565,
+      "p95": 1.361101394999423,
+      "parity": [
+        4,
+        4,
+        4
+      ],
+      "peak": 303116,
+      "seconds": 276.37478376200306,
+      "successful": 254
+    },
+    "embed_image": {
+      "denied": 4,
+      "errors": {},
+      "max": 0.9757036609989882,
+      "n": 256,
+      "p50": 0.5642199305002578,
+      "p95": 0.6600312920018041,
+      "parity": [
+        4,
+        4,
+        4
+      ],
+      "peak": 235904,
+      "seconds": 148.34282770203208,
+      "successful": 256
+    }
+  },
+  "scores": {
+    "all": {
+      "against_clip": {
+        "rerank": {
+          "better": 206,
+          "equal": 13,
+          "worse": 37
+        },
+        "rrf": {
+          "better": 231,
+          "equal": 5,
+          "worse": 20
+        }
+      },
+      "exclusive": {
+        "lost_both": 1,
+        "solo": 11,
+        "team": 0
+      },
+      "methods": {
+        "clip": {
+          "answered": 256,
+          "conditional_ndcg10": 0.5684265793926444,
+          "first_jaccard": 0.4291567915591354,
+          "gained": 0,
+          "gained_by_primary": 30,
+          "lost": 0,
+          "lost_by_primary": 11,
+          "ndcg10": 0.5639857467411393,
+          "overlap_hits": 218,
+          "precision": 0.8515625,
+          "primary_ndcg": {
+            "delta": 0.20728500541451833,
+            "improved": 229,
+            "interval": [
+              0.17697698993577238,
+              0.2342395825835731
+            ],
+            "n": 256,
+            "unchanged": 5,
+            "units": 256,
+            "worse": 22
+          },
+          "shared_errors": 38
+        },
+        "hash": {
+          "answered": 256,
+          "conditional_ndcg10": 0.1950191697543884,
+          "first_jaccard": 0.15252046130952382,
+          "gained": 11,
+          "gained_by_primary": 92,
+          "lost": 82,
+          "lost_by_primary": 2,
+          "ndcg10": 0.19349558249068224,
+          "overlap_hits": 147,
+          "precision": 0.57421875,
+          "primary_ndcg": {
+            "delta": 0.5777751696649758,
+            "improved": 252,
+            "interval": [
+              0.5468920267531253,
+              0.6064473537281612
+            ],
+            "n": 256,
+            "unchanged": 2,
+            "units": 256,
+            "worse": 2
+          },
+          "shared_errors": 27
+        },
+        "labels": {
+          "answered": 254,
+          "conditional_ndcg10": 0.7607282195125188,
+          "first_jaccard": 0.5267101171398048,
+          "gained": 30,
+          "gained_by_primary": 2,
+          "lost": 12,
+          "lost_by_primary": 1,
+          "ndcg10": 0.7547850302975773,
+          "overlap_hits": 236,
+          "precision": 0.9291338582677166,
+          "primary_ndcg": {
+            "delta": 0.01648572185808098,
+            "improved": 128,
+            "interval": [
+              0.008221175516793166,
+              0.02638560117803612
+            ],
+            "n": 256,
+            "unchanged": 33,
+            "units": 256,
+            "worse": 95
+          },
+          "shared_errors": 8
+        },
+        "rerank": {
+          "answered": 256,
+          "conditional_ndcg10": 0.6280325999619747,
+          "first_jaccard": 0.5363180764547957,
+          "gained": 29,
+          "gained_by_primary": 4,
+          "lost": 8,
+          "lost_by_primary": 6,
+          "ndcg10": 0.6231260952747718,
+          "overlap_hits": 239,
+          "precision": 0.93359375,
+          "primary_ndcg": {
+            "delta": 0.14814465688088624,
+            "improved": 205,
+            "interval": [
+              0.12441632052597297,
+              0.17001585909497346
+            ],
+            "n": 256,
+            "unchanged": 18,
+            "units": 256,
+            "worse": 33
+          },
+          "shared_errors": 9
+        },
+        "rrf": {
+          "answered": 256,
+          "conditional_ndcg10": 0.7461017446547723,
+          "first_jaccard": 0.5170862232385673,
+          "gained": 31,
+          "gained_by_primary": 4,
+          "lost": 7,
+          "lost_by_primary": 9,
+          "ndcg10": 0.740272824774657,
+          "overlap_hits": 242,
+          "precision": 0.9453125,
+          "primary_ndcg": {
+            "delta": 0.030997927381001152,
+            "improved": 156,
+            "interval": [
+              0.018770316255128802,
+              0.04345561552004495
+            ],
+            "n": 256,
+            "unchanged": 24,
+            "units": 256,
+            "worse": 76
+          },
+          "shared_errors": 7
+        },
+        "ties": {
+          "answered": 256,
+          "conditional_ndcg10": 0.7773437502041275,
+          "first_jaccard": 0.5517612704136144,
+          "gained": 30,
+          "lost": 11,
+          "ndcg10": 0.7712707521556578,
+          "overlap_hits": 237,
+          "precision": 0.92578125,
+          "shared_errors": 8
+        },
+        "ties_positive": {
+          "answered": 254,
+          "conditional_ndcg10": 0.768250718299879,
+          "first_jaccard": 0.5498081454136144,
+          "gained": 30,
+          "gained_by_primary": 1,
+          "lost": 12,
+          "lost_by_primary": 0,
+          "ndcg10": 0.7622487595631612,
+          "overlap_hits": 236,
+          "precision": 0.9291338582677166,
+          "primary_ndcg": {
+            "delta": 0.009021992592496461,
+            "improved": 10,
+            "interval": [
+              0.002372963351523395,
+              0.0181567490304606
+            ],
+            "n": 256,
+            "unchanged": 246,
+            "units": 256,
+            "worse": 0
+          },
+          "shared_errors": 8
+        }
+      },
+      "no_relevant": 2,
+      "queries": 256
+    },
+    "without_person": {
+      "against_clip": {
+        "rerank": {
+          "better": 191,
+          "equal": 36,
+          "worse": 29
+        },
+        "rrf": {
+          "better": 216,
+          "equal": 15,
+          "worse": 25
+        }
+      },
+      "exclusive": {
+        "lost_both": 0,
+        "solo": 16,
+        "team": 2
+      },
+      "methods": {
+        "clip": {
+          "answered": 256,
+          "conditional_ndcg10": 0.49066082820594625,
+          "first_jaccard": 0.376732067845349,
+          "gained": 0,
+          "gained_by_primary": 59,
+          "lost": 0,
+          "lost_by_primary": 16,
+          "ndcg10": 0.48107760890504886,
+          "overlap_hits": 176,
+          "precision": 0.6875,
+          "primary_ndcg": {
+            "delta": 0.24762472297727753,
+            "improved": 223,
+            "interval": [
+              0.21312282991089304,
+              0.2788210536601993
+            ],
+            "n": 256,
+            "unchanged": 10,
+            "units": 256,
+            "worse": 23
+          },
+          "shared_errors": 80
+        },
+        "hash": {
+          "answered": 256,
+          "conditional_ndcg10": 0.046514492755792614,
+          "first_jaccard": 0.007882254464285714,
+          "gained": 5,
+          "gained_by_primary": 212,
+          "lost": 174,
+          "lost_by_primary": 0,
+          "ndcg10": 0.04560600656915604,
+          "overlap_hits": 7,
+          "precision": 0.02734375,
+          "primary_ndcg": {
+            "delta": 0.6830963253131704,
+            "improved": 247,
+            "interval": [
+              0.6497417309119748,
+              0.7158897601193741
+            ],
+            "n": 256,
+            "unchanged": 8,
+            "units": 256,
+            "worse": 1
+          },
+          "shared_errors": 75
+        },
+        "labels": {
+          "answered": 252,
+          "conditional_ndcg10": 0.7151145346461283,
+          "first_jaccard": 0.47666480654761906,
+          "gained": 57,
+          "gained_by_primary": 17,
+          "lost": 31,
+          "lost_by_primary": 0,
+          "ndcg10": 0.701147453891321,
+          "overlap_hits": 202,
+          "precision": 0.8015873015873016,
+          "primary_ndcg": {
+            "delta": 0.027554877991005894,
+            "improved": 132,
+            "interval": [
+              0.017790895177691418,
+              0.038180554249737736
+            ],
+            "n": 256,
+            "unchanged": 52,
+            "units": 256,
+            "worse": 72
+          },
+          "shared_errors": 23
+        },
+        "rerank": {
+          "answered": 256,
+          "conditional_ndcg10": 0.5622274546736168,
+          "first_jaccard": 0.5087875124007938,
+          "gained": 53,
+          "gained_by_primary": 12,
+          "lost": 10,
+          "lost_by_primary": 12,
+          "ndcg10": 0.5512464496995227,
+          "overlap_hits": 219,
+          "precision": 0.85546875,
+          "primary_ndcg": {
+            "delta": 0.17745588218280392,
+            "improved": 199,
+            "interval": [
+              0.14952236364649618,
+              0.20478374030160185
+            ],
+            "n": 256,
+            "unchanged": 30,
+            "units": 256,
+            "worse": 27
+          },
+          "shared_errors": 27
+        },
+        "rrf": {
+          "answered": 256,
+          "conditional_ndcg10": 0.7113102746957655,
+          "first_jaccard": 0.5007331969246032,
+          "gained": 57,
+          "gained_by_primary": 11,
+          "lost": 12,
+          "lost_by_primary": 13,
+          "ndcg10": 0.6974174958931137,
+          "overlap_hits": 221,
+          "precision": 0.86328125,
+          "primary_ndcg": {
+            "delta": 0.03128483598921321,
+            "improved": 154,
+            "interval": [
+              0.01902120570059102,
+              0.04390842891797948
+            ],
+            "n": 256,
+            "unchanged": 41,
+            "units": 256,
+            "worse": 61
+          },
+          "shared_errors": 23
+        },
+        "ties": {
+          "answered": 256,
+          "conditional_ndcg10": 0.7432183145891456,
+          "first_jaccard": 0.530673363095238,
+          "gained": 59,
+          "lost": 16,
+          "ndcg10": 0.7287023318823264,
+          "overlap_hits": 219,
+          "precision": 0.85546875,
+          "shared_errors": 21
+        },
+        "ties_positive": {
+          "answered": 252,
+          "conditional_ndcg10": 0.7321374870902336,
+          "first_jaccard": 0.528720238095238,
+          "gained": 59,
+          "gained_by_primary": 1,
+          "lost": 17,
+          "lost_by_primary": 0,
+          "ndcg10": 0.7178379267955025,
+          "overlap_hits": 218,
+          "precision": 0.8650793650793651,
+          "primary_ndcg": {
+            "delta": 0.010864405086823526,
+            "improved": 15,
+            "interval": [
+              0.0038863350569134313,
+              0.01997515965572349
+            ],
+            "n": 256,
+            "unchanged": 241,
+            "units": 256,
+            "worse": 0
+          },
+          "shared_errors": 21
+        }
+      },
+      "no_relevant": 5,
+      "queries": 256
+    }
+  },
+  "sealed": "129d48365c3761a00f57da836b86bd3ea16f551d5817872e34cb0895cc13c6c2"
+}

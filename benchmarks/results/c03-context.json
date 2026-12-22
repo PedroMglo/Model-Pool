@@ -1,0 +1,689 @@
+{
+  "receipt": {
+    "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+    "engine": "434c08aeda94d1f028284b8531e3e46dc25a695f44ad9e4521d3ab8fbb42ee2f",
+    "adapter": "9c7610359c30b162b0a7a54b06d8ba76ce58263e821fc781286fc21d3dab76ee",
+    "inventory": "683c87bc09bc52435641416b65ab7de6c3d2b46c75de4bf83c5039e5d9487aa5",
+    "helpers": {
+      "paired.py": "ee9014bfa4bc4918b30dd8bed73a5e658c404b1938ca7122a8039216bfe34516",
+      "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+      "m4_transfer.py": "f661f943f21ad8487bbeb536c5bcbbd93ac34b7ae2a74881b34d561dc01bc9b7",
+      "m4_weekly.py": "7113847163b4a81f3375dc7a84e59fd88e416abbf64ca0721be888e72fda5dfc"
+    },
+    "policy": {
+      "max_seconds": 60,
+      "max_threads": 1,
+      "max_mib": 1024,
+      "max_steps": 1
+    },
+    "prompts": [
+      "Prev\u00ea os pr\u00f3ximos valores",
+      "Forecast the next values"
+    ],
+    "case_seconds": 480,
+    "scope": "All test windows with horizon <=30. Daily period 7 with three cycles, otherwise no period, minimum five final consecutive observations.",
+    "strategy": "Fixed rolling method, four separate requests: unconditioned, provided macro.level_range, no bound, and disjoint equal-width range one width above supplied maximum. No micro clues, third-party forecasts or future values in inputs.",
+    "metrics": "MAE by dataset in native units. Paired improvement over history by item. Clues come from future observations. No real-time forecast claim.",
+    "interfaces": "preview and analyze every condition. Every 100th index with adequate history via ask PT/EN and CLI on supplied range."
+  },
+  "sealed": "53698909c0d953e3cc9ef0037d4732503965f9539311fa23d574f1084e5fb199",
+  "groups": {
+    "ett1/D": {
+      "n": 6,
+      "refused": 0,
+      "missing_targets": 0,
+      "scored": 6,
+      "mae": {
+        "history": 142.73445069322926,
+        "supplied": 220.91110779343924,
+        "neutral": 142.73445069322926,
+        "contradictory": 185.57267796372216
+      },
+      "improvement": {
+        "supplied": {
+          "n": 6,
+          "units": 6,
+          "improved": 2,
+          "worse": 4,
+          "unchanged": 0,
+          "delta": -78.17665710021,
+          "interval": [
+            -204.91362919865048,
+            18.964341392495246
+          ]
+        },
+        "neutral": {
+          "n": 6,
+          "units": 6,
+          "improved": 0,
+          "worse": 0,
+          "unchanged": 6,
+          "delta": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "contradictory": {
+          "n": 6,
+          "units": 6,
+          "improved": 3,
+          "worse": 2,
+          "unchanged": 1,
+          "delta": -42.8382272704929,
+          "interval": [
+            -117.91371226404323,
+            20.680476935156864
+          ]
+        }
+      }
+    },
+    "ett2/D": {
+      "n": 6,
+      "refused": 0,
+      "missing_targets": 0,
+      "scored": 6,
+      "mae": {
+        "history": 247.24311881121807,
+        "supplied": 1312.018811894222,
+        "neutral": 247.24311881121807,
+        "contradictory": 1276.2809741191568
+      },
+      "improvement": {
+        "supplied": {
+          "n": 6,
+          "units": 6,
+          "improved": 0,
+          "worse": 6,
+          "unchanged": 0,
+          "delta": -1064.775693083004,
+          "interval": [
+            -1897.8129497476036,
+            -365.82210372920593
+          ]
+        },
+        "neutral": {
+          "n": 6,
+          "units": 6,
+          "improved": 0,
+          "worse": 0,
+          "unchanged": 6,
+          "delta": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "contradictory": {
+          "n": 6,
+          "units": 6,
+          "improved": 0,
+          "worse": 6,
+          "unchanged": 0,
+          "delta": -1029.0378553079388,
+          "interval": [
+            -1844.6173453058718,
+            -351.9186281790757
+          ]
+        }
+      }
+    },
+    "jena_weather/D": {
+      "n": 16,
+      "refused": 0,
+      "missing_targets": 0,
+      "scored": 16,
+      "mae": {
+        "history": 13.115304862458853,
+        "supplied": 162.75185370559277,
+        "neutral": 13.115304862458853,
+        "contradictory": 193.04480911334835
+      },
+      "improvement": {
+        "supplied": {
+          "n": 16,
+          "units": 16,
+          "improved": 0,
+          "worse": 11,
+          "unchanged": 5,
+          "delta": -149.63654884313394,
+          "interval": [
+            -331.26535784284033,
+            -16.146470485477067
+          ]
+        },
+        "neutral": {
+          "n": 16,
+          "units": 16,
+          "improved": 0,
+          "worse": 0,
+          "unchanged": 16,
+          "delta": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "contradictory": {
+          "n": 16,
+          "units": 16,
+          "improved": 0,
+          "worse": 15,
+          "unchanged": 1,
+          "delta": -179.9295042508895,
+          "interval": [
+            -338.24362637632714,
+            -70.53297613927667
+          ]
+        }
+      }
+    },
+    "electricity/D": {
+      "n": 318,
+      "refused": 0,
+      "missing_targets": 0,
+      "scored": 318,
+      "mae": {
+        "history": 6149.5647052695895,
+        "supplied": 78833.21182202936,
+        "neutral": 6149.5647052695895,
+        "contradictory": 78759.10694708714
+      },
+      "improvement": {
+        "supplied": {
+          "n": 318,
+          "units": 318,
+          "improved": 2,
+          "worse": 316,
+          "unchanged": 0,
+          "delta": -72683.64711675978,
+          "interval": [
+            -126854.91881606747,
+            -38325.47753160668
+          ]
+        },
+        "neutral": {
+          "n": 318,
+          "units": 318,
+          "improved": 0,
+          "worse": 0,
+          "unchanged": 318,
+          "delta": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "contradictory": {
+          "n": 318,
+          "units": 318,
+          "improved": 2,
+          "worse": 316,
+          "unchanged": 0,
+          "delta": -72609.54224181756,
+          "interval": [
+            -126781.86270335106,
+            -38254.814044185296
+          ]
+        }
+      }
+    },
+    "solar/D": {
+      "n": 133,
+      "refused": 0,
+      "missing_targets": 0,
+      "scored": 133,
+      "mae": {
+        "history": 255.0156146066338,
+        "supplied": 654.9282749164809,
+        "neutral": 255.0156146066338,
+        "contradictory": 532.2310028357201
+      },
+      "improvement": {
+        "supplied": {
+          "n": 133,
+          "units": 133,
+          "improved": 0,
+          "worse": 133,
+          "unchanged": 0,
+          "delta": -399.9126603098471,
+          "interval": [
+            -437.3675725032414,
+            -366.66077593347467
+          ]
+        },
+        "neutral": {
+          "n": 133,
+          "units": 133,
+          "improved": 0,
+          "worse": 0,
+          "unchanged": 133,
+          "delta": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "contradictory": {
+          "n": 133,
+          "units": 133,
+          "improved": 0,
+          "worse": 132,
+          "unchanged": 1,
+          "delta": -277.2153882290863,
+          "interval": [
+            -312.06503385076394,
+            -245.47971437196426
+          ]
+        }
+      }
+    },
+    "covid_deaths": {
+      "n": 23,
+      "refused": 0,
+      "missing_targets": 0,
+      "scored": 23,
+      "mae": {
+        "history": 13.141678206045578,
+        "supplied": 79.85296608847325,
+        "neutral": 13.141678206045578,
+        "contradictory": 179.84788547999628
+      },
+      "improvement": {
+        "supplied": {
+          "n": 23,
+          "units": 23,
+          "improved": 0,
+          "worse": 21,
+          "unchanged": 2,
+          "delta": -66.71128788242768,
+          "interval": [
+            -84.58855477063807,
+            -49.58798464408824
+          ]
+        },
+        "neutral": {
+          "n": 23,
+          "units": 23,
+          "improved": 0,
+          "worse": 0,
+          "unchanged": 23,
+          "delta": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "contradictory": {
+          "n": 23,
+          "units": 23,
+          "improved": 0,
+          "worse": 23,
+          "unchanged": 0,
+          "delta": -166.7062072739507,
+          "interval": [
+            -250.13248590378174,
+            -108.56162547794636
+          ]
+        }
+      }
+    },
+    "saugeenday/D": {
+      "n": 1,
+      "refused": 0,
+      "missing_targets": 0,
+      "scored": 1,
+      "mae": {
+        "history": 11.873078759213236,
+        "supplied": 14.608009234275848,
+        "neutral": 11.873078759213236,
+        "contradictory": 21.262859650319417
+      },
+      "improvement": {
+        "supplied": {
+          "n": 1,
+          "units": 1,
+          "improved": 0,
+          "worse": 1,
+          "unchanged": 0,
+          "delta": -2.7349304750626118,
+          "interval": null
+        },
+        "neutral": {
+          "n": 1,
+          "units": 1,
+          "improved": 0,
+          "worse": 0,
+          "unchanged": 1,
+          "delta": 0.0,
+          "interval": null
+        },
+        "contradictory": {
+          "n": 1,
+          "units": 1,
+          "improved": 0,
+          "worse": 1,
+          "unchanged": 0,
+          "delta": -9.38978089110618,
+          "interval": null
+        }
+      }
+    },
+    "temperature_rain_with_missing": {
+      "n": 543,
+      "refused": 0,
+      "missing_targets": 0,
+      "scored": 543,
+      "mae": {
+        "history": 8.639849607058203,
+        "supplied": 9.278342889188911,
+        "neutral": 8.639849607058203,
+        "contradictory": 112.5251587469983
+      },
+      "improvement": {
+        "supplied": {
+          "n": 543,
+          "units": 543,
+          "improved": 109,
+          "worse": 29,
+          "unchanged": 405,
+          "delta": -0.6384932821307077,
+          "interval": [
+            -1.0711346706453404,
+            -0.26354754889118254
+          ]
+        },
+        "neutral": {
+          "n": 543,
+          "units": 543,
+          "improved": 0,
+          "worse": 0,
+          "unchanged": 543,
+          "delta": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "contradictory": {
+          "n": 543,
+          "units": 543,
+          "improved": 0,
+          "worse": 543,
+          "unchanged": 0,
+          "delta": -103.8853091399401,
+          "interval": [
+            -110.6705557175067,
+            -97.61326491315563
+          ]
+        }
+      }
+    },
+    "kdd_cup_2018_with_missing/D": {
+      "n": 199,
+      "refused": 3,
+      "missing_targets": 0,
+      "scored": 196,
+      "mae": {
+        "history": 16.758015012327924,
+        "supplied": 20.345909645856466,
+        "neutral": 16.758015012327924,
+        "contradictory": 104.41343363065178
+      },
+      "improvement": {
+        "supplied": {
+          "n": 196,
+          "units": 196,
+          "improved": 23,
+          "worse": 67,
+          "unchanged": 106,
+          "delta": -3.5878946335285393,
+          "interval": [
+            -4.598535862249813,
+            -2.5870408847112065
+          ]
+        },
+        "neutral": {
+          "n": 196,
+          "units": 196,
+          "improved": 0,
+          "worse": 0,
+          "unchanged": 196,
+          "delta": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "contradictory": {
+          "n": 196,
+          "units": 196,
+          "improved": 30,
+          "worse": 164,
+          "unchanged": 2,
+          "delta": -87.65541861832385,
+          "interval": [
+            -99.9046336113524,
+            -75.67349875847495
+          ]
+        }
+      }
+    },
+    "restaurant": {
+      "n": 130,
+      "refused": 14,
+      "missing_targets": 0,
+      "scored": 116,
+      "mae": {
+        "history": 9.381883746576268,
+        "supplied": 9.346210772501307,
+        "neutral": 9.381883746576268,
+        "contradictory": 121.84728152298851
+      },
+      "improvement": {
+        "supplied": {
+          "n": 116,
+          "units": 116,
+          "improved": 8,
+          "worse": 9,
+          "unchanged": 99,
+          "delta": 0.03567297407496129,
+          "interval": [
+            -0.21993916190241894,
+            0.35507375021235993
+          ]
+        },
+        "neutral": {
+          "n": 116,
+          "units": 116,
+          "improved": 0,
+          "worse": 0,
+          "unchanged": 116,
+          "delta": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "contradictory": {
+          "n": 116,
+          "units": 116,
+          "improved": 0,
+          "worse": 116,
+          "unchanged": 0,
+          "delta": -112.46539777641223,
+          "interval": [
+            -121.54141281967469,
+            -103.86921897755155
+          ]
+        }
+      }
+    },
+    "hierarchical_sales/D": {
+      "n": 97,
+      "refused": 94,
+      "missing_targets": 0,
+      "scored": 3,
+      "mae": {
+        "history": 0.5444444444444444,
+        "supplied": 0.5444444444444444,
+        "neutral": 0.5444444444444444,
+        "contradictory": 69.65555555555555
+      },
+      "improvement": {
+        "supplied": {
+          "n": 3,
+          "units": 3,
+          "improved": 0,
+          "worse": 0,
+          "unchanged": 3,
+          "delta": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "neutral": {
+          "n": 3,
+          "units": 3,
+          "improved": 0,
+          "worse": 0,
+          "unchanged": 3,
+          "delta": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "contradictory": {
+          "n": 3,
+          "units": 3,
+          "improved": 0,
+          "worse": 3,
+          "unchanged": 0,
+          "delta": -69.1111111111111,
+          "interval": [
+            -79.46666666666667,
+            -49.0
+          ]
+        }
+      }
+    },
+    "LOOP_SEATTLE/D": {
+      "n": 296,
+      "refused": 0,
+      "missing_targets": 0,
+      "scored": 296,
+      "mae": {
+        "history": 2.9343543981482823,
+        "supplied": 2.954236778908733,
+        "neutral": 2.9343543981482823,
+        "contradictory": 116.40595484386307
+      },
+      "improvement": {
+        "supplied": {
+          "n": 296,
+          "units": 296,
+          "improved": 2,
+          "worse": 3,
+          "unchanged": 291,
+          "delta": -0.01988238076045035,
+          "interval": [
+            -0.07769486423968545,
+            0.018047721958334404
+          ]
+        },
+        "neutral": {
+          "n": 296,
+          "units": 296,
+          "improved": 0,
+          "worse": 0,
+          "unchanged": 296,
+          "delta": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "contradictory": {
+          "n": 296,
+          "units": 296,
+          "improved": 0,
+          "worse": 296,
+          "unchanged": 0,
+          "delta": -113.47160044571478,
+          "interval": [
+            -116.26358737181026,
+            -110.66361200682996
+          ]
+        }
+      }
+    },
+    "M_DENSE/D": {
+      "n": 23,
+      "refused": 0,
+      "missing_targets": 0,
+      "scored": 23,
+      "mae": {
+        "history": 47.81079343970106,
+        "supplied": 342.9370010354538,
+        "neutral": 47.81079343970106,
+        "contradictory": 283.83176519017775
+      },
+      "improvement": {
+        "supplied": {
+          "n": 23,
+          "units": 23,
+          "improved": 0,
+          "worse": 21,
+          "unchanged": 2,
+          "delta": -295.12620759575276,
+          "interval": [
+            -514.1440764077939,
+            -136.89687065495394
+          ]
+        },
+        "neutral": {
+          "n": 23,
+          "units": 23,
+          "improved": 0,
+          "worse": 0,
+          "unchanged": 23,
+          "delta": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "contradictory": {
+          "n": 23,
+          "units": 23,
+          "improved": 1,
+          "worse": 22,
+          "unchanged": 0,
+          "delta": -236.02097175047666,
+          "interval": [
+            -449.06633455356877,
+            -92.97037330673008
+          ]
+        }
+      }
+    }
+  },
+  "traces": 6771,
+  "predicted": 1680,
+  "parity": 17,
+  "models_loaded": 0,
+  "generative_calls": 0,
+  "p50": 1.0907770060002804,
+  "p95": 1.7536531559890136,
+  "case_max": 3.5454268530011177,
+  "peak_kib": 67604,
+  "seconds": {
+    "history": 451.6379372117226,
+    "supplied": 451.4685549228452,
+    "neutral": 452.97772627766244,
+    "contradictory": 447.79243251960725
+  },
+  "wall_seconds": 2007.4203645180096
+}

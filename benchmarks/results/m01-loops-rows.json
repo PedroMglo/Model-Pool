@@ -1,0 +1,65 @@
+{
+  "sources": {
+    "m01-coraa.json": "64013d1c7e1e5571e3896872abcff93f4f29da9a7bf79d57592c1f2e037f1ff4",
+    "m05-asr.json": "ff634d88e4f816260367c3b00e34534aa63a560bc312f61bc03d6c130cd2c8df"
+  },
+  "adapter": "3a3639fbd1fdd48bdef9950ab76e47ea19b5442f2ea920d7d11442b4c4c8bbb5",
+  "guard": "6349b63dba96466cccfc715e59a93fe70aac6540014709f8145262d531d03a89",
+  "coraa": {
+    "whisper-base.adaptive": {
+      "attempts": 326,
+      "empty": 1,
+      "all_edits": 2076,
+      "ref_flags": 0,
+      "kept": 325,
+      "kept_edits": 2075,
+      "kept_words": 5730,
+      "wer_empty_for_rejection": 0.36224044669342176,
+      "wer_returned_only": 0.3621291448516579
+    },
+    "whisper-base.fixed": {
+      "attempts": 326,
+      "empty": 1,
+      "all_edits": 3376,
+      "ref_flags": 0,
+      "kept": 317,
+      "kept_edits": 2057,
+      "kept_words": 5585,
+      "rejected": 8,
+      "rejected_edits": 1318,
+      "rejected_insertions": 1250,
+      "rejected_words": 145,
+      "rejected_better_than_silence": 0,
+      "wer_empty_for_rejection": 0.3844006281626243,
+      "wer_returned_only": 0.3683079677708147
+    },
+    "whisper-small.adaptive": {
+      "attempts": 326,
+      "empty": 1,
+      "all_edits": 1758,
+      "ref_flags": 0,
+      "kept": 325,
+      "kept_edits": 1757,
+      "kept_words": 5730,
+      "wer_empty_for_rejection": 0.3067527482114814,
+      "wer_returned_only": 0.3066317626527051
+    },
+    "whisper-small.fixed": {
+      "attempts": 326,
+      "empty": 1,
+      "all_edits": 1767,
+      "ref_flags": 0,
+      "kept": 325,
+      "kept_edits": 1766,
+      "kept_words": 5730,
+      "wer_empty_for_rejection": 0.30832315477229105,
+      "wer_returned_only": 0.3082024432809773
+    }
+  },
+  "ami": {
+    "clips": 935,
+    "nonempty": 930,
+    "flagged": 1
+  },
+  "scope": "Post hoc. No inference. Reference check uses full clip duration without word timings. AMI has no speech error labels here. Flags can include legitimate repetition. No automatic correction."
+}

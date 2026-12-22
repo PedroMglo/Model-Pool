@@ -1,0 +1,141 @@
+{
+  "receipt": {
+    "lock": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+    "engine": "97aebea802bf084c1ced330002e027d1d82ca24ce5c1fdb4a61d0b8a5f320967",
+    "inventory": "d88d547506b7c254d45be3e9d0a773c4e27d4949548c81d0941068fb4ef7493e",
+    "adapter": "e77b8b2555a51b2ba1f8d0e12f400697cf4ba899133e5fa9775b88b6ea748fbb",
+    "transport": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+    "adapter_claims": "06b103f6f76783d3c76183594ca0853050ea6b8b3a34808d38d4c8bab582e0b4",
+    "bm25": "da5f1a68c02e84a8c9025c536933893e5a18b6db93d458f6f17b707ea9a3bdea",
+    "nli": "0a71e92a985b6e1ad1828cf67ce9c459639c1dca",
+    "policy": {
+      "max_seconds": 90,
+      "max_threads": 1,
+      "max_steps": 3,
+      "max_mib": 3072
+    },
+    "workers": 3,
+    "case_seconds": 1200
+  },
+  "predictions_sha256": "50261b9d6d0889b2910d504b8c913c487d26ac0b04cbcd1ed67800089c332896",
+  "scorer": "860a26edf6270266946a86e5c68ed8daec3d3498aef2e0346fc3d7d063eea075",
+  "shared_beir_ids": 300,
+  "shared_beir_texts": 300,
+  "setup_ms_per_case": 34.50814613335145,
+  "summary": {
+    "single": {
+      "accepted": 124,
+      "correct": 54,
+      "grounded": 29,
+      "no_gold": 112,
+      "unsupported_accepts": 40,
+      "tp": 38,
+      "fp": 86,
+      "fn": 328,
+      "error": 0,
+      "neutral": 176,
+      "abstain": 0,
+      "eligible": 300,
+      "groups": 247,
+      "coverage": 0.41333333333333333,
+      "verdict_precision": 0.43548387096774194,
+      "grounded_precision": 0.23387096774193547,
+      "sentence_micro_f1": 0.15510204081632653,
+      "intervals_95": {
+        "precision": [
+          0.3448275862068966,
+          0.5254268217246072
+        ],
+        "grounded_precision": [
+          0.15384615384615385,
+          0.3200188679245282
+        ]
+      },
+      "p50_ms": 2859.8907380364835,
+      "p95_ms": 3281.4348029583925,
+      "total_ms": 854931.7202032544,
+      "max_rss_kib": 1161168,
+      "reasons": {}
+    },
+    "contrast": {
+      "accepted": 98,
+      "correct": 47,
+      "grounded": 22,
+      "no_gold": 112,
+      "unsupported_accepts": 25,
+      "tp": 30,
+      "fp": 68,
+      "fn": 336,
+      "error": 0,
+      "neutral": 0,
+      "abstain": 202,
+      "eligible": 300,
+      "groups": 247,
+      "coverage": 0.32666666666666666,
+      "verdict_precision": 0.47959183673469385,
+      "grounded_precision": 0.22448979591836735,
+      "sentence_micro_f1": 0.12931034482758622,
+      "intervals_95": {
+        "precision": [
+          0.3804066716641679,
+          0.5806451612903226
+        ],
+        "grounded_precision": [
+          0.1443274187153053,
+          0.3125
+        ]
+      },
+      "p50_ms": 6928.192425984889,
+      "p95_ms": 8011.42946871114,
+      "total_ms": 2039117.577931087,
+      "max_rss_kib": 1202944,
+      "reasons": {
+        "insufficient_evidence": 156,
+        "conflict": 46
+      }
+    },
+    "supplied": {
+      "accepted": 63,
+      "correct": 52,
+      "grounded": 52,
+      "no_gold": 0,
+      "unsupported_accepts": 0,
+      "tp": 68,
+      "fp": 0,
+      "fn": 298,
+      "error": 0,
+      "neutral": 125,
+      "abstain": 0,
+      "eligible": 188,
+      "groups": 164,
+      "coverage": 0.3351063829787234,
+      "verdict_precision": 0.8253968253968254,
+      "grounded_precision": 0.8253968253968254,
+      "sentence_micro_f1": null,
+      "intervals_95": {
+        "precision": [
+          0.7221994535519125,
+          0.9166666666666666
+        ],
+        "grounded_precision": [
+          0.7221994535519125,
+          0.9166666666666666
+        ]
+      },
+      "missing_evidence": 112,
+      "p50_ms": 2810.5519305099733,
+      "p95_ms": 3278.462657117052,
+      "total_ms": 525233.5184493568,
+      "max_rss_kib": 1160980,
+      "reasons": {}
+    }
+  },
+  "paired": {
+    "only_single_grounded": 14,
+    "only_contrast_grounded": 7,
+    "both_grounded": 15,
+    "neither_grounded": 264,
+    "wrong_to_grounded": 0,
+    "grounded_to_wrong": 0
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "adapter": "adbd75e8760714e2c9010dcd0dbfb05efe8b0cefe02a0148583de0e5ecaea0ca",
+  "engine": "fb3bd16b54a4754c54f706977c310b50dbd2b820a256343a5935de29a4f1a316",
+  "inputs": "2e6ea72baea8ce43e1790ebffd917a0134319360e5ff586fe5c47b63e7405eca",
+  "network": {
+    "external_ipv6_routes": 0,
+    "interfaces": [
+      "lo"
+    ],
+    "ipv4_routes": 0
+  },
+  "phase": "after",
+  "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "results": {
+    "analyze_document": {
+      "execution": "dependency_missing",
+      "loads": 0,
+      "missing": [
+        "docling",
+        "docling_core"
+      ],
+      "preview": "dependency_missing",
+      "provider": "docling-heron",
+      "ready": false,
+      "request_missing": [
+        "docling",
+        "docling_core",
+        "pypdfium2"
+      ],
+      "revision": "8f39ad3c0b4c58e9c2d2c84a38465abf757272d8"
+    },
+    "embed": {
+      "execution": "ok",
+      "loads": 1,
+      "missing": [],
+      "preview": "e5-small",
+      "provider": "e5-small",
+      "ready": true,
+      "request_missing": [],
+      "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3"
+    },
+    "extract_entities": {
+      "execution": "dependency_missing",
+      "loads": 0,
+      "missing": [
+        "torch",
+        "gliner",
+        "transformers",
+        "sentencepiece"
+      ],
+      "preview": "dependency_missing",
+      "provider": "gliner-multi",
+      "ready": false,
+      "request_missing": [
+        "torch",
+        "gliner",
+        "transformers",
+        "sentencepiece"
+      ],
+      "revision": "443d26d654e0324125a96bebd8e796c14ff2efe6"
+    },
+    "ocr": {
+      "execution": "dependency_missing",
+      "loads": 0,
+      "missing": [
+        "PIL"
+      ],
+      "preview": "dependency_missing",
+      "provider": "tesseract-fast",
+      "ready": false,
+      "request_missing": [
+        "PIL"
+      ],
+      "revision": "87416418657359cb625c412a48b6e1d6d41c29bd"
+    },
+    "transcribe": {
+      "execution": "dependency_missing",
+      "loads": 0,
+      "missing": [
+        "av",
+        "faster_whisper",
+        "ctranslate2"
+      ],
+      "preview": "dependency_missing",
+      "provider": "whisper-base",
+      "ready": false,
+      "request_missing": [
+        "av",
+        "faster_whisper",
+        "ctranslate2"
+      ],
+      "revision": "ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66"
+    }
+  },
+  "scope": "Local CPU stdio regression with synthetic files and existing weights. No quality promotion.",
+  "wheel": "737a0abec6f9464410af5521a57cea1324949babd931fee82fcc35fb302ce893"
+}

@@ -1,0 +1,706 @@
+{
+  "categories": 172,
+  "max_request_with_setup": 8.236400795001828,
+  "positives": 925,
+  "promotion": false,
+  "receipt": {
+    "audit": "Single stdio client, fresh grants and revocations, preview every request, alternate specialist order. Every 64th beginning at zero also check exclusion and PT/EN ask and CLI. CLIP comparison uses only image vector and representation identity. No credit for missing outputs. Freeze all descriptors before opening class annotations.",
+    "case_seconds": 500,
+    "comparison": "Mean nDCG@10 vs both specialists, hash, RRF, rerank. First-place annotated overlap and repeat after excluding person. Descriptive paired bootstrap by query, correlated through shared candidates. Report losses as well as recoveries. Count every extraction once. Consumer computes rankings.",
+    "consumers": {
+      "offline_image_search.py": "666b27a22d84702b0c93037599e90e0a58c6bd4c5b7c58205a9425fc5f611cb3",
+      "selective_image_search.py": "625274ae3a2621328ae5542762717c52638f0b84fb18cc4c277a19f175d24e7d"
+    },
+    "dataset": "93cc95f69dad8f190e2d8dc8d15bea8215e7b392e32f253a16fe403584a02aef",
+    "eligible": 15702,
+    "engine": "03d54c8a82e3d3feebfe406ae6e67cbc60c33b87088b6e48df45ce8ba42cbc4d",
+    "hardware": "b078f061d1ed280272af558b93dc7cc4d228cc19f3b5f96227f49dd222c991ad",
+    "helpers": {
+      "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+      "coco_inventory.py": "62676ddbc608869c45612094593340af6a7357f2beb426ea62426a64141a1cde",
+      "disconnected_trial.py": "18ed05971ff11b4a8f7e2cee97759c37c1d5014a044ba06bf9c381dc67f3299b",
+      "horizon_trial.py": "ee6ecf12a09179ec96192abd9e2ccca4a44a953bb4bbc184da49025f294ea1e4",
+      "image_cutoff.py": "bd45a175097a1e69334de2e1be57dc1b91b54678212955d18dbb03e7102290d8",
+      "image_cutoff_score.py": "a8d512ba89684c08212d901cfc5659e9bd9d0fc719e48539a8619a2e9a4ff944",
+      "image_example.py": "01cf26493d51813880d68d991bf09eca00a845c45625bf8a869634436a0f0f63",
+      "image_index.py": "ec7fa23d4776cbf5cc49905fda6b1ec9f856db846c1c7359ea7d06bfb5248a97",
+      "image_index_resume.py": "3b3bb6dd7b5eb3432a330bfbef6d14aec600a0e4e2491a918cd59f210021f1c4",
+      "image_index_score.py": "11e68d10a9695501220cb6e56497195e5cdaae924b58259a8d098ca1657b9a62",
+      "image_ties.py": "a61395c2a93a68c141d7f14aa9a51450cb3484044121fd4f6182d80ac4448784",
+      "isolation_probe.py": "baef16422f7bd164c8f02a5336391f901839c1f31cd77c6bbf5c66bc3d551c55",
+      "olm_review.py": "98690e3d0dcd8bcf43acbe21e33c7c2f72818ac4308ee40ba89f040860118780",
+      "open_image_score.py": "c53daa4306d7aca1f294628eca453e2cc9f9ff70f7d7284f9414558a5107a265",
+      "open_image_source.py": "37a22744e807d025da451434ec50e337878e5b4ed04d5f3edcdff0618a2e5a4e",
+      "open_image_trial.py": "bfb4d392979a9c9d57303f441b16bdb8b44918ae736690f5ab9fdd0efb620b98",
+      "paired.py": "ee9014bfa4bc4918b30dd8bed73a5e658c404b1938ca7122a8039216bfe34516"
+    },
+    "isolation": {
+      "external_ipv6_routes": 0,
+      "interfaces": [
+        "lo"
+      ],
+      "ipv4_routes": 0
+    },
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "method": "Reproduce the original five rankings. Primary ties ranks all positive predicted class overlaps by descending Jaccard, then CLIP cosine within ties, then hash. Append zero-overlap CLIP neighbors. Secondary ties_positive omits this fallback. All controls share the two descriptors and case limits. No class annotations or filenames supplied as hints. Same missing reply and query denominators as original.",
+    "models": {
+      "clip-int8": "6b7c523703ae26e39be4b03774966f8571c7f523",
+      "yolos-int8": "4c9a10a995f309a4183e74e0f5e9963418e7462d"
+    },
+    "partition": "80038ec686dd17effd10126ff94418234e300ed250bf6a19a35e229c6b74856b",
+    "policy": {
+      "max_mib": 2048,
+      "max_seconds": 55,
+      "max_steps": 1,
+      "max_threads": 1
+    },
+    "population": 256,
+    "prompts": {
+      "detect_objects": [
+        "Identifica os objetos na imagem.",
+        "Identify objects in the image."
+      ],
+      "embed_image": [
+        "Pesquisa visual \"a photograph\"",
+        "Visual search \"a photograph\""
+      ]
+    },
+    "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+    "scope": "Supplementary transfer to Open Images validation. First 256 distinct author profiles after eligibility and hash ordering. Rank JPEG hashes ascending. Every image queried against the other 255. No visual annotations until all outputs are sealed. Shared candidates, single source. No automatic promotion.",
+    "short": "Also compare the first result against the next 16 images in circular order, charge per-query extraction counts without cache at k=1,3,10,16. Compare labels with abstention and filling empty rankings with first input. No latency extrapolation.",
+    "trace": "Record linked evidence on delivery and matching failure code and phase on abstention. Preserve unknown model loads. Missing embedding invalidates the selective equivalence comparison.",
+    "truth": "Positive human-verified image labels for boxable classes. Jaccard on distinct classes, zero credit if no relevant candidate. Sensitivity drops Person only from truth and person only from detections. No matching between label spaces."
+  },
+  "resources": {
+    "detect_objects": {
+      "denied": 4,
+      "errors": {
+        "empty_result": 44
+      },
+      "max": 2.391943539998465,
+      "n": 256,
+      "p50": 0.5188044655005797,
+      "p95": 0.7349646809998376,
+      "parity": [
+        4,
+        4,
+        4
+      ],
+      "peak": 296472,
+      "seconds": 138.0001191139927,
+      "successful": 212,
+      "traced": 256,
+      "unknown_loads": 44
+    },
+    "embed_image": {
+      "denied": 4,
+      "errors": {},
+      "max": 1.9788743569988583,
+      "n": 256,
+      "p50": 0.29100501850007277,
+      "p95": 0.3931548130021838,
+      "parity": [
+        4,
+        4,
+        4
+      ],
+      "peak": 254140,
+      "seconds": 79.90372777700031,
+      "successful": 256,
+      "traced": 256,
+      "unknown_loads": 0
+    }
+  },
+  "scores": {
+    "all": {
+      "against_clip": {
+        "rerank": {
+          "better": 81,
+          "equal": 104,
+          "worse": 71
+        },
+        "rrf": {
+          "better": 101,
+          "equal": 73,
+          "worse": 82
+        }
+      },
+      "exclusive": {
+        "lost_both": 4,
+        "solo": 29,
+        "team": 1
+      },
+      "methods": {
+        "clip": {
+          "answered": 256,
+          "conditional_ndcg10": 0.4696421761078791,
+          "first_jaccard": 0.2852078163461012,
+          "gained": 0,
+          "gained_by_primary": 22,
+          "lost": 0,
+          "lost_by_primary": 26,
+          "ndcg10": 0.396260586091023,
+          "overlap_hits": 157,
+          "precision": 0.61328125,
+          "primary_ndcg": {
+            "delta": -0.018193085606555227,
+            "improved": 88,
+            "interval": [
+              -0.041425978764693935,
+              0.00635707136161228
+            ],
+            "n": 256,
+            "unchanged": 70,
+            "units": 256,
+            "worse": 98
+          },
+          "shared_errors": 99
+        },
+        "hash": {
+          "answered": 256,
+          "conditional_ndcg10": 0.07342796742698023,
+          "first_jaccard": 0.0,
+          "gained": 0,
+          "gained_by_primary": 153,
+          "lost": 157,
+          "lost_by_primary": 0,
+          "ndcg10": 0.06195484751651456,
+          "overlap_hits": 0,
+          "precision": 0.0,
+          "primary_ndcg": {
+            "delta": 0.3161126529679534,
+            "improved": 200,
+            "interval": [
+              0.2840940606599203,
+              0.350703023064404
+            ],
+            "n": 256,
+            "unchanged": 48,
+            "units": 256,
+            "worse": 8
+          },
+          "shared_errors": 99
+        },
+        "labels": {
+          "answered": 210,
+          "conditional_ndcg10": 0.3405956874849635,
+          "first_jaccard": 0.18522088283435156,
+          "gained": 24,
+          "gained_by_primary": 22,
+          "lost": 43,
+          "lost_by_primary": 7,
+          "ndcg10": 0.28737761131543793,
+          "overlap_hits": 138,
+          "precision": 0.6571428571428571,
+          "primary_ndcg": {
+            "delta": 0.09068988916902994,
+            "improved": 147,
+            "interval": [
+              0.0675769014866702,
+              0.11485671033857237
+            ],
+            "n": 256,
+            "unchanged": 61,
+            "units": 256,
+            "worse": 48
+          },
+          "shared_errors": 75
+        },
+        "rerank": {
+          "answered": 256,
+          "conditional_ndcg10": 0.47421252519915513,
+          "first_jaccard": 0.2760968084867866,
+          "gained": 17,
+          "gained_by_primary": 11,
+          "lost": 17,
+          "lost_by_primary": 15,
+          "ndcg10": 0.4001168181367871,
+          "overlap_hits": 157,
+          "precision": 0.61328125,
+          "primary_ndcg": {
+            "delta": -0.022049317652319475,
+            "improved": 82,
+            "interval": [
+              -0.041158850665729156,
+              -0.0017183234667474023
+            ],
+            "n": 256,
+            "unchanged": 74,
+            "units": 256,
+            "worse": 100
+          },
+          "shared_errors": 82
+        },
+        "rrf": {
+          "answered": 256,
+          "conditional_ndcg10": 0.46934913835534325,
+          "first_jaccard": 0.2526674708972927,
+          "gained": 16,
+          "gained_by_primary": 13,
+          "lost": 27,
+          "lost_by_primary": 6,
+          "ndcg10": 0.39601333548732087,
+          "overlap_hits": 146,
+          "precision": 0.5703125,
+          "primary_ndcg": {
+            "delta": -0.017945835002853072,
+            "improved": 55,
+            "interval": [
+              -0.030114159007951995,
+              -0.006403817678612417
+            ],
+            "n": 256,
+            "unchanged": 98,
+            "units": 256,
+            "worse": 103
+          },
+          "shared_errors": 83
+        },
+        "ties": {
+          "answered": 256,
+          "conditional_ndcg10": 0.4480800005741844,
+          "first_jaccard": 0.24203655482347688,
+          "gained": 22,
+          "lost": 26,
+          "ndcg10": 0.3780675004844681,
+          "overlap_hits": 153,
+          "precision": 0.59765625,
+          "shared_errors": 77
+        },
+        "ties_positive": {
+          "answered": 210,
+          "conditional_ndcg10": 0.3642614699397337,
+          "first_jaccard": 0.20447145065681016,
+          "gained": 22,
+          "gained_by_primary": 15,
+          "lost": 41,
+          "lost_by_primary": 0,
+          "ndcg10": 0.3073456152616503,
+          "overlap_hits": 138,
+          "precision": 0.6571428571428571,
+          "primary_ndcg": {
+            "delta": 0.07072188522281772,
+            "improved": 51,
+            "interval": [
+              0.0486627342609974,
+              0.09326893716307935
+            ],
+            "n": 256,
+            "unchanged": 205,
+            "units": 256,
+            "worse": 0
+          },
+          "shared_errors": 77
+        }
+      },
+      "no_relevant": 40,
+      "queries": 256
+    },
+    "without_person": {
+      "against_clip": {
+        "rerank": {
+          "better": 61,
+          "equal": 139,
+          "worse": 56
+        },
+        "rrf": {
+          "better": 74,
+          "equal": 92,
+          "worse": 90
+        }
+      },
+      "exclusive": {
+        "lost_both": 7,
+        "solo": 38,
+        "team": 1
+      },
+      "methods": {
+        "clip": {
+          "answered": 256,
+          "conditional_ndcg10": 0.4666880062448771,
+          "first_jaccard": 0.283783777433249,
+          "gained": 0,
+          "gained_by_primary": 12,
+          "lost": 0,
+          "lost_by_primary": 35,
+          "ndcg10": 0.390122005220327,
+          "overlap_hits": 154,
+          "precision": 0.6015625,
+          "primary_ndcg": {
+            "delta": -0.03677143141327536,
+            "improved": 63,
+            "interval": [
+              -0.05866816166199637,
+              -0.01540486594291502
+            ],
+            "n": 256,
+            "unchanged": 90,
+            "units": 256,
+            "worse": 103
+          },
+          "shared_errors": 102
+        },
+        "hash": {
+          "answered": 256,
+          "conditional_ndcg10": 0.07421787842457746,
+          "first_jaccard": 0.0,
+          "gained": 0,
+          "gained_by_primary": 131,
+          "lost": 154,
+          "lost_by_primary": 0,
+          "ndcg10": 0.06204150774554522,
+          "overlap_hits": 0,
+          "precision": 0.0,
+          "primary_ndcg": {
+            "delta": 0.29130906606150636,
+            "improved": 192,
+            "interval": [
+              0.2574563110814286,
+              0.32458740830141325
+            ],
+            "n": 256,
+            "unchanged": 50,
+            "units": 256,
+            "worse": 14
+          },
+          "shared_errors": 102
+        },
+        "labels": {
+          "answered": 193,
+          "conditional_ndcg10": 0.26928455217463826,
+          "first_jaccard": 0.15235260562424113,
+          "gained": 14,
+          "gained_by_primary": 38,
+          "lost": 65,
+          "lost_by_primary": 10,
+          "ndcg10": 0.22510505533348665,
+          "overlap_hits": 103,
+          "precision": 0.533678756476684,
+          "primary_ndcg": {
+            "delta": 0.12824551847356486,
+            "improved": 165,
+            "interval": [
+              0.1033524605499346,
+              0.15457657587539345
+            ],
+            "n": 256,
+            "unchanged": 64,
+            "units": 256,
+            "worse": 27
+          },
+          "shared_errors": 88
+        },
+        "rerank": {
+          "answered": 256,
+          "conditional_ndcg10": 0.46699307049057176,
+          "first_jaccard": 0.27327330872252753,
+          "gained": 10,
+          "gained_by_primary": 9,
+          "lost": 18,
+          "lost_by_primary": 24,
+          "ndcg10": 0.3903770198632123,
+          "overlap_hits": 146,
+          "precision": 0.5703125,
+          "primary_ndcg": {
+            "delta": -0.03702644605616075,
+            "improved": 61,
+            "interval": [
+              -0.054811411555673116,
+              -0.019928933350738524
+            ],
+            "n": 256,
+            "unchanged": 94,
+            "units": 256,
+            "worse": 101
+          },
+          "shared_errors": 92
+        },
+        "rrf": {
+          "answered": 256,
+          "conditional_ndcg10": 0.44457196931241943,
+          "first_jaccard": 0.2479260865003053,
+          "gained": 10,
+          "gained_by_primary": 10,
+          "lost": 32,
+          "lost_by_primary": 11,
+          "ndcg10": 0.37163438059710063,
+          "overlap_hits": 132,
+          "precision": 0.515625,
+          "primary_ndcg": {
+            "delta": -0.018283806790048932,
+            "improved": 47,
+            "interval": [
+              -0.02820812104793916,
+              -0.009514153568321311
+            ],
+            "n": 256,
+            "unchanged": 126,
+            "units": 256,
+            "worse": 83
+          },
+          "shared_errors": 92
+        },
+        "ties": {
+          "answered": 256,
+          "conditional_ndcg10": 0.42269975184394976,
+          "first_jaccard": 0.2359165628208597,
+          "gained": 12,
+          "lost": 35,
+          "ndcg10": 0.35335057380705176,
+          "overlap_hits": 131,
+          "precision": 0.51171875,
+          "shared_errors": 90
+        },
+        "ties_positive": {
+          "answered": 193,
+          "conditional_ndcg10": 0.2918404833471419,
+          "first_jaccard": 0.17453752302385112,
+          "gained": 12,
+          "gained_by_primary": 29,
+          "lost": 64,
+          "lost_by_primary": 0,
+          "ndcg10": 0.24396040404800143,
+          "overlap_hits": 102,
+          "precision": 0.5284974093264249,
+          "primary_ndcg": {
+            "delta": 0.10939016975905001,
+            "improved": 90,
+            "interval": [
+              0.08453466730773583,
+              0.13581097899420347
+            ],
+            "n": 256,
+            "unchanged": 166,
+            "units": 256,
+            "worse": 0
+          },
+          "shared_errors": 90
+        }
+      },
+      "no_relevant": 42,
+      "queries": 256
+    }
+  },
+  "sealed": "e003448464ca488187ff7f3fea8df2b5e681702998af80f99ca36506e01fcffe",
+  "short": {
+    "all": {
+      "by_query": {
+        "all": {
+          "clip": 93,
+          "clip_answered": 256,
+          "embeddings": 1889,
+          "hash": 34,
+          "hash_answered": 256,
+          "labels": 86,
+          "labels_answered": 156,
+          "labels_fill": 91,
+          "labels_fill_answered": 256,
+          "n": 256,
+          "no_relevant": 93,
+          "rrf": 107,
+          "rrf_answered": 256,
+          "ties": 107,
+          "ties_answered": 256
+        },
+        "empty": {
+          "clip": 14,
+          "clip_answered": 100,
+          "embeddings": 1700,
+          "hash": 5,
+          "hash_answered": 100,
+          "labels_answered": 0,
+          "labels_fill": 5,
+          "labels_fill_answered": 100,
+          "n": 100,
+          "no_relevant": 62,
+          "rrf": 14,
+          "rrf_answered": 100,
+          "ties": 14,
+          "ties_answered": 100
+        },
+        "tie": {
+          "clip": 26,
+          "clip_answered": 54,
+          "embeddings": 189,
+          "hash": 10,
+          "hash_answered": 54,
+          "labels": 27,
+          "labels_answered": 54,
+          "labels_fill": 27,
+          "labels_fill_answered": 54,
+          "n": 54,
+          "no_relevant": 10,
+          "rrf": 32,
+          "rrf_answered": 54,
+          "ties": 34,
+          "ties_answered": 54
+        },
+        "unique": {
+          "clip": 53,
+          "clip_answered": 102,
+          "embeddings": 0,
+          "hash": 19,
+          "hash_answered": 102,
+          "labels": 59,
+          "labels_answered": 102,
+          "labels_fill": 59,
+          "labels_fill_answered": 102,
+          "n": 102,
+          "no_relevant": 21,
+          "rrf": 61,
+          "rrf_answered": 102,
+          "ties": 59,
+          "ties_answered": 102
+        }
+      },
+      "change": {
+        "clip": {
+          "gain": 27,
+          "loss": 13
+        },
+        "labels": {
+          "gain": 22,
+          "loss": 1
+        },
+        "labels_fill": {
+          "gain": 18,
+          "loss": 2
+        },
+        "rrf": {
+          "gain": 7,
+          "loss": 7
+        }
+      },
+      "exclusive": 1
+    },
+    "replay": {
+      "1": {
+        "all_embeddings": 100,
+        "detections": 4352,
+        "embeddings": 1889,
+        "exhaustive": 8704,
+        "matched": 256,
+        "no_embedding": 102,
+        "saved": 2463
+      },
+      "3": {
+        "all_embeddings": 108,
+        "detections": 4352,
+        "embeddings": 2752,
+        "exhaustive": 8704,
+        "matched": 256,
+        "no_embedding": 22,
+        "saved": 1600
+      },
+      "10": {
+        "all_embeddings": 111,
+        "detections": 4352,
+        "embeddings": 4000,
+        "exhaustive": 8704,
+        "matched": 256,
+        "no_embedding": 0,
+        "saved": 352
+      },
+      "16": {
+        "all_embeddings": 111,
+        "detections": 4352,
+        "embeddings": 4038,
+        "exhaustive": 8704,
+        "matched": 256,
+        "no_embedding": 0,
+        "saved": 314
+      }
+    },
+    "without_person": {
+      "by_query": {
+        "all": {
+          "clip": 90,
+          "clip_answered": 256,
+          "embeddings": 2498,
+          "hash": 34,
+          "hash_answered": 256,
+          "labels": 59,
+          "labels_answered": 114,
+          "labels_fill": 76,
+          "labels_fill_answered": 256,
+          "n": 256,
+          "no_relevant": 97,
+          "rrf": 92,
+          "rrf_answered": 256,
+          "ties": 96,
+          "ties_answered": 256
+        },
+        "empty": {
+          "clip": 35,
+          "clip_answered": 142,
+          "embeddings": 2414,
+          "hash": 17,
+          "hash_answered": 142,
+          "labels_answered": 0,
+          "labels_fill": 17,
+          "labels_fill_answered": 142,
+          "n": 142,
+          "no_relevant": 69,
+          "rrf": 35,
+          "rrf_answered": 142,
+          "ties": 35,
+          "ties_answered": 142
+        },
+        "tie": {
+          "clip": 19,
+          "clip_answered": 27,
+          "embeddings": 84,
+          "hash": 4,
+          "hash_answered": 27,
+          "labels": 16,
+          "labels_answered": 27,
+          "labels_fill": 16,
+          "labels_fill_answered": 27,
+          "n": 27,
+          "no_relevant": 5,
+          "rrf": 18,
+          "rrf_answered": 27,
+          "ties": 18,
+          "ties_answered": 27
+        },
+        "unique": {
+          "clip": 36,
+          "clip_answered": 87,
+          "embeddings": 0,
+          "hash": 13,
+          "hash_answered": 87,
+          "labels": 43,
+          "labels_answered": 87,
+          "labels_fill": 43,
+          "labels_fill_answered": 87,
+          "n": 87,
+          "no_relevant": 23,
+          "rrf": 39,
+          "rrf_answered": 87,
+          "ties": 43,
+          "ties_answered": 87
+        }
+      },
+      "change": {
+        "clip": {
+          "gain": 14,
+          "loss": 8
+        },
+        "labels": {
+          "gain": 38,
+          "loss": 1
+        },
+        "labels_fill": {
+          "gain": 27,
+          "loss": 7
+        },
+        "rrf": {
+          "gain": 4,
+          "loss": 0
+        }
+      },
+      "exclusive": 0
+    }
+  },
+  "unlabelled": 27
+}

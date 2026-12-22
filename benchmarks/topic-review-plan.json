@@ -1,0 +1,106 @@
+{
+  "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "network": {
+    "interfaces": [
+      "lo"
+    ],
+    "ipv4_routes": 0,
+    "external_ipv6_routes": 0
+  },
+  "wheel": "6d197bd6c00107d74fae5a855e4676f19f56ab05bf4f0777677033dc7b9f56bf",
+  "files_installed": 56,
+  "engine": "8e38d6a319ac580dff5d76796039145cce4937ec7f873e7c89cb713b2bcc2d09",
+  "models": {
+    "e5-small": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "nli-minilm": "0a71e92a985b6e1ad1828cf67ce9c459639c1dca"
+  },
+  "source": "7df623fd2d300a4d235d6ee5bd396c9a28258d3a0ccb29abdb054506eba153f8",
+  "license": "Amazon MASSIVE 1.0 CC BY 4.0",
+  "partition": "dev",
+  "groups": {
+    "daily": "8ba1befec31aeb3f9cc8f4454290af646283725abc280e81185024fee71f5653",
+    "devices": "01e71d43833bb79368bd6af2a96677dd05fa3a715ad9457299a2337a83478dca"
+  },
+  "options": {
+    "daily": [
+      [
+        "weather",
+        "meteorologia",
+        "weather"
+      ],
+      [
+        "transport",
+        "transportes",
+        "transport"
+      ],
+      [
+        "cooking",
+        "cozinha",
+        "cooking"
+      ],
+      [
+        "news",
+        "notícias",
+        "news"
+      ],
+      [
+        "takeaway"
+      ],
+      [
+        "recommendation"
+      ]
+    ],
+    "devices": [
+      [
+        "calendar",
+        "agenda e eventos",
+        "calendar and events"
+      ],
+      [
+        "alarm",
+        "alarmes",
+        "alarms"
+      ],
+      [
+        "music",
+        "música",
+        "music"
+      ],
+      [
+        "iot",
+        "casa inteligente",
+        "smart home"
+      ],
+      [
+        "datetime"
+      ],
+      [
+        "audio"
+      ]
+    ]
+  },
+  "n_per_scenario": 8,
+  "block": 12,
+  "policy": {
+    "max_seconds": 60,
+    "max_threads": 1,
+    "max_mib": 3072,
+    "max_steps": 48,
+    "include_intermediate": true
+  },
+  "prompts": {
+    "pt": "Classifica o texto",
+    "en": "Classify this text"
+  },
+  "files": {
+    "topic_trial.py": "5d5ee886b111ccb538cdd836d2449e9f5b57db217e760e1da355f00d3bf41c03",
+    "../examples/topic_review.py": "70cc6be3d71ea458dbf8c465043f09dee56e01617bc11236790a3aabcb70f509",
+    "../examples/paired_claims.py": "81cb0b35365e57c8008a1c4f39360403f88755843046b53d53980694c817cbe4",
+    "massive.py": "8fd323931bd8cf3761978a9dc91c07982ef8a3f503069f1291d10a45c21bfb6f",
+    "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+    "context_migration.py": "1eb64558a732ccbcd448c2e835911bfb0ddd84bd9fbf2e90b524cd063e57e007",
+    "disconnected_trial.py": "18ed05971ff11b4a8f7e2cee97759c37c1d5014a044ba06bf9c381dc67f3299b"
+  },
+  "evaluation": "Development only. Two panels, same IDs across PT and EN. Four available categories and two missing. No fitting. Compare forced classify and E5, classify at score >= .8 with margin >= .01, E5 with gap >= .01, maximum full-pair entailment >= .8 with margin >= .01, and E5 top only checked by NLI with gap >= .01 and entailment >= .8. Exact ties withheld for selective policies. Compare forced and selective precision, supported recall, false accepts on missing topics and accepted volume. At the team's volume rank individual choices by their top score and separately by their gap, break ties by frozen order. Uncalibrated. No promotion.",
+  "cost": "One thread, 3072 MiB per sequential call. Shared ceiling per block of 12 per method of 48 charged steps and 240 seconds. Include both E5 calls. Exclude CLI parity probes. Report actual model calls, steps, seconds and max worker RSS."
+}

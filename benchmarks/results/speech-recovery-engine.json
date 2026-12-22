@@ -1,0 +1,238 @@
+{
+  "receipt": {
+    "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+    "adapter": "5ee6d9461175bbcecd03b551b54646d3db831c8f6e2113fbafcd493640e2a818",
+    "engine": "cd72b97c25b0787954b1d7c702a94128159ccaef00e3e53a4599acde6e546fdb",
+    "models": {
+      "whisper-base": "ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66",
+      "whisper-small": "536b0662742c02347bc0e980a01041f333bce120"
+    },
+    "isolation": {
+      "interfaces": [
+        "lo"
+      ],
+      "ipv4_routes": 0,
+      "external_ipv6_routes": 0
+    },
+    "partition": "436527565c952e0fba9b1449008ec9fa86e6041385c4d012649a4d4f8da73647",
+    "archive": "64013d1c7e1e5571e3896872abcff93f4f29da9a7bf79d57592c1f2e037f1ff4",
+    "helpers": {
+      "shared_speech.py": "ff89944bfd50eaff9aa0ea8141c93bb8c688961c18e95480205fffb3a2786d0c",
+      "shared_speech_score.py": "7fe813a7f6f3722bd98a65d285b8d90477d9baf4ec8f8a6e5c378270f61fad6c",
+      "speech_handoff.py": "86c1c0303aac3f7d480008174fc283d5985338f73785834faec6e1056484c5a1",
+      "falar_mcp.py": "4012b2a47aa9b49c1a6a088837721068b5072696d9002dbdd6805333d5157c58",
+      "coraa.py": "751d1e23288964f76f27167bfba51a3bf0de310a20dc115e96e87353e9ed43b9",
+      "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+      "falar_score.py": "d745fd96b1fe10667703e9c962c1c362a14e38815fcefa8f67e6f30f3b41987c"
+    },
+    "inputs": {
+      "query": "que",
+      "speech_decoding": "fixed",
+      "speech_repetition_guard": true,
+      "speech_recovery": "pt_small"
+    },
+    "policy": {
+      "max_seconds": 90,
+      "max_threads": 2,
+      "max_steps": 3,
+      "max_mib": 3072
+    },
+    "scope": "Diagnostic only. Eight known CORAA Base fixed flags then eight controls from speech_handoff. Alternate requested order. Time one joint MCP analysis per case. Check CLI and bilingual ask separately on first flag and first control, plus five negative controls. First flag piloted. No promotion."
+  },
+  "sealed": "1485e0a0b885b110b72bc07e95c58d853965350f5350db80384496c67364dadf",
+  "cases": [
+    {
+      "flagged": true,
+      "model": "whisper-small",
+      "same_archive": true,
+      "words": 16,
+      "edits": 7,
+      "hits": 1,
+      "steps": 3,
+      "seconds": 10.917035078000481,
+      "peak": 640404,
+      "parity": [
+        true,
+        true,
+        true
+      ],
+      "denials": [
+        "step_budget",
+        "model_excluded",
+        "model_excluded",
+        "resource_budget",
+        "independent_verification_unavailable"
+      ]
+    },
+    {
+      "flagged": true,
+      "model": "whisper-small",
+      "same_archive": true,
+      "words": 17,
+      "edits": 7,
+      "hits": 1,
+      "steps": 3,
+      "seconds": 8.568516604000251,
+      "peak": 639440
+    },
+    {
+      "flagged": true,
+      "model": "whisper-small",
+      "same_archive": true,
+      "words": 16,
+      "edits": 8,
+      "hits": 1,
+      "steps": 3,
+      "seconds": 8.590344026000821,
+      "peak": 641036
+    },
+    {
+      "flagged": true,
+      "model": "whisper-small",
+      "same_archive": true,
+      "words": 21,
+      "edits": 1,
+      "hits": 1,
+      "steps": 3,
+      "seconds": 9.418728877999456,
+      "peak": 640812
+    },
+    {
+      "flagged": true,
+      "model": "whisper-small",
+      "same_archive": true,
+      "words": 25,
+      "edits": 15,
+      "hits": 7,
+      "steps": 3,
+      "seconds": 10.527675861998432,
+      "peak": 639948
+    },
+    {
+      "flagged": true,
+      "model": "whisper-small",
+      "same_archive": true,
+      "words": 16,
+      "edits": 6,
+      "hits": 1,
+      "steps": 3,
+      "seconds": 8.761721638000381,
+      "peak": 639440
+    },
+    {
+      "flagged": true,
+      "model": "whisper-small",
+      "same_archive": true,
+      "words": 18,
+      "edits": 5,
+      "hits": 2,
+      "steps": 3,
+      "seconds": 8.883064837000347,
+      "peak": 640792
+    },
+    {
+      "flagged": true,
+      "model": "whisper-small",
+      "same_archive": true,
+      "words": 16,
+      "edits": 7,
+      "hits": 0,
+      "steps": 3,
+      "seconds": 9.254748504999952,
+      "peak": 640520
+    },
+    {
+      "flagged": false,
+      "model": "whisper-base",
+      "same_archive": true,
+      "words": 22,
+      "edits": 15,
+      "hits": 0,
+      "steps": 2,
+      "seconds": 1.4334360829998332,
+      "peak": 355144,
+      "parity": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "flagged": false,
+      "model": "whisper-base",
+      "same_archive": true,
+      "words": 38,
+      "edits": 7,
+      "hits": 4,
+      "steps": 2,
+      "seconds": 1.7471918610008288,
+      "peak": 352872
+    },
+    {
+      "flagged": false,
+      "model": "whisper-base",
+      "same_archive": true,
+      "words": 16,
+      "edits": 3,
+      "hits": 2,
+      "steps": 2,
+      "seconds": 1.603850309000336,
+      "peak": 357948
+    },
+    {
+      "flagged": false,
+      "model": "whisper-base",
+      "same_archive": true,
+      "words": 15,
+      "edits": 3,
+      "hits": 1,
+      "steps": 2,
+      "seconds": 1.575959462001265,
+      "peak": 354568
+    },
+    {
+      "flagged": false,
+      "model": "whisper-base",
+      "same_archive": true,
+      "words": 16,
+      "edits": 2,
+      "hits": 4,
+      "steps": 2,
+      "seconds": 1.5031084809997992,
+      "peak": 348632
+    },
+    {
+      "flagged": false,
+      "model": "whisper-base",
+      "same_archive": true,
+      "words": 17,
+      "edits": 5,
+      "hits": 0,
+      "steps": 2,
+      "seconds": 1.6569794189999811,
+      "peak": 352720
+    },
+    {
+      "flagged": false,
+      "model": "whisper-base",
+      "same_archive": true,
+      "words": 13,
+      "edits": 1,
+      "hits": 0,
+      "steps": 2,
+      "seconds": 1.4042892679990473,
+      "peak": 355144
+    },
+    {
+      "flagged": false,
+      "model": "whisper-base",
+      "same_archive": true,
+      "words": 16,
+      "edits": 5,
+      "hits": 0,
+      "steps": 2,
+      "seconds": 1.4316425310007617,
+      "peak": 354952
+    }
+  ]
+}

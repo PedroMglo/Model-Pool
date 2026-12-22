@@ -1,0 +1,4435 @@
+{
+  "receipt": {
+    "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+    "helpers": {
+      "cascade_trial.py": "53702ba598401a6923da8543ed53b1f772a9d7b4396929b6313a08031006f551",
+      "localization.py": "1dac23da873e2839d43070b45ab4d58efec3bc018b1e01864bd165ac1188f215",
+      "localization-plan.json": "a5236032f7dda5641a63931613eb17f352e8abf7ba5e0f70134f4131be5d6509",
+      "bitext.py": "5086f4555add6872f75efa2f24ff61c3d6386e2e8e3fdc6e629716dfea6134e0",
+      "bitext_score.py": "a612b0ef0e0d0a971a2e3e0993b1f3f81ed3c153534cd6640dd3edc83de82614",
+      "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+      "retrieval_diagnostic.py": "6a0fb6d17b0e251ddd34afc5804bddab14dbec630474582d7b60989852fc87f7",
+      "olm_review.py": "98690e3d0dcd8bcf43acbe21e33c7c2f72818ac4308ee40ba89f040860118780",
+      "isolation_probe.py": "baef16422f7bd164c8f02a5336391f901839c1f31cd77c6bbf5c66bc3d551c55",
+      "disconnected_trial.py": "18ed05971ff11b4a8f7e2cee97759c37c1d5014a044ba06bf9c381dc67f3299b",
+      "link_cost_trial.py": "8b849a6ec935d6b6fd581cb731b4c938737edddb1489f7c9924981d045dc0171",
+      "assignment_trial.py": "85758760afaee4b6ef4c61815026dc27b596351820cf788eb69d07fffa08297e",
+      "cascade-plan.json": "aa458f664dbe5e10e412fa1e426fd09cc538977dd6f331b59ce863df7493527f",
+      "assignment-plan.json": "68831602bae13c5e9a894571f3034c5e6316bb7e8fc241f84eba05f8d5cd07b5",
+      "adaptive_trial.py": "106bb353d01e73fad07314d8cc7147e3e75fdfff4413b2119d5f51df34fa21b7",
+      "link-cost-plan.json": "b23da2474d8bad46b3f638be82d39b52df6fb1e2983989e980be15612d75c184",
+      "alignment_calibration.py": "1a798b4471418afd1bbeca8de331de3c6375aa1705ba22565475b730eb1a421a",
+      "distractors_trial.py": "2032467dd685d3d7ccbef963ca17e459c16654b4ca06b168113d2e46f1421457",
+      "adaptive-plan.json": "3b3877e95b68d65ec65b91f0c53b23706309db0f61e34a80633b979d9e83bd38"
+    },
+    "sources": {
+      "gnome-connections": {
+        "package": "gnome-connections 50.0-1.fc44 GPL-3.0-or-later AND CC-BY-SA-3.0 AND CC0-1.0",
+        "dataset": "e71f66e8781ae92117bfd43d21d8a65dd922aaaf94284a449a693f068a9e1a27",
+        "universe": 104,
+        "counts": {
+          "identical": 7,
+          "ambiguous": 10,
+          "eligible": 59,
+          "seen": 17,
+          "distractors": 11
+        },
+        "partition": "a13fb655700c1b5a63aa8c2df6203e64e97ca0e1ac0955417db8dc79c9465bfb",
+        "available": 48
+      },
+      "gettext-runtime": {
+        "package": "gettext-runtime 0.26-5.fc44 GPL-3.0-or-later and LGPL-2.0-or-later",
+        "dataset": "eecae35e2a513011becf18472cb16ea9cf6f24e93cebad496a4d9a2730c25e79",
+        "universe": 71,
+        "counts": {
+          "format": 1,
+          "identical": 2,
+          "ambiguous": 4,
+          "eligible": 46,
+          "seen": 9,
+          "distractors": 9
+        },
+        "partition": "fbe31b6050a5fe5c329df3075ed0ffe7909623476f9d011a8c25b6569033c768",
+        "available": 37
+      },
+      "keditbookmarks": {
+        "package": "keditbookmarks 26.12.0-1.fc44 GPL-2.0-only AND GPL-3.0-only AND LicenseRef-Callaway-GFDL",
+        "dataset": "e38795635d4f7925b6af49506ec00437eae0daf16919752db93aaab0832cc4ba",
+        "universe": 132,
+        "counts": {
+          "identical": 12,
+          "ambiguous": 3,
+          "eligible": 84,
+          "seen": 17,
+          "distractors": 16
+        },
+        "partition": "014ad829b1f025d8d110262ed2dfacb3990a323694dd3ed398321df8aac922b8",
+        "available": 68
+      }
+    },
+    "hardware": "9eb1cfbbda615065bf03003a804b4a22738e5358ad142ed6187afd41d85c4972",
+    "engines": {
+      "e5-small": "4df98695ecbe5e8440b4d2803154498dbbf2523b5006d62eddae093b648e454b",
+      "paraphrase-minilm": "4df98695ecbe5e8440b4d2803154498dbbf2523b5006d62eddae093b648e454b",
+      "dual_cosine": "4df98695ecbe5e8440b4d2803154498dbbf2523b5006d62eddae093b648e454b",
+      "consensus": "4df98695ecbe5e8440b4d2803154498dbbf2523b5006d62eddae093b648e454b",
+      "cascade": "4df98695ecbe5e8440b4d2803154498dbbf2523b5006d62eddae093b648e454b",
+      "assignment": "4df98695ecbe5e8440b4d2803154498dbbf2523b5006d62eddae093b648e454b",
+      "adaptive": "4df98695ecbe5e8440b4d2803154498dbbf2523b5006d62eddae093b648e454b"
+    },
+    "models": {
+      "e5-small": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+      "paraphrase-minilm": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42"
+    },
+    "policy": {
+      "max_seconds": 120,
+      "max_mib": 3500,
+      "max_threads": 2,
+      "max_steps": 36
+    },
+    "case_seconds": 1200,
+    "prompts": [
+      "Alinha as passagens",
+      "Align the passages"
+    ],
+    "configurations": {
+      "e5-small": {
+        "max_seconds": 120,
+        "max_mib": 3500,
+        "max_threads": 2,
+        "max_steps": 36,
+        "exclude_models": [
+          "paraphrase-minilm"
+        ]
+      },
+      "paraphrase-minilm": {
+        "max_seconds": 120,
+        "max_mib": 3500,
+        "max_threads": 2,
+        "max_steps": 36,
+        "exclude_models": [
+          "e5-small"
+        ]
+      },
+      "dual_cosine": {
+        "max_seconds": 120,
+        "max_mib": 3500,
+        "max_threads": 2,
+        "max_steps": 36
+      },
+      "consensus": {
+        "max_seconds": 120,
+        "max_mib": 3500,
+        "max_threads": 2,
+        "max_steps": 36
+      },
+      "cascade": {
+        "max_seconds": 120,
+        "max_mib": 3500,
+        "max_threads": 2,
+        "max_steps": 36
+      },
+      "assignment": {
+        "max_seconds": 120,
+        "max_mib": 3500,
+        "max_threads": 2,
+        "max_steps": 36
+      },
+      "adaptive": {
+        "max_seconds": 120,
+        "max_mib": 3500,
+        "max_threads": 2,
+        "max_steps": 36
+      }
+    },
+    "scope": "Supplement. Installed public UI catalogues, English to Portuguese. One group per application. Exclude prior text on either side, plurals, identical, overlong, nonprintable and ambiguous pairs. All eligible pairs, no training or tuning. No redistribution of text.",
+    "method": "All eight arms unchanged from adaptive-plan.json. Exclude texts on either side from fifteen prior catalogs. Reserve floor(N/6) translations within each application by hash before forming blocks. Omit the same number of true translations at positions 4,9,... (zero based). Primary results (file tag complete) have equal source and target list lengths after adding the reserved translations, ordered by the same target hash. Diagnostics (tag missing) remove only these distractors. Denominators use only source rows and targets with a true partner. One wrong match costs ten, an omitted available match one and a correct refusal zero. Additional sensitivity prices 1,5,20 rescore fixed links. Use adaptive at price 10. Separate network namespace per application, potentially concurrent. Rotate arms. Audit every model block in PT, EN and CLI. Run the equal-length view first. No warm-up inference from the second condition. Compare precision, coverage, loss, false links on absent sources and links to unrelated targets. No extra replications from diagnostics.",
+    "audit": "Discovery, preview, denial controls and parity as in adaptive-plan.json. Include both views and all controls in the case budget. One stdio session per application.",
+    "prices": [
+      10,
+      1,
+      5,
+      20
+    ],
+    "selection": {
+      "profile": "98936b4b1f064b8242a9af10ba6e515ced6499d01f757a0d1b29faf39f2a80ca",
+      "status": "experimental",
+      "scope": "EN to PT software messages",
+      "encoders": [
+        [
+          "e5-small",
+          "614241f622f53c4eeff9890bdc4f31cfecc418b3"
+        ],
+        [
+          "paraphrase-minilm",
+          "e8f8c211226b894fcb81acc59f3b34ba3efd5f42"
+        ]
+      ],
+      "error_cost": 10,
+      "max_error_cost": {
+        "anchor": 68,
+        "assignment": 109,
+        "center_only": 0,
+        "consensus": 805,
+        "corroborated": 52
+      },
+      "eligible": [
+        "anchor",
+        "assignment",
+        "consensus",
+        "corroborated"
+      ],
+      "excluded": {
+        "center_only": "precision"
+      }
+    }
+  },
+  "seal": "d6cd14a05c2f037b3589824c2d8ce7f84901f68536f6cac72bab1be8edf7af70",
+  "max_case": 502.7843171549612,
+  "results": {
+    "gnome-connections": {
+      "evidence": "c20e1d86d16e2e8a9788acc2b2ee0e1d1183e07a2a5d5d6b92ed01357718f303",
+      "methods": {
+        "lexical": {
+          "eligible": 59,
+          "targets": 48,
+          "accepted": 11,
+          "correct": 9,
+          "false_links": 2,
+          "false_on_missing": 0,
+          "failed_rows": 0,
+          "failure_codes": {},
+          "precision": 0.8181818181818182,
+          "coverage": 0.1864406779661017,
+          "recall": 0.1875,
+          "f1": 0.3050847457627119,
+          "seconds": 0.005978650995530188,
+          "ms_per_correct": 0.6642945550589098,
+          "p50": 0.005978650995530188,
+          "p95": 0.005978650995530188,
+          "max_case_seconds": 0.006014187994878739,
+          "candidates": 59,
+          "links_to_distractors": 1,
+          "absent_to_distractors": 0,
+          "batches": 1,
+          "denied": 0
+        },
+        "e5-small": {
+          "eligible": 59,
+          "targets": 48,
+          "accepted": 37,
+          "correct": 37,
+          "false_links": 0,
+          "false_on_missing": 0,
+          "failed_rows": 0,
+          "failure_codes": {},
+          "precision": 1.0,
+          "coverage": 0.6271186440677966,
+          "recall": 0.7708333333333334,
+          "f1": 0.8705882352941177,
+          "seconds": 5.80177395301871,
+          "ms_per_correct": 156.80470143293812,
+          "p50": 5.80177395301871,
+          "p95": 5.80177395301871,
+          "max_case_seconds": 22.816352121008094,
+          "parity": [
+            true,
+            true,
+            true
+          ],
+          "traced_blocks": 1,
+          "peak_kib": 1202668,
+          "loads": 2,
+          "steps": 9,
+          "candidates": 59,
+          "links_to_distractors": 0,
+          "absent_to_distractors": 0,
+          "batches": 1,
+          "denied": 1
+        },
+        "paraphrase-minilm": {
+          "eligible": 59,
+          "targets": 48,
+          "accepted": 40,
+          "correct": 38,
+          "false_links": 2,
+          "false_on_missing": 0,
+          "failed_rows": 0,
+          "failure_codes": {},
+          "precision": 0.95,
+          "coverage": 0.6779661016949152,
+          "recall": 0.7916666666666666,
+          "f1": 0.8636363636363636,
+          "seconds": 5.599185425962787,
+          "ms_per_correct": 147.34698489375756,
+          "p50": 5.599185425962787,
+          "p95": 5.599185425962787,
+          "max_case_seconds": 22.727418775029946,
+          "parity": [
+            true,
+            true,
+            true
+          ],
+          "traced_blocks": 1,
+          "peak_kib": 1202100,
+          "loads": 2,
+          "steps": 9,
+          "candidates": 59,
+          "links_to_distractors": 0,
+          "absent_to_distractors": 0,
+          "batches": 1,
+          "denied": 1
+        },
+        "dual_cosine": {
+          "eligible": 59,
+          "targets": 48,
+          "accepted": 42,
+          "correct": 39,
+          "false_links": 3,
+          "false_on_missing": 0,
+          "failed_rows": 0,
+          "failure_codes": {},
+          "precision": 0.9285714285714286,
+          "coverage": 0.711864406779661,
+          "recall": 0.8125,
+          "f1": 0.8666666666666667,
+          "seconds": 10.715149868978187,
+          "ms_per_correct": 274.7474325379022,
+          "p50": 10.715149868978187,
+          "p95": 10.715149868978187,
+          "max_case_seconds": 44.698052907013334,
+          "parity": [
+            true,
+            true,
+            true
+          ],
+          "traced_blocks": 1,
+          "peak_kib": 1202416,
+          "loads": 4,
+          "steps": 17,
+          "candidates": 59,
+          "links_to_distractors": 1,
+          "absent_to_distractors": 0,
+          "batches": 1,
+          "denied": 1
+        },
+        "consensus": {
+          "eligible": 59,
+          "targets": 48,
+          "accepted": 17,
+          "correct": 17,
+          "false_links": 0,
+          "false_on_missing": 0,
+          "failed_rows": 0,
+          "failure_codes": {},
+          "precision": 1.0,
+          "coverage": 0.288135593220339,
+          "recall": 0.3541666666666667,
+          "f1": 0.5230769230769231,
+          "seconds": 11.059706181986257,
+          "ms_per_correct": 650.5709518815446,
+          "p50": 11.059706181986257,
+          "p95": 11.059706181986257,
+          "max_case_seconds": 45.9089614120312,
+          "parity": [
+            true,
+            true,
+            true
+          ],
+          "traced_blocks": 1,
+          "peak_kib": 1202764,
+          "loads": 4,
+          "steps": 17,
+          "candidates": 59,
+          "links_to_distractors": 0,
+          "absent_to_distractors": 0,
+          "batches": 1,
+          "denied": 1
+        },
+        "cascade": {
+          "eligible": 59,
+          "targets": 48,
+          "accepted": 47,
+          "correct": 44,
+          "false_links": 3,
+          "false_on_missing": 0,
+          "failed_rows": 0,
+          "failure_codes": {},
+          "precision": 0.9361702127659575,
+          "coverage": 0.7966101694915254,
+          "recall": 0.9166666666666666,
+          "f1": 0.9263157894736842,
+          "seconds": 10.850550977978855,
+          "ms_per_correct": 246.60343131770125,
+          "p50": 10.850550977978855,
+          "p95": 10.850550977978855,
+          "max_case_seconds": 43.95553739997558,
+          "parity": [
+            true,
+            true,
+            true
+          ],
+          "traced_blocks": 1,
+          "peak_kib": 1202824,
+          "loads": 4,
+          "steps": 17,
+          "candidates": 59,
+          "links_to_distractors": 1,
+          "absent_to_distractors": 0,
+          "batches": 1,
+          "denied": 1
+        },
+        "assignment": {
+          "eligible": 59,
+          "targets": 48,
+          "accepted": 42,
+          "correct": 42,
+          "false_links": 0,
+          "false_on_missing": 0,
+          "failed_rows": 0,
+          "failure_codes": {},
+          "precision": 1.0,
+          "coverage": 0.711864406779661,
+          "recall": 0.875,
+          "f1": 0.9333333333333333,
+          "seconds": 10.981285191024654,
+          "ms_per_correct": 261.4591712148727,
+          "p50": 10.981285191024654,
+          "p95": 10.981285191024654,
+          "max_case_seconds": 42.70750410301844,
+          "parity": [
+            true,
+            true,
+            true
+          ],
+          "traced_blocks": 1,
+          "peak_kib": 1202608,
+          "loads": 4,
+          "steps": 17,
+          "candidates": 59,
+          "links_to_distractors": 0,
+          "absent_to_distractors": 0,
+          "batches": 1,
+          "denied": 1
+        },
+        "adaptive": {
+          "eligible": 59,
+          "targets": 48,
+          "accepted": 43,
+          "correct": 43,
+          "false_links": 0,
+          "false_on_missing": 0,
+          "failed_rows": 0,
+          "failure_codes": {},
+          "precision": 1.0,
+          "coverage": 0.7288135593220338,
+          "recall": 0.8958333333333334,
+          "f1": 0.945054945054945,
+          "seconds": 10.549942233948968,
+          "ms_per_correct": 245.34749381276671,
+          "p50": 10.549942233948968,
+          "p95": 10.549942233948968,
+          "max_case_seconds": 43.927136190002784,
+          "parity": [
+            true,
+            true,
+            true
+          ],
+          "traced_blocks": 1,
+          "peak_kib": 1202520,
+          "loads": 4,
+          "steps": 17,
+          "candidates": 59,
+          "links_to_distractors": 0,
+          "absent_to_distractors": 0,
+          "batches": 1,
+          "denied": 1
+        }
+      },
+      "unique": {
+        "lexical": 0,
+        "e5-small": 1,
+        "paraphrase-minilm": 0,
+        "dual_cosine": 0,
+        "consensus": 0,
+        "cascade": 0,
+        "assignment": 0,
+        "adaptive": 0
+      },
+      "delta": {
+        "e5-small": {
+          "lexical": {
+            "gained": 28,
+            "lost": 0,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 2
+          },
+          "paraphrase-minilm": {
+            "gained": 6,
+            "lost": 7,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 2
+          },
+          "dual_cosine": {
+            "gained": 6,
+            "lost": 8,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 3
+          },
+          "consensus": {
+            "gained": 20,
+            "lost": 0,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          },
+          "cascade": {
+            "gained": 1,
+            "lost": 8,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 3
+          },
+          "assignment": {
+            "gained": 2,
+            "lost": 7,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          },
+          "adaptive": {
+            "gained": 1,
+            "lost": 7,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          }
+        },
+        "paraphrase-minilm": {
+          "lexical": {
+            "gained": 30,
+            "lost": 1,
+            "new_errors": 2,
+            "shared_errors": 0,
+            "avoided_errors": 2
+          },
+          "e5-small": {
+            "gained": 7,
+            "lost": 6,
+            "new_errors": 2,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          },
+          "dual_cosine": {
+            "gained": 0,
+            "lost": 1,
+            "new_errors": 1,
+            "shared_errors": 1,
+            "avoided_errors": 2
+          },
+          "consensus": {
+            "gained": 21,
+            "lost": 0,
+            "new_errors": 2,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          },
+          "cascade": {
+            "gained": 0,
+            "lost": 6,
+            "new_errors": 1,
+            "shared_errors": 1,
+            "avoided_errors": 2
+          },
+          "assignment": {
+            "gained": 0,
+            "lost": 4,
+            "new_errors": 2,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          },
+          "adaptive": {
+            "gained": 0,
+            "lost": 5,
+            "new_errors": 2,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          }
+        },
+        "dual_cosine": {
+          "lexical": {
+            "gained": 31,
+            "lost": 1,
+            "new_errors": 2,
+            "shared_errors": 1,
+            "avoided_errors": 1
+          },
+          "e5-small": {
+            "gained": 8,
+            "lost": 6,
+            "new_errors": 3,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          },
+          "paraphrase-minilm": {
+            "gained": 1,
+            "lost": 0,
+            "new_errors": 2,
+            "shared_errors": 1,
+            "avoided_errors": 1
+          },
+          "consensus": {
+            "gained": 22,
+            "lost": 0,
+            "new_errors": 3,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          },
+          "cascade": {
+            "gained": 0,
+            "lost": 5,
+            "new_errors": 1,
+            "shared_errors": 2,
+            "avoided_errors": 1
+          },
+          "assignment": {
+            "gained": 1,
+            "lost": 4,
+            "new_errors": 3,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          },
+          "adaptive": {
+            "gained": 1,
+            "lost": 5,
+            "new_errors": 3,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          }
+        },
+        "consensus": {
+          "lexical": {
+            "gained": 11,
+            "lost": 3,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 2
+          },
+          "e5-small": {
+            "gained": 0,
+            "lost": 20,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          },
+          "paraphrase-minilm": {
+            "gained": 0,
+            "lost": 21,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 2
+          },
+          "dual_cosine": {
+            "gained": 0,
+            "lost": 22,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 3
+          },
+          "cascade": {
+            "gained": 0,
+            "lost": 27,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 3
+          },
+          "assignment": {
+            "gained": 0,
+            "lost": 25,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          },
+          "adaptive": {
+            "gained": 0,
+            "lost": 26,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          }
+        },
+        "cascade": {
+          "lexical": {
+            "gained": 35,
+            "lost": 0,
+            "new_errors": 3,
+            "shared_errors": 0,
+            "avoided_errors": 2
+          },
+          "e5-small": {
+            "gained": 8,
+            "lost": 1,
+            "new_errors": 3,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          },
+          "paraphrase-minilm": {
+            "gained": 6,
+            "lost": 0,
+            "new_errors": 2,
+            "shared_errors": 1,
+            "avoided_errors": 1
+          },
+          "dual_cosine": {
+            "gained": 5,
+            "lost": 0,
+            "new_errors": 1,
+            "shared_errors": 2,
+            "avoided_errors": 1
+          },
+          "consensus": {
+            "gained": 27,
+            "lost": 0,
+            "new_errors": 3,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          },
+          "assignment": {
+            "gained": 2,
+            "lost": 0,
+            "new_errors": 3,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          },
+          "adaptive": {
+            "gained": 1,
+            "lost": 0,
+            "new_errors": 3,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          }
+        },
+        "assignment": {
+          "lexical": {
+            "gained": 33,
+            "lost": 0,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 2
+          },
+          "e5-small": {
+            "gained": 7,
+            "lost": 2,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          },
+          "paraphrase-minilm": {
+            "gained": 4,
+            "lost": 0,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 2
+          },
+          "dual_cosine": {
+            "gained": 4,
+            "lost": 1,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 3
+          },
+          "consensus": {
+            "gained": 25,
+            "lost": 0,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          },
+          "cascade": {
+            "gained": 0,
+            "lost": 2,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 3
+          },
+          "adaptive": {
+            "gained": 0,
+            "lost": 1,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          }
+        },
+        "adaptive": {
+          "lexical": {
+            "gained": 34,
+            "lost": 0,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 2
+          },
+          "e5-small": {
+            "gained": 7,
+            "lost": 1,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          },
+          "paraphrase-minilm": {
+            "gained": 5,
+            "lost": 0,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 2
+          },
+          "dual_cosine": {
+            "gained": 5,
+            "lost": 1,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 3
+          },
+          "consensus": {
+            "gained": 26,
+            "lost": 0,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          },
+          "cascade": {
+            "gained": 0,
+            "lost": 1,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 3
+          },
+          "assignment": {
+            "gained": 1,
+            "lost": 0,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          }
+        }
+      },
+      "stages": {
+        "cascade": {
+          "reviewed": 1,
+          "initial": 21,
+          "conflicts": 0,
+          "added": 26,
+          "added_correct": 23
+        },
+        "assignment": {
+          "reviewed": 1,
+          "initial": 21,
+          "conflicts": 0,
+          "added": 21,
+          "added_correct": 21
+        }
+      },
+      "longest_batch": 266.74697709607426,
+      "loss": {
+        "lexical": {
+          "10": 57,
+          "1": 39,
+          "5": 47,
+          "20": 77
+        },
+        "e5-small": {
+          "10": 11,
+          "1": 11,
+          "5": 11,
+          "20": 11
+        },
+        "paraphrase-minilm": {
+          "10": 28,
+          "1": 10,
+          "5": 18,
+          "20": 48
+        },
+        "dual_cosine": {
+          "10": 36,
+          "1": 9,
+          "5": 21,
+          "20": 66
+        },
+        "consensus": {
+          "10": 31,
+          "1": 31,
+          "5": 31,
+          "20": 31
+        },
+        "cascade": {
+          "10": 31,
+          "1": 4,
+          "5": 16,
+          "20": 61
+        },
+        "assignment": {
+          "10": 6,
+          "1": 6,
+          "5": 6,
+          "20": 6
+        },
+        "adaptive": {
+          "10": 5,
+          "1": 5,
+          "5": 5,
+          "20": 5
+        }
+      },
+      "defer_all": 48,
+      "controls": 4,
+      "tiers": {
+        "assignment": 21,
+        "assignment_correct": 21,
+        "consensus": 17,
+        "consensus_correct": 17,
+        "anchor": 4,
+        "anchor_correct": 4,
+        "corroborated": 1,
+        "corroborated_correct": 1
+      }
+    },
+    "gettext-runtime": {
+      "evidence": "36f1727461eda13a3799363a65c9135176067fa81db94cb5239df919b1743c25",
+      "methods": {
+        "lexical": {
+          "eligible": 46,
+          "targets": 37,
+          "accepted": 12,
+          "correct": 8,
+          "false_links": 4,
+          "false_on_missing": 1,
+          "failed_rows": 0,
+          "failure_codes": {},
+          "precision": 0.6666666666666666,
+          "coverage": 0.2608695652173913,
+          "recall": 0.21621621621621623,
+          "f1": 0.32653061224489793,
+          "seconds": 0.003951899998355657,
+          "ms_per_correct": 0.4939874997944571,
+          "p50": 0.003951899998355657,
+          "p95": 0.003951899998355657,
+          "max_case_seconds": 0.003985252988059074,
+          "candidates": 46,
+          "links_to_distractors": 2,
+          "absent_to_distractors": 1,
+          "batches": 1,
+          "denied": 0
+        },
+        "e5-small": {
+          "eligible": 46,
+          "targets": 37,
+          "accepted": 35,
+          "correct": 34,
+          "false_links": 1,
+          "false_on_missing": 0,
+          "failed_rows": 0,
+          "failure_codes": {},
+          "precision": 0.9714285714285714,
+          "coverage": 0.7608695652173914,
+          "recall": 0.918918918918919,
+          "f1": 0.9444444444444444,
+          "seconds": 5.530093082983512,
+          "ms_per_correct": 162.6497965583386,
+          "p50": 5.530093082983512,
+          "p95": 5.530093082983512,
+          "max_case_seconds": 22.200597707997076,
+          "parity": [
+            true,
+            true,
+            true
+          ],
+          "traced_blocks": 1,
+          "peak_kib": 1202964,
+          "loads": 2,
+          "steps": 7,
+          "candidates": 46,
+          "links_to_distractors": 1,
+          "absent_to_distractors": 0,
+          "batches": 1,
+          "denied": 1
+        },
+        "paraphrase-minilm": {
+          "eligible": 46,
+          "targets": 37,
+          "accepted": 37,
+          "correct": 34,
+          "false_links": 3,
+          "false_on_missing": 2,
+          "failed_rows": 0,
+          "failure_codes": {},
+          "precision": 0.918918918918919,
+          "coverage": 0.8043478260869565,
+          "recall": 0.918918918918919,
+          "f1": 0.918918918918919,
+          "seconds": 5.920679425005801,
+          "ms_per_correct": 174.13763014722943,
+          "p50": 5.920679425005801,
+          "p95": 5.920679425005801,
+          "max_case_seconds": 23.274572090012953,
+          "parity": [
+            true,
+            true,
+            true
+          ],
+          "traced_blocks": 1,
+          "peak_kib": 1201968,
+          "loads": 2,
+          "steps": 7,
+          "candidates": 46,
+          "links_to_distractors": 1,
+          "absent_to_distractors": 1,
+          "batches": 1,
+          "denied": 1
+        },
+        "dual_cosine": {
+          "eligible": 46,
+          "targets": 37,
+          "accepted": 37,
+          "correct": 35,
+          "false_links": 2,
+          "false_on_missing": 2,
+          "failed_rows": 0,
+          "failure_codes": {},
+          "precision": 0.9459459459459459,
+          "coverage": 0.8043478260869565,
+          "recall": 0.9459459459459459,
+          "f1": 0.9459459459459459,
+          "seconds": 11.400028700008988,
+          "ms_per_correct": 325.7151057145425,
+          "p50": 11.400028700008988,
+          "p95": 11.400028700008988,
+          "max_case_seconds": 45.23772688105237,
+          "parity": [
+            true,
+            true,
+            true
+          ],
+          "traced_blocks": 1,
+          "peak_kib": 1202564,
+          "loads": 4,
+          "steps": 13,
+          "candidates": 46,
+          "links_to_distractors": 1,
+          "absent_to_distractors": 1,
+          "batches": 1,
+          "denied": 1
+        },
+        "consensus": {
+          "eligible": 46,
+          "targets": 37,
+          "accepted": 20,
+          "correct": 20,
+          "false_links": 0,
+          "false_on_missing": 0,
+          "failed_rows": 0,
+          "failure_codes": {},
+          "precision": 1.0,
+          "coverage": 0.43478260869565216,
+          "recall": 0.5405405405405406,
+          "f1": 0.7017543859649122,
+          "seconds": 11.36519264796516,
+          "ms_per_correct": 568.259632398258,
+          "p50": 11.36519264796516,
+          "p95": 11.36519264796516,
+          "max_case_seconds": 45.89710889599519,
+          "parity": [
+            true,
+            true,
+            true
+          ],
+          "traced_blocks": 1,
+          "peak_kib": 1202520,
+          "loads": 4,
+          "steps": 13,
+          "candidates": 46,
+          "links_to_distractors": 0,
+          "absent_to_distractors": 0,
+          "batches": 1,
+          "denied": 1
+        },
+        "cascade": {
+          "eligible": 46,
+          "targets": 37,
+          "accepted": 37,
+          "correct": 36,
+          "false_links": 1,
+          "false_on_missing": 1,
+          "failed_rows": 0,
+          "failure_codes": {},
+          "precision": 0.972972972972973,
+          "coverage": 0.8043478260869565,
+          "recall": 0.972972972972973,
+          "f1": 0.972972972972973,
+          "seconds": 11.622737444005907,
+          "ms_per_correct": 322.85381788905295,
+          "p50": 11.622737444005907,
+          "p95": 11.622737444005907,
+          "max_case_seconds": 46.10664893098874,
+          "parity": [
+            true,
+            true,
+            true
+          ],
+          "traced_blocks": 1,
+          "peak_kib": 1202608,
+          "loads": 4,
+          "steps": 13,
+          "candidates": 46,
+          "links_to_distractors": 1,
+          "absent_to_distractors": 1,
+          "batches": 1,
+          "denied": 1
+        },
+        "assignment": {
+          "eligible": 46,
+          "targets": 37,
+          "accepted": 34,
+          "correct": 33,
+          "false_links": 1,
+          "false_on_missing": 1,
+          "failed_rows": 0,
+          "failure_codes": {},
+          "precision": 0.9705882352941176,
+          "coverage": 0.7391304347826086,
+          "recall": 0.8918918918918919,
+          "f1": 0.9295774647887324,
+          "seconds": 11.264095760998316,
+          "ms_per_correct": 341.33623518176717,
+          "p50": 11.264095760998316,
+          "p95": 11.264095760998316,
+          "max_case_seconds": 44.71070345095359,
+          "parity": [
+            true,
+            true,
+            true
+          ],
+          "traced_blocks": 1,
+          "peak_kib": 1202744,
+          "loads": 4,
+          "steps": 13,
+          "candidates": 46,
+          "links_to_distractors": 1,
+          "absent_to_distractors": 1,
+          "batches": 1,
+          "denied": 1
+        },
+        "adaptive": {
+          "eligible": 46,
+          "targets": 37,
+          "accepted": 36,
+          "correct": 35,
+          "false_links": 1,
+          "false_on_missing": 1,
+          "failed_rows": 0,
+          "failure_codes": {},
+          "precision": 0.9722222222222222,
+          "coverage": 0.782608695652174,
+          "recall": 0.9459459459459459,
+          "f1": 0.958904109589041,
+          "seconds": 10.915526680008043,
+          "ms_per_correct": 311.87219085737263,
+          "p50": 10.915526680008043,
+          "p95": 10.915526680008043,
+          "max_case_seconds": 45.18139896099456,
+          "parity": [
+            true,
+            true,
+            true
+          ],
+          "traced_blocks": 1,
+          "peak_kib": 1202956,
+          "loads": 4,
+          "steps": 13,
+          "candidates": 46,
+          "links_to_distractors": 1,
+          "absent_to_distractors": 1,
+          "batches": 1,
+          "denied": 1
+        }
+      },
+      "unique": {
+        "lexical": 0,
+        "e5-small": 0,
+        "paraphrase-minilm": 0,
+        "dual_cosine": 0,
+        "consensus": 0,
+        "cascade": 0,
+        "assignment": 0,
+        "adaptive": 0
+      },
+      "delta": {
+        "e5-small": {
+          "lexical": {
+            "gained": 26,
+            "lost": 0,
+            "new_errors": 0,
+            "shared_errors": 1,
+            "avoided_errors": 3
+          },
+          "paraphrase-minilm": {
+            "gained": 2,
+            "lost": 2,
+            "new_errors": 1,
+            "shared_errors": 0,
+            "avoided_errors": 3
+          },
+          "dual_cosine": {
+            "gained": 1,
+            "lost": 2,
+            "new_errors": 1,
+            "shared_errors": 0,
+            "avoided_errors": 2
+          },
+          "consensus": {
+            "gained": 14,
+            "lost": 0,
+            "new_errors": 1,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          },
+          "cascade": {
+            "gained": 0,
+            "lost": 2,
+            "new_errors": 1,
+            "shared_errors": 0,
+            "avoided_errors": 1
+          },
+          "assignment": {
+            "gained": 2,
+            "lost": 1,
+            "new_errors": 1,
+            "shared_errors": 0,
+            "avoided_errors": 1
+          },
+          "adaptive": {
+            "gained": 0,
+            "lost": 1,
+            "new_errors": 1,
+            "shared_errors": 0,
+            "avoided_errors": 1
+          }
+        },
+        "paraphrase-minilm": {
+          "lexical": {
+            "gained": 26,
+            "lost": 0,
+            "new_errors": 2,
+            "shared_errors": 1,
+            "avoided_errors": 3
+          },
+          "e5-small": {
+            "gained": 2,
+            "lost": 2,
+            "new_errors": 3,
+            "shared_errors": 0,
+            "avoided_errors": 1
+          },
+          "dual_cosine": {
+            "gained": 0,
+            "lost": 1,
+            "new_errors": 1,
+            "shared_errors": 2,
+            "avoided_errors": 0
+          },
+          "consensus": {
+            "gained": 14,
+            "lost": 0,
+            "new_errors": 3,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          },
+          "cascade": {
+            "gained": 0,
+            "lost": 2,
+            "new_errors": 2,
+            "shared_errors": 1,
+            "avoided_errors": 0
+          },
+          "assignment": {
+            "gained": 1,
+            "lost": 0,
+            "new_errors": 2,
+            "shared_errors": 1,
+            "avoided_errors": 0
+          },
+          "adaptive": {
+            "gained": 1,
+            "lost": 2,
+            "new_errors": 2,
+            "shared_errors": 1,
+            "avoided_errors": 0
+          }
+        },
+        "dual_cosine": {
+          "lexical": {
+            "gained": 27,
+            "lost": 0,
+            "new_errors": 1,
+            "shared_errors": 1,
+            "avoided_errors": 3
+          },
+          "e5-small": {
+            "gained": 2,
+            "lost": 1,
+            "new_errors": 2,
+            "shared_errors": 0,
+            "avoided_errors": 1
+          },
+          "paraphrase-minilm": {
+            "gained": 1,
+            "lost": 0,
+            "new_errors": 0,
+            "shared_errors": 2,
+            "avoided_errors": 1
+          },
+          "consensus": {
+            "gained": 15,
+            "lost": 0,
+            "new_errors": 2,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          },
+          "cascade": {
+            "gained": 0,
+            "lost": 1,
+            "new_errors": 1,
+            "shared_errors": 1,
+            "avoided_errors": 0
+          },
+          "assignment": {
+            "gained": 2,
+            "lost": 0,
+            "new_errors": 1,
+            "shared_errors": 1,
+            "avoided_errors": 0
+          },
+          "adaptive": {
+            "gained": 1,
+            "lost": 1,
+            "new_errors": 1,
+            "shared_errors": 1,
+            "avoided_errors": 0
+          }
+        },
+        "consensus": {
+          "lexical": {
+            "gained": 12,
+            "lost": 0,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 4
+          },
+          "e5-small": {
+            "gained": 0,
+            "lost": 14,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 1
+          },
+          "paraphrase-minilm": {
+            "gained": 0,
+            "lost": 14,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 3
+          },
+          "dual_cosine": {
+            "gained": 0,
+            "lost": 15,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 2
+          },
+          "cascade": {
+            "gained": 0,
+            "lost": 16,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 1
+          },
+          "assignment": {
+            "gained": 0,
+            "lost": 13,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 1
+          },
+          "adaptive": {
+            "gained": 0,
+            "lost": 15,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 1
+          }
+        },
+        "cascade": {
+          "lexical": {
+            "gained": 28,
+            "lost": 0,
+            "new_errors": 0,
+            "shared_errors": 1,
+            "avoided_errors": 3
+          },
+          "e5-small": {
+            "gained": 2,
+            "lost": 0,
+            "new_errors": 1,
+            "shared_errors": 0,
+            "avoided_errors": 1
+          },
+          "paraphrase-minilm": {
+            "gained": 2,
+            "lost": 0,
+            "new_errors": 0,
+            "shared_errors": 1,
+            "avoided_errors": 2
+          },
+          "dual_cosine": {
+            "gained": 1,
+            "lost": 0,
+            "new_errors": 0,
+            "shared_errors": 1,
+            "avoided_errors": 1
+          },
+          "consensus": {
+            "gained": 16,
+            "lost": 0,
+            "new_errors": 1,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          },
+          "assignment": {
+            "gained": 3,
+            "lost": 0,
+            "new_errors": 0,
+            "shared_errors": 1,
+            "avoided_errors": 0
+          },
+          "adaptive": {
+            "gained": 1,
+            "lost": 0,
+            "new_errors": 0,
+            "shared_errors": 1,
+            "avoided_errors": 0
+          }
+        },
+        "assignment": {
+          "lexical": {
+            "gained": 25,
+            "lost": 0,
+            "new_errors": 0,
+            "shared_errors": 1,
+            "avoided_errors": 3
+          },
+          "e5-small": {
+            "gained": 1,
+            "lost": 2,
+            "new_errors": 1,
+            "shared_errors": 0,
+            "avoided_errors": 1
+          },
+          "paraphrase-minilm": {
+            "gained": 0,
+            "lost": 1,
+            "new_errors": 0,
+            "shared_errors": 1,
+            "avoided_errors": 2
+          },
+          "dual_cosine": {
+            "gained": 0,
+            "lost": 2,
+            "new_errors": 0,
+            "shared_errors": 1,
+            "avoided_errors": 1
+          },
+          "consensus": {
+            "gained": 13,
+            "lost": 0,
+            "new_errors": 1,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          },
+          "cascade": {
+            "gained": 0,
+            "lost": 3,
+            "new_errors": 0,
+            "shared_errors": 1,
+            "avoided_errors": 0
+          },
+          "adaptive": {
+            "gained": 0,
+            "lost": 2,
+            "new_errors": 0,
+            "shared_errors": 1,
+            "avoided_errors": 0
+          }
+        },
+        "adaptive": {
+          "lexical": {
+            "gained": 27,
+            "lost": 0,
+            "new_errors": 0,
+            "shared_errors": 1,
+            "avoided_errors": 3
+          },
+          "e5-small": {
+            "gained": 1,
+            "lost": 0,
+            "new_errors": 1,
+            "shared_errors": 0,
+            "avoided_errors": 1
+          },
+          "paraphrase-minilm": {
+            "gained": 2,
+            "lost": 1,
+            "new_errors": 0,
+            "shared_errors": 1,
+            "avoided_errors": 2
+          },
+          "dual_cosine": {
+            "gained": 1,
+            "lost": 1,
+            "new_errors": 0,
+            "shared_errors": 1,
+            "avoided_errors": 1
+          },
+          "consensus": {
+            "gained": 15,
+            "lost": 0,
+            "new_errors": 1,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          },
+          "cascade": {
+            "gained": 0,
+            "lost": 1,
+            "new_errors": 0,
+            "shared_errors": 1,
+            "avoided_errors": 0
+          },
+          "assignment": {
+            "gained": 2,
+            "lost": 0,
+            "new_errors": 0,
+            "shared_errors": 1,
+            "avoided_errors": 0
+          }
+        }
+      },
+      "stages": {
+        "cascade": {
+          "reviewed": 1,
+          "initial": 20,
+          "conflicts": 0,
+          "added": 17,
+          "added_correct": 16
+        },
+        "assignment": {
+          "reviewed": 1,
+          "initial": 20,
+          "conflicts": 0,
+          "added": 14,
+          "added_correct": 13
+        }
+      },
+      "longest_batch": 272.61274217098253,
+      "loss": {
+        "lexical": {
+          "10": 66,
+          "1": 30,
+          "5": 46,
+          "20": 106
+        },
+        "e5-small": {
+          "10": 12,
+          "1": 3,
+          "5": 7,
+          "20": 22
+        },
+        "paraphrase-minilm": {
+          "10": 32,
+          "1": 5,
+          "5": 17,
+          "20": 62
+        },
+        "dual_cosine": {
+          "10": 22,
+          "1": 4,
+          "5": 12,
+          "20": 42
+        },
+        "consensus": {
+          "10": 17,
+          "1": 17,
+          "5": 17,
+          "20": 17
+        },
+        "cascade": {
+          "10": 11,
+          "1": 2,
+          "5": 6,
+          "20": 21
+        },
+        "assignment": {
+          "10": 14,
+          "1": 5,
+          "5": 9,
+          "20": 24
+        },
+        "adaptive": {
+          "10": 12,
+          "1": 3,
+          "5": 7,
+          "20": 22
+        }
+      },
+      "defer_all": 37,
+      "controls": 4,
+      "tiers": {
+        "consensus": 20,
+        "consensus_correct": 20,
+        "assignment": 14,
+        "assignment_correct": 13,
+        "corroborated": 2,
+        "corroborated_correct": 2
+      }
+    },
+    "keditbookmarks": {
+      "evidence": "eb5ebad9ac917ddcf0958c728989f979c3e5b1f45a13504f1e9a494049d13baa",
+      "methods": {
+        "lexical": {
+          "eligible": 84,
+          "targets": 68,
+          "accepted": 13,
+          "correct": 9,
+          "false_links": 4,
+          "false_on_missing": 1,
+          "failed_rows": 0,
+          "failure_codes": {},
+          "precision": 0.6923076923076923,
+          "coverage": 0.15476190476190477,
+          "recall": 0.1323529411764706,
+          "f1": 0.2222222222222222,
+          "seconds": 0.005881648976355791,
+          "ms_per_correct": 0.6535165529284213,
+          "p50": 0.005881648976355791,
+          "p95": 0.005881648976355791,
+          "max_case_seconds": 0.005923467979300767,
+          "candidates": 84,
+          "links_to_distractors": 1,
+          "absent_to_distractors": 1,
+          "batches": 1,
+          "denied": 0
+        },
+        "e5-small": {
+          "eligible": 84,
+          "targets": 68,
+          "accepted": 58,
+          "correct": 56,
+          "false_links": 2,
+          "false_on_missing": 0,
+          "failed_rows": 0,
+          "failure_codes": {},
+          "precision": 0.9655172413793104,
+          "coverage": 0.6904761904761905,
+          "recall": 0.8235294117647058,
+          "f1": 0.8888888888888888,
+          "seconds": 5.6471915079746395,
+          "ms_per_correct": 100.84270549954714,
+          "p50": 5.6471915079746395,
+          "p95": 5.6471915079746395,
+          "max_case_seconds": 22.346647378988564,
+          "parity": [
+            true,
+            true,
+            true
+          ],
+          "traced_blocks": 1,
+          "peak_kib": 1202380,
+          "loads": 2,
+          "steps": 13,
+          "candidates": 84,
+          "links_to_distractors": 0,
+          "absent_to_distractors": 0,
+          "batches": 1,
+          "denied": 1
+        },
+        "paraphrase-minilm": {
+          "eligible": 84,
+          "targets": 68,
+          "accepted": 45,
+          "correct": 39,
+          "false_links": 6,
+          "false_on_missing": 2,
+          "failed_rows": 0,
+          "failure_codes": {},
+          "precision": 0.8666666666666667,
+          "coverage": 0.5357142857142857,
+          "recall": 0.5735294117647058,
+          "f1": 0.6902654867256637,
+          "seconds": 5.434362354979385,
+          "ms_per_correct": 139.3426244866509,
+          "p50": 5.434362354979385,
+          "p95": 5.434362354979385,
+          "max_case_seconds": 22.03028240601998,
+          "parity": [
+            true,
+            true,
+            true
+          ],
+          "traced_blocks": 1,
+          "peak_kib": 1202080,
+          "loads": 2,
+          "steps": 13,
+          "candidates": 84,
+          "links_to_distractors": 3,
+          "absent_to_distractors": 0,
+          "batches": 1,
+          "denied": 1
+        },
+        "dual_cosine": {
+          "eligible": 84,
+          "targets": 68,
+          "accepted": 48,
+          "correct": 44,
+          "false_links": 4,
+          "false_on_missing": 2,
+          "failed_rows": 0,
+          "failure_codes": {},
+          "precision": 0.9166666666666666,
+          "coverage": 0.5714285714285714,
+          "recall": 0.6470588235294118,
+          "f1": 0.7586206896551724,
+          "seconds": 11.038816204993054,
+          "ms_per_correct": 250.88218647711486,
+          "p50": 11.038816204993054,
+          "p95": 11.038816204993054,
+          "max_case_seconds": 44.72057816199958,
+          "parity": [
+            true,
+            true,
+            true
+          ],
+          "traced_blocks": 1,
+          "peak_kib": 1202324,
+          "loads": 4,
+          "steps": 25,
+          "candidates": 84,
+          "links_to_distractors": 2,
+          "absent_to_distractors": 0,
+          "batches": 1,
+          "denied": 1
+        },
+        "consensus": {
+          "eligible": 84,
+          "targets": 68,
+          "accepted": 17,
+          "correct": 17,
+          "false_links": 0,
+          "false_on_missing": 0,
+          "failed_rows": 0,
+          "failure_codes": {},
+          "precision": 1.0,
+          "coverage": 0.20238095238095238,
+          "recall": 0.25,
+          "f1": 0.4,
+          "seconds": 11.332666475966107,
+          "ms_per_correct": 666.6274397627121,
+          "p50": 11.332666475966107,
+          "p95": 11.332666475966107,
+          "max_case_seconds": 46.11642129998654,
+          "parity": [
+            true,
+            true,
+            true
+          ],
+          "traced_blocks": 1,
+          "peak_kib": 1202732,
+          "loads": 4,
+          "steps": 25,
+          "candidates": 84,
+          "links_to_distractors": 0,
+          "absent_to_distractors": 0,
+          "batches": 1,
+          "denied": 1
+        },
+        "cascade": {
+          "eligible": 84,
+          "targets": 68,
+          "accepted": 56,
+          "correct": 54,
+          "false_links": 2,
+          "false_on_missing": 1,
+          "failed_rows": 0,
+          "failure_codes": {},
+          "precision": 0.9642857142857143,
+          "coverage": 0.6666666666666666,
+          "recall": 0.7941176470588235,
+          "f1": 0.8709677419354839,
+          "seconds": 11.281541694013868,
+          "ms_per_correct": 208.91743877803458,
+          "p50": 11.281541694013868,
+          "p95": 11.281541694013868,
+          "max_case_seconds": 45.44923839002149,
+          "parity": [
+            true,
+            true,
+            true
+          ],
+          "traced_blocks": 1,
+          "peak_kib": 1202596,
+          "loads": 4,
+          "steps": 25,
+          "candidates": 84,
+          "links_to_distractors": 1,
+          "absent_to_distractors": 0,
+          "batches": 1,
+          "denied": 1
+        },
+        "assignment": {
+          "eligible": 84,
+          "targets": 68,
+          "accepted": 50,
+          "correct": 50,
+          "false_links": 0,
+          "false_on_missing": 0,
+          "failed_rows": 0,
+          "failure_codes": {},
+          "precision": 1.0,
+          "coverage": 0.5952380952380952,
+          "recall": 0.7352941176470589,
+          "f1": 0.847457627118644,
+          "seconds": 11.683384583971929,
+          "ms_per_correct": 233.66769167943858,
+          "p50": 11.683384583971929,
+          "p95": 11.683384583971929,
+          "max_case_seconds": 47.363951902021654,
+          "parity": [
+            true,
+            true,
+            true
+          ],
+          "traced_blocks": 1,
+          "peak_kib": 1202452,
+          "loads": 4,
+          "steps": 25,
+          "candidates": 84,
+          "links_to_distractors": 0,
+          "absent_to_distractors": 0,
+          "batches": 1,
+          "denied": 1
+        },
+        "adaptive": {
+          "eligible": 84,
+          "targets": 68,
+          "accepted": 53,
+          "correct": 53,
+          "false_links": 0,
+          "false_on_missing": 0,
+          "failed_rows": 0,
+          "failure_codes": {},
+          "precision": 1.0,
+          "coverage": 0.6309523809523809,
+          "recall": 0.7794117647058824,
+          "f1": 0.8760330578512396,
+          "seconds": 11.554427950992249,
+          "ms_per_correct": 218.00807454702357,
+          "p50": 11.554427950992249,
+          "p95": 11.554427950992249,
+          "max_case_seconds": 44.921778529998846,
+          "parity": [
+            true,
+            true,
+            true
+          ],
+          "traced_blocks": 1,
+          "peak_kib": 1202136,
+          "loads": 4,
+          "steps": 25,
+          "candidates": 84,
+          "links_to_distractors": 0,
+          "absent_to_distractors": 0,
+          "batches": 1,
+          "denied": 1
+        }
+      },
+      "unique": {
+        "lexical": 0,
+        "e5-small": 4,
+        "paraphrase-minilm": 0,
+        "dual_cosine": 0,
+        "consensus": 0,
+        "cascade": 1,
+        "assignment": 0,
+        "adaptive": 0
+      },
+      "delta": {
+        "e5-small": {
+          "lexical": {
+            "gained": 47,
+            "lost": 0,
+            "new_errors": 2,
+            "shared_errors": 0,
+            "avoided_errors": 4
+          },
+          "paraphrase-minilm": {
+            "gained": 19,
+            "lost": 2,
+            "new_errors": 2,
+            "shared_errors": 0,
+            "avoided_errors": 6
+          },
+          "dual_cosine": {
+            "gained": 14,
+            "lost": 2,
+            "new_errors": 2,
+            "shared_errors": 0,
+            "avoided_errors": 4
+          },
+          "consensus": {
+            "gained": 39,
+            "lost": 0,
+            "new_errors": 2,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          },
+          "cascade": {
+            "gained": 5,
+            "lost": 3,
+            "new_errors": 2,
+            "shared_errors": 0,
+            "avoided_errors": 2
+          },
+          "assignment": {
+            "gained": 8,
+            "lost": 2,
+            "new_errors": 2,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          },
+          "adaptive": {
+            "gained": 5,
+            "lost": 2,
+            "new_errors": 2,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          }
+        },
+        "paraphrase-minilm": {
+          "lexical": {
+            "gained": 33,
+            "lost": 3,
+            "new_errors": 6,
+            "shared_errors": 0,
+            "avoided_errors": 4
+          },
+          "e5-small": {
+            "gained": 2,
+            "lost": 19,
+            "new_errors": 6,
+            "shared_errors": 0,
+            "avoided_errors": 2
+          },
+          "dual_cosine": {
+            "gained": 0,
+            "lost": 5,
+            "new_errors": 2,
+            "shared_errors": 4,
+            "avoided_errors": 0
+          },
+          "consensus": {
+            "gained": 22,
+            "lost": 0,
+            "new_errors": 6,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          },
+          "cascade": {
+            "gained": 0,
+            "lost": 15,
+            "new_errors": 4,
+            "shared_errors": 2,
+            "avoided_errors": 0
+          },
+          "assignment": {
+            "gained": 0,
+            "lost": 11,
+            "new_errors": 6,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          },
+          "adaptive": {
+            "gained": 0,
+            "lost": 14,
+            "new_errors": 6,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          }
+        },
+        "dual_cosine": {
+          "lexical": {
+            "gained": 38,
+            "lost": 3,
+            "new_errors": 4,
+            "shared_errors": 0,
+            "avoided_errors": 4
+          },
+          "e5-small": {
+            "gained": 2,
+            "lost": 14,
+            "new_errors": 4,
+            "shared_errors": 0,
+            "avoided_errors": 2
+          },
+          "paraphrase-minilm": {
+            "gained": 5,
+            "lost": 0,
+            "new_errors": 0,
+            "shared_errors": 4,
+            "avoided_errors": 2
+          },
+          "consensus": {
+            "gained": 27,
+            "lost": 0,
+            "new_errors": 4,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          },
+          "cascade": {
+            "gained": 0,
+            "lost": 10,
+            "new_errors": 2,
+            "shared_errors": 2,
+            "avoided_errors": 0
+          },
+          "assignment": {
+            "gained": 1,
+            "lost": 7,
+            "new_errors": 4,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          },
+          "adaptive": {
+            "gained": 0,
+            "lost": 9,
+            "new_errors": 4,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          }
+        },
+        "consensus": {
+          "lexical": {
+            "gained": 13,
+            "lost": 5,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 4
+          },
+          "e5-small": {
+            "gained": 0,
+            "lost": 39,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 2
+          },
+          "paraphrase-minilm": {
+            "gained": 0,
+            "lost": 22,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 6
+          },
+          "dual_cosine": {
+            "gained": 0,
+            "lost": 27,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 4
+          },
+          "cascade": {
+            "gained": 0,
+            "lost": 37,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 2
+          },
+          "assignment": {
+            "gained": 0,
+            "lost": 33,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          },
+          "adaptive": {
+            "gained": 0,
+            "lost": 36,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          }
+        },
+        "cascade": {
+          "lexical": {
+            "gained": 46,
+            "lost": 1,
+            "new_errors": 2,
+            "shared_errors": 0,
+            "avoided_errors": 4
+          },
+          "e5-small": {
+            "gained": 3,
+            "lost": 5,
+            "new_errors": 2,
+            "shared_errors": 0,
+            "avoided_errors": 2
+          },
+          "paraphrase-minilm": {
+            "gained": 15,
+            "lost": 0,
+            "new_errors": 0,
+            "shared_errors": 2,
+            "avoided_errors": 4
+          },
+          "dual_cosine": {
+            "gained": 10,
+            "lost": 0,
+            "new_errors": 0,
+            "shared_errors": 2,
+            "avoided_errors": 2
+          },
+          "consensus": {
+            "gained": 37,
+            "lost": 0,
+            "new_errors": 2,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          },
+          "assignment": {
+            "gained": 4,
+            "lost": 0,
+            "new_errors": 2,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          },
+          "adaptive": {
+            "gained": 1,
+            "lost": 0,
+            "new_errors": 2,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          }
+        },
+        "assignment": {
+          "lexical": {
+            "gained": 42,
+            "lost": 1,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 4
+          },
+          "e5-small": {
+            "gained": 2,
+            "lost": 8,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 2
+          },
+          "paraphrase-minilm": {
+            "gained": 11,
+            "lost": 0,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 6
+          },
+          "dual_cosine": {
+            "gained": 7,
+            "lost": 1,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 4
+          },
+          "consensus": {
+            "gained": 33,
+            "lost": 0,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          },
+          "cascade": {
+            "gained": 0,
+            "lost": 4,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 2
+          },
+          "adaptive": {
+            "gained": 0,
+            "lost": 3,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          }
+        },
+        "adaptive": {
+          "lexical": {
+            "gained": 45,
+            "lost": 1,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 4
+          },
+          "e5-small": {
+            "gained": 2,
+            "lost": 5,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 2
+          },
+          "paraphrase-minilm": {
+            "gained": 14,
+            "lost": 0,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 6
+          },
+          "dual_cosine": {
+            "gained": 9,
+            "lost": 0,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 4
+          },
+          "consensus": {
+            "gained": 36,
+            "lost": 0,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          },
+          "cascade": {
+            "gained": 0,
+            "lost": 1,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 2
+          },
+          "assignment": {
+            "gained": 3,
+            "lost": 0,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          }
+        }
+      },
+      "stages": {
+        "cascade": {
+          "reviewed": 1,
+          "initial": 28,
+          "conflicts": 1,
+          "added": 29,
+          "added_correct": 27
+        },
+        "assignment": {
+          "reviewed": 1,
+          "initial": 28,
+          "conflicts": 1,
+          "added": 23,
+          "added_correct": 23
+        }
+      },
+      "longest_batch": 272.95482153701596,
+      "loss": {
+        "lexical": {
+          "10": 96,
+          "1": 60,
+          "5": 76,
+          "20": 136
+        },
+        "e5-small": {
+          "10": 30,
+          "1": 12,
+          "5": 20,
+          "20": 50
+        },
+        "paraphrase-minilm": {
+          "10": 85,
+          "1": 31,
+          "5": 55,
+          "20": 145
+        },
+        "dual_cosine": {
+          "10": 62,
+          "1": 26,
+          "5": 42,
+          "20": 102
+        },
+        "consensus": {
+          "10": 51,
+          "1": 51,
+          "5": 51,
+          "20": 51
+        },
+        "cascade": {
+          "10": 33,
+          "1": 15,
+          "5": 23,
+          "20": 53
+        },
+        "assignment": {
+          "10": 18,
+          "1": 18,
+          "5": 18,
+          "20": 18
+        },
+        "adaptive": {
+          "10": 15,
+          "1": 15,
+          "5": 15,
+          "20": 15
+        }
+      },
+      "defer_all": 68,
+      "controls": 4,
+      "tiers": {
+        "assignment": 23,
+        "assignment_correct": 23,
+        "consensus": 17,
+        "consensus_correct": 17,
+        "corroborated": 3,
+        "corroborated_correct": 3,
+        "anchor": 10,
+        "anchor_correct": 10
+      }
+    }
+  },
+  "stress": {
+    "gnome-connections": {
+      "evidence": "79eb846894989da18704ed7d6dfa7dcc6d19a467ce136c199a74e696d37863d0",
+      "methods": {
+        "lexical": {
+          "eligible": 59,
+          "targets": 48,
+          "accepted": 11,
+          "correct": 10,
+          "false_links": 1,
+          "false_on_missing": 0,
+          "failed_rows": 0,
+          "failure_codes": {},
+          "precision": 0.9090909090909091,
+          "coverage": 0.1864406779661017,
+          "recall": 0.20833333333333334,
+          "f1": 0.3389830508474576,
+          "seconds": 0.002382114005740732,
+          "ms_per_correct": 0.2382114005740732,
+          "p50": 0.002382114005740732,
+          "p95": 0.002382114005740732,
+          "max_case_seconds": 0.0024143049959093332,
+          "candidates": 48,
+          "links_to_distractors": 0,
+          "absent_to_distractors": 0,
+          "batches": 1,
+          "denied": 0
+        },
+        "e5-small": {
+          "eligible": 59,
+          "targets": 48,
+          "accepted": 38,
+          "correct": 37,
+          "false_links": 1,
+          "false_on_missing": 0,
+          "failed_rows": 0,
+          "failure_codes": {},
+          "precision": 0.9736842105263158,
+          "coverage": 0.6440677966101694,
+          "recall": 0.7708333333333334,
+          "f1": 0.8604651162790697,
+          "seconds": 5.129625662986655,
+          "ms_per_correct": 138.63853143207174,
+          "p50": 5.129625662986655,
+          "p95": 5.129625662986655,
+          "max_case_seconds": 21.420991863997187,
+          "parity": [
+            true,
+            true,
+            true
+          ],
+          "traced_blocks": 1,
+          "peak_kib": 1202756,
+          "loads": 2,
+          "steps": 8,
+          "candidates": 48,
+          "links_to_distractors": 0,
+          "absent_to_distractors": 0,
+          "batches": 1,
+          "denied": 1
+        },
+        "paraphrase-minilm": {
+          "eligible": 59,
+          "targets": 48,
+          "accepted": 42,
+          "correct": 39,
+          "false_links": 3,
+          "false_on_missing": 0,
+          "failed_rows": 0,
+          "failure_codes": {},
+          "precision": 0.9285714285714286,
+          "coverage": 0.711864406779661,
+          "recall": 0.8125,
+          "f1": 0.8666666666666667,
+          "seconds": 5.349860493035521,
+          "ms_per_correct": 137.1759100778339,
+          "p50": 5.349860493035521,
+          "p95": 5.349860493035521,
+          "max_case_seconds": 19.313395598030183,
+          "parity": [
+            true,
+            true,
+            true
+          ],
+          "traced_blocks": 1,
+          "peak_kib": 1201984,
+          "loads": 2,
+          "steps": 8,
+          "candidates": 48,
+          "links_to_distractors": 0,
+          "absent_to_distractors": 0,
+          "batches": 1,
+          "denied": 1
+        },
+        "dual_cosine": {
+          "eligible": 59,
+          "targets": 48,
+          "accepted": 42,
+          "correct": 40,
+          "false_links": 2,
+          "false_on_missing": 0,
+          "failed_rows": 0,
+          "failure_codes": {},
+          "precision": 0.9523809523809523,
+          "coverage": 0.711864406779661,
+          "recall": 0.8333333333333334,
+          "f1": 0.8888888888888888,
+          "seconds": 8.405448981036898,
+          "ms_per_correct": 210.13622452592244,
+          "p50": 8.405448981036898,
+          "p95": 8.405448981036898,
+          "max_case_seconds": 34.273949132999405,
+          "parity": [
+            true,
+            true,
+            true
+          ],
+          "traced_blocks": 1,
+          "peak_kib": 1202900,
+          "loads": 4,
+          "steps": 15,
+          "candidates": 48,
+          "links_to_distractors": 0,
+          "absent_to_distractors": 0,
+          "batches": 1,
+          "denied": 1
+        },
+        "consensus": {
+          "eligible": 59,
+          "targets": 48,
+          "accepted": 18,
+          "correct": 18,
+          "false_links": 0,
+          "false_on_missing": 0,
+          "failed_rows": 0,
+          "failure_codes": {},
+          "precision": 1.0,
+          "coverage": 0.3050847457627119,
+          "recall": 0.375,
+          "f1": 0.5454545454545454,
+          "seconds": 8.091716114024166,
+          "ms_per_correct": 449.5397841124537,
+          "p50": 8.091716114024166,
+          "p95": 8.091716114024166,
+          "max_case_seconds": 33.89323491300456,
+          "parity": [
+            true,
+            true,
+            true
+          ],
+          "traced_blocks": 1,
+          "peak_kib": 1202716,
+          "loads": 4,
+          "steps": 15,
+          "candidates": 48,
+          "links_to_distractors": 0,
+          "absent_to_distractors": 0,
+          "batches": 1,
+          "denied": 1
+        },
+        "cascade": {
+          "eligible": 59,
+          "targets": 48,
+          "accepted": 46,
+          "correct": 44,
+          "false_links": 2,
+          "false_on_missing": 0,
+          "failed_rows": 0,
+          "failure_codes": {},
+          "precision": 0.9565217391304348,
+          "coverage": 0.7796610169491526,
+          "recall": 0.9166666666666666,
+          "f1": 0.9361702127659575,
+          "seconds": 8.593764106975868,
+          "ms_per_correct": 195.31282061308792,
+          "p50": 8.593764106975868,
+          "p95": 8.593764106975868,
+          "max_case_seconds": 35.01139981200686,
+          "parity": [
+            true,
+            true,
+            true
+          ],
+          "traced_blocks": 1,
+          "peak_kib": 1202472,
+          "loads": 4,
+          "steps": 15,
+          "candidates": 48,
+          "links_to_distractors": 0,
+          "absent_to_distractors": 0,
+          "batches": 1,
+          "denied": 1
+        },
+        "assignment": {
+          "eligible": 59,
+          "targets": 48,
+          "accepted": 43,
+          "correct": 43,
+          "false_links": 0,
+          "false_on_missing": 0,
+          "failed_rows": 0,
+          "failure_codes": {},
+          "precision": 1.0,
+          "coverage": 0.7288135593220338,
+          "recall": 0.8958333333333334,
+          "f1": 0.945054945054945,
+          "seconds": 9.531467615975998,
+          "ms_per_correct": 221.66203758083716,
+          "p50": 9.531467615975998,
+          "p95": 9.531467615975998,
+          "max_case_seconds": 37.78431786299916,
+          "parity": [
+            true,
+            true,
+            true
+          ],
+          "traced_blocks": 1,
+          "peak_kib": 1202364,
+          "loads": 4,
+          "steps": 15,
+          "candidates": 48,
+          "links_to_distractors": 0,
+          "absent_to_distractors": 0,
+          "batches": 1,
+          "denied": 1
+        },
+        "adaptive": {
+          "eligible": 59,
+          "targets": 48,
+          "accepted": 43,
+          "correct": 43,
+          "false_links": 0,
+          "false_on_missing": 0,
+          "failed_rows": 0,
+          "failure_codes": {},
+          "precision": 1.0,
+          "coverage": 0.7288135593220338,
+          "recall": 0.8958333333333334,
+          "f1": 0.945054945054945,
+          "seconds": 10.324818918015808,
+          "ms_per_correct": 240.11206786083275,
+          "p50": 10.324818918015808,
+          "p95": 10.324818918015808,
+          "max_case_seconds": 40.431610252009705,
+          "parity": [
+            true,
+            true,
+            true
+          ],
+          "traced_blocks": 1,
+          "peak_kib": 1201952,
+          "loads": 4,
+          "steps": 15,
+          "candidates": 48,
+          "links_to_distractors": 0,
+          "absent_to_distractors": 0,
+          "batches": 1,
+          "denied": 1
+        }
+      },
+      "unique": {
+        "lexical": 0,
+        "e5-small": 1,
+        "paraphrase-minilm": 0,
+        "dual_cosine": 0,
+        "consensus": 0,
+        "cascade": 0,
+        "assignment": 0,
+        "adaptive": 0
+      },
+      "delta": {
+        "e5-small": {
+          "lexical": {
+            "gained": 27,
+            "lost": 0,
+            "new_errors": 1,
+            "shared_errors": 0,
+            "avoided_errors": 1
+          },
+          "paraphrase-minilm": {
+            "gained": 5,
+            "lost": 7,
+            "new_errors": 1,
+            "shared_errors": 0,
+            "avoided_errors": 3
+          },
+          "dual_cosine": {
+            "gained": 5,
+            "lost": 8,
+            "new_errors": 1,
+            "shared_errors": 0,
+            "avoided_errors": 2
+          },
+          "consensus": {
+            "gained": 19,
+            "lost": 0,
+            "new_errors": 1,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          },
+          "cascade": {
+            "gained": 1,
+            "lost": 8,
+            "new_errors": 1,
+            "shared_errors": 0,
+            "avoided_errors": 2
+          },
+          "assignment": {
+            "gained": 1,
+            "lost": 7,
+            "new_errors": 1,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          },
+          "adaptive": {
+            "gained": 1,
+            "lost": 7,
+            "new_errors": 1,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          }
+        },
+        "paraphrase-minilm": {
+          "lexical": {
+            "gained": 30,
+            "lost": 1,
+            "new_errors": 3,
+            "shared_errors": 0,
+            "avoided_errors": 1
+          },
+          "e5-small": {
+            "gained": 7,
+            "lost": 5,
+            "new_errors": 3,
+            "shared_errors": 0,
+            "avoided_errors": 1
+          },
+          "dual_cosine": {
+            "gained": 0,
+            "lost": 1,
+            "new_errors": 1,
+            "shared_errors": 2,
+            "avoided_errors": 0
+          },
+          "consensus": {
+            "gained": 21,
+            "lost": 0,
+            "new_errors": 3,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          },
+          "cascade": {
+            "gained": 0,
+            "lost": 5,
+            "new_errors": 1,
+            "shared_errors": 2,
+            "avoided_errors": 0
+          },
+          "assignment": {
+            "gained": 0,
+            "lost": 4,
+            "new_errors": 3,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          },
+          "adaptive": {
+            "gained": 0,
+            "lost": 4,
+            "new_errors": 3,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          }
+        },
+        "dual_cosine": {
+          "lexical": {
+            "gained": 31,
+            "lost": 1,
+            "new_errors": 2,
+            "shared_errors": 0,
+            "avoided_errors": 1
+          },
+          "e5-small": {
+            "gained": 8,
+            "lost": 5,
+            "new_errors": 2,
+            "shared_errors": 0,
+            "avoided_errors": 1
+          },
+          "paraphrase-minilm": {
+            "gained": 1,
+            "lost": 0,
+            "new_errors": 0,
+            "shared_errors": 2,
+            "avoided_errors": 1
+          },
+          "consensus": {
+            "gained": 22,
+            "lost": 0,
+            "new_errors": 2,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          },
+          "cascade": {
+            "gained": 0,
+            "lost": 4,
+            "new_errors": 0,
+            "shared_errors": 2,
+            "avoided_errors": 0
+          },
+          "assignment": {
+            "gained": 1,
+            "lost": 4,
+            "new_errors": 2,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          },
+          "adaptive": {
+            "gained": 1,
+            "lost": 4,
+            "new_errors": 2,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          }
+        },
+        "consensus": {
+          "lexical": {
+            "gained": 11,
+            "lost": 3,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 1
+          },
+          "e5-small": {
+            "gained": 0,
+            "lost": 19,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 1
+          },
+          "paraphrase-minilm": {
+            "gained": 0,
+            "lost": 21,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 3
+          },
+          "dual_cosine": {
+            "gained": 0,
+            "lost": 22,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 2
+          },
+          "cascade": {
+            "gained": 0,
+            "lost": 26,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 2
+          },
+          "assignment": {
+            "gained": 0,
+            "lost": 25,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          },
+          "adaptive": {
+            "gained": 0,
+            "lost": 25,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          }
+        },
+        "cascade": {
+          "lexical": {
+            "gained": 34,
+            "lost": 0,
+            "new_errors": 2,
+            "shared_errors": 0,
+            "avoided_errors": 1
+          },
+          "e5-small": {
+            "gained": 8,
+            "lost": 1,
+            "new_errors": 2,
+            "shared_errors": 0,
+            "avoided_errors": 1
+          },
+          "paraphrase-minilm": {
+            "gained": 5,
+            "lost": 0,
+            "new_errors": 0,
+            "shared_errors": 2,
+            "avoided_errors": 1
+          },
+          "dual_cosine": {
+            "gained": 4,
+            "lost": 0,
+            "new_errors": 0,
+            "shared_errors": 2,
+            "avoided_errors": 0
+          },
+          "consensus": {
+            "gained": 26,
+            "lost": 0,
+            "new_errors": 2,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          },
+          "assignment": {
+            "gained": 1,
+            "lost": 0,
+            "new_errors": 2,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          },
+          "adaptive": {
+            "gained": 1,
+            "lost": 0,
+            "new_errors": 2,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          }
+        },
+        "assignment": {
+          "lexical": {
+            "gained": 33,
+            "lost": 0,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 1
+          },
+          "e5-small": {
+            "gained": 7,
+            "lost": 1,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 1
+          },
+          "paraphrase-minilm": {
+            "gained": 4,
+            "lost": 0,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 3
+          },
+          "dual_cosine": {
+            "gained": 4,
+            "lost": 1,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 2
+          },
+          "consensus": {
+            "gained": 25,
+            "lost": 0,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          },
+          "cascade": {
+            "gained": 0,
+            "lost": 1,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 2
+          },
+          "adaptive": {
+            "gained": 0,
+            "lost": 0,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          }
+        },
+        "adaptive": {
+          "lexical": {
+            "gained": 33,
+            "lost": 0,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 1
+          },
+          "e5-small": {
+            "gained": 7,
+            "lost": 1,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 1
+          },
+          "paraphrase-minilm": {
+            "gained": 4,
+            "lost": 0,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 3
+          },
+          "dual_cosine": {
+            "gained": 4,
+            "lost": 1,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 2
+          },
+          "consensus": {
+            "gained": 25,
+            "lost": 0,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          },
+          "cascade": {
+            "gained": 0,
+            "lost": 1,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 2
+          },
+          "assignment": {
+            "gained": 0,
+            "lost": 0,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          }
+        }
+      },
+      "stages": {
+        "cascade": {
+          "reviewed": 1,
+          "initial": 23,
+          "conflicts": 0,
+          "added": 23,
+          "added_correct": 21
+        },
+        "assignment": {
+          "reviewed": 1,
+          "initial": 23,
+          "conflicts": 0,
+          "added": 20,
+          "added_correct": 20
+        }
+      },
+      "longest_batch": 222.13131374004297,
+      "loss": {
+        "lexical": {
+          "10": 47,
+          "1": 38,
+          "5": 42,
+          "20": 57
+        },
+        "e5-small": {
+          "10": 20,
+          "1": 11,
+          "5": 15,
+          "20": 30
+        },
+        "paraphrase-minilm": {
+          "10": 36,
+          "1": 9,
+          "5": 21,
+          "20": 66
+        },
+        "dual_cosine": {
+          "10": 26,
+          "1": 8,
+          "5": 16,
+          "20": 46
+        },
+        "consensus": {
+          "10": 30,
+          "1": 30,
+          "5": 30,
+          "20": 30
+        },
+        "cascade": {
+          "10": 22,
+          "1": 4,
+          "5": 12,
+          "20": 42
+        },
+        "assignment": {
+          "10": 5,
+          "1": 5,
+          "5": 5,
+          "20": 5
+        },
+        "adaptive": {
+          "10": 5,
+          "1": 5,
+          "5": 5,
+          "20": 5
+        }
+      },
+      "defer_all": 48,
+      "controls": 4,
+      "tiers": {
+        "assignment": 20,
+        "assignment_correct": 20,
+        "consensus": 18,
+        "consensus_correct": 18,
+        "anchor": 5,
+        "anchor_correct": 5
+      }
+    },
+    "gettext-runtime": {
+      "evidence": "90d1656c32ec6684399ceb6523fcb038eb4bc65a92b83cd280aa0cbf40c57a0d",
+      "methods": {
+        "lexical": {
+          "eligible": 46,
+          "targets": 37,
+          "accepted": 12,
+          "correct": 10,
+          "false_links": 2,
+          "false_on_missing": 0,
+          "failed_rows": 0,
+          "failure_codes": {},
+          "precision": 0.8333333333333334,
+          "coverage": 0.2608695652173913,
+          "recall": 0.2702702702702703,
+          "f1": 0.40816326530612246,
+          "seconds": 0.002866445982363075,
+          "ms_per_correct": 0.2866445982363075,
+          "p50": 0.002866445982363075,
+          "p95": 0.002866445982363075,
+          "max_case_seconds": 0.0029103399720042944,
+          "candidates": 37,
+          "links_to_distractors": 0,
+          "absent_to_distractors": 0,
+          "batches": 1,
+          "denied": 0
+        },
+        "e5-small": {
+          "eligible": 46,
+          "targets": 37,
+          "accepted": 36,
+          "correct": 36,
+          "false_links": 0,
+          "false_on_missing": 0,
+          "failed_rows": 0,
+          "failure_codes": {},
+          "precision": 1.0,
+          "coverage": 0.782608695652174,
+          "recall": 0.972972972972973,
+          "f1": 0.9863013698630136,
+          "seconds": 6.061981114966329,
+          "ms_per_correct": 168.38836430462027,
+          "p50": 6.061981114966329,
+          "p95": 6.061981114966329,
+          "max_case_seconds": 21.568843259999994,
+          "parity": [
+            true,
+            true,
+            true
+          ],
+          "traced_blocks": 1,
+          "peak_kib": 1202016,
+          "loads": 2,
+          "steps": 7,
+          "candidates": 37,
+          "links_to_distractors": 0,
+          "absent_to_distractors": 0,
+          "batches": 1,
+          "denied": 1
+        },
+        "paraphrase-minilm": {
+          "eligible": 46,
+          "targets": 37,
+          "accepted": 36,
+          "correct": 34,
+          "false_links": 2,
+          "false_on_missing": 1,
+          "failed_rows": 0,
+          "failure_codes": {},
+          "precision": 0.9444444444444444,
+          "coverage": 0.782608695652174,
+          "recall": 0.918918918918919,
+          "f1": 0.9315068493150684,
+          "seconds": 4.892370429006405,
+          "ms_per_correct": 143.8932479119531,
+          "p50": 4.892370429006405,
+          "p95": 4.892370429006405,
+          "max_case_seconds": 19.420014065981377,
+          "parity": [
+            true,
+            true,
+            true
+          ],
+          "traced_blocks": 1,
+          "peak_kib": 1202632,
+          "loads": 2,
+          "steps": 7,
+          "candidates": 37,
+          "links_to_distractors": 0,
+          "absent_to_distractors": 0,
+          "batches": 1,
+          "denied": 1
+        },
+        "dual_cosine": {
+          "eligible": 46,
+          "targets": 37,
+          "accepted": 36,
+          "correct": 35,
+          "false_links": 1,
+          "false_on_missing": 1,
+          "failed_rows": 0,
+          "failure_codes": {},
+          "precision": 0.9722222222222222,
+          "coverage": 0.782608695652174,
+          "recall": 0.9459459459459459,
+          "f1": 0.958904109589041,
+          "seconds": 10.807019575033337,
+          "ms_per_correct": 308.7719878580953,
+          "p50": 10.807019575033337,
+          "p95": 10.807019575033337,
+          "max_case_seconds": 38.96849275904242,
+          "parity": [
+            true,
+            true,
+            true
+          ],
+          "traced_blocks": 1,
+          "peak_kib": 1202336,
+          "loads": 4,
+          "steps": 13,
+          "candidates": 37,
+          "links_to_distractors": 0,
+          "absent_to_distractors": 0,
+          "batches": 1,
+          "denied": 1
+        },
+        "consensus": {
+          "eligible": 46,
+          "targets": 37,
+          "accepted": 21,
+          "correct": 21,
+          "false_links": 0,
+          "false_on_missing": 0,
+          "failed_rows": 0,
+          "failure_codes": {},
+          "precision": 1.0,
+          "coverage": 0.45652173913043476,
+          "recall": 0.5675675675675675,
+          "f1": 0.7241379310344828,
+          "seconds": 9.047062971047126,
+          "ms_per_correct": 430.81252243081553,
+          "p50": 9.047062971047126,
+          "p95": 9.047062971047126,
+          "max_case_seconds": 35.179104545968585,
+          "parity": [
+            true,
+            true,
+            true
+          ],
+          "traced_blocks": 1,
+          "peak_kib": 1202632,
+          "loads": 4,
+          "steps": 13,
+          "candidates": 37,
+          "links_to_distractors": 0,
+          "absent_to_distractors": 0,
+          "batches": 1,
+          "denied": 1
+        },
+        "cascade": {
+          "eligible": 46,
+          "targets": 37,
+          "accepted": 36,
+          "correct": 36,
+          "false_links": 0,
+          "false_on_missing": 0,
+          "failed_rows": 0,
+          "failure_codes": {},
+          "precision": 1.0,
+          "coverage": 0.782608695652174,
+          "recall": 0.972972972972973,
+          "f1": 0.9863013698630136,
+          "seconds": 9.314067101979163,
+          "ms_per_correct": 258.72408616608783,
+          "p50": 9.314067101979163,
+          "p95": 9.314067101979163,
+          "max_case_seconds": 35.25816044199746,
+          "parity": [
+            true,
+            true,
+            true
+          ],
+          "traced_blocks": 1,
+          "peak_kib": 1202840,
+          "loads": 4,
+          "steps": 13,
+          "candidates": 37,
+          "links_to_distractors": 0,
+          "absent_to_distractors": 0,
+          "batches": 1,
+          "denied": 1
+        },
+        "assignment": {
+          "eligible": 46,
+          "targets": 37,
+          "accepted": 34,
+          "correct": 34,
+          "false_links": 0,
+          "false_on_missing": 0,
+          "failed_rows": 0,
+          "failure_codes": {},
+          "precision": 1.0,
+          "coverage": 0.7391304347826086,
+          "recall": 0.918918918918919,
+          "f1": 0.9577464788732394,
+          "seconds": 8.933989839977585,
+          "ms_per_correct": 262.76440705816424,
+          "p50": 8.933989839977585,
+          "p95": 8.933989839977585,
+          "max_case_seconds": 36.048739433987066,
+          "parity": [
+            true,
+            true,
+            true
+          ],
+          "traced_blocks": 1,
+          "peak_kib": 1202496,
+          "loads": 4,
+          "steps": 13,
+          "candidates": 37,
+          "links_to_distractors": 0,
+          "absent_to_distractors": 0,
+          "batches": 1,
+          "denied": 1
+        },
+        "adaptive": {
+          "eligible": 46,
+          "targets": 37,
+          "accepted": 36,
+          "correct": 36,
+          "false_links": 0,
+          "false_on_missing": 0,
+          "failed_rows": 0,
+          "failure_codes": {},
+          "precision": 1.0,
+          "coverage": 0.782608695652174,
+          "recall": 0.972972972972973,
+          "f1": 0.9863013698630136,
+          "seconds": 9.893074494029861,
+          "ms_per_correct": 274.8076248341628,
+          "p50": 9.893074494029861,
+          "p95": 9.893074494029861,
+          "max_case_seconds": 38.34781787998509,
+          "parity": [
+            true,
+            true,
+            true
+          ],
+          "traced_blocks": 1,
+          "peak_kib": 1202572,
+          "loads": 4,
+          "steps": 13,
+          "candidates": 37,
+          "links_to_distractors": 0,
+          "absent_to_distractors": 0,
+          "batches": 1,
+          "denied": 1
+        }
+      },
+      "unique": {
+        "lexical": 0,
+        "e5-small": 0,
+        "paraphrase-minilm": 0,
+        "dual_cosine": 0,
+        "consensus": 0,
+        "cascade": 0,
+        "assignment": 0,
+        "adaptive": 0
+      },
+      "delta": {
+        "e5-small": {
+          "lexical": {
+            "gained": 26,
+            "lost": 0,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 2
+          },
+          "paraphrase-minilm": {
+            "gained": 2,
+            "lost": 0,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 2
+          },
+          "dual_cosine": {
+            "gained": 1,
+            "lost": 0,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 1
+          },
+          "consensus": {
+            "gained": 15,
+            "lost": 0,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          },
+          "cascade": {
+            "gained": 0,
+            "lost": 0,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          },
+          "assignment": {
+            "gained": 2,
+            "lost": 0,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          },
+          "adaptive": {
+            "gained": 0,
+            "lost": 0,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          }
+        },
+        "paraphrase-minilm": {
+          "lexical": {
+            "gained": 24,
+            "lost": 0,
+            "new_errors": 2,
+            "shared_errors": 0,
+            "avoided_errors": 2
+          },
+          "e5-small": {
+            "gained": 0,
+            "lost": 2,
+            "new_errors": 2,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          },
+          "dual_cosine": {
+            "gained": 0,
+            "lost": 1,
+            "new_errors": 1,
+            "shared_errors": 1,
+            "avoided_errors": 0
+          },
+          "consensus": {
+            "gained": 13,
+            "lost": 0,
+            "new_errors": 2,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          },
+          "cascade": {
+            "gained": 0,
+            "lost": 2,
+            "new_errors": 2,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          },
+          "assignment": {
+            "gained": 0,
+            "lost": 0,
+            "new_errors": 2,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          },
+          "adaptive": {
+            "gained": 0,
+            "lost": 2,
+            "new_errors": 2,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          }
+        },
+        "dual_cosine": {
+          "lexical": {
+            "gained": 25,
+            "lost": 0,
+            "new_errors": 1,
+            "shared_errors": 0,
+            "avoided_errors": 2
+          },
+          "e5-small": {
+            "gained": 0,
+            "lost": 1,
+            "new_errors": 1,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          },
+          "paraphrase-minilm": {
+            "gained": 1,
+            "lost": 0,
+            "new_errors": 0,
+            "shared_errors": 1,
+            "avoided_errors": 1
+          },
+          "consensus": {
+            "gained": 14,
+            "lost": 0,
+            "new_errors": 1,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          },
+          "cascade": {
+            "gained": 0,
+            "lost": 1,
+            "new_errors": 1,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          },
+          "assignment": {
+            "gained": 1,
+            "lost": 0,
+            "new_errors": 1,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          },
+          "adaptive": {
+            "gained": 0,
+            "lost": 1,
+            "new_errors": 1,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          }
+        },
+        "consensus": {
+          "lexical": {
+            "gained": 12,
+            "lost": 1,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 2
+          },
+          "e5-small": {
+            "gained": 0,
+            "lost": 15,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          },
+          "paraphrase-minilm": {
+            "gained": 0,
+            "lost": 13,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 2
+          },
+          "dual_cosine": {
+            "gained": 0,
+            "lost": 14,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 1
+          },
+          "cascade": {
+            "gained": 0,
+            "lost": 15,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          },
+          "assignment": {
+            "gained": 0,
+            "lost": 13,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          },
+          "adaptive": {
+            "gained": 0,
+            "lost": 15,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          }
+        },
+        "cascade": {
+          "lexical": {
+            "gained": 26,
+            "lost": 0,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 2
+          },
+          "e5-small": {
+            "gained": 0,
+            "lost": 0,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          },
+          "paraphrase-minilm": {
+            "gained": 2,
+            "lost": 0,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 2
+          },
+          "dual_cosine": {
+            "gained": 1,
+            "lost": 0,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 1
+          },
+          "consensus": {
+            "gained": 15,
+            "lost": 0,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          },
+          "assignment": {
+            "gained": 2,
+            "lost": 0,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          },
+          "adaptive": {
+            "gained": 0,
+            "lost": 0,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          }
+        },
+        "assignment": {
+          "lexical": {
+            "gained": 24,
+            "lost": 0,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 2
+          },
+          "e5-small": {
+            "gained": 0,
+            "lost": 2,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          },
+          "paraphrase-minilm": {
+            "gained": 0,
+            "lost": 0,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 2
+          },
+          "dual_cosine": {
+            "gained": 0,
+            "lost": 1,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 1
+          },
+          "consensus": {
+            "gained": 13,
+            "lost": 0,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          },
+          "cascade": {
+            "gained": 0,
+            "lost": 2,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          },
+          "adaptive": {
+            "gained": 0,
+            "lost": 2,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          }
+        },
+        "adaptive": {
+          "lexical": {
+            "gained": 26,
+            "lost": 0,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 2
+          },
+          "e5-small": {
+            "gained": 0,
+            "lost": 0,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          },
+          "paraphrase-minilm": {
+            "gained": 2,
+            "lost": 0,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 2
+          },
+          "dual_cosine": {
+            "gained": 1,
+            "lost": 0,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 1
+          },
+          "consensus": {
+            "gained": 15,
+            "lost": 0,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          },
+          "cascade": {
+            "gained": 0,
+            "lost": 0,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          },
+          "assignment": {
+            "gained": 2,
+            "lost": 0,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          }
+        }
+      },
+      "stages": {
+        "cascade": {
+          "reviewed": 1,
+          "initial": 21,
+          "conflicts": 0,
+          "added": 15,
+          "added_correct": 15
+        },
+        "assignment": {
+          "reviewed": 1,
+          "initial": 21,
+          "conflicts": 0,
+          "added": 13,
+          "added_correct": 13
+        }
+      },
+      "longest_batch": 224.794082726934,
+      "loss": {
+        "lexical": {
+          "10": 45,
+          "1": 27,
+          "5": 35,
+          "20": 65
+        },
+        "e5-small": {
+          "10": 1,
+          "1": 1,
+          "5": 1,
+          "20": 1
+        },
+        "paraphrase-minilm": {
+          "10": 22,
+          "1": 4,
+          "5": 12,
+          "20": 42
+        },
+        "dual_cosine": {
+          "10": 12,
+          "1": 3,
+          "5": 7,
+          "20": 22
+        },
+        "consensus": {
+          "10": 16,
+          "1": 16,
+          "5": 16,
+          "20": 16
+        },
+        "cascade": {
+          "10": 1,
+          "1": 1,
+          "5": 1,
+          "20": 1
+        },
+        "assignment": {
+          "10": 3,
+          "1": 3,
+          "5": 3,
+          "20": 3
+        },
+        "adaptive": {
+          "10": 1,
+          "1": 1,
+          "5": 1,
+          "20": 1
+        }
+      },
+      "defer_all": 37,
+      "controls": 4,
+      "tiers": {
+        "consensus": 21,
+        "consensus_correct": 21,
+        "assignment": 13,
+        "assignment_correct": 13,
+        "corroborated": 2,
+        "corroborated_correct": 2
+      }
+    },
+    "keditbookmarks": {
+      "evidence": "b81da3fa64be3dd7e5fed0ab9d316bfef5de719d90d3901c35db9d66f1e96e5b",
+      "methods": {
+        "lexical": {
+          "eligible": 84,
+          "targets": 68,
+          "accepted": 12,
+          "correct": 9,
+          "false_links": 3,
+          "false_on_missing": 0,
+          "failed_rows": 0,
+          "failure_codes": {},
+          "precision": 0.75,
+          "coverage": 0.14285714285714285,
+          "recall": 0.1323529411764706,
+          "f1": 0.225,
+          "seconds": 0.002720412041526288,
+          "ms_per_correct": 0.30226800461403197,
+          "p50": 0.002720412041526288,
+          "p95": 0.002720412041526288,
+          "max_case_seconds": 0.002752491971477866,
+          "candidates": 68,
+          "links_to_distractors": 0,
+          "absent_to_distractors": 0,
+          "batches": 1,
+          "denied": 0
+        },
+        "e5-small": {
+          "eligible": 84,
+          "targets": 68,
+          "accepted": 58,
+          "correct": 56,
+          "false_links": 2,
+          "false_on_missing": 0,
+          "failed_rows": 0,
+          "failure_codes": {},
+          "precision": 0.9655172413793104,
+          "coverage": 0.6904761904761905,
+          "recall": 0.8235294117647058,
+          "f1": 0.8888888888888888,
+          "seconds": 4.290026200993452,
+          "ms_per_correct": 76.60761073202593,
+          "p50": 4.290026200993452,
+          "p95": 4.290026200993452,
+          "max_case_seconds": 18.037197542958893,
+          "parity": [
+            true,
+            true,
+            true
+          ],
+          "traced_blocks": 1,
+          "peak_kib": 1202848,
+          "loads": 2,
+          "steps": 12,
+          "candidates": 68,
+          "links_to_distractors": 0,
+          "absent_to_distractors": 0,
+          "batches": 1,
+          "denied": 1
+        },
+        "paraphrase-minilm": {
+          "eligible": 84,
+          "targets": 68,
+          "accepted": 45,
+          "correct": 41,
+          "false_links": 4,
+          "false_on_missing": 2,
+          "failed_rows": 0,
+          "failure_codes": {},
+          "precision": 0.9111111111111111,
+          "coverage": 0.5357142857142857,
+          "recall": 0.6029411764705882,
+          "f1": 0.7256637168141593,
+          "seconds": 4.514328980003484,
+          "ms_per_correct": 110.10558487813374,
+          "p50": 4.514328980003484,
+          "p95": 4.514328980003484,
+          "max_case_seconds": 17.651492525998037,
+          "parity": [
+            true,
+            true,
+            true
+          ],
+          "traced_blocks": 1,
+          "peak_kib": 1202560,
+          "loads": 2,
+          "steps": 12,
+          "candidates": 68,
+          "links_to_distractors": 0,
+          "absent_to_distractors": 0,
+          "batches": 1,
+          "denied": 1
+        },
+        "dual_cosine": {
+          "eligible": 84,
+          "targets": 68,
+          "accepted": 48,
+          "correct": 46,
+          "false_links": 2,
+          "false_on_missing": 2,
+          "failed_rows": 0,
+          "failure_codes": {},
+          "precision": 0.9583333333333334,
+          "coverage": 0.5714285714285714,
+          "recall": 0.6764705882352942,
+          "f1": 0.7931034482758621,
+          "seconds": 9.622098936000839,
+          "ms_per_correct": 209.1760638261052,
+          "p50": 9.622098936000839,
+          "p95": 9.622098936000839,
+          "max_case_seconds": 39.892767856945284,
+          "parity": [
+            true,
+            true,
+            true
+          ],
+          "traced_blocks": 1,
+          "peak_kib": 1202872,
+          "loads": 4,
+          "steps": 23,
+          "candidates": 68,
+          "links_to_distractors": 0,
+          "absent_to_distractors": 0,
+          "batches": 1,
+          "denied": 1
+        },
+        "consensus": {
+          "eligible": 84,
+          "targets": 68,
+          "accepted": 21,
+          "correct": 21,
+          "false_links": 0,
+          "false_on_missing": 0,
+          "failed_rows": 0,
+          "failure_codes": {},
+          "precision": 1.0,
+          "coverage": 0.25,
+          "recall": 0.3088235294117647,
+          "f1": 0.47191011235955055,
+          "seconds": 10.330316036997829,
+          "ms_per_correct": 491.9198112856109,
+          "p50": 10.330316036997829,
+          "p95": 10.330316036997829,
+          "max_case_seconds": 40.629366993031,
+          "parity": [
+            true,
+            true,
+            true
+          ],
+          "traced_blocks": 1,
+          "peak_kib": 1202464,
+          "loads": 4,
+          "steps": 23,
+          "candidates": 68,
+          "links_to_distractors": 0,
+          "absent_to_distractors": 0,
+          "batches": 1,
+          "denied": 1
+        },
+        "cascade": {
+          "eligible": 84,
+          "targets": 68,
+          "accepted": 56,
+          "correct": 54,
+          "false_links": 2,
+          "false_on_missing": 2,
+          "failed_rows": 0,
+          "failure_codes": {},
+          "precision": 0.9642857142857143,
+          "coverage": 0.6666666666666666,
+          "recall": 0.7941176470588235,
+          "f1": 0.8709677419354839,
+          "seconds": 10.705097969970666,
+          "ms_per_correct": 198.2425549994568,
+          "p50": 10.705097969970666,
+          "p95": 10.705097969970666,
+          "max_case_seconds": 39.28092381404713,
+          "parity": [
+            true,
+            true,
+            true
+          ],
+          "traced_blocks": 1,
+          "peak_kib": 1202664,
+          "loads": 4,
+          "steps": 23,
+          "candidates": 68,
+          "links_to_distractors": 0,
+          "absent_to_distractors": 0,
+          "batches": 1,
+          "denied": 1
+        },
+        "assignment": {
+          "eligible": 84,
+          "targets": 68,
+          "accepted": 52,
+          "correct": 52,
+          "false_links": 0,
+          "false_on_missing": 0,
+          "failed_rows": 0,
+          "failure_codes": {},
+          "precision": 1.0,
+          "coverage": 0.6190476190476191,
+          "recall": 0.7647058823529411,
+          "f1": 0.8666666666666667,
+          "seconds": 8.770925864053424,
+          "ms_per_correct": 168.67165123179663,
+          "p50": 8.770925864053424,
+          "p95": 8.770925864053424,
+          "max_case_seconds": 35.29269464901881,
+          "parity": [
+            true,
+            true,
+            true
+          ],
+          "traced_blocks": 1,
+          "peak_kib": 1202588,
+          "loads": 4,
+          "steps": 23,
+          "candidates": 68,
+          "links_to_distractors": 0,
+          "absent_to_distractors": 0,
+          "batches": 1,
+          "denied": 1
+        },
+        "adaptive": {
+          "eligible": 84,
+          "targets": 68,
+          "accepted": 53,
+          "correct": 53,
+          "false_links": 0,
+          "false_on_missing": 0,
+          "failed_rows": 0,
+          "failure_codes": {},
+          "precision": 1.0,
+          "coverage": 0.6309523809523809,
+          "recall": 0.7794117647058824,
+          "f1": 0.8760330578512396,
+          "seconds": 9.085289518989157,
+          "ms_per_correct": 171.42055696205958,
+          "p50": 9.085289518989157,
+          "p95": 9.085289518989157,
+          "max_case_seconds": 34.9405488629709,
+          "parity": [
+            true,
+            true,
+            true
+          ],
+          "traced_blocks": 1,
+          "peak_kib": 1202276,
+          "loads": 4,
+          "steps": 23,
+          "candidates": 68,
+          "links_to_distractors": 0,
+          "absent_to_distractors": 0,
+          "batches": 1,
+          "denied": 1
+        }
+      },
+      "unique": {
+        "lexical": 0,
+        "e5-small": 3,
+        "paraphrase-minilm": 0,
+        "dual_cosine": 0,
+        "consensus": 0,
+        "cascade": 1,
+        "assignment": 0,
+        "adaptive": 0
+      },
+      "delta": {
+        "e5-small": {
+          "lexical": {
+            "gained": 47,
+            "lost": 0,
+            "new_errors": 2,
+            "shared_errors": 0,
+            "avoided_errors": 3
+          },
+          "paraphrase-minilm": {
+            "gained": 17,
+            "lost": 2,
+            "new_errors": 2,
+            "shared_errors": 0,
+            "avoided_errors": 4
+          },
+          "dual_cosine": {
+            "gained": 12,
+            "lost": 2,
+            "new_errors": 2,
+            "shared_errors": 0,
+            "avoided_errors": 2
+          },
+          "consensus": {
+            "gained": 35,
+            "lost": 0,
+            "new_errors": 2,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          },
+          "cascade": {
+            "gained": 5,
+            "lost": 3,
+            "new_errors": 2,
+            "shared_errors": 0,
+            "avoided_errors": 2
+          },
+          "assignment": {
+            "gained": 6,
+            "lost": 2,
+            "new_errors": 2,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          },
+          "adaptive": {
+            "gained": 5,
+            "lost": 2,
+            "new_errors": 2,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          }
+        },
+        "paraphrase-minilm": {
+          "lexical": {
+            "gained": 34,
+            "lost": 2,
+            "new_errors": 4,
+            "shared_errors": 0,
+            "avoided_errors": 3
+          },
+          "e5-small": {
+            "gained": 2,
+            "lost": 17,
+            "new_errors": 4,
+            "shared_errors": 0,
+            "avoided_errors": 2
+          },
+          "dual_cosine": {
+            "gained": 0,
+            "lost": 5,
+            "new_errors": 2,
+            "shared_errors": 2,
+            "avoided_errors": 0
+          },
+          "consensus": {
+            "gained": 20,
+            "lost": 0,
+            "new_errors": 4,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          },
+          "cascade": {
+            "gained": 1,
+            "lost": 14,
+            "new_errors": 3,
+            "shared_errors": 1,
+            "avoided_errors": 1
+          },
+          "assignment": {
+            "gained": 1,
+            "lost": 12,
+            "new_errors": 4,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          },
+          "adaptive": {
+            "gained": 1,
+            "lost": 13,
+            "new_errors": 4,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          }
+        },
+        "dual_cosine": {
+          "lexical": {
+            "gained": 39,
+            "lost": 2,
+            "new_errors": 2,
+            "shared_errors": 0,
+            "avoided_errors": 3
+          },
+          "e5-small": {
+            "gained": 2,
+            "lost": 12,
+            "new_errors": 2,
+            "shared_errors": 0,
+            "avoided_errors": 2
+          },
+          "paraphrase-minilm": {
+            "gained": 5,
+            "lost": 0,
+            "new_errors": 0,
+            "shared_errors": 2,
+            "avoided_errors": 2
+          },
+          "consensus": {
+            "gained": 25,
+            "lost": 0,
+            "new_errors": 2,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          },
+          "cascade": {
+            "gained": 2,
+            "lost": 10,
+            "new_errors": 1,
+            "shared_errors": 1,
+            "avoided_errors": 1
+          },
+          "assignment": {
+            "gained": 2,
+            "lost": 8,
+            "new_errors": 2,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          },
+          "adaptive": {
+            "gained": 2,
+            "lost": 9,
+            "new_errors": 2,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          }
+        },
+        "consensus": {
+          "lexical": {
+            "gained": 16,
+            "lost": 4,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 3
+          },
+          "e5-small": {
+            "gained": 0,
+            "lost": 35,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 2
+          },
+          "paraphrase-minilm": {
+            "gained": 0,
+            "lost": 20,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 4
+          },
+          "dual_cosine": {
+            "gained": 0,
+            "lost": 25,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 2
+          },
+          "cascade": {
+            "gained": 0,
+            "lost": 33,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 2
+          },
+          "assignment": {
+            "gained": 0,
+            "lost": 31,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          },
+          "adaptive": {
+            "gained": 0,
+            "lost": 32,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          }
+        },
+        "cascade": {
+          "lexical": {
+            "gained": 45,
+            "lost": 0,
+            "new_errors": 2,
+            "shared_errors": 0,
+            "avoided_errors": 3
+          },
+          "e5-small": {
+            "gained": 3,
+            "lost": 5,
+            "new_errors": 2,
+            "shared_errors": 0,
+            "avoided_errors": 2
+          },
+          "paraphrase-minilm": {
+            "gained": 14,
+            "lost": 1,
+            "new_errors": 1,
+            "shared_errors": 1,
+            "avoided_errors": 3
+          },
+          "dual_cosine": {
+            "gained": 10,
+            "lost": 2,
+            "new_errors": 1,
+            "shared_errors": 1,
+            "avoided_errors": 1
+          },
+          "consensus": {
+            "gained": 33,
+            "lost": 0,
+            "new_errors": 2,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          },
+          "assignment": {
+            "gained": 2,
+            "lost": 0,
+            "new_errors": 2,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          },
+          "adaptive": {
+            "gained": 1,
+            "lost": 0,
+            "new_errors": 2,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          }
+        },
+        "assignment": {
+          "lexical": {
+            "gained": 43,
+            "lost": 0,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 3
+          },
+          "e5-small": {
+            "gained": 2,
+            "lost": 6,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 2
+          },
+          "paraphrase-minilm": {
+            "gained": 12,
+            "lost": 1,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 4
+          },
+          "dual_cosine": {
+            "gained": 8,
+            "lost": 2,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 2
+          },
+          "consensus": {
+            "gained": 31,
+            "lost": 0,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          },
+          "cascade": {
+            "gained": 0,
+            "lost": 2,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 2
+          },
+          "adaptive": {
+            "gained": 0,
+            "lost": 1,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          }
+        },
+        "adaptive": {
+          "lexical": {
+            "gained": 44,
+            "lost": 0,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 3
+          },
+          "e5-small": {
+            "gained": 2,
+            "lost": 5,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 2
+          },
+          "paraphrase-minilm": {
+            "gained": 13,
+            "lost": 1,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 4
+          },
+          "dual_cosine": {
+            "gained": 9,
+            "lost": 2,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 2
+          },
+          "consensus": {
+            "gained": 32,
+            "lost": 0,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          },
+          "cascade": {
+            "gained": 0,
+            "lost": 1,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 2
+          },
+          "assignment": {
+            "gained": 1,
+            "lost": 0,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 0
+          }
+        }
+      },
+      "stages": {
+        "cascade": {
+          "reviewed": 1,
+          "initial": 33,
+          "conflicts": 1,
+          "added": 24,
+          "added_correct": 22
+        },
+        "assignment": {
+          "reviewed": 1,
+          "initial": 33,
+          "conflicts": 1,
+          "added": 20,
+          "added_correct": 20
+        }
+      },
+      "longest_batch": 225.72774473694153,
+      "loss": {
+        "lexical": {
+          "10": 86,
+          "1": 59,
+          "5": 71,
+          "20": 116
+        },
+        "e5-small": {
+          "10": 30,
+          "1": 12,
+          "5": 20,
+          "20": 50
+        },
+        "paraphrase-minilm": {
+          "10": 65,
+          "1": 29,
+          "5": 45,
+          "20": 105
+        },
+        "dual_cosine": {
+          "10": 42,
+          "1": 24,
+          "5": 32,
+          "20": 62
+        },
+        "consensus": {
+          "10": 47,
+          "1": 47,
+          "5": 47,
+          "20": 47
+        },
+        "cascade": {
+          "10": 34,
+          "1": 16,
+          "5": 24,
+          "20": 54
+        },
+        "assignment": {
+          "10": 16,
+          "1": 16,
+          "5": 16,
+          "20": 16
+        },
+        "adaptive": {
+          "10": 15,
+          "1": 15,
+          "5": 15,
+          "20": 15
+        }
+      },
+      "defer_all": 68,
+      "controls": 4,
+      "tiers": {
+        "assignment": 20,
+        "assignment_correct": 20,
+        "consensus": 21,
+        "consensus_correct": 21,
+        "corroborated": 1,
+        "corroborated_correct": 1,
+        "anchor": 11,
+        "anchor_correct": 11
+      }
+    }
+  }
+}

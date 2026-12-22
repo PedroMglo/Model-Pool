@@ -1,0 +1,108 @@
+{
+  "consumer": "pair-review",
+  "engine": "22d2b73dec1b445441bcb821abb66eaa8148edc1fac6f559b24e9356c903ff80",
+  "helpers": {
+    "adaptive-plan.json": "3b3877e95b68d65ec65b91f0c53b23706309db0f61e34a80633b979d9e83bd38",
+    "assignment-plan.json": "68831602bae13c5e9a894571f3034c5e6316bb7e8fc241f84eba05f8d5cd07b5",
+    "assignment_trial.py": "85758760afaee4b6ef4c61815026dc27b596351820cf788eb69d07fffa08297e",
+    "bitext.py": "5086f4555add6872f75efa2f24ff61c3d6386e2e8e3fdc6e629716dfea6134e0",
+    "cascade-plan.json": "aa458f664dbe5e10e412fa1e426fd09cc538977dd6f331b59ce863df7493527f",
+    "certainty-plan.json": "fa0430b907b2c414f48f03f16f576795dc6d51bb80ee730ec68a06eebe505490",
+    "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+    "disconnected_trial.py": "18ed05971ff11b4a8f7e2cee97759c37c1d5014a044ba06bf9c381dc67f3299b",
+    "distractors-plan.json": "79ccd2f8a5416181c0ccbc62667c8ef62b21a3db656fc3d928da0b3b79790490",
+    "entity_validation.py": "5f9d534b102ff66fa8899bcf85ec971ee860a12bd334714c55bd7384a2f5c1da",
+    "horizon_trial.py": "ee6ecf12a09179ec96192abd9e2ccca4a44a953bb4bbc184da49025f294ea1e4",
+    "link-cost-plan.json": "b23da2474d8bad46b3f638be82d39b52df6fb1e2983989e980be15612d75c184",
+    "link_cost_trial.py": "8b849a6ec935d6b6fd581cb731b4c938737edddb1489f7c9924981d045dc0171",
+    "localization-plan.json": "a5236032f7dda5641a63931613eb17f352e8abf7ba5e0f70134f4131be5d6509",
+    "localization.py": "1dac23da873e2839d43070b45ab4d58efec3bc018b1e01864bd165ac1188f215",
+    "overlap-plan.json": "76bf3831f27f04d859a10b12398c60e06709af24716c9fe3c6840d8eb24b36e2",
+    "price-transfer-plan.json": "ab79147fa90fd2db977f41837a9eef569039c7a314592a659bc78a14d8e46384",
+    "price_transfer.py": "3de21c4af99de87d290993b8690a3665416b6ffe628162b91032ec66abbfb075",
+    "reciprocal-vectors-plan.json": "73d3ee2d4f7d0cfe7351d451290eca63761cbaf2e88a358e658ec7b49607fed6",
+    "reciprocal_vectors.py": "619bcc1bf9c1ac2e2b47ab44149bab89478eb3a68984311376bc6f318c2dcf25",
+    "results/delivery-parallelrank.json": "ec8fe43517d67bff4b2df79c368734812b93eec5b42ad7b1c94779be9931c2f5",
+    "retrieval_diagnostic.py": "6a0fb6d17b0e251ddd34afc5804bddab14dbec630474582d7b60989852fc87f7",
+    "title_vectors.py": "5601c10124cd046a5ed0b5648792e8a1cbefab6ba69c1f2329df2bb4bb55553f"
+  },
+  "jobs": 5,
+  "models": {
+    "e5-small": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "paraphrase-minilm": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42"
+  },
+  "network": {
+    "external_ipv6_routes": 0,
+    "interfaces": [
+      "lo"
+    ],
+    "ipv4_routes": 0
+  },
+  "policy": {
+    "max_mib": 3500,
+    "max_seconds": 60,
+    "max_steps": 1,
+    "max_threads": 1
+  },
+  "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "python": "3.12.13 (main, Aug  7 2026, 02:25:39) [Clang 22.1.3 ]",
+  "replication": {
+    "adapter": "e2e3c27f2cdbbea2aed4e4111b010b60bf176509356f89fa273c70f93fbcd754",
+    "decision": "Replicate secondary team-cost as primary. All parameters and controls identical. Require >=98% precision and >=50% source coverage on partial and complete in each application, no disjoint links and strictly lower partial loss per application than all six single variants, lexical and defer. Price ten per wrong, one per skipped available. Compare margin separately. Sparse lists are diagnostic. Do not promote.",
+    "report": "b42b402727acd846c31753afe9aa805165bcded98089d938bea287ca7bc809f5",
+    "scorer": "1a9d3f6e7f298d6b788a7fa81044ff1ce4ee6050ea342b88436389afbb8d7bb1",
+    "screened": "ce78e2981523565a801004a0c327877d60009b7cf61475098933d0d3728be19f",
+    "study": "6b7743ba7f06b189748293068cd7c8e7e71f8a48200d100421462919cecdf1e4",
+    "trial": "3918b4b258ae723be36a1312b8a3af654b59d71b0d9897db1c0416ee072ba1ce"
+  },
+  "scope": "Private offline passage index only. Exclude both languages from 27 earlier catalogs and ambiguous pairs. Sample 480 short pairs per application by hash. Encode 240 English sources and 480 Portuguese candidates independently shuffled per language. Preview each batch and check CLI and PT/EN ask for first batches in both languages per model and app. No retries. Score only after a separate precommit. Exclude 30 prior applications. Bash had only 455 eligible short pairs in the first inventory, replaced by Binutils before encoding. No scored overlap with first cohort.",
+  "sources": {
+    "binutils": {
+      "counts": {
+        "ambiguous": 129,
+        "eligible": 2476,
+        "format": 4,
+        "identical": 259,
+        "plural_forms": 108,
+        "seen": 29
+      },
+      "dataset": "c9278764e3268d3b4ff8370d3c59ea26034a3a844d31d5921fe0dda8d29547df",
+      "package": "binutils 2.46.1-1.fc44 GPL-3.0-or-later AND (GPL-3.0-or-later WITH Bison-exception-2.2) AND (LGPL-2.0-or-later WITH GCC-exception-2.0) AND BSD-3-Clause AND GFDL-1.3-or-later AND GPL-2.0-or-later AND LGPL-2.1-or-later AND LGPL-2.0-or-later",
+      "partition": "d32654a33685a76367f217239d047675de88fad13ca9583a80111a89abb3baaf",
+      "selected": 480,
+      "short": 2464,
+      "universe": 3005
+    },
+    "gnome-software": {
+      "counts": {
+        "ambiguous": 108,
+        "eligible": 968,
+        "identical": 18,
+        "plural_forms": 50,
+        "seen": 54
+      },
+      "dataset": "9fc5d5640978b7086d1a0c94774adc1a477eeea4b70d5ebfe9dd6523057a9961",
+      "package": "gnome-software 50.4-2.fc44 GPL-2.0-or-later",
+      "partition": "6958f4e3db3b1a36c8daa136385f1689001924327041b3bc1e6ef47b2cce44f9",
+      "selected": 480,
+      "short": 941,
+      "universe": 1198
+    },
+    "okular": {
+      "counts": {
+        "ambiguous": 99,
+        "eligible": 674,
+        "identical": 48,
+        "plural_forms": 6,
+        "seen": 109
+      },
+      "dataset": "5c3796bb2c115ec0586cffc10d8c62814c44ed5f4b23ea42fdd5437807b8729b",
+      "package": "okular-part 26.12.0-1.fc44 GPL-2.0-only",
+      "partition": "688091cd4431a0c07054d8ea6db78eea25c2f718e536ca52eb0b36103c1dbe20",
+      "selected": 480,
+      "short": 651,
+      "universe": 936
+    }
+  },
+  "tasks": "be817000ff1b7b9593b5b7f483673b7f893d4df2bef2aeb8a9a729a795698e17"
+}

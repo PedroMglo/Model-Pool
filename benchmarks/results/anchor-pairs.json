@@ -1,0 +1,5906 @@
+{
+  "cells": {
+    "PackageKit/complete": {
+      "contrasts": {
+        "cascade": {
+          "avoided": 5,
+          "gained": 6,
+          "introduced": 0,
+          "lost": 8
+        },
+        "consensus": {
+          "avoided": 0,
+          "gained": 65,
+          "introduced": 0,
+          "lost": 0
+        },
+        "coverage-e5-context": {
+          "avoided": 0,
+          "gained": 5,
+          "introduced": 0,
+          "lost": 11
+        },
+        "coverage-e5-plain": {
+          "avoided": 0,
+          "gained": 11,
+          "introduced": 0,
+          "lost": 11
+        },
+        "coverage-mini-context": {
+          "avoided": 2,
+          "gained": 25,
+          "introduced": 0,
+          "lost": 0
+        },
+        "coverage-mini-plain": {
+          "avoided": 2,
+          "gained": 25,
+          "introduced": 0,
+          "lost": 0
+        },
+        "coverage-team-plain": {
+          "avoided": 0,
+          "gained": 7,
+          "introduced": 0,
+          "lost": 0
+        },
+        "defer": {
+          "avoided": 0,
+          "gained": 140,
+          "introduced": 0,
+          "lost": 0
+        },
+        "e5-supported": {
+          "avoided": 0,
+          "gained": 11,
+          "introduced": 0,
+          "lost": 11
+        },
+        "lexical": {
+          "avoided": 5,
+          "gained": 126,
+          "introduced": 0,
+          "lost": 1
+        },
+        "margin": {
+          "avoided": 0,
+          "gained": 13,
+          "introduced": 0,
+          "lost": 7
+        },
+        "raw-e5": {
+          "avoided": 2,
+          "gained": 16,
+          "introduced": 0,
+          "lost": 10
+        },
+        "raw-mini": {
+          "avoided": 7,
+          "gained": 19,
+          "introduced": 0,
+          "lost": 1
+        },
+        "sparse-e5-context": {
+          "avoided": 0,
+          "gained": 74,
+          "introduced": 0,
+          "lost": 0
+        },
+        "sparse-e5-plain": {
+          "avoided": 0,
+          "gained": 96,
+          "introduced": 0,
+          "lost": 0
+        },
+        "sparse-mini-context": {
+          "avoided": 0,
+          "gained": 84,
+          "introduced": 0,
+          "lost": 0
+        },
+        "sparse-mini-plain": {
+          "avoided": 0,
+          "gained": 123,
+          "introduced": 0,
+          "lost": 0
+        },
+        "sparse-team-context": {
+          "avoided": 0,
+          "gained": 100,
+          "introduced": 0,
+          "lost": 0
+        },
+        "sparse-team-plain": {
+          "avoided": 0,
+          "gained": 38,
+          "introduced": 0,
+          "lost": 0
+        }
+      },
+      "methods": {
+        "cascade": {
+          "accepted": 147,
+          "available": 160,
+          "correct": 142,
+          "coverage": 0.91875,
+          "loss": 63,
+          "on_missing": 0,
+          "precision": 0.9659863945578231,
+          "skipped": 13,
+          "sources": 160,
+          "wrong": 5
+        },
+        "consensus": {
+          "accepted": 75,
+          "available": 160,
+          "correct": 75,
+          "coverage": 0.46875,
+          "loss": 85,
+          "on_missing": 0,
+          "precision": 1.0,
+          "skipped": 85,
+          "sources": 160,
+          "wrong": 0
+        },
+        "coverage-e5-context": {
+          "accepted": 146,
+          "available": 160,
+          "correct": 146,
+          "coverage": 0.9125,
+          "loss": 14,
+          "on_missing": 0,
+          "precision": 1.0,
+          "skipped": 14,
+          "sources": 160,
+          "wrong": 0
+        },
+        "coverage-e5-plain": {
+          "accepted": 140,
+          "available": 160,
+          "correct": 140,
+          "coverage": 0.875,
+          "loss": 20,
+          "on_missing": 0,
+          "precision": 1.0,
+          "skipped": 20,
+          "sources": 160,
+          "wrong": 0
+        },
+        "coverage-mini-context": {
+          "accepted": 117,
+          "available": 160,
+          "correct": 115,
+          "coverage": 0.73125,
+          "loss": 63,
+          "on_missing": 0,
+          "precision": 0.9829059829059829,
+          "skipped": 43,
+          "sources": 160,
+          "wrong": 2
+        },
+        "coverage-mini-plain": {
+          "accepted": 117,
+          "available": 160,
+          "correct": 115,
+          "coverage": 0.73125,
+          "loss": 63,
+          "on_missing": 0,
+          "precision": 0.9829059829059829,
+          "skipped": 43,
+          "sources": 160,
+          "wrong": 2
+        },
+        "coverage-team-context": {
+          "accepted": 140,
+          "available": 160,
+          "correct": 140,
+          "coverage": 0.875,
+          "loss": 20,
+          "on_missing": 0,
+          "precision": 1.0,
+          "skipped": 20,
+          "sources": 160,
+          "wrong": 0
+        },
+        "coverage-team-plain": {
+          "accepted": 133,
+          "available": 160,
+          "correct": 133,
+          "coverage": 0.83125,
+          "loss": 27,
+          "on_missing": 0,
+          "precision": 1.0,
+          "skipped": 27,
+          "sources": 160,
+          "wrong": 0
+        },
+        "defer": {
+          "accepted": 0,
+          "available": 160,
+          "correct": 0,
+          "coverage": 0.0,
+          "loss": 160,
+          "on_missing": 0,
+          "precision": null,
+          "skipped": 160,
+          "sources": 160,
+          "wrong": 0
+        },
+        "e5-supported": {
+          "accepted": 140,
+          "available": 160,
+          "correct": 140,
+          "coverage": 0.875,
+          "loss": 20,
+          "on_missing": 0,
+          "precision": 1.0,
+          "skipped": 20,
+          "sources": 160,
+          "wrong": 0
+        },
+        "lexical": {
+          "accepted": 20,
+          "available": 160,
+          "correct": 15,
+          "coverage": 0.125,
+          "loss": 190,
+          "on_missing": 0,
+          "precision": 0.75,
+          "skipped": 140,
+          "sources": 160,
+          "wrong": 5
+        },
+        "margin": {
+          "accepted": 134,
+          "available": 160,
+          "correct": 134,
+          "coverage": 0.8375,
+          "loss": 26,
+          "on_missing": 0,
+          "precision": 1.0,
+          "skipped": 26,
+          "sources": 160,
+          "wrong": 0
+        },
+        "raw-e5": {
+          "accepted": 136,
+          "available": 160,
+          "correct": 134,
+          "coverage": 0.85,
+          "loss": 44,
+          "on_missing": 0,
+          "precision": 0.9852941176470589,
+          "skipped": 24,
+          "sources": 160,
+          "wrong": 2
+        },
+        "raw-mini": {
+          "accepted": 129,
+          "available": 160,
+          "correct": 122,
+          "coverage": 0.80625,
+          "loss": 101,
+          "on_missing": 0,
+          "precision": 0.9457364341085271,
+          "skipped": 31,
+          "sources": 160,
+          "wrong": 7
+        },
+        "sparse-e5-context": {
+          "accepted": 66,
+          "available": 160,
+          "correct": 66,
+          "coverage": 0.4125,
+          "loss": 94,
+          "on_missing": 0,
+          "precision": 1.0,
+          "skipped": 94,
+          "sources": 160,
+          "wrong": 0
+        },
+        "sparse-e5-plain": {
+          "accepted": 44,
+          "available": 160,
+          "correct": 44,
+          "coverage": 0.275,
+          "loss": 116,
+          "on_missing": 0,
+          "precision": 1.0,
+          "skipped": 116,
+          "sources": 160,
+          "wrong": 0
+        },
+        "sparse-mini-context": {
+          "accepted": 56,
+          "available": 160,
+          "correct": 56,
+          "coverage": 0.35,
+          "loss": 104,
+          "on_missing": 0,
+          "precision": 1.0,
+          "skipped": 104,
+          "sources": 160,
+          "wrong": 0
+        },
+        "sparse-mini-plain": {
+          "accepted": 17,
+          "available": 160,
+          "correct": 17,
+          "coverage": 0.10625,
+          "loss": 143,
+          "on_missing": 0,
+          "precision": 1.0,
+          "skipped": 143,
+          "sources": 160,
+          "wrong": 0
+        },
+        "sparse-team-context": {
+          "accepted": 40,
+          "available": 160,
+          "correct": 40,
+          "coverage": 0.25,
+          "loss": 120,
+          "on_missing": 0,
+          "precision": 1.0,
+          "skipped": 120,
+          "sources": 160,
+          "wrong": 0
+        },
+        "sparse-team-plain": {
+          "accepted": 102,
+          "available": 160,
+          "correct": 102,
+          "coverage": 0.6375,
+          "loss": 58,
+          "on_missing": 0,
+          "precision": 1.0,
+          "skipped": 58,
+          "sources": 160,
+          "wrong": 0
+        }
+      }
+    },
+    "PackageKit/disjoint": {
+      "contrasts": {
+        "cascade": {
+          "avoided": 83,
+          "gained": 0,
+          "introduced": 0,
+          "lost": 0
+        },
+        "consensus": {
+          "avoided": 5,
+          "gained": 0,
+          "introduced": 0,
+          "lost": 0
+        },
+        "coverage-e5-context": {
+          "avoided": 0,
+          "gained": 0,
+          "introduced": 0,
+          "lost": 0
+        },
+        "coverage-e5-plain": {
+          "avoided": 0,
+          "gained": 0,
+          "introduced": 0,
+          "lost": 0
+        },
+        "coverage-mini-context": {
+          "avoided": 0,
+          "gained": 0,
+          "introduced": 0,
+          "lost": 0
+        },
+        "coverage-mini-plain": {
+          "avoided": 0,
+          "gained": 0,
+          "introduced": 0,
+          "lost": 0
+        },
+        "coverage-team-plain": {
+          "avoided": 0,
+          "gained": 0,
+          "introduced": 0,
+          "lost": 0
+        },
+        "defer": {
+          "avoided": 0,
+          "gained": 0,
+          "introduced": 0,
+          "lost": 0
+        },
+        "e5-supported": {
+          "avoided": 0,
+          "gained": 0,
+          "introduced": 0,
+          "lost": 0
+        },
+        "lexical": {
+          "avoided": 16,
+          "gained": 0,
+          "introduced": 0,
+          "lost": 0
+        },
+        "margin": {
+          "avoided": 0,
+          "gained": 0,
+          "introduced": 0,
+          "lost": 0
+        },
+        "raw-e5": {
+          "avoided": 46,
+          "gained": 0,
+          "introduced": 0,
+          "lost": 0
+        },
+        "raw-mini": {
+          "avoided": 65,
+          "gained": 0,
+          "introduced": 0,
+          "lost": 0
+        },
+        "sparse-e5-context": {
+          "avoided": 0,
+          "gained": 0,
+          "introduced": 0,
+          "lost": 0
+        },
+        "sparse-e5-plain": {
+          "avoided": 0,
+          "gained": 0,
+          "introduced": 0,
+          "lost": 0
+        },
+        "sparse-mini-context": {
+          "avoided": 0,
+          "gained": 0,
+          "introduced": 0,
+          "lost": 0
+        },
+        "sparse-mini-plain": {
+          "avoided": 0,
+          "gained": 0,
+          "introduced": 0,
+          "lost": 0
+        },
+        "sparse-team-context": {
+          "avoided": 0,
+          "gained": 0,
+          "introduced": 0,
+          "lost": 0
+        },
+        "sparse-team-plain": {
+          "avoided": 0,
+          "gained": 0,
+          "introduced": 0,
+          "lost": 0
+        }
+      },
+      "methods": {
+        "cascade": {
+          "accepted": 83,
+          "available": 0,
+          "correct": 0,
+          "coverage": 0.51875,
+          "loss": 830,
+          "on_missing": 83,
+          "precision": 0.0,
+          "skipped": 0,
+          "sources": 160,
+          "wrong": 83
+        },
+        "consensus": {
+          "accepted": 5,
+          "available": 0,
+          "correct": 0,
+          "coverage": 0.03125,
+          "loss": 50,
+          "on_missing": 5,
+          "precision": 0.0,
+          "skipped": 0,
+          "sources": 160,
+          "wrong": 5
+        },
+        "coverage-e5-context": {
+          "accepted": 0,
+          "available": 0,
+          "correct": 0,
+          "coverage": 0.0,
+          "loss": 0,
+          "on_missing": 0,
+          "precision": null,
+          "skipped": 0,
+          "sources": 160,
+          "wrong": 0
+        },
+        "coverage-e5-plain": {
+          "accepted": 0,
+          "available": 0,
+          "correct": 0,
+          "coverage": 0.0,
+          "loss": 0,
+          "on_missing": 0,
+          "precision": null,
+          "skipped": 0,
+          "sources": 160,
+          "wrong": 0
+        },
+        "coverage-mini-context": {
+          "accepted": 0,
+          "available": 0,
+          "correct": 0,
+          "coverage": 0.0,
+          "loss": 0,
+          "on_missing": 0,
+          "precision": null,
+          "skipped": 0,
+          "sources": 160,
+          "wrong": 0
+        },
+        "coverage-mini-plain": {
+          "accepted": 0,
+          "available": 0,
+          "correct": 0,
+          "coverage": 0.0,
+          "loss": 0,
+          "on_missing": 0,
+          "precision": null,
+          "skipped": 0,
+          "sources": 160,
+          "wrong": 0
+        },
+        "coverage-team-context": {
+          "accepted": 0,
+          "available": 0,
+          "correct": 0,
+          "coverage": 0.0,
+          "loss": 0,
+          "on_missing": 0,
+          "precision": null,
+          "skipped": 0,
+          "sources": 160,
+          "wrong": 0
+        },
+        "coverage-team-plain": {
+          "accepted": 0,
+          "available": 0,
+          "correct": 0,
+          "coverage": 0.0,
+          "loss": 0,
+          "on_missing": 0,
+          "precision": null,
+          "skipped": 0,
+          "sources": 160,
+          "wrong": 0
+        },
+        "defer": {
+          "accepted": 0,
+          "available": 0,
+          "correct": 0,
+          "coverage": 0.0,
+          "loss": 0,
+          "on_missing": 0,
+          "precision": null,
+          "skipped": 0,
+          "sources": 160,
+          "wrong": 0
+        },
+        "e5-supported": {
+          "accepted": 0,
+          "available": 0,
+          "correct": 0,
+          "coverage": 0.0,
+          "loss": 0,
+          "on_missing": 0,
+          "precision": null,
+          "skipped": 0,
+          "sources": 160,
+          "wrong": 0
+        },
+        "lexical": {
+          "accepted": 16,
+          "available": 0,
+          "correct": 0,
+          "coverage": 0.1,
+          "loss": 160,
+          "on_missing": 16,
+          "precision": 0.0,
+          "skipped": 0,
+          "sources": 160,
+          "wrong": 16
+        },
+        "margin": {
+          "accepted": 0,
+          "available": 0,
+          "correct": 0,
+          "coverage": 0.0,
+          "loss": 0,
+          "on_missing": 0,
+          "precision": null,
+          "skipped": 0,
+          "sources": 160,
+          "wrong": 0
+        },
+        "raw-e5": {
+          "accepted": 46,
+          "available": 0,
+          "correct": 0,
+          "coverage": 0.2875,
+          "loss": 460,
+          "on_missing": 46,
+          "precision": 0.0,
+          "skipped": 0,
+          "sources": 160,
+          "wrong": 46
+        },
+        "raw-mini": {
+          "accepted": 65,
+          "available": 0,
+          "correct": 0,
+          "coverage": 0.40625,
+          "loss": 650,
+          "on_missing": 65,
+          "precision": 0.0,
+          "skipped": 0,
+          "sources": 160,
+          "wrong": 65
+        },
+        "sparse-e5-context": {
+          "accepted": 0,
+          "available": 0,
+          "correct": 0,
+          "coverage": 0.0,
+          "loss": 0,
+          "on_missing": 0,
+          "precision": null,
+          "skipped": 0,
+          "sources": 160,
+          "wrong": 0
+        },
+        "sparse-e5-plain": {
+          "accepted": 0,
+          "available": 0,
+          "correct": 0,
+          "coverage": 0.0,
+          "loss": 0,
+          "on_missing": 0,
+          "precision": null,
+          "skipped": 0,
+          "sources": 160,
+          "wrong": 0
+        },
+        "sparse-mini-context": {
+          "accepted": 0,
+          "available": 0,
+          "correct": 0,
+          "coverage": 0.0,
+          "loss": 0,
+          "on_missing": 0,
+          "precision": null,
+          "skipped": 0,
+          "sources": 160,
+          "wrong": 0
+        },
+        "sparse-mini-plain": {
+          "accepted": 0,
+          "available": 0,
+          "correct": 0,
+          "coverage": 0.0,
+          "loss": 0,
+          "on_missing": 0,
+          "precision": null,
+          "skipped": 0,
+          "sources": 160,
+          "wrong": 0
+        },
+        "sparse-team-context": {
+          "accepted": 0,
+          "available": 0,
+          "correct": 0,
+          "coverage": 0.0,
+          "loss": 0,
+          "on_missing": 0,
+          "precision": null,
+          "skipped": 0,
+          "sources": 160,
+          "wrong": 0
+        },
+        "sparse-team-plain": {
+          "accepted": 0,
+          "available": 0,
+          "correct": 0,
+          "coverage": 0.0,
+          "loss": 0,
+          "on_missing": 0,
+          "precision": null,
+          "skipped": 0,
+          "sources": 160,
+          "wrong": 0
+        }
+      }
+    },
+    "PackageKit/partial": {
+      "contrasts": {
+        "cascade": {
+          "avoided": 7,
+          "gained": 5,
+          "introduced": 0,
+          "lost": 10
+        },
+        "consensus": {
+          "avoided": 0,
+          "gained": 49,
+          "introduced": 2,
+          "lost": 0
+        },
+        "coverage-e5-context": {
+          "avoided": 1,
+          "gained": 7,
+          "introduced": 0,
+          "lost": 11
+        },
+        "coverage-e5-plain": {
+          "avoided": 1,
+          "gained": 10,
+          "introduced": 0,
+          "lost": 11
+        },
+        "coverage-mini-context": {
+          "avoided": 0,
+          "gained": 23,
+          "introduced": 0,
+          "lost": 0
+        },
+        "coverage-mini-plain": {
+          "avoided": 0,
+          "gained": 23,
+          "introduced": 0,
+          "lost": 0
+        },
+        "coverage-team-plain": {
+          "avoided": 0,
+          "gained": 6,
+          "introduced": 0,
+          "lost": 0
+        },
+        "defer": {
+          "avoided": 0,
+          "gained": 112,
+          "introduced": 3,
+          "lost": 0
+        },
+        "e5-supported": {
+          "avoided": 1,
+          "gained": 10,
+          "introduced": 0,
+          "lost": 11
+        },
+        "lexical": {
+          "avoided": 6,
+          "gained": 102,
+          "introduced": 2,
+          "lost": 1
+        },
+        "margin": {
+          "avoided": 1,
+          "gained": 12,
+          "introduced": 0,
+          "lost": 8
+        },
+        "raw-e5": {
+          "avoided": 6,
+          "gained": 13,
+          "introduced": 1,
+          "lost": 11
+        },
+        "raw-mini": {
+          "avoided": 8,
+          "gained": 13,
+          "introduced": 0,
+          "lost": 2
+        },
+        "sparse-e5-context": {
+          "avoided": 0,
+          "gained": 67,
+          "introduced": 2,
+          "lost": 0
+        },
+        "sparse-e5-plain": {
+          "avoided": 0,
+          "gained": 85,
+          "introduced": 2,
+          "lost": 0
+        },
+        "sparse-mini-context": {
+          "avoided": 0,
+          "gained": 72,
+          "introduced": 2,
+          "lost": 0
+        },
+        "sparse-mini-plain": {
+          "avoided": 0,
+          "gained": 99,
+          "introduced": 3,
+          "lost": 0
+        },
+        "sparse-team-context": {
+          "avoided": 0,
+          "gained": 82,
+          "introduced": 2,
+          "lost": 0
+        },
+        "sparse-team-plain": {
+          "avoided": 0,
+          "gained": 33,
+          "introduced": 1,
+          "lost": 0
+        }
+      },
+      "methods": {
+        "cascade": {
+          "accepted": 127,
+          "available": 128,
+          "correct": 117,
+          "coverage": 0.79375,
+          "loss": 108,
+          "on_missing": 7,
+          "precision": 0.9212598425196851,
+          "skipped": 8,
+          "sources": 160,
+          "wrong": 10
+        },
+        "consensus": {
+          "accepted": 64,
+          "available": 128,
+          "correct": 63,
+          "coverage": 0.4,
+          "loss": 75,
+          "on_missing": 1,
+          "precision": 0.984375,
+          "skipped": 65,
+          "sources": 160,
+          "wrong": 1
+        },
+        "coverage-e5-context": {
+          "accepted": 120,
+          "available": 128,
+          "correct": 116,
+          "coverage": 0.75,
+          "loss": 52,
+          "on_missing": 4,
+          "precision": 0.9666666666666667,
+          "skipped": 12,
+          "sources": 160,
+          "wrong": 4
+        },
+        "coverage-e5-plain": {
+          "accepted": 117,
+          "available": 128,
+          "correct": 113,
+          "coverage": 0.73125,
+          "loss": 55,
+          "on_missing": 4,
+          "precision": 0.9658119658119658,
+          "skipped": 15,
+          "sources": 160,
+          "wrong": 4
+        },
+        "coverage-mini-context": {
+          "accepted": 92,
+          "available": 128,
+          "correct": 89,
+          "coverage": 0.575,
+          "loss": 69,
+          "on_missing": 3,
+          "precision": 0.967391304347826,
+          "skipped": 39,
+          "sources": 160,
+          "wrong": 3
+        },
+        "coverage-mini-plain": {
+          "accepted": 92,
+          "available": 128,
+          "correct": 89,
+          "coverage": 0.575,
+          "loss": 69,
+          "on_missing": 3,
+          "precision": 0.967391304347826,
+          "skipped": 39,
+          "sources": 160,
+          "wrong": 3
+        },
+        "coverage-team-context": {
+          "accepted": 115,
+          "available": 128,
+          "correct": 112,
+          "coverage": 0.71875,
+          "loss": 46,
+          "on_missing": 3,
+          "precision": 0.9739130434782609,
+          "skipped": 16,
+          "sources": 160,
+          "wrong": 3
+        },
+        "coverage-team-plain": {
+          "accepted": 109,
+          "available": 128,
+          "correct": 106,
+          "coverage": 0.68125,
+          "loss": 52,
+          "on_missing": 3,
+          "precision": 0.9724770642201835,
+          "skipped": 22,
+          "sources": 160,
+          "wrong": 3
+        },
+        "defer": {
+          "accepted": 0,
+          "available": 128,
+          "correct": 0,
+          "coverage": 0.0,
+          "loss": 128,
+          "on_missing": 0,
+          "precision": null,
+          "skipped": 128,
+          "sources": 160,
+          "wrong": 0
+        },
+        "e5-supported": {
+          "accepted": 117,
+          "available": 128,
+          "correct": 113,
+          "coverage": 0.73125,
+          "loss": 55,
+          "on_missing": 4,
+          "precision": 0.9658119658119658,
+          "skipped": 15,
+          "sources": 160,
+          "wrong": 4
+        },
+        "lexical": {
+          "accepted": 18,
+          "available": 128,
+          "correct": 11,
+          "coverage": 0.1125,
+          "loss": 182,
+          "on_missing": 2,
+          "precision": 0.6111111111111112,
+          "skipped": 112,
+          "sources": 160,
+          "wrong": 7
+        },
+        "margin": {
+          "accepted": 112,
+          "available": 128,
+          "correct": 108,
+          "coverage": 0.7,
+          "loss": 60,
+          "on_missing": 4,
+          "precision": 0.9642857142857143,
+          "skipped": 20,
+          "sources": 160,
+          "wrong": 4
+        },
+        "raw-e5": {
+          "accepted": 118,
+          "available": 128,
+          "correct": 110,
+          "coverage": 0.7375,
+          "loss": 97,
+          "on_missing": 7,
+          "precision": 0.9322033898305084,
+          "skipped": 17,
+          "sources": 160,
+          "wrong": 8
+        },
+        "raw-mini": {
+          "accepted": 112,
+          "available": 128,
+          "correct": 101,
+          "coverage": 0.7,
+          "loss": 132,
+          "on_missing": 6,
+          "precision": 0.9017857142857143,
+          "skipped": 22,
+          "sources": 160,
+          "wrong": 11
+        },
+        "sparse-e5-context": {
+          "accepted": 46,
+          "available": 128,
+          "correct": 45,
+          "coverage": 0.2875,
+          "loss": 93,
+          "on_missing": 1,
+          "precision": 0.9782608695652174,
+          "skipped": 83,
+          "sources": 160,
+          "wrong": 1
+        },
+        "sparse-e5-plain": {
+          "accepted": 28,
+          "available": 128,
+          "correct": 27,
+          "coverage": 0.175,
+          "loss": 111,
+          "on_missing": 1,
+          "precision": 0.9642857142857143,
+          "skipped": 101,
+          "sources": 160,
+          "wrong": 1
+        },
+        "sparse-mini-context": {
+          "accepted": 41,
+          "available": 128,
+          "correct": 40,
+          "coverage": 0.25625,
+          "loss": 98,
+          "on_missing": 1,
+          "precision": 0.975609756097561,
+          "skipped": 88,
+          "sources": 160,
+          "wrong": 1
+        },
+        "sparse-mini-plain": {
+          "accepted": 13,
+          "available": 128,
+          "correct": 13,
+          "coverage": 0.08125,
+          "loss": 115,
+          "on_missing": 0,
+          "precision": 1.0,
+          "skipped": 115,
+          "sources": 160,
+          "wrong": 0
+        },
+        "sparse-team-context": {
+          "accepted": 31,
+          "available": 128,
+          "correct": 30,
+          "coverage": 0.19375,
+          "loss": 108,
+          "on_missing": 1,
+          "precision": 0.967741935483871,
+          "skipped": 98,
+          "sources": 160,
+          "wrong": 1
+        },
+        "sparse-team-plain": {
+          "accepted": 81,
+          "available": 128,
+          "correct": 79,
+          "coverage": 0.50625,
+          "loss": 69,
+          "on_missing": 2,
+          "precision": 0.9753086419753086,
+          "skipped": 49,
+          "sources": 160,
+          "wrong": 2
+        }
+      }
+    },
+    "PackageKit/sparse": {
+      "contrasts": {
+        "cascade": {
+          "avoided": 53,
+          "gained": 0,
+          "introduced": 0,
+          "lost": 21
+        },
+        "consensus": {
+          "avoided": 2,
+          "gained": 4,
+          "introduced": 0,
+          "lost": 6
+        },
+        "coverage-e5-context": {
+          "avoided": 0,
+          "gained": 9,
+          "introduced": 1,
+          "lost": 0
+        },
+        "coverage-e5-plain": {
+          "avoided": 1,
+          "gained": 7,
+          "introduced": 1,
+          "lost": 1
+        },
+        "coverage-mini-context": {
+          "avoided": 3,
+          "gained": 0,
+          "introduced": 1,
+          "lost": 1
+        },
+        "coverage-mini-plain": {
+          "avoided": 0,
+          "gained": 2,
+          "introduced": 1,
+          "lost": 1
+        },
+        "coverage-team-plain": {
+          "avoided": 0,
+          "gained": 5,
+          "introduced": 1,
+          "lost": 0
+        },
+        "defer": {
+          "avoided": 0,
+          "gained": 9,
+          "introduced": 1,
+          "lost": 0
+        },
+        "e5-supported": {
+          "avoided": 0,
+          "gained": 9,
+          "introduced": 1,
+          "lost": 0
+        },
+        "lexical": {
+          "avoided": 12,
+          "gained": 9,
+          "introduced": 0,
+          "lost": 1
+        },
+        "margin": {
+          "avoided": 0,
+          "gained": 9,
+          "introduced": 1,
+          "lost": 0
+        },
+        "raw-e5": {
+          "avoided": 28,
+          "gained": 2,
+          "introduced": 0,
+          "lost": 19
+        },
+        "raw-mini": {
+          "avoided": 40,
+          "gained": 0,
+          "introduced": 0,
+          "lost": 20
+        },
+        "sparse-e5-context": {
+          "avoided": 0,
+          "gained": 9,
+          "introduced": 1,
+          "lost": 0
+        },
+        "sparse-e5-plain": {
+          "avoided": 0,
+          "gained": 9,
+          "introduced": 1,
+          "lost": 0
+        },
+        "sparse-mini-context": {
+          "avoided": 0,
+          "gained": 6,
+          "introduced": 1,
+          "lost": 0
+        },
+        "sparse-mini-plain": {
+          "avoided": 0,
+          "gained": 9,
+          "introduced": 1,
+          "lost": 1
+        },
+        "sparse-team-context": {
+          "avoided": 0,
+          "gained": 8,
+          "introduced": 1,
+          "lost": 0
+        },
+        "sparse-team-plain": {
+          "avoided": 0,
+          "gained": 8,
+          "introduced": 1,
+          "lost": 0
+        }
+      },
+      "methods": {
+        "cascade": {
+          "accepted": 84,
+          "available": 32,
+          "correct": 30,
+          "coverage": 0.525,
+          "loss": 541,
+          "on_missing": 53,
+          "precision": 0.35714285714285715,
+          "skipped": 1,
+          "sources": 160,
+          "wrong": 54
+        },
+        "consensus": {
+          "accepted": 14,
+          "available": 32,
+          "correct": 11,
+          "coverage": 0.0875,
+          "loss": 51,
+          "on_missing": 3,
+          "precision": 0.7857142857142857,
+          "skipped": 21,
+          "sources": 160,
+          "wrong": 3
+        },
+        "coverage-e5-context": {
+          "accepted": 0,
+          "available": 32,
+          "correct": 0,
+          "coverage": 0.0,
+          "loss": 32,
+          "on_missing": 0,
+          "precision": null,
+          "skipped": 32,
+          "sources": 160,
+          "wrong": 0
+        },
+        "coverage-e5-plain": {
+          "accepted": 4,
+          "available": 32,
+          "correct": 3,
+          "coverage": 0.025,
+          "loss": 39,
+          "on_missing": 1,
+          "precision": 0.75,
+          "skipped": 29,
+          "sources": 160,
+          "wrong": 1
+        },
+        "coverage-mini-context": {
+          "accepted": 13,
+          "available": 32,
+          "correct": 10,
+          "coverage": 0.08125,
+          "loss": 52,
+          "on_missing": 3,
+          "precision": 0.7692307692307693,
+          "skipped": 22,
+          "sources": 160,
+          "wrong": 3
+        },
+        "coverage-mini-plain": {
+          "accepted": 8,
+          "available": 32,
+          "correct": 8,
+          "coverage": 0.05,
+          "loss": 24,
+          "on_missing": 0,
+          "precision": 1.0,
+          "skipped": 24,
+          "sources": 160,
+          "wrong": 0
+        },
+        "coverage-team-context": {
+          "accepted": 10,
+          "available": 32,
+          "correct": 9,
+          "coverage": 0.0625,
+          "loss": 33,
+          "on_missing": 1,
+          "precision": 0.9,
+          "skipped": 23,
+          "sources": 160,
+          "wrong": 1
+        },
+        "coverage-team-plain": {
+          "accepted": 4,
+          "available": 32,
+          "correct": 4,
+          "coverage": 0.025,
+          "loss": 28,
+          "on_missing": 0,
+          "precision": 1.0,
+          "skipped": 28,
+          "sources": 160,
+          "wrong": 0
+        },
+        "defer": {
+          "accepted": 0,
+          "available": 32,
+          "correct": 0,
+          "coverage": 0.0,
+          "loss": 32,
+          "on_missing": 0,
+          "precision": null,
+          "skipped": 32,
+          "sources": 160,
+          "wrong": 0
+        },
+        "e5-supported": {
+          "accepted": 0,
+          "available": 32,
+          "correct": 0,
+          "coverage": 0.0,
+          "loss": 32,
+          "on_missing": 0,
+          "precision": null,
+          "skipped": 32,
+          "sources": 160,
+          "wrong": 0
+        },
+        "lexical": {
+          "accepted": 14,
+          "available": 32,
+          "correct": 1,
+          "coverage": 0.0875,
+          "loss": 159,
+          "on_missing": 11,
+          "precision": 0.07142857142857142,
+          "skipped": 29,
+          "sources": 160,
+          "wrong": 13
+        },
+        "margin": {
+          "accepted": 0,
+          "available": 32,
+          "correct": 0,
+          "coverage": 0.0,
+          "loss": 32,
+          "on_missing": 0,
+          "precision": null,
+          "skipped": 32,
+          "sources": 160,
+          "wrong": 0
+        },
+        "raw-e5": {
+          "accepted": 55,
+          "available": 32,
+          "correct": 26,
+          "coverage": 0.34375,
+          "loss": 296,
+          "on_missing": 29,
+          "precision": 0.4727272727272727,
+          "skipped": 6,
+          "sources": 160,
+          "wrong": 29
+        },
+        "raw-mini": {
+          "accepted": 70,
+          "available": 32,
+          "correct": 29,
+          "coverage": 0.4375,
+          "loss": 412,
+          "on_missing": 40,
+          "precision": 0.4142857142857143,
+          "skipped": 2,
+          "sources": 160,
+          "wrong": 41
+        },
+        "sparse-e5-context": {
+          "accepted": 0,
+          "available": 32,
+          "correct": 0,
+          "coverage": 0.0,
+          "loss": 32,
+          "on_missing": 0,
+          "precision": null,
+          "skipped": 32,
+          "sources": 160,
+          "wrong": 0
+        },
+        "sparse-e5-plain": {
+          "accepted": 0,
+          "available": 32,
+          "correct": 0,
+          "coverage": 0.0,
+          "loss": 32,
+          "on_missing": 0,
+          "precision": null,
+          "skipped": 32,
+          "sources": 160,
+          "wrong": 0
+        },
+        "sparse-mini-context": {
+          "accepted": 3,
+          "available": 32,
+          "correct": 3,
+          "coverage": 0.01875,
+          "loss": 29,
+          "on_missing": 0,
+          "precision": 1.0,
+          "skipped": 29,
+          "sources": 160,
+          "wrong": 0
+        },
+        "sparse-mini-plain": {
+          "accepted": 1,
+          "available": 32,
+          "correct": 1,
+          "coverage": 0.00625,
+          "loss": 31,
+          "on_missing": 0,
+          "precision": 1.0,
+          "skipped": 31,
+          "sources": 160,
+          "wrong": 0
+        },
+        "sparse-team-context": {
+          "accepted": 1,
+          "available": 32,
+          "correct": 1,
+          "coverage": 0.00625,
+          "loss": 31,
+          "on_missing": 0,
+          "precision": 1.0,
+          "skipped": 31,
+          "sources": 160,
+          "wrong": 0
+        },
+        "sparse-team-plain": {
+          "accepted": 1,
+          "available": 32,
+          "correct": 1,
+          "coverage": 0.00625,
+          "loss": 31,
+          "on_missing": 0,
+          "precision": 1.0,
+          "skipped": 31,
+          "sources": 160,
+          "wrong": 0
+        }
+      }
+    },
+    "all/complete": {
+      "contrasts": {
+        "cascade": {
+          "avoided": 7,
+          "gained": 7,
+          "introduced": 0,
+          "lost": 24
+        },
+        "consensus": {
+          "avoided": 0,
+          "gained": 206,
+          "introduced": 0,
+          "lost": 0
+        },
+        "coverage-e5-context": {
+          "avoided": 0,
+          "gained": 14,
+          "introduced": 0,
+          "lost": 26
+        },
+        "coverage-e5-plain": {
+          "avoided": 0,
+          "gained": 21,
+          "introduced": 0,
+          "lost": 24
+        },
+        "coverage-mini-context": {
+          "avoided": 2,
+          "gained": 60,
+          "introduced": 0,
+          "lost": 0
+        },
+        "coverage-mini-plain": {
+          "avoided": 2,
+          "gained": 56,
+          "introduced": 0,
+          "lost": 2
+        },
+        "coverage-team-plain": {
+          "avoided": 0,
+          "gained": 10,
+          "introduced": 0,
+          "lost": 1
+        },
+        "defer": {
+          "avoided": 0,
+          "gained": 424,
+          "introduced": 0,
+          "lost": 0
+        },
+        "e5-supported": {
+          "avoided": 0,
+          "gained": 21,
+          "introduced": 0,
+          "lost": 24
+        },
+        "lexical": {
+          "avoided": 7,
+          "gained": 256,
+          "introduced": 0,
+          "lost": 7
+        },
+        "margin": {
+          "avoided": 0,
+          "gained": 54,
+          "introduced": 0,
+          "lost": 17
+        },
+        "raw-e5": {
+          "avoided": 3,
+          "gained": 58,
+          "introduced": 0,
+          "lost": 23
+        },
+        "raw-mini": {
+          "avoided": 9,
+          "gained": 37,
+          "introduced": 0,
+          "lost": 8
+        },
+        "sparse-e5-context": {
+          "avoided": 0,
+          "gained": 177,
+          "introduced": 0,
+          "lost": 4
+        },
+        "sparse-e5-plain": {
+          "avoided": 0,
+          "gained": 227,
+          "introduced": 0,
+          "lost": 0
+        },
+        "sparse-mini-context": {
+          "avoided": 0,
+          "gained": 235,
+          "introduced": 0,
+          "lost": 0
+        },
+        "sparse-mini-plain": {
+          "avoided": 0,
+          "gained": 372,
+          "introduced": 0,
+          "lost": 0
+        },
+        "sparse-team-context": {
+          "avoided": 0,
+          "gained": 253,
+          "introduced": 0,
+          "lost": 0
+        },
+        "sparse-team-plain": {
+          "avoided": 0,
+          "gained": 87,
+          "introduced": 0,
+          "lost": 0
+        }
+      },
+      "methods": {
+        "cascade": {
+          "accepted": 448,
+          "available": 480,
+          "correct": 441,
+          "coverage": 0.9333333333333333,
+          "loss": 102,
+          "on_missing": 0,
+          "precision": 0.984375,
+          "skipped": 32,
+          "sources": 480,
+          "wrong": 7
+        },
+        "consensus": {
+          "accepted": 218,
+          "available": 480,
+          "correct": 218,
+          "coverage": 0.45416666666666666,
+          "loss": 262,
+          "on_missing": 0,
+          "precision": 1.0,
+          "skipped": 262,
+          "sources": 480,
+          "wrong": 0
+        },
+        "coverage-e5-context": {
+          "accepted": 436,
+          "available": 480,
+          "correct": 436,
+          "coverage": 0.9083333333333333,
+          "loss": 44,
+          "on_missing": 0,
+          "precision": 1.0,
+          "skipped": 44,
+          "sources": 480,
+          "wrong": 0
+        },
+        "coverage-e5-plain": {
+          "accepted": 427,
+          "available": 480,
+          "correct": 427,
+          "coverage": 0.8895833333333333,
+          "loss": 53,
+          "on_missing": 0,
+          "precision": 1.0,
+          "skipped": 53,
+          "sources": 480,
+          "wrong": 0
+        },
+        "coverage-mini-context": {
+          "accepted": 366,
+          "available": 480,
+          "correct": 364,
+          "coverage": 0.7625,
+          "loss": 134,
+          "on_missing": 0,
+          "precision": 0.994535519125683,
+          "skipped": 114,
+          "sources": 480,
+          "wrong": 2
+        },
+        "coverage-mini-plain": {
+          "accepted": 372,
+          "available": 480,
+          "correct": 370,
+          "coverage": 0.775,
+          "loss": 128,
+          "on_missing": 0,
+          "precision": 0.9946236559139785,
+          "skipped": 108,
+          "sources": 480,
+          "wrong": 2
+        },
+        "coverage-team-context": {
+          "accepted": 424,
+          "available": 480,
+          "correct": 424,
+          "coverage": 0.8833333333333333,
+          "loss": 56,
+          "on_missing": 0,
+          "precision": 1.0,
+          "skipped": 56,
+          "sources": 480,
+          "wrong": 0
+        },
+        "coverage-team-plain": {
+          "accepted": 415,
+          "available": 480,
+          "correct": 415,
+          "coverage": 0.8645833333333334,
+          "loss": 65,
+          "on_missing": 0,
+          "precision": 1.0,
+          "skipped": 65,
+          "sources": 480,
+          "wrong": 0
+        },
+        "defer": {
+          "accepted": 0,
+          "available": 480,
+          "correct": 0,
+          "coverage": 0.0,
+          "loss": 480,
+          "on_missing": 0,
+          "precision": null,
+          "skipped": 480,
+          "sources": 480,
+          "wrong": 0
+        },
+        "e5-supported": {
+          "accepted": 427,
+          "available": 480,
+          "correct": 427,
+          "coverage": 0.8895833333333333,
+          "loss": 53,
+          "on_missing": 0,
+          "precision": 1.0,
+          "skipped": 53,
+          "sources": 480,
+          "wrong": 0
+        },
+        "lexical": {
+          "accepted": 182,
+          "available": 480,
+          "correct": 175,
+          "coverage": 0.37916666666666665,
+          "loss": 368,
+          "on_missing": 0,
+          "precision": 0.9615384615384616,
+          "skipped": 298,
+          "sources": 480,
+          "wrong": 7
+        },
+        "margin": {
+          "accepted": 387,
+          "available": 480,
+          "correct": 387,
+          "coverage": 0.80625,
+          "loss": 93,
+          "on_missing": 0,
+          "precision": 1.0,
+          "skipped": 93,
+          "sources": 480,
+          "wrong": 0
+        },
+        "raw-e5": {
+          "accepted": 392,
+          "available": 480,
+          "correct": 389,
+          "coverage": 0.8166666666666667,
+          "loss": 118,
+          "on_missing": 0,
+          "precision": 0.9923469387755102,
+          "skipped": 88,
+          "sources": 480,
+          "wrong": 3
+        },
+        "raw-mini": {
+          "accepted": 404,
+          "available": 480,
+          "correct": 395,
+          "coverage": 0.8416666666666667,
+          "loss": 166,
+          "on_missing": 0,
+          "precision": 0.9777227722772277,
+          "skipped": 76,
+          "sources": 480,
+          "wrong": 9
+        },
+        "sparse-e5-context": {
+          "accepted": 251,
+          "available": 480,
+          "correct": 251,
+          "coverage": 0.5229166666666667,
+          "loss": 229,
+          "on_missing": 0,
+          "precision": 1.0,
+          "skipped": 229,
+          "sources": 480,
+          "wrong": 0
+        },
+        "sparse-e5-plain": {
+          "accepted": 197,
+          "available": 480,
+          "correct": 197,
+          "coverage": 0.41041666666666665,
+          "loss": 283,
+          "on_missing": 0,
+          "precision": 1.0,
+          "skipped": 283,
+          "sources": 480,
+          "wrong": 0
+        },
+        "sparse-mini-context": {
+          "accepted": 189,
+          "available": 480,
+          "correct": 189,
+          "coverage": 0.39375,
+          "loss": 291,
+          "on_missing": 0,
+          "precision": 1.0,
+          "skipped": 291,
+          "sources": 480,
+          "wrong": 0
+        },
+        "sparse-mini-plain": {
+          "accepted": 52,
+          "available": 480,
+          "correct": 52,
+          "coverage": 0.10833333333333334,
+          "loss": 428,
+          "on_missing": 0,
+          "precision": 1.0,
+          "skipped": 428,
+          "sources": 480,
+          "wrong": 0
+        },
+        "sparse-team-context": {
+          "accepted": 171,
+          "available": 480,
+          "correct": 171,
+          "coverage": 0.35625,
+          "loss": 309,
+          "on_missing": 0,
+          "precision": 1.0,
+          "skipped": 309,
+          "sources": 480,
+          "wrong": 0
+        },
+        "sparse-team-plain": {
+          "accepted": 337,
+          "available": 480,
+          "correct": 337,
+          "coverage": 0.7020833333333333,
+          "loss": 143,
+          "on_missing": 0,
+          "precision": 1.0,
+          "skipped": 143,
+          "sources": 480,
+          "wrong": 0
+        }
+      }
+    },
+    "all/disjoint": {
+      "contrasts": {
+        "cascade": {
+          "avoided": 226,
+          "gained": 0,
+          "introduced": 0,
+          "lost": 0
+        },
+        "consensus": {
+          "avoided": 7,
+          "gained": 0,
+          "introduced": 0,
+          "lost": 0
+        },
+        "coverage-e5-context": {
+          "avoided": 0,
+          "gained": 0,
+          "introduced": 0,
+          "lost": 0
+        },
+        "coverage-e5-plain": {
+          "avoided": 0,
+          "gained": 0,
+          "introduced": 0,
+          "lost": 0
+        },
+        "coverage-mini-context": {
+          "avoided": 0,
+          "gained": 0,
+          "introduced": 0,
+          "lost": 0
+        },
+        "coverage-mini-plain": {
+          "avoided": 0,
+          "gained": 0,
+          "introduced": 0,
+          "lost": 0
+        },
+        "coverage-team-plain": {
+          "avoided": 0,
+          "gained": 0,
+          "introduced": 0,
+          "lost": 0
+        },
+        "defer": {
+          "avoided": 0,
+          "gained": 0,
+          "introduced": 0,
+          "lost": 0
+        },
+        "e5-supported": {
+          "avoided": 0,
+          "gained": 0,
+          "introduced": 0,
+          "lost": 0
+        },
+        "lexical": {
+          "avoided": 54,
+          "gained": 0,
+          "introduced": 0,
+          "lost": 0
+        },
+        "margin": {
+          "avoided": 0,
+          "gained": 0,
+          "introduced": 0,
+          "lost": 0
+        },
+        "raw-e5": {
+          "avoided": 100,
+          "gained": 0,
+          "introduced": 0,
+          "lost": 0
+        },
+        "raw-mini": {
+          "avoided": 165,
+          "gained": 0,
+          "introduced": 0,
+          "lost": 0
+        },
+        "sparse-e5-context": {
+          "avoided": 0,
+          "gained": 0,
+          "introduced": 0,
+          "lost": 0
+        },
+        "sparse-e5-plain": {
+          "avoided": 1,
+          "gained": 0,
+          "introduced": 0,
+          "lost": 0
+        },
+        "sparse-mini-context": {
+          "avoided": 0,
+          "gained": 0,
+          "introduced": 0,
+          "lost": 0
+        },
+        "sparse-mini-plain": {
+          "avoided": 0,
+          "gained": 0,
+          "introduced": 0,
+          "lost": 0
+        },
+        "sparse-team-context": {
+          "avoided": 0,
+          "gained": 0,
+          "introduced": 0,
+          "lost": 0
+        },
+        "sparse-team-plain": {
+          "avoided": 0,
+          "gained": 0,
+          "introduced": 0,
+          "lost": 0
+        }
+      },
+      "methods": {
+        "cascade": {
+          "accepted": 226,
+          "available": 0,
+          "correct": 0,
+          "coverage": 0.4708333333333333,
+          "loss": 2260,
+          "on_missing": 226,
+          "precision": 0.0,
+          "skipped": 0,
+          "sources": 480,
+          "wrong": 226
+        },
+        "consensus": {
+          "accepted": 7,
+          "available": 0,
+          "correct": 0,
+          "coverage": 0.014583333333333334,
+          "loss": 70,
+          "on_missing": 7,
+          "precision": 0.0,
+          "skipped": 0,
+          "sources": 480,
+          "wrong": 7
+        },
+        "coverage-e5-context": {
+          "accepted": 0,
+          "available": 0,
+          "correct": 0,
+          "coverage": 0.0,
+          "loss": 0,
+          "on_missing": 0,
+          "precision": null,
+          "skipped": 0,
+          "sources": 480,
+          "wrong": 0
+        },
+        "coverage-e5-plain": {
+          "accepted": 0,
+          "available": 0,
+          "correct": 0,
+          "coverage": 0.0,
+          "loss": 0,
+          "on_missing": 0,
+          "precision": null,
+          "skipped": 0,
+          "sources": 480,
+          "wrong": 0
+        },
+        "coverage-mini-context": {
+          "accepted": 0,
+          "available": 0,
+          "correct": 0,
+          "coverage": 0.0,
+          "loss": 0,
+          "on_missing": 0,
+          "precision": null,
+          "skipped": 0,
+          "sources": 480,
+          "wrong": 0
+        },
+        "coverage-mini-plain": {
+          "accepted": 0,
+          "available": 0,
+          "correct": 0,
+          "coverage": 0.0,
+          "loss": 0,
+          "on_missing": 0,
+          "precision": null,
+          "skipped": 0,
+          "sources": 480,
+          "wrong": 0
+        },
+        "coverage-team-context": {
+          "accepted": 0,
+          "available": 0,
+          "correct": 0,
+          "coverage": 0.0,
+          "loss": 0,
+          "on_missing": 0,
+          "precision": null,
+          "skipped": 0,
+          "sources": 480,
+          "wrong": 0
+        },
+        "coverage-team-plain": {
+          "accepted": 0,
+          "available": 0,
+          "correct": 0,
+          "coverage": 0.0,
+          "loss": 0,
+          "on_missing": 0,
+          "precision": null,
+          "skipped": 0,
+          "sources": 480,
+          "wrong": 0
+        },
+        "defer": {
+          "accepted": 0,
+          "available": 0,
+          "correct": 0,
+          "coverage": 0.0,
+          "loss": 0,
+          "on_missing": 0,
+          "precision": null,
+          "skipped": 0,
+          "sources": 480,
+          "wrong": 0
+        },
+        "e5-supported": {
+          "accepted": 0,
+          "available": 0,
+          "correct": 0,
+          "coverage": 0.0,
+          "loss": 0,
+          "on_missing": 0,
+          "precision": null,
+          "skipped": 0,
+          "sources": 480,
+          "wrong": 0
+        },
+        "lexical": {
+          "accepted": 54,
+          "available": 0,
+          "correct": 0,
+          "coverage": 0.1125,
+          "loss": 540,
+          "on_missing": 54,
+          "precision": 0.0,
+          "skipped": 0,
+          "sources": 480,
+          "wrong": 54
+        },
+        "margin": {
+          "accepted": 0,
+          "available": 0,
+          "correct": 0,
+          "coverage": 0.0,
+          "loss": 0,
+          "on_missing": 0,
+          "precision": null,
+          "skipped": 0,
+          "sources": 480,
+          "wrong": 0
+        },
+        "raw-e5": {
+          "accepted": 100,
+          "available": 0,
+          "correct": 0,
+          "coverage": 0.20833333333333334,
+          "loss": 1000,
+          "on_missing": 100,
+          "precision": 0.0,
+          "skipped": 0,
+          "sources": 480,
+          "wrong": 100
+        },
+        "raw-mini": {
+          "accepted": 165,
+          "available": 0,
+          "correct": 0,
+          "coverage": 0.34375,
+          "loss": 1650,
+          "on_missing": 165,
+          "precision": 0.0,
+          "skipped": 0,
+          "sources": 480,
+          "wrong": 165
+        },
+        "sparse-e5-context": {
+          "accepted": 0,
+          "available": 0,
+          "correct": 0,
+          "coverage": 0.0,
+          "loss": 0,
+          "on_missing": 0,
+          "precision": null,
+          "skipped": 0,
+          "sources": 480,
+          "wrong": 0
+        },
+        "sparse-e5-plain": {
+          "accepted": 1,
+          "available": 0,
+          "correct": 0,
+          "coverage": 0.0020833333333333333,
+          "loss": 10,
+          "on_missing": 1,
+          "precision": 0.0,
+          "skipped": 0,
+          "sources": 480,
+          "wrong": 1
+        },
+        "sparse-mini-context": {
+          "accepted": 0,
+          "available": 0,
+          "correct": 0,
+          "coverage": 0.0,
+          "loss": 0,
+          "on_missing": 0,
+          "precision": null,
+          "skipped": 0,
+          "sources": 480,
+          "wrong": 0
+        },
+        "sparse-mini-plain": {
+          "accepted": 0,
+          "available": 0,
+          "correct": 0,
+          "coverage": 0.0,
+          "loss": 0,
+          "on_missing": 0,
+          "precision": null,
+          "skipped": 0,
+          "sources": 480,
+          "wrong": 0
+        },
+        "sparse-team-context": {
+          "accepted": 0,
+          "available": 0,
+          "correct": 0,
+          "coverage": 0.0,
+          "loss": 0,
+          "on_missing": 0,
+          "precision": null,
+          "skipped": 0,
+          "sources": 480,
+          "wrong": 0
+        },
+        "sparse-team-plain": {
+          "accepted": 0,
+          "available": 0,
+          "correct": 0,
+          "coverage": 0.0,
+          "loss": 0,
+          "on_missing": 0,
+          "precision": null,
+          "skipped": 0,
+          "sources": 480,
+          "wrong": 0
+        }
+      }
+    },
+    "all/partial": {
+      "contrasts": {
+        "cascade": {
+          "avoided": 24,
+          "gained": 5,
+          "introduced": 0,
+          "lost": 28
+        },
+        "consensus": {
+          "avoided": 0,
+          "gained": 153,
+          "introduced": 3,
+          "lost": 1
+        },
+        "coverage-e5-context": {
+          "avoided": 2,
+          "gained": 14,
+          "introduced": 0,
+          "lost": 32
+        },
+        "coverage-e5-plain": {
+          "avoided": 2,
+          "gained": 18,
+          "introduced": 0,
+          "lost": 31
+        },
+        "coverage-mini-context": {
+          "avoided": 1,
+          "gained": 51,
+          "introduced": 0,
+          "lost": 1
+        },
+        "coverage-mini-plain": {
+          "avoided": 1,
+          "gained": 51,
+          "introduced": 0,
+          "lost": 1
+        },
+        "coverage-team-plain": {
+          "avoided": 0,
+          "gained": 9,
+          "introduced": 0,
+          "lost": 2
+        },
+        "defer": {
+          "avoided": 0,
+          "gained": 329,
+          "introduced": 4,
+          "lost": 0
+        },
+        "e5-supported": {
+          "avoided": 2,
+          "gained": 55,
+          "introduced": 0,
+          "lost": 21
+        },
+        "lexical": {
+          "avoided": 14,
+          "gained": 193,
+          "introduced": 3,
+          "lost": 3
+        },
+        "margin": {
+          "avoided": 2,
+          "gained": 34,
+          "introduced": 0,
+          "lost": 19
+        },
+        "raw-e5": {
+          "avoided": 11,
+          "gained": 42,
+          "introduced": 1,
+          "lost": 29
+        },
+        "raw-mini": {
+          "avoided": 17,
+          "gained": 18,
+          "introduced": 0,
+          "lost": 9
+        },
+        "sparse-e5-context": {
+          "avoided": 0,
+          "gained": 142,
+          "introduced": 3,
+          "lost": 2
+        },
+        "sparse-e5-plain": {
+          "avoided": 0,
+          "gained": 183,
+          "introduced": 3,
+          "lost": 0
+        },
+        "sparse-mini-context": {
+          "avoided": 0,
+          "gained": 188,
+          "introduced": 3,
+          "lost": 0
+        },
+        "sparse-mini-plain": {
+          "avoided": 0,
+          "gained": 287,
+          "introduced": 4,
+          "lost": 0
+        },
+        "sparse-team-context": {
+          "avoided": 0,
+          "gained": 199,
+          "introduced": 3,
+          "lost": 0
+        },
+        "sparse-team-plain": {
+          "avoided": 0,
+          "gained": 79,
+          "introduced": 2,
+          "lost": 0
+        }
+      },
+      "methods": {
+        "cascade": {
+          "accepted": 380,
+          "available": 384,
+          "correct": 352,
+          "coverage": 0.7916666666666666,
+          "loss": 303,
+          "on_missing": 19,
+          "precision": 0.9263157894736842,
+          "skipped": 23,
+          "sources": 480,
+          "wrong": 28
+        },
+        "consensus": {
+          "accepted": 178,
+          "available": 384,
+          "correct": 177,
+          "coverage": 0.37083333333333335,
+          "loss": 217,
+          "on_missing": 1,
+          "precision": 0.9943820224719101,
+          "skipped": 207,
+          "sources": 480,
+          "wrong": 1
+        },
+        "coverage-e5-context": {
+          "accepted": 353,
+          "available": 384,
+          "correct": 347,
+          "coverage": 0.7354166666666667,
+          "loss": 97,
+          "on_missing": 6,
+          "precision": 0.9830028328611898,
+          "skipped": 37,
+          "sources": 480,
+          "wrong": 6
+        },
+        "coverage-e5-plain": {
+          "accepted": 348,
+          "available": 384,
+          "correct": 342,
+          "coverage": 0.725,
+          "loss": 102,
+          "on_missing": 6,
+          "precision": 0.9827586206896551,
+          "skipped": 42,
+          "sources": 480,
+          "wrong": 6
+        },
+        "coverage-mini-context": {
+          "accepted": 284,
+          "available": 384,
+          "correct": 279,
+          "coverage": 0.5916666666666667,
+          "loss": 154,
+          "on_missing": 4,
+          "precision": 0.9823943661971831,
+          "skipped": 104,
+          "sources": 480,
+          "wrong": 5
+        },
+        "coverage-mini-plain": {
+          "accepted": 284,
+          "available": 384,
+          "correct": 279,
+          "coverage": 0.5916666666666667,
+          "loss": 154,
+          "on_missing": 4,
+          "precision": 0.9823943661971831,
+          "skipped": 104,
+          "sources": 480,
+          "wrong": 5
+        },
+        "coverage-team-context": {
+          "accepted": 333,
+          "available": 384,
+          "correct": 329,
+          "coverage": 0.69375,
+          "loss": 95,
+          "on_missing": 4,
+          "precision": 0.987987987987988,
+          "skipped": 55,
+          "sources": 480,
+          "wrong": 4
+        },
+        "coverage-team-plain": {
+          "accepted": 326,
+          "available": 384,
+          "correct": 322,
+          "coverage": 0.6791666666666667,
+          "loss": 102,
+          "on_missing": 4,
+          "precision": 0.9877300613496932,
+          "skipped": 62,
+          "sources": 480,
+          "wrong": 4
+        },
+        "defer": {
+          "accepted": 0,
+          "available": 384,
+          "correct": 0,
+          "coverage": 0.0,
+          "loss": 384,
+          "on_missing": 0,
+          "precision": null,
+          "skipped": 384,
+          "sources": 480,
+          "wrong": 0
+        },
+        "e5-supported": {
+          "accepted": 301,
+          "available": 384,
+          "correct": 295,
+          "coverage": 0.6270833333333333,
+          "loss": 149,
+          "on_missing": 6,
+          "precision": 0.9800664451827242,
+          "skipped": 89,
+          "sources": 480,
+          "wrong": 6
+        },
+        "lexical": {
+          "accepted": 154,
+          "available": 384,
+          "correct": 139,
+          "coverage": 0.32083333333333336,
+          "loss": 387,
+          "on_missing": 7,
+          "precision": 0.9025974025974026,
+          "skipped": 237,
+          "sources": 480,
+          "wrong": 15
+        },
+        "margin": {
+          "accepted": 320,
+          "available": 384,
+          "correct": 314,
+          "coverage": 0.6666666666666666,
+          "loss": 130,
+          "on_missing": 6,
+          "precision": 0.98125,
+          "skipped": 70,
+          "sources": 480,
+          "wrong": 6
+        },
+        "raw-e5": {
+          "accepted": 330,
+          "available": 384,
+          "correct": 316,
+          "coverage": 0.6875,
+          "loss": 206,
+          "on_missing": 12,
+          "precision": 0.9575757575757575,
+          "skipped": 66,
+          "sources": 480,
+          "wrong": 14
+        },
+        "raw-mini": {
+          "accepted": 341,
+          "available": 384,
+          "correct": 320,
+          "coverage": 0.7104166666666667,
+          "loss": 265,
+          "on_missing": 12,
+          "precision": 0.9384164222873901,
+          "skipped": 55,
+          "sources": 480,
+          "wrong": 21
+        },
+        "sparse-e5-context": {
+          "accepted": 190,
+          "available": 384,
+          "correct": 189,
+          "coverage": 0.3958333333333333,
+          "loss": 205,
+          "on_missing": 1,
+          "precision": 0.9947368421052631,
+          "skipped": 195,
+          "sources": 480,
+          "wrong": 1
+        },
+        "sparse-e5-plain": {
+          "accepted": 147,
+          "available": 384,
+          "correct": 146,
+          "coverage": 0.30625,
+          "loss": 248,
+          "on_missing": 1,
+          "precision": 0.9931972789115646,
+          "skipped": 238,
+          "sources": 480,
+          "wrong": 1
+        },
+        "sparse-mini-context": {
+          "accepted": 142,
+          "available": 384,
+          "correct": 141,
+          "coverage": 0.29583333333333334,
+          "loss": 253,
+          "on_missing": 1,
+          "precision": 0.9929577464788732,
+          "skipped": 243,
+          "sources": 480,
+          "wrong": 1
+        },
+        "sparse-mini-plain": {
+          "accepted": 42,
+          "available": 384,
+          "correct": 42,
+          "coverage": 0.0875,
+          "loss": 342,
+          "on_missing": 0,
+          "precision": 1.0,
+          "skipped": 342,
+          "sources": 480,
+          "wrong": 0
+        },
+        "sparse-team-context": {
+          "accepted": 131,
+          "available": 384,
+          "correct": 130,
+          "coverage": 0.27291666666666664,
+          "loss": 264,
+          "on_missing": 1,
+          "precision": 0.9923664122137404,
+          "skipped": 254,
+          "sources": 480,
+          "wrong": 1
+        },
+        "sparse-team-plain": {
+          "accepted": 252,
+          "available": 384,
+          "correct": 250,
+          "coverage": 0.525,
+          "loss": 154,
+          "on_missing": 2,
+          "precision": 0.9920634920634921,
+          "skipped": 134,
+          "sources": 480,
+          "wrong": 2
+        }
+      }
+    },
+    "all/sparse": {
+      "contrasts": {
+        "cascade": {
+          "avoided": 154,
+          "gained": 0,
+          "introduced": 0,
+          "lost": 52
+        },
+        "consensus": {
+          "avoided": 2,
+          "gained": 11,
+          "introduced": 2,
+          "lost": 19
+        },
+        "coverage-e5-context": {
+          "avoided": 0,
+          "gained": 13,
+          "introduced": 3,
+          "lost": 1
+        },
+        "coverage-e5-plain": {
+          "avoided": 1,
+          "gained": 8,
+          "introduced": 3,
+          "lost": 9
+        },
+        "coverage-mini-context": {
+          "avoided": 3,
+          "gained": 1,
+          "introduced": 3,
+          "lost": 4
+        },
+        "coverage-mini-plain": {
+          "avoided": 0,
+          "gained": 7,
+          "introduced": 3,
+          "lost": 1
+        },
+        "coverage-team-plain": {
+          "avoided": 0,
+          "gained": 8,
+          "introduced": 2,
+          "lost": 0
+        },
+        "defer": {
+          "avoided": 0,
+          "gained": 34,
+          "introduced": 4,
+          "lost": 0
+        },
+        "e5-supported": {
+          "avoided": 0,
+          "gained": 34,
+          "introduced": 4,
+          "lost": 0
+        },
+        "lexical": {
+          "avoided": 42,
+          "gained": 16,
+          "introduced": 2,
+          "lost": 10
+        },
+        "margin": {
+          "avoided": 1,
+          "gained": 19,
+          "introduced": 2,
+          "lost": 0
+        },
+        "raw-e5": {
+          "avoided": 66,
+          "gained": 5,
+          "introduced": 1,
+          "lost": 50
+        },
+        "raw-mini": {
+          "avoided": 104,
+          "gained": 0,
+          "introduced": 0,
+          "lost": 48
+        },
+        "sparse-e5-context": {
+          "avoided": 0,
+          "gained": 24,
+          "introduced": 4,
+          "lost": 0
+        },
+        "sparse-e5-plain": {
+          "avoided": 0,
+          "gained": 22,
+          "introduced": 4,
+          "lost": 1
+        },
+        "sparse-mini-context": {
+          "avoided": 0,
+          "gained": 21,
+          "introduced": 4,
+          "lost": 0
+        },
+        "sparse-mini-plain": {
+          "avoided": 0,
+          "gained": 30,
+          "introduced": 4,
+          "lost": 1
+        },
+        "sparse-team-context": {
+          "avoided": 0,
+          "gained": 23,
+          "introduced": 4,
+          "lost": 0
+        },
+        "sparse-team-plain": {
+          "avoided": 0,
+          "gained": 16,
+          "introduced": 4,
+          "lost": 0
+        }
+      },
+      "methods": {
+        "cascade": {
+          "accepted": 244,
+          "available": 96,
+          "correct": 86,
+          "coverage": 0.5083333333333333,
+          "loss": 1584,
+          "on_missing": 152,
+          "precision": 0.3524590163934426,
+          "skipped": 4,
+          "sources": 480,
+          "wrong": 158
+        },
+        "consensus": {
+          "accepted": 46,
+          "available": 96,
+          "correct": 42,
+          "coverage": 0.09583333333333334,
+          "loss": 94,
+          "on_missing": 4,
+          "precision": 0.9130434782608695,
+          "skipped": 54,
+          "sources": 480,
+          "wrong": 4
+        },
+        "coverage-e5-context": {
+          "accepted": 23,
+          "available": 96,
+          "correct": 22,
+          "coverage": 0.04791666666666667,
+          "loss": 84,
+          "on_missing": 1,
+          "precision": 0.9565217391304348,
+          "skipped": 74,
+          "sources": 480,
+          "wrong": 1
+        },
+        "coverage-e5-plain": {
+          "accepted": 37,
+          "available": 96,
+          "correct": 35,
+          "coverage": 0.07708333333333334,
+          "loss": 81,
+          "on_missing": 2,
+          "precision": 0.9459459459459459,
+          "skipped": 61,
+          "sources": 480,
+          "wrong": 2
+        },
+        "coverage-mini-context": {
+          "accepted": 41,
+          "available": 96,
+          "correct": 37,
+          "coverage": 0.08541666666666667,
+          "loss": 99,
+          "on_missing": 4,
+          "precision": 0.9024390243902439,
+          "skipped": 59,
+          "sources": 480,
+          "wrong": 4
+        },
+        "coverage-mini-plain": {
+          "accepted": 29,
+          "available": 96,
+          "correct": 28,
+          "coverage": 0.06041666666666667,
+          "loss": 78,
+          "on_missing": 1,
+          "precision": 0.9655172413793104,
+          "skipped": 68,
+          "sources": 480,
+          "wrong": 1
+        },
+        "coverage-team-context": {
+          "accepted": 38,
+          "available": 96,
+          "correct": 34,
+          "coverage": 0.07916666666666666,
+          "loss": 102,
+          "on_missing": 4,
+          "precision": 0.8947368421052632,
+          "skipped": 62,
+          "sources": 480,
+          "wrong": 4
+        },
+        "coverage-team-plain": {
+          "accepted": 28,
+          "available": 96,
+          "correct": 26,
+          "coverage": 0.058333333333333334,
+          "loss": 90,
+          "on_missing": 2,
+          "precision": 0.9285714285714286,
+          "skipped": 70,
+          "sources": 480,
+          "wrong": 2
+        },
+        "defer": {
+          "accepted": 0,
+          "available": 96,
+          "correct": 0,
+          "coverage": 0.0,
+          "loss": 96,
+          "on_missing": 0,
+          "precision": null,
+          "skipped": 96,
+          "sources": 480,
+          "wrong": 0
+        },
+        "e5-supported": {
+          "accepted": 0,
+          "available": 96,
+          "correct": 0,
+          "coverage": 0.0,
+          "loss": 96,
+          "on_missing": 0,
+          "precision": null,
+          "skipped": 96,
+          "sources": 480,
+          "wrong": 0
+        },
+        "lexical": {
+          "accepted": 72,
+          "available": 96,
+          "correct": 28,
+          "coverage": 0.15,
+          "loss": 504,
+          "on_missing": 40,
+          "precision": 0.3888888888888889,
+          "skipped": 64,
+          "sources": 480,
+          "wrong": 44
+        },
+        "margin": {
+          "accepted": 18,
+          "available": 96,
+          "correct": 15,
+          "coverage": 0.0375,
+          "loss": 111,
+          "on_missing": 3,
+          "precision": 0.8333333333333334,
+          "skipped": 81,
+          "sources": 480,
+          "wrong": 3
+        },
+        "raw-e5": {
+          "accepted": 148,
+          "available": 96,
+          "correct": 79,
+          "coverage": 0.30833333333333335,
+          "loss": 706,
+          "on_missing": 68,
+          "precision": 0.5337837837837838,
+          "skipped": 16,
+          "sources": 480,
+          "wrong": 69
+        },
+        "raw-mini": {
+          "accepted": 190,
+          "available": 96,
+          "correct": 82,
+          "coverage": 0.3958333333333333,
+          "loss": 1089,
+          "on_missing": 103,
+          "precision": 0.43157894736842106,
+          "skipped": 9,
+          "sources": 480,
+          "wrong": 108
+        },
+        "sparse-e5-context": {
+          "accepted": 10,
+          "available": 96,
+          "correct": 10,
+          "coverage": 0.020833333333333332,
+          "loss": 86,
+          "on_missing": 0,
+          "precision": 1.0,
+          "skipped": 86,
+          "sources": 480,
+          "wrong": 0
+        },
+        "sparse-e5-plain": {
+          "accepted": 13,
+          "available": 96,
+          "correct": 13,
+          "coverage": 0.027083333333333334,
+          "loss": 83,
+          "on_missing": 0,
+          "precision": 1.0,
+          "skipped": 83,
+          "sources": 480,
+          "wrong": 0
+        },
+        "sparse-mini-context": {
+          "accepted": 13,
+          "available": 96,
+          "correct": 13,
+          "coverage": 0.027083333333333334,
+          "loss": 83,
+          "on_missing": 0,
+          "precision": 1.0,
+          "skipped": 83,
+          "sources": 480,
+          "wrong": 0
+        },
+        "sparse-mini-plain": {
+          "accepted": 5,
+          "available": 96,
+          "correct": 5,
+          "coverage": 0.010416666666666666,
+          "loss": 91,
+          "on_missing": 0,
+          "precision": 1.0,
+          "skipped": 91,
+          "sources": 480,
+          "wrong": 0
+        },
+        "sparse-team-context": {
+          "accepted": 11,
+          "available": 96,
+          "correct": 11,
+          "coverage": 0.022916666666666665,
+          "loss": 85,
+          "on_missing": 0,
+          "precision": 1.0,
+          "skipped": 85,
+          "sources": 480,
+          "wrong": 0
+        },
+        "sparse-team-plain": {
+          "accepted": 18,
+          "available": 96,
+          "correct": 18,
+          "coverage": 0.0375,
+          "loss": 78,
+          "on_missing": 0,
+          "precision": 1.0,
+          "skipped": 78,
+          "sources": 480,
+          "wrong": 0
+        }
+      }
+    },
+    "bfd/complete": {
+      "contrasts": {
+        "cascade": {
+          "avoided": 0,
+          "gained": 1,
+          "introduced": 0,
+          "lost": 5
+        },
+        "consensus": {
+          "avoided": 0,
+          "gained": 66,
+          "introduced": 0,
+          "lost": 0
+        },
+        "coverage-e5-context": {
+          "avoided": 0,
+          "gained": 2,
+          "introduced": 0,
+          "lost": 3
+        },
+        "coverage-e5-plain": {
+          "avoided": 0,
+          "gained": 2,
+          "introduced": 0,
+          "lost": 3
+        },
+        "coverage-mini-context": {
+          "avoided": 0,
+          "gained": 4,
+          "introduced": 0,
+          "lost": 0
+        },
+        "coverage-mini-plain": {
+          "avoided": 0,
+          "gained": 3,
+          "introduced": 0,
+          "lost": 2
+        },
+        "coverage-team-plain": {
+          "avoided": 0,
+          "gained": 0,
+          "introduced": 0,
+          "lost": 1
+        },
+        "defer": {
+          "avoided": 0,
+          "gained": 155,
+          "introduced": 0,
+          "lost": 0
+        },
+        "e5-supported": {
+          "avoided": 0,
+          "gained": 2,
+          "introduced": 0,
+          "lost": 3
+        },
+        "lexical": {
+          "avoided": 0,
+          "gained": 35,
+          "introduced": 0,
+          "lost": 4
+        },
+        "margin": {
+          "avoided": 0,
+          "gained": 23,
+          "introduced": 0,
+          "lost": 3
+        },
+        "raw-e5": {
+          "avoided": 0,
+          "gained": 25,
+          "introduced": 0,
+          "lost": 3
+        },
+        "raw-mini": {
+          "avoided": 0,
+          "gained": 3,
+          "introduced": 0,
+          "lost": 2
+        },
+        "sparse-e5-context": {
+          "avoided": 0,
+          "gained": 29,
+          "introduced": 0,
+          "lost": 2
+        },
+        "sparse-e5-plain": {
+          "avoided": 0,
+          "gained": 47,
+          "introduced": 0,
+          "lost": 0
+        },
+        "sparse-mini-context": {
+          "avoided": 0,
+          "gained": 55,
+          "introduced": 0,
+          "lost": 0
+        },
+        "sparse-mini-plain": {
+          "avoided": 0,
+          "gained": 128,
+          "introduced": 0,
+          "lost": 0
+        },
+        "sparse-team-context": {
+          "avoided": 0,
+          "gained": 55,
+          "introduced": 0,
+          "lost": 0
+        },
+        "sparse-team-plain": {
+          "avoided": 0,
+          "gained": 5,
+          "introduced": 0,
+          "lost": 0
+        }
+      },
+      "methods": {
+        "cascade": {
+          "accepted": 159,
+          "available": 160,
+          "correct": 159,
+          "coverage": 0.99375,
+          "loss": 1,
+          "on_missing": 0,
+          "precision": 1.0,
+          "skipped": 1,
+          "sources": 160,
+          "wrong": 0
+        },
+        "consensus": {
+          "accepted": 89,
+          "available": 160,
+          "correct": 89,
+          "coverage": 0.55625,
+          "loss": 71,
+          "on_missing": 0,
+          "precision": 1.0,
+          "skipped": 71,
+          "sources": 160,
+          "wrong": 0
+        },
+        "coverage-e5-context": {
+          "accepted": 156,
+          "available": 160,
+          "correct": 156,
+          "coverage": 0.975,
+          "loss": 4,
+          "on_missing": 0,
+          "precision": 1.0,
+          "skipped": 4,
+          "sources": 160,
+          "wrong": 0
+        },
+        "coverage-e5-plain": {
+          "accepted": 156,
+          "available": 160,
+          "correct": 156,
+          "coverage": 0.975,
+          "loss": 4,
+          "on_missing": 0,
+          "precision": 1.0,
+          "skipped": 4,
+          "sources": 160,
+          "wrong": 0
+        },
+        "coverage-mini-context": {
+          "accepted": 151,
+          "available": 160,
+          "correct": 151,
+          "coverage": 0.94375,
+          "loss": 9,
+          "on_missing": 0,
+          "precision": 1.0,
+          "skipped": 9,
+          "sources": 160,
+          "wrong": 0
+        },
+        "coverage-mini-plain": {
+          "accepted": 154,
+          "available": 160,
+          "correct": 154,
+          "coverage": 0.9625,
+          "loss": 6,
+          "on_missing": 0,
+          "precision": 1.0,
+          "skipped": 6,
+          "sources": 160,
+          "wrong": 0
+        },
+        "coverage-team-context": {
+          "accepted": 155,
+          "available": 160,
+          "correct": 155,
+          "coverage": 0.96875,
+          "loss": 5,
+          "on_missing": 0,
+          "precision": 1.0,
+          "skipped": 5,
+          "sources": 160,
+          "wrong": 0
+        },
+        "coverage-team-plain": {
+          "accepted": 156,
+          "available": 160,
+          "correct": 156,
+          "coverage": 0.975,
+          "loss": 4,
+          "on_missing": 0,
+          "precision": 1.0,
+          "skipped": 4,
+          "sources": 160,
+          "wrong": 0
+        },
+        "defer": {
+          "accepted": 0,
+          "available": 160,
+          "correct": 0,
+          "coverage": 0.0,
+          "loss": 160,
+          "on_missing": 0,
+          "precision": null,
+          "skipped": 160,
+          "sources": 160,
+          "wrong": 0
+        },
+        "e5-supported": {
+          "accepted": 156,
+          "available": 160,
+          "correct": 156,
+          "coverage": 0.975,
+          "loss": 4,
+          "on_missing": 0,
+          "precision": 1.0,
+          "skipped": 4,
+          "sources": 160,
+          "wrong": 0
+        },
+        "lexical": {
+          "accepted": 124,
+          "available": 160,
+          "correct": 124,
+          "coverage": 0.775,
+          "loss": 36,
+          "on_missing": 0,
+          "precision": 1.0,
+          "skipped": 36,
+          "sources": 160,
+          "wrong": 0
+        },
+        "margin": {
+          "accepted": 135,
+          "available": 160,
+          "correct": 135,
+          "coverage": 0.84375,
+          "loss": 25,
+          "on_missing": 0,
+          "precision": 1.0,
+          "skipped": 25,
+          "sources": 160,
+          "wrong": 0
+        },
+        "raw-e5": {
+          "accepted": 133,
+          "available": 160,
+          "correct": 133,
+          "coverage": 0.83125,
+          "loss": 27,
+          "on_missing": 0,
+          "precision": 1.0,
+          "skipped": 27,
+          "sources": 160,
+          "wrong": 0
+        },
+        "raw-mini": {
+          "accepted": 154,
+          "available": 160,
+          "correct": 154,
+          "coverage": 0.9625,
+          "loss": 6,
+          "on_missing": 0,
+          "precision": 1.0,
+          "skipped": 6,
+          "sources": 160,
+          "wrong": 0
+        },
+        "sparse-e5-context": {
+          "accepted": 128,
+          "available": 160,
+          "correct": 128,
+          "coverage": 0.8,
+          "loss": 32,
+          "on_missing": 0,
+          "precision": 1.0,
+          "skipped": 32,
+          "sources": 160,
+          "wrong": 0
+        },
+        "sparse-e5-plain": {
+          "accepted": 108,
+          "available": 160,
+          "correct": 108,
+          "coverage": 0.675,
+          "loss": 52,
+          "on_missing": 0,
+          "precision": 1.0,
+          "skipped": 52,
+          "sources": 160,
+          "wrong": 0
+        },
+        "sparse-mini-context": {
+          "accepted": 100,
+          "available": 160,
+          "correct": 100,
+          "coverage": 0.625,
+          "loss": 60,
+          "on_missing": 0,
+          "precision": 1.0,
+          "skipped": 60,
+          "sources": 160,
+          "wrong": 0
+        },
+        "sparse-mini-plain": {
+          "accepted": 27,
+          "available": 160,
+          "correct": 27,
+          "coverage": 0.16875,
+          "loss": 133,
+          "on_missing": 0,
+          "precision": 1.0,
+          "skipped": 133,
+          "sources": 160,
+          "wrong": 0
+        },
+        "sparse-team-context": {
+          "accepted": 100,
+          "available": 160,
+          "correct": 100,
+          "coverage": 0.625,
+          "loss": 60,
+          "on_missing": 0,
+          "precision": 1.0,
+          "skipped": 60,
+          "sources": 160,
+          "wrong": 0
+        },
+        "sparse-team-plain": {
+          "accepted": 150,
+          "available": 160,
+          "correct": 150,
+          "coverage": 0.9375,
+          "loss": 10,
+          "on_missing": 0,
+          "precision": 1.0,
+          "skipped": 10,
+          "sources": 160,
+          "wrong": 0
+        }
+      }
+    },
+    "bfd/disjoint": {
+      "contrasts": {
+        "cascade": {
+          "avoided": 66,
+          "gained": 0,
+          "introduced": 0,
+          "lost": 0
+        },
+        "consensus": {
+          "avoided": 2,
+          "gained": 0,
+          "introduced": 0,
+          "lost": 0
+        },
+        "coverage-e5-context": {
+          "avoided": 0,
+          "gained": 0,
+          "introduced": 0,
+          "lost": 0
+        },
+        "coverage-e5-plain": {
+          "avoided": 0,
+          "gained": 0,
+          "introduced": 0,
+          "lost": 0
+        },
+        "coverage-mini-context": {
+          "avoided": 0,
+          "gained": 0,
+          "introduced": 0,
+          "lost": 0
+        },
+        "coverage-mini-plain": {
+          "avoided": 0,
+          "gained": 0,
+          "introduced": 0,
+          "lost": 0
+        },
+        "coverage-team-plain": {
+          "avoided": 0,
+          "gained": 0,
+          "introduced": 0,
+          "lost": 0
+        },
+        "defer": {
+          "avoided": 0,
+          "gained": 0,
+          "introduced": 0,
+          "lost": 0
+        },
+        "e5-supported": {
+          "avoided": 0,
+          "gained": 0,
+          "introduced": 0,
+          "lost": 0
+        },
+        "lexical": {
+          "avoided": 27,
+          "gained": 0,
+          "introduced": 0,
+          "lost": 0
+        },
+        "margin": {
+          "avoided": 0,
+          "gained": 0,
+          "introduced": 0,
+          "lost": 0
+        },
+        "raw-e5": {
+          "avoided": 24,
+          "gained": 0,
+          "introduced": 0,
+          "lost": 0
+        },
+        "raw-mini": {
+          "avoided": 42,
+          "gained": 0,
+          "introduced": 0,
+          "lost": 0
+        },
+        "sparse-e5-context": {
+          "avoided": 0,
+          "gained": 0,
+          "introduced": 0,
+          "lost": 0
+        },
+        "sparse-e5-plain": {
+          "avoided": 1,
+          "gained": 0,
+          "introduced": 0,
+          "lost": 0
+        },
+        "sparse-mini-context": {
+          "avoided": 0,
+          "gained": 0,
+          "introduced": 0,
+          "lost": 0
+        },
+        "sparse-mini-plain": {
+          "avoided": 0,
+          "gained": 0,
+          "introduced": 0,
+          "lost": 0
+        },
+        "sparse-team-context": {
+          "avoided": 0,
+          "gained": 0,
+          "introduced": 0,
+          "lost": 0
+        },
+        "sparse-team-plain": {
+          "avoided": 0,
+          "gained": 0,
+          "introduced": 0,
+          "lost": 0
+        }
+      },
+      "methods": {
+        "cascade": {
+          "accepted": 66,
+          "available": 0,
+          "correct": 0,
+          "coverage": 0.4125,
+          "loss": 660,
+          "on_missing": 66,
+          "precision": 0.0,
+          "skipped": 0,
+          "sources": 160,
+          "wrong": 66
+        },
+        "consensus": {
+          "accepted": 2,
+          "available": 0,
+          "correct": 0,
+          "coverage": 0.0125,
+          "loss": 20,
+          "on_missing": 2,
+          "precision": 0.0,
+          "skipped": 0,
+          "sources": 160,
+          "wrong": 2
+        },
+        "coverage-e5-context": {
+          "accepted": 0,
+          "available": 0,
+          "correct": 0,
+          "coverage": 0.0,
+          "loss": 0,
+          "on_missing": 0,
+          "precision": null,
+          "skipped": 0,
+          "sources": 160,
+          "wrong": 0
+        },
+        "coverage-e5-plain": {
+          "accepted": 0,
+          "available": 0,
+          "correct": 0,
+          "coverage": 0.0,
+          "loss": 0,
+          "on_missing": 0,
+          "precision": null,
+          "skipped": 0,
+          "sources": 160,
+          "wrong": 0
+        },
+        "coverage-mini-context": {
+          "accepted": 0,
+          "available": 0,
+          "correct": 0,
+          "coverage": 0.0,
+          "loss": 0,
+          "on_missing": 0,
+          "precision": null,
+          "skipped": 0,
+          "sources": 160,
+          "wrong": 0
+        },
+        "coverage-mini-plain": {
+          "accepted": 0,
+          "available": 0,
+          "correct": 0,
+          "coverage": 0.0,
+          "loss": 0,
+          "on_missing": 0,
+          "precision": null,
+          "skipped": 0,
+          "sources": 160,
+          "wrong": 0
+        },
+        "coverage-team-context": {
+          "accepted": 0,
+          "available": 0,
+          "correct": 0,
+          "coverage": 0.0,
+          "loss": 0,
+          "on_missing": 0,
+          "precision": null,
+          "skipped": 0,
+          "sources": 160,
+          "wrong": 0
+        },
+        "coverage-team-plain": {
+          "accepted": 0,
+          "available": 0,
+          "correct": 0,
+          "coverage": 0.0,
+          "loss": 0,
+          "on_missing": 0,
+          "precision": null,
+          "skipped": 0,
+          "sources": 160,
+          "wrong": 0
+        },
+        "defer": {
+          "accepted": 0,
+          "available": 0,
+          "correct": 0,
+          "coverage": 0.0,
+          "loss": 0,
+          "on_missing": 0,
+          "precision": null,
+          "skipped": 0,
+          "sources": 160,
+          "wrong": 0
+        },
+        "e5-supported": {
+          "accepted": 0,
+          "available": 0,
+          "correct": 0,
+          "coverage": 0.0,
+          "loss": 0,
+          "on_missing": 0,
+          "precision": null,
+          "skipped": 0,
+          "sources": 160,
+          "wrong": 0
+        },
+        "lexical": {
+          "accepted": 27,
+          "available": 0,
+          "correct": 0,
+          "coverage": 0.16875,
+          "loss": 270,
+          "on_missing": 27,
+          "precision": 0.0,
+          "skipped": 0,
+          "sources": 160,
+          "wrong": 27
+        },
+        "margin": {
+          "accepted": 0,
+          "available": 0,
+          "correct": 0,
+          "coverage": 0.0,
+          "loss": 0,
+          "on_missing": 0,
+          "precision": null,
+          "skipped": 0,
+          "sources": 160,
+          "wrong": 0
+        },
+        "raw-e5": {
+          "accepted": 24,
+          "available": 0,
+          "correct": 0,
+          "coverage": 0.15,
+          "loss": 240,
+          "on_missing": 24,
+          "precision": 0.0,
+          "skipped": 0,
+          "sources": 160,
+          "wrong": 24
+        },
+        "raw-mini": {
+          "accepted": 42,
+          "available": 0,
+          "correct": 0,
+          "coverage": 0.2625,
+          "loss": 420,
+          "on_missing": 42,
+          "precision": 0.0,
+          "skipped": 0,
+          "sources": 160,
+          "wrong": 42
+        },
+        "sparse-e5-context": {
+          "accepted": 0,
+          "available": 0,
+          "correct": 0,
+          "coverage": 0.0,
+          "loss": 0,
+          "on_missing": 0,
+          "precision": null,
+          "skipped": 0,
+          "sources": 160,
+          "wrong": 0
+        },
+        "sparse-e5-plain": {
+          "accepted": 1,
+          "available": 0,
+          "correct": 0,
+          "coverage": 0.00625,
+          "loss": 10,
+          "on_missing": 1,
+          "precision": 0.0,
+          "skipped": 0,
+          "sources": 160,
+          "wrong": 1
+        },
+        "sparse-mini-context": {
+          "accepted": 0,
+          "available": 0,
+          "correct": 0,
+          "coverage": 0.0,
+          "loss": 0,
+          "on_missing": 0,
+          "precision": null,
+          "skipped": 0,
+          "sources": 160,
+          "wrong": 0
+        },
+        "sparse-mini-plain": {
+          "accepted": 0,
+          "available": 0,
+          "correct": 0,
+          "coverage": 0.0,
+          "loss": 0,
+          "on_missing": 0,
+          "precision": null,
+          "skipped": 0,
+          "sources": 160,
+          "wrong": 0
+        },
+        "sparse-team-context": {
+          "accepted": 0,
+          "available": 0,
+          "correct": 0,
+          "coverage": 0.0,
+          "loss": 0,
+          "on_missing": 0,
+          "precision": null,
+          "skipped": 0,
+          "sources": 160,
+          "wrong": 0
+        },
+        "sparse-team-plain": {
+          "accepted": 0,
+          "available": 0,
+          "correct": 0,
+          "coverage": 0.0,
+          "loss": 0,
+          "on_missing": 0,
+          "precision": null,
+          "skipped": 0,
+          "sources": 160,
+          "wrong": 0
+        }
+      }
+    },
+    "bfd/partial": {
+      "contrasts": {
+        "cascade": {
+          "avoided": 2,
+          "gained": 0,
+          "introduced": 0,
+          "lost": 2
+        },
+        "consensus": {
+          "avoided": 0,
+          "gained": 56,
+          "introduced": 1,
+          "lost": 0
+        },
+        "coverage-e5-context": {
+          "avoided": 1,
+          "gained": 1,
+          "introduced": 0,
+          "lost": 3
+        },
+        "coverage-e5-plain": {
+          "avoided": 1,
+          "gained": 1,
+          "introduced": 0,
+          "lost": 3
+        },
+        "coverage-mini-context": {
+          "avoided": 1,
+          "gained": 2,
+          "introduced": 0,
+          "lost": 0
+        },
+        "coverage-mini-plain": {
+          "avoided": 1,
+          "gained": 2,
+          "introduced": 0,
+          "lost": 0
+        },
+        "coverage-team-plain": {
+          "avoided": 0,
+          "gained": 0,
+          "introduced": 0,
+          "lost": 1
+        },
+        "defer": {
+          "avoided": 0,
+          "gained": 125,
+          "introduced": 1,
+          "lost": 0
+        },
+        "e5-supported": {
+          "avoided": 1,
+          "gained": 1,
+          "introduced": 0,
+          "lost": 3
+        },
+        "lexical": {
+          "avoided": 5,
+          "gained": 28,
+          "introduced": 1,
+          "lost": 1
+        },
+        "margin": {
+          "avoided": 0,
+          "gained": 14,
+          "introduced": 0,
+          "lost": 1
+        },
+        "raw-e5": {
+          "avoided": 3,
+          "gained": 19,
+          "introduced": 0,
+          "lost": 1
+        },
+        "raw-mini": {
+          "avoided": 0,
+          "gained": 1,
+          "introduced": 0,
+          "lost": 0
+        },
+        "sparse-e5-context": {
+          "avoided": 0,
+          "gained": 22,
+          "introduced": 1,
+          "lost": 1
+        },
+        "sparse-e5-plain": {
+          "avoided": 0,
+          "gained": 39,
+          "introduced": 1,
+          "lost": 0
+        },
+        "sparse-mini-context": {
+          "avoided": 0,
+          "gained": 44,
+          "introduced": 1,
+          "lost": 0
+        },
+        "sparse-mini-plain": {
+          "avoided": 0,
+          "gained": 101,
+          "introduced": 1,
+          "lost": 0
+        },
+        "sparse-team-context": {
+          "avoided": 0,
+          "gained": 43,
+          "introduced": 1,
+          "lost": 0
+        },
+        "sparse-team-plain": {
+          "avoided": 0,
+          "gained": 4,
+          "introduced": 1,
+          "lost": 0
+        }
+      },
+      "methods": {
+        "cascade": {
+          "accepted": 130,
+          "available": 128,
+          "correct": 127,
+          "coverage": 0.8125,
+          "loss": 30,
+          "on_missing": 2,
+          "precision": 0.9769230769230769,
+          "skipped": 0,
+          "sources": 160,
+          "wrong": 3
+        },
+        "consensus": {
+          "accepted": 69,
+          "available": 128,
+          "correct": 69,
+          "coverage": 0.43125,
+          "loss": 59,
+          "on_missing": 0,
+          "precision": 1.0,
+          "skipped": 59,
+          "sources": 160,
+          "wrong": 0
+        },
+        "coverage-e5-context": {
+          "accepted": 129,
+          "available": 128,
+          "correct": 127,
+          "coverage": 0.80625,
+          "loss": 21,
+          "on_missing": 2,
+          "precision": 0.9844961240310077,
+          "skipped": 1,
+          "sources": 160,
+          "wrong": 2
+        },
+        "coverage-e5-plain": {
+          "accepted": 129,
+          "available": 128,
+          "correct": 127,
+          "coverage": 0.80625,
+          "loss": 21,
+          "on_missing": 2,
+          "precision": 0.9844961240310077,
+          "skipped": 1,
+          "sources": 160,
+          "wrong": 2
+        },
+        "coverage-mini-context": {
+          "accepted": 125,
+          "available": 128,
+          "correct": 123,
+          "coverage": 0.78125,
+          "loss": 24,
+          "on_missing": 1,
+          "precision": 0.984,
+          "skipped": 4,
+          "sources": 160,
+          "wrong": 2
+        },
+        "coverage-mini-plain": {
+          "accepted": 125,
+          "available": 128,
+          "correct": 123,
+          "coverage": 0.78125,
+          "loss": 24,
+          "on_missing": 1,
+          "precision": 0.984,
+          "skipped": 4,
+          "sources": 160,
+          "wrong": 2
+        },
+        "coverage-team-context": {
+          "accepted": 126,
+          "available": 128,
+          "correct": 125,
+          "coverage": 0.7875,
+          "loss": 13,
+          "on_missing": 1,
+          "precision": 0.9920634920634921,
+          "skipped": 3,
+          "sources": 160,
+          "wrong": 1
+        },
+        "coverage-team-plain": {
+          "accepted": 127,
+          "available": 128,
+          "correct": 126,
+          "coverage": 0.79375,
+          "loss": 12,
+          "on_missing": 1,
+          "precision": 0.9921259842519685,
+          "skipped": 2,
+          "sources": 160,
+          "wrong": 1
+        },
+        "defer": {
+          "accepted": 0,
+          "available": 128,
+          "correct": 0,
+          "coverage": 0.0,
+          "loss": 128,
+          "on_missing": 0,
+          "precision": null,
+          "skipped": 128,
+          "sources": 160,
+          "wrong": 0
+        },
+        "e5-supported": {
+          "accepted": 129,
+          "available": 128,
+          "correct": 127,
+          "coverage": 0.80625,
+          "loss": 21,
+          "on_missing": 2,
+          "precision": 0.9844961240310077,
+          "skipped": 1,
+          "sources": 160,
+          "wrong": 2
+        },
+        "lexical": {
+          "accepted": 103,
+          "available": 128,
+          "correct": 98,
+          "coverage": 0.64375,
+          "loss": 79,
+          "on_missing": 4,
+          "precision": 0.9514563106796117,
+          "skipped": 29,
+          "sources": 160,
+          "wrong": 5
+        },
+        "margin": {
+          "accepted": 113,
+          "available": 128,
+          "correct": 112,
+          "coverage": 0.70625,
+          "loss": 26,
+          "on_missing": 1,
+          "precision": 0.9911504424778761,
+          "skipped": 16,
+          "sources": 160,
+          "wrong": 1
+        },
+        "raw-e5": {
+          "accepted": 111,
+          "available": 128,
+          "correct": 107,
+          "coverage": 0.69375,
+          "loss": 61,
+          "on_missing": 4,
+          "precision": 0.963963963963964,
+          "skipped": 21,
+          "sources": 160,
+          "wrong": 4
+        },
+        "raw-mini": {
+          "accepted": 125,
+          "available": 128,
+          "correct": 124,
+          "coverage": 0.78125,
+          "loss": 14,
+          "on_missing": 1,
+          "precision": 0.992,
+          "skipped": 4,
+          "sources": 160,
+          "wrong": 1
+        },
+        "sparse-e5-context": {
+          "accepted": 104,
+          "available": 128,
+          "correct": 104,
+          "coverage": 0.65,
+          "loss": 24,
+          "on_missing": 0,
+          "precision": 1.0,
+          "skipped": 24,
+          "sources": 160,
+          "wrong": 0
+        },
+        "sparse-e5-plain": {
+          "accepted": 86,
+          "available": 128,
+          "correct": 86,
+          "coverage": 0.5375,
+          "loss": 42,
+          "on_missing": 0,
+          "precision": 1.0,
+          "skipped": 42,
+          "sources": 160,
+          "wrong": 0
+        },
+        "sparse-mini-context": {
+          "accepted": 81,
+          "available": 128,
+          "correct": 81,
+          "coverage": 0.50625,
+          "loss": 47,
+          "on_missing": 0,
+          "precision": 1.0,
+          "skipped": 47,
+          "sources": 160,
+          "wrong": 0
+        },
+        "sparse-mini-plain": {
+          "accepted": 24,
+          "available": 128,
+          "correct": 24,
+          "coverage": 0.15,
+          "loss": 104,
+          "on_missing": 0,
+          "precision": 1.0,
+          "skipped": 104,
+          "sources": 160,
+          "wrong": 0
+        },
+        "sparse-team-context": {
+          "accepted": 82,
+          "available": 128,
+          "correct": 82,
+          "coverage": 0.5125,
+          "loss": 46,
+          "on_missing": 0,
+          "precision": 1.0,
+          "skipped": 46,
+          "sources": 160,
+          "wrong": 0
+        },
+        "sparse-team-plain": {
+          "accepted": 121,
+          "available": 128,
+          "correct": 121,
+          "coverage": 0.75625,
+          "loss": 7,
+          "on_missing": 0,
+          "precision": 1.0,
+          "skipped": 7,
+          "sources": 160,
+          "wrong": 0
+        }
+      }
+    },
+    "bfd/sparse": {
+      "contrasts": {
+        "cascade": {
+          "avoided": 43,
+          "gained": 0,
+          "introduced": 0,
+          "lost": 7
+        },
+        "consensus": {
+          "avoided": 0,
+          "gained": 7,
+          "introduced": 2,
+          "lost": 3
+        },
+        "coverage-e5-context": {
+          "avoided": 0,
+          "gained": 4,
+          "introduced": 2,
+          "lost": 1
+        },
+        "coverage-e5-plain": {
+          "avoided": 0,
+          "gained": 1,
+          "introduced": 2,
+          "lost": 3
+        },
+        "coverage-mini-context": {
+          "avoided": 0,
+          "gained": 1,
+          "introduced": 2,
+          "lost": 2
+        },
+        "coverage-mini-plain": {
+          "avoided": 0,
+          "gained": 4,
+          "introduced": 2,
+          "lost": 0
+        },
+        "coverage-team-plain": {
+          "avoided": 0,
+          "gained": 2,
+          "introduced": 1,
+          "lost": 0
+        },
+        "defer": {
+          "avoided": 0,
+          "gained": 24,
+          "introduced": 3,
+          "lost": 0
+        },
+        "e5-supported": {
+          "avoided": 0,
+          "gained": 24,
+          "introduced": 3,
+          "lost": 0
+        },
+        "lexical": {
+          "avoided": 22,
+          "gained": 6,
+          "introduced": 2,
+          "lost": 4
+        },
+        "margin": {
+          "avoided": 1,
+          "gained": 9,
+          "introduced": 1,
+          "lost": 0
+        },
+        "raw-e5": {
+          "avoided": 12,
+          "gained": 3,
+          "introduced": 1,
+          "lost": 5
+        },
+        "raw-mini": {
+          "avoided": 22,
+          "gained": 0,
+          "introduced": 0,
+          "lost": 7
+        },
+        "sparse-e5-context": {
+          "avoided": 0,
+          "gained": 14,
+          "introduced": 3,
+          "lost": 0
+        },
+        "sparse-e5-plain": {
+          "avoided": 0,
+          "gained": 13,
+          "introduced": 3,
+          "lost": 0
+        },
+        "sparse-mini-context": {
+          "avoided": 0,
+          "gained": 14,
+          "introduced": 3,
+          "lost": 0
+        },
+        "sparse-mini-plain": {
+          "avoided": 0,
+          "gained": 21,
+          "introduced": 3,
+          "lost": 0
+        },
+        "sparse-team-context": {
+          "avoided": 0,
+          "gained": 15,
+          "introduced": 3,
+          "lost": 0
+        },
+        "sparse-team-plain": {
+          "avoided": 0,
+          "gained": 7,
+          "introduced": 3,
+          "lost": 0
+        }
+      },
+      "methods": {
+        "cascade": {
+          "accepted": 77,
+          "available": 32,
+          "correct": 31,
+          "coverage": 0.48125,
+          "loss": 460,
+          "on_missing": 45,
+          "precision": 0.4025974025974026,
+          "skipped": 0,
+          "sources": 160,
+          "wrong": 46
+        },
+        "consensus": {
+          "accepted": 21,
+          "available": 32,
+          "correct": 20,
+          "coverage": 0.13125,
+          "loss": 22,
+          "on_missing": 1,
+          "precision": 0.9523809523809523,
+          "skipped": 12,
+          "sources": 160,
+          "wrong": 1
+        },
+        "coverage-e5-context": {
+          "accepted": 22,
+          "available": 32,
+          "correct": 21,
+          "coverage": 0.1375,
+          "loss": 21,
+          "on_missing": 1,
+          "precision": 0.9545454545454546,
+          "skipped": 11,
+          "sources": 160,
+          "wrong": 1
+        },
+        "coverage-e5-plain": {
+          "accepted": 27,
+          "available": 32,
+          "correct": 26,
+          "coverage": 0.16875,
+          "loss": 16,
+          "on_missing": 1,
+          "precision": 0.9629629629629629,
+          "skipped": 6,
+          "sources": 160,
+          "wrong": 1
+        },
+        "coverage-mini-context": {
+          "accepted": 26,
+          "available": 32,
+          "correct": 25,
+          "coverage": 0.1625,
+          "loss": 17,
+          "on_missing": 1,
+          "precision": 0.9615384615384616,
+          "skipped": 7,
+          "sources": 160,
+          "wrong": 1
+        },
+        "coverage-mini-plain": {
+          "accepted": 21,
+          "available": 32,
+          "correct": 20,
+          "coverage": 0.13125,
+          "loss": 22,
+          "on_missing": 1,
+          "precision": 0.9523809523809523,
+          "skipped": 12,
+          "sources": 160,
+          "wrong": 1
+        },
+        "coverage-team-context": {
+          "accepted": 27,
+          "available": 32,
+          "correct": 24,
+          "coverage": 0.16875,
+          "loss": 38,
+          "on_missing": 3,
+          "precision": 0.8888888888888888,
+          "skipped": 8,
+          "sources": 160,
+          "wrong": 3
+        },
+        "coverage-team-plain": {
+          "accepted": 24,
+          "available": 32,
+          "correct": 22,
+          "coverage": 0.15,
+          "loss": 30,
+          "on_missing": 2,
+          "precision": 0.9166666666666666,
+          "skipped": 10,
+          "sources": 160,
+          "wrong": 2
+        },
+        "defer": {
+          "accepted": 0,
+          "available": 32,
+          "correct": 0,
+          "coverage": 0.0,
+          "loss": 32,
+          "on_missing": 0,
+          "precision": null,
+          "skipped": 32,
+          "sources": 160,
+          "wrong": 0
+        },
+        "e5-supported": {
+          "accepted": 0,
+          "available": 32,
+          "correct": 0,
+          "coverage": 0.0,
+          "loss": 32,
+          "on_missing": 0,
+          "precision": null,
+          "skipped": 32,
+          "sources": 160,
+          "wrong": 0
+        },
+        "lexical": {
+          "accepted": 45,
+          "available": 32,
+          "correct": 22,
+          "coverage": 0.28125,
+          "loss": 238,
+          "on_missing": 21,
+          "precision": 0.4888888888888889,
+          "skipped": 8,
+          "sources": 160,
+          "wrong": 23
+        },
+        "margin": {
+          "accepted": 18,
+          "available": 32,
+          "correct": 15,
+          "coverage": 0.1125,
+          "loss": 47,
+          "on_missing": 3,
+          "precision": 0.8333333333333334,
+          "skipped": 17,
+          "sources": 160,
+          "wrong": 3
+        },
+        "raw-e5": {
+          "accepted": 40,
+          "available": 32,
+          "correct": 26,
+          "coverage": 0.25,
+          "loss": 145,
+          "on_missing": 13,
+          "precision": 0.65,
+          "skipped": 5,
+          "sources": 160,
+          "wrong": 14
+        },
+        "raw-mini": {
+          "accepted": 56,
+          "available": 32,
+          "correct": 31,
+          "coverage": 0.35,
+          "loss": 250,
+          "on_missing": 24,
+          "precision": 0.5535714285714286,
+          "skipped": 0,
+          "sources": 160,
+          "wrong": 25
+        },
+        "sparse-e5-context": {
+          "accepted": 10,
+          "available": 32,
+          "correct": 10,
+          "coverage": 0.0625,
+          "loss": 22,
+          "on_missing": 0,
+          "precision": 1.0,
+          "skipped": 22,
+          "sources": 160,
+          "wrong": 0
+        },
+        "sparse-e5-plain": {
+          "accepted": 11,
+          "available": 32,
+          "correct": 11,
+          "coverage": 0.06875,
+          "loss": 21,
+          "on_missing": 0,
+          "precision": 1.0,
+          "skipped": 21,
+          "sources": 160,
+          "wrong": 0
+        },
+        "sparse-mini-context": {
+          "accepted": 10,
+          "available": 32,
+          "correct": 10,
+          "coverage": 0.0625,
+          "loss": 22,
+          "on_missing": 0,
+          "precision": 1.0,
+          "skipped": 22,
+          "sources": 160,
+          "wrong": 0
+        },
+        "sparse-mini-plain": {
+          "accepted": 3,
+          "available": 32,
+          "correct": 3,
+          "coverage": 0.01875,
+          "loss": 29,
+          "on_missing": 0,
+          "precision": 1.0,
+          "skipped": 29,
+          "sources": 160,
+          "wrong": 0
+        },
+        "sparse-team-context": {
+          "accepted": 9,
+          "available": 32,
+          "correct": 9,
+          "coverage": 0.05625,
+          "loss": 23,
+          "on_missing": 0,
+          "precision": 1.0,
+          "skipped": 23,
+          "sources": 160,
+          "wrong": 0
+        },
+        "sparse-team-plain": {
+          "accepted": 17,
+          "available": 32,
+          "correct": 17,
+          "coverage": 0.10625,
+          "loss": 15,
+          "on_missing": 0,
+          "precision": 1.0,
+          "skipped": 15,
+          "sources": 160,
+          "wrong": 0
+        }
+      }
+    },
+    "gvfs/complete": {
+      "contrasts": {
+        "cascade": {
+          "avoided": 2,
+          "gained": 0,
+          "introduced": 0,
+          "lost": 11
+        },
+        "consensus": {
+          "avoided": 0,
+          "gained": 75,
+          "introduced": 0,
+          "lost": 0
+        },
+        "coverage-e5-context": {
+          "avoided": 0,
+          "gained": 7,
+          "introduced": 0,
+          "lost": 12
+        },
+        "coverage-e5-plain": {
+          "avoided": 0,
+          "gained": 8,
+          "introduced": 0,
+          "lost": 10
+        },
+        "coverage-mini-context": {
+          "avoided": 0,
+          "gained": 31,
+          "introduced": 0,
+          "lost": 0
+        },
+        "coverage-mini-plain": {
+          "avoided": 0,
+          "gained": 28,
+          "introduced": 0,
+          "lost": 0
+        },
+        "coverage-team-plain": {
+          "avoided": 0,
+          "gained": 3,
+          "introduced": 0,
+          "lost": 0
+        },
+        "defer": {
+          "avoided": 0,
+          "gained": 129,
+          "introduced": 0,
+          "lost": 0
+        },
+        "e5-supported": {
+          "avoided": 0,
+          "gained": 8,
+          "introduced": 0,
+          "lost": 10
+        },
+        "lexical": {
+          "avoided": 2,
+          "gained": 95,
+          "introduced": 0,
+          "lost": 2
+        },
+        "margin": {
+          "avoided": 0,
+          "gained": 18,
+          "introduced": 0,
+          "lost": 7
+        },
+        "raw-e5": {
+          "avoided": 1,
+          "gained": 17,
+          "introduced": 0,
+          "lost": 10
+        },
+        "raw-mini": {
+          "avoided": 2,
+          "gained": 15,
+          "introduced": 0,
+          "lost": 5
+        },
+        "sparse-e5-context": {
+          "avoided": 0,
+          "gained": 74,
+          "introduced": 0,
+          "lost": 2
+        },
+        "sparse-e5-plain": {
+          "avoided": 0,
+          "gained": 84,
+          "introduced": 0,
+          "lost": 0
+        },
+        "sparse-mini-context": {
+          "avoided": 0,
+          "gained": 96,
+          "introduced": 0,
+          "lost": 0
+        },
+        "sparse-mini-plain": {
+          "avoided": 0,
+          "gained": 121,
+          "introduced": 0,
+          "lost": 0
+        },
+        "sparse-team-context": {
+          "avoided": 0,
+          "gained": 98,
+          "introduced": 0,
+          "lost": 0
+        },
+        "sparse-team-plain": {
+          "avoided": 0,
+          "gained": 44,
+          "introduced": 0,
+          "lost": 0
+        }
+      },
+      "methods": {
+        "cascade": {
+          "accepted": 142,
+          "available": 160,
+          "correct": 140,
+          "coverage": 0.8875,
+          "loss": 38,
+          "on_missing": 0,
+          "precision": 0.9859154929577465,
+          "skipped": 18,
+          "sources": 160,
+          "wrong": 2
+        },
+        "consensus": {
+          "accepted": 54,
+          "available": 160,
+          "correct": 54,
+          "coverage": 0.3375,
+          "loss": 106,
+          "on_missing": 0,
+          "precision": 1.0,
+          "skipped": 106,
+          "sources": 160,
+          "wrong": 0
+        },
+        "coverage-e5-context": {
+          "accepted": 134,
+          "available": 160,
+          "correct": 134,
+          "coverage": 0.8375,
+          "loss": 26,
+          "on_missing": 0,
+          "precision": 1.0,
+          "skipped": 26,
+          "sources": 160,
+          "wrong": 0
+        },
+        "coverage-e5-plain": {
+          "accepted": 131,
+          "available": 160,
+          "correct": 131,
+          "coverage": 0.81875,
+          "loss": 29,
+          "on_missing": 0,
+          "precision": 1.0,
+          "skipped": 29,
+          "sources": 160,
+          "wrong": 0
+        },
+        "coverage-mini-context": {
+          "accepted": 98,
+          "available": 160,
+          "correct": 98,
+          "coverage": 0.6125,
+          "loss": 62,
+          "on_missing": 0,
+          "precision": 1.0,
+          "skipped": 62,
+          "sources": 160,
+          "wrong": 0
+        },
+        "coverage-mini-plain": {
+          "accepted": 101,
+          "available": 160,
+          "correct": 101,
+          "coverage": 0.63125,
+          "loss": 59,
+          "on_missing": 0,
+          "precision": 1.0,
+          "skipped": 59,
+          "sources": 160,
+          "wrong": 0
+        },
+        "coverage-team-context": {
+          "accepted": 129,
+          "available": 160,
+          "correct": 129,
+          "coverage": 0.80625,
+          "loss": 31,
+          "on_missing": 0,
+          "precision": 1.0,
+          "skipped": 31,
+          "sources": 160,
+          "wrong": 0
+        },
+        "coverage-team-plain": {
+          "accepted": 126,
+          "available": 160,
+          "correct": 126,
+          "coverage": 0.7875,
+          "loss": 34,
+          "on_missing": 0,
+          "precision": 1.0,
+          "skipped": 34,
+          "sources": 160,
+          "wrong": 0
+        },
+        "defer": {
+          "accepted": 0,
+          "available": 160,
+          "correct": 0,
+          "coverage": 0.0,
+          "loss": 160,
+          "on_missing": 0,
+          "precision": null,
+          "skipped": 160,
+          "sources": 160,
+          "wrong": 0
+        },
+        "e5-supported": {
+          "accepted": 131,
+          "available": 160,
+          "correct": 131,
+          "coverage": 0.81875,
+          "loss": 29,
+          "on_missing": 0,
+          "precision": 1.0,
+          "skipped": 29,
+          "sources": 160,
+          "wrong": 0
+        },
+        "lexical": {
+          "accepted": 38,
+          "available": 160,
+          "correct": 36,
+          "coverage": 0.2375,
+          "loss": 142,
+          "on_missing": 0,
+          "precision": 0.9473684210526315,
+          "skipped": 122,
+          "sources": 160,
+          "wrong": 2
+        },
+        "margin": {
+          "accepted": 118,
+          "available": 160,
+          "correct": 118,
+          "coverage": 0.7375,
+          "loss": 42,
+          "on_missing": 0,
+          "precision": 1.0,
+          "skipped": 42,
+          "sources": 160,
+          "wrong": 0
+        },
+        "raw-e5": {
+          "accepted": 123,
+          "available": 160,
+          "correct": 122,
+          "coverage": 0.76875,
+          "loss": 47,
+          "on_missing": 0,
+          "precision": 0.991869918699187,
+          "skipped": 37,
+          "sources": 160,
+          "wrong": 1
+        },
+        "raw-mini": {
+          "accepted": 121,
+          "available": 160,
+          "correct": 119,
+          "coverage": 0.75625,
+          "loss": 59,
+          "on_missing": 0,
+          "precision": 0.9834710743801653,
+          "skipped": 39,
+          "sources": 160,
+          "wrong": 2
+        },
+        "sparse-e5-context": {
+          "accepted": 57,
+          "available": 160,
+          "correct": 57,
+          "coverage": 0.35625,
+          "loss": 103,
+          "on_missing": 0,
+          "precision": 1.0,
+          "skipped": 103,
+          "sources": 160,
+          "wrong": 0
+        },
+        "sparse-e5-plain": {
+          "accepted": 45,
+          "available": 160,
+          "correct": 45,
+          "coverage": 0.28125,
+          "loss": 115,
+          "on_missing": 0,
+          "precision": 1.0,
+          "skipped": 115,
+          "sources": 160,
+          "wrong": 0
+        },
+        "sparse-mini-context": {
+          "accepted": 33,
+          "available": 160,
+          "correct": 33,
+          "coverage": 0.20625,
+          "loss": 127,
+          "on_missing": 0,
+          "precision": 1.0,
+          "skipped": 127,
+          "sources": 160,
+          "wrong": 0
+        },
+        "sparse-mini-plain": {
+          "accepted": 8,
+          "available": 160,
+          "correct": 8,
+          "coverage": 0.05,
+          "loss": 152,
+          "on_missing": 0,
+          "precision": 1.0,
+          "skipped": 152,
+          "sources": 160,
+          "wrong": 0
+        },
+        "sparse-team-context": {
+          "accepted": 31,
+          "available": 160,
+          "correct": 31,
+          "coverage": 0.19375,
+          "loss": 129,
+          "on_missing": 0,
+          "precision": 1.0,
+          "skipped": 129,
+          "sources": 160,
+          "wrong": 0
+        },
+        "sparse-team-plain": {
+          "accepted": 85,
+          "available": 160,
+          "correct": 85,
+          "coverage": 0.53125,
+          "loss": 75,
+          "on_missing": 0,
+          "precision": 1.0,
+          "skipped": 75,
+          "sources": 160,
+          "wrong": 0
+        }
+      }
+    },
+    "gvfs/disjoint": {
+      "contrasts": {
+        "cascade": {
+          "avoided": 77,
+          "gained": 0,
+          "introduced": 0,
+          "lost": 0
+        },
+        "consensus": {
+          "avoided": 0,
+          "gained": 0,
+          "introduced": 0,
+          "lost": 0
+        },
+        "coverage-e5-context": {
+          "avoided": 0,
+          "gained": 0,
+          "introduced": 0,
+          "lost": 0
+        },
+        "coverage-e5-plain": {
+          "avoided": 0,
+          "gained": 0,
+          "introduced": 0,
+          "lost": 0
+        },
+        "coverage-mini-context": {
+          "avoided": 0,
+          "gained": 0,
+          "introduced": 0,
+          "lost": 0
+        },
+        "coverage-mini-plain": {
+          "avoided": 0,
+          "gained": 0,
+          "introduced": 0,
+          "lost": 0
+        },
+        "coverage-team-plain": {
+          "avoided": 0,
+          "gained": 0,
+          "introduced": 0,
+          "lost": 0
+        },
+        "defer": {
+          "avoided": 0,
+          "gained": 0,
+          "introduced": 0,
+          "lost": 0
+        },
+        "e5-supported": {
+          "avoided": 0,
+          "gained": 0,
+          "introduced": 0,
+          "lost": 0
+        },
+        "lexical": {
+          "avoided": 11,
+          "gained": 0,
+          "introduced": 0,
+          "lost": 0
+        },
+        "margin": {
+          "avoided": 0,
+          "gained": 0,
+          "introduced": 0,
+          "lost": 0
+        },
+        "raw-e5": {
+          "avoided": 30,
+          "gained": 0,
+          "introduced": 0,
+          "lost": 0
+        },
+        "raw-mini": {
+          "avoided": 58,
+          "gained": 0,
+          "introduced": 0,
+          "lost": 0
+        },
+        "sparse-e5-context": {
+          "avoided": 0,
+          "gained": 0,
+          "introduced": 0,
+          "lost": 0
+        },
+        "sparse-e5-plain": {
+          "avoided": 0,
+          "gained": 0,
+          "introduced": 0,
+          "lost": 0
+        },
+        "sparse-mini-context": {
+          "avoided": 0,
+          "gained": 0,
+          "introduced": 0,
+          "lost": 0
+        },
+        "sparse-mini-plain": {
+          "avoided": 0,
+          "gained": 0,
+          "introduced": 0,
+          "lost": 0
+        },
+        "sparse-team-context": {
+          "avoided": 0,
+          "gained": 0,
+          "introduced": 0,
+          "lost": 0
+        },
+        "sparse-team-plain": {
+          "avoided": 0,
+          "gained": 0,
+          "introduced": 0,
+          "lost": 0
+        }
+      },
+      "methods": {
+        "cascade": {
+          "accepted": 77,
+          "available": 0,
+          "correct": 0,
+          "coverage": 0.48125,
+          "loss": 770,
+          "on_missing": 77,
+          "precision": 0.0,
+          "skipped": 0,
+          "sources": 160,
+          "wrong": 77
+        },
+        "consensus": {
+          "accepted": 0,
+          "available": 0,
+          "correct": 0,
+          "coverage": 0.0,
+          "loss": 0,
+          "on_missing": 0,
+          "precision": null,
+          "skipped": 0,
+          "sources": 160,
+          "wrong": 0
+        },
+        "coverage-e5-context": {
+          "accepted": 0,
+          "available": 0,
+          "correct": 0,
+          "coverage": 0.0,
+          "loss": 0,
+          "on_missing": 0,
+          "precision": null,
+          "skipped": 0,
+          "sources": 160,
+          "wrong": 0
+        },
+        "coverage-e5-plain": {
+          "accepted": 0,
+          "available": 0,
+          "correct": 0,
+          "coverage": 0.0,
+          "loss": 0,
+          "on_missing": 0,
+          "precision": null,
+          "skipped": 0,
+          "sources": 160,
+          "wrong": 0
+        },
+        "coverage-mini-context": {
+          "accepted": 0,
+          "available": 0,
+          "correct": 0,
+          "coverage": 0.0,
+          "loss": 0,
+          "on_missing": 0,
+          "precision": null,
+          "skipped": 0,
+          "sources": 160,
+          "wrong": 0
+        },
+        "coverage-mini-plain": {
+          "accepted": 0,
+          "available": 0,
+          "correct": 0,
+          "coverage": 0.0,
+          "loss": 0,
+          "on_missing": 0,
+          "precision": null,
+          "skipped": 0,
+          "sources": 160,
+          "wrong": 0
+        },
+        "coverage-team-context": {
+          "accepted": 0,
+          "available": 0,
+          "correct": 0,
+          "coverage": 0.0,
+          "loss": 0,
+          "on_missing": 0,
+          "precision": null,
+          "skipped": 0,
+          "sources": 160,
+          "wrong": 0
+        },
+        "coverage-team-plain": {
+          "accepted": 0,
+          "available": 0,
+          "correct": 0,
+          "coverage": 0.0,
+          "loss": 0,
+          "on_missing": 0,
+          "precision": null,
+          "skipped": 0,
+          "sources": 160,
+          "wrong": 0
+        },
+        "defer": {
+          "accepted": 0,
+          "available": 0,
+          "correct": 0,
+          "coverage": 0.0,
+          "loss": 0,
+          "on_missing": 0,
+          "precision": null,
+          "skipped": 0,
+          "sources": 160,
+          "wrong": 0
+        },
+        "e5-supported": {
+          "accepted": 0,
+          "available": 0,
+          "correct": 0,
+          "coverage": 0.0,
+          "loss": 0,
+          "on_missing": 0,
+          "precision": null,
+          "skipped": 0,
+          "sources": 160,
+          "wrong": 0
+        },
+        "lexical": {
+          "accepted": 11,
+          "available": 0,
+          "correct": 0,
+          "coverage": 0.06875,
+          "loss": 110,
+          "on_missing": 11,
+          "precision": 0.0,
+          "skipped": 0,
+          "sources": 160,
+          "wrong": 11
+        },
+        "margin": {
+          "accepted": 0,
+          "available": 0,
+          "correct": 0,
+          "coverage": 0.0,
+          "loss": 0,
+          "on_missing": 0,
+          "precision": null,
+          "skipped": 0,
+          "sources": 160,
+          "wrong": 0
+        },
+        "raw-e5": {
+          "accepted": 30,
+          "available": 0,
+          "correct": 0,
+          "coverage": 0.1875,
+          "loss": 300,
+          "on_missing": 30,
+          "precision": 0.0,
+          "skipped": 0,
+          "sources": 160,
+          "wrong": 30
+        },
+        "raw-mini": {
+          "accepted": 58,
+          "available": 0,
+          "correct": 0,
+          "coverage": 0.3625,
+          "loss": 580,
+          "on_missing": 58,
+          "precision": 0.0,
+          "skipped": 0,
+          "sources": 160,
+          "wrong": 58
+        },
+        "sparse-e5-context": {
+          "accepted": 0,
+          "available": 0,
+          "correct": 0,
+          "coverage": 0.0,
+          "loss": 0,
+          "on_missing": 0,
+          "precision": null,
+          "skipped": 0,
+          "sources": 160,
+          "wrong": 0
+        },
+        "sparse-e5-plain": {
+          "accepted": 0,
+          "available": 0,
+          "correct": 0,
+          "coverage": 0.0,
+          "loss": 0,
+          "on_missing": 0,
+          "precision": null,
+          "skipped": 0,
+          "sources": 160,
+          "wrong": 0
+        },
+        "sparse-mini-context": {
+          "accepted": 0,
+          "available": 0,
+          "correct": 0,
+          "coverage": 0.0,
+          "loss": 0,
+          "on_missing": 0,
+          "precision": null,
+          "skipped": 0,
+          "sources": 160,
+          "wrong": 0
+        },
+        "sparse-mini-plain": {
+          "accepted": 0,
+          "available": 0,
+          "correct": 0,
+          "coverage": 0.0,
+          "loss": 0,
+          "on_missing": 0,
+          "precision": null,
+          "skipped": 0,
+          "sources": 160,
+          "wrong": 0
+        },
+        "sparse-team-context": {
+          "accepted": 0,
+          "available": 0,
+          "correct": 0,
+          "coverage": 0.0,
+          "loss": 0,
+          "on_missing": 0,
+          "precision": null,
+          "skipped": 0,
+          "sources": 160,
+          "wrong": 0
+        },
+        "sparse-team-plain": {
+          "accepted": 0,
+          "available": 0,
+          "correct": 0,
+          "coverage": 0.0,
+          "loss": 0,
+          "on_missing": 0,
+          "precision": null,
+          "skipped": 0,
+          "sources": 160,
+          "wrong": 0
+        }
+      }
+    },
+    "gvfs/partial": {
+      "contrasts": {
+        "cascade": {
+          "avoided": 15,
+          "gained": 0,
+          "introduced": 0,
+          "lost": 16
+        },
+        "consensus": {
+          "avoided": 0,
+          "gained": 48,
+          "introduced": 0,
+          "lost": 1
+        },
+        "coverage-e5-context": {
+          "avoided": 0,
+          "gained": 6,
+          "introduced": 0,
+          "lost": 18
+        },
+        "coverage-e5-plain": {
+          "avoided": 0,
+          "gained": 7,
+          "introduced": 0,
+          "lost": 17
+        },
+        "coverage-mini-context": {
+          "avoided": 0,
+          "gained": 26,
+          "introduced": 0,
+          "lost": 1
+        },
+        "coverage-mini-plain": {
+          "avoided": 0,
+          "gained": 26,
+          "introduced": 0,
+          "lost": 1
+        },
+        "coverage-team-plain": {
+          "avoided": 0,
+          "gained": 3,
+          "introduced": 0,
+          "lost": 1
+        },
+        "defer": {
+          "avoided": 0,
+          "gained": 92,
+          "introduced": 0,
+          "lost": 0
+        },
+        "e5-supported": {
+          "avoided": 0,
+          "gained": 44,
+          "introduced": 0,
+          "lost": 7
+        },
+        "lexical": {
+          "avoided": 3,
+          "gained": 63,
+          "introduced": 0,
+          "lost": 1
+        },
+        "margin": {
+          "avoided": 1,
+          "gained": 8,
+          "introduced": 0,
+          "lost": 10
+        },
+        "raw-e5": {
+          "avoided": 2,
+          "gained": 10,
+          "introduced": 0,
+          "lost": 17
+        },
+        "raw-mini": {
+          "avoided": 9,
+          "gained": 4,
+          "introduced": 0,
+          "lost": 7
+        },
+        "sparse-e5-context": {
+          "avoided": 0,
+          "gained": 53,
+          "introduced": 0,
+          "lost": 1
+        },
+        "sparse-e5-plain": {
+          "avoided": 0,
+          "gained": 59,
+          "introduced": 0,
+          "lost": 0
+        },
+        "sparse-mini-context": {
+          "avoided": 0,
+          "gained": 72,
+          "introduced": 0,
+          "lost": 0
+        },
+        "sparse-mini-plain": {
+          "avoided": 0,
+          "gained": 87,
+          "introduced": 0,
+          "lost": 0
+        },
+        "sparse-team-context": {
+          "avoided": 0,
+          "gained": 74,
+          "introduced": 0,
+          "lost": 0
+        },
+        "sparse-team-plain": {
+          "avoided": 0,
+          "gained": 42,
+          "introduced": 0,
+          "lost": 0
+        }
+      },
+      "methods": {
+        "cascade": {
+          "accepted": 123,
+          "available": 128,
+          "correct": 108,
+          "coverage": 0.76875,
+          "loss": 165,
+          "on_missing": 10,
+          "precision": 0.8780487804878049,
+          "skipped": 15,
+          "sources": 160,
+          "wrong": 15
+        },
+        "consensus": {
+          "accepted": 45,
+          "available": 128,
+          "correct": 45,
+          "coverage": 0.28125,
+          "loss": 83,
+          "on_missing": 0,
+          "precision": 1.0,
+          "skipped": 83,
+          "sources": 160,
+          "wrong": 0
+        },
+        "coverage-e5-context": {
+          "accepted": 104,
+          "available": 128,
+          "correct": 104,
+          "coverage": 0.65,
+          "loss": 24,
+          "on_missing": 0,
+          "precision": 1.0,
+          "skipped": 24,
+          "sources": 160,
+          "wrong": 0
+        },
+        "coverage-e5-plain": {
+          "accepted": 102,
+          "available": 128,
+          "correct": 102,
+          "coverage": 0.6375,
+          "loss": 26,
+          "on_missing": 0,
+          "precision": 1.0,
+          "skipped": 26,
+          "sources": 160,
+          "wrong": 0
+        },
+        "coverage-mini-context": {
+          "accepted": 67,
+          "available": 128,
+          "correct": 67,
+          "coverage": 0.41875,
+          "loss": 61,
+          "on_missing": 0,
+          "precision": 1.0,
+          "skipped": 61,
+          "sources": 160,
+          "wrong": 0
+        },
+        "coverage-mini-plain": {
+          "accepted": 67,
+          "available": 128,
+          "correct": 67,
+          "coverage": 0.41875,
+          "loss": 61,
+          "on_missing": 0,
+          "precision": 1.0,
+          "skipped": 61,
+          "sources": 160,
+          "wrong": 0
+        },
+        "coverage-team-context": {
+          "accepted": 92,
+          "available": 128,
+          "correct": 92,
+          "coverage": 0.575,
+          "loss": 36,
+          "on_missing": 0,
+          "precision": 1.0,
+          "skipped": 36,
+          "sources": 160,
+          "wrong": 0
+        },
+        "coverage-team-plain": {
+          "accepted": 90,
+          "available": 128,
+          "correct": 90,
+          "coverage": 0.5625,
+          "loss": 38,
+          "on_missing": 0,
+          "precision": 1.0,
+          "skipped": 38,
+          "sources": 160,
+          "wrong": 0
+        },
+        "defer": {
+          "accepted": 0,
+          "available": 128,
+          "correct": 0,
+          "coverage": 0.0,
+          "loss": 128,
+          "on_missing": 0,
+          "precision": null,
+          "skipped": 128,
+          "sources": 160,
+          "wrong": 0
+        },
+        "e5-supported": {
+          "accepted": 55,
+          "available": 128,
+          "correct": 55,
+          "coverage": 0.34375,
+          "loss": 73,
+          "on_missing": 0,
+          "precision": 1.0,
+          "skipped": 73,
+          "sources": 160,
+          "wrong": 0
+        },
+        "lexical": {
+          "accepted": 33,
+          "available": 128,
+          "correct": 30,
+          "coverage": 0.20625,
+          "loss": 126,
+          "on_missing": 1,
+          "precision": 0.9090909090909091,
+          "skipped": 96,
+          "sources": 160,
+          "wrong": 3
+        },
+        "margin": {
+          "accepted": 95,
+          "available": 128,
+          "correct": 94,
+          "coverage": 0.59375,
+          "loss": 44,
+          "on_missing": 1,
+          "precision": 0.9894736842105263,
+          "skipped": 34,
+          "sources": 160,
+          "wrong": 1
+        },
+        "raw-e5": {
+          "accepted": 101,
+          "available": 128,
+          "correct": 99,
+          "coverage": 0.63125,
+          "loss": 48,
+          "on_missing": 1,
+          "precision": 0.9801980198019802,
+          "skipped": 28,
+          "sources": 160,
+          "wrong": 2
+        },
+        "raw-mini": {
+          "accepted": 104,
+          "available": 128,
+          "correct": 95,
+          "coverage": 0.65,
+          "loss": 119,
+          "on_missing": 5,
+          "precision": 0.9134615384615384,
+          "skipped": 29,
+          "sources": 160,
+          "wrong": 9
+        },
+        "sparse-e5-context": {
+          "accepted": 40,
+          "available": 128,
+          "correct": 40,
+          "coverage": 0.25,
+          "loss": 88,
+          "on_missing": 0,
+          "precision": 1.0,
+          "skipped": 88,
+          "sources": 160,
+          "wrong": 0
+        },
+        "sparse-e5-plain": {
+          "accepted": 33,
+          "available": 128,
+          "correct": 33,
+          "coverage": 0.20625,
+          "loss": 95,
+          "on_missing": 0,
+          "precision": 1.0,
+          "skipped": 95,
+          "sources": 160,
+          "wrong": 0
+        },
+        "sparse-mini-context": {
+          "accepted": 20,
+          "available": 128,
+          "correct": 20,
+          "coverage": 0.125,
+          "loss": 108,
+          "on_missing": 0,
+          "precision": 1.0,
+          "skipped": 108,
+          "sources": 160,
+          "wrong": 0
+        },
+        "sparse-mini-plain": {
+          "accepted": 5,
+          "available": 128,
+          "correct": 5,
+          "coverage": 0.03125,
+          "loss": 123,
+          "on_missing": 0,
+          "precision": 1.0,
+          "skipped": 123,
+          "sources": 160,
+          "wrong": 0
+        },
+        "sparse-team-context": {
+          "accepted": 18,
+          "available": 128,
+          "correct": 18,
+          "coverage": 0.1125,
+          "loss": 110,
+          "on_missing": 0,
+          "precision": 1.0,
+          "skipped": 110,
+          "sources": 160,
+          "wrong": 0
+        },
+        "sparse-team-plain": {
+          "accepted": 50,
+          "available": 128,
+          "correct": 50,
+          "coverage": 0.3125,
+          "loss": 78,
+          "on_missing": 0,
+          "precision": 1.0,
+          "skipped": 78,
+          "sources": 160,
+          "wrong": 0
+        }
+      }
+    },
+    "gvfs/sparse": {
+      "contrasts": {
+        "cascade": {
+          "avoided": 58,
+          "gained": 0,
+          "introduced": 0,
+          "lost": 24
+        },
+        "consensus": {
+          "avoided": 0,
+          "gained": 0,
+          "introduced": 0,
+          "lost": 10
+        },
+        "coverage-e5-context": {
+          "avoided": 0,
+          "gained": 0,
+          "introduced": 0,
+          "lost": 0
+        },
+        "coverage-e5-plain": {
+          "avoided": 0,
+          "gained": 0,
+          "introduced": 0,
+          "lost": 5
+        },
+        "coverage-mini-context": {
+          "avoided": 0,
+          "gained": 0,
+          "introduced": 0,
+          "lost": 1
+        },
+        "coverage-mini-plain": {
+          "avoided": 0,
+          "gained": 1,
+          "introduced": 0,
+          "lost": 0
+        },
+        "coverage-team-plain": {
+          "avoided": 0,
+          "gained": 1,
+          "introduced": 0,
+          "lost": 0
+        },
+        "defer": {
+          "avoided": 0,
+          "gained": 1,
+          "introduced": 0,
+          "lost": 0
+        },
+        "e5-supported": {
+          "avoided": 0,
+          "gained": 1,
+          "introduced": 0,
+          "lost": 0
+        },
+        "lexical": {
+          "avoided": 8,
+          "gained": 1,
+          "introduced": 0,
+          "lost": 5
+        },
+        "margin": {
+          "avoided": 0,
+          "gained": 1,
+          "introduced": 0,
+          "lost": 0
+        },
+        "raw-e5": {
+          "avoided": 26,
+          "gained": 0,
+          "introduced": 0,
+          "lost": 26
+        },
+        "raw-mini": {
+          "avoided": 42,
+          "gained": 0,
+          "introduced": 0,
+          "lost": 21
+        },
+        "sparse-e5-context": {
+          "avoided": 0,
+          "gained": 1,
+          "introduced": 0,
+          "lost": 0
+        },
+        "sparse-e5-plain": {
+          "avoided": 0,
+          "gained": 0,
+          "introduced": 0,
+          "lost": 1
+        },
+        "sparse-mini-context": {
+          "avoided": 0,
+          "gained": 1,
+          "introduced": 0,
+          "lost": 0
+        },
+        "sparse-mini-plain": {
+          "avoided": 0,
+          "gained": 0,
+          "introduced": 0,
+          "lost": 0
+        },
+        "sparse-team-context": {
+          "avoided": 0,
+          "gained": 0,
+          "introduced": 0,
+          "lost": 0
+        },
+        "sparse-team-plain": {
+          "avoided": 0,
+          "gained": 1,
+          "introduced": 0,
+          "lost": 0
+        }
+      },
+      "methods": {
+        "cascade": {
+          "accepted": 83,
+          "available": 32,
+          "correct": 25,
+          "coverage": 0.51875,
+          "loss": 583,
+          "on_missing": 54,
+          "precision": 0.30120481927710846,
+          "skipped": 3,
+          "sources": 160,
+          "wrong": 58
+        },
+        "consensus": {
+          "accepted": 11,
+          "available": 32,
+          "correct": 11,
+          "coverage": 0.06875,
+          "loss": 21,
+          "on_missing": 0,
+          "precision": 1.0,
+          "skipped": 21,
+          "sources": 160,
+          "wrong": 0
+        },
+        "coverage-e5-context": {
+          "accepted": 1,
+          "available": 32,
+          "correct": 1,
+          "coverage": 0.00625,
+          "loss": 31,
+          "on_missing": 0,
+          "precision": 1.0,
+          "skipped": 31,
+          "sources": 160,
+          "wrong": 0
+        },
+        "coverage-e5-plain": {
+          "accepted": 6,
+          "available": 32,
+          "correct": 6,
+          "coverage": 0.0375,
+          "loss": 26,
+          "on_missing": 0,
+          "precision": 1.0,
+          "skipped": 26,
+          "sources": 160,
+          "wrong": 0
+        },
+        "coverage-mini-context": {
+          "accepted": 2,
+          "available": 32,
+          "correct": 2,
+          "coverage": 0.0125,
+          "loss": 30,
+          "on_missing": 0,
+          "precision": 1.0,
+          "skipped": 30,
+          "sources": 160,
+          "wrong": 0
+        },
+        "coverage-mini-plain": {
+          "accepted": 0,
+          "available": 32,
+          "correct": 0,
+          "coverage": 0.0,
+          "loss": 32,
+          "on_missing": 0,
+          "precision": null,
+          "skipped": 32,
+          "sources": 160,
+          "wrong": 0
+        },
+        "coverage-team-context": {
+          "accepted": 1,
+          "available": 32,
+          "correct": 1,
+          "coverage": 0.00625,
+          "loss": 31,
+          "on_missing": 0,
+          "precision": 1.0,
+          "skipped": 31,
+          "sources": 160,
+          "wrong": 0
+        },
+        "coverage-team-plain": {
+          "accepted": 0,
+          "available": 32,
+          "correct": 0,
+          "coverage": 0.0,
+          "loss": 32,
+          "on_missing": 0,
+          "precision": null,
+          "skipped": 32,
+          "sources": 160,
+          "wrong": 0
+        },
+        "defer": {
+          "accepted": 0,
+          "available": 32,
+          "correct": 0,
+          "coverage": 0.0,
+          "loss": 32,
+          "on_missing": 0,
+          "precision": null,
+          "skipped": 32,
+          "sources": 160,
+          "wrong": 0
+        },
+        "e5-supported": {
+          "accepted": 0,
+          "available": 32,
+          "correct": 0,
+          "coverage": 0.0,
+          "loss": 32,
+          "on_missing": 0,
+          "precision": null,
+          "skipped": 32,
+          "sources": 160,
+          "wrong": 0
+        },
+        "lexical": {
+          "accepted": 13,
+          "available": 32,
+          "correct": 5,
+          "coverage": 0.08125,
+          "loss": 107,
+          "on_missing": 8,
+          "precision": 0.38461538461538464,
+          "skipped": 27,
+          "sources": 160,
+          "wrong": 8
+        },
+        "margin": {
+          "accepted": 0,
+          "available": 32,
+          "correct": 0,
+          "coverage": 0.0,
+          "loss": 32,
+          "on_missing": 0,
+          "precision": null,
+          "skipped": 32,
+          "sources": 160,
+          "wrong": 0
+        },
+        "raw-e5": {
+          "accepted": 53,
+          "available": 32,
+          "correct": 27,
+          "coverage": 0.33125,
+          "loss": 265,
+          "on_missing": 26,
+          "precision": 0.5094339622641509,
+          "skipped": 5,
+          "sources": 160,
+          "wrong": 26
+        },
+        "raw-mini": {
+          "accepted": 64,
+          "available": 32,
+          "correct": 22,
+          "coverage": 0.4,
+          "loss": 427,
+          "on_missing": 39,
+          "precision": 0.34375,
+          "skipped": 7,
+          "sources": 160,
+          "wrong": 42
+        },
+        "sparse-e5-context": {
+          "accepted": 0,
+          "available": 32,
+          "correct": 0,
+          "coverage": 0.0,
+          "loss": 32,
+          "on_missing": 0,
+          "precision": null,
+          "skipped": 32,
+          "sources": 160,
+          "wrong": 0
+        },
+        "sparse-e5-plain": {
+          "accepted": 2,
+          "available": 32,
+          "correct": 2,
+          "coverage": 0.0125,
+          "loss": 30,
+          "on_missing": 0,
+          "precision": 1.0,
+          "skipped": 30,
+          "sources": 160,
+          "wrong": 0
+        },
+        "sparse-mini-context": {
+          "accepted": 0,
+          "available": 32,
+          "correct": 0,
+          "coverage": 0.0,
+          "loss": 32,
+          "on_missing": 0,
+          "precision": null,
+          "skipped": 32,
+          "sources": 160,
+          "wrong": 0
+        },
+        "sparse-mini-plain": {
+          "accepted": 1,
+          "available": 32,
+          "correct": 1,
+          "coverage": 0.00625,
+          "loss": 31,
+          "on_missing": 0,
+          "precision": 1.0,
+          "skipped": 31,
+          "sources": 160,
+          "wrong": 0
+        },
+        "sparse-team-context": {
+          "accepted": 1,
+          "available": 32,
+          "correct": 1,
+          "coverage": 0.00625,
+          "loss": 31,
+          "on_missing": 0,
+          "precision": 1.0,
+          "skipped": 31,
+          "sources": 160,
+          "wrong": 0
+        },
+        "sparse-team-plain": {
+          "accepted": 0,
+          "available": 32,
+          "correct": 0,
+          "coverage": 0.0,
+          "loss": 32,
+          "on_missing": 0,
+          "precision": null,
+          "skipped": 32,
+          "sources": 160,
+          "wrong": 0
+        }
+      }
+    }
+  },
+  "index": {
+    "costs": {
+      "e5-small": {
+        "analyze": 90,
+        "parity": 18,
+        "peak_kib": 1190164,
+        "seconds": 123.05532794597093,
+        "texts": 1440
+      },
+      "paraphrase-minilm": {
+        "analyze": 90,
+        "parity": 18,
+        "peak_kib": 1189808,
+        "seconds": 125.89171335581341,
+        "texts": 1440
+      }
+    },
+    "elapsed": 112.25479489099234,
+    "spaces": {
+      "e5-small": "intfloat/multilingual-e5-small@614241f622f53c4eeff9890bdc4f31cfecc418b3:onnx-fp32:e5-mean-l2-v1",
+      "paraphrase-minilm": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2@e8f8c211226b894fcb81acc59f3b34ba3efd5f42:onnx-fp32:paraphrase-mean-l2-128-v1"
+    }
+  },
+  "issues": {
+    "PackageKit/complete": [
+      "vs_coverage-e5-context",
+      "vs_coverage-e5-plain",
+      "vs_e5-supported"
+    ],
+    "PackageKit/disjoint": [],
+    "PackageKit/partial": [
+      "precision"
+    ],
+    "bfd/complete": [
+      "vs_cascade",
+      "vs_coverage-e5-context",
+      "vs_coverage-e5-plain",
+      "vs_coverage-team-plain",
+      "vs_e5-supported"
+    ],
+    "bfd/disjoint": [],
+    "bfd/partial": [
+      "vs_coverage-team-plain",
+      "vs_sparse-team-plain"
+    ],
+    "gvfs/complete": [
+      "vs_coverage-e5-context",
+      "vs_coverage-e5-plain",
+      "vs_e5-supported"
+    ],
+    "gvfs/disjoint": [],
+    "gvfs/partial": [
+      "vs_coverage-e5-context",
+      "vs_coverage-e5-plain"
+    ]
+  },
+  "matching_ms": {
+    "controls_combined": {
+      "p50": 47.84521949477494,
+      "p95": 52.988437993917614,
+      "total": 765.8871559542604
+    },
+    "coverage-e5-context": {
+      "p50": 3.9799524965928867,
+      "p95": 4.31503399158828,
+      "total": 81.79735695011914
+    },
+    "coverage-e5-plain": {
+      "p50": 1.6900250047910959,
+      "p95": 1.986600022064522,
+      "total": 41.52609009179287
+    },
+    "coverage-mini-context": {
+      "p50": 3.9065390010364354,
+      "p95": 4.182895994745195,
+      "total": 84.71974200801924
+    },
+    "coverage-mini-plain": {
+      "p50": 1.4512439956888556,
+      "p95": 1.6104400274343789,
+      "total": 35.3085340175312
+    },
+    "coverage-team-context": {
+      "p50": 7.715193001786247,
+      "p95": 8.346032991539687,
+      "total": 158.95612892927602
+    },
+    "coverage-team-plain": {
+      "p50": 2.579949490609579,
+      "p95": 3.0608969973400235,
+      "total": 63.4098969749175
+    },
+    "e5-supported": {
+      "p50": 1.360638503683731,
+      "p95": 1.7742889758665115,
+      "total": 33.52987897233106
+    },
+    "sparse-e5-context": {
+      "p50": 3.8236924883676693,
+      "p95": 4.324362991610542,
+      "total": 79.10637586610392
+    },
+    "sparse-e5-plain": {
+      "p50": 1.3291890209075063,
+      "p95": 1.5759450034238398,
+      "total": 32.49706100905314
+    },
+    "sparse-mini-context": {
+      "p50": 3.843839993351139,
+      "p95": 4.057869024109095,
+      "total": 83.40675407089293
+    },
+    "sparse-mini-plain": {
+      "p50": 1.3311779912328348,
+      "p95": 1.526531996205449,
+      "total": 32.84321504179388
+    },
+    "sparse-team-context": {
+      "p50": 7.6551795064006,
+      "p95": 8.533287007594481,
+      "total": 158.2443760416936
+    },
+    "sparse-team-plain": {
+      "p50": 2.542393995099701,
+      "p95": 2.883764012949541,
+      "total": 62.50469296355732
+    }
+  },
+  "passed": false,
+  "plan": "d111f18e828ae171c57077d31508d3497e95a6888721f0398d864640bf55df58",
+  "primary": "coverage-team-context",
+  "promotion": false,
+  "receipt": "8427b97e0e59e04ccc914bf8ec5ce81e01a956e4aacbe43b3f108066c84d4863",
+  "scope": "24 panels of 80, two disjoint blocks per origin reused across four views. References are package translations. Diagnostic consumer decisions over installed MCP embeddings. Matching costs omit vector retrieval and preparation. Timings for the seven old controls cover proposal rules together, excluding raw matrix construction. No independent proof of semantic equivalence.",
+  "supported_blocks": {
+    "coverage-e5-context": 18,
+    "coverage-mini-context": 20,
+    "coverage-team-context": 18,
+    "sparse-e5-context": 18,
+    "sparse-mini-context": 20,
+    "sparse-team-context": 18
+  }
+}

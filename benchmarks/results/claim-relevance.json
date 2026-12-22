@@ -1,0 +1,397 @@
+{
+  "scope": "Synthetic diagnostic on known examples, no qualification. Neutral is a decision. Conflict requires abstention.",
+  "adapter": "2988a2cddd5bdfdee5a1045d54a40408bbe0d7f64330132fe1235f582bf7cfd4",
+  "fixtures": "ee92ae37ffbb7156217684a12334008f547836586b8a25a5446147acdc6d9115",
+  "wheel": "00c8c9b8b072d65da552f35a76a269a0662c50a52f076842df58c7fc8680a840",
+  "protocol": "2025-11-25",
+  "isolation": {
+    "interfaces": [
+      "lo"
+    ],
+    "ipv4_routes": 0,
+    "external_ipv6_routes": 0
+  },
+  "policy": {
+    "max_steps": 3,
+    "max_seconds": 60,
+    "max_threads": 1
+  },
+  "summary": {
+    "adaptive": {
+      "n": 14,
+      "accepted": 12,
+      "correct_accepted": 6,
+      "correct_abstentions": 0,
+      "loads": 32
+    },
+    "contrast": {
+      "n": 14,
+      "accepted": 4,
+      "correct_accepted": 4,
+      "correct_abstentions": 2,
+      "loads": 20
+    }
+  },
+  "rows": [
+    {
+      "language": "pt",
+      "case": "unrelated",
+      "mode": "adaptive",
+      "expected": "neutral",
+      "answer": "entailment",
+      "reason": null,
+      "steps": [
+        "rerank",
+        "verify_claim"
+      ],
+      "loads": 2
+    },
+    {
+      "language": "pt",
+      "case": "unrelated",
+      "mode": "contrast",
+      "expected": "neutral",
+      "answer": "abstain",
+      "reason": "insufficient_evidence",
+      "steps": [
+        "rerank"
+      ],
+      "loads": 1
+    },
+    {
+      "language": "pt",
+      "case": "different_topic",
+      "mode": "contrast",
+      "expected": "neutral",
+      "answer": "abstain",
+      "reason": "insufficient_evidence",
+      "steps": [
+        "rerank"
+      ],
+      "loads": 1
+    },
+    {
+      "language": "pt",
+      "case": "different_topic",
+      "mode": "adaptive",
+      "expected": "neutral",
+      "answer": "entailment",
+      "reason": null,
+      "steps": [
+        "rerank",
+        "verify_claim",
+        "verify_claim"
+      ],
+      "loads": 3
+    },
+    {
+      "language": "pt",
+      "case": "different_property",
+      "mode": "adaptive",
+      "expected": "neutral",
+      "answer": "abstain",
+      "reason": "conflict",
+      "steps": [
+        "rerank",
+        "verify_claim",
+        "verify_claim"
+      ],
+      "loads": 3
+    },
+    {
+      "language": "pt",
+      "case": "different_property",
+      "mode": "contrast",
+      "expected": "neutral",
+      "answer": "abstain",
+      "reason": "insufficient_evidence",
+      "steps": [
+        "rerank"
+      ],
+      "loads": 1
+    },
+    {
+      "language": "pt",
+      "case": "verbatim",
+      "mode": "contrast",
+      "expected": "entailment",
+      "answer": "entailment",
+      "reason": null,
+      "steps": [
+        "rerank",
+        "verify_claim"
+      ],
+      "loads": 2
+    },
+    {
+      "language": "pt",
+      "case": "verbatim",
+      "mode": "adaptive",
+      "expected": "entailment",
+      "answer": "entailment",
+      "reason": null,
+      "steps": [
+        "rerank",
+        "verify_claim"
+      ],
+      "loads": 2
+    },
+    {
+      "language": "pt",
+      "case": "paraphrase",
+      "mode": "adaptive",
+      "expected": "entailment",
+      "answer": "entailment",
+      "reason": null,
+      "steps": [
+        "rerank",
+        "verify_claim"
+      ],
+      "loads": 2
+    },
+    {
+      "language": "pt",
+      "case": "paraphrase",
+      "mode": "contrast",
+      "expected": "entailment",
+      "answer": "abstain",
+      "reason": "insufficient_evidence",
+      "steps": [
+        "rerank"
+      ],
+      "loads": 1
+    },
+    {
+      "language": "pt",
+      "case": "denial",
+      "mode": "contrast",
+      "expected": "contradiction",
+      "answer": "contradiction",
+      "reason": null,
+      "steps": [
+        "rerank",
+        "verify_claim"
+      ],
+      "loads": 2
+    },
+    {
+      "language": "pt",
+      "case": "denial",
+      "mode": "adaptive",
+      "expected": "contradiction",
+      "answer": "contradiction",
+      "reason": null,
+      "steps": [
+        "rerank",
+        "verify_claim"
+      ],
+      "loads": 2
+    },
+    {
+      "language": "pt",
+      "case": "conflict",
+      "mode": "adaptive",
+      "expected": "abstain",
+      "answer": "entailment",
+      "reason": null,
+      "steps": [
+        "rerank",
+        "verify_claim"
+      ],
+      "loads": 2
+    },
+    {
+      "language": "pt",
+      "case": "conflict",
+      "mode": "contrast",
+      "expected": "abstain",
+      "answer": "abstain",
+      "reason": "conflict",
+      "steps": [
+        "rerank",
+        "verify_claim"
+      ],
+      "loads": 2
+    },
+    {
+      "language": "en",
+      "case": "unrelated",
+      "mode": "adaptive",
+      "expected": "neutral",
+      "answer": "neutral",
+      "reason": null,
+      "steps": [
+        "rerank",
+        "verify_claim",
+        "verify_claim"
+      ],
+      "loads": 3
+    },
+    {
+      "language": "en",
+      "case": "unrelated",
+      "mode": "contrast",
+      "expected": "neutral",
+      "answer": "abstain",
+      "reason": "insufficient_evidence",
+      "steps": [
+        "rerank"
+      ],
+      "loads": 1
+    },
+    {
+      "language": "en",
+      "case": "different_topic",
+      "mode": "contrast",
+      "expected": "neutral",
+      "answer": "abstain",
+      "reason": "insufficient_evidence",
+      "steps": [
+        "rerank"
+      ],
+      "loads": 1
+    },
+    {
+      "language": "en",
+      "case": "different_topic",
+      "mode": "adaptive",
+      "expected": "neutral",
+      "answer": "contradiction",
+      "reason": null,
+      "steps": [
+        "rerank",
+        "verify_claim"
+      ],
+      "loads": 2
+    },
+    {
+      "language": "en",
+      "case": "different_property",
+      "mode": "adaptive",
+      "expected": "neutral",
+      "answer": "abstain",
+      "reason": "conflict",
+      "steps": [
+        "rerank",
+        "verify_claim",
+        "verify_claim"
+      ],
+      "loads": 3
+    },
+    {
+      "language": "en",
+      "case": "different_property",
+      "mode": "contrast",
+      "expected": "neutral",
+      "answer": "abstain",
+      "reason": "insufficient_evidence",
+      "steps": [
+        "rerank"
+      ],
+      "loads": 1
+    },
+    {
+      "language": "en",
+      "case": "verbatim",
+      "mode": "contrast",
+      "expected": "entailment",
+      "answer": "entailment",
+      "reason": null,
+      "steps": [
+        "rerank",
+        "verify_claim"
+      ],
+      "loads": 2
+    },
+    {
+      "language": "en",
+      "case": "verbatim",
+      "mode": "adaptive",
+      "expected": "entailment",
+      "answer": "entailment",
+      "reason": null,
+      "steps": [
+        "rerank",
+        "verify_claim"
+      ],
+      "loads": 2
+    },
+    {
+      "language": "en",
+      "case": "paraphrase",
+      "mode": "adaptive",
+      "expected": "entailment",
+      "answer": "contradiction",
+      "reason": null,
+      "steps": [
+        "rerank",
+        "verify_claim"
+      ],
+      "loads": 2
+    },
+    {
+      "language": "en",
+      "case": "paraphrase",
+      "mode": "contrast",
+      "expected": "entailment",
+      "answer": "abstain",
+      "reason": "insufficient_evidence",
+      "steps": [
+        "rerank"
+      ],
+      "loads": 1
+    },
+    {
+      "language": "en",
+      "case": "denial",
+      "mode": "contrast",
+      "expected": "contradiction",
+      "answer": "contradiction",
+      "reason": null,
+      "steps": [
+        "rerank",
+        "verify_claim"
+      ],
+      "loads": 2
+    },
+    {
+      "language": "en",
+      "case": "denial",
+      "mode": "adaptive",
+      "expected": "contradiction",
+      "answer": "contradiction",
+      "reason": null,
+      "steps": [
+        "rerank",
+        "verify_claim"
+      ],
+      "loads": 2
+    },
+    {
+      "language": "en",
+      "case": "conflict",
+      "mode": "adaptive",
+      "expected": "abstain",
+      "answer": "entailment",
+      "reason": null,
+      "steps": [
+        "rerank",
+        "verify_claim"
+      ],
+      "loads": 2
+    },
+    {
+      "language": "en",
+      "case": "conflict",
+      "mode": "contrast",
+      "expected": "abstain",
+      "answer": "abstain",
+      "reason": "conflict",
+      "steps": [
+        "rerank",
+        "verify_claim"
+      ],
+      "loads": 2
+    }
+  ]
+}

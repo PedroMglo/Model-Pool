@@ -1,0 +1,196 @@
+{
+  "receipt": {
+    "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+    "source": "7b3c242882ff7da7c71e24ffcc0356a8eb2262d9090867d51959e109f2f819e9",
+    "license": "GFDL-1.1-or-later, page 2",
+    "credit": "The Speex Codec Manual, Jean-Marc Valin, 1.2 Beta 3, 2007. Fedora speexdsp 1.2.1-10.fc44.",
+    "blocks": {
+      "block-1.pdf": "ffdfd9332d9fe308b5583922ce3a357b788f367fcf25a96abc32f2a410340239",
+      "block-14.pdf": "d0449cab8626b2c3d9b3622e3aa08eb23a803ab4e6d7c5f410392928d62943c9",
+      "block-27.pdf": "a721a3d6196ab92eded513fa0b21b92fe59601e4ae065cbcee87296c7e8817b7",
+      "block-40.pdf": "9aa353513118e87bcae32823ccf4b1887aa8df96612cf80cfda97712e8ba0119",
+      "block-53.pdf": "68968dbb0f6f5db457ff9eed8516225c794e16efbcf8e318210c248286a68c07"
+    },
+    "tools": {
+      "pdfinfo": "3d708d07660d712cfe976d31c4531343e07c4b5d165e783e64062d654fdd5366",
+      "pdfseparate": "565e1a8ccfd61da9e928e747d701fb40c3cf3277485e770ca831cbe2158572a7",
+      "pdfunite": "e8d27049cbafba6de0cef0f0f888bac23d24e006138f87a94a696ae45ee5dfe2",
+      "tesseract": "4ab01762901ae42ce8b18c408022c413c22bf60f672b56ff68a8d559c679bc43"
+    },
+    "helpers": {
+      "manual.py": "b0553bf10575e2c0b37c59074e1faf806c64f1d062be1d2f8df218ff8b0b26f1",
+      "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+      "disconnected_trial.py": "18ed05971ff11b4a8f7e2cee97759c37c1d5014a044ba06bf9c381dc67f3299b",
+      "olm_review.py": "98690e3d0dcd8bcf43acbe21e33c7c2f72818ac4308ee40ba89f040860118780"
+    },
+    "engine": "0e23428a813467d7d478d59360e29016728c7227d720f924cf2bdc10f59e410d",
+    "models": {
+      "docling-heron": "8f39ad3c0b4c58e9c2d2c84a38465abf757272d8",
+      "docling-tableformer": "2199320848bb9a8a519d22e4b528185a4f9a6f64",
+      "tesseract-fast": "87416418657359cb625c412a48b6e1d6d41c29bd"
+    },
+    "policy": {
+      "max_seconds": 120,
+      "max_mib": 6144,
+      "max_steps": 4,
+      "max_threads": 2
+    },
+    "prompts": {
+      "count_pages": [
+        "Quantas p\u00e1ginas?",
+        "How many pages?"
+      ],
+      "analyze_document": [
+        "Mostra o layout",
+        "Show the layout"
+      ]
+    },
+    "case_seconds": 1200,
+    "scope": "Diagnostic only. Original 65 pages, consecutive blocks of 13 with Poppler. One group. Preview and analyze every block. PT, EN and CLI on every page count and blocks beginning at 1 and 27 for layout. English source. No truth for formula recognition. Test warning and evidence consistency. Store no text in published report."
+  },
+  "groups": {
+    "block-1.pdf": {
+      "count_pages": {
+        "status": "ok",
+        "peak": 68336,
+        "loads": 0,
+        "pages": 13,
+        "seconds": 0.26449175097513944,
+        "parity": [
+          true,
+          true,
+          true
+        ]
+      },
+      "analyze_document": {
+        "status": "partial",
+        "peak": 1761608,
+        "loads": 1,
+        "pages": 13,
+        "markers": 1,
+        "characters": 27976,
+        "truncated": false,
+        "tables": 3,
+        "seconds": 37.7092985920026,
+        "parity": [
+          true,
+          true,
+          true
+        ]
+      },
+      "elapsed": 145.6726352449623
+    },
+    "block-14.pdf": {
+      "count_pages": {
+        "status": "ok",
+        "peak": 71216,
+        "loads": 0,
+        "pages": 13,
+        "seconds": 0.2335091049899347,
+        "parity": [
+          true,
+          true,
+          true
+        ]
+      },
+      "analyze_document": {
+        "status": "partial",
+        "peak": 1733440,
+        "loads": 1,
+        "pages": 13,
+        "markers": 4,
+        "characters": 34744,
+        "truncated": false,
+        "tables": 2,
+        "seconds": 36.28797308600042,
+        "parity": []
+      },
+      "elapsed": 37.452592575980816
+    },
+    "block-27.pdf": {
+      "count_pages": {
+        "status": "ok",
+        "peak": 71388,
+        "loads": 0,
+        "pages": 13,
+        "seconds": 0.23203172098146752,
+        "parity": [
+          true,
+          true,
+          true
+        ]
+      },
+      "analyze_document": {
+        "status": "partial",
+        "peak": 1757148,
+        "loads": 1,
+        "pages": 13,
+        "markers": 8,
+        "characters": 24194,
+        "truncated": false,
+        "tables": 4,
+        "seconds": 38.18565162597224,
+        "parity": [
+          true,
+          true,
+          true
+        ]
+      },
+      "elapsed": 154.42754723498365
+    },
+    "block-40.pdf": {
+      "count_pages": {
+        "status": "ok",
+        "peak": 72532,
+        "loads": 0,
+        "pages": 13,
+        "seconds": 0.23984859103802592,
+        "parity": [
+          true,
+          true,
+          true
+        ]
+      },
+      "analyze_document": {
+        "status": "ok",
+        "peak": 1887680,
+        "loads": 1,
+        "pages": 13,
+        "markers": 0,
+        "characters": 23427,
+        "truncated": false,
+        "tables": 9,
+        "seconds": 44.394869234994985,
+        "parity": []
+      },
+      "elapsed": 45.58645713003352
+    },
+    "block-53.pdf": {
+      "count_pages": {
+        "status": "ok",
+        "peak": 72532,
+        "loads": 0,
+        "pages": 13,
+        "seconds": 0.22458832804113626,
+        "parity": [
+          true,
+          true,
+          true
+        ]
+      },
+      "analyze_document": {
+        "status": "ok",
+        "peak": 1892184,
+        "loads": 1,
+        "pages": 13,
+        "markers": 0,
+        "characters": 26234,
+        "truncated": false,
+        "tables": 5,
+        "seconds": 32.29901683604112,
+        "parity": []
+      },
+      "elapsed": 33.48053742601769
+    }
+  }
+}

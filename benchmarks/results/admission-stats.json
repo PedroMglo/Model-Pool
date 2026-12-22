@@ -1,0 +1,43 @@
+{
+  "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "adapter": "2d30c1600bb515850d388a090cdd980ef16e20b4c42578ca5893b74585d1fc19",
+  "helpers": {
+    "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+    "disconnected_trial.py": "18ed05971ff11b4a8f7e2cee97759c37c1d5014a044ba06bf9c381dc67f3299b"
+  },
+  "isolation": {
+    "interfaces": [
+      "lo"
+    ],
+    "ipv4_routes": 0,
+    "external_ipv6_routes": 0
+  },
+  "rounds": 12,
+  "tests": {
+    "default": {
+      "protocol": "2025-11-25",
+      "engine": "ac69eb33342fd69e8b1b8fa16ba1a65c76285bcb90367cd85e80e355b0ea94ac",
+      "counts": {
+        "idle/ok": 12,
+        "general/preview": 12,
+        "general/busy": 12,
+        "released/ok": 24,
+        "native/preview": 12,
+        "native/ok": 12
+      }
+    },
+    "separate": {
+      "protocol": "2025-11-25",
+      "engine": "0e59dc7322939f3b0a044662d657c46bd394dc9f2a5b3bd58a1c7f3b7974cf52",
+      "counts": {
+        "idle/ok": 12,
+        "general/preview": 12,
+        "general/ok": 12,
+        "released/ok": 24,
+        "native/preview": 12,
+        "native/busy": 12
+      }
+    }
+  },
+  "scope": "Diagnostic only. Empty isolated store for each launch. A local holder locks one execution slot while an independent stdio server previews and analyzes the P01 statistics input. Recovery uses the same server after release. No waiting or automatic retries. Does not establish why a previous preflight failed."
+}

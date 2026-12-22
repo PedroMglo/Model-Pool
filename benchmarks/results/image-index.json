@@ -1,0 +1,256 @@
+{
+  "receipt": {
+    "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+    "dataset": "698c5ecbbc6be7cc45db15eead906d4f21a7387e0cf111f360f3b71ec63ffc03",
+    "partition": "105aeeca0dc2ea77c49a3ea081eb24fee9073e985325f79d29319e8ce1a28ca0",
+    "engine": "0b31bbe1575e9b2250a5dd30c0b86d9ae75f8a156d282a0c7414e29417b4522a",
+    "isolation": {
+      "interfaces": [
+        "lo"
+      ],
+      "ipv4_routes": 0,
+      "external_ipv6_routes": 0
+    },
+    "models": {
+      "clip-int8": "6b7c523703ae26e39be4b03774966f8571c7f523",
+      "yolos-int8": "4c9a10a995f309a4183e74e0f5e9963418e7462d"
+    },
+    "prompts": {
+      "embed_image": [
+        "Pesquisa visual \"a photograph\"",
+        "Visual search \"a photograph\""
+      ],
+      "detect_objects": [
+        "Identifica os objetos na imagem.",
+        "Identify objects in the image."
+      ]
+    },
+    "policy": {
+      "max_seconds": 55,
+      "max_mib": 2048,
+      "max_steps": 1,
+      "max_threads": 1
+    },
+    "case_seconds": 500,
+    "helpers": {
+      "image_index.py": "ec7fa23d4776cbf5cc49905fda6b1ec9f856db846c1c7359ea7d06bfb5248a97",
+      "image_index_score.py": "11e68d10a9695501220cb6e56497195e5cdaae924b58259a8d098ca1657b9a62",
+      "coco_inventory.py": "62676ddbc608869c45612094593340af6a7357f2beb426ea62426a64141a1cde",
+      "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+      "disconnected_trial.py": "18ed05971ff11b4a8f7e2cee97759c37c1d5014a044ba06bf9c381dc67f3299b",
+      "isolation_probe.py": "baef16422f7bd164c8f02a5336391f901839c1f31cd77c6bbf5c66bc3d551c55",
+      "olm_review.py": "98690e3d0dcd8bcf43acbe21e33c7c2f72818ac4308ee40ba89f040860118780"
+    },
+    "hardware": "9eb1cfbbda615065bf03003a804b4a22738e5358ad142ed6187afd41d85c4972",
+    "population": 256,
+    "eligible": 857,
+    "license": 4,
+    "scope": "Replay of COCO 2017 validation images with license 4. First 256 distinct images by ascending original JPEG SHA256. One query per image against all others. No captions or target classes supplied. New retrieval objective on previously evaluated detection inputs. No training or independent replication.",
+    "method": "Primary mean nDCG@10, linear gain Jaccard of distinct annotated class sets, crowds included. Report queries with zero ideal gain separately and as zero in the full mean. Secondary top-one class overlap and Jaccard, also recompute without person. Compare hash order, CLIP cosine, Jaccard of predicted labels, equal-weight reciprocal rank fusion with constant 60, and CLIP with object Jaccard reranking among the first ten. Positive object overlaps only, no object matches leave CLIP order unchanged. Break ties by image hash, within top ten preserve CLIP order on ties. Charge each call once. Consumer computes ranks and metrics.",
+    "audit": "Single stdio client, fresh grants and revocations, preview every request, alternate specialist order. Every 64th beginning at zero also check exclusion and PT/EN ask and CLI. CLIP comparison uses only image vector and representation identity. No credit for missing outputs. Freeze all descriptors before opening class annotations."
+  },
+  "sealed": "06dee49c1b682720ec3e2a3ae5ebd2b91e361a91e6cb1c580f13108e62315f0a",
+  "max_case": 168.03610279096756,
+  "resources": {
+    "embed_image": {
+      "n": 256,
+      "errors": {
+        "adapter_interruption": 1
+      },
+      "successful": 255,
+      "p50": 0.7515551120159216,
+      "p95": 0.8408429370028898,
+      "max": 1.0123270740150474,
+      "seconds": null,
+      "peak": 248064,
+      "denied": 4,
+      "parity": [
+        4,
+        4,
+        4
+      ],
+      "measured": 255,
+      "seconds_observed": 194.03816404863028,
+      "cold_seconds": [
+        0.8280355840106495,
+        0.7669079540064558
+      ],
+      "unknown_loads_after_resume": 0
+    },
+    "detect_objects": {
+      "n": 256,
+      "errors": {
+        "empty_result": 1,
+        "adapter_interruption": 1
+      },
+      "successful": 254,
+      "p50": 1.2779774219961837,
+      "p95": 1.5274710250087082,
+      "max": 2.5433434750302695,
+      "seconds": null,
+      "peak": 337124,
+      "denied": 4,
+      "parity": [
+        4,
+        4,
+        4
+      ],
+      "measured": 255,
+      "seconds_observed": 331.69927534344606,
+      "cold_seconds": [
+        1.0850762560148723,
+        1.2108771759667434
+      ],
+      "unknown_loads_after_resume": 1
+    }
+  },
+  "scores": {
+    "all": {
+      "queries": 256,
+      "no_relevant": 7,
+      "against_clip": {
+        "rrf": {
+          "worse": 21,
+          "better": 219,
+          "equal": 16
+        },
+        "rerank": {
+          "better": 193,
+          "worse": 33,
+          "equal": 30
+        }
+      },
+      "methods": {
+        "hash": {
+          "ndcg10": 0.1808180751049098,
+          "conditional_ndcg10": 0.18590131416408398,
+          "first_jaccard": 0.1453357514880952,
+          "answered": 256,
+          "overlap_hits": 139,
+          "precision": 0.54296875,
+          "gained": 14,
+          "lost": 87,
+          "shared_errors": 30
+        },
+        "clip": {
+          "ndcg10": 0.5638349522971132,
+          "conditional_ndcg10": 0.5796857340885984,
+          "first_jaccard": 0.3931408001720501,
+          "answered": 255,
+          "overlap_hits": 212,
+          "precision": 0.8313725490196079,
+          "gained": 0,
+          "lost": 0,
+          "shared_errors": 44
+        },
+        "labels": {
+          "ndcg10": 0.725966784517179,
+          "conditional_ndcg10": 0.7463754893028025,
+          "first_jaccard": 0.5032362494276555,
+          "answered": 251,
+          "overlap_hits": 230,
+          "precision": 0.9163346613545816,
+          "gained": 27,
+          "lost": 9,
+          "shared_errors": 17
+        },
+        "rrf": {
+          "ndcg10": 0.7208525434352134,
+          "conditional_ndcg10": 0.7411174743751592,
+          "first_jaccard": 0.4839903369200245,
+          "answered": 255,
+          "overlap_hits": 234,
+          "precision": 0.9176470588235294,
+          "gained": 28,
+          "lost": 6,
+          "shared_errors": 16
+        },
+        "rerank": {
+          "ndcg10": 0.6117597618667512,
+          "conditional_ndcg10": 0.6289578274613988,
+          "first_jaccard": 0.4921345581501833,
+          "answered": 255,
+          "overlap_hits": 231,
+          "precision": 0.9058823529411765,
+          "gained": 23,
+          "lost": 4,
+          "shared_errors": 21
+        }
+      }
+    },
+    "without_person": {
+      "queries": 256,
+      "no_relevant": 9,
+      "against_clip": {
+        "rrf": {
+          "worse": 20,
+          "better": 214,
+          "equal": 22
+        },
+        "rerank": {
+          "equal": 50,
+          "better": 176,
+          "worse": 30
+        }
+      },
+      "methods": {
+        "hash": {
+          "ndcg10": 0.06069709521835634,
+          "conditional_ndcg10": 0.06290873026679847,
+          "first_jaccard": 0.0126953125,
+          "answered": 256,
+          "overlap_hits": 5,
+          "precision": 0.01953125,
+          "gained": 1,
+          "lost": 183,
+          "shared_errors": 68
+        },
+        "clip": {
+          "ndcg10": 0.4979314010944608,
+          "conditional_ndcg10": 0.5160746505270525,
+          "first_jaccard": 0.36413114879911757,
+          "answered": 255,
+          "overlap_hits": 187,
+          "precision": 0.7333333333333333,
+          "gained": 0,
+          "lost": 0,
+          "shared_errors": 69
+        },
+        "labels": {
+          "ndcg10": 0.6677956256823671,
+          "conditional_ndcg10": 0.6921282598165424,
+          "first_jaccard": 0.45105308103354985,
+          "answered": 251,
+          "overlap_hits": 203,
+          "precision": 0.8087649402390438,
+          "gained": 38,
+          "lost": 22,
+          "shared_errors": 31
+        },
+        "rrf": {
+          "ndcg10": 0.6703483330644667,
+          "conditional_ndcg10": 0.6947739808279493,
+          "first_jaccard": 0.47073925423534824,
+          "answered": 255,
+          "overlap_hits": 214,
+          "precision": 0.8392156862745098,
+          "gained": 36,
+          "lost": 9,
+          "shared_errors": 33
+        },
+        "rerank": {
+          "ndcg10": 0.545124163994236,
+          "conditional_ndcg10": 0.5649869877834997,
+          "first_jaccard": 0.4660467462225277,
+          "answered": 255,
+          "overlap_hits": 211,
+          "precision": 0.8274509803921568,
+          "gained": 32,
+          "lost": 8,
+          "shared_errors": 37
+        }
+      }
+    }
+  },
+  "continuation": "eb1d49c6d4cb027a2568d0864749c6be6e0bce98669cf6f081860ef03a8dd2a7"
+}

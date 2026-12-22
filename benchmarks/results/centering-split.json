@@ -1,0 +1,177 @@
+{
+  "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "development": "faed94b4f4a5c6cc5e62d4784624a68eba5587d43725220bba20632bdc7757d8",
+  "programs": {
+    "centering_split.py": "13b97d7910a9b9f6a1542bab5085b02681d8224789f9c8b40ca9cc8c9e7088e6",
+    "../examples/reciprocal_match.py": "05ff34d2b9e1bc35163e9698c07da87b27af4adcb937edef935cb2d7fa27b264",
+    "reciprocal-plan.json": "6b7743ba7f06b189748293068cd7c8e7e71f8a48200d100421462919cecdf1e4",
+    "reciprocal_dev.py": "26a789ca39d1e2970d81b6a7b0ae2d8779a95f3f87166020e23271d72514bc2a"
+  },
+  "rules": {
+    "dense": {
+      "e5": {
+        "params": {
+          "weights": {
+            "e5-small": 100
+          },
+          "centered": true,
+          "power": 1,
+          "floor": 0.05,
+          "bonus": 1.5,
+          "threshold": 1.05
+        },
+        "failures": 0,
+        "loss": 322,
+        "errors": 10,
+        "accepted": 2380
+      },
+      "mini": {
+        "params": {
+          "weights": {
+            "paraphrase-minilm": 100
+          },
+          "centered": true,
+          "power": 1,
+          "floor": 0,
+          "bonus": 2,
+          "threshold": 1.925
+        },
+        "failures": 0,
+        "loss": 707,
+        "errors": 14,
+        "accepted": 2035
+      },
+      "team": {
+        "params": {
+          "weights": {
+            "e5-small": 75,
+            "paraphrase-minilm": 25
+          },
+          "centered": true,
+          "power": 0.5,
+          "floor": 0.2,
+          "bonus": 2,
+          "threshold": 1.775
+        },
+        "failures": 0,
+        "loss": 273,
+        "errors": 9,
+        "accepted": 2415
+      }
+    },
+    "sparse": {
+      "e5": {
+        "params": {
+          "weights": {
+            "e5-small": 100
+          },
+          "centered": false,
+          "power": 1,
+          "floor": 0,
+          "bonus": 1.5,
+          "threshold": 0.95
+        },
+        "failures": 0,
+        "loss": 237,
+        "errors": 0,
+        "accepted": 51
+      },
+      "mini": {
+        "params": {
+          "weights": {
+            "paraphrase-minilm": 100
+          },
+          "centered": false,
+          "power": 1,
+          "floor": 0,
+          "bonus": 0,
+          "threshold": 0.875
+        },
+        "failures": 0,
+        "loss": 260,
+        "errors": 0,
+        "accepted": 28
+      },
+      "team": {
+        "params": {
+          "weights": {
+            "e5-small": 75,
+            "paraphrase-minilm": 25
+          },
+          "centered": false,
+          "power": 1,
+          "floor": 0,
+          "bonus": 0.5,
+          "threshold": 0.875
+        },
+        "failures": 0,
+        "loss": 234,
+        "errors": 0,
+        "accepted": 54
+      }
+    }
+  },
+  "replay": {
+    "e5": {
+      "totals": {
+        "eligible": 5760,
+        "available": 2880,
+        "accepted": 2431,
+        "correct": 2421,
+        "wrong": 10,
+        "on_missing": 10,
+        "skipped": 459,
+        "loss": 559
+      },
+      "route_counts": {
+        "partial/dense": 18,
+        "complete/dense": 18,
+        "sparse/sparse": 18,
+        "disjoint/sparse": 18
+      },
+      "failed": [],
+      "groups": "565eff3f9c5c0b646c644bd7ec68d2e3d47bbf8b627849c288bac6e2d45ea9d5"
+    },
+    "mini": {
+      "totals": {
+        "eligible": 5760,
+        "available": 2880,
+        "accepted": 2063,
+        "correct": 2049,
+        "wrong": 14,
+        "on_missing": 10,
+        "skipped": 827,
+        "loss": 967
+      },
+      "route_counts": {
+        "partial/dense": 18,
+        "complete/dense": 18,
+        "sparse/sparse": 18,
+        "disjoint/sparse": 18
+      },
+      "failed": [],
+      "groups": "37b4f370192c8ad1419763d45150e24533389534cad244605c6c1ab5fcb528fb"
+    },
+    "team": {
+      "totals": {
+        "eligible": 5760,
+        "available": 2880,
+        "accepted": 2469,
+        "correct": 2460,
+        "wrong": 9,
+        "on_missing": 6,
+        "skipped": 417,
+        "loss": 507
+      },
+      "route_counts": {
+        "partial/dense": 18,
+        "complete/dense": 18,
+        "sparse/sparse": 18,
+        "disjoint/sparse": 18
+      },
+      "failed": [],
+      "groups": "9d3ef241bd82561f0e86e0c0f77166e8e9387fe3ce2a69a2150a4a401b09710d"
+    }
+  },
+  "scope": "Post hoc. Parameters fitted separately on known dense and sparse training views. Re-evaluate without supplying the view: use the previous cost rule's observed nonempty output (at least 30 proposals) to choose the dense rule, otherwise the sparse rule. Never reuse its links. Each single routes on its own scores. No other encoder allowed in the single paths."
+}

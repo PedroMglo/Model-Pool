@@ -1,0 +1,2628 @@
+{
+  "lock": {
+    "events": {
+      "cli": 8,
+      "server": 1,
+      "started": 305,
+      "worker": 296
+    },
+    "files": {
+      "fsspec-complete": "6c529e42314b3df47a081f594b2fee17ed6365d44afe323ab5286a6893c573e4",
+      "fsspec-decoys": "b9b874a56eefefe559ebebc3773052432eccf4b88a5105e92dcd14ada47a30a4",
+      "numpy-complete": "5e4216952e9ca5d1b546cdda384edd1a7cb90597d0f69101596b393f72c26740",
+      "numpy-decoys": "8cec7fd48b6f43ae776caf437fe55f66efe03fd1c160346837c7e8929325b026",
+      "scipy-complete": "674b333afd6ba3178ea63dc5841f5e63f358ab0c920a4cace72ff86f575af969",
+      "scipy-decoys": "4a973d2f354c9881eba0624dbc0659fcc07d2b7be539a2bad1edba51cbe56069",
+      "shapely-complete": "28e475000788ae8881b1b281b7c94a6cd02b7c81a7e21fe2f5eb6910baa3ba95",
+      "shapely-decoys": "f3deab4689e07938a2d5574ea7ea686e32b0ca43c8dbcd573f97cf293a6cf41e"
+    },
+    "plan": "9aa9c44230b509cb365d1021f3d81f36fe74fee4de5ff1033691bcb8b54b11b1"
+  },
+  "promotion": false,
+  "tracks": {
+    "complete": {
+      "ablations": {
+        "strict": {
+          "accepted": 52,
+          "correct": 52,
+          "coverage": 0.2708333333333333,
+          "precision": 1.0,
+          "present": 192,
+          "queries": 192,
+          "review": 140,
+          "utility": 52,
+          "wrong": 0,
+          "wrong_on_missing": 0
+        },
+        "without_bypass": {
+          "accepted": 113,
+          "correct": 112,
+          "coverage": 0.5885416666666666,
+          "precision": 0.9911504424778761,
+          "present": 192,
+          "queries": 192,
+          "review": 79,
+          "utility": 102,
+          "wrong": 1,
+          "wrong_on_missing": 0
+        },
+        "without_e5": {
+          "accepted": 149,
+          "correct": 146,
+          "coverage": 0.7760416666666666,
+          "precision": 0.9798657718120806,
+          "present": 192,
+          "queries": 192,
+          "review": 43,
+          "utility": 116,
+          "wrong": 3,
+          "wrong_on_missing": 0
+        }
+      },
+      "comparisons": {
+        "consensus": {
+          "avoided": 0,
+          "gained": 12,
+          "losses": 0,
+          "lost": 0,
+          "new_errors": 0,
+          "p": 0.125,
+          "same_wrong_target": 1,
+          "shared_errors": 1,
+          "tied": 0,
+          "wins": 4
+        },
+        "embed": {
+          "avoided": 6,
+          "gained": 12,
+          "losses": 1,
+          "lost": 6,
+          "new_errors": 0,
+          "p": 0.625,
+          "same_wrong_target": 1,
+          "shared_errors": 1,
+          "tied": 0,
+          "wins": 3
+        },
+        "embed_code": {
+          "avoided": 3,
+          "gained": 0,
+          "losses": 2,
+          "lost": 22,
+          "new_errors": 0,
+          "p": 1,
+          "same_wrong_target": 1,
+          "shared_errors": 1,
+          "tied": 0,
+          "wins": 2
+        },
+        "signature": {
+          "avoided": 0,
+          "gained": 72,
+          "losses": 0,
+          "lost": 10,
+          "new_errors": 1,
+          "p": 0.125,
+          "same_wrong_target": 0,
+          "shared_errors": 0,
+          "tied": 0,
+          "wins": 4
+        },
+        "sparse": {
+          "avoided": 23,
+          "gained": 72,
+          "losses": 0,
+          "lost": 10,
+          "new_errors": 0,
+          "p": 0.125,
+          "same_wrong_target": 1,
+          "shared_errors": 1,
+          "tied": 0,
+          "wins": 4
+        }
+      },
+      "groups": {
+        "fsspec": {
+          "ablations": {
+            "strict": {
+              "accepted": 8,
+              "correct": 8,
+              "present": 48,
+              "queries": 48,
+              "review": 40,
+              "utility": 8,
+              "wrong": 0,
+              "wrong_on_missing": 0
+            },
+            "without_bypass": {
+              "accepted": 26,
+              "correct": 25,
+              "present": 48,
+              "queries": 48,
+              "review": 22,
+              "utility": 15,
+              "wrong": 1,
+              "wrong_on_missing": 0
+            },
+            "without_e5": {
+              "accepted": 37,
+              "correct": 35,
+              "present": 48,
+              "queries": 48,
+              "review": 11,
+              "utility": 15,
+              "wrong": 2,
+              "wrong_on_missing": 0
+            }
+          },
+          "against": {
+            "consensus": {
+              "avoided": 0,
+              "gained": 1,
+              "lost": 0,
+              "new_errors": 0,
+              "same_wrong_target": 1,
+              "shared_errors": 1
+            },
+            "embed": {
+              "avoided": 0,
+              "gained": 1,
+              "lost": 2,
+              "new_errors": 0,
+              "same_wrong_target": 1,
+              "shared_errors": 1
+            },
+            "embed_code": {
+              "avoided": 1,
+              "gained": 0,
+              "lost": 9,
+              "new_errors": 0,
+              "same_wrong_target": 1,
+              "shared_errors": 1
+            },
+            "signature": {
+              "avoided": 0,
+              "gained": 18,
+              "lost": 1,
+              "new_errors": 1,
+              "same_wrong_target": 0,
+              "shared_errors": 0
+            },
+            "sparse": {
+              "avoided": 5,
+              "gained": 13,
+              "lost": 4,
+              "new_errors": 0,
+              "same_wrong_target": 1,
+              "shared_errors": 1
+            }
+          },
+          "branches": {
+            "confirmed": {
+              "correct": 18,
+              "n": 19,
+              "wrong": 1
+            },
+            "escalated": {
+              "correct": 27,
+              "n": 29,
+              "wrong": 2
+            },
+            "structural": {
+              "correct": 8,
+              "n": 8,
+              "wrong": 0
+            },
+            "veto": {
+              "correct": 0,
+              "n": 0,
+              "wrong": 0
+            }
+          },
+          "elapsed": 37.90820204401098,
+          "first": false,
+          "quality": {
+            "checked": {
+              "accepted": 27,
+              "correct": 26,
+              "present": 48,
+              "queries": 48,
+              "review": 21,
+              "utility": 16,
+              "wrong": 1,
+              "wrong_on_missing": 0
+            },
+            "consensus": {
+              "accepted": 26,
+              "correct": 25,
+              "present": 48,
+              "queries": 48,
+              "review": 22,
+              "utility": 15,
+              "wrong": 1,
+              "wrong_on_missing": 0
+            },
+            "embed": {
+              "accepted": 28,
+              "correct": 27,
+              "present": 48,
+              "queries": 48,
+              "review": 20,
+              "utility": 17,
+              "wrong": 1,
+              "wrong_on_missing": 0
+            },
+            "embed_code": {
+              "accepted": 37,
+              "correct": 35,
+              "present": 48,
+              "queries": 48,
+              "review": 11,
+              "utility": 15,
+              "wrong": 2,
+              "wrong_on_missing": 0
+            },
+            "signature": {
+              "accepted": 9,
+              "correct": 9,
+              "present": 48,
+              "queries": 48,
+              "review": 39,
+              "utility": 9,
+              "wrong": 0,
+              "wrong_on_missing": 0
+            },
+            "sparse": {
+              "accepted": 23,
+              "correct": 17,
+              "present": 48,
+              "queries": 48,
+              "review": 25,
+              "utility": -43,
+              "wrong": 6,
+              "wrong_on_missing": 0
+            }
+          },
+          "runs": {
+            "checked": {
+              "encoders": {
+                "embed": {
+                  "calls": 6,
+                  "channels": {
+                    "structured": 6
+                  },
+                  "first": 1.1351141240011202,
+                  "first_pair": "e005d7e6377c92983d70b5c908edbdbc004c8a23a34509dab1e936a9d0aef8d7",
+                  "matrix": "4111731d641c0e7746fcb09541e4c684e8a5ffdde6c59f6146392e4e859b079b",
+                  "p50": 1.2912801764978212,
+                  "p95": 1.479873028001748,
+                  "peak_kib": 1188744,
+                  "seconds": 7.771326936999685,
+                  "trace": "b77d5c6bdd014dc8a241cb4ec7fe7f533cccc4a4f2a310847e9ea9d5cd336d08"
+                },
+                "embed_code": {
+                  "calls": 6,
+                  "channels": {
+                    "structured": 6
+                  },
+                  "first": 0.5327775339974323,
+                  "first_pair": "c653ab88d1c410c58665dd1e21fa9464841afea0fa542ffb5d95ef7f1a314e02",
+                  "matrix": "8fda9cfa8da0cf9025cc6dfde2cb714b6f52bd5f5a16ecac50502b2f7322905b",
+                  "p50": 0.6922035660027177,
+                  "p95": 0.8753221439983463,
+                  "peak_kib": 292536,
+                  "seconds": 4.191159901005449,
+                  "trace": "4ce27119d1110440fac66b4d3a241e650766d28e7bd08bb89431a7cd7aae4110"
+                }
+              },
+              "wall": 12.069104277004953
+            },
+            "consensus": {
+              "encoders": {
+                "embed": {
+                  "calls": 6,
+                  "channels": {
+                    "en": 3,
+                    "pt": 3
+                  },
+                  "first": 1.1349250469938852,
+                  "first_pair": "e005d7e6377c92983d70b5c908edbdbc004c8a23a34509dab1e936a9d0aef8d7",
+                  "matrix": "4111731d641c0e7746fcb09541e4c684e8a5ffdde6c59f6146392e4e859b079b",
+                  "p50": 1.2903703650008538,
+                  "p95": 1.5545937279966893,
+                  "peak_kib": 1188572,
+                  "seconds": 7.854764566000085,
+                  "trace": "dde7b3b840e5d32017d45b56b7f226fed6844d2b58c59b2e89b0f7534dc8990a"
+                },
+                "embed_code": {
+                  "calls": 6,
+                  "channels": {
+                    "en": 3,
+                    "pt": 3
+                  },
+                  "first": 0.5239430029905634,
+                  "first_pair": "c653ab88d1c410c58665dd1e21fa9464841afea0fa542ffb5d95ef7f1a314e02",
+                  "matrix": "8fda9cfa8da0cf9025cc6dfde2cb714b6f52bd5f5a16ecac50502b2f7322905b",
+                  "p50": 0.6391583785007242,
+                  "p95": 0.8692882420000387,
+                  "peak_kib": 292432,
+                  "seconds": 3.991993868010468,
+                  "trace": "986c72f44c8d72c36384737bfa3ca079efb460632ae1ab96e4cfe4ebb2b99683"
+                }
+              },
+              "wall": 11.939452762992005
+            },
+            "embed": {
+              "encoders": {
+                "embed": {
+                  "calls": 6,
+                  "channels": {
+                    "structured": 6
+                  },
+                  "first": 1.2878885899990564,
+                  "first_pair": "e005d7e6377c92983d70b5c908edbdbc004c8a23a34509dab1e936a9d0aef8d7",
+                  "matrix": "4111731d641c0e7746fcb09541e4c684e8a5ffdde6c59f6146392e4e859b079b",
+                  "p50": 1.3156860829985817,
+                  "p95": 1.410080162997474,
+                  "peak_kib": 1188420,
+                  "seconds": 7.67695953999646,
+                  "trace": "2de081215d4dda17215655c2213e1fcc8660e2e28f232cfb07286dfa05f5ba16"
+                }
+              },
+              "wall": 7.718519606991322
+            },
+            "embed_code": {
+              "encoders": {
+                "embed_code": {
+                  "calls": 6,
+                  "channels": {
+                    "structured": 6
+                  },
+                  "first": 0.5287724910012912,
+                  "first_pair": "c653ab88d1c410c58665dd1e21fa9464841afea0fa542ffb5d95ef7f1a314e02",
+                  "matrix": "8fda9cfa8da0cf9025cc6dfde2cb714b6f52bd5f5a16ecac50502b2f7322905b",
+                  "p50": 0.6815907839991269,
+                  "p95": 0.8319888029946014,
+                  "peak_kib": 292620,
+                  "seconds": 4.097982260005665,
+                  "trace": "da40a7027796a8569136061bbe0348fab9552e5fdd0c8fbcb0f70d5d97366d1b"
+                }
+              },
+              "wall": 4.154956578000565
+            },
+            "signature": {
+              "encoders": {},
+              "wall": 0.00120444200001657
+            },
+            "sparse": {
+              "encoders": {},
+              "wall": 0.019337031000759453
+            }
+          }
+        },
+        "numpy": {
+          "ablations": {
+            "strict": {
+              "accepted": 17,
+              "correct": 17,
+              "present": 48,
+              "queries": 48,
+              "review": 31,
+              "utility": 17,
+              "wrong": 0,
+              "wrong_on_missing": 0
+            },
+            "without_bypass": {
+              "accepted": 33,
+              "correct": 33,
+              "present": 48,
+              "queries": 48,
+              "review": 15,
+              "utility": 33,
+              "wrong": 0,
+              "wrong_on_missing": 0
+            },
+            "without_e5": {
+              "accepted": 44,
+              "correct": 44,
+              "present": 48,
+              "queries": 48,
+              "review": 4,
+              "utility": 44,
+              "wrong": 0,
+              "wrong_on_missing": 0
+            }
+          },
+          "against": {
+            "consensus": {
+              "avoided": 0,
+              "gained": 6,
+              "lost": 0,
+              "new_errors": 0,
+              "same_wrong_target": 0,
+              "shared_errors": 0
+            },
+            "embed": {
+              "avoided": 1,
+              "gained": 6,
+              "lost": 0,
+              "new_errors": 0,
+              "same_wrong_target": 0,
+              "shared_errors": 0
+            },
+            "embed_code": {
+              "avoided": 0,
+              "gained": 0,
+              "lost": 5,
+              "new_errors": 0,
+              "same_wrong_target": 0,
+              "shared_errors": 0
+            },
+            "signature": {
+              "avoided": 0,
+              "gained": 22,
+              "lost": 2,
+              "new_errors": 0,
+              "same_wrong_target": 0,
+              "shared_errors": 0
+            },
+            "sparse": {
+              "avoided": 6,
+              "gained": 26,
+              "lost": 0,
+              "new_errors": 0,
+              "same_wrong_target": 0,
+              "shared_errors": 0
+            }
+          },
+          "branches": {
+            "confirmed": {
+              "correct": 22,
+              "n": 22,
+              "wrong": 0
+            },
+            "escalated": {
+              "correct": 27,
+              "n": 27,
+              "wrong": 0
+            },
+            "structural": {
+              "correct": 17,
+              "n": 17,
+              "wrong": 0
+            },
+            "veto": {
+              "correct": 0,
+              "n": 0,
+              "wrong": 0
+            }
+          },
+          "elapsed": 56.964717492999625,
+          "first": true,
+          "quality": {
+            "checked": {
+              "accepted": 39,
+              "correct": 39,
+              "present": 48,
+              "queries": 48,
+              "review": 9,
+              "utility": 39,
+              "wrong": 0,
+              "wrong_on_missing": 0
+            },
+            "consensus": {
+              "accepted": 33,
+              "correct": 33,
+              "present": 48,
+              "queries": 48,
+              "review": 15,
+              "utility": 33,
+              "wrong": 0,
+              "wrong_on_missing": 0
+            },
+            "embed": {
+              "accepted": 34,
+              "correct": 33,
+              "present": 48,
+              "queries": 48,
+              "review": 14,
+              "utility": 23,
+              "wrong": 1,
+              "wrong_on_missing": 0
+            },
+            "embed_code": {
+              "accepted": 44,
+              "correct": 44,
+              "present": 48,
+              "queries": 48,
+              "review": 4,
+              "utility": 44,
+              "wrong": 0,
+              "wrong_on_missing": 0
+            },
+            "signature": {
+              "accepted": 19,
+              "correct": 19,
+              "present": 48,
+              "queries": 48,
+              "review": 29,
+              "utility": 19,
+              "wrong": 0,
+              "wrong_on_missing": 0
+            },
+            "sparse": {
+              "accepted": 19,
+              "correct": 13,
+              "present": 48,
+              "queries": 48,
+              "review": 29,
+              "utility": -47,
+              "wrong": 6,
+              "wrong_on_missing": 0
+            }
+          },
+          "runs": {
+            "checked": {
+              "encoders": {
+                "embed": {
+                  "calls": 6,
+                  "channels": {
+                    "structured": 6
+                  },
+                  "first": 1.7476841140014585,
+                  "first_pair": "dd4b33f25cce812f5e71d48df20cc41465207843a59b413fa2096a0e90067bc4",
+                  "matrix": "0d031ba27570be1a3035a6d5b2372dff2ee18b94658bd6dcd25dc5d2219a19ec",
+                  "p50": 1.811374249002256,
+                  "p95": 2.0594515839911764,
+                  "peak_kib": 1188360,
+                  "seconds": 10.70192932599457,
+                  "trace": "fae404513f79fea8cfc57a7537558e4ca13eeb524457141adf3b8997bee98dce"
+                },
+                "embed_code": {
+                  "calls": 6,
+                  "channels": {
+                    "structured": 6
+                  },
+                  "first": 0.6660760070080869,
+                  "first_pair": "75c2dbb554172ca841bb1312ce167ecce54578b3ea28742f688a5050b168be13",
+                  "matrix": "ff6d0a4aad09a1692814e9c23380b311667382c98d94a8a00ddcdc7a8bc4655a",
+                  "p50": 0.9409462555049686,
+                  "p95": 1.53228528299951,
+                  "peak_kib": 292748,
+                  "seconds": 6.220656866018544,
+                  "trace": "f3e42db9296693bfa31833b6d040135654a804613e1c16dd209566bac0837184"
+                }
+              },
+              "wall": 17.069559658004437
+            },
+            "consensus": {
+              "encoders": {
+                "embed": {
+                  "calls": 6,
+                  "channels": {
+                    "en": 3,
+                    "pt": 3
+                  },
+                  "first": 1.5585763300041435,
+                  "first_pair": "dd4b33f25cce812f5e71d48df20cc41465207843a59b413fa2096a0e90067bc4",
+                  "matrix": "0d031ba27570be1a3035a6d5b2372dff2ee18b94658bd6dcd25dc5d2219a19ec",
+                  "p50": 1.7799976250025793,
+                  "p95": 2.2282453540101415,
+                  "peak_kib": 1188696,
+                  "seconds": 10.765927082014969,
+                  "trace": "b3851d07330ebc103a85a1fe28f2930597c30f4769994c81dba11b72b842187f"
+                },
+                "embed_code": {
+                  "calls": 6,
+                  "channels": {
+                    "en": 3,
+                    "pt": 3
+                  },
+                  "first": 0.8276398310117656,
+                  "first_pair": "75c2dbb554172ca841bb1312ce167ecce54578b3ea28742f688a5050b168be13",
+                  "matrix": "ff6d0a4aad09a1692814e9c23380b311667382c98d94a8a00ddcdc7a8bc4655a",
+                  "p50": 1.1146955025033094,
+                  "p95": 1.786906961002387,
+                  "peak_kib": 292932,
+                  "seconds": 7.246388026032946,
+                  "trace": "22431a9a2f5d80b0e21cf07644845f7f4ee60b856de422dece487e4c1eaf1dd1"
+                }
+              },
+              "wall": 18.163668452005368
+            },
+            "embed": {
+              "encoders": {
+                "embed": {
+                  "calls": 6,
+                  "channels": {
+                    "structured": 6
+                  },
+                  "first": 1.8643717070081038,
+                  "first_pair": "dd4b33f25cce812f5e71d48df20cc41465207843a59b413fa2096a0e90067bc4",
+                  "matrix": "0d031ba27570be1a3035a6d5b2372dff2ee18b94658bd6dcd25dc5d2219a19ec",
+                  "p50": 1.8269695930066518,
+                  "p95": 2.311063134999131,
+                  "peak_kib": 1188752,
+                  "seconds": 11.600523532004445,
+                  "trace": "26fb039b7dedbcc2548c272199ce53a7af4155e86fa83410aa40de11408b9e82"
+                }
+              },
+              "wall": 11.667081706997124
+            },
+            "embed_code": {
+              "encoders": {
+                "embed_code": {
+                  "calls": 6,
+                  "channels": {
+                    "structured": 6
+                  },
+                  "first": 0.8819088169984752,
+                  "first_pair": "75c2dbb554172ca841bb1312ce167ecce54578b3ea28742f688a5050b168be13",
+                  "matrix": "ff6d0a4aad09a1692814e9c23380b311667382c98d94a8a00ddcdc7a8bc4655a",
+                  "p50": 1.1222348919982323,
+                  "p95": 1.484388917000615,
+                  "peak_kib": 293016,
+                  "seconds": 6.985676523006987,
+                  "trace": "f3b7be8474c7b114385af87c914bd9d8cdfd366739ee89ddfdd716478bec4a74"
+                }
+              },
+              "wall": 7.066398189010215
+            },
+            "signature": {
+              "encoders": {},
+              "wall": 0.0025531959981890395
+            },
+            "sparse": {
+              "encoders": {},
+              "wall": 0.021936855002422817
+            }
+          }
+        },
+        "scipy": {
+          "ablations": {
+            "strict": {
+              "accepted": 18,
+              "correct": 18,
+              "present": 48,
+              "queries": 48,
+              "review": 30,
+              "utility": 18,
+              "wrong": 0,
+              "wrong_on_missing": 0
+            },
+            "without_bypass": {
+              "accepted": 33,
+              "correct": 33,
+              "present": 48,
+              "queries": 48,
+              "review": 15,
+              "utility": 33,
+              "wrong": 0,
+              "wrong_on_missing": 0
+            },
+            "without_e5": {
+              "accepted": 39,
+              "correct": 39,
+              "present": 48,
+              "queries": 48,
+              "review": 9,
+              "utility": 39,
+              "wrong": 0,
+              "wrong_on_missing": 0
+            }
+          },
+          "against": {
+            "consensus": {
+              "avoided": 0,
+              "gained": 4,
+              "lost": 0,
+              "new_errors": 0,
+              "same_wrong_target": 0,
+              "shared_errors": 0
+            },
+            "embed": {
+              "avoided": 1,
+              "gained": 4,
+              "lost": 2,
+              "new_errors": 0,
+              "same_wrong_target": 0,
+              "shared_errors": 0
+            },
+            "embed_code": {
+              "avoided": 0,
+              "gained": 0,
+              "lost": 2,
+              "new_errors": 0,
+              "same_wrong_target": 0,
+              "shared_errors": 0
+            },
+            "signature": {
+              "avoided": 0,
+              "gained": 19,
+              "lost": 3,
+              "new_errors": 0,
+              "same_wrong_target": 0,
+              "shared_errors": 0
+            },
+            "sparse": {
+              "avoided": 5,
+              "gained": 23,
+              "lost": 0,
+              "new_errors": 0,
+              "same_wrong_target": 0,
+              "shared_errors": 0
+            }
+          },
+          "branches": {
+            "confirmed": {
+              "correct": 19,
+              "n": 19,
+              "wrong": 0
+            },
+            "escalated": {
+              "correct": 21,
+              "n": 21,
+              "wrong": 0
+            },
+            "structural": {
+              "correct": 18,
+              "n": 18,
+              "wrong": 0
+            },
+            "veto": {
+              "correct": 0,
+              "n": 0,
+              "wrong": 0
+            }
+          },
+          "elapsed": 37.90537423999922,
+          "first": false,
+          "quality": {
+            "checked": {
+              "accepted": 37,
+              "correct": 37,
+              "present": 48,
+              "queries": 48,
+              "review": 11,
+              "utility": 37,
+              "wrong": 0,
+              "wrong_on_missing": 0
+            },
+            "consensus": {
+              "accepted": 33,
+              "correct": 33,
+              "present": 48,
+              "queries": 48,
+              "review": 15,
+              "utility": 33,
+              "wrong": 0,
+              "wrong_on_missing": 0
+            },
+            "embed": {
+              "accepted": 36,
+              "correct": 35,
+              "present": 48,
+              "queries": 48,
+              "review": 12,
+              "utility": 25,
+              "wrong": 1,
+              "wrong_on_missing": 0
+            },
+            "embed_code": {
+              "accepted": 39,
+              "correct": 39,
+              "present": 48,
+              "queries": 48,
+              "review": 9,
+              "utility": 39,
+              "wrong": 0,
+              "wrong_on_missing": 0
+            },
+            "signature": {
+              "accepted": 21,
+              "correct": 21,
+              "present": 48,
+              "queries": 48,
+              "review": 27,
+              "utility": 21,
+              "wrong": 0,
+              "wrong_on_missing": 0
+            },
+            "sparse": {
+              "accepted": 19,
+              "correct": 14,
+              "present": 48,
+              "queries": 48,
+              "review": 29,
+              "utility": -36,
+              "wrong": 5,
+              "wrong_on_missing": 0
+            }
+          },
+          "runs": {
+            "checked": {
+              "encoders": {
+                "embed": {
+                  "calls": 6,
+                  "channels": {
+                    "structured": 6
+                  },
+                  "first": 1.1057144229998812,
+                  "first_pair": "9323d0768def7f8628039cb0ff2400fb43c7de29cd82845d5f8a1c9ec9494a6d",
+                  "matrix": "0c3c91c121ffd39a375d1b42543fa3de233174fe638219d537450598480ec938",
+                  "p50": 1.2589617155026644,
+                  "p95": 1.401539023994701,
+                  "peak_kib": 1188200,
+                  "seconds": 7.544323197013,
+                  "trace": "5b5cd6886071363e3fe33c34f275b1fdeae092dde7f9d6fe9eed75c4bcad1296"
+                },
+                "embed_code": {
+                  "calls": 6,
+                  "channels": {
+                    "structured": 6
+                  },
+                  "first": 0.5949118050048128,
+                  "first_pair": "afe20ba1ce820a0e437f601d59cc2c9ce981a26e2a4b612ba8549c0f16cf049c",
+                  "matrix": "e2ade7505aadce81390711c901c087c5e286a2085d0c336bd7cc9b39415ae42f",
+                  "p50": 0.7227856015015277,
+                  "p95": 0.8876729580078973,
+                  "peak_kib": 292488,
+                  "seconds": 4.261896666997927,
+                  "trace": "bd9ba84016f1a53910054b90dc9ce591a07feec214e242aa1f218719da72b44f"
+                }
+              },
+              "wall": 11.90156510300585
+            },
+            "consensus": {
+              "encoders": {
+                "embed": {
+                  "calls": 6,
+                  "channels": {
+                    "en": 3,
+                    "pt": 3
+                  },
+                  "first": 1.1676825810136506,
+                  "first_pair": "9323d0768def7f8628039cb0ff2400fb43c7de29cd82845d5f8a1c9ec9494a6d",
+                  "matrix": "0c3c91c121ffd39a375d1b42543fa3de233174fe638219d537450598480ec938",
+                  "p50": 1.2926984810037538,
+                  "p95": 1.4221618810115615,
+                  "peak_kib": 1188296,
+                  "seconds": 7.754344095024862,
+                  "trace": "fd006d68eb06496dd01db89d7f1314689f2bbbd08214c8d9a0119e03033dadf0"
+                },
+                "embed_code": {
+                  "calls": 6,
+                  "channels": {
+                    "en": 3,
+                    "pt": 3
+                  },
+                  "first": 0.5252377839933615,
+                  "first_pair": "afe20ba1ce820a0e437f601d59cc2c9ce981a26e2a4b612ba8549c0f16cf049c",
+                  "matrix": "e2ade7505aadce81390711c901c087c5e286a2085d0c336bd7cc9b39415ae42f",
+                  "p50": 0.7304053929983638,
+                  "p95": 0.9117412330087973,
+                  "peak_kib": 292840,
+                  "seconds": 4.338282636992517,
+                  "trace": "8bd6ad8c020e7cd0ca996f55e0480d0a2dcfc23ba91b2f190494f2c8800f612d"
+                }
+              },
+              "wall": 12.185495640005684
+            },
+            "embed": {
+              "encoders": {
+                "embed": {
+                  "calls": 6,
+                  "channels": {
+                    "structured": 6
+                  },
+                  "first": 1.1390083890000824,
+                  "first_pair": "9323d0768def7f8628039cb0ff2400fb43c7de29cd82845d5f8a1c9ec9494a6d",
+                  "matrix": "0c3c91c121ffd39a375d1b42543fa3de233174fe638219d537450598480ec938",
+                  "p50": 1.2419220980009413,
+                  "p95": 1.3874524849961745,
+                  "peak_kib": 1188724,
+                  "seconds": 7.46725764599978,
+                  "trace": "7f4d4ef27e8fbbb6367581a8662b75d08f27f6f062a7719f72165c9c10fbc2c6"
+                }
+              },
+              "wall": 7.509606788997189
+            },
+            "embed_code": {
+              "encoders": {
+                "embed_code": {
+                  "calls": 6,
+                  "channels": {
+                    "structured": 6
+                  },
+                  "first": 0.513359891003347,
+                  "first_pair": "afe20ba1ce820a0e437f601d59cc2c9ce981a26e2a4b612ba8549c0f16cf049c",
+                  "matrix": "e2ade7505aadce81390711c901c087c5e286a2085d0c336bd7cc9b39415ae42f",
+                  "p50": 0.698953311490186,
+                  "p95": 0.9375036429992178,
+                  "peak_kib": 292760,
+                  "seconds": 4.271360193990404,
+                  "trace": "2e35d526147c146cd1f6b55bc78b35bcff5d7e1f7bb6214ff4123a4306e4bc21"
+                }
+              },
+              "wall": 4.323184370005038
+            },
+            "signature": {
+              "encoders": {},
+              "wall": 0.0013334050017874688
+            },
+            "sparse": {
+              "encoders": {},
+              "wall": 0.01998229899618309
+            }
+          }
+        },
+        "shapely": {
+          "ablations": {
+            "strict": {
+              "accepted": 9,
+              "correct": 9,
+              "present": 48,
+              "queries": 48,
+              "review": 39,
+              "utility": 9,
+              "wrong": 0,
+              "wrong_on_missing": 0
+            },
+            "without_bypass": {
+              "accepted": 21,
+              "correct": 21,
+              "present": 48,
+              "queries": 48,
+              "review": 27,
+              "utility": 21,
+              "wrong": 0,
+              "wrong_on_missing": 0
+            },
+            "without_e5": {
+              "accepted": 29,
+              "correct": 28,
+              "present": 48,
+              "queries": 48,
+              "review": 19,
+              "utility": 18,
+              "wrong": 1,
+              "wrong_on_missing": 0
+            }
+          },
+          "against": {
+            "consensus": {
+              "avoided": 0,
+              "gained": 1,
+              "lost": 0,
+              "new_errors": 0,
+              "same_wrong_target": 0,
+              "shared_errors": 0
+            },
+            "embed": {
+              "avoided": 4,
+              "gained": 1,
+              "lost": 2,
+              "new_errors": 0,
+              "same_wrong_target": 0,
+              "shared_errors": 0
+            },
+            "embed_code": {
+              "avoided": 2,
+              "gained": 0,
+              "lost": 6,
+              "new_errors": 0,
+              "same_wrong_target": 0,
+              "shared_errors": 0
+            },
+            "signature": {
+              "avoided": 0,
+              "gained": 13,
+              "lost": 4,
+              "new_errors": 0,
+              "same_wrong_target": 0,
+              "shared_errors": 0
+            },
+            "sparse": {
+              "avoided": 7,
+              "gained": 10,
+              "lost": 6,
+              "new_errors": 0,
+              "same_wrong_target": 0,
+              "shared_errors": 0
+            }
+          },
+          "branches": {
+            "confirmed": {
+              "correct": 13,
+              "n": 13,
+              "wrong": 0
+            },
+            "escalated": {
+              "correct": 19,
+              "n": 20,
+              "wrong": 1
+            },
+            "structural": {
+              "correct": 9,
+              "n": 9,
+              "wrong": 0
+            },
+            "veto": {
+              "correct": 0,
+              "n": 1,
+              "wrong": 1
+            }
+          },
+          "elapsed": 37.210951999004465,
+          "first": true,
+          "quality": {
+            "checked": {
+              "accepted": 22,
+              "correct": 22,
+              "present": 48,
+              "queries": 48,
+              "review": 26,
+              "utility": 22,
+              "wrong": 0,
+              "wrong_on_missing": 0
+            },
+            "consensus": {
+              "accepted": 21,
+              "correct": 21,
+              "present": 48,
+              "queries": 48,
+              "review": 27,
+              "utility": 21,
+              "wrong": 0,
+              "wrong_on_missing": 0
+            },
+            "embed": {
+              "accepted": 27,
+              "correct": 23,
+              "present": 48,
+              "queries": 48,
+              "review": 21,
+              "utility": -17,
+              "wrong": 4,
+              "wrong_on_missing": 0
+            },
+            "embed_code": {
+              "accepted": 30,
+              "correct": 28,
+              "present": 48,
+              "queries": 48,
+              "review": 18,
+              "utility": 8,
+              "wrong": 2,
+              "wrong_on_missing": 0
+            },
+            "signature": {
+              "accepted": 13,
+              "correct": 13,
+              "present": 48,
+              "queries": 48,
+              "review": 35,
+              "utility": 13,
+              "wrong": 0,
+              "wrong_on_missing": 0
+            },
+            "sparse": {
+              "accepted": 25,
+              "correct": 18,
+              "present": 48,
+              "queries": 48,
+              "review": 23,
+              "utility": -52,
+              "wrong": 7,
+              "wrong_on_missing": 0
+            }
+          },
+          "runs": {
+            "checked": {
+              "encoders": {
+                "embed": {
+                  "calls": 6,
+                  "channels": {
+                    "structured": 6
+                  },
+                  "first": 1.2836216709984,
+                  "first_pair": "b5459b4895268214eff7b066d41bcc70e25a2eeccc153cacc70f2b2f65660186",
+                  "matrix": "eed3920f31709980743317122a40806bd3bda6707540fd5cb073e0fe32f1a782",
+                  "p50": 1.2948649269965244,
+                  "p95": 1.3621581490006065,
+                  "peak_kib": 1188084,
+                  "seconds": 7.764756143005798,
+                  "trace": "27c2f982f1de514366927fac4f0ac03369beee7ca3e81d3ea1c2df1dd6924658"
+                },
+                "embed_code": {
+                  "calls": 6,
+                  "channels": {
+                    "structured": 6
+                  },
+                  "first": 0.5363169299962465,
+                  "first_pair": "792850159ef89b70241074d845284987aa02ff2ddf6cc09771950b2d7771d4a7",
+                  "matrix": "9239ea84740257cf4b378b77538bb80adbc399fe3eec413fc95b4b0793d75b8e",
+                  "p50": 0.6724084255038179,
+                  "p95": 0.8914566750027006,
+                  "peak_kib": 292724,
+                  "seconds": 4.111887727005524,
+                  "trace": "fee3d9e385e30b8d2b4236fbdf7114e5cda98c3cbabe75c9622036da62104e48"
+                }
+              },
+              "wall": 11.978468550005346
+            },
+            "consensus": {
+              "encoders": {
+                "embed": {
+                  "calls": 6,
+                  "channels": {
+                    "en": 3,
+                    "pt": 3
+                  },
+                  "first": 1.109690502009471,
+                  "first_pair": "b5459b4895268214eff7b066d41bcc70e25a2eeccc153cacc70f2b2f65660186",
+                  "matrix": "eed3920f31709980743317122a40806bd3bda6707540fd5cb073e0fe32f1a782",
+                  "p50": 1.243957386504917,
+                  "p95": 1.446956144995056,
+                  "peak_kib": 1188496,
+                  "seconds": 7.524155699007679,
+                  "trace": "9ea1e4d7f9daa426635147d354113fe68ca18957a5bdb785ead9aa87b182729f"
+                },
+                "embed_code": {
+                  "calls": 6,
+                  "channels": {
+                    "en": 3,
+                    "pt": 3
+                  },
+                  "first": 0.543046932987636,
+                  "first_pair": "792850159ef89b70241074d845284987aa02ff2ddf6cc09771950b2d7771d4a7",
+                  "matrix": "9239ea84740257cf4b378b77538bb80adbc399fe3eec413fc95b4b0793d75b8e",
+                  "p50": 0.6350078394971206,
+                  "p95": 0.7848371709987987,
+                  "peak_kib": 292452,
+                  "seconds": 3.868161977996351,
+                  "trace": "15df02c50a1b274269b9595062cc4acd99356dbff9e4ab3b2eacc646b5ee11ad"
+                }
+              },
+              "wall": 11.484488168993266
+            },
+            "embed": {
+              "encoders": {
+                "embed": {
+                  "calls": 6,
+                  "channels": {
+                    "structured": 6
+                  },
+                  "first": 1.1162256089883158,
+                  "first_pair": "b5459b4895268214eff7b066d41bcc70e25a2eeccc153cacc70f2b2f65660186",
+                  "matrix": "eed3920f31709980743317122a40806bd3bda6707540fd5cb073e0fe32f1a782",
+                  "p50": 1.235511637001764,
+                  "p95": 1.3493445310014067,
+                  "peak_kib": 1188488,
+                  "seconds": 7.419805126992287,
+                  "trace": "bd9a3f3773342778a872ce43d7015e6aee8567026bd77c2c976806eb43d1c20f"
+                }
+              },
+              "wall": 7.462542011009646
+            },
+            "embed_code": {
+              "encoders": {
+                "embed_code": {
+                  "calls": 6,
+                  "channels": {
+                    "structured": 6
+                  },
+                  "first": 0.572488252990297,
+                  "first_pair": "792850159ef89b70241074d845284987aa02ff2ddf6cc09771950b2d7771d4a7",
+                  "matrix": "9239ea84740257cf4b378b77538bb80adbc399fe3eec413fc95b4b0793d75b8e",
+                  "p50": 0.7107218585006194,
+                  "p95": 0.8613284599996405,
+                  "peak_kib": 292520,
+                  "seconds": 4.204465817994787,
+                  "trace": "227feb8d9b86acf12e1217173a509084cf56747617ac6b90624b0433043a91fc"
+                }
+              },
+              "wall": 4.276444514005561
+            },
+            "signature": {
+              "encoders": {},
+              "wall": 0.0010418250021757558
+            },
+            "sparse": {
+              "encoders": {},
+              "wall": 0.018548723994172178
+            }
+          }
+        }
+      },
+      "quality": {
+        "checked": {
+          "accepted": 125,
+          "calls": 48,
+          "correct": 124,
+          "coverage": 0.6510416666666666,
+          "precision": 0.992,
+          "present": 192,
+          "queries": 192,
+          "review": 67,
+          "utility": 114,
+          "wall": 53.018697588020586,
+          "wrong": 1,
+          "wrong_on_missing": 0
+        },
+        "consensus": {
+          "accepted": 113,
+          "calls": 48,
+          "correct": 112,
+          "coverage": 0.5885416666666666,
+          "precision": 0.9911504424778761,
+          "present": 192,
+          "queries": 192,
+          "review": 79,
+          "utility": 102,
+          "wall": 53.77310502399632,
+          "wrong": 1,
+          "wrong_on_missing": 0
+        },
+        "embed": {
+          "accepted": 125,
+          "calls": 24,
+          "correct": 118,
+          "coverage": 0.6510416666666666,
+          "precision": 0.944,
+          "present": 192,
+          "queries": 192,
+          "review": 67,
+          "utility": 48,
+          "wall": 34.35775011399528,
+          "wrong": 7,
+          "wrong_on_missing": 0
+        },
+        "embed_code": {
+          "accepted": 150,
+          "calls": 24,
+          "correct": 146,
+          "coverage": 0.78125,
+          "precision": 0.9733333333333334,
+          "present": 192,
+          "queries": 192,
+          "review": 42,
+          "utility": 106,
+          "wall": 19.82098365102138,
+          "wrong": 4,
+          "wrong_on_missing": 0
+        },
+        "signature": {
+          "accepted": 62,
+          "calls": 0,
+          "correct": 62,
+          "coverage": 0.3229166666666667,
+          "precision": 1.0,
+          "present": 192,
+          "queries": 192,
+          "review": 130,
+          "utility": 62,
+          "wall": 0.006132868002168834,
+          "wrong": 0,
+          "wrong_on_missing": 0
+        },
+        "sparse": {
+          "accepted": 86,
+          "calls": 0,
+          "correct": 62,
+          "coverage": 0.4479166666666667,
+          "precision": 0.7209302325581395,
+          "present": 192,
+          "queries": 192,
+          "review": 106,
+          "utility": -178,
+          "wall": 0.07980490899353754,
+          "wrong": 24,
+          "wrong_on_missing": 0
+        }
+      }
+    },
+    "decoys": {
+      "ablations": {
+        "strict": {
+          "accepted": 30,
+          "correct": 30,
+          "coverage": 0.15625,
+          "precision": 1.0,
+          "present": 144,
+          "queries": 192,
+          "review": 162,
+          "utility": 30,
+          "wrong": 0,
+          "wrong_on_missing": 0
+        },
+        "without_bypass": {
+          "accepted": 76,
+          "correct": 74,
+          "coverage": 0.3958333333333333,
+          "precision": 0.9736842105263158,
+          "present": 144,
+          "queries": 192,
+          "review": 116,
+          "utility": 54,
+          "wrong": 2,
+          "wrong_on_missing": 1
+        },
+        "without_e5": {
+          "accepted": 105,
+          "correct": 99,
+          "coverage": 0.546875,
+          "precision": 0.9428571428571428,
+          "present": 144,
+          "queries": 192,
+          "review": 87,
+          "utility": 39,
+          "wrong": 6,
+          "wrong_on_missing": 3
+        }
+      },
+      "comparisons": {
+        "consensus": {
+          "avoided": 6,
+          "gained": 7,
+          "losses": 0,
+          "lost": 0,
+          "new_errors": 0,
+          "p": 0.125,
+          "same_wrong_target": 2,
+          "shared_errors": 2,
+          "tied": 0,
+          "wins": 4
+        },
+        "embed": {
+          "avoided": 21,
+          "gained": 7,
+          "losses": 0,
+          "lost": 7,
+          "new_errors": 0,
+          "p": 0.125,
+          "same_wrong_target": 2,
+          "shared_errors": 2,
+          "tied": 0,
+          "wins": 4
+        },
+        "embed_code": {
+          "avoided": 11,
+          "gained": 0,
+          "losses": 1,
+          "lost": 18,
+          "new_errors": 0,
+          "p": 0.625,
+          "same_wrong_target": 2,
+          "shared_errors": 2,
+          "tied": 0,
+          "wins": 3
+        },
+        "signature": {
+          "avoided": 1,
+          "gained": 51,
+          "losses": 0,
+          "lost": 8,
+          "new_errors": 2,
+          "p": 0.125,
+          "same_wrong_target": 0,
+          "shared_errors": 0,
+          "tied": 0,
+          "wins": 4
+        },
+        "sparse": {
+          "avoided": 35,
+          "gained": 44,
+          "losses": 0,
+          "lost": 9,
+          "new_errors": 1,
+          "p": 0.125,
+          "same_wrong_target": 1,
+          "shared_errors": 1,
+          "tied": 0,
+          "wins": 4
+        }
+      },
+      "groups": {
+        "fsspec": {
+          "ablations": {
+            "strict": {
+              "accepted": 5,
+              "correct": 5,
+              "present": 36,
+              "queries": 48,
+              "review": 43,
+              "utility": 5,
+              "wrong": 0,
+              "wrong_on_missing": 0
+            },
+            "without_bypass": {
+              "accepted": 19,
+              "correct": 17,
+              "present": 36,
+              "queries": 48,
+              "review": 29,
+              "utility": -3,
+              "wrong": 2,
+              "wrong_on_missing": 1
+            },
+            "without_e5": {
+              "accepted": 29,
+              "correct": 26,
+              "present": 36,
+              "queries": 48,
+              "review": 19,
+              "utility": -4,
+              "wrong": 3,
+              "wrong_on_missing": 1
+            }
+          },
+          "against": {
+            "consensus": {
+              "avoided": 0,
+              "gained": 1,
+              "lost": 0,
+              "new_errors": 0,
+              "same_wrong_target": 2,
+              "shared_errors": 2
+            },
+            "embed": {
+              "avoided": 3,
+              "gained": 1,
+              "lost": 1,
+              "new_errors": 0,
+              "same_wrong_target": 2,
+              "shared_errors": 2
+            },
+            "embed_code": {
+              "avoided": 2,
+              "gained": 0,
+              "lost": 8,
+              "new_errors": 0,
+              "same_wrong_target": 2,
+              "shared_errors": 2
+            },
+            "signature": {
+              "avoided": 1,
+              "gained": 13,
+              "lost": 0,
+              "new_errors": 2,
+              "same_wrong_target": 0,
+              "shared_errors": 0
+            },
+            "sparse": {
+              "avoided": 7,
+              "gained": 11,
+              "lost": 3,
+              "new_errors": 1,
+              "same_wrong_target": 1,
+              "shared_errors": 1
+            }
+          },
+          "branches": {
+            "confirmed": {
+              "correct": 13,
+              "n": 15,
+              "wrong": 2
+            },
+            "escalated": {
+              "correct": 21,
+              "n": 24,
+              "wrong": 3
+            },
+            "structural": {
+              "correct": 5,
+              "n": 5,
+              "wrong": 0
+            },
+            "veto": {
+              "correct": 0,
+              "n": 1,
+              "wrong": 1
+            }
+          },
+          "elapsed": 38.06975413499458,
+          "first": true,
+          "quality": {
+            "checked": {
+              "accepted": 20,
+              "correct": 18,
+              "present": 36,
+              "queries": 48,
+              "review": 28,
+              "utility": -2,
+              "wrong": 2,
+              "wrong_on_missing": 1
+            },
+            "consensus": {
+              "accepted": 19,
+              "correct": 17,
+              "present": 36,
+              "queries": 48,
+              "review": 29,
+              "utility": -3,
+              "wrong": 2,
+              "wrong_on_missing": 1
+            },
+            "embed": {
+              "accepted": 23,
+              "correct": 18,
+              "present": 36,
+              "queries": 48,
+              "review": 25,
+              "utility": -32,
+              "wrong": 5,
+              "wrong_on_missing": 2
+            },
+            "embed_code": {
+              "accepted": 30,
+              "correct": 26,
+              "present": 36,
+              "queries": 48,
+              "review": 18,
+              "utility": -14,
+              "wrong": 4,
+              "wrong_on_missing": 2
+            },
+            "signature": {
+              "accepted": 6,
+              "correct": 5,
+              "present": 36,
+              "queries": 48,
+              "review": 42,
+              "utility": -5,
+              "wrong": 1,
+              "wrong_on_missing": 1
+            },
+            "sparse": {
+              "accepted": 18,
+              "correct": 10,
+              "present": 36,
+              "queries": 48,
+              "review": 30,
+              "utility": -70,
+              "wrong": 8,
+              "wrong_on_missing": 1
+            }
+          },
+          "runs": {
+            "checked": {
+              "encoders": {
+                "embed": {
+                  "calls": 6,
+                  "channels": {
+                    "structured": 6
+                  },
+                  "first": 1.234373986007995,
+                  "first_pair": "e005d7e6377c92983d70b5c908edbdbc004c8a23a34509dab1e936a9d0aef8d7",
+                  "matrix": "dbb860545d988172efa9bcb2896c257e79d80e3bde481e2c7637f74800376dbb",
+                  "p50": 1.3708984385011718,
+                  "p95": 1.5462861999985762,
+                  "peak_kib": 1188404,
+                  "seconds": 8.198407568008406,
+                  "trace": "b4d07802dee21617a5a7cf2f7f6eeb1a72ce1f357ac07dc70e0127262aed3478"
+                },
+                "embed_code": {
+                  "calls": 6,
+                  "channels": {
+                    "structured": 6
+                  },
+                  "first": 0.5474330760043813,
+                  "first_pair": "c653ab88d1c410c58665dd1e21fa9464841afea0fa542ffb5d95ef7f1a314e02",
+                  "matrix": "b3b5bcfd9dc5a599a7eb7d02f96e6a88d5617a004fdbc555a268d7f5703c2c11",
+                  "p50": 0.687045582504652,
+                  "p95": 0.8573385250056162,
+                  "peak_kib": 292972,
+                  "seconds": 4.144845739021548,
+                  "trace": "c624f59d94809f4fe5372dd00c4c1c4ff63d998e7caa2b6c4063a5c37b766619"
+                }
+              },
+              "wall": 12.443022377992747
+            },
+            "consensus": {
+              "encoders": {
+                "embed": {
+                  "calls": 6,
+                  "channels": {
+                    "en": 3,
+                    "pt": 3
+                  },
+                  "first": 1.1422687279991806,
+                  "first_pair": "e005d7e6377c92983d70b5c908edbdbc004c8a23a34509dab1e936a9d0aef8d7",
+                  "matrix": "dbb860545d988172efa9bcb2896c257e79d80e3bde481e2c7637f74800376dbb",
+                  "p50": 1.4216035725039546,
+                  "p95": 1.894385825988138,
+                  "peak_kib": 1188460,
+                  "seconds": 8.696337205983582,
+                  "trace": "d0cf5371d47da0d3b86e93df524ecbab102aaf5649d51fa49cce46461c23b225"
+                },
+                "embed_code": {
+                  "calls": 6,
+                  "channels": {
+                    "en": 3,
+                    "pt": 3
+                  },
+                  "first": 0.5683535439893603,
+                  "first_pair": "c653ab88d1c410c58665dd1e21fa9464841afea0fa542ffb5d95ef7f1a314e02",
+                  "matrix": "b3b5bcfd9dc5a599a7eb7d02f96e6a88d5617a004fdbc555a268d7f5703c2c11",
+                  "p50": 0.6906949754993548,
+                  "p95": 0.8487636019999627,
+                  "peak_kib": 292736,
+                  "seconds": 4.133287117991131,
+                  "trace": "36b8bf974bfcff31e026317ddc8681ac9037658c7dcdb0c58b3aff6a8f75daf3"
+                }
+              },
+              "wall": 12.936587524993229
+            },
+            "embed": {
+              "encoders": {
+                "embed": {
+                  "calls": 6,
+                  "channels": {
+                    "structured": 6
+                  },
+                  "first": 1.4355893260071753,
+                  "first_pair": "e005d7e6377c92983d70b5c908edbdbc004c8a23a34509dab1e936a9d0aef8d7",
+                  "matrix": "dbb860545d988172efa9bcb2896c257e79d80e3bde481e2c7637f74800376dbb",
+                  "p50": 1.3742518880098942,
+                  "p95": 1.4355893260071753,
+                  "peak_kib": 1188640,
+                  "seconds": 8.174337589021889,
+                  "trace": "71cbce7e5285153b035c572edbcfefbbab77dce9f0ac218da5c34da7275116b5"
+                }
+              },
+              "wall": 8.21554444800131
+            },
+            "embed_code": {
+              "encoders": {
+                "embed_code": {
+                  "calls": 6,
+                  "channels": {
+                    "structured": 6
+                  },
+                  "first": 0.561920481006382,
+                  "first_pair": "c653ab88d1c410c58665dd1e21fa9464841afea0fa542ffb5d95ef7f1a314e02",
+                  "matrix": "b3b5bcfd9dc5a599a7eb7d02f96e6a88d5617a004fdbc555a268d7f5703c2c11",
+                  "p50": 0.7439040980025311,
+                  "p95": 0.9041248580033425,
+                  "peak_kib": 292696,
+                  "seconds": 4.367956365007558,
+                  "trace": "1001329a0d33031b85afc80211fb899f26b251fa5916783dc07727f636a95407"
+                }
+              },
+              "wall": 4.438220337993698
+            },
+            "signature": {
+              "encoders": {},
+              "wall": 0.0012642740039154887
+            },
+            "sparse": {
+              "encoders": {},
+              "wall": 0.02213811399997212
+            }
+          }
+        },
+        "numpy": {
+          "ablations": {
+            "strict": {
+              "accepted": 10,
+              "correct": 10,
+              "present": 36,
+              "queries": 48,
+              "review": 38,
+              "utility": 10,
+              "wrong": 0,
+              "wrong_on_missing": 0
+            },
+            "without_bypass": {
+              "accepted": 23,
+              "correct": 23,
+              "present": 36,
+              "queries": 48,
+              "review": 25,
+              "utility": 23,
+              "wrong": 0,
+              "wrong_on_missing": 0
+            },
+            "without_e5": {
+              "accepted": 29,
+              "correct": 29,
+              "present": 36,
+              "queries": 48,
+              "review": 19,
+              "utility": 29,
+              "wrong": 0,
+              "wrong_on_missing": 0
+            }
+          },
+          "against": {
+            "consensus": {
+              "avoided": 0,
+              "gained": 2,
+              "lost": 0,
+              "new_errors": 0,
+              "same_wrong_target": 0,
+              "shared_errors": 0
+            },
+            "embed": {
+              "avoided": 4,
+              "gained": 2,
+              "lost": 2,
+              "new_errors": 0,
+              "same_wrong_target": 0,
+              "shared_errors": 0
+            },
+            "embed_code": {
+              "avoided": 0,
+              "gained": 0,
+              "lost": 4,
+              "new_errors": 0,
+              "same_wrong_target": 0,
+              "shared_errors": 0
+            },
+            "signature": {
+              "avoided": 0,
+              "gained": 15,
+              "lost": 2,
+              "new_errors": 0,
+              "same_wrong_target": 0,
+              "shared_errors": 0
+            },
+            "sparse": {
+              "avoided": 8,
+              "gained": 14,
+              "lost": 1,
+              "new_errors": 0,
+              "same_wrong_target": 0,
+              "shared_errors": 0
+            }
+          },
+          "branches": {
+            "confirmed": {
+              "correct": 15,
+              "n": 15,
+              "wrong": 0
+            },
+            "escalated": {
+              "correct": 19,
+              "n": 19,
+              "wrong": 0
+            },
+            "structural": {
+              "correct": 10,
+              "n": 10,
+              "wrong": 0
+            },
+            "veto": {
+              "correct": 0,
+              "n": 0,
+              "wrong": 0
+            }
+          },
+          "elapsed": 43.1633941809996,
+          "first": false,
+          "quality": {
+            "checked": {
+              "accepted": 25,
+              "correct": 25,
+              "present": 36,
+              "queries": 48,
+              "review": 23,
+              "utility": 25,
+              "wrong": 0,
+              "wrong_on_missing": 0
+            },
+            "consensus": {
+              "accepted": 23,
+              "correct": 23,
+              "present": 36,
+              "queries": 48,
+              "review": 25,
+              "utility": 23,
+              "wrong": 0,
+              "wrong_on_missing": 0
+            },
+            "embed": {
+              "accepted": 29,
+              "correct": 25,
+              "present": 36,
+              "queries": 48,
+              "review": 19,
+              "utility": -15,
+              "wrong": 4,
+              "wrong_on_missing": 3
+            },
+            "embed_code": {
+              "accepted": 29,
+              "correct": 29,
+              "present": 36,
+              "queries": 48,
+              "review": 19,
+              "utility": 29,
+              "wrong": 0,
+              "wrong_on_missing": 0
+            },
+            "signature": {
+              "accepted": 12,
+              "correct": 12,
+              "present": 36,
+              "queries": 48,
+              "review": 36,
+              "utility": 12,
+              "wrong": 0,
+              "wrong_on_missing": 0
+            },
+            "sparse": {
+              "accepted": 20,
+              "correct": 12,
+              "present": 36,
+              "queries": 48,
+              "review": 28,
+              "utility": -68,
+              "wrong": 8,
+              "wrong_on_missing": 3
+            }
+          },
+          "runs": {
+            "checked": {
+              "encoders": {
+                "embed": {
+                  "calls": 6,
+                  "channels": {
+                    "structured": 6
+                  },
+                  "first": 1.2675181390077341,
+                  "first_pair": "dd4b33f25cce812f5e71d48df20cc41465207843a59b413fa2096a0e90067bc4",
+                  "matrix": "ac328baa0d0a0f081de90e1b7a7dff0e110237e16abfabf0c42441b6766e5f74",
+                  "p50": 1.3939653644920327,
+                  "p95": 1.5898761639982695,
+                  "peak_kib": 1188960,
+                  "seconds": 8.454130872996757,
+                  "trace": "0251f421a65cd7ed4ad9bb2cde973382e5fdcc8ecd3d494ebeab72a22db433c0"
+                },
+                "embed_code": {
+                  "calls": 6,
+                  "channels": {
+                    "structured": 6
+                  },
+                  "first": 0.5411913840071065,
+                  "first_pair": "75c2dbb554172ca841bb1312ce167ecce54578b3ea28742f688a5050b168be13",
+                  "matrix": "b55cc63f73d03b86c4da7b695f2897435d7d92fbc84fa41b65436a64902ebb39",
+                  "p50": 0.918737163003243,
+                  "p95": 0.9549004550062818,
+                  "peak_kib": 292592,
+                  "seconds": 4.797162525021122,
+                  "trace": "1586a1250ce64bbc85b1a369c0358c5ca7caa5b2f95e47e7b05d8e4b02037b39"
+                }
+              },
+              "wall": 13.348316510993754
+            },
+            "consensus": {
+              "encoders": {
+                "embed": {
+                  "calls": 6,
+                  "channels": {
+                    "en": 3,
+                    "pt": 3
+                  },
+                  "first": 1.3542931750125717,
+                  "first_pair": "dd4b33f25cce812f5e71d48df20cc41465207843a59b413fa2096a0e90067bc4",
+                  "matrix": "ac328baa0d0a0f081de90e1b7a7dff0e110237e16abfabf0c42441b6766e5f74",
+                  "p50": 1.4258944110115408,
+                  "p95": 1.5198163449967979,
+                  "peak_kib": 1188596,
+                  "seconds": 8.519982515019365,
+                  "trace": "2a0869ae672aad8835eb24cca7ef664944e13570d8a6b80330339fc8ea4c2700"
+                },
+                "embed_code": {
+                  "calls": 6,
+                  "channels": {
+                    "en": 3,
+                    "pt": 3
+                  },
+                  "first": 0.5327674549916992,
+                  "first_pair": "75c2dbb554172ca841bb1312ce167ecce54578b3ea28742f688a5050b168be13",
+                  "matrix": "b55cc63f73d03b86c4da7b695f2897435d7d92fbc84fa41b65436a64902ebb39",
+                  "p50": 0.7639476915064733,
+                  "p95": 0.9912920830101939,
+                  "peak_kib": 292964,
+                  "seconds": 4.584986210014904,
+                  "trace": "e2096bbda2785c8c63919f23201f78c274371f10f689100391f4d851d05fb18c"
+                }
+              },
+              "wall": 13.199885627996991
+            },
+            "embed": {
+              "encoders": {
+                "embed": {
+                  "calls": 6,
+                  "channels": {
+                    "structured": 6
+                  },
+                  "first": 2.2105294200009666,
+                  "first_pair": "dd4b33f25cce812f5e71d48df20cc41465207843a59b413fa2096a0e90067bc4",
+                  "matrix": "ac328baa0d0a0f081de90e1b7a7dff0e110237e16abfabf0c42441b6766e5f74",
+                  "p50": 1.9149308309933986,
+                  "p95": 2.580650830990635,
+                  "peak_kib": 1188364,
+                  "seconds": 11.792142533973674,
+                  "trace": "7c7661eebcc6d6c1acedf9bd6df9edb102f7c295cbf20cbd206c93106c8a16ba"
+                }
+              },
+              "wall": 11.848927132989047
+            },
+            "embed_code": {
+              "encoders": {
+                "embed_code": {
+                  "calls": 6,
+                  "channels": {
+                    "structured": 6
+                  },
+                  "first": 0.5498400060023414,
+                  "first_pair": "75c2dbb554172ca841bb1312ce167ecce54578b3ea28742f688a5050b168be13",
+                  "matrix": "b55cc63f73d03b86c4da7b695f2897435d7d92fbc84fa41b65436a64902ebb39",
+                  "p50": 0.7833567739944556,
+                  "p95": 1.0072897060017567,
+                  "peak_kib": 292928,
+                  "seconds": 4.664785119981389,
+                  "trace": "1a507833d5cbfe975f35ff6f724c6fd97a58f1ae7685fb709c06d7cf15c78083"
+                }
+              },
+              "wall": 4.727753903003759
+            },
+            "signature": {
+              "encoders": {},
+              "wall": 0.0027500169962877408
+            },
+            "sparse": {
+              "encoders": {},
+              "wall": 0.02200259899836965
+            }
+          }
+        },
+        "scipy": {
+          "ablations": {
+            "strict": {
+              "accepted": 11,
+              "correct": 11,
+              "present": 36,
+              "queries": 48,
+              "review": 37,
+              "utility": 11,
+              "wrong": 0,
+              "wrong_on_missing": 0
+            },
+            "without_bypass": {
+              "accepted": 20,
+              "correct": 20,
+              "present": 36,
+              "queries": 48,
+              "review": 28,
+              "utility": 20,
+              "wrong": 0,
+              "wrong_on_missing": 0
+            },
+            "without_e5": {
+              "accepted": 28,
+              "correct": 26,
+              "present": 36,
+              "queries": 48,
+              "review": 20,
+              "utility": 6,
+              "wrong": 2,
+              "wrong_on_missing": 2
+            }
+          },
+          "against": {
+            "consensus": {
+              "avoided": 3,
+              "gained": 3,
+              "lost": 0,
+              "new_errors": 0,
+              "same_wrong_target": 0,
+              "shared_errors": 0
+            },
+            "embed": {
+              "avoided": 6,
+              "gained": 3,
+              "lost": 2,
+              "new_errors": 0,
+              "same_wrong_target": 0,
+              "shared_errors": 0
+            },
+            "embed_code": {
+              "avoided": 5,
+              "gained": 0,
+              "lost": 3,
+              "new_errors": 0,
+              "same_wrong_target": 0,
+              "shared_errors": 0
+            },
+            "signature": {
+              "avoided": 0,
+              "gained": 12,
+              "lost": 4,
+              "new_errors": 0,
+              "same_wrong_target": 0,
+              "shared_errors": 0
+            },
+            "sparse": {
+              "avoided": 9,
+              "gained": 12,
+              "lost": 1,
+              "new_errors": 0,
+              "same_wrong_target": 0,
+              "shared_errors": 0
+            }
+          },
+          "branches": {
+            "confirmed": {
+              "correct": 12,
+              "n": 12,
+              "wrong": 0
+            },
+            "escalated": {
+              "correct": 15,
+              "n": 17,
+              "wrong": 2
+            },
+            "structural": {
+              "correct": 11,
+              "n": 11,
+              "wrong": 0
+            },
+            "veto": {
+              "correct": 0,
+              "n": 3,
+              "wrong": 3
+            }
+          },
+          "elapsed": 37.98816164500022,
+          "first": true,
+          "quality": {
+            "checked": {
+              "accepted": 23,
+              "correct": 23,
+              "present": 36,
+              "queries": 48,
+              "review": 25,
+              "utility": 23,
+              "wrong": 0,
+              "wrong_on_missing": 0
+            },
+            "consensus": {
+              "accepted": 23,
+              "correct": 20,
+              "present": 36,
+              "queries": 48,
+              "review": 25,
+              "utility": -10,
+              "wrong": 3,
+              "wrong_on_missing": 3
+            },
+            "embed": {
+              "accepted": 28,
+              "correct": 22,
+              "present": 36,
+              "queries": 48,
+              "review": 20,
+              "utility": -38,
+              "wrong": 6,
+              "wrong_on_missing": 4
+            },
+            "embed_code": {
+              "accepted": 31,
+              "correct": 26,
+              "present": 36,
+              "queries": 48,
+              "review": 17,
+              "utility": -24,
+              "wrong": 5,
+              "wrong_on_missing": 5
+            },
+            "signature": {
+              "accepted": 15,
+              "correct": 15,
+              "present": 36,
+              "queries": 48,
+              "review": 33,
+              "utility": 15,
+              "wrong": 0,
+              "wrong_on_missing": 0
+            },
+            "sparse": {
+              "accepted": 21,
+              "correct": 12,
+              "present": 36,
+              "queries": 48,
+              "review": 27,
+              "utility": -78,
+              "wrong": 9,
+              "wrong_on_missing": 3
+            }
+          },
+          "runs": {
+            "checked": {
+              "encoders": {
+                "embed": {
+                  "calls": 6,
+                  "channels": {
+                    "structured": 6
+                  },
+                  "first": 1.1115330269967671,
+                  "first_pair": "9323d0768def7f8628039cb0ff2400fb43c7de29cd82845d5f8a1c9ec9494a6d",
+                  "matrix": "28b1079783ef1db901dfcd61b901b9c9f22a834f21c2d04f881eeda443d477a3",
+                  "p50": 1.2615556929958984,
+                  "p95": 1.428164803000982,
+                  "peak_kib": 1188528,
+                  "seconds": 7.559861141984584,
+                  "trace": "921808ba42a610f1060f6f950d58b22c865c00ffc29f8f7503b4d5eafa493d43"
+                },
+                "embed_code": {
+                  "calls": 6,
+                  "channels": {
+                    "structured": 6
+                  },
+                  "first": 0.5920810860116035,
+                  "first_pair": "afe20ba1ce820a0e437f601d59cc2c9ce981a26e2a4b612ba8549c0f16cf049c",
+                  "matrix": "8f37ebcbef5cfcfbf1f5649e153eeb2a428ef50129766d256403ba21e32db523",
+                  "p50": 0.7371450795035344,
+                  "p95": 0.9450847620028071,
+                  "peak_kib": 292628,
+                  "seconds": 4.518177313017077,
+                  "trace": "3e42fc0f016f0a44a81ed98a73cb2a0ca4564e3674dca18be452459beeb5d2b4"
+                }
+              },
+              "wall": 12.178096214993275
+            },
+            "consensus": {
+              "encoders": {
+                "embed": {
+                  "calls": 6,
+                  "channels": {
+                    "en": 3,
+                    "pt": 3
+                  },
+                  "first": 1.1705124479922233,
+                  "first_pair": "9323d0768def7f8628039cb0ff2400fb43c7de29cd82845d5f8a1c9ec9494a6d",
+                  "matrix": "28b1079783ef1db901dfcd61b901b9c9f22a834f21c2d04f881eeda443d477a3",
+                  "p50": 1.4326796629902674,
+                  "p95": 1.9500502239970956,
+                  "peak_kib": 1188356,
+                  "seconds": 8.659535022976343,
+                  "trace": "d62a46cd218f4673bc8c4daf6b9d393e2a870104db675d0cc7f23be6f0b11593"
+                },
+                "embed_code": {
+                  "calls": 6,
+                  "channels": {
+                    "en": 3,
+                    "pt": 3
+                  },
+                  "first": 0.5520763329986949,
+                  "first_pair": "afe20ba1ce820a0e437f601d59cc2c9ce981a26e2a4b612ba8549c0f16cf049c",
+                  "matrix": "8f37ebcbef5cfcfbf1f5649e153eeb2a428ef50129766d256403ba21e32db523",
+                  "p50": 0.7105813530070009,
+                  "p95": 0.9299144789983984,
+                  "peak_kib": 292532,
+                  "seconds": 4.314567488007015,
+                  "trace": "1c5c548c9afa8dfc3a67af1f28d69c47de97fa94318d99af2901d8922ee2635d"
+                }
+              },
+              "wall": 13.071432414013543
+            },
+            "embed": {
+              "encoders": {
+                "embed": {
+                  "calls": 6,
+                  "channels": {
+                    "structured": 6
+                  },
+                  "first": 1.1893647050019354,
+                  "first_pair": "9323d0768def7f8628039cb0ff2400fb43c7de29cd82845d5f8a1c9ec9494a6d",
+                  "matrix": "28b1079783ef1db901dfcd61b901b9c9f22a834f21c2d04f881eeda443d477a3",
+                  "p50": 1.2679338379966794,
+                  "p95": 1.4790405789972283,
+                  "peak_kib": 1188704,
+                  "seconds": 7.768861114993342,
+                  "trace": "6bfbe78510ef69e53fa0ffb064764df43b5aae0546b08f5dca6d995ced7a7011"
+                }
+              },
+              "wall": 7.812267262997921
+            },
+            "embed_code": {
+              "encoders": {
+                "embed_code": {
+                  "calls": 6,
+                  "channels": {
+                    "structured": 6
+                  },
+                  "first": 0.5185697880078806,
+                  "first_pair": "afe20ba1ce820a0e437f601d59cc2c9ce981a26e2a4b612ba8549c0f16cf049c",
+                  "matrix": "8f37ebcbef5cfcfbf1f5649e153eeb2a428ef50129766d256403ba21e32db523",
+                  "p50": 0.7425981744963792,
+                  "p95": 1.165885561000323,
+                  "peak_kib": 292720,
+                  "seconds": 4.826523903000634,
+                  "trace": "b3417f1b11f704212ff560d78fa9d79058f5f0661df06e51b09754c248e003ec"
+                }
+              },
+              "wall": 4.891255131005892
+            },
+            "signature": {
+              "encoders": {},
+              "wall": 0.0013306600012583658
+            },
+            "sparse": {
+              "encoders": {},
+              "wall": 0.020739115003379993
+            }
+          }
+        },
+        "shapely": {
+          "ablations": {
+            "strict": {
+              "accepted": 4,
+              "correct": 4,
+              "present": 36,
+              "queries": 48,
+              "review": 44,
+              "utility": 4,
+              "wrong": 0,
+              "wrong_on_missing": 0
+            },
+            "without_bypass": {
+              "accepted": 14,
+              "correct": 14,
+              "present": 36,
+              "queries": 48,
+              "review": 34,
+              "utility": 14,
+              "wrong": 0,
+              "wrong_on_missing": 0
+            },
+            "without_e5": {
+              "accepted": 19,
+              "correct": 18,
+              "present": 36,
+              "queries": 48,
+              "review": 29,
+              "utility": 8,
+              "wrong": 1,
+              "wrong_on_missing": 0
+            }
+          },
+          "against": {
+            "consensus": {
+              "avoided": 3,
+              "gained": 1,
+              "lost": 0,
+              "new_errors": 0,
+              "same_wrong_target": 0,
+              "shared_errors": 0
+            },
+            "embed": {
+              "avoided": 8,
+              "gained": 1,
+              "lost": 2,
+              "new_errors": 0,
+              "same_wrong_target": 0,
+              "shared_errors": 0
+            },
+            "embed_code": {
+              "avoided": 4,
+              "gained": 0,
+              "lost": 3,
+              "new_errors": 0,
+              "same_wrong_target": 0,
+              "shared_errors": 0
+            },
+            "signature": {
+              "avoided": 0,
+              "gained": 11,
+              "lost": 2,
+              "new_errors": 0,
+              "same_wrong_target": 0,
+              "shared_errors": 0
+            },
+            "sparse": {
+              "avoided": 11,
+              "gained": 7,
+              "lost": 4,
+              "new_errors": 0,
+              "same_wrong_target": 0,
+              "shared_errors": 0
+            }
+          },
+          "branches": {
+            "confirmed": {
+              "correct": 11,
+              "n": 11,
+              "wrong": 0
+            },
+            "escalated": {
+              "correct": 14,
+              "n": 15,
+              "wrong": 1
+            },
+            "structural": {
+              "correct": 4,
+              "n": 4,
+              "wrong": 0
+            },
+            "veto": {
+              "correct": 0,
+              "n": 3,
+              "wrong": 3
+            }
+          },
+          "elapsed": 34.996769399003824,
+          "first": false,
+          "quality": {
+            "checked": {
+              "accepted": 15,
+              "correct": 15,
+              "present": 36,
+              "queries": 48,
+              "review": 33,
+              "utility": 15,
+              "wrong": 0,
+              "wrong_on_missing": 0
+            },
+            "consensus": {
+              "accepted": 17,
+              "correct": 14,
+              "present": 36,
+              "queries": 48,
+              "review": 31,
+              "utility": -16,
+              "wrong": 3,
+              "wrong_on_missing": 2
+            },
+            "embed": {
+              "accepted": 24,
+              "correct": 16,
+              "present": 36,
+              "queries": 48,
+              "review": 24,
+              "utility": -64,
+              "wrong": 8,
+              "wrong_on_missing": 2
+            },
+            "embed_code": {
+              "accepted": 22,
+              "correct": 18,
+              "present": 36,
+              "queries": 48,
+              "review": 26,
+              "utility": -22,
+              "wrong": 4,
+              "wrong_on_missing": 2
+            },
+            "signature": {
+              "accepted": 6,
+              "correct": 6,
+              "present": 36,
+              "queries": 48,
+              "review": 42,
+              "utility": 6,
+              "wrong": 0,
+              "wrong_on_missing": 0
+            },
+            "sparse": {
+              "accepted": 23,
+              "correct": 12,
+              "present": 36,
+              "queries": 48,
+              "review": 25,
+              "utility": -98,
+              "wrong": 11,
+              "wrong_on_missing": 3
+            }
+          },
+          "runs": {
+            "checked": {
+              "encoders": {
+                "embed": {
+                  "calls": 6,
+                  "channels": {
+                    "structured": 6
+                  },
+                  "first": 1.1248897289915476,
+                  "first_pair": "b5459b4895268214eff7b066d41bcc70e25a2eeccc153cacc70f2b2f65660186",
+                  "matrix": "0dd305c966b666d69e1d7c988775b1702909d791fb31257188ebc20d928a2d41",
+                  "p50": 1.4203991005051648,
+                  "p95": 1.4978824260033434,
+                  "peak_kib": 1188308,
+                  "seconds": 8.121452802995918,
+                  "trace": "933f74a4df5a0feb99be5f91762a2f23cc02996329e0f668993777d84a508139"
+                },
+                "embed_code": {
+                  "calls": 6,
+                  "channels": {
+                    "structured": 6
+                  },
+                  "first": 0.501788817011402,
+                  "first_pair": "792850159ef89b70241074d845284987aa02ff2ddf6cc09771950b2d7771d4a7",
+                  "matrix": "cc8e21450d6c61890bd1e1b95d24783fd0235f69873e1e1910d55e26de4e3d92",
+                  "p50": 0.6485378984943964,
+                  "p95": 0.8057232040009694,
+                  "peak_kib": 292776,
+                  "seconds": 3.899610002990812,
+                  "trace": "321cc73ac126725bd37da208db78f86bdf882731b608f2c563741e7df614ccd7"
+                }
+              },
+              "wall": 12.120809246989666
+            },
+            "consensus": {
+              "encoders": {
+                "embed": {
+                  "calls": 6,
+                  "channels": {
+                    "en": 3,
+                    "pt": 3
+                  },
+                  "first": 1.129098717996385,
+                  "first_pair": "b5459b4895268214eff7b066d41bcc70e25a2eeccc153cacc70f2b2f65660186",
+                  "matrix": "0dd305c966b666d69e1d7c988775b1702909d791fb31257188ebc20d928a2d41",
+                  "p50": 1.2461129424918909,
+                  "p95": 1.3718755959998816,
+                  "peak_kib": 1188752,
+                  "seconds": 7.482269248983357,
+                  "trace": "f0092f5390b27e4e78a7900f47cca13b2c6e06c030cb2c390541c8eae7ad18f8"
+                },
+                "embed_code": {
+                  "calls": 6,
+                  "channels": {
+                    "en": 3,
+                    "pt": 3
+                  },
+                  "first": 0.5298580680100713,
+                  "first_pair": "792850159ef89b70241074d845284987aa02ff2ddf6cc09771950b2d7771d4a7",
+                  "matrix": "cc8e21450d6c61890bd1e1b95d24783fd0235f69873e1e1910d55e26de4e3d92",
+                  "p50": 0.6333091865017195,
+                  "p95": 0.7882125280011678,
+                  "peak_kib": 292584,
+                  "seconds": 3.825149896016228,
+                  "trace": "41244945bc2fe5c8698f93429c9e28b20fe61ebf215b199989f2a285888e4c4a"
+                }
+              },
+              "wall": 11.404888097007643
+            },
+            "embed": {
+              "encoders": {
+                "embed": {
+                  "calls": 6,
+                  "channels": {
+                    "structured": 6
+                  },
+                  "first": 1.1773003209964372,
+                  "first_pair": "b5459b4895268214eff7b066d41bcc70e25a2eeccc153cacc70f2b2f65660186",
+                  "matrix": "0dd305c966b666d69e1d7c988775b1702909d791fb31257188ebc20d928a2d41",
+                  "p50": 1.2345883304951712,
+                  "p95": 1.3296675980091095,
+                  "peak_kib": 1188596,
+                  "seconds": 7.418557512020925,
+                  "trace": "51653219c1a06cbfed3fc056939d1f9a4f74375a6858affc3282f11d9a7596f3"
+                }
+              },
+              "wall": 7.460394922003616
+            },
+            "embed_code": {
+              "encoders": {
+                "embed_code": {
+                  "calls": 6,
+                  "channels": {
+                    "structured": 6
+                  },
+                  "first": 0.5021151429973543,
+                  "first_pair": "792850159ef89b70241074d845284987aa02ff2ddf6cc09771950b2d7771d4a7",
+                  "matrix": "cc8e21450d6c61890bd1e1b95d24783fd0235f69873e1e1910d55e26de4e3d92",
+                  "p50": 0.6459241490010754,
+                  "p95": 0.8230406360089546,
+                  "peak_kib": 292524,
+                  "seconds": 3.9230587080091937,
+                  "trace": "73e2c18e553300a66e7fea829f7889ba7f68a4f8d58cb8389c23030466938236"
+                }
+              },
+              "wall": 3.9777535580069525
+            },
+            "signature": {
+              "encoders": {},
+              "wall": 0.0009661720105214044
+            },
+            "sparse": {
+              "encoders": {},
+              "wall": 0.018086963988025673
+            }
+          }
+        }
+      },
+      "quality": {
+        "checked": {
+          "accepted": 83,
+          "calls": 48,
+          "correct": 81,
+          "coverage": 0.4322916666666667,
+          "precision": 0.9759036144578314,
+          "present": 144,
+          "queries": 192,
+          "review": 109,
+          "utility": 61,
+          "wall": 50.09024435096944,
+          "wrong": 2,
+          "wrong_on_missing": 1
+        },
+        "consensus": {
+          "accepted": 82,
+          "calls": 48,
+          "correct": 74,
+          "coverage": 0.4270833333333333,
+          "precision": 0.9024390243902439,
+          "present": 144,
+          "queries": 192,
+          "review": 110,
+          "utility": -6,
+          "wall": 50.612793664011406,
+          "wrong": 8,
+          "wrong_on_missing": 6
+        },
+        "embed": {
+          "accepted": 104,
+          "calls": 24,
+          "correct": 81,
+          "coverage": 0.5416666666666666,
+          "precision": 0.7788461538461539,
+          "present": 144,
+          "queries": 192,
+          "review": 88,
+          "utility": -149,
+          "wall": 35.337133765991894,
+          "wrong": 23,
+          "wrong_on_missing": 11
+        },
+        "embed_code": {
+          "accepted": 112,
+          "calls": 24,
+          "correct": 99,
+          "coverage": 0.5833333333333334,
+          "precision": 0.8839285714285714,
+          "present": 144,
+          "queries": 192,
+          "review": 80,
+          "utility": -31,
+          "wall": 18.0349829300103,
+          "wrong": 13,
+          "wrong_on_missing": 9
+        },
+        "signature": {
+          "accepted": 39,
+          "calls": 0,
+          "correct": 38,
+          "coverage": 0.203125,
+          "precision": 0.9743589743589743,
+          "present": 144,
+          "queries": 192,
+          "review": 153,
+          "utility": 28,
+          "wall": 0.006311123011983,
+          "wrong": 1,
+          "wrong_on_missing": 1
+        },
+        "sparse": {
+          "accepted": 82,
+          "calls": 0,
+          "correct": 46,
+          "coverage": 0.4270833333333333,
+          "precision": 0.5609756097560976,
+          "present": 144,
+          "queries": 192,
+          "review": 110,
+          "utility": -314,
+          "wall": 0.08296679198974743,
+          "wrong": 36,
+          "wrong_on_missing": 10
+        }
+      }
+    }
+  }
+}

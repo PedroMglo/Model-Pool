@@ -1,0 +1,51 @@
+{
+  "delivery": "00ace6c2d8b346ad86225bf9b37810d578de57e2902a5b65a0a0e275ea21444f",
+  "design": "8 clips per intent in each language, rank by SHA256 of audio-transfer, locale and row. No rerolls or replacements. Interleave languages. Adaptive decoding. Only anonymous authorized WAV and language to the MCP. Seal all predictions before reading the transcription column. Report token edit rate under FalAR scoring, counting empty results as omissions. No tuning.",
+  "engine": "820c4630590277cede22983522049e8c6dcfc4c753444a0c0217c8c1ccb27e87",
+  "files": {
+    "README.md": "3dd23ca4c7834f66ca043847996dbd7c9ca34c846749d86431a9fa19898f4f88",
+    "en-US/train-00000-of-00001.parquet": "37004471dc896ce20771b3fdda0ee8fb33ec7a030fb4e2fd047c561ec0a1ee30",
+    "pt-PT/train-00000-of-00001.parquet": "b2a62e1cf0fefc1ce7f0045fb3991b1ccb0f0b5b394c490ce05e8878a15a0cb1"
+  },
+  "input": "3d8d3c65120748b36feab0b7dff33b0d7154f10b3510f9a10aa2777459f2735c",
+  "model": "whisper-base",
+  "network": {
+    "external_ipv6_routes": 0,
+    "interfaces": [
+      "lo"
+    ],
+    "ipv4_routes": 0
+  },
+  "policy": {
+    "max_mib": 3072,
+    "max_seconds": 90,
+    "max_steps": 1,
+    "max_threads": 2
+  },
+  "population": {
+    "en-US": 563,
+    "pt-PT": 604
+  },
+  "programs": {
+    "../examples/transcript_review.py": "6f98d67c3f474e49c624f00654dc77609aa4cece2fff0b3c444a314e5c668c1c",
+    "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+    "context_migration.py": "1eb64558a732ccbcd448c2e835911bfb0ddd84bd9fbf2e90b524cd063e57e007",
+    "coraa.py": "751d1e23288964f76f27167bfba51a3bf0de310a20dc115e96e87353e9ed43b9",
+    "disconnected_trial.py": "18ed05971ff11b4a8f7e2cee97759c37c1d5014a044ba06bf9c381dc67f3299b",
+    "falar_score.py": "d745fd96b1fe10667703e9c962c1c362a14e38815fcefa8f67e6f30f3b41987c",
+    "horizon_trial.py": "ee6ecf12a09179ec96192abd9e2ccca4a44a953bb4bbc184da49025f294ea1e4",
+    "minds_audio.py": "c205de52a2eb4d533b4e7de34fef7ff3111c39ef08879f166341222132f122b6",
+    "minds_read.py": "3d7e69e38122e20d5456561ee5995581055db8afa12e3e2987ae6c4cee8b47d8",
+    "minds_wave.py": "c38df9d5d25e9594a02256cb47ee8a1c9c697c14cb20f21312baf6809154e495",
+    "transcript_trial.py": "1dfee4f9a74dcd23245dc3386160e54e77d83fd1df8f10b60b6426a15eeb2569"
+  },
+  "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "revision": "ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66",
+  "selection": {
+    "en-US": "b650848b5688959e7217ea6df9b84f1125785c1305f566991e684020b7fae056",
+    "pt-PT": "204b17dd5a143ffdc905593f715f8be20df139742189a13b4b0de6dd459045ed"
+  },
+  "source": "PolyAI MInDS-14, Gerz et al. CC BY 4.0. Archived train splits used for other text tasks. New audio experiment. No speaker independence assumed.",
+  "transfer": "Compare excerpt identity using 2 folds of 4 per intent per language. Left always one fold. Right same fold (full), first two per intent plus last two opposite (partial), or all opposite (none). Shuffle both lists separately. Missing ASR counts as withheld across methods. Evaluate original 12 alternatives and conservative lexical check requiring strong plus a shared four-token span and edit distance at most 40% of longer token count. Utility TP minus 49 FP. Require 98% precision, 80% recall and strictly beat all controls on positives in both languages and zero false links when disjoint. Diagnostic only.",
+  "wheel": "0ebc1f820dd6356ad3699ee3db45ae0dedf6024e3feb9d420a82a43a4d22b841"
+}

@@ -1,0 +1,165 @@
+{
+  "receipt": {
+    "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+    "manifest": "72ee79d98f3c5613777638e995df75fdacf3ab5dba8ecb0d7f91c99608e571d5",
+    "models": {
+      "tesseract-fast": "87416418657359cb625c412a48b6e1d6d41c29bd",
+      "whisper-base": "ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66"
+    },
+    "engine": "fb3a09b5f28e908c991f5ef307620c3c712389fa1a278a613014eda1a1ad3aaf",
+    "adapter": "7371acb053755d7aa14014a44862caf674a069ff57406c7d630adba33041a582",
+    "helpers": {
+      "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+      "olm_review.py": "98690e3d0dcd8bcf43acbe21e33c7c2f72818ac4308ee40ba89f040860118780",
+      "ocw_score.py": "061a91701e110b27d2bac29e47448bb2853ee2bbad37bc96a340d232eeae35a6",
+      "falar_score.py": "d745fd96b1fe10667703e9c962c1c362a14e38815fcefa8f67e6f30f3b41987c"
+    },
+    "modes": [
+      "adaptive",
+      "uniform"
+    ],
+    "policy": {
+      "max_seconds": 120,
+      "max_mib": 4096,
+      "max_threads": 2,
+      "max_steps": 4,
+      "exclude": [
+        "detect_objects"
+      ]
+    },
+    "prompts": [
+      "An\u00e1lise de v\u00eddeo com fala em ingl\u00eas",
+      "Video analysis with English speech"
+    ],
+    "case_seconds": 1200,
+    "clock": "Reconstruct stream times separately from packet offsets. Consecutive non-overlapping 30s bins. One query per bin, first official caption by start time with at least four tokens. Include short tail. No overlap exclusion.",
+    "metrics": "English WER over the concatenated sequence. BM25 on speech, OCR or reciprocal rank fusion k=60. Only positive scores. Hit@1, Hit@5 and absolute bin-start error when ranked. Diagnostics only. One lecture. No adaptation.",
+    "audit": "Preview and analyze every mode per clip. Ask PT/EN and CLI first and last. Speech decoding fixed. No object detector. Paired order alternates. Score after sealing both tracks."
+  },
+  "seal": "7da810cba45e31c873718078db26237749e288cbb47c4379909a8059eacabc02",
+  "reference_words": 6701,
+  "captions": 887,
+  "bins": 87,
+  "queries": 86,
+  "methods": {
+    "adaptive": {
+      "statuses": {
+        "ok": 22
+      },
+      "traced": 22,
+      "audit": [
+        [
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true
+        ]
+      ],
+      "speech_words": 7162,
+      "edits": 723,
+      "wer": 0.10789434412774213,
+      "samples": 327,
+      "text_samples": 178,
+      "capped": 0,
+      "max_tail_seconds": 9.976666999999992,
+      "covered_bins": {
+        "ocr": 81,
+        "speech": 87
+      },
+      "retrieval": {
+        "ocr": {
+          "ranked": 86,
+          "hit1": 9,
+          "hit5": 26,
+          "mae_seconds": 449.30232558139534,
+          "fusion_gained": 10,
+          "fusion_lost": 0
+        },
+        "speech": {
+          "ranked": 86,
+          "hit1": 50,
+          "hit5": 67,
+          "mae_seconds": 40.116279069767444,
+          "fusion_gained": 4,
+          "fusion_lost": 35
+        },
+        "fusion": {
+          "ranked": 86,
+          "hit1": 19,
+          "hit5": 37,
+          "mae_seconds": 339.06976744186045
+        }
+      },
+      "seconds": 355.5651289500529,
+      "p50": 16.166693289007526,
+      "p95": 19.287026356032584,
+      "first": 15.960528034018353,
+      "peak": 419152,
+      "max_case_seconds": 83.88072116696276
+    },
+    "uniform": {
+      "statuses": {
+        "ok": 22
+      },
+      "traced": 22,
+      "audit": [
+        [
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true
+        ]
+      ],
+      "speech_words": 7162,
+      "edits": 723,
+      "wer": 0.10789434412774213,
+      "samples": 528,
+      "text_samples": 302,
+      "capped": 0,
+      "max_tail_seconds": 5.338699999999989,
+      "covered_bins": {
+        "ocr": 85,
+        "speech": 87
+      },
+      "retrieval": {
+        "ocr": {
+          "ranked": 86,
+          "hit1": 7,
+          "hit5": 27,
+          "mae_seconds": 394.1860465116279,
+          "fusion_gained": 11,
+          "fusion_lost": 1
+        },
+        "speech": {
+          "ranked": 86,
+          "hit1": 50,
+          "hit5": 67,
+          "mae_seconds": 40.116279069767444,
+          "fusion_gained": 3,
+          "fusion_lost": 36
+        },
+        "fusion": {
+          "ranked": 86,
+          "hit1": 17,
+          "hit5": 39,
+          "mae_seconds": 336.6279069767442
+        }
+      },
+      "seconds": 388.18745991698233,
+      "p50": 18.154155847005313,
+      "p95": 20.63413940096507,
+      "first": 18.536024835018907,
+      "peak": 476260,
+      "max_case_seconds": 145.87642875994788
+    }
+  },
+  "scope": "Caption-derived queries, speech and screen text assigned by start timestamp. Joint retrieval diagnostic. No M03 or M04 score."
+}

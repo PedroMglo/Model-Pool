@@ -1,0 +1,306 @@
+{
+  "arms": [
+    "e5-small",
+    "paraphrase-minilm",
+    "consensus",
+    "cascade",
+    "assignment",
+    "dual_cosine",
+    "adaptive",
+    "e5-small-centered",
+    "paraphrase-minilm-centered"
+  ],
+  "case_seconds": 1200,
+  "consumer": "link-review",
+  "decision": "Loss = 10 per wrong plus one per omitted available source. Require fewer loss units than each direct method, unfiltered recovery, lexical and defer, precision >=98%, coverage >=50%, loss <=0.50 per source and zero new wrong links in each application on complete and partial separately. Report both views separately. No promotion.",
+  "denials": [
+    [
+      {
+        "exclude_models": [
+          "e5-small",
+          "paraphrase-minilm"
+        ]
+      },
+      "model_excluded"
+    ],
+    [
+      {
+        "risk": "critical"
+      },
+      "independent_verification_unavailable"
+    ],
+    [
+      {
+        "max_steps": 1
+      },
+      "step_budget"
+    ]
+  ],
+  "design": "Supplement only. Exclude both languages from previous catalogs. Two independent blocks of 80 per app, EN to PT with PT then EN instructions. Repeat with 16 target replacements as paired stress. Rotate nine methods with preview, denials, evidence and parity checks. Apply consumer to the two centered outputs before revealing labels. Allow only unoccupied endpoints on a supported primary and separation >=0.45 in the original reviewer output. Compare a second consumer with no extra gap filter. Charge both calls when requested, even on refusal. No retries or tuning.",
+  "development": "327d3799a0c0ae5f074066c2e198f100bd5ea263135600766612f83a2ee6af60",
+  "engine": "2d424da0bdec39bde8d294b248d932f15c3b10df300d4c649665f852ca6b9ce4",
+  "history": 60,
+  "jobs": 3,
+  "limits": "Replayed sequential call costs plus composition, without preview or parity. Worker peak excludes client. Concurrent cases. Private marker checks on wire and stderr, namespace and Python events only. No critical decisions or independent verification.",
+  "minimum": 0.45,
+  "models": {
+    "e5-small": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "paraphrase-minilm": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42"
+  },
+  "network": {
+    "external_ipv6_routes": 0,
+    "interfaces": [
+      "lo"
+    ],
+    "ipv4_routes": 0
+  },
+  "parity": [
+    "e5-small-centered",
+    "paraphrase-minilm-centered"
+  ],
+  "partition": "98c91521f97fc5f00cc125d186ac4e42d4766fa2dacb22c716b71e6db5d15171",
+  "policy": {
+    "max_mib": 3500,
+    "max_seconds": 120,
+    "max_steps": 36,
+    "max_threads": 2
+  },
+  "programs": {
+    "../examples/centered_pairs.py": "fb87d53b2ea24e430548666253fbf322f8e77758b78e59aa8727b97e0cc82e65",
+    "../examples/centered_review.py": "8f85f90dab02751a48c0a2f4eb95539291208ffbc80f502d01972368757f9a75",
+    "adaptive-plan.json": "3b3877e95b68d65ec65b91f0c53b23706309db0f61e34a80633b979d9e83bd38",
+    "adaptive_trial.py": "106bb353d01e73fad07314d8cc7147e3e75fdfff4413b2119d5f51df34fa21b7",
+    "assignment-plan.json": "68831602bae13c5e9a894571f3034c5e6316bb7e8fc241f84eba05f8d5cd07b5",
+    "assignment_trial.py": "85758760afaee4b6ef4c61815026dc27b596351820cf788eb69d07fffa08297e",
+    "audited-pairs-plan.json": "d2d540637c155407b4ddf67ff1145a023260eaa21cbe3e3df102f663583b21cd",
+    "audited_pairs.py": "b9be25d5b47f1234538b3b86f6258d9f8d82f09f976ef40e0a520da63a8e6fbf",
+    "belebele.py": "7d284e2cf8ebb0479701098922e15a051ddf7a6b7e7f85924e4b2921148f5975",
+    "bitext.py": "5086f4555add6872f75efa2f24ff61c3d6386e2e8e3fdc6e629716dfea6134e0",
+    "cascade-plan.json": "aa458f664dbe5e10e412fa1e426fd09cc538977dd6f331b59ce863df7493527f",
+    "cascade_trial.py": "53702ba598401a6923da8543ed53b1f772a9d7b4396929b6313a08031006f551",
+    "center-transfer-plan.json": "fc3087c5fb2e8c2307e686e25cc9ef94a29a8c66f6a41ae7b5e6a52ad93fb834",
+    "centering-vectors-plan.json": "5a8ae86172f23ace3da9ee3414692523532cbcad0ea69a7d366fce2233853ab3",
+    "centering_dev.py": "bc22b90ef640768e03787d5f267e28107e8eb9e847f3a88ede1be5e1cec6d2fc",
+    "centering_vectors.py": "5868a51dc3b239258888988ac00ba5bbf7eee110e711734d1df2ab55c2d01201",
+    "certainty-plan.json": "fa0430b907b2c414f48f03f16f576795dc6d51bb80ee730ec68a06eebe505490",
+    "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+    "choice-transfer-plan.json": "727047834bdf4527707d83dba26f3ea884b86c7b64298746925654f0ca64cd15",
+    "choice_transfer.py": "216e5e6721b074802b50dce5608a7a5f3d5809aa721e60599a0790bce7d73dce",
+    "context_migration.py": "1eb64558a732ccbcd448c2e835911bfb0ddd84bd9fbf2e90b524cd063e57e007",
+    "dense-plan.json": "ee2374f892531b31dbdc363fe44986fc9043b734e4f786ba6bc955cd6f1bef57",
+    "dense_trial.py": "90e6d7e1d671391d559505236bf3e128fba96377c4e5e83258bcb9bb85a653b9",
+    "disconnected_trial.py": "18ed05971ff11b4a8f7e2cee97759c37c1d5014a044ba06bf9c381dc67f3299b",
+    "distractors-plan.json": "79ccd2f8a5416181c0ccbc62667c8ef62b21a3db656fc3d928da0b3b79790490",
+    "horizon_trial.py": "ee6ecf12a09179ec96192abd9e2ccca4a44a953bb4bbc184da49025f294ea1e4",
+    "isolation_probe.py": "baef16422f7bd164c8f02a5336391f901839c1f31cd77c6bbf5c66bc3d551c55",
+    "link-cost-plan.json": "b23da2474d8bad46b3f638be82d39b52df6fb1e2983989e980be15612d75c184",
+    "link_cost_trial.py": "8b849a6ec935d6b6fd581cb731b4c938737edddb1489f7c9924981d045dc0171",
+    "localization-plan.json": "a5236032f7dda5641a63931613eb17f352e8abf7ba5e0f70134f4131be5d6509",
+    "localization.py": "1dac23da873e2839d43070b45ab4d58efec3bc018b1e01864bd165ac1188f215",
+    "observation/sitecustomize.py": "26a6d6947dd04ee680b497ec7c1fb10d3ef3a7e7a5737e3db4ec78085bd0c235",
+    "olm_review.py": "98690e3d0dcd8bcf43acbe21e33c7c2f72818ac4308ee40ba89f040860118780",
+    "overlap-plan.json": "76bf3831f27f04d859a10b12398c60e06709af24716c9fe3c6840d8eb24b36e2",
+    "overlap_trial.py": "ed19e4e2e95a19afccef50a2a69355ad6e0a31e56a22366ec52e76762dea452f",
+    "price-transfer-plan.json": "ab79147fa90fd2db977f41837a9eef569039c7a314592a659bc78a14d8e46384",
+    "priced-pairs-plan.json": "26631c16168fbfff8b71ccd5cd93a936c3a36e2276160b92e06c94f38c6b6511",
+    "priced-validation-plan.json": "4545c218b20124da5c08740a1625dea4710de2b05f7c3b541d79c53c635f9a0c",
+    "priced_pairs.py": "9a4e95210e82d2759e0e4121fa0e95248c90460bb5bb72df457d1bd9621a8eba",
+    "priced_validation.py": "a504146d065c15c1e33578671c18cd8c9249f57137a8efbce9f71c3c3699efb2",
+    "reciprocal-repeat-vectors-plan.json": "190abbe459b2d1507fa8192b9455b692fb7b4f85d1dafc8f34834b13e00c4614",
+    "reciprocal-vectors-plan.json": "73d3ee2d4f7d0cfe7351d451290eca63761cbaf2e88a358e658ec7b49607fed6",
+    "reciprocal_repeat.py": "e2e3c27f2cdbbea2aed4e4111b010b60bf176509356f89fa273c70f93fbcd754",
+    "reciprocal_score.py": "1a9d3f6e7f298d6b788a7fa81044ff1ce4ee6050ea342b88436389afbb8d7bb1",
+    "reciprocal_trial.py": "3918b4b258ae723be36a1312b8a3af654b59d71b0d9897db1c0416ee072ba1ce",
+    "reciprocal_vectors.py": "619bcc1bf9c1ac2e2b47ab44149bab89478eb3a68984311376bc6f318c2dcf25",
+    "recovery_dev.py": "e27b272d03d6af512c1d9a212fe69d0aa2c2d0b9fa078042fce196023f93d157",
+    "recovery_trial.py": "d2f1c52f8b5ecaae10b501650932c4b978f55a2f8b49034cd763181b0f27e932",
+    "results/stress-choice.json": "5f7967c4d832e98a0e40c7430d320b18f870ac624406bbd7dc3e6ea11acc8a2d",
+    "session-timing-plan.json": "85e47e74288c085af6d94984cc278f7a16e70fda859a6eaa090b5f2862dacd1d",
+    "session_timing.py": "1fb1b3458d8012d4dc9878070e9e6921510d69ae83ceeaab80629d254296e6c7",
+    "shortlist-plan.json": "0874ccade41a96a405fda631255c74dbab1f518fae2b313fcd20cd9479c96cef",
+    "squad_context.py": "d4abc48ff869805537ed151fafa7b5f400dac7a16ddb95d5ad4cf0b434986170",
+    "stress-choice-plan.json": "a32342f101734e2aa0846979397b2f7d77b0a24cb3c7543222ed53c372c36a98",
+    "stress_choice.py": "b6a8f343a9f931be592dba95740f31f227f4e826d445326201a16f9cf882409c"
+  },
+  "prompts": [
+    "Alinha as passagens",
+    "Align the passages"
+  ],
+  "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "requests": {
+    "adaptive": {
+      "inputs": {
+        "alignment_error_cost": 10,
+        "alignment_mode": "adaptive",
+        "alignment_overflow": "pool"
+      },
+      "policy": {
+        "max_mib": 3500,
+        "max_seconds": 120,
+        "max_steps": 36,
+        "max_threads": 2
+      }
+    },
+    "assignment": {
+      "inputs": {
+        "alignment_mode": "assignment",
+        "alignment_overflow": "pool"
+      },
+      "policy": {
+        "max_mib": 3500,
+        "max_seconds": 120,
+        "max_steps": 36,
+        "max_threads": 2
+      }
+    },
+    "cascade": {
+      "inputs": {
+        "alignment_mode": "cascade",
+        "alignment_overflow": "pool"
+      },
+      "policy": {
+        "max_mib": 3500,
+        "max_seconds": 120,
+        "max_steps": 36,
+        "max_threads": 2
+      }
+    },
+    "consensus": {
+      "inputs": {
+        "alignment_mode": "consensus",
+        "alignment_overflow": "pool"
+      },
+      "policy": {
+        "max_mib": 3500,
+        "max_seconds": 120,
+        "max_steps": 36,
+        "max_threads": 2
+      }
+    },
+    "dual_cosine": {
+      "inputs": {
+        "alignment_mode": "dual_cosine",
+        "alignment_overflow": "pool"
+      },
+      "policy": {
+        "max_mib": 3500,
+        "max_seconds": 120,
+        "max_steps": 36,
+        "max_threads": 2
+      }
+    },
+    "e5-small": {
+      "inputs": {
+        "alignment_mode": "reciprocal",
+        "alignment_overflow": "pool"
+      },
+      "policy": {
+        "exclude_models": [
+          "paraphrase-minilm"
+        ],
+        "max_mib": 3500,
+        "max_seconds": 120,
+        "max_steps": 36,
+        "max_threads": 2
+      }
+    },
+    "e5-small-centered": {
+      "inputs": {
+        "alignment_mode": "centered",
+        "alignment_overflow": "pool",
+        "alignment_unit": "line"
+      },
+      "policy": {
+        "exclude_models": [
+          "paraphrase-minilm"
+        ],
+        "max_mib": 3500,
+        "max_seconds": 120,
+        "max_steps": 36,
+        "max_threads": 2
+      }
+    },
+    "paraphrase-minilm": {
+      "inputs": {
+        "alignment_mode": "reciprocal",
+        "alignment_overflow": "pool"
+      },
+      "policy": {
+        "exclude_models": [
+          "e5-small"
+        ],
+        "max_mib": 3500,
+        "max_seconds": 120,
+        "max_steps": 36,
+        "max_threads": 2
+      }
+    },
+    "paraphrase-minilm-centered": {
+      "inputs": {
+        "alignment_mode": "centered",
+        "alignment_overflow": "pool",
+        "alignment_unit": "line"
+      },
+      "policy": {
+        "exclude_models": [
+          "e5-small"
+        ],
+        "max_mib": 3500,
+        "max_seconds": 120,
+        "max_steps": 36,
+        "max_threads": 2
+      }
+    }
+  },
+  "sources": {
+    "gnome-settings-daemon": {
+      "counts": {
+        "ambiguous": 26,
+        "eligible": 386,
+        "identical": 2,
+        "plural_forms": 12,
+        "seen": 118
+      },
+      "dataset": "73062c4be6ed801dcf8948c6c9e890f477d60d89816a9247496e982885a33094",
+      "package": "gnome-settings-daemon-50.1-2.fc44.x86_64 GPL-2.0-or-later AND LGPL-2.1-or-later",
+      "partition": "67cc7c56a2baba2966cf7530acda8e6e1ff39d131ceb3333fde43894c490f2df",
+      "selected": 320,
+      "short": 378,
+      "universe": 544
+    },
+    "nm-applet": {
+      "counts": {
+        "ambiguous": 36,
+        "eligible": 578,
+        "identical": 130,
+        "plural_forms": 12,
+        "seen": 123
+      },
+      "dataset": "93bbcb918258171b851c4fd544516f9075225c138d8a9f5120bc74f57f678367",
+      "package": "nm-connection-editor-1.36.0-7.fc44.x86_64 GPL-2.0-or-later",
+      "partition": "42b1b1065625c65f6c08deaa67cf172397aeff6df523cb364b3d995fe0938aa5",
+      "selected": 320,
+      "short": 553,
+      "universe": 879
+    },
+    "xkeyboard-config": {
+      "counts": {
+        "ambiguous": 2,
+        "eligible": 867,
+        "identical": 408,
+        "seen": 22
+      },
+      "dataset": "9311f7914d2bdeb781f5e411adba63cb3adcec9a517dbbff5034cc719568ee9b",
+      "package": "xkeyboard-config-2.47-1.fc44.noarch HPND AND HPND-sell-variant AND X11 AND X11-distribute-modifications-variant AND MIT AND MIT-open-group AND xkeyboard-config-Zinoviev",
+      "partition": "eb988780be2c38f9389be65c6cf0b86bfac36800b837130142a80bc8b1ccc1b2",
+      "selected": 320,
+      "short": 867,
+      "universe": 1299
+    }
+  },
+  "views": {
+    "complete": 80,
+    "partial": 64
+  },
+  "wheel": "4ccf6008c8bf0144fbecfec6c9e60787c89883ad99ca30ef936f6caa35bfab02"
+}

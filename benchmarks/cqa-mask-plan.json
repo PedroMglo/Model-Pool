@@ -1,0 +1,23 @@
+{
+  "files": {
+    "corpus/english/corpus/corpus-00000-of-00001.parquet": "1b8a14acc4a2e100f1838c33dbe8e928101e4169f7c5976f09b3980fbb078ece",
+    "corpus/english/queries/queries-00000-of-00001.parquet": "350f89d64998c55ac9c76162a4a49ec46495616ad1a639d94cb050d7a1f49271",
+    "qrels/english/test.tsv": "d9377c26abd502f470a5ff331e36209662fc5d091fe824201e663620b5434b6a"
+  },
+  "helpers": {
+    "../examples/field_search.py": "2a34387c53b837395762a06a739d5cb5d50bec3c43c03f1a6d171a14c08b9a2e",
+    "../examples/passage_index.py": "a3d53e6e30b20ae95bdc3d2d51bb90ed55eac288bf1bf8ff02031e9c98658b3d",
+    "cqa_fields.py": "3bc3f9e4fe88d098c559438940df7d9c8521bd34808788eff37a92b744b0f280",
+    "cqa_fields_read.py": "8e03505237ab8105d8157982ade66264c03640c941b636484853c1c3b9e11214",
+    "cqa_mask.py": "3cb0fc5bfea35d63efc233203f8d138106f37f648f7b9082f21992af89ca9dfd",
+    "cqa_overlap.py": "290dad72d6e8fc53bb504e7ead3d4c0cfe2b7891eba06330dfe75fb7961f785f",
+    "cqa_score.py": "7205738cb0e2668792cb6eabbca71b313d23cb2f7c7318a638e330c7a60af346",
+    "paired.py": "ee9014bfa4bc4918b30dd8bed73a5e658c404b1938ca7122a8039216bfe34516"
+  },
+  "max_mib": 3500,
+  "max_seconds": 1200,
+  "population": "9dd13530052077749017f45c67c8c7e31d15dbd8fbb6829b3c5dd19b7c3de34d",
+  "primary": "Mask all bodies with explicit duplication vocabulary or question links. Keep all titles. Same normalization and scoring as combined. Sensitivity also drops bodies containing any full query token sequence. No judgments or identifiers used to choose bodies.",
+  "prior": "4196aca569ef95866a163d99c5ab520e8ff697eb22126373599600cf3d812788",
+  "scope": "Two exploratory sensitivity checks on the already observed corpus. Query-aware mask is not deployable evidence. Compare any known positive at eight and sixteen with the original title list. No MCP retries."
+}

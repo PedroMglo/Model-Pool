@@ -1,0 +1,345 @@
+{
+  "ranks_sha256": "e2094feac03e1cd11ae932b8fc320cbc1c0cd5de9dcd93f6e2da989399e7ea2b",
+  "source": "32c6cb41324713d0af64043d8d3ad8c03bd76ce79f83436bba86dd6965744b77",
+  "algorithm": "d5b3beed9ae1466aa3b40fb0f1699160eaba36462d727d5ac7c102bf0d9ca811",
+  "evaluator": "325a7e21fba75048cc66d6305ff3cad841ca36f9ab62c127fa4f710518b232cc",
+  "seconds": {
+    "dual": 0.020672939019277692,
+    "all": 0.029416446981485933,
+    "lexical_e5": 0.019679087039548904,
+    "lexical_minilm": 0.01955138600897044
+  },
+  "teams": {
+    "dual": [
+      "e5-small",
+      "paraphrase-minilm"
+    ],
+    "all": [
+      "bm25",
+      "e5-small",
+      "paraphrase-minilm"
+    ],
+    "lexical_e5": [
+      "bm25",
+      "e5-small"
+    ],
+    "lexical_minilm": [
+      "bm25",
+      "paraphrase-minilm"
+    ]
+  },
+  "train": {
+    "queries": 809,
+    "groups": 490,
+    "summary": {
+      "e5-small": {
+        "ndcg_at_10": 0.4907055192546123,
+        "recall_at_10": 0.607416563658838,
+        "hits": 506
+      },
+      "paraphrase-minilm": {
+        "ndcg_at_10": 0.4665805204229482,
+        "recall_at_10": 0.5981458590852905,
+        "hits": 501
+      },
+      "bm25": {
+        "ndcg_at_10": 0.4127822101340554,
+        "recall_at_10": 0.519241862381541,
+        "hits": 435
+      },
+      "dual": {
+        "ndcg_at_10": 0.5192450683469266,
+        "recall_at_10": 0.6548413679439637,
+        "hits": 544
+      },
+      "all": {
+        "ndcg_at_10": 0.5395760964489602,
+        "recall_at_10": 0.6744746600741658,
+        "hits": 561
+      },
+      "lexical_e5": {
+        "ndcg_at_10": 0.5106681072286093,
+        "recall_at_10": 0.6387309435517099,
+        "hits": 533
+      },
+      "lexical_minilm": {
+        "ndcg_at_10": 0.49799596253132145,
+        "recall_at_10": 0.6277091058920478,
+        "hits": 523
+      }
+    },
+    "paired": {
+      "dual_minus_e5-small": {
+        "delta_ndcg": 0.028539549092314393,
+        "delta_recall": 0.04742480428512567,
+        "intervals_95_ndcg_recall": [
+          [
+            0.01034037129581477,
+            0.04727160614921264
+          ],
+          [
+            0.023732933886528907,
+            0.07118143459915612
+          ]
+        ],
+        "gained_hit": 55,
+        "lost_hit": 17,
+        "both_missed": 248,
+        "improved_ndcg": 174,
+        "worse_ndcg": 111
+      },
+      "all_minus_e5-small": {
+        "delta_ndcg": 0.04887057719434788,
+        "delta_recall": 0.06705809641532756,
+        "intervals_95_ndcg_recall": [
+          [
+            0.026575364116101934,
+            0.0712418947017641
+          ],
+          [
+            0.03871048241535853,
+            0.09638507371439083
+          ]
+        ],
+        "gained_hit": 76,
+        "lost_hit": 21,
+        "both_missed": 227,
+        "improved_ndcg": 200,
+        "worse_ndcg": 107
+      },
+      "lexical_e5_minus_e5-small": {
+        "delta_ndcg": 0.019962587973997033,
+        "delta_recall": 0.03131437989287186,
+        "intervals_95_ndcg_recall": [
+          [
+            0.0006086716885356695,
+            0.03830827868709938
+          ],
+          [
+            0.005466353317971813,
+            0.057567199187135716
+          ]
+        ],
+        "gained_hit": 51,
+        "lost_hit": 24,
+        "both_missed": 252,
+        "improved_ndcg": 152,
+        "worse_ndcg": 145
+      },
+      "all_minus_dual": {
+        "delta_ndcg": 0.020331028102033494,
+        "delta_recall": 0.019633292130201895,
+        "intervals_95_ndcg_recall": [
+          [
+            0.006271786743838889,
+            0.034376592599454706
+          ],
+          [
+            0.0008257821662316042,
+            0.039127151134122275
+          ]
+        ],
+        "gained_hit": 33,
+        "lost_hit": 16,
+        "both_missed": 232,
+        "improved_ndcg": 142,
+        "worse_ndcg": 117
+      },
+      "all_minus_lexical_e5": {
+        "delta_ndcg": 0.02890798922035085,
+        "delta_recall": 0.035743716522455705,
+        "intervals_95_ndcg_recall": [
+          [
+            0.015764396438430094,
+            0.0436796687637567
+          ],
+          [
+            0.0169575072602959,
+            0.056718031939783274
+          ]
+        ],
+        "gained_hit": 42,
+        "lost_hit": 14,
+        "both_missed": 234,
+        "improved_ndcg": 164,
+        "worse_ndcg": 98
+      },
+      "all_minus_lexical_minilm": {
+        "delta_ndcg": 0.04158013391763875,
+        "delta_recall": 0.04676555418211784,
+        "intervals_95_ndcg_recall": [
+          [
+            0.02767246860470047,
+            0.05557796552160392
+          ],
+          [
+            0.02398538961038961,
+            0.07051476537216828
+          ]
+        ],
+        "gained_hit": 53,
+        "lost_hit": 15,
+        "both_missed": 233,
+        "improved_ndcg": 183,
+        "worse_ndcg": 79
+      }
+    }
+  },
+  "without_shared_texts": {
+    "queries": 807,
+    "groups": 490,
+    "summary": {
+      "e5-small": {
+        "ndcg_at_10": 0.49068248460592484,
+        "recall_at_10": 0.6076827757125155,
+        "hits": 505
+      },
+      "paraphrase-minilm": {
+        "ndcg_at_10": 0.46649769643390965,
+        "recall_at_10": 0.5983890954151176,
+        "hits": 500
+      },
+      "bm25": {
+        "ndcg_at_10": 0.4130233931163313,
+        "recall_at_10": 0.519289549772821,
+        "hits": 434
+      },
+      "dual": {
+        "ndcg_at_10": 0.5192927636835981,
+        "recall_at_10": 0.6552251135894258,
+        "hits": 543
+      },
+      "all": {
+        "ndcg_at_10": 0.5396741784723776,
+        "recall_at_10": 0.674907063197026,
+        "hits": 560
+      },
+      "lexical_e5": {
+        "ndcg_at_10": 0.5106945461560656,
+        "recall_at_10": 0.6390747624948369,
+        "hits": 532
+      },
+      "lexical_minilm": {
+        "ndcg_at_10": 0.49799099589571133,
+        "recall_at_10": 0.628025609252375,
+        "hits": 522
+      }
+    },
+    "paired": {
+      "dual_minus_e5-small": {
+        "delta_ndcg": 0.028610279077673287,
+        "delta_recall": 0.04754233787691037,
+        "intervals_95_ndcg_recall": [
+          [
+            0.009683554321938449,
+            0.047233337577563546
+          ],
+          [
+            0.0234668053026572,
+            0.07012005353617211
+          ]
+        ],
+        "gained_hit": 55,
+        "lost_hit": 17,
+        "both_missed": 247,
+        "improved_ndcg": 174,
+        "worse_ndcg": 111
+      },
+      "all_minus_e5-small": {
+        "delta_ndcg": 0.048991693866452836,
+        "delta_recall": 0.06722428748451054,
+        "intervals_95_ndcg_recall": [
+          [
+            0.026261818638840882,
+            0.07034474061768735
+          ],
+          [
+            0.03905710915989319,
+            0.09571281547529868
+          ]
+        ],
+        "gained_hit": 76,
+        "lost_hit": 21,
+        "both_missed": 226,
+        "improved_ndcg": 200,
+        "worse_ndcg": 107
+      },
+      "lexical_e5_minus_e5-small": {
+        "delta_ndcg": 0.020012061550140767,
+        "delta_recall": 0.03139198678232136,
+        "intervals_95_ndcg_recall": [
+          [
+            0.0008327789501080924,
+            0.039611614504958675
+          ],
+          [
+            0.006510686864494708,
+            0.05751487929381868
+          ]
+        ],
+        "gained_hit": 51,
+        "lost_hit": 24,
+        "both_missed": 251,
+        "improved_ndcg": 152,
+        "worse_ndcg": 145
+      },
+      "all_minus_dual": {
+        "delta_ndcg": 0.02038141478877955,
+        "delta_recall": 0.019681949607600165,
+        "intervals_95_ndcg_recall": [
+          [
+            0.006004422604553103,
+            0.034579380970368265
+          ],
+          [
+            0.0008398163211390594,
+            0.03984217973130223
+          ]
+        ],
+        "gained_hit": 33,
+        "lost_hit": 16,
+        "both_missed": 231,
+        "improved_ndcg": 142,
+        "worse_ndcg": 117
+      },
+      "all_minus_lexical_e5": {
+        "delta_ndcg": 0.02897963231631207,
+        "delta_recall": 0.03583230070218917,
+        "intervals_95_ndcg_recall": [
+          [
+            0.014925270417402966,
+            0.04313397389300618
+          ],
+          [
+            0.016522874403014504,
+            0.05572477282000205
+          ]
+        ],
+        "gained_hit": 42,
+        "lost_hit": 14,
+        "both_missed": 233,
+        "improved_ndcg": 164,
+        "worse_ndcg": 98
+      },
+      "all_minus_lexical_minilm": {
+        "delta_ndcg": 0.04168318257666637,
+        "delta_recall": 0.046881453944650965,
+        "intervals_95_ndcg_recall": [
+          [
+            0.02830704250600538,
+            0.05570088240353614
+          ],
+          [
+            0.023496201618538808,
+            0.0707091643475572
+          ]
+        ],
+        "gained_hit": 53,
+        "lost_hit": 15,
+        "both_missed": 232,
+        "improved_ndcg": 183,
+        "worse_ndcg": 79
+      }
+    }
+  }
+}

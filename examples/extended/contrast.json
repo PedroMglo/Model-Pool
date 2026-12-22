@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "capabilities": ["verify_claim"],
+  "language": "pt",
+  "inputs": {
+    "evidence_mode": "contrast",
+    "query": "Em que país foram feitas as medições de eletricidade?",
+    "claim": "A eletricidade foi medida em Portugal.",
+    "passages": [
+      "As medições de eletricidade foram feitas em Portugal.",
+      "As medições de eletricidade não foram feitas em Portugal.",
+      "A temperatura da sala foi registada ontem."
+    ]
+  },
+  "policy": {"version": 1, "max_steps": 2, "max_seconds": 60}
+}

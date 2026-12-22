@@ -1,0 +1,35 @@
+{
+  "choice": "Use calendar alone only if its mean absolute error is strictly lower and it wins at least 7 of the past 12 semesters against BOTH the current original single and original selection permitting pairs. Otherwise keep original selection. No explicit knowledge of data source in policy. Issue points before reading held-out values. Daily engine unchanged.",
+  "climate": "d9d7dd40e2f0c350e11f632e1f99f1bc525d580a041a5f51856d301053458937",
+  "design": "Historical component experiment. M4 monthly and quarterly training histories only. Use every eligible series once with the final training semester held out and 18 years of context. No official target numbers, no Q04 rescoring. In nClimDiv use 1922-47, 1948-73 and 1974-99, each a disjoint 26-year block with 16 evaluation semesters in its last 8 years. Nine regions per variable. Entirely disjoint dates from development, same regions. Report each cohort separately.",
+  "helpers": {
+    "calendar_replay.py": "5bd2afb9c292d3e88452f1525cb1180ade47dc7248d5ac3e70045e1f6b22def9",
+    "calendar_switch.py": "38aef2150c1b431995f78f1eb9b73ba8fae5894f14dd0815e7967c233d789627",
+    "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+    "climate_trial.py": "0c3efb3d2377dd5c25b37bf093503f8d50353277ad0a9c58c202d5f12c8f1f70",
+    "duo_score.py": "7d7322a13fd38991536e889dfe0c2ba418b451dfb5f5cb9e185dcb82ec72aff7",
+    "horizon_trial.py": "ee6ecf12a09179ec96192abd9e2ccca4a44a953bb4bbc184da49025f294ea1e4",
+    "m4_inventory.py": "6dc301cda6055187c7f6b332645d717deb4c3f8baed311af2986c5202bd60358"
+  },
+  "limit": "Single process. 60 seconds per series, zero model calls. Diagnostic only.",
+  "m4": "ed1aea97db4cb858845cf0711817203b64dae5bcfd059862f34b77c9b0ed78d0",
+  "methods": [
+    "single",
+    "pair",
+    "expanded_single",
+    "expanded_pair",
+    "calendar",
+    "switch"
+  ],
+  "network": {
+    "external_ipv6_routes": 0,
+    "interfaces": [
+      "lo"
+    ],
+    "ipv4_routes": 0
+  },
+  "prior": "b17df8d59268a101dc6f5133900d79beb5d50fd1311bacf4d96e50c5693a61fa",
+  "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "python": "3.12.13 (main, Aug  7 2026, 02:25:39) [Clang 22.1.3 ]",
+  "test": "MAE for climate, sMAPE in percentage points on M4, 0/0 contributes zero. Equal weight per horizon. Report gains against both original choices and expanded choices, regression counts and uses. Require strictly better than single and pair for every cohort. No promotion or tuning."
+}

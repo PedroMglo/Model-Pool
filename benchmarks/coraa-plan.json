@@ -1,0 +1,47 @@
+{
+  "adapter": "751d1e23288964f76f27167bfba51a3bf0de310a20dc115e96e87353e9ed43b9",
+  "case_seconds": 1200,
+  "clips": 326,
+  "decoding": [
+    "adaptive",
+    "fixed"
+  ],
+  "falar": "322ab4740a195c929a3790f90bb8098843cacb73353d31050154e903d0c9f3bd",
+  "hardware": "9eb1cfbbda615065bf03003a804b4a22738e5358ad142ed6187afd41d85c4972",
+  "helpers": {
+    "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+    "coraa_score.py": "8b385e12320521c34d706779cec6a3f57880f59a7ddb782e63de63f4d41228a7",
+    "falar_mcp.py": "4012b2a47aa9b49c1a6a088837721068b5072696d9002dbdd6805333d5157c58",
+    "falar_score.py": "d745fd96b1fe10667703e9c962c1c362a14e38815fcefa8f67e6f30f3b41987c",
+    "paired.py": "ee9014bfa4bc4918b30dd8bed73a5e658c404b1938ca7122a8039216bfe34516"
+  },
+  "license": "CC BY-NC-ND 4.0 per authors. Local noncommercial research, aggregates only.",
+  "lock": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "metadata": "8c9ac8576e4269244347895a8b832b971f50b3aad23a52fbfd3fe4176f7ebfcf",
+  "metrics": "Pooled WER as in FalAR. Errors count as empty transcripts. Paired intervals by recording. Joint evaluator compares exact ordered nonempty sequences of negations and numeric tokens separately. Agreement requires two identical nonempty sequences. Denominator for positive coverage is clips with a reference occurrence. Score false positives also on negative clips. No independence or semantic verification claim.",
+  "models": {
+    "whisper-base": {
+      "engine": "969ad456178244f814fda4a71f13799bb9711713d913dad248272cd4706d0c85",
+      "revision": "ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66"
+    },
+    "whisper-small": {
+      "engine": "bb206d32efe1b3f3d3fc2ac18937b673486ad1b98867f202b220a8849bd42c55",
+      "revision": "536b0662742c02347bc0e980a01041f333bce120"
+    }
+  },
+  "partition": "cdffe36c3646feba4752f38a547326875dc3c1e0c202f2179ae32e8edef1c9ef",
+  "policy": {
+    "max_mib": 3072,
+    "max_seconds": 90,
+    "max_steps": 1,
+    "max_threads": 2
+  },
+  "prompts": [
+    "Transcreve o \u00e1udio em portugu\u00eas europeu.",
+    "Transcribe the European Portuguese audio."
+  ],
+  "recordings": 67,
+  "scope": "All test pt_pt clips. One source. Recording approximated by path without segment suffix. Preview and analyze all, PT and EN ask and CLI every tenth sorted ID, alternate modes. Both providers use two threads, private stores. Total case bound includes shared preparation and sum of both provider durations. No tuning.",
+  "sha256": "4dd6cb9e658c83e45496058dbae8f08ade55eafe1ae617094000f6ef042f7238",
+  "source": "https://huggingface.co/datasets/gabrielrstan/CORAA-v1.1/tree/719c91226a79f5f9a8984145f15f29626eabc29a"
+}

@@ -1,0 +1,66 @@
+{
+  "arms": {
+    "adaptive": {},
+    "native": {
+      "exclude": [
+        "embed"
+      ]
+    },
+    "primary": {
+      "exclude_models": [
+        "paraphrase-minilm"
+      ]
+    },
+    "secondary": {
+      "exclude_models": [
+        "e5-small"
+      ]
+    }
+  },
+  "case_seconds": 1200,
+  "engine": "ea3e7786ed3891b0d77d81b1b24ed3162717d270cfe41a792e78ee8bbfe95334",
+  "files": {
+    "eng": "15af884c2b5994fdc71199e79d553a1864b08ce1b31894aa87f6be925a064a31",
+    "por": "da63cd6215d550f0ad3df5562567096e8e7731a04322f90e801c554b1c43b431"
+  },
+  "hardware": "248cd6cb9410d3e66cdc642e837c7c6aee5009e0dfe7f05a6da70b30e93b1391",
+  "helpers": {
+    "belebele.py": "7d284e2cf8ebb0479701098922e15a051ddf7a6b7e7f85924e4b2921148f5975",
+    "bitext.py": "5086f4555add6872f75efa2f24ff61c3d6386e2e8e3fdc6e629716dfea6134e0",
+    "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+    "disconnected_trial.py": "18ed05971ff11b4a8f7e2cee97759c37c1d5014a044ba06bf9c381dc67f3299b",
+    "horizon_trial.py": "ee6ecf12a09179ec96192abd9e2ccca4a44a953bb4bbc184da49025f294ea1e4",
+    "passage_trial.py": "9f175199e50b1ddbfdb4b5e360930d76aff1525e354154ab05c89c45f9e36834",
+    "retrieval_diagnostic.py": "6a0fb6d17b0e251ddd34afc5804bddab14dbec630474582d7b60989852fc87f7",
+    "route_matrix.py": "851044544bdaa7c9981b5eecfc6c58a8ec8327b72311ec01db91ca79349c4433"
+  },
+  "jobs": 2,
+  "license": "CC BY-SA 4.0, Belebele (Bandarkar et al.)",
+  "models": {
+    "e5-small": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "paraphrase-minilm": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42"
+  },
+  "network": {
+    "external_ipv6_routes": 0,
+    "interfaces": [
+      "lo"
+    ],
+    "ipv4_routes": 0
+  },
+  "order": "Rotate native, primary, secondary, adaptive by index plus language offset. One stdio server per language. Same model store and ceilings. No retries.",
+  "pairs": 48,
+  "partition": "797fa2e99f1dd11d12120dcd4631be07dcca825a6f219592b407ae9901781f81",
+  "policy": {
+    "max_mib": 3500,
+    "max_seconds": 120,
+    "max_steps": 3,
+    "max_threads": 1
+  },
+  "primary": "Per language, unique top passage hits of adaptive vs three-vote always-on RRF replayed from both single-encoder arms. Count losses, recoveries and saved calls due to consensus. Abstentions, errors and ties fail.",
+  "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "revision": "c8e56b6fb6e58e7000e648ffb8828375ac7c059b",
+  "scope": "Diagnostic on previously used questions and FLORES passages. Related translations, automatic hard negatives, one labelled source even if others are relevant. Not official reading comprehension, regional qualification or promotion.",
+  "secondary": "Compare native, both single-encoder plus native arms, isolated encoder ranks and two-encoder RRF replay. Reconcile all direct rankings with votes, model identity, preview, timing and memory. No timing claims on replays.",
+  "selection": "First question per distinct link in hash order. Seven highest BM25 other passages per language among all 488, hash ties. Shuffle all eight by hash. No answer choices or link in request.",
+  "source": "https://huggingface.co/datasets/facebook/belebele"
+}

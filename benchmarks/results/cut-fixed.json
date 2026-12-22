@@ -1,0 +1,146 @@
+{
+  "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "adapter": "8210b93239db79c000f42b655610854f5f0beaf1bc657746bc1c84893929139a",
+  "engine": "cdd80678cacb6195408de2ee987d49584dc090e4f17160252419de190f534ee0",
+  "net": {
+    "interfaces": [
+      "lo"
+    ],
+    "ipv4_routes": 0,
+    "external_ipv6_routes": 0
+  },
+  "policy": {
+    "max_seconds": 90,
+    "max_threads": 1,
+    "max_steps": 3,
+    "max_mib": 8192
+  },
+  "cases": {
+    "short": {
+      "document": "00acfabee7c1b5d9300f719e3cf1528e2bf0eb443e88743e47ab3406f17ac48b",
+      "characters": 1374,
+      "reference": 2,
+      "literal": {
+        "status": "ok",
+        "count": 2,
+        "truncated": false,
+        "issues": [],
+        "error": null,
+        "charged": null,
+        "steps": [
+          "analyze_document",
+          "literal"
+        ],
+        "traced": true
+      },
+      "en": {
+        "status": "ok",
+        "count": 2,
+        "truncated": false,
+        "issues": [],
+        "error": null,
+        "charged": null,
+        "steps": [
+          "analyze_document",
+          "literal"
+        ],
+        "traced": true
+      },
+      "pt": {
+        "status": "ok",
+        "count": 2,
+        "truncated": false,
+        "issues": [],
+        "error": null,
+        "charged": null,
+        "steps": [
+          "analyze_document",
+          "literal"
+        ],
+        "traced": true
+      },
+      "layout": {
+        "status": "ok",
+        "count": null,
+        "truncated": false,
+        "issues": [],
+        "error": null,
+        "charged": null,
+        "steps": [
+          "analyze_document"
+        ],
+        "traced": true
+      }
+    },
+    "long": {
+      "document": "d84d003bc72cf106ecba3402d3ad1ce1fc0ef931bd330715a5bcbc186c658f15",
+      "characters": 132740,
+      "reference": 2,
+      "literal": {
+        "status": "error",
+        "count": null,
+        "truncated": null,
+        "issues": [
+          "input_limit"
+        ],
+        "error": "input_limit",
+        "charged": [
+          "literal",
+          "analyze_document"
+        ],
+        "steps": [],
+        "traced": true
+      },
+      "en": {
+        "status": "abstain",
+        "count": null,
+        "truncated": null,
+        "issues": [
+          "input_limit"
+        ],
+        "error": "input_limit",
+        "charged": [
+          "literal",
+          "analyze_document"
+        ],
+        "steps": [
+          "analyze_document"
+        ],
+        "traced": true
+      },
+      "pt": {
+        "status": "abstain",
+        "count": null,
+        "truncated": null,
+        "issues": [
+          "input_limit"
+        ],
+        "error": "input_limit",
+        "charged": [
+          "literal",
+          "analyze_document"
+        ],
+        "steps": [
+          "analyze_document"
+        ],
+        "traced": true
+      },
+      "layout": {
+        "status": "partial",
+        "count": null,
+        "truncated": true,
+        "issues": [
+          "truncated"
+        ],
+        "error": null,
+        "charged": [
+          "analyze_document"
+        ],
+        "steps": [
+          "analyze_document"
+        ],
+        "traced": true
+      }
+    }
+  }
+}

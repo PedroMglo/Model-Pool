@@ -1,0 +1,363 @@
+{
+  "engine": "97aebea802bf084c1ced330002e027d1d82ca24ce5c1fdb4a61d0b8a5f320967",
+  "evaluator": "a29576be0f90be41cb55f2e02cbae1cc1cfd5e5bf1d7e5d0af807e60c39a5968",
+  "cases": [
+    {
+      "id": 0,
+      "language": "pt",
+      "case": "support",
+      "expected": "entailment",
+      "observed": "entailment",
+      "correct": true,
+      "execution": {
+        "engine": "onnx-cpu",
+        "models_loaded": 2,
+        "generative_calls": 0,
+        "steps_used": 2,
+        "elapsed_ms": 3837,
+        "peak_tree_rss_kib": 1201360,
+        "steps": [
+          "rerank",
+          "verify_claim"
+        ]
+      },
+      "reviews": [
+        {
+          "passage_index": 0,
+          "relation": "entailment",
+          "margin": 0.9747323337942362,
+          "review_only": false
+        }
+      ]
+    },
+    {
+      "id": 0,
+      "language": "pt",
+      "case": "conflict",
+      "expected": "conflict",
+      "observed": "conflict",
+      "correct": true,
+      "execution": {
+        "engine": "onnx-cpu",
+        "models_loaded": 3,
+        "generative_calls": 0,
+        "steps_used": 3,
+        "elapsed_ms": 6039,
+        "peak_tree_rss_kib": 1201692,
+        "steps": [
+          "embed",
+          "rerank",
+          "verify_claim"
+        ]
+      },
+      "reviews": [
+        {
+          "passage_index": 0,
+          "relation": "entailment",
+          "margin": 0.9747323337942362,
+          "review_only": false,
+          "page": null,
+          "line": 1,
+          "column": 1
+        },
+        {
+          "passage_index": 1,
+          "relation": "contradiction",
+          "margin": 0.8727341182529926,
+          "review_only": false,
+          "page": null,
+          "line": 2,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "id": 0,
+      "language": "pt",
+      "case": "unrelated",
+      "expected": "insufficient_evidence",
+      "observed": "insufficient_evidence",
+      "correct": true,
+      "execution": {
+        "engine": "onnx-cpu",
+        "models_loaded": 1,
+        "generative_calls": 0,
+        "steps_used": 1,
+        "elapsed_ms": 1920,
+        "peak_tree_rss_kib": 1201600,
+        "steps": [
+          "rerank"
+        ]
+      },
+      "reviews": []
+    },
+    {
+      "id": 1,
+      "language": "en",
+      "case": "support",
+      "expected": "entailment",
+      "observed": "entailment",
+      "correct": true,
+      "execution": {
+        "engine": "onnx-cpu",
+        "models_loaded": 2,
+        "generative_calls": 0,
+        "steps_used": 2,
+        "elapsed_ms": 4001,
+        "peak_tree_rss_kib": 1201880,
+        "steps": [
+          "rerank",
+          "verify_claim"
+        ]
+      },
+      "reviews": [
+        {
+          "passage_index": 0,
+          "relation": "entailment",
+          "margin": 0.7012216299772263,
+          "review_only": false
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "language": "en",
+      "case": "conflict",
+      "expected": "conflict",
+      "observed": "conflict",
+      "correct": true,
+      "execution": {
+        "engine": "onnx-cpu",
+        "models_loaded": 3,
+        "generative_calls": 0,
+        "steps_used": 3,
+        "elapsed_ms": 6000,
+        "peak_tree_rss_kib": 1202236,
+        "steps": [
+          "embed",
+          "rerank",
+          "verify_claim"
+        ]
+      },
+      "reviews": [
+        {
+          "passage_index": 0,
+          "relation": "entailment",
+          "margin": 0.7012216299772263,
+          "review_only": false,
+          "page": null,
+          "line": 1,
+          "column": 1
+        },
+        {
+          "passage_index": 1,
+          "relation": "contradiction",
+          "margin": 0.030299365520477295,
+          "review_only": false,
+          "page": null,
+          "line": 2,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "language": "en",
+      "case": "unrelated",
+      "expected": "insufficient_evidence",
+      "observed": "insufficient_evidence",
+      "correct": true,
+      "execution": {
+        "engine": "onnx-cpu",
+        "models_loaded": 1,
+        "generative_calls": 0,
+        "steps_used": 1,
+        "elapsed_ms": 1987,
+        "peak_tree_rss_kib": 1201556,
+        "steps": [
+          "rerank"
+        ]
+      },
+      "reviews": []
+    },
+    {
+      "id": 2,
+      "language": "pt",
+      "case": "support",
+      "expected": "entailment",
+      "observed": "entailment",
+      "correct": true,
+      "execution": {
+        "engine": "onnx-cpu",
+        "models_loaded": 2,
+        "generative_calls": 0,
+        "steps_used": 2,
+        "elapsed_ms": 3988,
+        "peak_tree_rss_kib": 1201500,
+        "steps": [
+          "rerank",
+          "verify_claim"
+        ]
+      },
+      "reviews": [
+        {
+          "passage_index": 0,
+          "relation": "entailment",
+          "margin": 0.9805322764441371,
+          "review_only": false
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "language": "pt",
+      "case": "conflict",
+      "expected": "conflict",
+      "observed": "conflict",
+      "correct": true,
+      "execution": {
+        "engine": "onnx-cpu",
+        "models_loaded": 3,
+        "generative_calls": 0,
+        "steps_used": 3,
+        "elapsed_ms": 6044,
+        "peak_tree_rss_kib": 1202228,
+        "steps": [
+          "embed",
+          "rerank",
+          "verify_claim"
+        ]
+      },
+      "reviews": [
+        {
+          "passage_index": 0,
+          "relation": "entailment",
+          "margin": 0.9805322764441371,
+          "review_only": false,
+          "page": null,
+          "line": 1,
+          "column": 1
+        },
+        {
+          "passage_index": 1,
+          "relation": "contradiction",
+          "margin": 0.9785255482420325,
+          "review_only": false,
+          "page": null,
+          "line": 2,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "language": "pt",
+      "case": "unrelated",
+      "expected": "insufficient_evidence",
+      "observed": "insufficient_evidence",
+      "correct": true,
+      "execution": {
+        "engine": "onnx-cpu",
+        "models_loaded": 1,
+        "generative_calls": 0,
+        "steps_used": 1,
+        "elapsed_ms": 1977,
+        "peak_tree_rss_kib": 1201432,
+        "steps": [
+          "rerank"
+        ]
+      },
+      "reviews": []
+    },
+    {
+      "id": 3,
+      "language": "en",
+      "case": "support",
+      "expected": "entailment",
+      "observed": "entailment",
+      "correct": true,
+      "execution": {
+        "engine": "onnx-cpu",
+        "models_loaded": 2,
+        "generative_calls": 0,
+        "steps_used": 2,
+        "elapsed_ms": 3801,
+        "peak_tree_rss_kib": 1201932,
+        "steps": [
+          "rerank",
+          "verify_claim"
+        ]
+      },
+      "reviews": [
+        {
+          "passage_index": 0,
+          "relation": "entailment",
+          "margin": 0.9845295734703541,
+          "review_only": false
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "language": "en",
+      "case": "conflict",
+      "expected": "conflict",
+      "observed": "conflict",
+      "correct": true,
+      "execution": {
+        "engine": "onnx-cpu",
+        "models_loaded": 3,
+        "generative_calls": 0,
+        "steps_used": 3,
+        "elapsed_ms": 5975,
+        "peak_tree_rss_kib": 1201580,
+        "steps": [
+          "embed",
+          "rerank",
+          "verify_claim"
+        ]
+      },
+      "reviews": [
+        {
+          "passage_index": 0,
+          "relation": "entailment",
+          "margin": 0.9845295734703541,
+          "review_only": false,
+          "page": null,
+          "line": 1,
+          "column": 1
+        },
+        {
+          "passage_index": 1,
+          "relation": "contradiction",
+          "margin": 0.9358093068003654,
+          "review_only": false,
+          "page": null,
+          "line": 2,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "language": "en",
+      "case": "unrelated",
+      "expected": "insufficient_evidence",
+      "observed": "insufficient_evidence",
+      "correct": true,
+      "execution": {
+        "engine": "onnx-cpu",
+        "models_loaded": 1,
+        "generative_calls": 0,
+        "steps_used": 1,
+        "elapsed_ms": 1957,
+        "peak_tree_rss_kib": 1201972,
+        "steps": [
+          "rerank"
+        ]
+      },
+      "reviews": []
+    }
+  ],
+  "protocol": "2025-11-25"
+}

@@ -1,0 +1,114 @@
+{
+  "adapter": "7d284e2cf8ebb0479701098922e15a051ddf7a6b7e7f85924e4b2921148f5975",
+  "analysis": "Post hoc. Score after sealing. Compare each input and intersection of historic question and current option predictions by exact pair within method. Negative control rotates target option positions once within block at scoring only. Report errors, omissions, 10:1 loss, cost and paired 95% block bootstrap of savings against question. Intersection sums two calls with different builds, no equal-cost claim. No independent validation or qualification.",
+  "case_seconds": 2400,
+  "control": "e208e2452d832426b66cd8045c43d06409a9055d7cb73979c45f6e9aee074268",
+  "data": "5edd28f1ab44f4168dd5703c980225d45a7810a3ab8e8ceab004e93d9ce86b26",
+  "design": "Same partial and disjoint blocks. Lexically sort all four whitespace-normalized alternatives independently in each language, join with |. Test alone and appended to question. No passage, key or correct choice indicator. Rotate treatments and methods. Check ask PT, EN and CLI for partial margin block 0 in both modes.",
+  "engine": "2a7752e9360db73bdda7543c12dfa8a95bf41f555de51da93528dbcefb36f282",
+  "files": {
+    "eng": "15af884c2b5994fdc71199e79d553a1864b08ce1b31894aa87f6be925a064a31",
+    "por": "da63cd6215d550f0ad3df5562567096e8e7731a04322f90e801c554b1c43b431"
+  },
+  "hardware": "ed4160d1548258c98cb0cbfe74aa148eb8003adab7783c30e297a2f48207301c",
+  "helpers": {
+    "adaptive_trial.py": "106bb353d01e73fad07314d8cc7147e3e75fdfff4413b2119d5f51df34fa21b7",
+    "assignment_trial.py": "85758760afaee4b6ef4c61815026dc27b596351820cf788eb69d07fffa08297e",
+    "belebele_score.py": "9507212798b62c586f7636c913c23ab7dbc8a83cd1ffa8ed9eaa09ca9944840b",
+    "bitext.py": "5086f4555add6872f75efa2f24ff61c3d6386e2e8e3fdc6e629716dfea6134e0",
+    "cascade_trial.py": "53702ba598401a6923da8543ed53b1f772a9d7b4396929b6313a08031006f551",
+    "certainty_trial.py": "ac837072a38dc6fbddbdf5c5ff8a5f1f1420e08c0246332a2c7f769038a6b3a5",
+    "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+    "disconnected_trial.py": "18ed05971ff11b4a8f7e2cee97759c37c1d5014a044ba06bf9c381dc67f3299b",
+    "olm_review.py": "98690e3d0dcd8bcf43acbe21e33c7c2f72818ac4308ee40ba89f040860118780",
+    "overlap_trial.py": "ed19e4e2e95a19afccef50a2a69355ad6e0a31e56a22366ec52e76762dea452f",
+    "paired.py": "ee9014bfa4bc4918b30dd8bed73a5e658c404b1938ca7122a8039216bfe34516",
+    "retrieval_diagnostic.py": "6a0fb6d17b0e251ddd34afc5804bddab14dbec630474582d7b60989852fc87f7"
+  },
+  "isolation": {
+    "external_ipv6_routes": 0,
+    "interfaces": [
+      "lo"
+    ],
+    "ipv4_routes": 0
+  },
+  "jobs": 4,
+  "license": "Belebele by Bandarkar et al., CC BY-SA 4.0. Evaluation only, no text redistribution.",
+  "methods": {
+    "consensus": {
+      "inputs": {
+        "alignment_mode": "consensus",
+        "alignment_overflow": "pool"
+      },
+      "policy": {
+        "max_mib": 3500,
+        "max_seconds": 120,
+        "max_steps": 36,
+        "max_threads": 2
+      }
+    },
+    "e5-small": {
+      "inputs": {
+        "alignment_mode": "reciprocal",
+        "alignment_overflow": "pool"
+      },
+      "policy": {
+        "exclude_models": [
+          "paraphrase-minilm"
+        ],
+        "max_mib": 3500,
+        "max_seconds": 120,
+        "max_steps": 36,
+        "max_threads": 2
+      }
+    },
+    "margin": {
+      "inputs": {
+        "alignment_error_cost": 10,
+        "alignment_guard": "margin",
+        "alignment_mode": "adaptive",
+        "alignment_overflow": "pool"
+      },
+      "policy": {
+        "max_mib": 3500,
+        "max_seconds": 120,
+        "max_steps": 36,
+        "max_threads": 2
+      }
+    },
+    "paraphrase-minilm": {
+      "inputs": {
+        "alignment_mode": "reciprocal",
+        "alignment_overflow": "pool"
+      },
+      "policy": {
+        "exclude_models": [
+          "e5-small"
+        ],
+        "max_mib": 3500,
+        "max_seconds": 120,
+        "max_steps": 36,
+        "max_threads": 2
+      }
+    }
+  },
+  "modes": [
+    "options",
+    "combined"
+  ],
+  "partition": "b1758d294f627fd52a3749da8dfd376afdceea84b30ead117ee2b8eb0a0b5b8a",
+  "pins": {
+    "e5-small": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "paraphrase-minilm": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42"
+  },
+  "price": 10,
+  "prior_engine": "8fd90d29bc079f2a72ba80777c5f7f2546f3e2b122c3a98e9e1bff397c1ff001",
+  "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "revision": "c8e56b6fb6e58e7000e648ffb8828375ac7c059b",
+  "source": "https://huggingface.co/datasets/facebook/belebele",
+  "study": "d22724346105cb3b5357932583024cc68a32d3ab78c1209367edfd45de9b874d",
+  "views": [
+    "partial",
+    "disjoint"
+  ]
+}

@@ -1,0 +1,801 @@
+{
+  "receipt": {
+    "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+    "dataset": "7df623fd2d300a4d235d6ee5bd396c9a28258d3a0ccb29abdb054506eba153f8",
+    "reference": "9c3a93117c6808d72f33a61b01e2ee9b7eee04222fc9c78ed18d24783f2e0d70",
+    "helpers": {
+      "massive.py": "8fd323931bd8cf3761978a9dc91c07982ef8a3f503069f1291d10a45c21bfb6f",
+      "massive_score.py": "fe7bc09478cad6a4aea910ceac529d38106331bd9fb93273c0168300e1b04fb5",
+      "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+      "olm_review.py": "98690e3d0dcd8bcf43acbe21e33c7c2f72818ac4308ee40ba89f040860118780",
+      "bitext.py": "5086f4555add6872f75efa2f24ff61c3d6386e2e8e3fdc6e629716dfea6134e0",
+      "retrieval_diagnostic.py": "6a0fb6d17b0e251ddd34afc5804bddab14dbec630474582d7b60989852fc87f7",
+      "paired.py": "ee9014bfa4bc4918b30dd8bed73a5e658c404b1938ca7122a8039216bfe34516",
+      "intent_examples.py": "5f17a8e1a2381ad2b30b8efac8c157095980d7fbc28dd7bfc6ab6dfac944a057",
+      "archive/intent_examples_initial.py.txt": "1bc6f7020aab21656f118cbb88ca332921c6b523bb204e66914af5b4fe98f7f7",
+      "archive/intent-examples-initial.json": "faeee2ea5df0813b68648fd04b97a00e1c8e82fe5025f03e5b073ae925032745"
+    },
+    "groups": {
+      "pt": {
+        "support": "f5d4e90d7773de399b321c06e9fb8f18ae027e6c1b3f8c825eddbaa64f385fb7",
+        "test": "1426498967cd45da13121a7e1bc2a4fe0645b3b9058bda59c59bfa1871ff4006",
+        "cases": 682,
+        "intents": {
+          "email_sendemail": 114,
+          "email_querycontact": 26,
+          "transport_ticket": 35,
+          "email_query": 119,
+          "transport_query": 51,
+          "social_query": 25,
+          "social_post": 81,
+          "news_query": 124,
+          "transport_traffic": 15,
+          "takeaway_order": 22,
+          "takeaway_query": 35,
+          "transport_taxi": 23,
+          "email_addcontact": 12
+        }
+      },
+      "en": {
+        "support": "f5d4e90d7773de399b321c06e9fb8f18ae027e6c1b3f8c825eddbaa64f385fb7",
+        "test": "1426498967cd45da13121a7e1bc2a4fe0645b3b9058bda59c59bfa1871ff4006",
+        "cases": 682,
+        "intents": {
+          "email_sendemail": 114,
+          "email_querycontact": 26,
+          "transport_ticket": 35,
+          "email_query": 119,
+          "transport_query": 51,
+          "social_query": 25,
+          "social_post": 81,
+          "news_query": 124,
+          "transport_traffic": 15,
+          "takeaway_order": 22,
+          "takeaway_query": 35,
+          "transport_taxi": 23,
+          "email_addcontact": 12
+        }
+      }
+    },
+    "labels": {
+      "email_query": [
+        "consultar mensagens de email",
+        "check email"
+      ],
+      "email_sendemail": [
+        "enviar um email",
+        "send email"
+      ],
+      "email_querycontact": [
+        "consultar um contacto",
+        "look up a contact"
+      ],
+      "email_addcontact": [
+        "adicionar um contacto",
+        "add a contact"
+      ],
+      "social_query": [
+        "consultar redes sociais",
+        "check social media"
+      ],
+      "social_post": [
+        "publicar nas redes sociais",
+        "post to social media"
+      ],
+      "transport_query": [
+        "consultar transportes",
+        "check transport options"
+      ],
+      "transport_ticket": [
+        "comprar um bilhete de transporte",
+        "buy a transport ticket"
+      ],
+      "transport_traffic": [
+        "consultar o tr\u00e2nsito",
+        "check traffic"
+      ],
+      "transport_taxi": [
+        "pedir um t\u00e1xi",
+        "book a taxi"
+      ],
+      "takeaway_query": [
+        "consultar entregas de comida",
+        "check food delivery"
+      ],
+      "takeaway_order": [
+        "encomendar comida",
+        "order food"
+      ]
+    },
+    "engines": {
+      "e5-small": "0a0c8e5e554ed1b4ae9abda6ac3845928161fb81c0ef0cd24e37666c1d0c7442",
+      "paraphrase-minilm": "ecfa505ae3117af8f2067ffa9c01a2695230d28b8b080b48f7d7ce52d6fc00a9"
+    },
+    "hardware": "9eb1cfbbda615065bf03003a804b4a22738e5358ad142ed6187afd41d85c4972",
+    "policy": {
+      "max_seconds": 60,
+      "max_threads": 1,
+      "max_mib": 3072,
+      "max_steps": 4
+    },
+    "case_seconds": 1200,
+    "scope": "Test email, transport, social, takeaway. Unseen news is outside, never an option. Train only, first 16 distinct normalized examples per label by SHA. Exclude test normalized matches to support from primary results. No actions, fitting or threshold selection.",
+    "retrieval": "Labels and examples as passages, requests as queries. MCP preview and analyze in groups of at most 16. CLI on first batch per role and encoder. Reuse fixed support across test batches, charge all setup to every case. Joint scoring after both languages sealed.",
+    "methods": "Rank descriptions, nearest example or mean of three best per label. BM25 and two dense cosines. Mean per example across encoders. Require both top-three leaders, optional BM25 agreement or margins of 0.03 on both. Ties abstain. No credit for rejecting unknowns. Diagnostic only."
+  },
+  "scorer": "1233d9dd70632e0869ba017631fd904a6cfa68d85c86a84c8ad39d6fb0cfd2ff",
+  "results": {
+    "pt": {
+      "seal": "ec51ed8e2319b34a81462aab94c2bb9c5766af0a8495cd8d532dfefbc9075c36",
+      "costs": {
+        "e5-small.labels": {
+          "calls": 1,
+          "seconds": 1.9239432599861175,
+          "first": 1.9239432599861175,
+          "p50": 1.9239432599861175,
+          "p95": 1.9239432599861175,
+          "steady_p50": null,
+          "peak": 1202440,
+          "traced": 1,
+          "selected": 1,
+          "loads": 1,
+          "failures": 0,
+          "audits": 1,
+          "cli": 1,
+          "ask": null
+        },
+        "e5-small.examples": {
+          "calls": 12,
+          "seconds": 25.46107268007472,
+          "first": 2.1885243029682897,
+          "p50": 2.115649390500039,
+          "p95": 2.1885243029682897,
+          "steady_p50": 2.1098925410187803,
+          "peak": 1202700,
+          "traced": 12,
+          "selected": 12,
+          "loads": 12,
+          "failures": 0,
+          "audits": 1,
+          "ask": null,
+          "cli": 1
+        },
+        "e5-small.queries": {
+          "calls": 43,
+          "seconds": 94.0190148508409,
+          "first": 2.1406797309755348,
+          "p50": 2.1601322700153105,
+          "p95": 2.4185245640110224,
+          "steady_p50": 2.160194962489186,
+          "peak": 1202764,
+          "traced": 43,
+          "selected": 43,
+          "loads": 43,
+          "failures": 0,
+          "audits": 1,
+          "ask": null,
+          "cli": 1
+        },
+        "paraphrase-minilm.labels": {
+          "calls": 1,
+          "seconds": 2.0089126710081473,
+          "first": 2.0089126710081473,
+          "p50": 2.0089126710081473,
+          "p95": 2.0089126710081473,
+          "steady_p50": null,
+          "peak": 1202400,
+          "traced": 1,
+          "selected": 1,
+          "loads": 1,
+          "failures": 0,
+          "audits": 1,
+          "cli": 1,
+          "ask": null
+        },
+        "paraphrase-minilm.examples": {
+          "calls": 12,
+          "seconds": 26.020205362990964,
+          "first": 2.075967725017108,
+          "p50": 2.1773675959848333,
+          "p95": 2.2503969250246882,
+          "steady_p50": 2.183595028007403,
+          "peak": 1202628,
+          "traced": 12,
+          "selected": 12,
+          "loads": 12,
+          "failures": 0,
+          "audits": 1,
+          "ask": null,
+          "cli": 1
+        },
+        "paraphrase-minilm.queries": {
+          "calls": 43,
+          "seconds": 95.28505311382469,
+          "first": 2.072811594000086,
+          "p50": 2.1793049100087956,
+          "p95": 2.599492362991441,
+          "steady_p50": 2.179839632997755,
+          "peak": 1202684,
+          "traced": 43,
+          "selected": 43,
+          "loads": 43,
+          "failures": 0,
+          "audits": 1,
+          "ask": null,
+          "cli": 1
+        }
+      },
+      "max_case": 77.87161459994968,
+      "excluded": 4,
+      "outside": 124,
+      "delta": {
+        "mini-mini_label": {
+          "n": 678,
+          "units": 10,
+          "improved": 111,
+          "worse": 69,
+          "unchanged": 498,
+          "delta": 0.061946902654867256,
+          "interval": [
+            0.005208333333333333,
+            0.1315240083507307
+          ]
+        },
+        "e5-e5_label": {
+          "n": 678,
+          "units": 10,
+          "improved": 149,
+          "worse": 53,
+          "unchanged": 476,
+          "delta": 0.1415929203539823,
+          "interval": [
+            0.0642504118616145,
+            0.2239297475301866
+          ]
+        },
+        "mean-mini": {
+          "n": 678,
+          "units": 10,
+          "improved": 22,
+          "worse": 4,
+          "unchanged": 652,
+          "delta": 0.02654867256637168,
+          "interval": [
+            0.016304347826086956,
+            0.041463414634146344
+          ]
+        },
+        "mean-e5": {
+          "n": 678,
+          "units": 10,
+          "improved": 53,
+          "worse": 56,
+          "unchanged": 569,
+          "delta": -0.004424778761061947,
+          "interval": [
+            -0.0328719723183391,
+            0.017482517482517484
+          ]
+        },
+        "both-mini": {
+          "n": 678,
+          "units": 10,
+          "improved": 0,
+          "worse": 51,
+          "unchanged": 627,
+          "delta": -0.0752212389380531,
+          "interval": [
+            -0.08839779005524862,
+            -0.05466237942122187
+          ]
+        },
+        "three-both": {
+          "n": 678,
+          "units": 10,
+          "improved": 0,
+          "worse": 59,
+          "unchanged": 619,
+          "delta": -0.08702064896755163,
+          "interval": [
+            -0.11899791231732777,
+            -0.057926829268292686
+          ]
+        }
+      },
+      "methods": {
+        "bm25": {
+          "cases": 678,
+          "accepted": 673,
+          "correct": 377,
+          "precision": 0.5601783060921248,
+          "precision_interval": [
+            0.41,
+            0.6505139500734214
+          ],
+          "coverage": 0.9926253687315634,
+          "outside_accepted": 123,
+          "in_scope_recall": 0.6805054151624549
+        },
+        "e5_one": {
+          "cases": 678,
+          "accepted": 678,
+          "correct": 360,
+          "precision": 0.5309734513274337,
+          "precision_interval": [
+            0.3864942528735632,
+            0.6349924585218703
+          ],
+          "coverage": 1.0,
+          "outside_accepted": 124,
+          "in_scope_recall": 0.6498194945848376
+        },
+        "mini_one": {
+          "cases": 678,
+          "accepted": 678,
+          "correct": 351,
+          "precision": 0.5176991150442478,
+          "precision_interval": [
+            0.36128048780487804,
+            0.6080332409972299
+          ],
+          "coverage": 1.0,
+          "outside_accepted": 124,
+          "in_scope_recall": 0.6335740072202166
+        },
+        "mean_one": {
+          "cases": 678,
+          "accepted": 678,
+          "correct": 364,
+          "precision": 0.5368731563421829,
+          "precision_interval": [
+            0.3728813559322034,
+            0.6378676470588235
+          ],
+          "coverage": 1.0,
+          "outside_accepted": 124,
+          "in_scope_recall": 0.6570397111913358
+        },
+        "e5": {
+          "cases": 678,
+          "accepted": 678,
+          "correct": 409,
+          "precision": 0.6032448377581121,
+          "precision_interval": [
+            0.4345679012345679,
+            0.7217391304347827
+          ],
+          "coverage": 1.0,
+          "outside_accepted": 124,
+          "in_scope_recall": 0.7382671480144405
+        },
+        "mini": {
+          "cases": 678,
+          "accepted": 678,
+          "correct": 388,
+          "precision": 0.5722713864306784,
+          "precision_interval": [
+            0.4093816631130064,
+            0.6817496229260935
+          ],
+          "coverage": 1.0,
+          "outside_accepted": 124,
+          "in_scope_recall": 0.7003610108303249
+        },
+        "mean": {
+          "cases": 678,
+          "accepted": 678,
+          "correct": 406,
+          "precision": 0.5988200589970502,
+          "precision_interval": [
+            0.42547770700636944,
+            0.7082936129647283
+          ],
+          "coverage": 1.0,
+          "outside_accepted": 124,
+          "in_scope_recall": 0.7328519855595668
+        },
+        "both": {
+          "cases": 678,
+          "accepted": 470,
+          "correct": 337,
+          "precision": 0.7170212765957447,
+          "precision_interval": [
+            0.5472312703583062,
+            0.8243727598566308
+          ],
+          "coverage": 0.6932153392330384,
+          "outside_accepted": 69,
+          "in_scope_recall": 0.6083032490974729
+        },
+        "three": {
+          "cases": 678,
+          "accepted": 359,
+          "correct": 278,
+          "precision": 0.7743732590529248,
+          "precision_interval": [
+            0.6222222222222222,
+            0.8649237472766884
+          ],
+          "coverage": 0.5294985250737463,
+          "outside_accepted": 47,
+          "in_scope_recall": 0.5018050541516246
+        },
+        "margin": {
+          "cases": 678,
+          "accepted": 56,
+          "correct": 53,
+          "precision": 0.9464285714285714,
+          "precision_interval": [
+            0.9354838709677419,
+            1.0
+          ],
+          "coverage": 0.08259587020648967,
+          "outside_accepted": 0,
+          "in_scope_recall": 0.09566787003610108
+        },
+        "e5_label": {
+          "cases": 678,
+          "accepted": 678,
+          "correct": 313,
+          "precision": 0.4616519174041298,
+          "precision_interval": [
+            0.3248259860788863,
+            0.5882352941176471
+          ],
+          "coverage": 1.0,
+          "outside_accepted": 124,
+          "in_scope_recall": 0.5649819494584838
+        },
+        "mini_label": {
+          "cases": 678,
+          "accepted": 678,
+          "correct": 346,
+          "precision": 0.5103244837758112,
+          "precision_interval": [
+            0.3698630136986301,
+            0.6254545454545455
+          ],
+          "coverage": 1.0,
+          "outside_accepted": 124,
+          "in_scope_recall": 0.6245487364620939
+        }
+      }
+    },
+    "en": {
+      "seal": "b355d8fb0ea500d7a9ae7afa3e5b7db8c791cb62d6f92ea79251f62fb6eee479",
+      "costs": {
+        "e5-small.labels": {
+          "calls": 1,
+          "seconds": 2.1294525020057335,
+          "first": 2.1294525020057335,
+          "p50": 2.1294525020057335,
+          "p95": 2.1294525020057335,
+          "steady_p50": null,
+          "peak": 1202004,
+          "traced": 1,
+          "selected": 1,
+          "loads": 1,
+          "failures": 0,
+          "audits": 1,
+          "cli": 1,
+          "ask": null
+        },
+        "e5-small.examples": {
+          "calls": 12,
+          "seconds": 25.462835101003293,
+          "first": 2.1688117340090685,
+          "p50": 2.1075928150094114,
+          "p95": 2.2150390269816853,
+          "steady_p50": 2.1033001309842803,
+          "peak": 1202756,
+          "traced": 12,
+          "selected": 12,
+          "loads": 12,
+          "failures": 0,
+          "audits": 1,
+          "ask": null,
+          "cli": 1
+        },
+        "e5-small.queries": {
+          "calls": 43,
+          "seconds": 93.49734503083164,
+          "first": 2.0969307409832254,
+          "p50": 2.14214124600403,
+          "p95": 2.365600685006939,
+          "steady_p50": 2.142479108500993,
+          "peak": 1202788,
+          "traced": 43,
+          "selected": 43,
+          "loads": 43,
+          "failures": 0,
+          "audits": 1,
+          "ask": null,
+          "cli": 1
+        },
+        "paraphrase-minilm.labels": {
+          "calls": 1,
+          "seconds": 2.0023252600221895,
+          "first": 2.0023252600221895,
+          "p50": 2.0023252600221895,
+          "p95": 2.0023252600221895,
+          "steady_p50": null,
+          "peak": 1202668,
+          "traced": 1,
+          "selected": 1,
+          "loads": 1,
+          "failures": 0,
+          "audits": 1,
+          "cli": 1,
+          "ask": null
+        },
+        "paraphrase-minilm.examples": {
+          "calls": 12,
+          "seconds": 25.758059925050475,
+          "first": 2.123214610037394,
+          "p50": 2.132950527011417,
+          "p95": 2.2717763260006905,
+          "steady_p50": 2.139904638985172,
+          "peak": 1202276,
+          "traced": 12,
+          "selected": 12,
+          "loads": 12,
+          "failures": 0,
+          "audits": 1,
+          "ask": null,
+          "cli": 1
+        },
+        "paraphrase-minilm.queries": {
+          "calls": 43,
+          "seconds": 94.32814783696085,
+          "first": 2.233139324991498,
+          "p50": 2.1815080440137535,
+          "p95": 2.3461288299877197,
+          "steady_p50": 2.1805774639942683,
+          "peak": 1202796,
+          "traced": 43,
+          "selected": 43,
+          "loads": 43,
+          "failures": 0,
+          "audits": 1,
+          "ask": null,
+          "cli": 1
+        }
+      },
+      "max_case": 78.27880591293797,
+      "excluded": 0,
+      "outside": 124,
+      "delta": {
+        "mini-mini_label": {
+          "n": 682,
+          "units": 346,
+          "improved": 151,
+          "worse": 68,
+          "unchanged": 463,
+          "delta": 0.1217008797653959,
+          "interval": [
+            0.07313432835820896,
+            0.16615853658536586
+          ]
+        },
+        "e5-e5_label": {
+          "n": 682,
+          "units": 346,
+          "improved": 140,
+          "worse": 76,
+          "unchanged": 466,
+          "delta": 0.093841642228739,
+          "interval": [
+            0.05224963715529753,
+            0.13590844062947066
+          ]
+        },
+        "mean-mini": {
+          "n": 682,
+          "units": 346,
+          "improved": 12,
+          "worse": 6,
+          "unchanged": 664,
+          "delta": 0.008797653958944282,
+          "interval": [
+            -0.0030120481927710845,
+            0.0220125786163522
+          ]
+        },
+        "mean-e5": {
+          "n": 682,
+          "units": 346,
+          "improved": 52,
+          "worse": 29,
+          "unchanged": 601,
+          "delta": 0.03372434017595308,
+          "interval": [
+            0.005856515373352855,
+            0.0593607305936073
+          ]
+        },
+        "both-mini": {
+          "n": 682,
+          "units": 346,
+          "improved": 0,
+          "worse": 53,
+          "unchanged": 629,
+          "delta": -0.07771260997067449,
+          "interval": [
+            -0.09867452135493372,
+            -0.05772005772005772
+          ]
+        },
+        "three-both": {
+          "n": 682,
+          "units": 346,
+          "improved": 0,
+          "worse": 49,
+          "unchanged": 633,
+          "delta": -0.0718475073313783,
+          "interval": [
+            -0.0903954802259887,
+            -0.053857350800582245
+          ]
+        }
+      },
+      "methods": {
+        "bm25": {
+          "cases": 682,
+          "accepted": 676,
+          "correct": 407,
+          "precision": 0.6020710059171598,
+          "precision_interval": [
+            0.5642135642135642,
+            0.6415929203539823
+          ],
+          "coverage": 0.9912023460410557,
+          "outside_accepted": 121,
+          "in_scope_recall": 0.7293906810035843
+        },
+        "e5_one": {
+          "cases": 682,
+          "accepted": 682,
+          "correct": 367,
+          "precision": 0.5381231671554252,
+          "precision_interval": [
+            0.5,
+            0.5766961651917404
+          ],
+          "coverage": 1.0,
+          "outside_accepted": 124,
+          "in_scope_recall": 0.6577060931899642
+        },
+        "mini_one": {
+          "cases": 682,
+          "accepted": 682,
+          "correct": 390,
+          "precision": 0.5718475073313783,
+          "precision_interval": [
+            0.5300146412884333,
+            0.6111111111111112
+          ],
+          "coverage": 1.0,
+          "outside_accepted": 124,
+          "in_scope_recall": 0.6989247311827957
+        },
+        "mean_one": {
+          "cases": 682,
+          "accepted": 682,
+          "correct": 398,
+          "precision": 0.5835777126099707,
+          "precision_interval": [
+            0.5440115440115441,
+            0.6206415620641562
+          ],
+          "coverage": 1.0,
+          "outside_accepted": 124,
+          "in_scope_recall": 0.7132616487455197
+        },
+        "e5": {
+          "cases": 682,
+          "accepted": 682,
+          "correct": 407,
+          "precision": 0.5967741935483871,
+          "precision_interval": [
+            0.5584615384615385,
+            0.635036496350365
+          ],
+          "coverage": 1.0,
+          "outside_accepted": 124,
+          "in_scope_recall": 0.7293906810035843
+        },
+        "mini": {
+          "cases": 682,
+          "accepted": 682,
+          "correct": 424,
+          "precision": 0.6217008797653959,
+          "precision_interval": [
+            0.5814977973568282,
+            0.660377358490566
+          ],
+          "coverage": 1.0,
+          "outside_accepted": 124,
+          "in_scope_recall": 0.7598566308243727
+        },
+        "mean": {
+          "cases": 682,
+          "accepted": 682,
+          "correct": 430,
+          "precision": 0.6304985337243402,
+          "precision_interval": [
+            0.5922865013774105,
+            0.668141592920354
+          ],
+          "coverage": 1.0,
+          "outside_accepted": 124,
+          "in_scope_recall": 0.7706093189964157
+        },
+        "both": {
+          "cases": 682,
+          "accepted": 528,
+          "correct": 371,
+          "precision": 0.7026515151515151,
+          "precision_interval": [
+            0.6617647058823529,
+            0.7433460076045627
+          ],
+          "coverage": 0.7741935483870968,
+          "outside_accepted": 87,
+          "in_scope_recall": 0.6648745519713262
+        },
+        "three": {
+          "cases": 682,
+          "accepted": 419,
+          "correct": 322,
+          "precision": 0.7684964200477327,
+          "precision_interval": [
+            0.7226277372262774,
+            0.8137931034482758
+          ],
+          "coverage": 0.6143695014662757,
+          "outside_accepted": 62,
+          "in_scope_recall": 0.5770609318996416
+        },
+        "margin": {
+          "cases": 682,
+          "accepted": 149,
+          "correct": 120,
+          "precision": 0.8053691275167785,
+          "precision_interval": [
+            0.7368421052631579,
+            0.8698630136986302
+          ],
+          "coverage": 0.218475073313783,
+          "outside_accepted": 21,
+          "in_scope_recall": 0.21505376344086022
+        },
+        "e5_label": {
+          "cases": 682,
+          "accepted": 682,
+          "correct": 343,
+          "precision": 0.5029325513196481,
+          "precision_interval": [
+            0.4619799139167862,
+            0.5429403202328966
+          ],
+          "coverage": 1.0,
+          "outside_accepted": 124,
+          "in_scope_recall": 0.6146953405017921
+        },
+        "mini_label": {
+          "cases": 682,
+          "accepted": 682,
+          "correct": 341,
+          "precision": 0.5,
+          "precision_interval": [
+            0.4569640062597809,
+            0.5417910447761194
+          ],
+          "coverage": 1.0,
+          "outside_accepted": 124,
+          "in_scope_recall": 0.6111111111111112
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "adapter": "2af888f6b416efd16343c07a7b39158ab969e8bc609b5ee2ebfbd1e38cee5a58",
+  "archive": "c7cec7e0f6568710cc35609f9caba1f05ac1b7669dfbbd377a1c7896fa00b512",
+  "case_seconds": 90,
+  "consumer": "820a3dd49d0a45f02c2e54bea094f05baf7ac7805aebb7836f2da0a24dbc2559",
+  "controls": "Structured MCP across all pairs. Natural PT, EN and CLI on every 26th package by digest, both inputs with membership. One-step refusal and revocation on first package. No weights or retries. Preparation and all variants included in case budget.",
+  "dataset": "0903b3fc9387c78134dc00ca8b10f12c75c272369cb38b467ee2f5e6c0651975",
+  "engine": "22fc6b5ac2ea5ee1196b6a214faa031e527ab1f7272d6eb68920be28afef0bb6",
+  "helpers": {
+    "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+    "context_migration.py": "1eb64558a732ccbcd448c2e835911bfb0ddd84bd9fbf2e90b524cd063e57e007",
+    "disconnected_trial.py": "18ed05971ff11b4a8f7e2cee97759c37c1d5014a044ba06bf9c381dc67f3299b",
+    "horizon_trial.py": "ee6ecf12a09179ec96192abd9e2ccca4a44a953bb4bbc184da49025f294ea1e4",
+    "isolation_probe.py": "baef16422f7bd164c8f02a5336391f901839c1f31cd77c6bbf5c66bc3d551c55",
+    "observation/sitecustomize.py": "26a6d6947dd04ee680b497ec7c1fb10d3ef3a7e7a5737e3db4ec78085bd0c235",
+    "wheel_inventory.py": "8595fb0f888b196663d1b4e627a05354fbd7be9a54e8d30b737b4022580b4d59"
+  },
+  "n": 130,
+  "network": {
+    "external_ipv6_routes": 0,
+    "interfaces": [
+      "lo"
+    ],
+    "ipv4_routes": 0
+  },
+  "policy": {
+    "max_mib": 1024,
+    "max_seconds": 20,
+    "max_steps": 2,
+    "max_threads": 1,
+    "risk": "critical"
+  },
+  "population": "62f1aca9304e2ec248eae67f0adb3cabcd53cafffa4c580ef22005cd53388aed",
+  "prompts": {
+    "en": "Calculate statistics",
+    "pt": "Calcula as estat\u00edsticas"
+  },
+  "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "scope": "Diagnostic on the previously audited 130 wheels. File counts and size agreement inspected during design. Compare top-level RECORD (without itself) with ZIP name and advertised uncompressed size per file. Baseline count and uniqueness vs same with key membership, on original and first name replaced. Alternate order within archive pairs. Check against direct Python equality. No payload verification, authentication, deployment or promotion."
+}

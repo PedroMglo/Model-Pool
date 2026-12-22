@@ -1,0 +1,76 @@
+{
+  "adapter": "3918b4b258ae723be36a1312b8a3af654b59d71b0d9897db1c0416ee072ba1ce",
+  "arms": {
+    "e5-small-best": {
+      "cutoff": 0.75,
+      "eighths": 2,
+      "null": -0.15,
+      "share": 100,
+      "temperature": 0.02
+    },
+    "e5-small-cost": {
+      "cutoff": 0.1,
+      "eighths": 3,
+      "null": -0.15,
+      "share": 100,
+      "temperature": 0.04
+    },
+    "paraphrase-minilm-best": {
+      "cutoff": 0.5,
+      "eighths": 1,
+      "null": 0.1,
+      "share": 0,
+      "temperature": 0.08
+    },
+    "paraphrase-minilm-cost": {
+      "cutoff": 0.9,
+      "eighths": 3,
+      "null": 0.15,
+      "share": 0,
+      "temperature": 0.01
+    },
+    "team-best": {
+      "cutoff": 0.75,
+      "eighths": 1,
+      "null": 0.15,
+      "share": 75,
+      "temperature": 0.04
+    },
+    "team-cost": {
+      "cutoff": 0.9,
+      "eighths": 3,
+      "null": -0.15,
+      "share": 75,
+      "temperature": 0.01
+    }
+  },
+  "controls": [
+    "defer",
+    "lexical",
+    "raw-e5",
+    "raw-mini",
+    "consensus",
+    "cascade",
+    "margin"
+  ],
+  "decision": "Replicate secondary team-cost as primary. All parameters and controls identical. Require >=98% precision and >=50% source coverage on partial and complete in each application, no disjoint links and strictly lower partial loss per application than all six single variants, lexical and defer. Price ten per wrong, one per skipped available. Compare margin separately. Sparse lists are diagnostic. Do not promote.",
+  "design": "Three new catalogs, three disjoint blocks of 80 per app. Same sources across views, replace missing partners from the same application. Identical offline cached MCP passage vectors. Recompute native matrix rules in consumer, no direct align claims. Equal ceiling per view of 20 batches of 16 for 80+80 passages, 60s/3500MiB/one thread per batch, no new model calls. Shared build cost separately. Freeze links before scoring. No tuning.",
+  "development": "8d1dea504c7ac830fca26ba5b629c4ec65ef2eeb49b8b8827d2a62557f25fa86",
+  "index": "70b9b780a175569342293ea81bd4422723ca318222525f583f2a9e07fd13bb88",
+  "inputs": "190abbe459b2d1507fa8192b9455b692fb7b4f85d1dafc8f34834b13e00c4614",
+  "network": {
+    "external_ipv6_routes": 0,
+    "interfaces": [
+      "lo"
+    ],
+    "ipv4_routes": 0
+  },
+  "partition": "cad981017d3c1cbd8d9ed4ec02b7a85ce95cd882bda89badd3b6716b24e0e853",
+  "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "views": {
+    "complete": 80,
+    "disjoint": 0,
+    "partial": 64,
+    "sparse": 16
+  }
+}

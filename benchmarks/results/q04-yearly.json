@@ -1,0 +1,152 @@
+{
+  "count": 23000,
+  "covered": 87595,
+  "points": 138000,
+  "metrics": {
+    "last": {
+      "cases": 23000,
+      "smape": 16.342173488117087,
+      "mase": 3.9743602651836034,
+      "owa": 1.0,
+      "rolling_mae_wins": 7582,
+      "rolling_mae_losses": 6280,
+      "ties": 9138
+    },
+    "linear_trend": {
+      "cases": 23000,
+      "smape": 21.83383513003783,
+      "mase": 5.021932773175013,
+      "owa": 1.2998124895578695,
+      "rolling_mae_wins": 9505,
+      "rolling_mae_losses": 4053,
+      "ties": 9442
+    },
+    "rolling": {
+      "cases": 23000,
+      "smape": 16.789631508282216,
+      "mase": 3.945948010849145,
+      "owa": 1.0101158411084776,
+      "rolling_mae_wins": 0,
+      "rolling_mae_losses": 0,
+      "ties": 23000
+    },
+    "without_last": {
+      "cases": 23000,
+      "smape": 19.3642469440267,
+      "mase": 4.3587254062683245,
+      "owa": 1.1408180077538372,
+      "rolling_mae_wins": 6024,
+      "rolling_mae_losses": 3067,
+      "ties": 13909
+    },
+    "without_linear_trend": {
+      "cases": 23000,
+      "smape": 16.045407449868097,
+      "mase": 3.813861906677403,
+      "owa": 0.9707285172191121,
+      "rolling_mae_wins": 4488,
+      "rolling_mae_losses": 4954,
+      "ties": 13558
+    },
+    "without_recent_mean": {
+      "cases": 23000,
+      "smape": 16.753962857400552,
+      "mase": 3.93806490574874,
+      "owa": 1.0080327891265626,
+      "rolling_mae_wins": 174,
+      "rolling_mae_losses": 264,
+      "ties": 22562
+    },
+    "without_recent_trend": {
+      "cases": 23000,
+      "smape": 17.4070583227265,
+      "mase": 4.191912088243174,
+      "owa": 1.059950295477265,
+      "rolling_mae_wins": 2820,
+      "rolling_mae_losses": 1165,
+      "ties": 19015
+    },
+    "recent_mean": {
+      "cases": 8906,
+      "smape": 18.974467201257923,
+      "mase": 5.738665978984418,
+      "owa": 1.4206485942016127,
+      "rolling_mae_wins": 6348,
+      "rolling_mae_losses": 2063,
+      "ties": 495
+    },
+    "recent_trend": {
+      "cases": 8906,
+      "smape": 15.967360535698733,
+      "mase": 4.052546027893344,
+      "owa": 1.096915514032538,
+      "rolling_mae_wins": 2697,
+      "rolling_mae_losses": 2224,
+      "ties": 3985
+    }
+  },
+  "methods": {
+    "linear_trend": 9442,
+    "last": 9125,
+    "recent_trend": 3985,
+    "recent_mean": 448
+  },
+  "receipt": {
+    "lock": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+    "engine": "aa26540b6dac6c51f38d9cfa1a8f3fc69a46e590f464b7ade30d593cf76d05e5",
+    "inventory": "ed1aea97db4cb858845cf0711817203b64dae5bcfd059862f34b77c9b0ed78d0",
+    "adapter": "7e8cb00a5e8d7f140479e26c7a03db766556c2946395fd5abf177c0f4e8aa879",
+    "helpers": {
+      "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+      "m4_transfer.py": "f661f943f21ad8487bbeb536c5bcbbd93ac34b7ae2a74881b34d561dc01bc9b7",
+      "m4_weekly.py": "7113847163b4a81f3375dc7a84e59fd88e416abbf64ca0721be888e72fda5dfc"
+    },
+    "prior": "0ab1e363dfe85ebf5d6653a8ee3df81f940b19d125b3b4ceeb003ab190d99774",
+    "policy": {
+      "max_seconds": 30,
+      "max_steps": 1,
+      "max_mib": 1024,
+      "max_threads": 1
+    },
+    "case_seconds": 180,
+    "prompts": [
+      "Prev\u00ea os pr\u00f3ximos 6 anos",
+      "Forecast the next 6 years"
+    ],
+    "analyze": "rolling on every series, local in the component",
+    "parity": "both languages, CLI and local analyze starting at T1, every 100th",
+    "parallel": 6,
+    "horizon": 6,
+    "tail": 1024,
+    "scale": "full training mean abs first difference",
+    "reference": "Naive2 with lag 1. Compare individual recent predictors on eligible histories only.",
+    "primary": "rolling vs Naive2 OWA, lower is better. Secondary transfer without global trend."
+  },
+  "sealed": "f2e33348aadb5c5405507204539d115ec0f30875c88ac33b29f8ea9e0e30970e",
+  "parity": 230,
+  "traces": 23920,
+  "models_loaded": 0,
+  "generative_calls": 0,
+  "seconds": {
+    "elapsed": {
+      "p50": 0.1145876320078969,
+      "p95": 0.15501630201470107,
+      "total": 2549.0139537462383,
+      "max": 0.4597322109621018
+    },
+    "components": {
+      "p50": 0.001068765006493777,
+      "p95": 0.004106173990294337,
+      "total": 36.2413695762516,
+      "max": 0.0448547379928641
+    },
+    "total": {
+      "p50": 0.1241724569699727,
+      "p95": 0.1782276650192216,
+      "total": 2967.801304610679,
+      "max": 1.698954026971478
+    }
+  },
+  "max_tree_kib": 67132,
+  "wall_seconds": 548.3477891199873
+}

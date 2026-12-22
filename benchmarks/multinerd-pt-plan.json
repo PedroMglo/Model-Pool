@@ -1,0 +1,44 @@
+{
+  "budget": "One model analysis shared across consumer variants. Include full dictionary preparation against each case limit. No extra inference on abstention.",
+  "case_seconds": 1200,
+  "engine": "04bc35e9c52bc3cab2ec0028f82409072fb1362ead7f792545111cabf4be132f",
+  "files": "d7c2be03d06e85c8ac4da2db74a862b940297076d4169ba27612f54271397682",
+  "groups": "Consecutive 128 rows (8 x 16). Compare diagnostic ask PT and EN and CLI every 32nd group starting with group 0. No retries.",
+  "hardware": "248cd6cb9410d3e66cdc642e837c7c6aee5009e0dfe7f05a6da70b30e93b1391",
+  "helpers": {
+    "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+    "crossner_review.py": "354c4ab29ab7bb9efadf36e56622d913b62791a0234df99b2bb8b61b96957547",
+    "disconnected_trial.py": "18ed05971ff11b4a8f7e2cee97759c37c1d5014a044ba06bf9c381dc67f3299b",
+    "entity_validation.py": "5f9d534b102ff66fa8899bcf85ec971ee860a12bd334714c55bd7384a2f5c1da",
+    "entity_validation_score.py": "51ee15864cb1eff79757402290b6beb6e62506e8c9187de05987b73a8178f8fa",
+    "horizon_trial.py": "ee6ecf12a09179ec96192abd9e2ccca4a44a953bb4bbc184da49025f294ea1e4",
+    "multinerd_score.py": "e1ab6e0d548f6ac73da001296981ebfaf7f315cc762bccd367028bfb2e0395de",
+    "multinerd_trial.py": "f607d375b24e6cb43d181a5bcc4dc8c248d51d3c1fb28b59b436021d4d7b85a0"
+  },
+  "jobs": 2,
+  "limits": "Automatic reference labels, no verified regional split or independent article IDs. Prior exposure of model to sources unknown. No promotion.",
+  "lock": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "network": {
+    "external_ipv6_routes": 0,
+    "interfaces": [
+      "lo"
+    ],
+    "ipv4_routes": 0
+  },
+  "pins": {
+    "gliner-backbone": "a0484667b22365f84929a935b5e50a51f71f159d",
+    "gliner-multi": "443d26d654e0324125a96bebd8e796c14ff2efe6"
+  },
+  "policy": {
+    "max_mib": 5200,
+    "max_seconds": 240,
+    "max_steps": 8,
+    "max_threads": 2
+  },
+  "priority": "Micro exact interval and class F1. Fill vs model on all official PT test sentences not repeated from train or val. Count false additions, exact complete answers gained and lost, shared errors and coverage. Secondary breakdown by label. Report all, repeated and first distinct unseen sentences.",
+  "prompts": [
+    "Extrai entidades",
+    "Extract entities"
+  ],
+  "rules": "375e78eafd6bca00078d0b5cc35178cd8184d94272f1a0ae38b3a80293f515eb"
+}

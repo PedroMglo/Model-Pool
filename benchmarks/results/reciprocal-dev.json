@@ -1,0 +1,232 @@
+{
+  "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "receipts": {
+    "cascade": "76722fa2b0ef971098800b4cb42b5d26cdfd8667665c7a7af5cd7856a1f6c7eb",
+    "gnome-clocks": "4aa53f37b09fd13842e0ee3e5dda2cce0500ac9cf1b53120a0bb9db24c966935",
+    "grep": "3884ab634b62267e58307e715e25de355c7b181458e23673472bc44ed09adabd",
+    "kdialog": "ef1660c6e18f52a169107311d69be58bda3e9ebe6e0e7e7f784f43dab59ff0be",
+    "gnome-connections": "1be43cce7c0df8460698809d1cc0b6ea29cf9246edea91ee1c31229d20a9f1a9",
+    "gettext-runtime": "b43a09910ce79e2b028d2bf168df2980309330928f188b15ed8b3f3f639a6de0",
+    "keditbookmarks": "781aa8b0df24a18838dab59651172b75764e03268aeb6bd625210c8b24bd5002"
+  },
+  "programs": {
+    "reciprocal_dev.py": "26a789ca39d1e2970d81b6a7b0ae2d8779a95f3f87166020e23271d72514bc2a",
+    "../examples/reciprocal_match.py": "05ff34d2b9e1bc35163e9698c07da87b27af4adcb937edef935cb2d7fa27b264",
+    "certainty_dev.py": "4eb6137a775626ad4ef0340b1f7325368dc33481a3359b7ae0dc883a7ef940d7",
+    "abstention_study.py": "d7425207f629c1e7ddabdf8c9a5b18f54918a68958ffbaf362ac4e5988383c0a",
+    "distractors_trial.py": "2032467dd685d3d7ccbef963ca17e459c16654b4ca06b168113d2e46f1421457"
+  },
+  "arms": {
+    "e5-small": {
+      "choices": 432,
+      "grid_digest": "72f3de61a51ed8fe32633b1e8875b0e8c048461c38aedd130ac556f94a23c25c",
+      "best": {
+        "params": {
+          "share": 100,
+          "temperature": 0.02,
+          "null": -0.15,
+          "cutoff": 0.75,
+          "eighths": 2
+        },
+        "failed": [],
+        "eligible": 3485,
+        "available": 2097,
+        "accepted": 1199,
+        "correct": 1195,
+        "wrong": 4,
+        "on_missing": 3,
+        "skipped": 901,
+        "loss": 941
+      },
+      "first_pass": {
+        "params": {
+          "share": 100,
+          "temperature": 0.02,
+          "null": -0.15,
+          "cutoff": 0.9,
+          "eighths": 1
+        },
+        "failed": [
+          "gettext-runtime/disjoint"
+        ],
+        "eligible": 3485,
+        "available": 2097,
+        "accepted": 903,
+        "correct": 899,
+        "wrong": 4,
+        "on_missing": 3,
+        "skipped": 1197,
+        "loss": 1237
+      },
+      "cost": {
+        "params": {
+          "share": 100,
+          "temperature": 0.04,
+          "null": -0.15,
+          "cutoff": 0.1,
+          "eighths": 3
+        },
+        "failed": [
+          "gettext-runtime/complete",
+          "gnome-connections/missing",
+          "grep/missing",
+          "grep/partial",
+          "kdialog/partial",
+          "meld/partial"
+        ],
+        "eligible": 3485,
+        "available": 2097,
+        "accepted": 1512,
+        "correct": 1492,
+        "wrong": 20,
+        "on_missing": 7,
+        "skipped": 592,
+        "loss": 792
+      }
+    },
+    "paraphrase-minilm": {
+      "choices": 432,
+      "grid_digest": "0ff2703ee9014bf2eaaa66c132c323f1e01bf7006b0e411408ef9bdf09e6b02f",
+      "best": {
+        "params": {
+          "share": 0,
+          "temperature": 0.08,
+          "null": 0.1,
+          "cutoff": 0.5,
+          "eighths": 1
+        },
+        "failed": [
+          "gettext-runtime/complete",
+          "gettext-runtime/disjoint",
+          "kdialog/complete",
+          "kdialog/partial"
+        ],
+        "eligible": 3485,
+        "available": 2097,
+        "accepted": 920,
+        "correct": 912,
+        "wrong": 8,
+        "on_missing": 6,
+        "skipped": 1183,
+        "loss": 1263
+      },
+      "first_pass": {
+        "params": {
+          "share": 0,
+          "temperature": 0.08,
+          "null": 0.1,
+          "cutoff": 0.5,
+          "eighths": 1
+        },
+        "failed": [
+          "gettext-runtime/complete",
+          "gettext-runtime/disjoint",
+          "kdialog/complete",
+          "kdialog/partial"
+        ],
+        "eligible": 3485,
+        "available": 2097,
+        "accepted": 920,
+        "correct": 912,
+        "wrong": 8,
+        "on_missing": 6,
+        "skipped": 1183,
+        "loss": 1263
+      },
+      "cost": {
+        "params": {
+          "share": 0,
+          "temperature": 0.01,
+          "null": 0.15,
+          "cutoff": 0.9,
+          "eighths": 3
+        },
+        "failed": [
+          "gettext-runtime/complete",
+          "gnome-clocks/complete",
+          "gnome-clocks/missing",
+          "gnome-clocks/partial",
+          "gnome-logs/complete",
+          "gnome-logs/partial",
+          "kdialog/complete",
+          "kdialog/partial",
+          "keditbookmarks/complete",
+          "keditbookmarks/missing",
+          "meld/partial"
+        ],
+        "eligible": 3485,
+        "available": 2097,
+        "accepted": 1412,
+        "correct": 1378,
+        "wrong": 34,
+        "on_missing": 10,
+        "skipped": 695,
+        "loss": 1035
+      }
+    },
+    "team": {
+      "choices": 1296,
+      "grid_digest": "0a7755480ebd92a7de0c5b1d2de33e34ab19166af7189b0a0ebab6ee562b36a6",
+      "best": {
+        "params": {
+          "share": 75,
+          "temperature": 0.04,
+          "null": 0.15,
+          "cutoff": 0.75,
+          "eighths": 1
+        },
+        "failed": [],
+        "eligible": 3485,
+        "available": 2097,
+        "accepted": 866,
+        "correct": 866,
+        "wrong": 0,
+        "on_missing": 0,
+        "skipped": 1231,
+        "loss": 1231
+      },
+      "first_pass": {
+        "params": {
+          "share": 75,
+          "temperature": 0.04,
+          "null": 0.15,
+          "cutoff": 0.75,
+          "eighths": 1
+        },
+        "failed": [],
+        "eligible": 3485,
+        "available": 2097,
+        "accepted": 866,
+        "correct": 866,
+        "wrong": 0,
+        "on_missing": 0,
+        "skipped": 1231,
+        "loss": 1231
+      },
+      "cost": {
+        "params": {
+          "share": 75,
+          "temperature": 0.01,
+          "null": -0.15,
+          "cutoff": 0.9,
+          "eighths": 3
+        },
+        "failed": [
+          "gettext-runtime/complete",
+          "gnome-logs/partial",
+          "kdialog/partial",
+          "meld/partial"
+        ],
+        "eligible": 3485,
+        "available": 2097,
+        "accepted": 1628,
+        "correct": 1617,
+        "wrong": 11,
+        "on_missing": 5,
+        "skipped": 474,
+        "loss": 584
+      }
+    }
+  },
+  "scope": "Development only. Reuse earlier complete, incomplete, substituted and disjoint views from nine applications. Count failures per app and view at 98% precision, require decisions with available pairs and none on disjoint. Minimize failures, loss at price ten, errors, grid order. Expanded list support from one to one, two or three eighths after the first development pass. Cost-only sensitivity ignores the qualification gate. The team searches three weights. Repeated cases are dependent."
+}

@@ -1,0 +1,118 @@
+{
+  "archive": "1d5589f26edd465d63a61b0c90ba5db80e725b4a7f00a6ee4bd5d819f6966148",
+  "arm_seconds": 900,
+  "arms": [
+    [
+      "bm25",
+      null
+    ],
+    [
+      "e5",
+      "e5-small"
+    ],
+    [
+      "pair",
+      "e5-small"
+    ],
+    [
+      "mini",
+      "paraphrase-minilm"
+    ],
+    [
+      "adaptive",
+      "e5-small"
+    ]
+  ],
+  "delivery": "55039b63ffdc128d151ef739fe4480430859f0e3a63e5055d9298594fde27def",
+  "design": "Each arm independent, sequential. Four single-thread lanes, new stdio servers and index per arm. Full arm budget includes checks and setup. BM25 is local. Preview and analyze all batches of up to 16, PT/EN ask and CLI at endpoints. Rank fusion by MCP over top 16, no reservation. Require eight distinct uncontested examples unanimously agreeing. Adaptive stops on BM25 unanimity else requires fused unanimity and no conflict with BM25 majority. No model called for early stops.",
+  "engines": {
+    "e5-small": "9ab2d6acddac0be2bb9988a9474931afdaf5dbc33af5489881aceb2ad37ccd2c",
+    "paraphrase-minilm": "ee7ae93ac7d805763637e130b658659bea9be9d95160440341ce6817b189b325"
+  },
+  "excluded_intent": "GetWeather",
+  "files": {
+    "2017-06-custom-intent-engines/AddToPlaylist/train_AddToPlaylist.json": "553197a443cab26ab826dfdd43bd183faaae097c0f656f2bbd80cc116da28c3f",
+    "2017-06-custom-intent-engines/AddToPlaylist/validate_AddToPlaylist.json": "14cc9ee49ae477b1452632a6e835498cf4c32da397b16967c82abb3e50403e83",
+    "2017-06-custom-intent-engines/BookRestaurant/train_BookRestaurant.json": "b07de5634d4ecba87428bfbbeec6b14359ba727c92ccb3522238aa5fc6a2ba1a",
+    "2017-06-custom-intent-engines/BookRestaurant/validate_BookRestaurant.json": "4f7258ccc768b777b2eb8916532db9aa50dbd058ddf1ffb0dc59218963e7442a",
+    "2017-06-custom-intent-engines/GetWeather/train_GetWeather.json": "2b15bd68a5af583dd65b5e20871b9462b8c7ef458016e8115a428c6f7c2b4b97",
+    "2017-06-custom-intent-engines/GetWeather/validate_GetWeather.json": "60c095e193655d6ca92be220fed3926ca25e18cd70c85664145efe25d80993af",
+    "2017-06-custom-intent-engines/PlayMusic/train_PlayMusic.json": "7841351e7bf9f3fb87fc41ce291a02636c51d2a9a4c19c11491fa4cba7a40c3f",
+    "2017-06-custom-intent-engines/PlayMusic/validate_PlayMusic.json": "922212775e26259d5bffeaf79b6048d070ca017d229df00b2cc9800f71c75d20",
+    "2017-06-custom-intent-engines/RateBook/train_RateBook.json": "ebc159ffdebbd89a2a1f13ab48b5af4d59f4a647ccf2fb3d962fc06e1114e84d",
+    "2017-06-custom-intent-engines/RateBook/validate_RateBook.json": "c1f8b4114da0bb5e8afd78a8062766e18b2eabb0e717539598db01b09d04619b",
+    "2017-06-custom-intent-engines/SearchCreativeWork/train_SearchCreativeWork.json": "1997aedffa7227fe572e7616dc8ec836f8f8f2447391069ebb59c6491a946425",
+    "2017-06-custom-intent-engines/SearchCreativeWork/validate_SearchCreativeWork.json": "8a5e830eddb185d3e4a9d27ded140a145d04766bdce0e58834676ede32d13e77",
+    "2017-06-custom-intent-engines/SearchScreeningEvent/train_SearchScreeningEvent.json": "7dd079699f1141675a1f4f71c5a4aee7065609198e9470613e566768aae0873d",
+    "2017-06-custom-intent-engines/SearchScreeningEvent/validate_SearchScreeningEvent.json": "81e1445713e03c7c3e615353c5f3fee05f369fe9834100b9b9735900a96b9498"
+  },
+  "hardware": "1ef47d20f0211de6ea03a85c8100c358aff2a4c8af851ab6080a75660a178166",
+  "helpers": {
+    "../examples/example_vote.py": "3374e914fc4fa1218fdb3f1cfa1f63f1d98215bd942871e3665dc186808042d2",
+    "../examples/field_search.py": "2a34387c53b837395762a06a739d5cb5d50bec3c43c03f1a6d171a14c08b9a2e",
+    "../examples/passage_index.py": "a3d53e6e30b20ae95bdc3d2d51bb90ed55eac288bf1bf8ff02031e9c98658b3d",
+    "../examples/semantic_index.py": "97bc156467fffc5cc2375f0055b39e5ebb2a854a6c108253d9060177d0af418f",
+    "bitext.py": "5086f4555add6872f75efa2f24ff61c3d6386e2e8e3fdc6e629716dfea6134e0",
+    "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+    "delivery.py": "06ab2c9727b7c3846c3221c542baf79835f334df91221da8a9a28727eb98235b",
+    "disconnected_trial.py": "18ed05971ff11b4a8f7e2cee97759c37c1d5014a044ba06bf9c381dc67f3299b",
+    "entity_validation.py": "5f9d534b102ff66fa8899bcf85ec971ee860a12bd334714c55bd7384a2f5c1da",
+    "faquad_score.py": "b37f127d42be7e205c2d9073c0169b9226e374ec4a5e17657f976f377ed54058",
+    "hint_trial.py": "257b3e18905dacf6ea6b3623656eb97392126c106708ac4fc024186c80143c83",
+    "horizon_trial.py": "ee6ecf12a09179ec96192abd9e2ccca4a44a953bb4bbc184da49025f294ea1e4",
+    "minds_replay.py": "ba922024e898d4781a9782c4fbce06b5e8e99952d8c5363b14edb257b94ed797",
+    "paired.py": "ee9014bfa4bc4918b30dd8bed73a5e658c404b1938ca7122a8039216bfe34516",
+    "snips_score.py": "dc839542b51f88a3ad32ab4c0c8ed3ba979088bda4a088057284db0e7a5cf7bc",
+    "snips_trial.py": "21aacadf14ff682ba2977a32168ec2a03a3d7268932d362f8aee84195fc2747b",
+    "squad_context.py": "d4abc48ff869805537ed151fafa7b5f400dac7a16ddb95d5ad4cf0b434986170",
+    "title_rank.py": "e4ca1e5d81ededaa780b84edf75f553c3a889c1c928d6173dd5cd2254d8e38f9",
+    "title_vectors.py": "5601c10124cd046a5ed0b5648792e8a1cbefab6ba69c1f2329df2bb4bb55553f"
+  },
+  "jobs": 4,
+  "network": {
+    "external_ipv6_routes": 0,
+    "interfaces": [
+      "lo"
+    ],
+    "ipv4_routes": 0
+  },
+  "policy": [
+    {
+      "max_mib": 3500,
+      "max_seconds": 60,
+      "max_steps": 1,
+      "max_threads": 1
+    },
+    {
+      "exclude": [
+        "embed"
+      ],
+      "max_mib": 2048,
+      "max_seconds": 60,
+      "max_steps": 1,
+      "max_threads": 1
+    }
+  ],
+  "population": "All 7 validate files (700 requests). All 300 per class in small train except the minimum SHA256(v1/snips/<label>). Six classes, 1800 examples. Hash order, no full train. No label supplied to MCP. Report full and casefold whitespace train-disjoint, no tuning or retries.",
+  "primary": "Pair vs E5, MiniLM and BM25. Require both views >=98% precision and >=30% coverage, lower loss than withholding and strictly positive lower endpoint on paired savings at price 10 against each control. At least one neural individual must itself qualify. Bootstrap 2000 clusters by intent. Sensitivity prices 1 and 50. Report recovered, lost, shared and introduced errors. One origin only. No promotion.",
+  "prompts": [
+    [
+      "Vetoriza os textos",
+      "Embed the texts"
+    ],
+    [
+      "Reordena as listas",
+      "Rerank the lists"
+    ]
+  ],
+  "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "python": "3.12.13 (main, Aug  7 2026, 02:25:39) [Clang 22.1.3 ]",
+  "revision": "b86ac7f1577868c42158d0dec77db50956046696",
+  "secondary": "Adaptive vs pair. Require same quality gates, no additional loss or errors in either view and fewer encoded queries and fewer primary query batches. Separate first batch per lane. No single-request latency or aggregate memory claim.",
+  "source": "Coucke et al. Snips Voice Platform, 2018. sonos/nlu-benchmark, CC0 1.0, June 2017 custom intent engines. English intent routing adaptation, not official slot filling.",
+  "total_seconds": 4500,
+  "weights": {
+    "e5-small": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "paraphrase-minilm": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42"
+  }
+}

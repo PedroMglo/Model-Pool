@@ -1,0 +1,132 @@
+{
+  "receipt": {
+    "lock": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+    "engines": {
+      "e5-small": "bee5345c5329a4f29f3e09c132ac00afa9194e0457151ae3d8d93e8175b510ce",
+      "paraphrase-minilm": "3d211f791c184907f0aae6e66c8d49d11c640f7e69b3069f493db8c813e149fb"
+    },
+    "revisions": {
+      "e5-small": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+      "paraphrase-minilm": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42"
+    },
+    "inventory": "d88d547506b7c254d45be3e9d0a773c4e27d4949548c81d0941068fb4ef7493e",
+    "adapter": "cda3c804fba5d02b6d5f4b467a2e01c63785f8846570e18a837e6091dddb3c2d",
+    "loader": "e77b8b2555a51b2ba1f8d0e12f400697cf4ba899133e5fa9775b88b6ea748fbb",
+    "transport": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+    "scorer": "da5f1a68c02e84a8c9025c536933893e5a18b6db93d458f6f17b707ea9a3bdea",
+    "policy": {
+      "max_steps": 1,
+      "max_seconds": 60,
+      "max_threads": 1,
+      "max_mib": 3072
+    },
+    "workers": 6,
+    "case_seconds": 1200,
+    "split": "train",
+    "query_sha256": "01bae7abf01358a80e03a7c696455af5d30e2f9e80de67d78e85778e80837764",
+    "titles_sha256": "fe602bbacac2e14a0be5d933bf1d3bad41d90165baaa18c5b4524efd6974f32b"
+  },
+  "documents": 5183,
+  "shared_test_texts": 2,
+  "costs": {
+    "e5-small": {
+      "calls": 375,
+      "representation": "intfloat/multilingual-e5-small@614241f622f53c4eeff9890bdc4f31cfecc418b3:onnx-fp32:e5-mean-l2-v1",
+      "total_ms": 1018232.5422245194,
+      "p50_ms": 2707.7388020115905,
+      "p95_ms": 2922.085603274172,
+      "max_rss_kib": 1202776
+    },
+    "paraphrase-minilm": {
+      "calls": 375,
+      "representation": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2@e8f8c211226b894fcb81acc59f3b34ba3efd5f42:onnx-fp32:paraphrase-mean-l2-128-v1",
+      "total_ms": 1021413.9210008434,
+      "p50_ms": 2711.1106159863994,
+      "p95_ms": 2956.0828151123133,
+      "max_rss_kib": 1202624
+    }
+  },
+  "shared_setup_and_ranking_ms": 10528.275275952183,
+  "amortized_ms_per_case": 2534.20857663945,
+  "ranks_sha256": "e2094feac03e1cd11ae932b8fc320cbc1c0cd5de9dcd93f6e2da989399e7ea2b",
+  "train": {
+    "queries": 809,
+    "groups": 490,
+    "summary": {
+      "e5-small": {
+        "ndcg_at_10": 0.4907055192546123,
+        "recall_at_10": 0.607416563658838,
+        "hits": 506
+      },
+      "paraphrase-minilm": {
+        "ndcg_at_10": 0.4665805204229482,
+        "recall_at_10": 0.5981458590852905,
+        "hits": 501
+      },
+      "bm25": {
+        "ndcg_at_10": 0.4127822101340554,
+        "recall_at_10": 0.519241862381541,
+        "hits": 435
+      }
+    },
+    "minilm_minus_e5": {
+      "delta_ndcg": -0.024124998831664152,
+      "delta_recall": -0.009270704573547589,
+      "intervals_95_ndcg_recall": [
+        [
+          -0.05501390876055668,
+          0.008214337581425825
+        ],
+        [
+          -0.04725278595388674,
+          0.0283403642943416
+        ]
+      ],
+      "gained_hit": 76,
+      "lost_hit": 81,
+      "both_missed": 227,
+      "improved_ndcg": 167,
+      "worse_ndcg": 194
+    }
+  },
+  "without_shared_texts": {
+    "queries": 807,
+    "groups": 490,
+    "summary": {
+      "e5-small": {
+        "ndcg_at_10": 0.49068248460592484,
+        "recall_at_10": 0.6076827757125155,
+        "hits": 505
+      },
+      "paraphrase-minilm": {
+        "ndcg_at_10": 0.46649769643390965,
+        "recall_at_10": 0.5983890954151176,
+        "hits": 500
+      },
+      "bm25": {
+        "ndcg_at_10": 0.4130233931163313,
+        "recall_at_10": 0.519289549772821,
+        "hits": 434
+      }
+    },
+    "minilm_minus_e5": {
+      "delta_ndcg": -0.02418478817201524,
+      "delta_recall": -0.00929368029739777,
+      "intervals_95_ndcg_recall": [
+        [
+          -0.05627898360542912,
+          0.007637675356998888
+        ],
+        [
+          -0.047655218646864686,
+          0.028191795075845474
+        ]
+      ],
+      "gained_hit": 76,
+      "lost_hit": 81,
+      "both_missed": 226,
+      "improved_ndcg": 167,
+      "worse_ndcg": 194
+    }
+  }
+}

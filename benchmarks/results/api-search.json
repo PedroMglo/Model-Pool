@@ -1,0 +1,806 @@
+{
+  "receipt": {
+    "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+    "dataset": "25dbc5d99c66ab3cf725671638145df62266403950ea8f233ae9f473c6bbcf39",
+    "engine": "9d0e77ae22f2c3497f756e63d40bdce0aea6d828289e203998c858b8de57536a",
+    "hardware": "9eb1cfbbda615065bf03003a804b4a22738e5358ad142ed6187afd41d85c4972",
+    "isolation": {
+      "interfaces": [
+        "lo"
+      ],
+      "ipv4_routes": 0,
+      "external_ipv6_routes": 0
+    },
+    "helpers": {
+      "api_search.py": "b1ef5f3a40e8cd7833ccc0f6da098df8c59e2bd8e340baff6e0d210a02ff5193",
+      "symbol_inventory.py": "d82f29268816577a201793771a812ee44d5df27fc31bcfbf578c41edaeeb3ad7",
+      "symbols-plan.json": "d26c98829f4eddf623795a1a934b8c1ee453db695fb8d86f8e12e5b1004f244e",
+      "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+      "disconnected_trial.py": "18ed05971ff11b4a8f7e2cee97759c37c1d5014a044ba06bf9c381dc67f3299b",
+      "isolation_probe.py": "baef16422f7bd164c8f02a5336391f901839c1f31cd77c6bbf5c66bc3d551c55",
+      "wheel_inventory.py": "8595fb0f888b196663d1b4e627a05354fbd7be9a54e8d30b737b4022580b4d59"
+    },
+    "pool": {
+      "jinja2": 88,
+      "packaging": 28
+    },
+    "partition": "46415a8bd78c1b15da7fe406bbbaef75d24043d6ad7e286d68f68084e39cb5b4",
+    "labels": {
+      "jinja2": "rendering templates and processing text",
+      "packaging": "packaging Python software and managing versions"
+    },
+    "models": {
+      "e5-small": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+      "jina-code": "516f4baf13dec4ddddda8631e019b5737c8bc250",
+      "mmarco-minilm": "1427fd652930e4ba29e8149678df786c240d8825",
+      "nli-minilm": "0a71e92a985b6e1ad1828cf67ce9c459639c1dca"
+    },
+    "providers": {
+      "embed": "e5-small",
+      "embed_code": "jina-code",
+      "classify": "nli-minilm",
+      "rerank": "mmarco-minilm",
+      "semantic": "e5-small"
+    },
+    "blocks": 2,
+    "policy": {
+      "max_seconds": 45,
+      "max_steps": 3,
+      "max_threads": 1,
+      "max_mib": 3500
+    },
+    "case_seconds": 360,
+    "scope": "Known modules. Top-level public functions, first documentation paragraph 30-200 chars excluding own literal name, decommented and unparsed code 35-800 chars without decorator or own docstring. Deduplicate names, queries and code by hash order. Up to two blocks of eight functions per package. Shuffle passages independently from queries. No imports, project changes or automatic execution.",
+    "method": "Find implementation from English documentation. Primary unique top-one match. Native mMARCO rerank vs cooperative semantic BM25/E5. Separate diagnostics from two batched embedding roles per encoder per block, BM25 and equal rank fusion with Jina. A score tie at the top abstains. Also measure package association from the first classification label and exact locations via literal on the same snippets with a supplied function name. Only literal locations represent exact answers. This is a replay, with no qualification."
+  },
+  "resources": {
+    "embed": {
+      "calls": 4,
+      "p50": 2.8247253715235274,
+      "p95": 3.2636349640088156,
+      "max": 3.2636349640088156,
+      "seconds": 11.260866288037505,
+      "evidence": "4953f8a6ef52136d0c30ea9d251ea08e056c44af84a3fc7b365f785dd4535615",
+      "peak": 1202660,
+      "controls": 2
+    },
+    "embed_code": {
+      "calls": 4,
+      "p50": 1.748432173510082,
+      "p95": 2.530931986984797,
+      "max": 2.530931986984797,
+      "seconds": 7.291586706007365,
+      "evidence": "28a9301ad062fc37b4b026b5e190c3f4c693697aef00ae5df7c40d75cc372e5e",
+      "peak": 306648,
+      "controls": 2
+    },
+    "literal": {
+      "calls": 32,
+      "p50": 0.004971587506588548,
+      "p95": 0.006153327994979918,
+      "max": 0.006509685015771538,
+      "seconds": 0.16059309110278264,
+      "evidence": "9898e3d25c22e669f4c2c664ed3a13cb6e953bd3c7c074e23056ebd5f3a43ebc",
+      "peak": 69564,
+      "controls": 2
+    },
+    "classify": {
+      "calls": 32,
+      "p50": 1.9650617389997933,
+      "p95": 2.1135250509832986,
+      "max": 2.197977938049007,
+      "seconds": 63.4151685241377,
+      "evidence": "1aff40c988a554a6d2db72a30cc9b37bc59434d5db5c2f9f88c60375769453e2",
+      "peak": 1161140,
+      "controls": 2
+    },
+    "rerank": {
+      "calls": 32,
+      "p50": 3.5417822974850424,
+      "p95": 3.9314449569792487,
+      "max": 3.9450560960103758,
+      "seconds": 113.01427371206228,
+      "evidence": "d00b60fd37b74bf505da3019f083f9bef78e0c2345a12e9daa52ac3f5a99cf81",
+      "peak": 1203260,
+      "controls": 2
+    },
+    "semantic": {
+      "calls": 32,
+      "p50": 3.2114786794991232,
+      "p95": 3.645642476971261,
+      "max": 3.7319633989827707,
+      "seconds": 103.48554647207493,
+      "evidence": "899612b9b54e5b182f3927d3f63befd79d6b6a89bf836b1a959345c4b5ad8ae5",
+      "peak": 1202784,
+      "controls": 2
+    }
+  },
+  "pooled": {
+    "n": 32,
+    "ranks": {
+      "embed": {
+        "first": 29,
+        "answered": 32,
+        "gained": 1,
+        "lost": 1,
+        "shared_errors": 2
+      },
+      "embed_code": {
+        "first": 30,
+        "answered": 32,
+        "gained": 2,
+        "lost": 1,
+        "shared_errors": 1
+      },
+      "lexical": {
+        "first": 22,
+        "answered": 32,
+        "gained": 0,
+        "lost": 7,
+        "shared_errors": 3
+      },
+      "rerank": {
+        "first": 29,
+        "answered": 32,
+        "gained": 0,
+        "lost": 0,
+        "shared_errors": 3
+      },
+      "semantic": {
+        "first": 25,
+        "answered": 29,
+        "gained": 0,
+        "lost": 4,
+        "shared_errors": 3
+      },
+      "fusion": {
+        "first": 28,
+        "answered": 30,
+        "gained": 0,
+        "lost": 1,
+        "shared_errors": 3
+      },
+      "agreement": {
+        "first": 28,
+        "answered": 29,
+        "gained": 0,
+        "lost": 1,
+        "shared_errors": 3
+      }
+    },
+    "classified": 17,
+    "class_answers": 32,
+    "exact": 32
+  },
+  "packages": {
+    "jinja2": {
+      "n": 16,
+      "ranks": {
+        "embed": {
+          "first": 13,
+          "answered": 16,
+          "gained": 0,
+          "lost": 1,
+          "shared_errors": 2
+        },
+        "embed_code": {
+          "first": 15,
+          "answered": 16,
+          "gained": 1,
+          "lost": 0,
+          "shared_errors": 1
+        },
+        "lexical": {
+          "first": 10,
+          "answered": 16,
+          "gained": 0,
+          "lost": 4,
+          "shared_errors": 2
+        },
+        "semantic": {
+          "first": 12,
+          "answered": 16,
+          "gained": 0,
+          "lost": 2,
+          "shared_errors": 2
+        },
+        "rerank": {
+          "first": 14,
+          "answered": 16,
+          "gained": 0,
+          "lost": 0,
+          "shared_errors": 2
+        },
+        "fusion": {
+          "first": 14,
+          "answered": 16,
+          "gained": 0,
+          "lost": 0,
+          "shared_errors": 2
+        },
+        "agreement": {
+          "first": 14,
+          "answered": 15,
+          "gained": 0,
+          "lost": 0,
+          "shared_errors": 2
+        }
+      },
+      "classified": 16,
+      "class_answers": 16,
+      "exact": 16
+    },
+    "packaging": {
+      "n": 16,
+      "ranks": {
+        "embed": {
+          "first": 16,
+          "answered": 16,
+          "gained": 1,
+          "lost": 0,
+          "shared_errors": 0
+        },
+        "embed_code": {
+          "first": 15,
+          "answered": 16,
+          "gained": 1,
+          "lost": 1,
+          "shared_errors": 0
+        },
+        "lexical": {
+          "first": 12,
+          "answered": 16,
+          "gained": 0,
+          "lost": 3,
+          "shared_errors": 1
+        },
+        "rerank": {
+          "first": 15,
+          "answered": 16,
+          "gained": 0,
+          "lost": 0,
+          "shared_errors": 1
+        },
+        "semantic": {
+          "first": 13,
+          "answered": 13,
+          "gained": 0,
+          "lost": 2,
+          "shared_errors": 1
+        },
+        "fusion": {
+          "first": 14,
+          "answered": 14,
+          "gained": 0,
+          "lost": 1,
+          "shared_errors": 1
+        },
+        "agreement": {
+          "first": 14,
+          "answered": 14,
+          "gained": 0,
+          "lost": 1,
+          "shared_errors": 1
+        }
+      },
+      "classified": 1,
+      "class_answers": 16,
+      "exact": 16
+    }
+  },
+  "measurements": [
+    {
+      "package": "packaging",
+      "gold": 10,
+      "answers": {
+        "embed": 10,
+        "embed_code": 10,
+        "lexical": 10,
+        "rerank": 10,
+        "semantic": 10,
+        "fusion": 10,
+        "agreement": 10
+      },
+      "classified": false,
+      "class_answer": true,
+      "exact": true
+    },
+    {
+      "package": "jinja2",
+      "gold": 9,
+      "answers": {
+        "embed": 9,
+        "embed_code": 9,
+        "lexical": 9,
+        "semantic": 9,
+        "rerank": 9,
+        "fusion": 9,
+        "agreement": 9
+      },
+      "classified": true,
+      "class_answer": true,
+      "exact": true
+    },
+    {
+      "package": "packaging",
+      "gold": 2,
+      "answers": {
+        "embed": 2,
+        "embed_code": 2,
+        "lexical": 14,
+        "rerank": 14,
+        "semantic": null,
+        "fusion": null,
+        "agreement": null
+      },
+      "classified": true,
+      "class_answer": true,
+      "exact": true
+    },
+    {
+      "package": "packaging",
+      "gold": 14,
+      "answers": {
+        "embed": 14,
+        "embed_code": 2,
+        "lexical": 14,
+        "semantic": 14,
+        "rerank": 14,
+        "fusion": null,
+        "agreement": null
+      },
+      "classified": false,
+      "class_answer": true,
+      "exact": true
+    },
+    {
+      "package": "jinja2",
+      "gold": 5,
+      "answers": {
+        "embed": 5,
+        "embed_code": 5,
+        "lexical": 5,
+        "rerank": 5,
+        "semantic": 5,
+        "fusion": 5,
+        "agreement": 5
+      },
+      "classified": true,
+      "class_answer": true,
+      "exact": true
+    },
+    {
+      "package": "packaging",
+      "gold": 8,
+      "answers": {
+        "embed": 8,
+        "embed_code": 8,
+        "lexical": 14,
+        "semantic": null,
+        "rerank": 8,
+        "fusion": 8,
+        "agreement": 8
+      },
+      "classified": false,
+      "class_answer": true,
+      "exact": true
+    },
+    {
+      "package": "jinja2",
+      "gold": 3,
+      "answers": {
+        "embed": 3,
+        "embed_code": 3,
+        "lexical": 3,
+        "rerank": 3,
+        "semantic": 3,
+        "fusion": 3,
+        "agreement": 3
+      },
+      "classified": true,
+      "class_answer": true,
+      "exact": true
+    },
+    {
+      "package": "packaging",
+      "gold": 4,
+      "answers": {
+        "embed": 4,
+        "embed_code": 4,
+        "lexical": 4,
+        "semantic": 4,
+        "rerank": 4,
+        "fusion": 4,
+        "agreement": 4
+      },
+      "classified": false,
+      "class_answer": true,
+      "exact": true
+    },
+    {
+      "package": "jinja2",
+      "gold": 6,
+      "answers": {
+        "embed": 6,
+        "embed_code": 6,
+        "lexical": 11,
+        "rerank": 6,
+        "semantic": 11,
+        "fusion": 6,
+        "agreement": 6
+      },
+      "classified": true,
+      "class_answer": true,
+      "exact": true
+    },
+    {
+      "package": "jinja2",
+      "gold": 15,
+      "answers": {
+        "embed": 15,
+        "embed_code": 15,
+        "lexical": 15,
+        "semantic": 15,
+        "rerank": 15,
+        "fusion": 15,
+        "agreement": 15
+      },
+      "classified": true,
+      "class_answer": true,
+      "exact": true
+    },
+    {
+      "package": "jinja2",
+      "gold": 1,
+      "answers": {
+        "embed": 1,
+        "embed_code": 1,
+        "lexical": 10,
+        "rerank": 1,
+        "semantic": 1,
+        "fusion": 1,
+        "agreement": 1
+      },
+      "classified": true,
+      "class_answer": true,
+      "exact": true
+    },
+    {
+      "package": "jinja2",
+      "gold": 13,
+      "answers": {
+        "embed": 13,
+        "embed_code": 13,
+        "lexical": 13,
+        "semantic": 13,
+        "rerank": 13,
+        "fusion": 13,
+        "agreement": 13
+      },
+      "classified": true,
+      "class_answer": true,
+      "exact": true
+    },
+    {
+      "package": "jinja2",
+      "gold": 7,
+      "answers": {
+        "embed": 6,
+        "embed_code": 6,
+        "lexical": 11,
+        "rerank": 6,
+        "semantic": 11,
+        "fusion": 6,
+        "agreement": 6
+      },
+      "classified": true,
+      "class_answer": true,
+      "exact": true
+    },
+    {
+      "package": "packaging",
+      "gold": 11,
+      "answers": {
+        "embed": 11,
+        "embed_code": 11,
+        "lexical": 11,
+        "semantic": 11,
+        "rerank": 11,
+        "fusion": 11,
+        "agreement": 11
+      },
+      "classified": false,
+      "class_answer": true,
+      "exact": true
+    },
+    {
+      "package": "packaging",
+      "gold": 12,
+      "answers": {
+        "embed": 12,
+        "embed_code": 12,
+        "lexical": 12,
+        "rerank": 12,
+        "semantic": 12,
+        "fusion": 12,
+        "agreement": 12
+      },
+      "classified": false,
+      "class_answer": true,
+      "exact": true
+    },
+    {
+      "package": "packaging",
+      "gold": 0,
+      "answers": {
+        "embed": 0,
+        "embed_code": 0,
+        "lexical": 0,
+        "semantic": 0,
+        "rerank": 0,
+        "fusion": 0,
+        "agreement": 0
+      },
+      "classified": false,
+      "class_answer": true,
+      "exact": true
+    },
+    {
+      "package": "packaging",
+      "gold": 12,
+      "answers": {
+        "embed_code": 12,
+        "embed": 12,
+        "lexical": 7,
+        "rerank": 12,
+        "semantic": null,
+        "fusion": 12,
+        "agreement": 12
+      },
+      "classified": false,
+      "class_answer": true,
+      "exact": true
+    },
+    {
+      "package": "packaging",
+      "gold": 13,
+      "answers": {
+        "embed_code": 13,
+        "embed": 13,
+        "lexical": 7,
+        "semantic": 13,
+        "rerank": 13,
+        "fusion": 13,
+        "agreement": 13
+      },
+      "classified": false,
+      "class_answer": true,
+      "exact": true
+    },
+    {
+      "package": "jinja2",
+      "gold": 0,
+      "answers": {
+        "embed_code": 0,
+        "embed": 0,
+        "lexical": 0,
+        "rerank": 0,
+        "semantic": 0,
+        "fusion": 0,
+        "agreement": 0
+      },
+      "classified": true,
+      "class_answer": true,
+      "exact": true
+    },
+    {
+      "package": "jinja2",
+      "gold": 14,
+      "answers": {
+        "embed_code": 14,
+        "embed": 14,
+        "lexical": 14,
+        "semantic": 14,
+        "rerank": 14,
+        "fusion": 14,
+        "agreement": 14
+      },
+      "classified": true,
+      "class_answer": true,
+      "exact": true
+    },
+    {
+      "package": "jinja2",
+      "gold": 5,
+      "answers": {
+        "embed_code": 5,
+        "embed": 5,
+        "lexical": 5,
+        "rerank": 5,
+        "semantic": 5,
+        "fusion": 5,
+        "agreement": 5
+      },
+      "classified": true,
+      "class_answer": true,
+      "exact": true
+    },
+    {
+      "package": "jinja2",
+      "gold": 2,
+      "answers": {
+        "embed_code": 2,
+        "embed": 11,
+        "lexical": 10,
+        "semantic": 2,
+        "rerank": 2,
+        "fusion": 2,
+        "agreement": 2
+      },
+      "classified": true,
+      "class_answer": true,
+      "exact": true
+    },
+    {
+      "package": "packaging",
+      "gold": 1,
+      "answers": {
+        "embed_code": 1,
+        "embed": 1,
+        "lexical": 1,
+        "rerank": 1,
+        "semantic": 1,
+        "fusion": 1,
+        "agreement": 1
+      },
+      "classified": false,
+      "class_answer": true,
+      "exact": true
+    },
+    {
+      "package": "packaging",
+      "gold": 6,
+      "answers": {
+        "embed_code": 6,
+        "embed": 6,
+        "lexical": 6,
+        "semantic": 6,
+        "rerank": 6,
+        "fusion": 6,
+        "agreement": 6
+      },
+      "classified": false,
+      "class_answer": true,
+      "exact": true
+    },
+    {
+      "package": "packaging",
+      "gold": 15,
+      "answers": {
+        "embed_code": 15,
+        "embed": 15,
+        "lexical": 15,
+        "rerank": 15,
+        "semantic": 15,
+        "fusion": 15,
+        "agreement": 15
+      },
+      "classified": false,
+      "class_answer": true,
+      "exact": true
+    },
+    {
+      "package": "jinja2",
+      "gold": 11,
+      "answers": {
+        "embed_code": 11,
+        "embed": 11,
+        "lexical": 11,
+        "semantic": 11,
+        "rerank": 11,
+        "fusion": 11,
+        "agreement": 11
+      },
+      "classified": true,
+      "class_answer": true,
+      "exact": true
+    },
+    {
+      "package": "packaging",
+      "gold": 7,
+      "answers": {
+        "embed_code": 7,
+        "embed": 7,
+        "lexical": 7,
+        "rerank": 7,
+        "semantic": 7,
+        "fusion": 7,
+        "agreement": 7
+      },
+      "classified": false,
+      "class_answer": true,
+      "exact": true
+    },
+    {
+      "package": "jinja2",
+      "gold": 3,
+      "answers": {
+        "embed_code": 3,
+        "embed": 3,
+        "lexical": 10,
+        "semantic": 8,
+        "rerank": 3,
+        "fusion": 3,
+        "agreement": 3
+      },
+      "classified": true,
+      "class_answer": true,
+      "exact": true
+    },
+    {
+      "package": "jinja2",
+      "gold": 4,
+      "answers": {
+        "embed_code": 4,
+        "embed": 14,
+        "lexical": 14,
+        "rerank": 14,
+        "semantic": 14,
+        "fusion": 14,
+        "agreement": null
+      },
+      "classified": true,
+      "class_answer": true,
+      "exact": true
+    },
+    {
+      "package": "jinja2",
+      "gold": 9,
+      "answers": {
+        "embed_code": 9,
+        "embed": 9,
+        "lexical": 9,
+        "semantic": 9,
+        "rerank": 9,
+        "fusion": 9,
+        "agreement": 9
+      },
+      "classified": true,
+      "class_answer": true,
+      "exact": true
+    },
+    {
+      "package": "packaging",
+      "gold": 10,
+      "answers": {
+        "embed_code": 10,
+        "embed": 10,
+        "lexical": 10,
+        "rerank": 10,
+        "semantic": 10,
+        "fusion": 10,
+        "agreement": 10
+      },
+      "classified": false,
+      "class_answer": true,
+      "exact": true
+    },
+    {
+      "package": "packaging",
+      "gold": 8,
+      "answers": {
+        "embed_code": 8,
+        "embed": 8,
+        "lexical": 8,
+        "semantic": 8,
+        "rerank": 8,
+        "fusion": 8,
+        "agreement": 8
+      },
+      "classified": false,
+      "class_answer": true,
+      "exact": true
+    }
+  ],
+  "max_case": 160.22364724002546
+}

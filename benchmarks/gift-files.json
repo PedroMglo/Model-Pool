@@ -1,0 +1,876 @@
+{
+  "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "repository": "https://github.com/SalesforceAIResearch/gift-eval/tree/ba660bb5c2a51e4a823b1fce8ac4b413224f4c55",
+  "dataset": "https://huggingface.co/datasets/Salesforce/GiftEval/tree/30841734ac5cfddbd0c3bad6d09d2b6b32becbb0",
+  "license_card": "Apache-2.0",
+  "configurations": "f76c589a64440e7c9f4ea2a9083aaa409dc61a38a3e2eef37795d26a2f011f70",
+  "reader": "5a3ddfd9701418a43a8a8a15090b6e654645888cdd36912e65fd4a48608da35c",
+  "adapter": "388e91bd9df943acd36a3c97e46bd21f33d038396ff7aec70bc346f195f3d597",
+  "windows": "M4: 1. Others: ceil(0.1 * minimum length / horizon) clipped to 1..20. Gap equals horizon.",
+  "entries": {
+    "bitbrains_fast_storage/5T/long": {
+      "domain": "Web/CloudOps",
+      "variates": 2,
+      "horizon": 720,
+      "excluded": [
+        "multivariate",
+        "horizon"
+      ]
+    },
+    "bitbrains_fast_storage/5T/medium": {
+      "domain": "Web/CloudOps",
+      "variates": 2,
+      "horizon": 480,
+      "excluded": [
+        "multivariate",
+        "horizon"
+      ]
+    },
+    "bitbrains_fast_storage/5T/short": {
+      "domain": "Web/CloudOps",
+      "variates": 2,
+      "horizon": 48,
+      "excluded": [
+        "multivariate",
+        "horizon"
+      ]
+    },
+    "bitbrains_fast_storage/H/short": {
+      "domain": "Web/CloudOps",
+      "variates": 2,
+      "horizon": 48,
+      "excluded": [
+        "multivariate",
+        "horizon"
+      ]
+    },
+    "bitbrains_rnd/5T/long": {
+      "domain": "Web/CloudOps",
+      "variates": 2,
+      "horizon": 720,
+      "excluded": [
+        "multivariate",
+        "horizon"
+      ]
+    },
+    "bitbrains_rnd/5T/medium": {
+      "domain": "Web/CloudOps",
+      "variates": 2,
+      "horizon": 480,
+      "excluded": [
+        "multivariate",
+        "horizon"
+      ]
+    },
+    "bitbrains_rnd/5T/short": {
+      "domain": "Web/CloudOps",
+      "variates": 2,
+      "horizon": 48,
+      "excluded": [
+        "multivariate",
+        "horizon"
+      ]
+    },
+    "bitbrains_rnd/H/short": {
+      "domain": "Web/CloudOps",
+      "variates": 2,
+      "horizon": 48,
+      "excluded": [
+        "multivariate",
+        "horizon"
+      ]
+    },
+    "bizitobs_application/10S/long": {
+      "domain": "Web/CloudOps",
+      "variates": 2,
+      "horizon": 900,
+      "excluded": [
+        "multivariate",
+        "horizon"
+      ]
+    },
+    "bizitobs_application/10S/medium": {
+      "domain": "Web/CloudOps",
+      "variates": 2,
+      "horizon": 600,
+      "excluded": [
+        "multivariate",
+        "horizon"
+      ]
+    },
+    "bizitobs_application/10S/short": {
+      "domain": "Web/CloudOps",
+      "variates": 2,
+      "horizon": 60,
+      "excluded": [
+        "multivariate",
+        "horizon"
+      ]
+    },
+    "bizitobs_l2c/5T/long": {
+      "domain": "Web/CloudOps",
+      "variates": 7,
+      "horizon": 720,
+      "excluded": [
+        "multivariate",
+        "horizon"
+      ]
+    },
+    "bizitobs_l2c/5T/medium": {
+      "domain": "Web/CloudOps",
+      "variates": 7,
+      "horizon": 480,
+      "excluded": [
+        "multivariate",
+        "horizon"
+      ]
+    },
+    "bizitobs_l2c/5T/short": {
+      "domain": "Web/CloudOps",
+      "variates": 7,
+      "horizon": 48,
+      "excluded": [
+        "multivariate",
+        "horizon"
+      ]
+    },
+    "bizitobs_l2c/H/long": {
+      "domain": "Web/CloudOps",
+      "variates": 7,
+      "horizon": 720,
+      "excluded": [
+        "multivariate",
+        "horizon"
+      ]
+    },
+    "bizitobs_l2c/H/medium": {
+      "domain": "Web/CloudOps",
+      "variates": 7,
+      "horizon": 480,
+      "excluded": [
+        "multivariate",
+        "horizon"
+      ]
+    },
+    "bizitobs_l2c/H/short": {
+      "domain": "Web/CloudOps",
+      "variates": 7,
+      "horizon": 48,
+      "excluded": [
+        "multivariate",
+        "horizon"
+      ]
+    },
+    "bizitobs_service/10S/long": {
+      "domain": "Web/CloudOps",
+      "variates": 2,
+      "horizon": 900,
+      "excluded": [
+        "multivariate",
+        "horizon"
+      ]
+    },
+    "bizitobs_service/10S/medium": {
+      "domain": "Web/CloudOps",
+      "variates": 2,
+      "horizon": 600,
+      "excluded": [
+        "multivariate",
+        "horizon"
+      ]
+    },
+    "bizitobs_service/10S/short": {
+      "domain": "Web/CloudOps",
+      "variates": 2,
+      "horizon": 60,
+      "excluded": [
+        "multivariate",
+        "horizon"
+      ]
+    },
+    "car_parts/M/short": {
+      "domain": "Sales",
+      "variates": 1,
+      "horizon": 12,
+      "excluded": [],
+      "file": "car_parts_with_missing/data-00000-of-00001.arrow",
+      "sha256": "78ea2e9ed786061c2c2c723f265bd61dcba8b316a0a6b9d39366ccf1ca26245a",
+      "size": 615736,
+      "overlap": null
+    },
+    "covid_deaths/D/short": {
+      "domain": "Healthcare",
+      "variates": 1,
+      "horizon": 30,
+      "excluded": [],
+      "file": "covid_deaths/data-00000-of-00001.arrow",
+      "sha256": "867d9fda8f2bead714a4a4878d80c7383164243c5be5c93bb8061cd2e60cfbd1",
+      "size": 233144,
+      "overlap": null
+    },
+    "electricity/15T/long": {
+      "domain": "Energy",
+      "variates": 1,
+      "horizon": 720,
+      "excluded": [
+        "horizon"
+      ]
+    },
+    "electricity/15T/medium": {
+      "domain": "Energy",
+      "variates": 1,
+      "horizon": 480,
+      "excluded": [
+        "horizon"
+      ]
+    },
+    "electricity/15T/short": {
+      "domain": "Energy",
+      "variates": 1,
+      "horizon": 48,
+      "excluded": [
+        "horizon"
+      ]
+    },
+    "electricity/D/short": {
+      "domain": "Energy",
+      "variates": 1,
+      "horizon": 30,
+      "excluded": [],
+      "file": "electricity/D/data-00000-of-00001.arrow",
+      "sha256": "0777d34b46e892157ff46ee0f0d9f3166b7ccd4579f20a55346a81430e942e43",
+      "size": 2173304,
+      "overlap": "Q01"
+    },
+    "electricity/H/long": {
+      "domain": "Energy",
+      "variates": 1,
+      "horizon": 720,
+      "excluded": [
+        "horizon"
+      ]
+    },
+    "electricity/H/medium": {
+      "domain": "Energy",
+      "variates": 1,
+      "horizon": 480,
+      "excluded": [
+        "horizon"
+      ]
+    },
+    "electricity/H/short": {
+      "domain": "Energy",
+      "variates": 1,
+      "horizon": 48,
+      "excluded": [
+        "horizon"
+      ]
+    },
+    "electricity/W/short": {
+      "domain": "Energy",
+      "variates": 1,
+      "horizon": 8,
+      "excluded": [],
+      "file": "electricity/W/data-00000-of-00001.arrow",
+      "sha256": "e8158126a2d15fc985d69290c68ca04940684c02bacb70bff421dd2bd947a2f8",
+      "size": 320344,
+      "overlap": "Q01"
+    },
+    "ett1/15T/long": {
+      "domain": "Energy",
+      "variates": 7,
+      "horizon": 720,
+      "excluded": [
+        "multivariate",
+        "horizon"
+      ]
+    },
+    "ett1/15T/medium": {
+      "domain": "Energy",
+      "variates": 7,
+      "horizon": 480,
+      "excluded": [
+        "multivariate",
+        "horizon"
+      ]
+    },
+    "ett1/15T/short": {
+      "domain": "Energy",
+      "variates": 7,
+      "horizon": 48,
+      "excluded": [
+        "multivariate",
+        "horizon"
+      ]
+    },
+    "ett1/D/short": {
+      "domain": "Energy",
+      "variates": 7,
+      "horizon": 30,
+      "excluded": [
+        "multivariate"
+      ]
+    },
+    "ett1/H/long": {
+      "domain": "Energy",
+      "variates": 7,
+      "horizon": 720,
+      "excluded": [
+        "multivariate",
+        "horizon"
+      ]
+    },
+    "ett1/H/medium": {
+      "domain": "Energy",
+      "variates": 7,
+      "horizon": 480,
+      "excluded": [
+        "multivariate",
+        "horizon"
+      ]
+    },
+    "ett1/H/short": {
+      "domain": "Energy",
+      "variates": 7,
+      "horizon": 48,
+      "excluded": [
+        "multivariate",
+        "horizon"
+      ]
+    },
+    "ett1/W/short": {
+      "domain": "Energy",
+      "variates": 7,
+      "horizon": 8,
+      "excluded": [
+        "multivariate"
+      ]
+    },
+    "ett2/15T/long": {
+      "domain": "Energy",
+      "variates": 7,
+      "horizon": 720,
+      "excluded": [
+        "multivariate",
+        "horizon"
+      ]
+    },
+    "ett2/15T/medium": {
+      "domain": "Energy",
+      "variates": 7,
+      "horizon": 480,
+      "excluded": [
+        "multivariate",
+        "horizon"
+      ]
+    },
+    "ett2/15T/short": {
+      "domain": "Energy",
+      "variates": 7,
+      "horizon": 48,
+      "excluded": [
+        "multivariate",
+        "horizon"
+      ]
+    },
+    "ett2/D/short": {
+      "domain": "Energy",
+      "variates": 7,
+      "horizon": 30,
+      "excluded": [
+        "multivariate"
+      ]
+    },
+    "ett2/H/long": {
+      "domain": "Energy",
+      "variates": 7,
+      "horizon": 720,
+      "excluded": [
+        "multivariate",
+        "horizon"
+      ]
+    },
+    "ett2/H/medium": {
+      "domain": "Energy",
+      "variates": 7,
+      "horizon": 480,
+      "excluded": [
+        "multivariate",
+        "horizon"
+      ]
+    },
+    "ett2/H/short": {
+      "domain": "Energy",
+      "variates": 7,
+      "horizon": 48,
+      "excluded": [
+        "multivariate",
+        "horizon"
+      ]
+    },
+    "ett2/W/short": {
+      "domain": "Energy",
+      "variates": 7,
+      "horizon": 8,
+      "excluded": [
+        "multivariate"
+      ]
+    },
+    "hierarchical_sales/D/short": {
+      "domain": "Sales",
+      "variates": 1,
+      "horizon": 30,
+      "excluded": [],
+      "file": "hierarchical_sales/D/data-00000-of-00001.arrow",
+      "sha256": "62312a9c3a21f52682081a79ae702950f7f6ec984df4f385336329b9238ca156",
+      "size": 865936,
+      "overlap": null
+    },
+    "hierarchical_sales/W/short": {
+      "domain": "Sales",
+      "variates": 1,
+      "horizon": 8,
+      "excluded": [],
+      "file": "hierarchical_sales/W/data-00000-of-00001.arrow",
+      "sha256": "6a47cc27c6051ae83b0007d7439557032ecbf2840f4341c348e8e2c3bc78b564",
+      "size": 127728,
+      "overlap": null
+    },
+    "hospital/M/short": {
+      "domain": "Healthcare",
+      "variates": 1,
+      "horizon": 12,
+      "excluded": [],
+      "file": "hospital/data-00000-of-00001.arrow",
+      "sha256": "761494d348761856659fc901d9c509b6564af87fc9e1b165c703cec6086e332e",
+      "size": 277792,
+      "overlap": null
+    },
+    "jena_weather/10T/long": {
+      "domain": "Nature",
+      "variates": 21,
+      "horizon": 720,
+      "excluded": [
+        "multivariate",
+        "horizon"
+      ]
+    },
+    "jena_weather/10T/medium": {
+      "domain": "Nature",
+      "variates": 21,
+      "horizon": 480,
+      "excluded": [
+        "multivariate",
+        "horizon"
+      ]
+    },
+    "jena_weather/10T/short": {
+      "domain": "Nature",
+      "variates": 21,
+      "horizon": 48,
+      "excluded": [
+        "multivariate",
+        "horizon"
+      ]
+    },
+    "jena_weather/D/short": {
+      "domain": "Nature",
+      "variates": 21,
+      "horizon": 30,
+      "excluded": [
+        "multivariate"
+      ]
+    },
+    "jena_weather/H/long": {
+      "domain": "Nature",
+      "variates": 21,
+      "horizon": 720,
+      "excluded": [
+        "multivariate",
+        "horizon"
+      ]
+    },
+    "jena_weather/H/medium": {
+      "domain": "Nature",
+      "variates": 21,
+      "horizon": 480,
+      "excluded": [
+        "multivariate",
+        "horizon"
+      ]
+    },
+    "jena_weather/H/short": {
+      "domain": "Nature",
+      "variates": 21,
+      "horizon": 48,
+      "excluded": [
+        "multivariate",
+        "horizon"
+      ]
+    },
+    "kdd_cup_2018/D/short": {
+      "domain": "Nature",
+      "variates": 1,
+      "horizon": 30,
+      "excluded": [],
+      "file": "kdd_cup_2018_with_missing/D/data-00000-of-00001.arrow",
+      "sha256": "62b886fc133acadb6c0691c2fd2fad13f43597b6d052bdc57a5a36193305fc43",
+      "size": 498840,
+      "overlap": null
+    },
+    "kdd_cup_2018/H/long": {
+      "domain": "Nature",
+      "variates": 1,
+      "horizon": 720,
+      "excluded": [
+        "horizon"
+      ]
+    },
+    "kdd_cup_2018/H/medium": {
+      "domain": "Nature",
+      "variates": 1,
+      "horizon": 480,
+      "excluded": [
+        "horizon"
+      ]
+    },
+    "kdd_cup_2018/H/short": {
+      "domain": "Nature",
+      "variates": 1,
+      "horizon": 48,
+      "excluded": [
+        "horizon"
+      ]
+    },
+    "loop_seattle/5T/long": {
+      "domain": "Transport",
+      "variates": 1,
+      "horizon": 720,
+      "excluded": [
+        "horizon"
+      ]
+    },
+    "loop_seattle/5T/medium": {
+      "domain": "Transport",
+      "variates": 1,
+      "horizon": 480,
+      "excluded": [
+        "horizon"
+      ]
+    },
+    "loop_seattle/5T/short": {
+      "domain": "Transport",
+      "variates": 1,
+      "horizon": 48,
+      "excluded": [
+        "horizon"
+      ]
+    },
+    "loop_seattle/D/short": {
+      "domain": "Transport",
+      "variates": 1,
+      "horizon": 30,
+      "excluded": [],
+      "file": "LOOP_SEATTLE/D/data-00000-of-00001.arrow",
+      "sha256": "221985fb0af982975cef73ed68108da4a375f41aa7e3c3ce5defa52774a073c0",
+      "size": 480248,
+      "overlap": null
+    },
+    "loop_seattle/H/long": {
+      "domain": "Transport",
+      "variates": 1,
+      "horizon": 720,
+      "excluded": [
+        "horizon"
+      ]
+    },
+    "loop_seattle/H/medium": {
+      "domain": "Transport",
+      "variates": 1,
+      "horizon": 480,
+      "excluded": [
+        "horizon"
+      ]
+    },
+    "loop_seattle/H/short": {
+      "domain": "Transport",
+      "variates": 1,
+      "horizon": 48,
+      "excluded": [
+        "horizon"
+      ]
+    },
+    "m4_daily/D/short": {
+      "domain": "Econ/Fin",
+      "variates": 1,
+      "horizon": 14,
+      "excluded": [],
+      "file": "m4_daily/data-00000-of-00001.arrow",
+      "sha256": "bb82fc356772441f3354ba9d74aaa7288db2d7e589d5e62b43b8a87736bc47e2",
+      "size": 40202512,
+      "overlap": "Q04"
+    },
+    "m4_hourly/H/short": {
+      "domain": "Econ/Fin",
+      "variates": 1,
+      "horizon": 48,
+      "excluded": [
+        "horizon"
+      ]
+    },
+    "m4_monthly/M/short": {
+      "domain": "Econ/Fin",
+      "variates": 1,
+      "horizon": 18,
+      "excluded": [],
+      "file": "m4_monthly/data-00000-of-00001.arrow",
+      "sha256": "cc6e94232aa23146a89c5cf3e43d71f9e69c7040febeb9017d4d6a1dacb19b63",
+      "size": 46242056,
+      "overlap": "Q04"
+    },
+    "m4_quarterly/Q/short": {
+      "domain": "Econ/Fin",
+      "variates": 1,
+      "horizon": 8,
+      "excluded": [],
+      "file": "m4_quarterly/data-00000-of-00001.arrow",
+      "sha256": "e0daa4b4440478a1e127c5f5e4b9b9b411de60c272fb4123e95a0793ab5926f0",
+      "size": 10343408,
+      "overlap": "Q04"
+    },
+    "m4_weekly/W/short": {
+      "domain": "Econ/Fin",
+      "variates": 1,
+      "horizon": 13,
+      "excluded": [],
+      "file": "m4_weekly/data-00000-of-00001.arrow",
+      "sha256": "eebf2b0a90f853dd487480b0a2af453e9948afbd9d55e6ff7f1eee95ff5f8c90",
+      "size": 1497280,
+      "overlap": "Q04"
+    },
+    "m4_yearly/A/short": {
+      "domain": "Econ/Fin",
+      "variates": 1,
+      "horizon": 6,
+      "excluded": [],
+      "file": "m4_yearly/data-00000-of-00001.arrow",
+      "sha256": "8eeb5cb0ea6ab47ee442f57c74d31fcba2c2060afd7af3f15e89a5cf2931f1fe",
+      "size": 4068256,
+      "overlap": "Q04"
+    },
+    "m_dense/D/short": {
+      "domain": "Transport",
+      "variates": 1,
+      "horizon": 30,
+      "excluded": [],
+      "file": "M_DENSE/D/data-00000-of-00001.arrow",
+      "sha256": "877e2bee9af3ec32d6cb8b05baf6e826f3ea1b764a21c2b691eee6214729f30b",
+      "size": 703800,
+      "overlap": null
+    },
+    "m_dense/H/long": {
+      "domain": "Transport",
+      "variates": 1,
+      "horizon": 720,
+      "excluded": [
+        "horizon"
+      ]
+    },
+    "m_dense/H/medium": {
+      "domain": "Transport",
+      "variates": 1,
+      "horizon": 480,
+      "excluded": [
+        "horizon"
+      ]
+    },
+    "m_dense/H/short": {
+      "domain": "Transport",
+      "variates": 1,
+      "horizon": 48,
+      "excluded": [
+        "horizon"
+      ]
+    },
+    "restaurant/D/short": {
+      "domain": "Sales",
+      "variates": 1,
+      "horizon": 30,
+      "excluded": [],
+      "file": "restaurant/data-00000-of-00001.arrow",
+      "sha256": "b53da5e2af5dc2ec61a3ddd9b828eb392b60f8068bd94961d206477f4409ac6d",
+      "size": 1191320,
+      "overlap": null
+    },
+    "saugeen/D/short": {
+      "domain": "Nature",
+      "variates": 1,
+      "horizon": 30,
+      "excluded": [],
+      "file": "saugeenday/D/data-00000-of-00001.arrow",
+      "sha256": "94d1adf6571e606c8d22784253335b38cb23854983b9c374d04285a233f8d0e7",
+      "size": 96016,
+      "overlap": null
+    },
+    "saugeen/M/short": {
+      "domain": "Nature",
+      "variates": 1,
+      "horizon": 12,
+      "excluded": [],
+      "file": "saugeenday/M/data-00000-of-00001.arrow",
+      "sha256": "a25eb381ac7e638947899d436fc493939d107e990517b6fa99a026bacd3f9007",
+      "size": 4168,
+      "overlap": null
+    },
+    "saugeen/W/short": {
+      "domain": "Nature",
+      "variates": 1,
+      "horizon": 8,
+      "excluded": [],
+      "file": "saugeenday/W/data-00000-of-00001.arrow",
+      "sha256": "7dda283290f8788321a2142ac1642ddb7b75520f8f11a891e2d338e19889ef62",
+      "size": 14616,
+      "overlap": null
+    },
+    "solar/10T/long": {
+      "domain": "Energy",
+      "variates": 1,
+      "horizon": 720,
+      "excluded": [
+        "horizon"
+      ]
+    },
+    "solar/10T/medium": {
+      "domain": "Energy",
+      "variates": 1,
+      "horizon": 480,
+      "excluded": [
+        "horizon"
+      ]
+    },
+    "solar/10T/short": {
+      "domain": "Energy",
+      "variates": 1,
+      "horizon": 48,
+      "excluded": [
+        "horizon"
+      ]
+    },
+    "solar/D/short": {
+      "domain": "Energy",
+      "variates": 1,
+      "horizon": 30,
+      "excluded": [],
+      "file": "solar/D/data-00000-of-00001.arrow",
+      "sha256": "783d4671a159fb4150a0cc3105e192846dc759f3be204d8bad95aa13d428b578",
+      "size": 204912,
+      "overlap": null
+    },
+    "solar/H/long": {
+      "domain": "Energy",
+      "variates": 1,
+      "horizon": 720,
+      "excluded": [
+        "horizon"
+      ]
+    },
+    "solar/H/medium": {
+      "domain": "Energy",
+      "variates": 1,
+      "horizon": 480,
+      "excluded": [
+        "horizon"
+      ]
+    },
+    "solar/H/short": {
+      "domain": "Energy",
+      "variates": 1,
+      "horizon": 48,
+      "excluded": [
+        "horizon"
+      ]
+    },
+    "solar/W/short": {
+      "domain": "Energy",
+      "variates": 1,
+      "horizon": 8,
+      "excluded": [],
+      "file": "solar/W/data-00000-of-00001.arrow",
+      "sha256": "66880fe5f2cbb0bc3af42cf96ba2a68faa631a45f41cf739f42908bfe84e90e8",
+      "size": 33928,
+      "overlap": null
+    },
+    "sz_taxi/15T/long": {
+      "domain": "Transport",
+      "variates": 1,
+      "horizon": 720,
+      "excluded": [
+        "horizon"
+      ]
+    },
+    "sz_taxi/15T/medium": {
+      "domain": "Transport",
+      "variates": 1,
+      "horizon": 480,
+      "excluded": [
+        "horizon"
+      ]
+    },
+    "sz_taxi/15T/short": {
+      "domain": "Transport",
+      "variates": 1,
+      "horizon": 48,
+      "excluded": [
+        "horizon"
+      ]
+    },
+    "sz_taxi/H/short": {
+      "domain": "Transport",
+      "variates": 1,
+      "horizon": 48,
+      "excluded": [
+        "horizon"
+      ]
+    },
+    "temperature_rain/D/short": {
+      "domain": "Nature",
+      "variates": 1,
+      "horizon": 30,
+      "excluded": [],
+      "file": "temperature_rain_with_missing/data-00000-of-00001.arrow",
+      "sha256": "334ad5eb89f1995ca243bf00ef438d6edbef62ea9de5d2618e5ffecd9bf92dd0",
+      "size": 93877208,
+      "overlap": null
+    },
+    "us_births/D/short": {
+      "domain": "Healthcare",
+      "variates": 1,
+      "horizon": 30,
+      "excluded": [],
+      "file": "us_births/D/data-00000-of-00001.arrow",
+      "sha256": "c72c9ec4a8840eb79d876aaec0dd4ca0ea57fd53d264039bd9cd4b0e5c667b13",
+      "size": 30272,
+      "overlap": null
+    },
+    "us_births/M/short": {
+      "domain": "Healthcare",
+      "variates": 1,
+      "horizon": 12,
+      "excluded": [],
+      "file": "us_births/M/data-00000-of-00001.arrow",
+      "sha256": "5943dd99dc5140d75544236c21cccf775b38a3f9e9ce7bdc16a0bf1286231110",
+      "size": 2008,
+      "overlap": null
+    },
+    "us_births/W/short": {
+      "domain": "Healthcare",
+      "variates": 1,
+      "horizon": 8,
+      "excluded": [],
+      "file": "us_births/W/data-00000-of-00001.arrow",
+      "sha256": "26fba0a8a5afe8773c9a749671859306d6ba5f2dfd922e98b645226a600884e2",
+      "size": 5224,
+      "overlap": null
+    }
+  }
+}

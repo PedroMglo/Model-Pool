@@ -1,0 +1,33 @@
+{
+  "case_seconds": 1200,
+  "diagnostic": "30a2a8e2b21c024dce56ee496e043adc78089b12501008127abae72095557f64",
+  "engine": "ea3e7786ed3891b0d77d81b1b24ed3162717d270cfe41a792e78ee8bbfe95334",
+  "files": {
+    "benchmarks/paired.py": "ee9014bfa4bc4918b30dd8bed73a5e658c404b1938ca7122a8039216bfe34516",
+    "benchmarks/peer_passages.py": "4f681072af3c34b6e357e8dbc0cd0ad0702e8d2d8f718746746ae87a18fe793f",
+    "examples/passage_review.py": "4cc92ebe44dd50947c16aaa282f84d3d402ef7d1390b97c62780c6549f1d2794",
+    "examples/peer_review.py": "7fd5861c5335b96cafd5f518c3674290e23ab147b107dbc2b99d35a260ed708a"
+  },
+  "hardware": "248cd6cb9410d3e66cdc642e837c7c6aee5009e0dfe7f05a6da70b30e93b1391",
+  "jobs": 2,
+  "network": {
+    "external_ipv6_routes": 0,
+    "interfaces": [
+      "lo"
+    ],
+    "ipv4_routes": 0
+  },
+  "pairs": 192,
+  "parent": "af9fef4752168f726b563eb61b19e0e94217995a72a0ade6787b778109251746",
+  "partition": "69ee00fa82c0337b53325290ad4d529a910325495a29a440342140b95a9bc6af",
+  "policy": {
+    "max_mib": 3500,
+    "max_seconds": 120,
+    "max_steps": 3,
+    "max_threads": 1
+  },
+  "primary": "Per language compare preferred_supported (E5 first, confirmed by BM25 or MiniLM when called) with preferred_lexical (E5 and BM25). Cost ten per wrong suggestion, one per abstention. Report whether coverage grows, cost decreases and observed precision reaches 98% in each language.",
+  "scope": "Diagnostic transfer within one corpus on different source links. Earlier alignment used questions. Same-language alternative pools overlap within cohort. Neither independent origins nor verification. No retries or promotion.",
+  "secondary": "Always withhold, E5 alone, adaptive unique, supported and unanimous. Cost one and fifty. Conditional results by actual second calls. Single adaptive request shared across policies. No timing inferred for controls.",
+  "selection": "Exclude every link whose passage occurred as candidate, correct or distractor, in either language of the 48-pair diagnostic. All remaining links. One paired question per link by hash, seven BM25 alternatives in the remaining pool."
+}

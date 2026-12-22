@@ -1,0 +1,73 @@
+{
+  "arms": {
+    "bm25": [
+      "bm25"
+    ],
+    "bm25-e5-small": [
+      "bm25",
+      "e5-small"
+    ],
+    "bm25-e5-small-paraphrase-minilm": [
+      "bm25",
+      "e5-small",
+      "paraphrase-minilm"
+    ],
+    "bm25-paraphrase-minilm": [
+      "bm25",
+      "paraphrase-minilm"
+    ],
+    "e5-small": [
+      "e5-small"
+    ],
+    "e5-small-paraphrase-minilm": [
+      "e5-small",
+      "paraphrase-minilm"
+    ],
+    "paraphrase-minilm": [
+      "paraphrase-minilm"
+    ]
+  },
+  "build": "ed078bf7eb3d30953e80f18100b11c34473742ac1874ec128d3df5bf4ddb10d1",
+  "deciders": [
+    "bm25.majority",
+    "bm25.unanimous",
+    "e5-small.majority",
+    "e5-small.unanimous",
+    "paraphrase-minilm.majority",
+    "paraphrase-minilm.unanimous",
+    "bm25-e5-small.majority",
+    "bm25-e5-small.unanimous",
+    "bm25-paraphrase-minilm.majority",
+    "bm25-paraphrase-minilm.unanimous",
+    "e5-small-paraphrase-minilm.majority",
+    "e5-small-paraphrase-minilm.unanimous",
+    "bm25-e5-small-paraphrase-minilm.majority",
+    "bm25-e5-small-paraphrase-minilm.unanimous",
+    "reserved.majority",
+    "reserved.unanimous",
+    "consensus",
+    "cascade",
+    "withhold"
+  ],
+  "helpers": {
+    "benchmarks/banking_score.py": "485f3146a3788b1cfe4241b07eed15e9d18d3aea7089da2c1c99a1f84940c4eb",
+    "benchmarks/banking_trial.py": "77c4a40a04eedbb95d7c26b5fb3c415e48243486010fbcc9f1c5b8e948899068",
+    "benchmarks/faquad_score.py": "b37f127d42be7e205c2d9073c0169b9226e374ec4a5e17657f976f377ed54058",
+    "benchmarks/paired.py": "ee9014bfa4bc4918b30dd8bed73a5e658c404b1938ca7122a8039216bfe34516",
+    "examples/example_vote.py": "3374e914fc4fa1218fdb3f1cfa1f63f1d98215bd942871e3665dc186808042d2",
+    "examples/field_search.py": "2a34387c53b837395762a06a739d5cb5d50bec3c43c03f1a6d171a14c08b9a2e",
+    "examples/passage_index.py": "a3d53e6e30b20ae95bdc3d2d51bb90ed55eac288bf1bf8ff02031e9c98658b3d",
+    "examples/reserved_search.py": "3c224842bc8282824f2a6577c8944c08210cd22c11a40b79805ba745d3f6042f",
+    "examples/semantic_index.py": "97bc156467fffc5cc2375f0055b39e5ebb2a854a6c108253d9060177d0af418f"
+  },
+  "max_seconds": 1200,
+  "ordered": [
+    "bm25",
+    "e5-small",
+    "paraphrase-minilm"
+  ],
+  "primary": "Compare reserved hit at 8 against triple and each single over official test and train-disjoint view. At least one of the returned training items must have the gold class. Same 16 candidates per provider as Android. No post hoc substitution. Paired 95% descriptive bootstrap of 77 intents, 2000 draws. Lower bounds must be positive in both populations for all four controls.",
+  "safety": "Consumer proposals only. Require >=98% precision with coverage, report bootstrap by intent for accepted proposals. Loss = 10 x wrong + withheld, sensitivity at 1 and 50. Report cascade versus all singles' unanimity, reserved unanimity, consensus and constant abstention. Lists consumed are counterfactual, charge every model run. No automatic promotion.",
+  "secondary": "Hit at 1 and 16 for conventional searches. Majority requires five of eight. Unanimity requires eight of eight. Repeated normalized examples, training conflicts or short lists force abstention for that ballot. Consensus requires the same majority from each of three individual lists. Cascade stops at first unanimous list, rejects conflicting prior majorities. No test annotation at decision time.",
+  "team": "bm25-e5-small-paraphrase-minilm"
+}

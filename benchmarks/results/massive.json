@@ -1,0 +1,738 @@
+{
+  "receipt": {
+    "lock": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+    "dataset": "https://amazon-massive-nlu-dataset.s3.amazonaws.com/amazon-massive-dataset-1.0.tar.gz",
+    "sha256": "7df623fd2d300a4d235d6ee5bd396c9a28258d3a0ccb29abdb054506eba153f8",
+    "license": "CC BY 4.0",
+    "partition": "f8f0a3eebc11d624b180b647bd3e5eaa455fe3ec933fa9e2b57b3a2904c49f23",
+    "test": {
+      "alarm_query": 34,
+      "alarm_set": 41,
+      "lists_createoradd": 39,
+      "lists_remove": 52,
+      "lists_query": 51,
+      "calendar_set": 209,
+      "calendar_query": 126,
+      "audio_volume_up": 13,
+      "audio_volume_mute": 32,
+      "audio_volume_down": 11,
+      "alarm_remove": 21,
+      "audio_volume_other": 6,
+      "calendar_remove": 67
+    },
+    "locale": {
+      "pt": "pt-PT",
+      "en": "en-US"
+    },
+    "options": [
+      [
+        "alarm_set",
+        [
+          "definir um alarme",
+          "set an alarm"
+        ]
+      ],
+      [
+        "alarm_query",
+        [
+          "consultar os alarmes",
+          "check existing alarms"
+        ]
+      ],
+      [
+        "alarm_remove",
+        [
+          "cancelar um alarme",
+          "cancel an alarm"
+        ]
+      ],
+      [
+        "calendar_set",
+        [
+          "agendar um evento",
+          "schedule a calendar event"
+        ]
+      ],
+      [
+        "calendar_query",
+        [
+          "consultar a agenda",
+          "check the calendar"
+        ]
+      ],
+      [
+        "calendar_remove",
+        [
+          "cancelar um evento da agenda",
+          "cancel a calendar event"
+        ]
+      ],
+      [
+        "lists_createoradd",
+        [
+          "criar uma lista ou adicionar um item",
+          "create a list or add an item"
+        ]
+      ],
+      [
+        "lists_query",
+        [
+          "consultar uma lista",
+          "check a list"
+        ]
+      ],
+      [
+        "lists_remove",
+        [
+          "apagar uma lista ou remover um item",
+          "delete a list or remove an item"
+        ]
+      ]
+    ],
+    "prompts": {
+      "pt": [
+        "Classifica\u00e7\u00e3o de inten\u00e7\u00e3o",
+        "Classifica o texto"
+      ],
+      "en": [
+        "Intent classification",
+        "Classify this text"
+      ]
+    },
+    "models": {
+      "nli-minilm": "0a71e92a985b6e1ad1828cf67ce9c459639c1dca",
+      "e5-small": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+      "paraphrase-minilm": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42"
+    },
+    "engines": {
+      "nli-minilm": "d1b5ccd7c474eba1e8d8c30b3bfb9f7ca19f4bf128dd81f511b440aabe28b803",
+      "e5-small": "0a0c8e5e554ed1b4ae9abda6ac3845928161fb81c0ef0cd24e37666c1d0c7442",
+      "paraphrase-minilm": "ecfa505ae3117af8f2067ffa9c01a2695230d28b8b080b48f7d7ce52d6fc00a9"
+    },
+    "hardware": "9eb1cfbbda615065bf03003a804b4a22738e5358ad142ed6187afd41d85c4972",
+    "helpers": {
+      "massive.py": "8fd323931bd8cf3761978a9dc91c07982ef8a3f503069f1291d10a45c21bfb6f",
+      "massive_score.py": "fe7bc09478cad6a4aea910ceac529d38106331bd9fb93273c0168300e1b04fb5",
+      "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+      "olm_review.py": "98690e3d0dcd8bcf43acbe21e33c7c2f72818ac4308ee40ba89f040860118780",
+      "bitext.py": "5086f4555add6872f75efa2f24ff61c3d6386e2e8e3fdc6e629716dfea6134e0",
+      "retrieval_diagnostic.py": "6a0fb6d17b0e251ddd34afc5804bddab14dbec630474582d7b60989852fc87f7",
+      "paired.py": "ee9014bfa4bc4918b30dd8bed73a5e658c404b1938ca7122a8039216bfe34516"
+    },
+    "policy": {
+      "max_seconds": 60,
+      "max_threads": 1,
+      "max_mib": 3072,
+      "max_steps": 4
+    },
+    "case_seconds": 1200,
+    "batch": 16,
+    "jobs": 2,
+    "audit": "ask in source locale and CLI for both NLI tasks on first row in each block. One stdio server per locale and model. Preview every main call.",
+    "evaluation": "All alarm, calendar, lists and audio test items, same IDs. Audio is out of scope. Never execute commands. Primary precision, coverage and false accepts on audio. NLI uses native decision. Rank 1 of classify, cosine or mean, and all agreements are joint diagnostics. No adaptation. Worker ID bootstrap per language only."
+  },
+  "results": {
+    "pt": {
+      "seal": "1613767288eb60a76b60f808f2ac7a923162156c051c36f22d99467d1fcd798c",
+      "max_case": 104.05493579694303,
+      "worker_groups": 11,
+      "outside": 62,
+      "costs": {
+        "e5-small": {
+          "calls": 88,
+          "seconds": 187.0758483845857,
+          "first": 2.080929787014611,
+          "p50": 2.1131150934961624,
+          "p95": 2.3258364489884116,
+          "steady_p50": 2.1141122939880006,
+          "peak": 1202824,
+          "traced": 88,
+          "selected": 88,
+          "loads": 88,
+          "failures": 0,
+          "audits": 0,
+          "ask": 0,
+          "cli": 0
+        },
+        "paraphrase-minilm": {
+          "calls": 88,
+          "seconds": 180.37782488396624,
+          "first": 1.8678935880307108,
+          "p50": 2.0490369070030283,
+          "p95": 2.185625014011748,
+          "steady_p50": 2.0497973559540696,
+          "peak": 1202668,
+          "traced": 88,
+          "selected": 88,
+          "loads": 88,
+          "failures": 0,
+          "audits": 0,
+          "ask": 0,
+          "cli": 0
+        },
+        "classify_intent": {
+          "calls": 702,
+          "seconds": 1560.4354752816143,
+          "first": 2.350761251000222,
+          "p50": 2.1692209329630714,
+          "p95": 2.668983362033032,
+          "steady_p50": 2.16843279695604,
+          "peak": 1161256,
+          "traced": 702,
+          "selected": 702,
+          "loads": 702,
+          "failures": 0,
+          "audits": 44,
+          "ask": 44,
+          "cli": 44
+        },
+        "classify": {
+          "calls": 702,
+          "seconds": 1565.0117503833026,
+          "first": 2.0581621740129776,
+          "p50": 2.168627415521769,
+          "p95": 2.7094589640037157,
+          "steady_p50": 2.1708468010183424,
+          "peak": 1161460,
+          "traced": 702,
+          "selected": 702,
+          "loads": 702,
+          "failures": 0,
+          "audits": 44,
+          "ask": 44,
+          "cli": 44
+        }
+      },
+      "methods": {
+        "intent": {
+          "cases": 702,
+          "accepted": 40,
+          "correct": 22,
+          "precision": 0.55,
+          "precision_interval": [
+            0.4,
+            0.7428571428571429
+          ],
+          "coverage": 0.05698005698005698,
+          "outside_accepted": 0,
+          "in_scope_recall": 0.034375
+        },
+        "topic": {
+          "cases": 702,
+          "accepted": 702,
+          "correct": 301,
+          "precision": 0.4287749287749288,
+          "precision_interval": [
+            0.3396825396825397,
+            0.4881889763779528
+          ],
+          "coverage": 1.0,
+          "outside_accepted": 62,
+          "in_scope_recall": 0.4703125
+        },
+        "e5": {
+          "cases": 702,
+          "accepted": 702,
+          "correct": 318,
+          "precision": 0.452991452991453,
+          "precision_interval": [
+            0.34851936218678814,
+            0.5236686390532544
+          ],
+          "coverage": 1.0,
+          "outside_accepted": 62,
+          "in_scope_recall": 0.496875
+        },
+        "mini": {
+          "cases": 702,
+          "accepted": 702,
+          "correct": 328,
+          "precision": 0.4672364672364672,
+          "precision_interval": [
+            0.33707865168539325,
+            0.5407665505226481
+          ],
+          "coverage": 1.0,
+          "outside_accepted": 62,
+          "in_scope_recall": 0.5125
+        },
+        "mean": {
+          "cases": 702,
+          "accepted": 702,
+          "correct": 337,
+          "precision": 0.48005698005698005,
+          "precision_interval": [
+            0.36160714285714285,
+            0.5470668485675307
+          ],
+          "coverage": 1.0,
+          "outside_accepted": 62,
+          "in_scope_recall": 0.5265625
+        },
+        "agree": {
+          "cases": 702,
+          "accepted": 401,
+          "correct": 236,
+          "precision": 0.5885286783042394,
+          "precision_interval": [
+            0.4551971326164875,
+            0.655
+          ],
+          "coverage": 0.5712250712250713,
+          "outside_accepted": 27,
+          "in_scope_recall": 0.36875
+        },
+        "intent_e5": {
+          "cases": 702,
+          "accepted": 23,
+          "correct": 19,
+          "precision": 0.8260869565217391,
+          "precision_interval": [
+            0.71875,
+            1.0
+          ],
+          "coverage": 0.03276353276353276,
+          "outside_accepted": 0,
+          "in_scope_recall": 0.0296875
+        },
+        "intent_mini": {
+          "cases": 702,
+          "accepted": 27,
+          "correct": 19,
+          "precision": 0.7037037037037037,
+          "precision_interval": [
+            0.5,
+            0.9545454545454546
+          ],
+          "coverage": 0.038461538461538464,
+          "outside_accepted": 0,
+          "in_scope_recall": 0.0296875
+        },
+        "unanimous": {
+          "cases": 702,
+          "accepted": 21,
+          "correct": 18,
+          "precision": 0.8571428571428571,
+          "precision_interval": [
+            0.71875,
+            1.0
+          ],
+          "coverage": 0.029914529914529916,
+          "outside_accepted": 0,
+          "in_scope_recall": 0.028125
+        }
+      },
+      "correct_per_case_delta": {
+        "mean-e5": {
+          "n": 702,
+          "units": 11,
+          "improved": 85,
+          "worse": 66,
+          "unchanged": 551,
+          "delta": 0.027065527065527065,
+          "interval": [
+            0.004514672686230248,
+            0.05084745762711865
+          ]
+        },
+        "mean-mini": {
+          "n": 702,
+          "units": 11,
+          "improved": 18,
+          "worse": 9,
+          "unchanged": 675,
+          "delta": 0.01282051282051282,
+          "interval": [
+            0.003284072249589491,
+            0.0326530612244898
+          ]
+        },
+        "mean-intent": {
+          "n": 702,
+          "units": 11,
+          "improved": 317,
+          "worse": 2,
+          "unchanged": 383,
+          "delta": 0.44871794871794873,
+          "interval": [
+            0.32926829268292684,
+            0.5186915887850467
+          ]
+        },
+        "agree-e5": {
+          "n": 702,
+          "units": 11,
+          "improved": 0,
+          "worse": 82,
+          "unchanged": 620,
+          "delta": -0.1168091168091168,
+          "interval": [
+            -0.14762741652021089,
+            -0.09934640522875816
+          ]
+        },
+        "agree-mini": {
+          "n": 702,
+          "units": 11,
+          "improved": 0,
+          "worse": 92,
+          "unchanged": 610,
+          "delta": -0.13105413105413105,
+          "interval": [
+            -0.1616294349540079,
+            -0.09541284403669725
+          ]
+        },
+        "agree-intent": {
+          "n": 702,
+          "units": 11,
+          "improved": 218,
+          "worse": 4,
+          "unchanged": 480,
+          "delta": 0.30484330484330485,
+          "interval": [
+            0.19201995012468828,
+            0.382171226831421
+          ]
+        },
+        "unanimous-e5": {
+          "n": 702,
+          "units": 11,
+          "improved": 0,
+          "worse": 300,
+          "unchanged": 402,
+          "delta": -0.42735042735042733,
+          "interval": [
+            -0.4978858350951374,
+            -0.3247588424437299
+          ]
+        },
+        "unanimous-mini": {
+          "n": 702,
+          "units": 11,
+          "improved": 0,
+          "worse": 310,
+          "unchanged": 392,
+          "delta": -0.4415954415954416,
+          "interval": [
+            -0.5161616161616162,
+            -0.3146067415730337
+          ]
+        },
+        "unanimous-intent": {
+          "n": 702,
+          "units": 11,
+          "improved": 0,
+          "worse": 4,
+          "unchanged": 698,
+          "delta": -0.005698005698005698,
+          "interval": [
+            -0.01355421686746988,
+            -0.0010775862068965517
+          ]
+        }
+      }
+    },
+    "en": {
+      "seal": "52fb7a4cbd7177043c8c1c6795478da89a677c593eb1d5987d5539372977313b",
+      "max_case": 102.26610880403314,
+      "worker_groups": 340,
+      "outside": 62,
+      "costs": {
+        "e5-small": {
+          "calls": 88,
+          "seconds": 186.10035501379753,
+          "first": 2.0369989440077916,
+          "p50": 2.115776888007531,
+          "p95": 2.31230842100922,
+          "steady_p50": 2.11609787796624,
+          "peak": 1202852,
+          "traced": 88,
+          "selected": 88,
+          "loads": 88,
+          "failures": 0,
+          "audits": 0,
+          "ask": 0,
+          "cli": 0
+        },
+        "paraphrase-minilm": {
+          "calls": 88,
+          "seconds": 181.60501360305352,
+          "first": 2.7035687280003913,
+          "p50": 2.051596032513771,
+          "p95": 2.219273310038261,
+          "steady_p50": 2.0511985980556346,
+          "peak": 1202592,
+          "traced": 88,
+          "selected": 88,
+          "loads": 88,
+          "failures": 0,
+          "audits": 0,
+          "ask": 0,
+          "cli": 0
+        },
+        "classify_intent": {
+          "calls": 702,
+          "seconds": 1558.4538256179658,
+          "first": 2.2940324160153978,
+          "p50": 2.1513923715101555,
+          "p95": 2.683797642996069,
+          "steady_p50": 2.1511396010173485,
+          "peak": 1161256,
+          "traced": 702,
+          "selected": 702,
+          "loads": 702,
+          "failures": 0,
+          "audits": 44,
+          "ask": 44,
+          "cli": 44
+        },
+        "classify": {
+          "calls": 702,
+          "seconds": 1551.5370485042222,
+          "first": 2.19794876704691,
+          "p50": 2.1581315954972524,
+          "p95": 2.672515489975922,
+          "steady_p50": 2.1579438110347837,
+          "peak": 1161308,
+          "traced": 702,
+          "selected": 702,
+          "loads": 702,
+          "failures": 0,
+          "audits": 44,
+          "ask": 44,
+          "cli": 44
+        }
+      },
+      "methods": {
+        "intent": {
+          "cases": 702,
+          "accepted": 26,
+          "correct": 18,
+          "precision": 0.6923076923076923,
+          "precision_interval": [
+            0.5185185185185185,
+            0.8571428571428571
+          ],
+          "coverage": 0.037037037037037035,
+          "outside_accepted": 1,
+          "in_scope_recall": 0.028125
+        },
+        "topic": {
+          "cases": 702,
+          "accepted": 702,
+          "correct": 206,
+          "precision": 0.2934472934472934,
+          "precision_interval": [
+            0.2590120160213618,
+            0.32884902840059793
+          ],
+          "coverage": 1.0,
+          "outside_accepted": 62,
+          "in_scope_recall": 0.321875
+        },
+        "e5": {
+          "cases": 702,
+          "accepted": 702,
+          "correct": 324,
+          "precision": 0.46153846153846156,
+          "precision_interval": [
+            0.4231292517006803,
+            0.4992526158445441
+          ],
+          "coverage": 1.0,
+          "outside_accepted": 62,
+          "in_scope_recall": 0.50625
+        },
+        "mini": {
+          "cases": 702,
+          "accepted": 702,
+          "correct": 342,
+          "precision": 0.48717948717948717,
+          "precision_interval": [
+            0.4505327245053272,
+            0.5249307479224377
+          ],
+          "coverage": 1.0,
+          "outside_accepted": 62,
+          "in_scope_recall": 0.534375
+        },
+        "mean": {
+          "cases": 702,
+          "accepted": 702,
+          "correct": 342,
+          "precision": 0.48717948717948717,
+          "precision_interval": [
+            0.4511627906976744,
+            0.5229357798165137
+          ],
+          "coverage": 1.0,
+          "outside_accepted": 62,
+          "in_scope_recall": 0.534375
+        },
+        "agree": {
+          "cases": 702,
+          "accepted": 435,
+          "correct": 253,
+          "precision": 0.5816091954022988,
+          "precision_interval": [
+            0.5349397590361445,
+            0.6278026905829597
+          ],
+          "coverage": 0.6196581196581197,
+          "outside_accepted": 22,
+          "in_scope_recall": 0.3953125
+        },
+        "intent_e5": {
+          "cases": 702,
+          "accepted": 19,
+          "correct": 17,
+          "precision": 0.8947368421052632,
+          "precision_interval": [
+            0.7222222222222222,
+            1.0
+          ],
+          "coverage": 0.027065527065527065,
+          "outside_accepted": 1,
+          "in_scope_recall": 0.0265625
+        },
+        "intent_mini": {
+          "cases": 702,
+          "accepted": 19,
+          "correct": 18,
+          "precision": 0.9473684210526315,
+          "precision_interval": [
+            0.8333333333333334,
+            1.0
+          ],
+          "coverage": 0.027065527065527065,
+          "outside_accepted": 0,
+          "in_scope_recall": 0.028125
+        },
+        "unanimous": {
+          "cases": 702,
+          "accepted": 18,
+          "correct": 17,
+          "precision": 0.9444444444444444,
+          "precision_interval": [
+            0.8235294117647058,
+            1.0
+          ],
+          "coverage": 0.02564102564102564,
+          "outside_accepted": 0,
+          "in_scope_recall": 0.0265625
+        }
+      },
+      "correct_per_case_delta": {
+        "mean-e5": {
+          "n": 702,
+          "units": 340,
+          "improved": 79,
+          "worse": 61,
+          "unchanged": 562,
+          "delta": 0.02564102564102564,
+          "interval": [
+            -0.008534850640113799,
+            0.05830903790087463
+          ]
+        },
+        "mean-mini": {
+          "n": 702,
+          "units": 340,
+          "improved": 12,
+          "worse": 12,
+          "unchanged": 678,
+          "delta": 0.0,
+          "interval": [
+            -0.013803680981595092,
+            0.013215859030837005
+          ]
+        },
+        "mean-intent": {
+          "n": 702,
+          "units": 340,
+          "improved": 324,
+          "worse": 0,
+          "unchanged": 378,
+          "delta": 0.46153846153846156,
+          "interval": [
+            0.42528735632183906,
+            0.4980026631158455
+          ]
+        },
+        "agree-e5": {
+          "n": 702,
+          "units": 340,
+          "improved": 0,
+          "worse": 71,
+          "unchanged": 631,
+          "delta": -0.10113960113960115,
+          "interval": [
+            -0.1246376811594203,
+            -0.07871720116618076
+          ]
+        },
+        "agree-mini": {
+          "n": 702,
+          "units": 340,
+          "improved": 0,
+          "worse": 89,
+          "unchanged": 613,
+          "delta": -0.1267806267806268,
+          "interval": [
+            -0.15247252747252749,
+            -0.10260115606936417
+          ]
+        },
+        "agree-intent": {
+          "n": 702,
+          "units": 340,
+          "improved": 236,
+          "worse": 1,
+          "unchanged": 465,
+          "delta": 0.33475783475783477,
+          "interval": [
+            0.2952243125904486,
+            0.3715925394548063
+          ]
+        },
+        "unanimous-e5": {
+          "n": 702,
+          "units": 340,
+          "improved": 0,
+          "worse": 307,
+          "unchanged": 395,
+          "delta": -0.4373219373219373,
+          "interval": [
+            -0.47730398899587345,
+            -0.3985294117647059
+          ]
+        },
+        "unanimous-mini": {
+          "n": 702,
+          "units": 340,
+          "improved": 0,
+          "worse": 325,
+          "unchanged": 377,
+          "delta": -0.46296296296296297,
+          "interval": [
+            -0.5007173601147776,
+            -0.424287856071964
+          ]
+        },
+        "unanimous-intent": {
+          "n": 702,
+          "units": 340,
+          "improved": 0,
+          "worse": 1,
+          "unchanged": 701,
+          "delta": -0.0014245014245014246,
+          "interval": [
+            -0.004470938897168405,
+            0.0
+          ]
+        }
+      }
+    }
+  }
+}

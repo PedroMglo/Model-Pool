@@ -1,0 +1,116 @@
+{
+  "engine": "9d84dd21d2b0e69e66525d0139571c9dd4572d30be4ff411a35998557666d08c",
+  "files": {
+    "benchmarks/image_cutoff.py": "bd45a175097a1e69334de2e1be57dc1b91b54678212955d18dbb03e7102290d8",
+    "benchmarks/image_example.py": "01cf26493d51813880d68d991bf09eca00a845c45625bf8a869634436a0f0f63",
+    "examples/offline_image_search.py": "666b27a22d84702b0c93037599e90e0a58c6bd4c5b7c58205a9425fc5f611cb3",
+    "examples/selective_image_search.py": "625274ae3a2621328ae5542762717c52638f0b84fb18cc4c277a19f175d24e7d"
+  },
+  "live": [
+    {
+      "budget": 5,
+      "calls": 5,
+      "embedded": [],
+      "empty": 0,
+      "ranking": [
+        4
+      ],
+      "revoked": "abstain",
+      "start": 5,
+      "status": "ok"
+    },
+    {
+      "budget": 8,
+      "calls": 8,
+      "embedded": [
+        0,
+        1,
+        4
+      ],
+      "empty": 0,
+      "ranking": [
+        1
+      ],
+      "revoked": "abstain",
+      "start": 0,
+      "status": "ok"
+    },
+    {
+      "budget": 7,
+      "calls": 5,
+      "embedded": [],
+      "empty": 0,
+      "ranking": null,
+      "revoked": "abstain",
+      "start": 0,
+      "status": "abstain"
+    },
+    {
+      "budget": 10,
+      "calls": 10,
+      "embedded": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "empty": 1,
+      "ranking": [
+        2
+      ],
+      "revoked": "abstain",
+      "start": 43,
+      "status": "ok"
+    }
+  ],
+  "network": {
+    "external_ipv6_routes": 0,
+    "interfaces": [
+      "lo"
+    ],
+    "ipv4_routes": 0
+  },
+  "promotion": false,
+  "protocol": "2025-11-25",
+  "replay": {
+    "1": {
+      "all_embeddings": 39,
+      "detections": 4352,
+      "embeddings": 974,
+      "exhaustive": 8704,
+      "matched": 256,
+      "no_embedding": 150,
+      "saved": 3378
+    },
+    "3": {
+      "all_embeddings": 42,
+      "detections": 4352,
+      "embeddings": 2058,
+      "exhaustive": 8704,
+      "matched": 256,
+      "no_embedding": 28,
+      "saved": 2294
+    },
+    "10": {
+      "all_embeddings": 46,
+      "detections": 4352,
+      "embeddings": 3380,
+      "exhaustive": 8704,
+      "matched": 256,
+      "no_embedding": 0,
+      "saved": 972
+    },
+    "16": {
+      "all_embeddings": 55,
+      "detections": 4352,
+      "embeddings": 3832,
+      "exhaustive": 8704,
+      "matched": 256,
+      "no_embedding": 0,
+      "saved": 520
+    }
+  },
+  "scope": "Post hoc. Each query against the next 16 images in circular hash order, no cache. Per-query call counts only. No timing or new quality estimate. Live controls use four candidates.",
+  "source": "e46fed0ad2f25a94360af0343694abc9e221ef546d74ede34914cfa6aaf28a8a"
+}

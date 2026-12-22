@@ -1,0 +1,216 @@
+{
+  "claims": "bae7d14a0d7c5c381616a5e4319b6ab8b55f4cf7e1d02ecee8fffbe1bc8be135",
+  "files": {
+    "cost_plan.py": "d0797c4484f2c2747e07bca27ed00ec9509a2268f1d32fcc1fb7ad4712b25b68",
+    "delivery.py": "06ab2c9727b7c3846c3221c542baf79835f334df91221da8a9a28727eb98235b",
+    "isolation_probe.py": "baef16422f7bd164c8f02a5336391f901839c1f31cd77c6bbf5c66bc3d551c55",
+    "observation/sitecustomize.py": "26a6d6947dd04ee680b497ec7c1fb10d3ef3a7e7a5737e3db4ec78085bd0c235"
+  },
+  "matrix": {
+    "case_seconds": 1200,
+    "engine": "6d08f2e1017fab9e4e9a81e60091f582a9dbb42d1c2ea2cec81b2dcfd29f3287",
+    "files": {
+      "bitext.py": "5086f4555add6872f75efa2f24ff61c3d6386e2e8e3fdc6e629716dfea6134e0",
+      "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+      "disconnected_trial.py": "18ed05971ff11b4a8f7e2cee97759c37c1d5014a044ba06bf9c381dc67f3299b",
+      "entity_validation.py": "5f9d534b102ff66fa8899bcf85ec971ee860a12bd334714c55bd7384a2f5c1da",
+      "horizon_trial.py": "ee6ecf12a09179ec96192abd9e2ccca4a44a953bb4bbc184da49025f294ea1e4",
+      "retrieval_diagnostic.py": "6a0fb6d17b0e251ddd34afc5804bddab14dbec630474582d7b60989852fc87f7",
+      "route_matrix.py": "851044544bdaa7c9981b5eecfc6c58a8ec8327b72311ec01db91ca79349c4433"
+    },
+    "instructions": [
+      "Ordena as passagens por relev\u00e2ncia",
+      "Sort the excerpts by relevance"
+    ],
+    "isolation": {
+      "external_ipv6_routes": 0,
+      "interfaces": [
+        "lo"
+      ],
+      "ipv4_routes": 0
+    },
+    "models": {
+      "e5-small": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+      "paraphrase-minilm": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42"
+    },
+    "partition": "610f3919ba5b124b537191af639c12f11d3978e6cd147f492d6802de99797a4e",
+    "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+    "sampling": "First hash-ordered set of eight with zero lexical overlap in both directions. Deterministic destination order. Same query per direction. Replace the correct target by the query only in the literal control.",
+    "scope": "Two bilingual diagnostic queries from an already used source, not a population estimate. All conditions via preview, analyze, CLI and diagnostic ask PT and EN. No qualification.",
+    "source": {
+      "license": "CC-BY-2.0",
+      "path": "test/por-eng.jsonl.gz",
+      "repo": "https://huggingface.co/datasets/mteb/tatoeba-bitext-mining",
+      "revision": "4f65d2990c55534b6aa84eeb7da78b1f13c97426",
+      "rows": 1000,
+      "sha256": "7c4ac9e395b249e06fe85a80022079bc2f5a0b94fe50c0d7ec60f47c8efcfd12"
+    },
+    "variants": {
+      "absent": {
+        "installed": [
+          "paraphrase-minilm"
+        ],
+        "policy": {
+          "max_mib": 3500,
+          "max_seconds": 60,
+          "max_steps": 3,
+          "max_threads": 1
+        },
+        "research": true
+      },
+      "both": {
+        "installed": [
+          "e5-small",
+          "paraphrase-minilm"
+        ],
+        "policy": {
+          "max_mib": 3500,
+          "max_seconds": 60,
+          "max_steps": 3,
+          "max_threads": 1
+        },
+        "research": true
+      },
+      "critical": {
+        "installed": [
+          "e5-small",
+          "paraphrase-minilm"
+        ],
+        "policy": {
+          "max_mib": 3500,
+          "max_seconds": 60,
+          "max_steps": 3,
+          "max_threads": 1,
+          "risk": "critical"
+        },
+        "research": true
+      },
+      "exclude": {
+        "installed": [
+          "e5-small",
+          "paraphrase-minilm"
+        ],
+        "policy": {
+          "exclude_models": [
+            "e5-small"
+          ],
+          "max_mib": 3500,
+          "max_seconds": 60,
+          "max_steps": 3,
+          "max_threads": 1
+        },
+        "research": true
+      },
+      "literal_control": {
+        "installed": [
+          "e5-small",
+          "paraphrase-minilm"
+        ],
+        "policy": {
+          "max_mib": 3500,
+          "max_seconds": 60,
+          "max_steps": 3,
+          "max_threads": 1
+        },
+        "research": true
+      },
+      "memory": {
+        "installed": [
+          "e5-small",
+          "paraphrase-minilm"
+        ],
+        "policy": {
+          "max_mib": 256,
+          "max_seconds": 60,
+          "max_steps": 3,
+          "max_threads": 1
+        },
+        "research": true
+      },
+      "native": {
+        "installed": [
+          "e5-small",
+          "paraphrase-minilm"
+        ],
+        "policy": {
+          "max_mib": 3500,
+          "max_seconds": 60,
+          "max_steps": 1,
+          "max_threads": 1
+        },
+        "research": true
+      },
+      "neither": {
+        "installed": [],
+        "policy": {
+          "max_mib": 3500,
+          "max_seconds": 60,
+          "max_steps": 3,
+          "max_threads": 1
+        },
+        "research": true
+      },
+      "one": {
+        "installed": [
+          "e5-small",
+          "paraphrase-minilm"
+        ],
+        "policy": {
+          "max_mib": 3500,
+          "max_seconds": 60,
+          "max_steps": 2,
+          "max_threads": 1
+        },
+        "research": true
+      },
+      "operation": {
+        "installed": [
+          "e5-small",
+          "paraphrase-minilm"
+        ],
+        "policy": {
+          "exclude": [
+            "embed"
+          ],
+          "max_mib": 3500,
+          "max_seconds": 60,
+          "max_steps": 3,
+          "max_threads": 1
+        },
+        "research": true
+      },
+      "quality": {
+        "installed": [
+          "e5-small",
+          "paraphrase-minilm"
+        ],
+        "policy": {
+          "max_mib": 3500,
+          "max_seconds": 60,
+          "max_steps": 3,
+          "max_threads": 1,
+          "minimum_quality": "qualified"
+        },
+        "research": true
+      },
+      "research_off": {
+        "installed": [
+          "e5-small",
+          "paraphrase-minilm"
+        ],
+        "policy": {
+          "max_mib": 3500,
+          "max_seconds": 60,
+          "max_steps": 3,
+          "max_threads": 1
+        },
+        "research": false
+      }
+    }
+  },
+  "package": "1141de79e32f6e239fc743a905856486239dc925c98a74e14c722fc034d8830b",
+  "reference": "8380967952cc062fe5639833ac5a303aa99d1fc70a3803368e7bf17e81ea4479",
+  "scope": "Operational regression only. Reuse the two Tatoeba control queries and all 12 conditions through MCP. Compare answers, costs in steps, skips and model identity against the previous recorded analysis. No new quality data.",
+  "timing": "Measure analyze wall time separately from preview. Check E5 EN 1990.5 ms, omit missing profiles. Check mandatory rerank plus NLI in PT and EN for 3s and 4s in preview only, then observe each once with 60s. No prediction calibration.",
+  "wheel": "40b7ccb25a597786f2d5c784eea89e31e6ec45e1857f98411f2a313c8802da86"
+}

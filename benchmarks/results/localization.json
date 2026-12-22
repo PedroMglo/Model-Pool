@@ -1,0 +1,684 @@
+{
+  "receipt": {
+    "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+    "helpers": {
+      "localization.py": "1dac23da873e2839d43070b45ab4d58efec3bc018b1e01864bd165ac1188f215",
+      "eac_alignment.py": "eb9f42efcb5c6f8ebc75510ca6fa503bd1794dd1e930583e2f6bbd1b9f487424",
+      "bitext.py": "5086f4555add6872f75efa2f24ff61c3d6386e2e8e3fdc6e629716dfea6134e0",
+      "bitext_score.py": "a612b0ef0e0d0a971a2e3e0993b1f3f81ed3c153534cd6640dd3edc83de82614",
+      "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+      "retrieval_diagnostic.py": "6a0fb6d17b0e251ddd34afc5804bddab14dbec630474582d7b60989852fc87f7",
+      "olm_review.py": "98690e3d0dcd8bcf43acbe21e33c7c2f72818ac4308ee40ba89f040860118780",
+      "isolation_probe.py": "baef16422f7bd164c8f02a5336391f901839c1f31cd77c6bbf5c66bc3d551c55",
+      "disconnected_trial.py": "18ed05971ff11b4a8f7e2cee97759c37c1d5014a044ba06bf9c381dc67f3299b"
+    },
+    "sources": {
+      "gnome-calendar": {
+        "package": "gnome-calendar 50.0-1.fc44 GPL-3.0-or-later AND CC0-1.0",
+        "dataset": "05605e7946ab9382f7a92369d7c9cac996648b334205f324229d03a78b2283cf",
+        "universe": 364,
+        "counts": {
+          "identical": 30,
+          "plural_forms": 44,
+          "ambiguous": 42,
+          "eligible": 248
+        },
+        "partition": "7065b1b6aac6943e11e1756472b09f2473e41d06a7aac60761d67baffc59eab3"
+      },
+      "dolphin": {
+        "package": "dolphin 26.12.0-1.fc44 BSD-2-Clause AND BSD-3-Clause AND GPL-2.0-only AND GPL-2.0-or-later AND GPL-3.0-only AND LGPL-2.0-only AND LGPL-2.0-or-later AND LGPL-2.1-only AND LGPL-3.0-only AND (GPL-2.0-only OR GPL-3.0-only) AND (LGPL-2.1-only OR LGPL-3.0-only)",
+        "dataset": "5604d4864c06f1d95f281fc7fc525ccec2a171b01685ce902046be4685319475",
+        "universe": 651,
+        "counts": {
+          "plural_forms": 46,
+          "identical": 42,
+          "ambiguous": 83,
+          "eligible": 480
+        },
+        "partition": "2025e6cc3fc76677457d722c29a63a448f853761c05f1c90d87a3b38f89d300c"
+      },
+      "coreutils": {
+        "package": "coreutils-common 9.10-5.fc44 GPL-3.0-or-later AND GFDL-1.3-no-invariants-or-later AND LGPL-2.1-or-later AND LGPL-3.0-or-later",
+        "dataset": "26844293b39d5afd4add82b83e82c995bef02e01daca7c16f3bba9bee9148881",
+        "universe": 2302,
+        "counts": {
+          "format": 1,
+          "identical": 72,
+          "plural_forms": 20,
+          "ambiguous": 62,
+          "eligible": 2147
+        },
+        "partition": "7f0c85ee0efc2a1ef85cd01943bd90f6a9dd8d5949f73a7035c01f89bdf9f50c"
+      }
+    },
+    "hardware": "9eb1cfbbda615065bf03003a804b4a22738e5358ad142ed6187afd41d85c4972",
+    "engines": {
+      "e5-small": "7bf26818bf97dfcc3ce5abe93c229a7b980b86242b561b26a2c17c148f363dd9",
+      "paraphrase-minilm": "839678d97b75c8e214ea95de874f1c7c17ac303fb80db5114b415201f7a90bfb",
+      "dual_cosine": "105509ddd203ccdce532d678e1b8434b22cb62db81960738cf207227f82e17a5",
+      "consensus": "105509ddd203ccdce532d678e1b8434b22cb62db81960738cf207227f82e17a5"
+    },
+    "models": {
+      "e5-small": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+      "paraphrase-minilm": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42"
+    },
+    "policy": {
+      "max_seconds": 120,
+      "max_mib": 3500,
+      "max_threads": 2,
+      "max_steps": 36
+    },
+    "case_seconds": 1200,
+    "prompts": [
+      "Alinha as passagens",
+      "Align the passages"
+    ],
+    "scope": "Local supplementary alignment. All singular UI translations in three package catalogues. Exclude missing, overlong, nonprintable, identical and duplicate messages across all three. No training. One connected group per package. No redistribution of text.",
+    "method": "English to Portuguese. Strip context, collapse whitespace. Independent permutations of each batch. Preview and analyze all batches. PT/EN ask and CLI first batch per source and configuration. Exact pairs micro F1, precision and coverage. Jaccard reference. Individual E5 (default) and MiniLM, dual cosine and consensus. Pool overlong inputs. No confidence tuning.",
+    "audit": "External network disabled. Validate actual plan, execution steps, model identifiers, steps and memory, anchors, one-to-one offsets, failure status, no generative calls. Check RPC marker and private paths, inspect stderr. Audit one forbidden embedding per batch. Count selection by request, quality by link. All calls, preparation and checks charged to the case."
+  },
+  "seal": "4bab90ef524e590ecb4247cf902d3c01e19ccaf450cb4cf173cfeee20b60a231",
+  "max_case": 182.73839606402908,
+  "results": {
+    "gnome-calendar": {
+      "evidence": "2164e865de64f49e154b4ab15f74bd70708c253d3c0844b76a117cc61182592f",
+      "methods": {
+        "lexical": {
+          "eligible": 248,
+          "targets": 248,
+          "accepted": 25,
+          "correct": 22,
+          "false_links": 3,
+          "false_on_missing": 0,
+          "failed_rows": 0,
+          "failure_codes": {},
+          "precision": 0.88,
+          "coverage": 0.10080645161290322,
+          "recall": 0.08870967741935484,
+          "f1": 0.16117216117216118,
+          "seconds": 0.020996489038225263,
+          "ms_per_correct": 0.9543858653738756,
+          "p50": 0.01017001603031531,
+          "p95": 0.010826473007909954,
+          "max_case_seconds": 0.010916272993199527,
+          "batches": 2,
+          "first": 0.010826473007909954,
+          "later_p50": 0.01017001603031531
+        },
+        "e5-small": {
+          "eligible": 248,
+          "targets": 248,
+          "accepted": 170,
+          "correct": 167,
+          "false_links": 3,
+          "false_on_missing": 0,
+          "failed_rows": 0,
+          "failure_codes": {},
+          "precision": 0.9823529411764705,
+          "coverage": 0.6854838709677419,
+          "recall": 0.6733870967741935,
+          "f1": 0.7990430622009569,
+          "seconds": 10.942215880029835,
+          "ms_per_correct": 65.52225077862177,
+          "p50": 5.3043418590095825,
+          "p95": 5.637874021020252,
+          "max_case_seconds": 21.956347569008358,
+          "parity": [
+            true,
+            true,
+            true
+          ],
+          "traced_blocks": 2,
+          "peak_kib": 1202296,
+          "loads": 4,
+          "steps": 34,
+          "batches": 2,
+          "first": 5.3043418590095825,
+          "later_p50": 5.637874021020252
+        },
+        "paraphrase-minilm": {
+          "eligible": 248,
+          "targets": 248,
+          "accepted": 186,
+          "correct": 182,
+          "false_links": 4,
+          "false_on_missing": 0,
+          "failed_rows": 0,
+          "failure_codes": {},
+          "precision": 0.978494623655914,
+          "coverage": 0.75,
+          "recall": 0.7338709677419355,
+          "f1": 0.8387096774193549,
+          "seconds": 11.358028814021964,
+          "ms_per_correct": 62.4067517253954,
+          "p50": 5.420405949989799,
+          "p95": 5.937622864032164,
+          "max_case_seconds": 21.709021919989027,
+          "parity": [
+            true,
+            true,
+            true
+          ],
+          "traced_blocks": 2,
+          "peak_kib": 1201780,
+          "loads": 4,
+          "steps": 34,
+          "batches": 2,
+          "first": 5.420405949989799,
+          "later_p50": 5.937622864032164
+        },
+        "dual_cosine": {
+          "eligible": 248,
+          "targets": 248,
+          "accepted": 196,
+          "correct": 190,
+          "false_links": 6,
+          "false_on_missing": 0,
+          "failed_rows": 0,
+          "failure_codes": {},
+          "precision": 0.9693877551020408,
+          "coverage": 0.7903225806451613,
+          "recall": 0.7661290322580645,
+          "f1": 0.8558558558558559,
+          "seconds": 21.500022279971745,
+          "ms_per_correct": 113.15801199985128,
+          "p50": 10.71671378199244,
+          "p95": 10.783308497979306,
+          "max_case_seconds": 42.977070460037794,
+          "parity": [
+            true,
+            true,
+            true
+          ],
+          "traced_blocks": 2,
+          "peak_kib": 1202628,
+          "loads": 8,
+          "steps": 66,
+          "batches": 2,
+          "first": 10.71671378199244,
+          "later_p50": 10.783308497979306
+        },
+        "consensus": {
+          "eligible": 248,
+          "targets": 248,
+          "accepted": 85,
+          "correct": 85,
+          "false_links": 0,
+          "false_on_missing": 0,
+          "failed_rows": 0,
+          "failure_codes": {},
+          "precision": 1.0,
+          "coverage": 0.34274193548387094,
+          "recall": 0.34274193548387094,
+          "f1": 0.5105105105105106,
+          "seconds": 23.20435226004338,
+          "ms_per_correct": 272.9923795299221,
+          "p50": 11.273826421005651,
+          "p95": 11.930525839037728,
+          "max_case_seconds": 48.336691031989176,
+          "parity": [
+            true,
+            true,
+            true
+          ],
+          "traced_blocks": 2,
+          "peak_kib": 1202476,
+          "loads": 8,
+          "steps": 66,
+          "batches": 2,
+          "first": 11.273826421005651,
+          "later_p50": 11.930525839037728
+        }
+      },
+      "delta": {
+        "dual_cosine": {
+          "lexical": {
+            "gained": 169,
+            "lost": 1,
+            "new_errors": 5,
+            "shared_errors": 1,
+            "avoided_errors": 2
+          },
+          "e5-small": {
+            "gained": 48,
+            "lost": 25,
+            "new_errors": 5,
+            "shared_errors": 1,
+            "avoided_errors": 2
+          },
+          "paraphrase-minilm": {
+            "gained": 10,
+            "lost": 2,
+            "new_errors": 2,
+            "shared_errors": 4,
+            "avoided_errors": 0
+          }
+        },
+        "consensus": {
+          "lexical": {
+            "gained": 69,
+            "lost": 6,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 3
+          },
+          "e5-small": {
+            "gained": 0,
+            "lost": 82,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 3
+          },
+          "paraphrase-minilm": {
+            "gained": 0,
+            "lost": 97,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 4
+          }
+        }
+      },
+      "longest_batch": 134.99004725401755
+    },
+    "dolphin": {
+      "evidence": "204a8294a469813d4c5591974ab29a5d198cdecd66f5ac3cb4554f08e938b1a0",
+      "methods": {
+        "lexical": {
+          "eligible": 480,
+          "targets": 480,
+          "accepted": 57,
+          "correct": 49,
+          "false_links": 8,
+          "false_on_missing": 0,
+          "failed_rows": 0,
+          "failure_codes": {},
+          "precision": 0.8596491228070176,
+          "coverage": 0.11875,
+          "recall": 0.10208333333333333,
+          "f1": 0.1824953445065177,
+          "seconds": 0.05603074695682153,
+          "ms_per_correct": 1.1434846317718679,
+          "p50": 0.013636291027069092,
+          "p95": 0.015300568949896842,
+          "max_case_seconds": 0.015361675003077835,
+          "batches": 4,
+          "first": 0.013636291027069092,
+          "later_p50": 0.014152003976050764
+        },
+        "e5-small": {
+          "eligible": 480,
+          "targets": 480,
+          "accepted": 376,
+          "correct": 373,
+          "false_links": 3,
+          "false_on_missing": 0,
+          "failed_rows": 0,
+          "failure_codes": {},
+          "precision": 0.9920212765957447,
+          "coverage": 0.7833333333333333,
+          "recall": 0.7770833333333333,
+          "f1": 0.8714953271028038,
+          "seconds": 25.57903461001115,
+          "ms_per_correct": 68.57650029493605,
+          "p50": 6.326283593021799,
+          "p95": 6.814381784002762,
+          "max_case_seconds": 25.911203752039,
+          "parity": [
+            true,
+            true,
+            true
+          ],
+          "traced_blocks": 4,
+          "peak_kib": 1202492,
+          "loads": 8,
+          "steps": 68,
+          "batches": 4,
+          "first": 6.008124527987093,
+          "later_p50": 6.430244704999495
+        },
+        "paraphrase-minilm": {
+          "eligible": 480,
+          "targets": 480,
+          "accepted": 333,
+          "correct": 319,
+          "false_links": 14,
+          "false_on_missing": 0,
+          "failed_rows": 0,
+          "failure_codes": {},
+          "precision": 0.9579579579579579,
+          "coverage": 0.69375,
+          "recall": 0.6645833333333333,
+          "f1": 0.7847478474784748,
+          "seconds": 24.295625316968653,
+          "ms_per_correct": 76.16183484943151,
+          "p50": 5.902499082963914,
+          "p95": 6.542796145949978,
+          "max_case_seconds": 23.687147716002073,
+          "parity": [
+            true,
+            true,
+            true
+          ],
+          "traced_blocks": 4,
+          "peak_kib": 1202636,
+          "loads": 8,
+          "steps": 68,
+          "batches": 4,
+          "first": 5.792128268047236,
+          "later_p50": 6.058201820007525
+        },
+        "dual_cosine": {
+          "eligible": 480,
+          "targets": 480,
+          "accepted": 363,
+          "correct": 353,
+          "false_links": 10,
+          "false_on_missing": 0,
+          "failed_rows": 0,
+          "failure_codes": {},
+          "precision": 0.9724517906336089,
+          "coverage": 0.75625,
+          "recall": 0.7354166666666667,
+          "f1": 0.8374851720047449,
+          "seconds": 50.17548191099195,
+          "ms_per_correct": 142.14017538524632,
+          "p50": 12.448445095971692,
+          "p95": 13.251155755016953,
+          "max_case_seconds": 47.4400655439822,
+          "parity": [
+            true,
+            true,
+            true
+          ],
+          "traced_blocks": 4,
+          "peak_kib": 1202772,
+          "loads": 16,
+          "steps": 132,
+          "batches": 4,
+          "first": 11.61509118200047,
+          "later_p50": 12.860789878002834
+        },
+        "consensus": {
+          "eligible": 480,
+          "targets": 480,
+          "accepted": 171,
+          "correct": 171,
+          "false_links": 0,
+          "false_on_missing": 0,
+          "failed_rows": 0,
+          "failure_codes": {},
+          "precision": 1.0,
+          "coverage": 0.35625,
+          "recall": 0.35625,
+          "f1": 0.5253456221198156,
+          "seconds": 53.951218360918574,
+          "ms_per_correct": 315.5042009410443,
+          "p50": 12.90179056598572,
+          "p95": 14.443140872986987,
+          "max_case_seconds": 52.387528938998,
+          "parity": [
+            true,
+            true,
+            true
+          ],
+          "traced_blocks": 4,
+          "peak_kib": 1202560,
+          "loads": 16,
+          "steps": 132,
+          "batches": 4,
+          "first": 12.661604275985155,
+          "later_p50": 13.944682645960711
+        }
+      },
+      "delta": {
+        "dual_cosine": {
+          "lexical": {
+            "gained": 305,
+            "lost": 1,
+            "new_errors": 10,
+            "shared_errors": 0,
+            "avoided_errors": 8
+          },
+          "e5-small": {
+            "gained": 57,
+            "lost": 77,
+            "new_errors": 10,
+            "shared_errors": 0,
+            "avoided_errors": 3
+          },
+          "paraphrase-minilm": {
+            "gained": 34,
+            "lost": 0,
+            "new_errors": 2,
+            "shared_errors": 8,
+            "avoided_errors": 6
+          }
+        },
+        "consensus": {
+          "lexical": {
+            "gained": 135,
+            "lost": 13,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 8
+          },
+          "e5-small": {
+            "gained": 0,
+            "lost": 202,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 3
+          },
+          "paraphrase-minilm": {
+            "gained": 0,
+            "lost": 148,
+            "new_errors": 0,
+            "shared_errors": 0,
+            "avoided_errors": 14
+          }
+        }
+      },
+      "longest_batch": 149.43964420905104
+    },
+    "coreutils": {
+      "evidence": "3f33f2f207dd24c9dd34f1aefbbd8ae39526ba42caf41be0ad7ff64782791eae",
+      "methods": {
+        "lexical": {
+          "eligible": 2147,
+          "targets": 2147,
+          "accepted": 1069,
+          "correct": 1045,
+          "false_links": 24,
+          "false_on_missing": 0,
+          "failed_rows": 0,
+          "failure_codes": {},
+          "precision": 0.9775491113189897,
+          "coverage": 0.49790405216581274,
+          "recall": 0.48672566371681414,
+          "f1": 0.6498756218905473,
+          "seconds": 0.35945469891885296,
+          "ms_per_correct": 0.3439757884390937,
+          "p50": 0.0210797360050492,
+          "p95": 0.022963849012739956,
+          "max_case_seconds": 0.023056854028254747,
+          "batches": 17,
+          "first": 0.020588260027579963,
+          "later_p50": 0.021245833981083706
+        },
+        "e5-small": {
+          "eligible": 2147,
+          "targets": 2147,
+          "accepted": 1934,
+          "correct": 1929,
+          "false_links": 5,
+          "false_on_missing": 0,
+          "failed_rows": 0,
+          "failure_codes": {},
+          "precision": 0.9974146845915202,
+          "coverage": 0.9007918025151374,
+          "recall": 0.8984629715882627,
+          "f1": 0.9453565302621907,
+          "seconds": 117.97419623919996,
+          "ms_per_correct": 61.15821474297561,
+          "p50": 6.9103881060145795,
+          "p95": 7.399989039986394,
+          "max_case_seconds": 27.80227859696606,
+          "parity": [
+            true,
+            true,
+            true
+          ],
+          "traced_blocks": 17,
+          "peak_kib": 1202920,
+          "loads": 34,
+          "steps": 289,
+          "batches": 17,
+          "first": 6.806751908035949,
+          "later_p50": 6.955281188013032
+        },
+        "paraphrase-minilm": {
+          "eligible": 2147,
+          "targets": 2147,
+          "accepted": 1950,
+          "correct": 1941,
+          "false_links": 9,
+          "false_on_missing": 0,
+          "failed_rows": 0,
+          "failure_codes": {},
+          "precision": 0.9953846153846154,
+          "coverage": 0.9082440614811365,
+          "recall": 0.904052165812762,
+          "f1": 0.9475225774957285,
+          "seconds": 114.20648323604837,
+          "ms_per_correct": 58.83899187843811,
+          "p50": 6.754730628046673,
+          "p95": 7.223378730006516,
+          "max_case_seconds": 26.351974145974964,
+          "parity": [
+            true,
+            true,
+            true
+          ],
+          "traced_blocks": 17,
+          "peak_kib": 1202296,
+          "loads": 34,
+          "steps": 289,
+          "batches": 17,
+          "first": 6.606504953990225,
+          "later_p50": 6.761901969031896
+        },
+        "dual_cosine": {
+          "eligible": 2147,
+          "targets": 2147,
+          "accepted": 1994,
+          "correct": 1983,
+          "false_links": 11,
+          "false_on_missing": 0,
+          "failed_rows": 0,
+          "failure_codes": {},
+          "precision": 0.9944834503510531,
+          "coverage": 0.9287377736376339,
+          "recall": 0.9236143455985095,
+          "f1": 0.957739676406665,
+          "seconds": 235.83915081992745,
+          "ms_per_correct": 118.9304845284556,
+          "p50": 13.884763150010258,
+          "p95": 15.105094854952767,
+          "max_case_seconds": 56.9265853719553,
+          "parity": [
+            true,
+            true,
+            true
+          ],
+          "traced_blocks": 17,
+          "peak_kib": 1202796,
+          "loads": 68,
+          "steps": 561,
+          "batches": 17,
+          "first": 13.93530615203781,
+          "later_p50": 13.858232745493297
+        },
+        "consensus": {
+          "eligible": 2147,
+          "targets": 2147,
+          "accepted": 1266,
+          "correct": 1265,
+          "false_links": 1,
+          "false_on_missing": 0,
+          "failed_rows": 0,
+          "failure_codes": {},
+          "precision": 0.9992101105845181,
+          "coverage": 0.5896599906846763,
+          "recall": 0.5891942244993014,
+          "f1": 0.741283328450044,
+          "seconds": 244.82057481416268,
+          "ms_per_correct": 193.53405123649225,
+          "p50": 14.434854482009541,
+          "p95": 16.305627101974096,
+          "max_case_seconds": 56.63217217597412,
+          "parity": [
+            true,
+            true,
+            true
+          ],
+          "traced_blocks": 17,
+          "peak_kib": 1202940,
+          "loads": 68,
+          "steps": 561,
+          "batches": 17,
+          "first": 13.882099098991603,
+          "later_p50": 14.445822209992912
+        }
+      },
+      "delta": {
+        "dual_cosine": {
+          "lexical": {
+            "gained": 959,
+            "lost": 21,
+            "new_errors": 10,
+            "shared_errors": 1,
+            "avoided_errors": 23
+          },
+          "e5-small": {
+            "gained": 164,
+            "lost": 110,
+            "new_errors": 8,
+            "shared_errors": 3,
+            "avoided_errors": 2
+          },
+          "paraphrase-minilm": {
+            "gained": 46,
+            "lost": 4,
+            "new_errors": 3,
+            "shared_errors": 8,
+            "avoided_errors": 1
+          }
+        },
+        "consensus": {
+          "lexical": {
+            "gained": 489,
+            "lost": 269,
+            "new_errors": 0,
+            "shared_errors": 1,
+            "avoided_errors": 23
+          },
+          "e5-small": {
+            "gained": 0,
+            "lost": 664,
+            "new_errors": 0,
+            "shared_errors": 1,
+            "avoided_errors": 4
+          },
+          "paraphrase-minilm": {
+            "gained": 0,
+            "lost": 676,
+            "new_errors": 0,
+            "shared_errors": 1,
+            "avoided_errors": 8
+          }
+        }
+      },
+      "longest_batch": 167.73366861289833
+    }
+  }
+}

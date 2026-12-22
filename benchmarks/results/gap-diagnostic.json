@@ -1,0 +1,50 @@
+{
+  "receipt": {
+    "engine": "e9e0f0294e85aabdbac5e2ca294d1227fa1a88f0acef95f18914a97602fc4e54",
+    "adapter": "ba7dcf7f94f3ab6e043cfb17e865d7d2b6df08f51d89aa031d091ac598bde6ba",
+    "helpers": {
+      "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+      "m4_transfer.py": "f661f943f21ad8487bbeb536c5bcbbd93ac34b7ae2a74881b34d561dc01bc9b7",
+      "m4_weekly.py": "7113847163b4a81f3375dc7a84e59fd88e416abbf64ca0721be888e72fda5dfc"
+    },
+    "scope": "synthetic development only",
+    "seed": 20261219,
+    "policy": {
+      "max_seconds": 30,
+      "max_steps": 1,
+      "max_mib": 1024,
+      "max_threads": 1
+    },
+    "regimes": "sinusoid, trend, noise, every other series shifts +25 at cycle 8",
+    "masks": "one missing observation immediately before the final 6 or 3 cycles, final point missing, or only 2 cycles left",
+    "case_seconds": 240
+  },
+  "groups": {
+    "stable": {
+      "n": 128,
+      "mae": {
+        "last": 6.825141507397606,
+        "seasonal": 1.9230813890870389,
+        "complete": 1.840033070010089,
+        "tail_6": 1.7899084973856267,
+        "tail_3": 1.9230813890870389
+      }
+    },
+    "shift": {
+      "n": 128,
+      "mae": {
+        "last": 6.729313884149963,
+        "seasonal": 1.905974488791349,
+        "complete": 2.3303248631183338,
+        "tail_6": 1.8055743686593095,
+        "tail_3": 1.905974488791349
+      }
+    }
+  },
+  "traces": 780,
+  "refusals": 512,
+  "parity": 4,
+  "peak_kib": 63344,
+  "case_max": 1.1123181430157274,
+  "seconds": 91.2516770879738
+}

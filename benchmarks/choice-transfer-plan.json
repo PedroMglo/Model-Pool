@@ -1,0 +1,447 @@
+{
+  "adapter": "216e5e6721b074802b50dce5608a7a5f3d5809aa721e60599a0790bce7d73dce",
+  "arms": [
+    "e5-small",
+    "paraphrase-minilm",
+    "consensus",
+    "cascade",
+    "assignment",
+    "dual_cosine",
+    "adaptive",
+    "e5-small-centered",
+    "paraphrase-minilm-centered"
+  ],
+  "case_seconds": 1200,
+  "choice": {
+    "choice": "assignment",
+    "direction": "max",
+    "evaluation_choice": "cascade",
+    "limits": {
+      "max_p95_ms": null,
+      "max_peak_mib": null,
+      "minimum_coverage": 0.5,
+      "score_limit": 0.8
+    },
+    "metric": "link_f1",
+    "mode": "offline_only",
+    "options": {
+      "assignment": {
+        "configuration_sha256": "7e940500f462a5cb3125f06148f0019a4cb75683e0cce10cba63a03603881b1f",
+        "records": {
+          "diffutils": "bf1e2a4dc587ff005a3a05cd1242d9a0e8e82befb03cffc023c83833fea7a021",
+          "gnome-contacts": "1ed3e8d5a3f2ffc7c8919cc9e7ef4e036b2b368adfee129a9ee856f3b69a9829",
+          "konsole": "5cfebacb71ce186b24fb1c032dab411730f24e5197701241c911aa6e5c6fcb7b"
+        },
+        "rejected": {},
+        "stress_records": {
+          "diffutils": "68f2c0873d1e177d0e5bcf3005e7bb34bb1fa10aa3d2e88cee74f5195d20d6a4",
+          "gnome-contacts": "e4567ab3b8ee94cd8136997fdb8e73ef4844b982e6ea6d3de3fe859ba664c63c",
+          "konsole": "ff4269b542a99592f8022f0267894281ef9c83fa68242df7113c786cc6f1fd55"
+        },
+        "stress_total_ms": 63908.8262511068,
+        "total_ms": 64777.752185822465
+      },
+      "cascade": {
+        "configuration_sha256": "78fa76a4153eaf0775463b4a6bf9f0e26ad2240d6fa2db80f1cba2ced1c6b27c",
+        "records": {
+          "diffutils": "dbe6efa83205f7e96d80eee8596f014d1d4d72edf41ad3fb71418d023fc7f042",
+          "gnome-contacts": "56384cdd0ae4061def028d931104e44d676177c46a51bb9669dcaa68c8ab2b23",
+          "konsole": "9f4d4e01191c94d9ad6e8620a1d542bee183c075ba33d30f677ff7963d4ca90b"
+        },
+        "rejected": {
+          "gnome-contacts": [
+            "stress.precision"
+          ],
+          "konsole": [
+            "stress.precision"
+          ]
+        },
+        "stress_records": {
+          "diffutils": "1c9dd93d0880761c57b6d660919364fb3e6706028cf9a7a0ac8f3b1519891944",
+          "gnome-contacts": "1c2e31af59117a4a0bb2984b062099120f70282c1687d06c8dc608433e5c8b09",
+          "konsole": "7dd1cfb1cba14d2ffc35895af149ae9818577fa735672d7247f6f3387176315f"
+        },
+        "stress_total_ms": 61261.09929708764,
+        "total_ms": 64218.18283200264
+      },
+      "consensus": {
+        "configuration_sha256": "3443709b5d95bccac332ee860543c3150aaf146bc587a6b5fe02e4d2d5cbbfd8",
+        "records": {
+          "diffutils": "bbea975f356d145e76c86128e02462f34d6f4e6085a43fc69c1f2266d895e0ef",
+          "gnome-contacts": "276829333a9a916250439e3a8103b85ac2e69534e396c23eaa6132c178cc86cb",
+          "konsole": "5846d00059f402d30bb24c757bfb570bbd1a5c751d21f3dff19f1d48dbde0c65"
+        },
+        "rejected": {
+          "diffutils": [
+            "coverage_limit",
+            "score_limit",
+            "stress.coverage_limit",
+            "stress.score_limit"
+          ],
+          "gnome-contacts": [
+            "coverage_limit",
+            "score_limit",
+            "stress.coverage_limit",
+            "stress.score_limit"
+          ],
+          "konsole": [
+            "coverage_limit",
+            "score_limit",
+            "stress.coverage_limit",
+            "stress.score_limit"
+          ]
+        },
+        "stress_records": {
+          "diffutils": "3f9cff686431c24bffd8b6545d9df130d426f743e41008596a0507dde34418f4",
+          "gnome-contacts": "0938fbfc989ad66852f04de4c4bc06032c9a633b971ce04747f885eb02886abe",
+          "konsole": "be9545dab01928aaa72335c4f50d787c8dc1c8e20e04db3ac4c3e056fd72627c"
+        },
+        "stress_total_ms": 60705.738944001496,
+        "total_ms": 63711.96846693056
+      },
+      "dual_cosine": {
+        "configuration_sha256": "7dab9bf901cdbb45dbef8bb00f66df45394cab88bddbb3425c2660288e6c61a6",
+        "records": {
+          "diffutils": "35107d41bc7e06583860495e6656413f4b2f53793fa49e08c5d9d0563707f3ba",
+          "gnome-contacts": "c5622c69b4ab936fe68d3822e3178c486d03e1f625349c344383ebc815aa83c0",
+          "konsole": "8401aac42e3989bc92560af0547ab20e7d89cd4cf84c08cb7b78eb8e163283d5"
+        },
+        "rejected": {
+          "konsole": [
+            "precision",
+            "stress.precision"
+          ]
+        },
+        "stress_records": {
+          "diffutils": "cd1b1615626239d426a6c6eb2c27861d437ce406949cc40273f2dffa3f373dfa",
+          "gnome-contacts": "f67653a3207422cf322ab923814469fd3bce3146fc35e4250e76dfee7c9a9514",
+          "konsole": "93785b8744ea833ba4e8e007ecf74235814e31f998976e62217720f22f63b7e3"
+        },
+        "stress_total_ms": 60971.93260496715,
+        "total_ms": 62605.36772798514
+      },
+      "e5-small": {
+        "configuration_sha256": "a898aa96d90cd1d78080404c2c9e94cfef217ece8fd870b4268790fd5817b94e",
+        "records": {
+          "diffutils": "79a4fee3d326bfe99431fe439f65dd09c7aae141324bd0053dec123db87e1efd",
+          "gnome-contacts": "0c33c42994e4715fa5ee9a09f41bffc62b3e91610004409bbcfdab02ce173408",
+          "konsole": "667f87f2e7f40ac72260ed35857eed45bf92d0bed66f794709f265a9ee8f866e"
+        },
+        "rejected": {
+          "diffutils": [
+            "stress.precision"
+          ],
+          "konsole": [
+            "precision",
+            "stress.precision"
+          ]
+        },
+        "stress_records": {
+          "diffutils": "06a6c7ccc1467254cc700f869a98ce62d85fb31d22de2d6b735916588b0afeee",
+          "gnome-contacts": "588a64ede4656922a800b65d951aa2d73aa1a2ff7dafaf7e4a9ffdc3a11ab591",
+          "konsole": "9b4acc89c7f2e49afc0e082bcb1d1ed08b5d87750ca1eec50100b270485f99cb"
+        },
+        "stress_total_ms": 31479.284674918745,
+        "total_ms": 31372.4125479348
+      },
+      "paraphrase-minilm": {
+        "configuration_sha256": "a4c4b240f092ca01263c24090860bcc28b5b5ce1a89a0e8328246eb83a2f7e65",
+        "records": {
+          "diffutils": "9bb7c83af83d2a86fec17ab223baa86a22ac0800e3544d551897584866caf930",
+          "gnome-contacts": "caeac1039c669933e8a1e613f0787fd147d48629826b7ca9e834f88a0cdcd064",
+          "konsole": "7cb5edc68e766ec7f753ff2eebc3cdaf7f2845f2ca5dd9b9539e1c33e0cc231b"
+        },
+        "rejected": {
+          "diffutils": [
+            "precision"
+          ],
+          "gnome-contacts": [
+            "stress.precision"
+          ],
+          "konsole": [
+            "precision",
+            "score_limit",
+            "stress.precision",
+            "stress.score_limit"
+          ]
+        },
+        "stress_records": {
+          "diffutils": "5cd34590f9e001088d4df2c603ee4c528dcc84934f487996fc21edf69bc7037e",
+          "gnome-contacts": "9baf4048fde98cda1f75e57a57222c91a812ffd96ee47ef82d997642ba36dcab",
+          "konsole": "4f87e0f7f6bc0d82d7199ebec949780d9b2696fabeb2a647d6eaffcede109c48"
+        },
+        "stress_total_ms": 30778.79424893763,
+        "total_ms": 31350.153898994904
+      }
+    },
+    "origins": [
+      "diffutils",
+      "gnome-contacts",
+      "konsole"
+    ],
+    "promotion": false,
+    "reason": null,
+    "target": {
+      "budget": {
+        "case_seconds": 1200,
+        "mib": 3500,
+        "seconds": 120,
+        "steps": 36,
+        "threads": 2
+      },
+      "capability": "align",
+      "channel": "analyze",
+      "difficulty": "2-3",
+      "domain": "localization",
+      "engine": "b39d6e70bd52c4b19ad77b61155edf211b2fb487f26fa98aa48597c4c7741ea8",
+      "evaluator": "85758760afaee4b6ef4c61815026dc27b596351820cf788eb69d07fffa08297e",
+      "hardware": "9eb1cfbbda615065bf03003a804b4a22738e5358ad142ed6187afd41d85c4972",
+      "language": "en-pt",
+      "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+      "risk": "standard"
+    }
+  },
+  "consumer": "choice-transfer",
+  "criterion": "Compare assignment from --stress with cascade from --select on each application. Pass only with F1 >=0.80, precision >=0.98 and accepted/source >=0.50 on BOTH complete and missing. Report separate replacement stress. Require more passing applications to favor a selector. Contrast against fixed methods including both singles, paired unique hits and errors, loss 10 per wrong and one per withheld available source, latency, memory and steps. Historic profiles on newer code with one short passage per line, explicit line mode only for centered arms, no automatic qualification.",
+  "design": "Prospective supplement, three installed Portuguese applications. Exclude prior text on either side from 39 earlier catalogs. Two blocks per application. Each 80 English lines with 80 independently shuffled translations. Remove 16 shuffled targets, then also test the same missing pairs replaced with 16 unrelated candidates. Each view is paired, never an independent repeat. Rotate nine model arms and compare lexical Jaccard. No fitting, generation or retry. Preview and deny both encoders and critical risk on every arm. First block of each application also ask PT/EN and CLI on both historical choices, complete and missing views. Seal before scoring.",
+  "engine": "70298a97580b1d61950958b94cde7460a01b538a5139261399d2eaa3388b27a2",
+  "hardware": "1ef47d20f0211de6ea03a85c8100c358aff2a4c8af851ab6080a75660a178166",
+  "jobs": 5,
+  "models": {
+    "e5-small": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "paraphrase-minilm": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42"
+  },
+  "network": {
+    "external_ipv6_routes": 0,
+    "interfaces": [
+      "lo"
+    ],
+    "ipv4_routes": 0
+  },
+  "partition": "3d793141c4972ee26b2d3ea7cb24f48a5cb510cda7a13acc48ef179a453f168b",
+  "policy": {
+    "max_mib": 3500,
+    "max_seconds": 120,
+    "max_steps": 36,
+    "max_threads": 2
+  },
+  "programs": {
+    "adaptive-plan.json": "3b3877e95b68d65ec65b91f0c53b23706309db0f61e34a80633b979d9e83bd38",
+    "adaptive_trial.py": "106bb353d01e73fad07314d8cc7147e3e75fdfff4413b2119d5f51df34fa21b7",
+    "assignment-plan.json": "68831602bae13c5e9a894571f3034c5e6316bb7e8fc241f84eba05f8d5cd07b5",
+    "assignment_trial.py": "85758760afaee4b6ef4c61815026dc27b596351820cf788eb69d07fffa08297e",
+    "belebele.py": "7d284e2cf8ebb0479701098922e15a051ddf7a6b7e7f85924e4b2921148f5975",
+    "bitext.py": "5086f4555add6872f75efa2f24ff61c3d6386e2e8e3fdc6e629716dfea6134e0",
+    "cascade-plan.json": "aa458f664dbe5e10e412fa1e426fd09cc538977dd6f331b59ce863df7493527f",
+    "cascade_trial.py": "53702ba598401a6923da8543ed53b1f772a9d7b4396929b6313a08031006f551",
+    "centering-vectors-plan.json": "5a8ae86172f23ace3da9ee3414692523532cbcad0ea69a7d366fce2233853ab3",
+    "certainty-plan.json": "fa0430b907b2c414f48f03f16f576795dc6d51bb80ee730ec68a06eebe505490",
+    "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+    "context_migration.py": "1eb64558a732ccbcd448c2e835911bfb0ddd84bd9fbf2e90b524cd063e57e007",
+    "dense-plan.json": "ee2374f892531b31dbdc363fe44986fc9043b734e4f786ba6bc955cd6f1bef57",
+    "dense_trial.py": "90e6d7e1d671391d559505236bf3e128fba96377c4e5e83258bcb9bb85a653b9",
+    "disconnected_trial.py": "18ed05971ff11b4a8f7e2cee97759c37c1d5014a044ba06bf9c381dc67f3299b",
+    "distractors-plan.json": "79ccd2f8a5416181c0ccbc62667c8ef62b21a3db656fc3d928da0b3b79790490",
+    "horizon_trial.py": "ee6ecf12a09179ec96192abd9e2ccca4a44a953bb4bbc184da49025f294ea1e4",
+    "link-cost-plan.json": "b23da2474d8bad46b3f638be82d39b52df6fb1e2983989e980be15612d75c184",
+    "link_cost_trial.py": "8b849a6ec935d6b6fd581cb731b4c938737edddb1489f7c9924981d045dc0171",
+    "localization-plan.json": "a5236032f7dda5641a63931613eb17f352e8abf7ba5e0f70134f4131be5d6509",
+    "localization.py": "1dac23da873e2839d43070b45ab4d58efec3bc018b1e01864bd165ac1188f215",
+    "olm_review.py": "98690e3d0dcd8bcf43acbe21e33c7c2f72818ac4308ee40ba89f040860118780",
+    "overlap-plan.json": "76bf3831f27f04d859a10b12398c60e06709af24716c9fe3c6840d8eb24b36e2",
+    "overlap_trial.py": "ed19e4e2e95a19afccef50a2a69355ad6e0a31e56a22366ec52e76762dea452f",
+    "price-transfer-plan.json": "ab79147fa90fd2db977f41837a9eef569039c7a314592a659bc78a14d8e46384",
+    "reciprocal-repeat-vectors-plan.json": "190abbe459b2d1507fa8192b9455b692fb7b4f85d1dafc8f34834b13e00c4614",
+    "reciprocal-vectors-plan.json": "73d3ee2d4f7d0cfe7351d451290eca63761cbaf2e88a358e658ec7b49607fed6",
+    "reciprocal_score.py": "1a9d3f6e7f298d6b788a7fa81044ff1ce4ee6050ea342b88436389afbb8d7bb1",
+    "reciprocal_trial.py": "3918b4b258ae723be36a1312b8a3af654b59d71b0d9897db1c0416ee072ba1ce",
+    "reciprocal_vectors.py": "619bcc1bf9c1ac2e2b47ab44149bab89478eb3a68984311376bc6f318c2dcf25",
+    "results/stress-choice.json": "5f7967c4d832e98a0e40c7430d320b18f870ac624406bbd7dc3e6ea11acc8a2d",
+    "stress-choice-plan.json": "a32342f101734e2aa0846979397b2f7d77b0a24cb3c7543222ed53c372c36a98",
+    "stress_choice.py": "b6a8f343a9f931be592dba95740f31f227f4e826d445326201a16f9cf882409c"
+  },
+  "prompts": [
+    "Alinha as passagens",
+    "Align the passages"
+  ],
+  "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "requests": {
+    "adaptive": {
+      "inputs": {
+        "alignment_error_cost": 10,
+        "alignment_mode": "adaptive",
+        "alignment_overflow": "pool"
+      },
+      "policy": {
+        "max_mib": 3500,
+        "max_seconds": 120,
+        "max_steps": 36,
+        "max_threads": 2
+      }
+    },
+    "assignment": {
+      "inputs": {
+        "alignment_mode": "assignment",
+        "alignment_overflow": "pool"
+      },
+      "policy": {
+        "max_mib": 3500,
+        "max_seconds": 120,
+        "max_steps": 36,
+        "max_threads": 2
+      }
+    },
+    "cascade": {
+      "inputs": {
+        "alignment_mode": "cascade",
+        "alignment_overflow": "pool"
+      },
+      "policy": {
+        "max_mib": 3500,
+        "max_seconds": 120,
+        "max_steps": 36,
+        "max_threads": 2
+      }
+    },
+    "consensus": {
+      "inputs": {
+        "alignment_mode": "consensus",
+        "alignment_overflow": "pool"
+      },
+      "policy": {
+        "max_mib": 3500,
+        "max_seconds": 120,
+        "max_steps": 36,
+        "max_threads": 2
+      }
+    },
+    "dual_cosine": {
+      "inputs": {
+        "alignment_mode": "dual_cosine",
+        "alignment_overflow": "pool"
+      },
+      "policy": {
+        "max_mib": 3500,
+        "max_seconds": 120,
+        "max_steps": 36,
+        "max_threads": 2
+      }
+    },
+    "e5-small": {
+      "inputs": {
+        "alignment_mode": "reciprocal",
+        "alignment_overflow": "pool"
+      },
+      "policy": {
+        "exclude_models": [
+          "paraphrase-minilm"
+        ],
+        "max_mib": 3500,
+        "max_seconds": 120,
+        "max_steps": 36,
+        "max_threads": 2
+      }
+    },
+    "e5-small-centered": {
+      "inputs": {
+        "alignment_mode": "centered",
+        "alignment_overflow": "pool",
+        "alignment_unit": "line"
+      },
+      "policy": {
+        "exclude_models": [
+          "paraphrase-minilm"
+        ],
+        "max_mib": 3500,
+        "max_seconds": 120,
+        "max_steps": 36,
+        "max_threads": 2
+      }
+    },
+    "paraphrase-minilm": {
+      "inputs": {
+        "alignment_mode": "reciprocal",
+        "alignment_overflow": "pool"
+      },
+      "policy": {
+        "exclude_models": [
+          "e5-small"
+        ],
+        "max_mib": 3500,
+        "max_seconds": 120,
+        "max_steps": 36,
+        "max_threads": 2
+      }
+    },
+    "paraphrase-minilm-centered": {
+      "inputs": {
+        "alignment_mode": "centered",
+        "alignment_overflow": "pool",
+        "alignment_unit": "line"
+      },
+      "policy": {
+        "exclude_models": [
+          "e5-small"
+        ],
+        "max_mib": 3500,
+        "max_seconds": 120,
+        "max_steps": 36,
+        "max_threads": 2
+      }
+    }
+  },
+  "sources": {
+    "bash": {
+      "counts": {
+        "ambiguous": 8,
+        "eligible": 509,
+        "format": 22,
+        "identical": 36,
+        "plural_forms": 2,
+        "seen": 36
+      },
+      "dataset": "ce78e2981523565a801004a0c327877d60009b7cf61475098933d0d3728be19f",
+      "package": "bash 5.3.9-3.fc44 GPL-3.0-or-later",
+      "partition": "11079c9e2bd819dcc19a0edd646dfe7011605b498ed3c1be68f5df082c7d51d0",
+      "selected": 320,
+      "short": 451,
+      "universe": 613
+    },
+    "evolution-data-server": {
+      "counts": {
+        "ambiguous": 43,
+        "eligible": 1312,
+        "format": 1,
+        "identical": 50,
+        "plural_forms": 54,
+        "seen": 82
+      },
+      "dataset": "1d40de5776e1390994f887ea2a661eb674069ad3c39ecac080ff8f216951beb9",
+      "package": "evolution-data-server-langpacks 3.60.2-2.fc44 LGPL-2.0-or-later",
+      "partition": "61a37ff42ace748c35a81732a6812de72b27f1b1cbe79af8779628beba5eb746",
+      "selected": 320,
+      "short": 1286,
+      "universe": 1542
+    },
+    "flatpak": {
+      "counts": {
+        "ambiguous": 43,
+        "eligible": 1005,
+        "identical": 35,
+        "seen": 47
+      },
+      "dataset": "b444932c717874bdf16dce47cbe8d8c05e9a1cef4dea9a6c4f48557bf06dfa30",
+      "package": "flatpak 1.18.6-1.fc44 LGPL-2.1-or-later",
+      "partition": "8a68d5d673f3251bfc09914397d728253237d7ada4e22af11dbc91b86cf0b335",
+      "selected": 320,
+      "short": 1001,
+      "universe": 1130
+    }
+  },
+  "views": {
+    "complete": 80,
+    "missing": 64,
+    "partial": 64
+  },
+  "wheel": "926a00f6b31785c7715df522b182582b4e6f5b45274927b8252d63b05d991ad6"
+}

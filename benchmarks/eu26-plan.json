@@ -1,0 +1,597 @@
+{
+  "audit": "Separate stdio store per series, rotate order. Discovery, preview, analyze, ask PT/EN every time. First and last origins also CLI and critical refusal. Cost for analyze only, subject to concurrent load.",
+  "case_seconds": 300,
+  "consumer": "pair-eu26",
+  "credit": "Eurostat, 19 Dec 2026. Selection and analysis by Model Pool. https://ec.europa.eu/eurostat/help/copyright-notice",
+  "design": {
+    "cohort": [
+      "AT",
+      "BE",
+      "BG",
+      "CY",
+      "CZ",
+      "DE",
+      "DK",
+      "EE",
+      "EL",
+      "ES",
+      "FI",
+      "FR",
+      "HR",
+      "HU",
+      "IE",
+      "IT",
+      "LT",
+      "LU",
+      "LV",
+      "MT",
+      "NL",
+      "PL",
+      "RO",
+      "SE",
+      "SI",
+      "SK"
+    ],
+    "comparisons": "MCP rolling, phase, prequential, seasonal_single and seasonal_pair plus two seasonal_fixed calls with Portuguese choices. Reference controls for four individuals, local initial choice, four omissions and best pair in hindsight. Compare static to static, adaptive to adaptive, policy transfer and cost by source. Per-country MAE and equal votes, relative error improvements with country bootstrap and per-year sensitivity. No aggregate across domains. No automatic promotion.",
+    "donor": "Portugal, only 2000-17. Score every individual rule and all six equally weighted pairs on 12 non-overlapping half-years of 2012-17. Lowest MAE per type, ties follow member order. Use the same frozen choices in all recipient countries, assess the lower-error of these two candidates as the donor policy.",
+    "donor_policy": {
+      "consumption": "fixed_single",
+      "labour": "fixed_pair",
+      "milk": "fixed_pair"
+    },
+    "fixed": {
+      "consumption": [
+        "level_transfer",
+        "seasonal_naive+level_transfer"
+      ],
+      "labour": [
+        "level_transfer",
+        "last+level_transfer"
+      ],
+      "milk": [
+        "level_transfer",
+        "seasonal_median+level_transfer"
+      ]
+    },
+    "inclusion": "All 26 country codes specified for all three datasets. Complete consecutive unadjusted monthly or quarterly observations from 2000 through 2025, no imputation, exclude missing, confidential or negligible entries. Retain provisional, estimated and break flags with counts. No country selection on scores.",
+    "schedule": "Every half-year from 2018 to 2025 with 18 years of trailing history. Isolate targets until all models emit predictions. Dataset editions may include revisions. Retain contemporaneous country shocks as limitations.",
+    "urls": [
+      "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/apro_mk_colm?lang=en&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=RO&geo=SE&geo=SI&geo=SK&unit=THS_T&milkitem=PRD&dairyprod=D1110D",
+      "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/namq_10_gdp?lang=en&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=RO&geo=SE&geo=SI&geo=SK&na_item=P31_S14_S15&s_adj=NSA&unit=CLV20_MEUR",
+      "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/une_rt_m?lang=en&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=RO&geo=SE&geo=SI&geo=SK&sex=T&unit=THS_PER&s_adj=NSA&age=TOTAL"
+    ]
+  },
+  "engine": "47a8c491763fb3fe96f9c6309107a29e561277cc91a2debe902131ffe97c4630",
+  "helpers": {
+    "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+    "disconnected_trial.py": "18ed05971ff11b4a8f7e2cee97759c37c1d5014a044ba06bf9c381dc67f3299b",
+    "duo_freeze.py": "6f919ae3fd41bddabdfe1ccdeb440874b9a0ca6c6bcd6e2c4ab1088deac12264",
+    "duo_score.py": "7d7322a13fd38991536e889dfe0c2ba418b451dfb5f5cb9e185dcb82ec72aff7",
+    "duo_trial.py": "2e745b0c02b8d029ee408039cedd90d14235a8cb941abed6546ee7b550ef5a88",
+    "eu26-design.json": "02ea05c191e47f9650cfb95dceb3ec7b9695413b9014e3d657f3af69bd5a81e3",
+    "eu26_score.py": "b8b460c7bada7a36e75ab9d1399f78579479a7ad5ed29436be092dd63ad1359f",
+    "eu26_trial.py": "f1ae21947a5863afdf16933c44921d5f4b575b92513f91ec520ec2e89e0e87b7",
+    "horizon_score.py": "9c726b139522d7022d9ab2c60298ce8b047239c7389e89caecf9c5b98d8e8fd9",
+    "horizon_trial.py": "ee6ecf12a09179ec96192abd9e2ccca4a44a953bb4bbc184da49025f294ea1e4",
+    "isolation_probe.py": "baef16422f7bd164c8f02a5336391f901839c1f31cd77c6bbf5c66bc3d551c55",
+    "mobility.py": "ac71d7ff199f8d3af8a21e0f41f68bd8773e7aebdd14cee12fcdcd8d17f48752",
+    "olm_review.py": "98690e3d0dcd8bcf43acbe21e33c7c2f72818ac4308ee40ba89f040860118780",
+    "paired.py": "ee9014bfa4bc4918b30dd8bed73a5e658c404b1938ca7122a8039216bfe34516"
+  },
+  "inventory": {
+    "consumption": {
+      "AT": {
+        "flags": {},
+        "included": true,
+        "missing": 0
+      },
+      "BE": {
+        "flags": {
+          "b": 1,
+          "p": 4
+        },
+        "included": true,
+        "missing": 0
+      },
+      "BG": {
+        "flags": {},
+        "included": true,
+        "missing": 0
+      },
+      "CY": {
+        "flags": {},
+        "included": true,
+        "missing": 0
+      },
+      "CZ": {
+        "flags": {},
+        "included": true,
+        "missing": 0
+      },
+      "DE": {
+        "flags": {
+          "p": 12
+        },
+        "included": true,
+        "missing": 0
+      },
+      "DK": {
+        "flags": {},
+        "included": true,
+        "missing": 0
+      },
+      "EE": {
+        "flags": {},
+        "included": true,
+        "missing": 0
+      },
+      "EL": {
+        "flags": {
+          "p": 8
+        },
+        "included": true,
+        "missing": 0
+      },
+      "ES": {
+        "flags": {
+          "p": 8
+        },
+        "included": true,
+        "missing": 0
+      },
+      "FI": {
+        "flags": {},
+        "included": true,
+        "missing": 0
+      },
+      "FR": {
+        "flags": {},
+        "included": true,
+        "missing": 0
+      },
+      "HR": {
+        "flags": {
+          "p": 4
+        },
+        "included": true,
+        "missing": 0
+      },
+      "HU": {
+        "flags": {
+          "p": 4
+        },
+        "included": true,
+        "missing": 0
+      },
+      "IE": {
+        "flags": {},
+        "included": true,
+        "missing": 0
+      },
+      "IT": {
+        "flags": {
+          "b": 1
+        },
+        "included": true,
+        "missing": 0
+      },
+      "LT": {
+        "flags": {},
+        "included": true,
+        "missing": 0
+      },
+      "LU": {
+        "flags": {},
+        "included": true,
+        "missing": 0
+      },
+      "LV": {
+        "flags": {},
+        "included": true,
+        "missing": 0
+      },
+      "MT": {
+        "flags": {},
+        "included": true,
+        "missing": 0
+      },
+      "NL": {
+        "flags": {
+          "p": 8
+        },
+        "included": true,
+        "missing": 0
+      },
+      "PL": {
+        "flags": {},
+        "included": true,
+        "missing": 0
+      },
+      "RO": {
+        "flags": {
+          "p": 4
+        },
+        "included": true,
+        "missing": 0
+      },
+      "SE": {
+        "flags": {},
+        "included": true,
+        "missing": 0
+      },
+      "SI": {
+        "flags": {},
+        "included": true,
+        "missing": 0
+      },
+      "SK": {
+        "flags": {},
+        "included": true,
+        "missing": 0
+      }
+    },
+    "labour": {
+      "AT": {
+        "flags": {
+          "b": 1
+        },
+        "included": true,
+        "missing": 0
+      },
+      "BE": {
+        "flags": {
+          "b": 2
+        },
+        "included": true,
+        "missing": 0
+      },
+      "BG": {
+        "flags": {
+          "b": 1
+        },
+        "included": true,
+        "missing": 0
+      },
+      "CY": {
+        "flags": {
+          "d": 1
+        },
+        "included": true,
+        "missing": 0
+      },
+      "CZ": {
+        "flags": {},
+        "included": true,
+        "missing": 0
+      },
+      "DE": {
+        "flags": {
+          "b": 1
+        },
+        "included": false,
+        "missing": 84
+      },
+      "DK": {
+        "flags": {
+          "b": 1,
+          "d": 1
+        },
+        "included": true,
+        "missing": 0
+      },
+      "EE": {
+        "flags": {
+          "b": 1,
+          "d": 1
+        },
+        "included": false,
+        "missing": 1
+      },
+      "EL": {
+        "flags": {
+          "b": 1,
+          "d": 1
+        },
+        "included": true,
+        "missing": 0
+      },
+      "ES": {
+        "flags": {},
+        "included": true,
+        "missing": 0
+      },
+      "FI": {
+        "flags": {
+          "b": 1
+        },
+        "included": true,
+        "missing": 0
+      },
+      "FR": {
+        "flags": {
+          "b": 1,
+          "d": 1
+        },
+        "included": false,
+        "missing": 36
+      },
+      "HR": {
+        "flags": {
+          "d": 1
+        },
+        "included": true,
+        "missing": 0
+      },
+      "HU": {
+        "flags": {
+          "b": 1,
+          "d": 1
+        },
+        "included": true,
+        "missing": 0
+      },
+      "IE": {
+        "flags": {},
+        "included": true,
+        "missing": 0
+      },
+      "IT": {
+        "flags": {
+          "b": 1
+        },
+        "included": true,
+        "missing": 0
+      },
+      "LT": {
+        "flags": {},
+        "included": true,
+        "missing": 0
+      },
+      "LU": {
+        "flags": {
+          "d": 1
+        },
+        "included": true,
+        "missing": 0
+      },
+      "LV": {
+        "flags": {
+          "d": 1
+        },
+        "included": true,
+        "missing": 0
+      },
+      "MT": {
+        "flags": {
+          "b": 1
+        },
+        "included": true,
+        "missing": 0
+      },
+      "NL": {
+        "flags": {
+          "b": 1
+        },
+        "included": true,
+        "missing": 0
+      },
+      "PL": {
+        "flags": {
+          "b": 1,
+          "d": 1
+        },
+        "included": true,
+        "missing": 0
+      },
+      "RO": {
+        "flags": {
+          "d": 1
+        },
+        "included": true,
+        "missing": 0
+      },
+      "SE": {
+        "flags": {
+          "b": 3,
+          "d": 1
+        },
+        "included": true,
+        "missing": 0
+      },
+      "SI": {
+        "flags": {
+          "b": 1
+        },
+        "included": true,
+        "missing": 0
+      },
+      "SK": {
+        "flags": {
+          "b": 1,
+          "d": 1
+        },
+        "included": true,
+        "missing": 0
+      }
+    },
+    "milk": {
+      "AT": {
+        "flags": {},
+        "included": true,
+        "missing": 0
+      },
+      "BE": {
+        "flags": {
+          "e": 2,
+          "ep": 3
+        },
+        "included": true,
+        "missing": 0
+      },
+      "BG": {
+        "flags": {
+          "p": 22
+        },
+        "included": false,
+        "missing": 72
+      },
+      "CY": {
+        "flags": {},
+        "included": true,
+        "missing": 0
+      },
+      "CZ": {
+        "flags": {
+          "b": 1
+        },
+        "included": false,
+        "missing": 48
+      },
+      "DE": {
+        "flags": {},
+        "included": true,
+        "missing": 0
+      },
+      "DK": {
+        "flags": {},
+        "included": true,
+        "missing": 0
+      },
+      "EE": {
+        "flags": {},
+        "included": false,
+        "missing": 1
+      },
+      "EL": {
+        "flags": {},
+        "included": true,
+        "missing": 0
+      },
+      "ES": {
+        "flags": {
+          "p": 167
+        },
+        "included": true,
+        "missing": 0
+      },
+      "FI": {
+        "flags": {},
+        "included": true,
+        "missing": 0
+      },
+      "FR": {
+        "flags": {
+          "d": 12,
+          "p": 60
+        },
+        "included": true,
+        "missing": 0
+      },
+      "HR": {
+        "flags": {},
+        "included": true,
+        "missing": 0
+      },
+      "HU": {
+        "flags": {},
+        "included": false,
+        "missing": 36
+      },
+      "IE": {
+        "flags": {},
+        "included": true,
+        "missing": 0
+      },
+      "IT": {
+        "flags": {
+          "p": 74
+        },
+        "included": true,
+        "missing": 0
+      },
+      "LT": {
+        "flags": {
+          "p": 12
+        },
+        "included": true,
+        "missing": 0
+      },
+      "LU": {
+        "flags": {},
+        "included": false,
+        "missing": 84
+      },
+      "LV": {
+        "flags": {},
+        "included": false,
+        "missing": 36
+      },
+      "MT": {
+        "flags": {
+          "p": 1
+        },
+        "included": false,
+        "missing": 119
+      },
+      "NL": {
+        "flags": {},
+        "included": true,
+        "missing": 0
+      },
+      "PL": {
+        "flags": {},
+        "included": false,
+        "missing": 52
+      },
+      "RO": {
+        "flags": {
+          "p": 96
+        },
+        "included": false,
+        "missing": 48
+      },
+      "SE": {
+        "flags": {},
+        "included": true,
+        "missing": 0
+      },
+      "SI": {
+        "flags": {},
+        "included": true,
+        "missing": 0
+      },
+      "SK": {
+        "flags": {},
+        "included": false,
+        "missing": 24
+      }
+    }
+  },
+  "lock": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "machine": "3feb91f27b39e662f5237114074f96b78a6dc97572fdea34a559e6d62920a464",
+  "modes": [
+    "rolling",
+    "phase",
+    "prequential",
+    "seasonal_single",
+    "seasonal_pair",
+    "fixed_single",
+    "fixed_pair"
+  ],
+  "policy": {
+    "max_mib": 1024,
+    "max_seconds": 60,
+    "max_steps": 2,
+    "max_threads": 1
+  },
+  "prompts": [
+    "Previs\u00e3o e folga de capacidade",
+    "Forecast and headroom"
+  ],
+  "sources": {
+    "consumption": "93a0956a8a3f5e6e733d723abd4b0ece07631c380ea6efc783373b5d093a1ccc",
+    "labour": "9e1c5db55fb1da7df2c7085ddaaa3313fb4a52f6bb25ab953dcd33bc2075b3e7",
+    "milk": "345c3eacfa030309b96a40287cd2b0e1e2ae7c2c29e3cd0faf21532b8a5a24a5"
+  },
+  "workers": 8
+}

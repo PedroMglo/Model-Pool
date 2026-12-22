@@ -1,0 +1,61 @@
+{
+  "receipt": {
+    "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+    "seed": 20261218,
+    "adapter": "75fe8f7cf7f8704c69e73520d5ca29fcfae026485615115c1288c0ab799ccfa7",
+    "helpers": {
+      "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+      "selection_stdio.py": "d20ede191b4dc8db9ed256fee8e1f778f485d339745cd08c74122bbe54563b03",
+      "m4_weekly.py": "7113847163b4a81f3375dc7a84e59fd88e416abbf64ca0721be888e72fda5dfc"
+    },
+    "engine": "e53d8d9ae0cc0391c04a1a5fec1781d146c3d64c914fd1ea141cdcf75ef62250",
+    "policy": {
+      "risk": "standard",
+      "max_steps": 2,
+      "max_seconds": 30,
+      "max_mib": 2048,
+      "max_threads": 1
+    },
+    "prompts": {
+      "optimize_selection": [
+        "Otimiza a sele\u00e7\u00e3o",
+        "Optimize selection"
+      ],
+      "check_constraints": [
+        "Verifica as restri\u00e7\u00f5es",
+        "Check the constraints"
+      ]
+    },
+    "inputs": "bbe2abeac7cf720c0ecb95aff130004c2d7a8feee18558d57d92d42e90766a3e",
+    "case_seconds": 240,
+    "scope": "Generated controls only. Enumerate all subsets and bounded witnesses in [-6,6]. All feasible systems generated have a solution in this box. PT/EN/CLI every eighth accepted control. Reduced budget for every case."
+  },
+  "results": {
+    "optimize_selection": {
+      "cases": 48,
+      "counts": {
+        "optimal": 48,
+        "budget_abstentions": 48,
+        "parity": 6
+      },
+      "seconds": 27.582366966060363,
+      "p50": 0.5643112949910574,
+      "p95": 0.6558002089732327,
+      "case_max": 2.589763450960163
+    },
+    "check_constraints": {
+      "cases": 52,
+      "counts": {
+        "sat": 24,
+        "budget_abstentions": 52,
+        "parity": 6,
+        "unsat": 24,
+        "unverified": 4
+      },
+      "seconds": 7.489621888205875,
+      "p50": 0.142202079994604,
+      "p95": 0.15625998796895146,
+      "case_max": 0.8928128089755774
+    }
+  }
+}

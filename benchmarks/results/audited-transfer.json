@@ -1,0 +1,233 @@
+{
+  "adapter": "a0ed56fd6adc4e43b77a880d86f6747c604b9da94952e55caadbe55170ed6b06",
+  "contrasts": {
+    "audited-pairs": {
+      "dpkg": {
+        "complete": {
+          "extra_ms": 9784.024168002361,
+          "extra_ms_per_saved_loss": 4892.0120840011805,
+          "fewer_errors": 0,
+          "fewer_omissions": 2,
+          "loss_saved": 2
+        },
+        "partial": {
+          "extra_ms": 10028.058034993592,
+          "extra_ms_per_saved_loss": 911.641639544872,
+          "fewer_errors": 1,
+          "fewer_omissions": 1,
+          "loss_saved": 11
+        }
+      },
+      "pooled": {
+        "complete": {
+          "extra_ms": 27696.59501800561,
+          "extra_ms_per_saved_loss": 2769.659501800561,
+          "fewer_errors": 0,
+          "fewer_omissions": 10,
+          "loss_saved": 10
+        },
+        "partial": {
+          "extra_ms": 29529.398601996945,
+          "extra_ms_per_saved_loss": 1554.178873789313,
+          "fewer_errors": 1,
+          "fewer_omissions": 9,
+          "loss_saved": 19
+        }
+      },
+      "remmina": {
+        "complete": {
+          "extra_ms": 9979.035988002579,
+          "extra_ms_per_saved_loss": 1663.1726646670966,
+          "fewer_errors": 0,
+          "fewer_omissions": 6,
+          "loss_saved": 6
+        },
+        "partial": {
+          "extra_ms": 10220.804939002846,
+          "extra_ms_per_saved_loss": 2044.1609878005693,
+          "fewer_errors": 0,
+          "fewer_omissions": 5,
+          "loss_saved": 5
+        }
+      },
+      "rhythmbox": {
+        "complete": {
+          "extra_ms": 7933.53486200067,
+          "extra_ms_per_saved_loss": 3966.767431000335,
+          "fewer_errors": 0,
+          "fewer_omissions": 2,
+          "loss_saved": 2
+        },
+        "partial": {
+          "extra_ms": 9280.535628000507,
+          "extra_ms_per_saved_loss": 3093.511876000169,
+          "fewer_errors": 0,
+          "fewer_omissions": 3,
+          "loss_saved": 3
+        }
+      }
+    },
+    "choice-transfer": {
+      "bash": {
+        "complete": {
+          "extra_ms": 10509.93383399691,
+          "extra_ms_per_saved_loss": null,
+          "fewer_errors": 0,
+          "fewer_omissions": 0,
+          "loss_saved": 0
+        },
+        "partial": {
+          "extra_ms": 9445.327848996385,
+          "extra_ms_per_saved_loss": 858.6661680905804,
+          "fewer_errors": 1,
+          "fewer_omissions": 1,
+          "loss_saved": 11
+        }
+      },
+      "evolution-data-server": {
+        "complete": {
+          "extra_ms": 12913.396746997023,
+          "extra_ms_per_saved_loss": 4304.465582332341,
+          "fewer_errors": 0,
+          "fewer_omissions": 3,
+          "loss_saved": 3
+        },
+        "partial": {
+          "extra_ms": 13952.525739005068,
+          "extra_ms_per_saved_loss": 734.3434599476352,
+          "fewer_errors": 2,
+          "fewer_omissions": -1,
+          "loss_saved": 19
+        }
+      },
+      "flatpak": {
+        "complete": {
+          "extra_ms": 11579.519691003952,
+          "extra_ms_per_saved_loss": 681.1482171178795,
+          "fewer_errors": 1,
+          "fewer_omissions": 7,
+          "loss_saved": 17
+        },
+        "partial": {
+          "extra_ms": 14009.876539003017,
+          "extra_ms_per_saved_loss": 737.361923105422,
+          "fewer_errors": 1,
+          "fewer_omissions": 9,
+          "loss_saved": 19
+        }
+      },
+      "pooled": {
+        "complete": {
+          "extra_ms": 35002.850271997886,
+          "extra_ms_per_saved_loss": 1750.1425135998943,
+          "fewer_errors": 1,
+          "fewer_omissions": 10,
+          "loss_saved": 20
+        },
+        "partial": {
+          "extra_ms": 37407.73012700447,
+          "extra_ms_per_saved_loss": 763.4230638164178,
+          "fewer_errors": 4,
+          "fewer_omissions": 9,
+          "loss_saved": 49
+        }
+      }
+    }
+  },
+  "control": "paraphrase-minilm-centered",
+  "promotion": false,
+  "replay": {
+    "dpkg": {
+      "eligible": [
+        "assignment",
+        "paraphrase-minilm-centered"
+      ],
+      "test": {
+        "loss": {
+          "eligibility": {
+            "diagnostic": [],
+            "evaluation": []
+          },
+          "name": "assignment"
+        },
+        "speed": {
+          "eligibility": {
+            "diagnostic": [],
+            "evaluation": []
+          },
+          "name": "paraphrase-minilm-centered"
+        }
+      },
+      "training": [
+        "remmina",
+        "rhythmbox"
+      ]
+    },
+    "remmina": {
+      "eligible": [
+        "assignment",
+        "paraphrase-minilm-centered"
+      ],
+      "test": {
+        "loss": {
+          "eligibility": {
+            "diagnostic": [],
+            "evaluation": []
+          },
+          "name": "assignment"
+        },
+        "speed": {
+          "eligibility": {
+            "diagnostic": [],
+            "evaluation": []
+          },
+          "name": "paraphrase-minilm-centered"
+        }
+      },
+      "training": [
+        "dpkg",
+        "rhythmbox"
+      ]
+    },
+    "rhythmbox": {
+      "eligible": [
+        "adaptive",
+        "assignment",
+        "e5-small",
+        "paraphrase-minilm-centered"
+      ],
+      "test": {
+        "loss": {
+          "eligibility": {
+            "diagnostic": [
+              "precision"
+            ],
+            "evaluation": []
+          },
+          "name": "adaptive"
+        },
+        "speed": {
+          "eligibility": {
+            "diagnostic": [
+              "precision",
+              "score_limit"
+            ],
+            "evaluation": []
+          },
+          "name": "e5-small"
+        }
+      },
+      "training": [
+        "dpkg",
+        "remmina"
+      ]
+    }
+  },
+  "scope": "Post hoc. Reuse known measurements. Choose the fastest eligible method or the least primary loss among eligible methods with time as tiebreaker. Both must pass the paired stress gates on two other origins. The separate cost comparison uses two options chosen after observing all three audited applications. Historical measurements have incomplete audits. No independent replication inferred.",
+  "selection": "a8293dcd0f2e76e05d761613209e0194899094f3379b4bf36876297b255ac530",
+  "studies": {
+    "audited-pairs.json": "23e4927c49cf7f1c0e1ec34f41fb7b341d8451090222d77a15a2f4db5d774a3e",
+    "choice-transfer.json": "be0cf99bc00cbb023d7e2500605cc006834f3d550c4ac6f8ddbebaca71536fd8"
+  },
+  "team": "assignment"
+}

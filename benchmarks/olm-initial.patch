@@ -1,0 +1,21 @@
+--- olm_review.py
++++ olm_review.py
+@@ -91,7 +91,7 @@
+                 )
+         token = grant(path, ttl=600)["file_ref"]
+         try:
+-            base = {"file_ref": token, "inputs": {"page": 1}, "policy": POLICY}
++            base = dict(file_ref=token, inputs={"page": 1}, policy=POLICY)
+             req = dict(**base, capabilities=[arm], language="en")
+             plan = await call(session, "preview", {"request": req})
+             require(not plan["execution"]["steps"], "preview ran inference")
+@@ -100,9 +100,6 @@
+             elapsed = time.monotonic() - tick
+             result = out.get("result") or {}
+             text = result.get("markdown" if arm == "analyze_document" else "text", "")
+-            if arm == "ocr" and result.get("pages"):
+-                require(len(result["pages"]) == 1, "Single raster")
+-                text = result["pages"][0]["text"]
+             ex = out["execution"]
+             require(not ex["generative_calls"], "generation")
+             if out["status"] == "ok":

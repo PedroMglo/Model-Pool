@@ -1,0 +1,787 @@
+{
+  "adapter": "c7800b594b197b5e299ae6fcbeacc8f97067cfc7fc3af14e524fad217c72c9bb",
+  "events": {
+    "cli": 48,
+    "server": 4,
+    "started": 500,
+    "worker": 448
+  },
+  "paired": "ee9014bfa4bc4918b30dd8bed73a5e658c404b1938ca7122a8039216bfe34516",
+  "plan": "cc6342365d6d3d724b4429ba745fb5913146a1070fa271c4be8fce0b57d2d846",
+  "predictions": "1d0003dd9f8e6e9c731de21881f7097c2b26d86aa2b1256305b4ed80c520dadc",
+  "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "ranks": "53b70c954e89798f2101279c917dd489e28e792f89e5e588c80ac74752c2219c",
+  "results": {
+    "en": {
+      "blockers": [
+        "precision",
+        "false_on_missing",
+        "paired_loss"
+      ],
+      "combined_loss": {
+        "e5": 530,
+        "fusion": 483,
+        "native": 640,
+        "reuse": 322,
+        "separate": 196,
+        "withhold": 48
+      },
+      "paired_savings": {
+        "e5": {
+          "delta": 6.958333333333333,
+          "improved": 32,
+          "interval": [
+            5.375,
+            8.479166666666666
+          ],
+          "n": 48,
+          "unchanged": 13,
+          "units": 48,
+          "worse": 3
+        },
+        "fusion": {
+          "delta": 5.979166666666667,
+          "improved": 27,
+          "interval": [
+            4.291666666666667,
+            7.604166666666667
+          ],
+          "n": 48,
+          "unchanged": 19,
+          "units": 48,
+          "worse": 2
+        },
+        "native": {
+          "delta": 9.25,
+          "improved": 34,
+          "interval": [
+            7.25,
+            11.1875
+          ],
+          "n": 48,
+          "unchanged": 13,
+          "units": 48,
+          "worse": 1
+        },
+        "reuse": {
+          "delta": 2.625,
+          "improved": 11,
+          "interval": [
+            1.25,
+            4.1875
+          ],
+          "n": 48,
+          "unchanged": 37,
+          "units": 48,
+          "worse": 0
+        },
+        "withhold": {
+          "delta": -3.0833333333333335,
+          "improved": 19,
+          "interval": [
+            -4.625,
+            -1.6666666666666667
+          ],
+          "n": 48,
+          "unchanged": 12,
+          "units": 48,
+          "worse": 17
+        }
+      },
+      "present": {
+        "methods": {
+          "e5": {
+            "accepted": 48,
+            "cases": 48,
+            "correct": 43,
+            "coverage": 1.0,
+            "loss": 50,
+            "precision": 0.8958333333333334,
+            "withheld": 0,
+            "wrong": 5
+          },
+          "fusion": {
+            "accepted": 45,
+            "cases": 48,
+            "correct": 39,
+            "cost": {
+              "loads": 48,
+              "max_ms": 4031.6532920041936,
+              "max_rss_kib": 1188620,
+              "p50_ms": 1855.406098999083,
+              "p95_ms": 3255.5699270014884,
+              "parity": 4,
+              "total_ms": 95715.07362304692
+            },
+            "coverage": 0.9375,
+            "loss": 63,
+            "precision": 0.8666666666666667,
+            "withheld": 3,
+            "wrong": 6
+          },
+          "native": {
+            "accepted": 48,
+            "cases": 48,
+            "correct": 32,
+            "cost": {
+              "loads": 0,
+              "max_ms": 134.53575200401247,
+              "max_rss_kib": 0,
+              "p50_ms": 54.306298996380065,
+              "p95_ms": 105.38151500804815,
+              "parity": 4,
+              "total_ms": 2815.0105669919867
+            },
+            "coverage": 1.0,
+            "loss": 160,
+            "precision": 0.6666666666666666,
+            "withheld": 0,
+            "wrong": 16
+          },
+          "reuse": {
+            "accepted": 36,
+            "cases": 48,
+            "correct": 31,
+            "coverage": 0.75,
+            "loss": 62,
+            "precision": 0.8611111111111112,
+            "withheld": 12,
+            "wrong": 5
+          },
+          "separate": {
+            "accepted": 32,
+            "cases": 48,
+            "correct": 31,
+            "cost": {
+              "loads": 48,
+              "max_ms": 3228.2550870004343,
+              "max_rss_kib": 1188608,
+              "p50_ms": 1805.5756195026333,
+              "p95_ms": 2601.571375998901,
+              "parity": 4,
+              "total_ms": 91818.14310602931
+            },
+            "coverage": 0.6666666666666666,
+            "loss": 26,
+            "precision": 0.96875,
+            "withheld": 16,
+            "wrong": 1
+          },
+          "withhold": {
+            "accepted": 0,
+            "cases": 48,
+            "correct": 0,
+            "coverage": 0.0,
+            "loss": 48,
+            "precision": null,
+            "withheld": 48,
+            "wrong": 0
+          }
+        },
+        "savings": {
+          "e5": {
+            "delta": 0.5,
+            "improved": 4,
+            "interval": [
+              -0.16666666666666666,
+              1.2708333333333333
+            ],
+            "n": 48,
+            "unchanged": 32,
+            "units": 48,
+            "worse": 12
+          },
+          "fusion": {
+            "delta": 0.7708333333333334,
+            "improved": 5,
+            "interval": [
+              0.020833333333333332,
+              1.7083333333333333
+            ],
+            "n": 48,
+            "unchanged": 35,
+            "units": 48,
+            "worse": 8
+          },
+          "native": {
+            "delta": 2.7916666666666665,
+            "improved": 15,
+            "interval": [
+              1.6458333333333333,
+              3.9375
+            ],
+            "n": 48,
+            "unchanged": 32,
+            "units": 48,
+            "worse": 1
+          },
+          "reuse": {
+            "delta": 0.75,
+            "improved": 4,
+            "interval": [
+              0.1875,
+              1.5
+            ],
+            "n": 48,
+            "unchanged": 44,
+            "units": 48,
+            "worse": 0
+          },
+          "withhold": {
+            "delta": 0.4583333333333333,
+            "improved": 31,
+            "interval": [
+              -0.020833333333333332,
+              0.7708333333333334
+            ],
+            "n": 48,
+            "unchanged": 16,
+            "units": 48,
+            "worse": 1
+          }
+        },
+        "shortlist_hits": 47
+      },
+      "removed": {
+        "methods": {
+          "e5": {
+            "accepted": 48,
+            "cases": 48,
+            "correct": 0,
+            "coverage": 1.0,
+            "loss": 480,
+            "precision": 0.0,
+            "withheld": 0,
+            "wrong": 48
+          },
+          "fusion": {
+            "accepted": 42,
+            "cases": 48,
+            "correct": 0,
+            "cost": {
+              "loads": 48,
+              "max_ms": 3558.677410997916,
+              "max_rss_kib": 1188604,
+              "p50_ms": 1863.4964595039492,
+              "p95_ms": 2809.06988800416,
+              "parity": 4,
+              "total_ms": 95435.31507599982
+            },
+            "coverage": 0.875,
+            "loss": 420,
+            "precision": 0.0,
+            "withheld": 6,
+            "wrong": 42
+          },
+          "native": {
+            "accepted": 48,
+            "cases": 48,
+            "correct": 0,
+            "cost": {
+              "loads": 0,
+              "max_ms": 229.81556900049327,
+              "max_rss_kib": 0,
+              "p50_ms": 56.76658949960256,
+              "p95_ms": 108.18612000002759,
+              "parity": 4,
+              "total_ms": 2902.8696919995127
+            },
+            "coverage": 1.0,
+            "loss": 480,
+            "precision": 0.0,
+            "withheld": 0,
+            "wrong": 48
+          },
+          "reuse": {
+            "accepted": 26,
+            "cases": 48,
+            "correct": 0,
+            "coverage": 0.5416666666666666,
+            "loss": 260,
+            "precision": 0.0,
+            "withheld": 22,
+            "wrong": 26
+          },
+          "separate": {
+            "accepted": 17,
+            "cases": 48,
+            "correct": 0,
+            "cost": {
+              "loads": 48,
+              "max_ms": 2962.076824005635,
+              "max_rss_kib": 1188660,
+              "p50_ms": 1863.7912459962536,
+              "p95_ms": 2275.3702270056237,
+              "parity": 4,
+              "total_ms": 92362.37979903672
+            },
+            "coverage": 0.3541666666666667,
+            "loss": 170,
+            "precision": 0.0,
+            "withheld": 31,
+            "wrong": 17
+          },
+          "withhold": {
+            "accepted": 0,
+            "cases": 48,
+            "correct": 0,
+            "coverage": 0.0,
+            "loss": 0,
+            "precision": null,
+            "withheld": 48,
+            "wrong": 0
+          }
+        },
+        "savings": {
+          "e5": {
+            "delta": 6.458333333333333,
+            "improved": 31,
+            "interval": [
+              5.0,
+              7.708333333333333
+            ],
+            "n": 48,
+            "unchanged": 17,
+            "units": 48,
+            "worse": 0
+          },
+          "fusion": {
+            "delta": 5.208333333333333,
+            "improved": 25,
+            "interval": [
+              3.75,
+              6.666666666666667
+            ],
+            "n": 48,
+            "unchanged": 23,
+            "units": 48,
+            "worse": 0
+          },
+          "native": {
+            "delta": 6.458333333333333,
+            "improved": 31,
+            "interval": [
+              5.0,
+              7.708333333333333
+            ],
+            "n": 48,
+            "unchanged": 17,
+            "units": 48,
+            "worse": 0
+          },
+          "reuse": {
+            "delta": 1.875,
+            "improved": 9,
+            "interval": [
+              0.8333333333333334,
+              2.9166666666666665
+            ],
+            "n": 48,
+            "unchanged": 39,
+            "units": 48,
+            "worse": 0
+          },
+          "withhold": {
+            "delta": -3.5416666666666665,
+            "improved": 0,
+            "interval": [
+              -5.0,
+              -2.2916666666666665
+            ],
+            "n": 48,
+            "unchanged": 31,
+            "units": 48,
+            "worse": 17
+          }
+        },
+        "shortlist_hits": 0
+      }
+    },
+    "pt": {
+      "blockers": [
+        "precision",
+        "false_on_missing",
+        "paired_loss"
+      ],
+      "combined_loss": {
+        "e5": 600,
+        "fusion": 534,
+        "native": 670,
+        "reuse": 333,
+        "separate": 227,
+        "withhold": 48
+      },
+      "paired_savings": {
+        "e5": {
+          "delta": 7.770833333333333,
+          "improved": 32,
+          "interval": [
+            5.979166666666667,
+            9.604166666666666
+          ],
+          "n": 48,
+          "unchanged": 15,
+          "units": 48,
+          "worse": 1
+        },
+        "fusion": {
+          "delta": 6.395833333333333,
+          "improved": 28,
+          "interval": [
+            4.770833333333333,
+            8.0625
+          ],
+          "n": 48,
+          "unchanged": 19,
+          "units": 48,
+          "worse": 1
+        },
+        "native": {
+          "delta": 9.229166666666666,
+          "improved": 33,
+          "interval": [
+            7.1875,
+            11.354166666666666
+          ],
+          "n": 48,
+          "unchanged": 15,
+          "units": 48,
+          "worse": 0
+        },
+        "reuse": {
+          "delta": 2.2083333333333335,
+          "improved": 9,
+          "interval": [
+            0.9583333333333334,
+            3.6666666666666665
+          ],
+          "n": 48,
+          "unchanged": 37,
+          "units": 48,
+          "worse": 2
+        },
+        "withhold": {
+          "delta": -3.7291666666666665,
+          "improved": 16,
+          "interval": [
+            -5.666666666666667,
+            -1.9166666666666667
+          ],
+          "n": 48,
+          "unchanged": 16,
+          "units": 48,
+          "worse": 16
+        }
+      },
+      "present": {
+        "methods": {
+          "e5": {
+            "accepted": 48,
+            "cases": 48,
+            "correct": 36,
+            "coverage": 1.0,
+            "loss": 120,
+            "precision": 0.75,
+            "withheld": 0,
+            "wrong": 12
+          },
+          "fusion": {
+            "accepted": 44,
+            "cases": 48,
+            "correct": 35,
+            "cost": {
+              "loads": 48,
+              "max_ms": 4168.151824000233,
+              "max_rss_kib": 1188568,
+              "p50_ms": 1879.502763003984,
+              "p95_ms": 3005.575137998676,
+              "parity": 4,
+              "total_ms": 97319.8771660027
+            },
+            "coverage": 0.9166666666666666,
+            "loss": 94,
+            "precision": 0.7954545454545454,
+            "withheld": 4,
+            "wrong": 9
+          },
+          "native": {
+            "accepted": 48,
+            "cases": 48,
+            "correct": 29,
+            "cost": {
+              "loads": 0,
+              "max_ms": 95.88954100763658,
+              "max_rss_kib": 0,
+              "p50_ms": 61.90054949911428,
+              "p95_ms": 83.06024500052445,
+              "parity": 4,
+              "total_ms": 2906.549012004689
+            },
+            "coverage": 1.0,
+            "loss": 190,
+            "precision": 0.6041666666666666,
+            "withheld": 0,
+            "wrong": 19
+          },
+          "reuse": {
+            "accepted": 35,
+            "cases": 48,
+            "correct": 28,
+            "coverage": 0.7291666666666666,
+            "loss": 83,
+            "precision": 0.8,
+            "withheld": 13,
+            "wrong": 7
+          },
+          "separate": {
+            "accepted": 31,
+            "cases": 48,
+            "correct": 26,
+            "cost": {
+              "loads": 48,
+              "max_ms": 3317.930379002064,
+              "max_rss_kib": 1188648,
+              "p50_ms": 1887.3628594992624,
+              "p95_ms": 2757.22665500507,
+              "parity": 4,
+              "total_ms": 95052.30858502182
+            },
+            "coverage": 0.6458333333333334,
+            "loss": 67,
+            "precision": 0.8387096774193549,
+            "withheld": 17,
+            "wrong": 5
+          },
+          "withhold": {
+            "accepted": 0,
+            "cases": 48,
+            "correct": 0,
+            "coverage": 0.0,
+            "loss": 48,
+            "precision": null,
+            "withheld": 48,
+            "wrong": 0
+          }
+        },
+        "savings": {
+          "e5": {
+            "delta": 1.1041666666666667,
+            "improved": 7,
+            "interval": [
+              0.2708333333333333,
+              2.1041666666666665
+            ],
+            "n": 48,
+            "unchanged": 31,
+            "units": 48,
+            "worse": 10
+          },
+          "fusion": {
+            "delta": 0.5625,
+            "improved": 4,
+            "interval": [
+              -0.0625,
+              1.375
+            ],
+            "n": 48,
+            "unchanged": 35,
+            "units": 48,
+            "worse": 9
+          },
+          "native": {
+            "delta": 2.5625,
+            "improved": 14,
+            "interval": [
+              1.4375,
+              3.75
+            ],
+            "n": 48,
+            "unchanged": 31,
+            "units": 48,
+            "worse": 3
+          },
+          "reuse": {
+            "delta": 0.3333333333333333,
+            "improved": 2,
+            "interval": [
+              -0.0625,
+              0.9166666666666666
+            ],
+            "n": 48,
+            "unchanged": 44,
+            "units": 48,
+            "worse": 2
+          },
+          "withhold": {
+            "delta": -0.3958333333333333,
+            "improved": 26,
+            "interval": [
+              -1.3125,
+              0.375
+            ],
+            "n": 48,
+            "unchanged": 17,
+            "units": 48,
+            "worse": 5
+          }
+        },
+        "shortlist_hits": 45
+      },
+      "removed": {
+        "methods": {
+          "e5": {
+            "accepted": 48,
+            "cases": 48,
+            "correct": 0,
+            "coverage": 1.0,
+            "loss": 480,
+            "precision": 0.0,
+            "withheld": 0,
+            "wrong": 48
+          },
+          "fusion": {
+            "accepted": 44,
+            "cases": 48,
+            "correct": 0,
+            "cost": {
+              "loads": 48,
+              "max_ms": 3791.204902998288,
+              "max_rss_kib": 1188700,
+              "p50_ms": 1872.8961234992312,
+              "p95_ms": 2705.9286609946867,
+              "parity": 4,
+              "total_ms": 96432.41057102568
+            },
+            "coverage": 0.9166666666666666,
+            "loss": 440,
+            "precision": 0.0,
+            "withheld": 4,
+            "wrong": 44
+          },
+          "native": {
+            "accepted": 48,
+            "cases": 48,
+            "correct": 0,
+            "cost": {
+              "loads": 0,
+              "max_ms": 123.13293499755673,
+              "max_rss_kib": 0,
+              "p50_ms": 63.74131100528757,
+              "p95_ms": 98.37573100230657,
+              "parity": 4,
+              "total_ms": 2983.214658983343
+            },
+            "coverage": 1.0,
+            "loss": 480,
+            "precision": 0.0,
+            "withheld": 0,
+            "wrong": 48
+          },
+          "reuse": {
+            "accepted": 25,
+            "cases": 48,
+            "correct": 0,
+            "coverage": 0.5208333333333334,
+            "loss": 250,
+            "precision": 0.0,
+            "withheld": 23,
+            "wrong": 25
+          },
+          "separate": {
+            "accepted": 16,
+            "cases": 48,
+            "correct": 0,
+            "cost": {
+              "loads": 48,
+              "max_ms": 3567.247061007947,
+              "max_rss_kib": 1188568,
+              "p50_ms": 1844.8198820005928,
+              "p95_ms": 3000.5164989925106,
+              "parity": 4,
+              "total_ms": 95458.22120101366
+            },
+            "coverage": 0.3333333333333333,
+            "loss": 160,
+            "precision": 0.0,
+            "withheld": 32,
+            "wrong": 16
+          },
+          "withhold": {
+            "accepted": 0,
+            "cases": 48,
+            "correct": 0,
+            "coverage": 0.0,
+            "loss": 0,
+            "precision": null,
+            "withheld": 48,
+            "wrong": 0
+          }
+        },
+        "savings": {
+          "e5": {
+            "delta": 6.666666666666667,
+            "improved": 32,
+            "interval": [
+              5.208333333333333,
+              7.916666666666667
+            ],
+            "n": 48,
+            "unchanged": 16,
+            "units": 48,
+            "worse": 0
+          },
+          "fusion": {
+            "delta": 5.833333333333333,
+            "improved": 28,
+            "interval": [
+              4.375,
+              7.291666666666667
+            ],
+            "n": 48,
+            "unchanged": 20,
+            "units": 48,
+            "worse": 0
+          },
+          "native": {
+            "delta": 6.666666666666667,
+            "improved": 32,
+            "interval": [
+              5.208333333333333,
+              7.916666666666667
+            ],
+            "n": 48,
+            "unchanged": 16,
+            "units": 48,
+            "worse": 0
+          },
+          "reuse": {
+            "delta": 1.875,
+            "improved": 9,
+            "interval": [
+              0.8333333333333334,
+              2.9166666666666665
+            ],
+            "n": 48,
+            "unchanged": 39,
+            "units": 48,
+            "worse": 0
+          },
+          "withhold": {
+            "delta": -3.3333333333333335,
+            "improved": 0,
+            "interval": [
+              -4.791666666666667,
+              -2.0833333333333335
+            ],
+            "n": 48,
+            "unchanged": 32,
+            "units": 48,
+            "worse": 16
+          }
+        },
+        "shortlist_hits": 0
+      }
+    }
+  },
+  "scope": "Exact page identity on titled desktop help topics. Languages share pages. E5 alone and confirmation by fusion replay ranks. Measured calls include index creation, lookup, preview, response and local mapping. Peak memory is the inference worker tree only. No model promotion."
+}

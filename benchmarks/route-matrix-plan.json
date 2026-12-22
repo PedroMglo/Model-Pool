@@ -1,0 +1,202 @@
+{
+  "case_seconds": 1200,
+  "engine": "d5d7c05920bcc15648a9a07ff5961f29709a86f9dce454e759cf0bf0a677dbb8",
+  "files": {
+    "bitext.py": "5086f4555add6872f75efa2f24ff61c3d6386e2e8e3fdc6e629716dfea6134e0",
+    "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+    "disconnected_trial.py": "18ed05971ff11b4a8f7e2cee97759c37c1d5014a044ba06bf9c381dc67f3299b",
+    "entity_validation.py": "5f9d534b102ff66fa8899bcf85ec971ee860a12bd334714c55bd7384a2f5c1da",
+    "horizon_trial.py": "ee6ecf12a09179ec96192abd9e2ccca4a44a953bb4bbc184da49025f294ea1e4",
+    "retrieval_diagnostic.py": "6a0fb6d17b0e251ddd34afc5804bddab14dbec630474582d7b60989852fc87f7",
+    "route_matrix.py": "851044544bdaa7c9981b5eecfc6c58a8ec8327b72311ec01db91ca79349c4433"
+  },
+  "instructions": [
+    "Ordena as passagens por relev\u00e2ncia",
+    "Sort the excerpts by relevance"
+  ],
+  "isolation": {
+    "external_ipv6_routes": 0,
+    "interfaces": [
+      "lo"
+    ],
+    "ipv4_routes": 0
+  },
+  "models": {
+    "e5-small": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "paraphrase-minilm": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42"
+  },
+  "partition": "610f3919ba5b124b537191af639c12f11d3978e6cd147f492d6802de99797a4e",
+  "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "sampling": "First hash-ordered set of eight with zero lexical overlap in both directions. Deterministic destination order. Same query per direction. Replace the correct target by the query only in the literal control.",
+  "scope": "Two bilingual diagnostic queries from an already used source, not a population estimate. All conditions via preview, analyze, CLI and diagnostic ask PT and EN. No qualification.",
+  "source": {
+    "license": "CC-BY-2.0",
+    "path": "test/por-eng.jsonl.gz",
+    "repo": "https://huggingface.co/datasets/mteb/tatoeba-bitext-mining",
+    "revision": "4f65d2990c55534b6aa84eeb7da78b1f13c97426",
+    "rows": 1000,
+    "sha256": "7c4ac9e395b249e06fe85a80022079bc2f5a0b94fe50c0d7ec60f47c8efcfd12"
+  },
+  "variants": {
+    "absent": {
+      "installed": [
+        "paraphrase-minilm"
+      ],
+      "policy": {
+        "max_mib": 3500,
+        "max_seconds": 60,
+        "max_steps": 3,
+        "max_threads": 1
+      },
+      "research": true
+    },
+    "both": {
+      "installed": [
+        "e5-small",
+        "paraphrase-minilm"
+      ],
+      "policy": {
+        "max_mib": 3500,
+        "max_seconds": 60,
+        "max_steps": 3,
+        "max_threads": 1
+      },
+      "research": true
+    },
+    "critical": {
+      "installed": [
+        "e5-small",
+        "paraphrase-minilm"
+      ],
+      "policy": {
+        "max_mib": 3500,
+        "max_seconds": 60,
+        "max_steps": 3,
+        "max_threads": 1,
+        "risk": "critical"
+      },
+      "research": true
+    },
+    "exclude": {
+      "installed": [
+        "e5-small",
+        "paraphrase-minilm"
+      ],
+      "policy": {
+        "exclude_models": [
+          "e5-small"
+        ],
+        "max_mib": 3500,
+        "max_seconds": 60,
+        "max_steps": 3,
+        "max_threads": 1
+      },
+      "research": true
+    },
+    "literal_control": {
+      "installed": [
+        "e5-small",
+        "paraphrase-minilm"
+      ],
+      "policy": {
+        "max_mib": 3500,
+        "max_seconds": 60,
+        "max_steps": 3,
+        "max_threads": 1
+      },
+      "research": true
+    },
+    "memory": {
+      "installed": [
+        "e5-small",
+        "paraphrase-minilm"
+      ],
+      "policy": {
+        "max_mib": 256,
+        "max_seconds": 60,
+        "max_steps": 3,
+        "max_threads": 1
+      },
+      "research": true
+    },
+    "native": {
+      "installed": [
+        "e5-small",
+        "paraphrase-minilm"
+      ],
+      "policy": {
+        "max_mib": 3500,
+        "max_seconds": 60,
+        "max_steps": 1,
+        "max_threads": 1
+      },
+      "research": true
+    },
+    "neither": {
+      "installed": [],
+      "policy": {
+        "max_mib": 3500,
+        "max_seconds": 60,
+        "max_steps": 3,
+        "max_threads": 1
+      },
+      "research": true
+    },
+    "one": {
+      "installed": [
+        "e5-small",
+        "paraphrase-minilm"
+      ],
+      "policy": {
+        "max_mib": 3500,
+        "max_seconds": 60,
+        "max_steps": 2,
+        "max_threads": 1
+      },
+      "research": true
+    },
+    "operation": {
+      "installed": [
+        "e5-small",
+        "paraphrase-minilm"
+      ],
+      "policy": {
+        "exclude": [
+          "embed"
+        ],
+        "max_mib": 3500,
+        "max_seconds": 60,
+        "max_steps": 3,
+        "max_threads": 1
+      },
+      "research": true
+    },
+    "quality": {
+      "installed": [
+        "e5-small",
+        "paraphrase-minilm"
+      ],
+      "policy": {
+        "max_mib": 3500,
+        "max_seconds": 60,
+        "max_steps": 3,
+        "max_threads": 1,
+        "minimum_quality": "qualified"
+      },
+      "research": true
+    },
+    "research_off": {
+      "installed": [
+        "e5-small",
+        "paraphrase-minilm"
+      ],
+      "policy": {
+        "max_mib": 3500,
+        "max_seconds": 60,
+        "max_steps": 3,
+        "max_threads": 1
+      },
+      "research": false
+    }
+  }
+}

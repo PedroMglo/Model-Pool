@@ -1,0 +1,735 @@
+{
+  "adapter": "4b61590fd692e521d800c8b5982688a28abdb5ca5b4fd3485592008d752c0ab8",
+  "implementation": "ffd9bb28cefc489ece6d7b8396d43454cc19ea139f8e189267d48bcb52a5f126",
+  "inputs": {
+    "hint.json": "39ff9dc70e5c22c78a41ec61d02ee4465488693d401046838f71d8e706a372a8",
+    "open-transfer.json": "5c159a71f5a5f2524fc7a0777968a07b5bc18655403d94e7df6cd32361768bea"
+  },
+  "limits": {
+    "1": {
+      "error_cost": 1,
+      "minimum_coverage": 0.3
+    },
+    "10": {
+      "error_cost": 10,
+      "minimum_coverage": 0.3
+    },
+    "50": {
+      "error_cost": 50,
+      "minimum_coverage": 0.3
+    },
+    "bounded": {
+      "error_cost": 10,
+      "max_p95_ms": 60000,
+      "minimum_coverage": 0.3
+    },
+    "low_coverage": {
+      "error_cost": 10,
+      "minimum_coverage": 0.01
+    }
+  },
+  "network": {
+    "external_ipv6_routes": 0,
+    "interfaces": [
+      "lo"
+    ],
+    "ipv4_routes": 0
+  },
+  "populations": {
+    "banking77.en": {
+      "1": {
+        "choice": "reserved.unanimous",
+        "eligible": 3,
+        "receipt": "f73194d1153b15c8b4ee2f402f7b5cfee4c14d605dfe7a3b2a0fec139caf56ee",
+        "selected": {
+          "issues": [],
+          "loss": 1168,
+          "pooled": {
+            "cases": 3080,
+            "correct": 1327,
+            "coverage": 0.437987012987013,
+            "observed_precision_ge_98": true,
+            "precision": 0.9836916234247591,
+            "proposed": 1349,
+            "wrong": 22
+          },
+          "qualification_blockers": [
+            "missing_audit",
+            "missing_cost",
+            "no_independent_evaluation",
+            "not_mcp",
+            "selection",
+            "trace"
+          ],
+          "records": [
+            "916180a444f7652781a2a3caacf2bd915cdf8593d15feb59ad661c38459e201e",
+            "21637fd6ea04875da6fd6ee8e24eba407a1e6c7e855453da8cdce8837fce860a"
+          ]
+        },
+        "withhold_loss": 2480
+      },
+      "10": {
+        "choice": "reserved.unanimous",
+        "eligible": 3,
+        "receipt": "98af7ecdac5f92aed3153549eefe362c5fb7b8e0ca992e346dc2ddf1500ec5d7",
+        "selected": {
+          "issues": [],
+          "loss": 1366,
+          "pooled": {
+            "cases": 3080,
+            "correct": 1327,
+            "coverage": 0.437987012987013,
+            "observed_precision_ge_98": true,
+            "precision": 0.9836916234247591,
+            "proposed": 1349,
+            "wrong": 22
+          },
+          "qualification_blockers": [
+            "missing_audit",
+            "missing_cost",
+            "no_independent_evaluation",
+            "not_mcp",
+            "selection",
+            "trace"
+          ],
+          "records": [
+            "916180a444f7652781a2a3caacf2bd915cdf8593d15feb59ad661c38459e201e",
+            "21637fd6ea04875da6fd6ee8e24eba407a1e6c7e855453da8cdce8837fce860a"
+          ]
+        },
+        "withhold_loss": 2480
+      },
+      "50": {
+        "choice": "bm25-paraphrase-minilm.unanimous",
+        "eligible": 3,
+        "receipt": "cd8fbf81ab92ad8d2ed9c83907255ac2683eec49f8905ccdf1c7d0a82c13320e",
+        "selected": {
+          "issues": [],
+          "loss": 2011,
+          "pooled": {
+            "cases": 3080,
+            "correct": 1215,
+            "coverage": 0.39935064935064934,
+            "observed_precision_ge_98": true,
+            "precision": 0.9878048780487805,
+            "proposed": 1230,
+            "wrong": 15
+          },
+          "qualification_blockers": [
+            "missing_audit",
+            "missing_cost",
+            "no_independent_evaluation",
+            "not_mcp",
+            "selection",
+            "trace"
+          ],
+          "records": [
+            "4255688b2ad66413498e18cfcc56b3ec9669d8b5b8457483c6f653918cc0fdcc",
+            "10d0da916e5c8566a4a36ba12375c538f8f47f46c22321ea6e3ceced57681121"
+          ]
+        },
+        "withhold_loss": 2480
+      },
+      "bounded": {
+        "choice": null,
+        "eligible": 0,
+        "receipt": "761c969e6a6214578e08dead884e1da3993b587131d5fe1bec682981e0047428",
+        "selected": null,
+        "withhold_loss": 2480
+      },
+      "low_coverage": {
+        "choice": "reserved.unanimous",
+        "eligible": 4,
+        "receipt": "dc09613d21f0b46a73ca47c44cf649c4538592669a2db0c2de9e3dd09c5ce086",
+        "selected": {
+          "issues": [],
+          "loss": 1366,
+          "pooled": {
+            "cases": 3080,
+            "correct": 1327,
+            "coverage": 0.437987012987013,
+            "observed_precision_ge_98": true,
+            "precision": 0.9836916234247591,
+            "proposed": 1349,
+            "wrong": 22
+          },
+          "qualification_blockers": [
+            "missing_audit",
+            "missing_cost",
+            "no_independent_evaluation",
+            "not_mcp",
+            "selection",
+            "trace"
+          ],
+          "records": [
+            "916180a444f7652781a2a3caacf2bd915cdf8593d15feb59ad661c38459e201e",
+            "21637fd6ea04875da6fd6ee8e24eba407a1e6c7e855453da8cdce8837fce860a"
+          ]
+        },
+        "withhold_loss": 2480
+      }
+    },
+    "clinc.en": {
+      "1": {
+        "choice": "known.reserved.unanimous",
+        "eligible": 3,
+        "receipt": "990c3a3bd90abf61caa403df607767f81e3ecd0e7bebcb347b9b4d762a6ef0f1",
+        "selected": {
+          "issues": [],
+          "loss": 2092,
+          "pooled": {
+            "cases": 5500,
+            "correct": 2434,
+            "coverage": 0.44981818181818184,
+            "observed_precision_ge_98": true,
+            "precision": 0.9838318512530315,
+            "proposed": 2474,
+            "wrong": 40
+          },
+          "qualification_blockers": [
+            "missing_audit",
+            "missing_cost",
+            "no_independent_evaluation",
+            "not_mcp",
+            "selection",
+            "trace"
+          ],
+          "records": [
+            "dd8759a452133668aefe002b28405ad8c09ec23870255499436845166e3c7dbc",
+            "bc411789a68b01aa30396fd5904b166acc852c81de360f186dfac20d62371645"
+          ]
+        },
+        "withhold_loss": 4500
+      },
+      "10": {
+        "choice": "known.bm25-e5-small.unanimous",
+        "eligible": 3,
+        "receipt": "87b818752eef37890bb71f4a66c21fb4ed594ed0030c6d9e770d592234efc004",
+        "selected": {
+          "issues": [],
+          "loss": 2411,
+          "pooled": {
+            "cases": 5500,
+            "correct": 2376,
+            "coverage": 0.43745454545454543,
+            "observed_precision_ge_98": true,
+            "precision": 0.9875311720698254,
+            "proposed": 2406,
+            "wrong": 30
+          },
+          "qualification_blockers": [
+            "missing_audit",
+            "missing_cost",
+            "no_independent_evaluation",
+            "not_mcp",
+            "selection",
+            "trace"
+          ],
+          "records": [
+            "cda8c7975ead2583ea549ea7dd5d34dd4254c62479702ac2e401abe0e7a068b5",
+            "be9ef7ff110adf348b0480f6ddf734114e767cdf6afcf88eb4ca5afb9beba648"
+          ]
+        },
+        "withhold_loss": 4500
+      },
+      "50": {
+        "choice": "known.bm25-e5-small.unanimous",
+        "eligible": 3,
+        "receipt": "062b9fb3a12ea7f8e9f8c836355adef1312d680204674a164705716b02ee7677",
+        "selected": {
+          "issues": [],
+          "loss": 3611,
+          "pooled": {
+            "cases": 5500,
+            "correct": 2376,
+            "coverage": 0.43745454545454543,
+            "observed_precision_ge_98": true,
+            "precision": 0.9875311720698254,
+            "proposed": 2406,
+            "wrong": 30
+          },
+          "qualification_blockers": [
+            "missing_audit",
+            "missing_cost",
+            "no_independent_evaluation",
+            "not_mcp",
+            "selection",
+            "trace"
+          ],
+          "records": [
+            "cda8c7975ead2583ea549ea7dd5d34dd4254c62479702ac2e401abe0e7a068b5",
+            "be9ef7ff110adf348b0480f6ddf734114e767cdf6afcf88eb4ca5afb9beba648"
+          ]
+        },
+        "withhold_loss": 4500
+      },
+      "bounded": {
+        "choice": null,
+        "eligible": 0,
+        "receipt": "e254ccaab30a64faae9807f2807aadf6e9176f7eb660327e7e31be6f64dfcfc2",
+        "selected": null,
+        "withhold_loss": 4500
+      },
+      "low_coverage": {
+        "choice": "known.bm25-e5-small.unanimous",
+        "eligible": 3,
+        "receipt": "70555714150b2a0bb53ee69349a59b025838bfb6136be9ce81c26500bb441a5a",
+        "selected": {
+          "issues": [],
+          "loss": 2411,
+          "pooled": {
+            "cases": 5500,
+            "correct": 2376,
+            "coverage": 0.43745454545454543,
+            "observed_precision_ge_98": true,
+            "precision": 0.9875311720698254,
+            "proposed": 2406,
+            "wrong": 30
+          },
+          "qualification_blockers": [
+            "missing_audit",
+            "missing_cost",
+            "no_independent_evaluation",
+            "not_mcp",
+            "selection",
+            "trace"
+          ],
+          "records": [
+            "cda8c7975ead2583ea549ea7dd5d34dd4254c62479702ac2e401abe0e7a068b5",
+            "be9ef7ff110adf348b0480f6ddf734114e767cdf6afcf88eb4ca5afb9beba648"
+          ]
+        },
+        "withhold_loss": 4500
+      }
+    },
+    "hint3.curekart": {
+      "1": {
+        "choice": null,
+        "eligible": 0,
+        "receipt": "13f6ee0cd4c62880d7d452c9d9069edac68dbfe3832d21280c8918a7ed62f2d5",
+        "selected": null,
+        "withhold_loss": 459
+      },
+      "10": {
+        "choice": null,
+        "eligible": 0,
+        "receipt": "58a8892db0771ee0b3884a320290d73a253c87b28fb2bb4f869f162487545c2a",
+        "selected": null,
+        "withhold_loss": 459
+      },
+      "50": {
+        "choice": null,
+        "eligible": 0,
+        "receipt": "493e2527d722d40dbfda3bebbcde57e52bd0fed0f06f2453803ff34f469da607",
+        "selected": null,
+        "withhold_loss": 459
+      },
+      "bounded": {
+        "choice": null,
+        "eligible": 0,
+        "receipt": "418113ed767c207d676a1c8dccbc625617dba14c8598c5aa263ee66f7b4b5c89",
+        "selected": null,
+        "withhold_loss": 459
+      },
+      "low_coverage": {
+        "choice": "curekart.sparse",
+        "eligible": 1,
+        "receipt": "108996fc2eba17128ff9ac458640732f3cc3a52f9bec65e79298e556548df346",
+        "selected": {
+          "issues": [],
+          "loss": 439,
+          "pooled": {
+            "cases": 991,
+            "correct": 20,
+            "coverage": 0.020181634712411706,
+            "observed_precision_ge_98": true,
+            "precision": 1.0,
+            "proposed": 20,
+            "wrong": 0
+          },
+          "qualification_blockers": [
+            "missing_audit",
+            "missing_cost",
+            "no_independent_evaluation",
+            "not_mcp",
+            "selection",
+            "trace"
+          ],
+          "records": [
+            "8fcccf82579892585db99301d669a93696c1e7c2dbf09abaa195f51bbe03faa4",
+            "7ed24f42b715c214bcdafbbeaa12356f2f087047ea142368168431b11fd39778"
+          ]
+        },
+        "withhold_loss": 459
+      }
+    },
+    "hint3.powerplay11": {
+      "1": {
+        "choice": null,
+        "eligible": 0,
+        "receipt": "ec72fae430d609d80a68e657fc76d364d93d7ad3f0abd1667db401cf662eaefe",
+        "selected": null,
+        "withhold_loss": 309
+      },
+      "10": {
+        "choice": null,
+        "eligible": 0,
+        "receipt": "147ff6b480e19e9c2cdb0efcc35b7f6b13eca50c352a62893a1abe0325ea3cbc",
+        "selected": null,
+        "withhold_loss": 309
+      },
+      "50": {
+        "choice": null,
+        "eligible": 0,
+        "receipt": "e6ecee28adf5aa599fe9b0274a7c52e72b1ce3caa031a3b967c36168808d7a3d",
+        "selected": null,
+        "withhold_loss": 309
+      },
+      "bounded": {
+        "choice": null,
+        "eligible": 0,
+        "receipt": "9a20515b97a303c22688f7f78c53eabf73ce1659071b37637e48bd56a72aa8a9",
+        "selected": null,
+        "withhold_loss": 309
+      },
+      "low_coverage": {
+        "choice": null,
+        "eligible": 0,
+        "receipt": "5b313f16ff86cfc5bc4af150ae8a3a2e207e38acdd7893bf562132730af750d8",
+        "selected": null,
+        "withhold_loss": 309
+      }
+    },
+    "hint3.sofmattress": {
+      "1": {
+        "choice": null,
+        "eligible": 0,
+        "receipt": "005a4a494b662fb7c446694abbf759ebf9d9c30d600718d9ca9f292c2c6f9e0c",
+        "selected": null,
+        "withhold_loss": 253
+      },
+      "10": {
+        "choice": null,
+        "eligible": 0,
+        "receipt": "85a6d2c993098f432eaa19dffc7b77fc869664ba7ad6c056cc7e1504da1e37fb",
+        "selected": null,
+        "withhold_loss": 253
+      },
+      "50": {
+        "choice": null,
+        "eligible": 0,
+        "receipt": "09e87b8b6e81c0bf9452e70bf2b2f4b392cc7b51c577bbe28a97e13288ceee49",
+        "selected": null,
+        "withhold_loss": 253
+      },
+      "bounded": {
+        "choice": null,
+        "eligible": 0,
+        "receipt": "92d4bb6e55c5f72ed6ff059d33bc2ee9b52769ca669efea1cdd421be177c9e7e",
+        "selected": null,
+        "withhold_loss": 253
+      },
+      "low_coverage": {
+        "choice": "sofmattress.pair.unanimous",
+        "eligible": 2,
+        "receipt": "9c328a9df0eda6440fd7a5aac4909367e2533e23ccaee4a7d2f79808160f6c70",
+        "selected": {
+          "issues": [],
+          "loss": 241,
+          "pooled": {
+            "cases": 397,
+            "correct": 12,
+            "coverage": 0.030226700251889168,
+            "observed_precision_ge_98": true,
+            "precision": 1.0,
+            "proposed": 12,
+            "wrong": 0
+          },
+          "qualification_blockers": [
+            "missing_audit",
+            "missing_cost",
+            "no_independent_evaluation",
+            "not_mcp",
+            "selection",
+            "trace"
+          ],
+          "records": [
+            "0d907251763c17f1a72d6a9b7232bfc40753ea3c7afaffb604cd7cad01378c11",
+            "be65cd65ef8437af2bda830228ccb30003df4be298b19126d6804ab4e4f20af9"
+          ]
+        },
+        "withhold_loss": 253
+      }
+    },
+    "minds14.en-US": {
+      "1": {
+        "choice": "open.cascade",
+        "eligible": 8,
+        "receipt": "1651ffff900f5c6bb0a72f9e7506596f34db5d4d0747d3a7ea9e2ac145f1905b",
+        "selected": {
+          "issues": [],
+          "loss": 124,
+          "pooled": {
+            "cases": 563,
+            "correct": 321,
+            "coverage": 0.5772646536412078,
+            "observed_precision_ge_98": true,
+            "precision": 0.9876923076923076,
+            "proposed": 325,
+            "wrong": 4
+          },
+          "qualification_blockers": [
+            "missing_audit",
+            "missing_cost",
+            "no_independent_evaluation",
+            "not_mcp",
+            "selection",
+            "trace"
+          ],
+          "records": [
+            "cbf1460708b5721d6b25cc56968d8fa43e19d21d0e3cf1b61cb2888ff6eb7d6c",
+            "b319f7cb92b60bdd8466096aa95bc6ac474bf160f6ff68291586e6cb8e974201"
+          ]
+        },
+        "withhold_loss": 441
+      },
+      "10": {
+        "choice": "open.e5-small.unanimous",
+        "eligible": 8,
+        "receipt": "08d6f00440ce8963fb31741ba44a5c49cbc5b3704469af52e7bd6190c93b7b67",
+        "selected": {
+          "issues": [],
+          "loss": 156,
+          "pooled": {
+            "cases": 563,
+            "correct": 285,
+            "coverage": 0.5062166962699822,
+            "observed_precision_ge_98": true,
+            "precision": 1.0,
+            "proposed": 285,
+            "wrong": 0
+          },
+          "qualification_blockers": [
+            "missing_audit",
+            "missing_cost",
+            "no_independent_evaluation",
+            "not_mcp",
+            "selection",
+            "trace"
+          ],
+          "records": [
+            "726104908e12e9e5a52a02cd591b79305045887d6601401347a45bc5ef9a9f6a",
+            "2ca8ff68fb28cc80db4486177448f6f47fdf3889fceb5587e91c502bad74b431"
+          ]
+        },
+        "withhold_loss": 441
+      },
+      "50": {
+        "choice": "open.e5-small.unanimous",
+        "eligible": 8,
+        "receipt": "052301c6d5df3b7773b702f8ec94d402e82d9ec063e8899ae0137b7067248bdd",
+        "selected": {
+          "issues": [],
+          "loss": 156,
+          "pooled": {
+            "cases": 563,
+            "correct": 285,
+            "coverage": 0.5062166962699822,
+            "observed_precision_ge_98": true,
+            "precision": 1.0,
+            "proposed": 285,
+            "wrong": 0
+          },
+          "qualification_blockers": [
+            "missing_audit",
+            "missing_cost",
+            "no_independent_evaluation",
+            "not_mcp",
+            "selection",
+            "trace"
+          ],
+          "records": [
+            "726104908e12e9e5a52a02cd591b79305045887d6601401347a45bc5ef9a9f6a",
+            "2ca8ff68fb28cc80db4486177448f6f47fdf3889fceb5587e91c502bad74b431"
+          ]
+        },
+        "withhold_loss": 441
+      },
+      "bounded": {
+        "choice": null,
+        "eligible": 0,
+        "receipt": "d8590d9478fbc759ce6ac864297dadc30991b1e5cf5115643111750285749ece",
+        "selected": null,
+        "withhold_loss": 441
+      },
+      "low_coverage": {
+        "choice": "open.e5-small.unanimous",
+        "eligible": 9,
+        "receipt": "f7c6d6c6bfd96762d127ec32d3f2b94d37fd8146a6f9dec73569df7d087a83af",
+        "selected": {
+          "issues": [],
+          "loss": 156,
+          "pooled": {
+            "cases": 563,
+            "correct": 285,
+            "coverage": 0.5062166962699822,
+            "observed_precision_ge_98": true,
+            "precision": 1.0,
+            "proposed": 285,
+            "wrong": 0
+          },
+          "qualification_blockers": [
+            "missing_audit",
+            "missing_cost",
+            "no_independent_evaluation",
+            "not_mcp",
+            "selection",
+            "trace"
+          ],
+          "records": [
+            "726104908e12e9e5a52a02cd591b79305045887d6601401347a45bc5ef9a9f6a",
+            "2ca8ff68fb28cc80db4486177448f6f47fdf3889fceb5587e91c502bad74b431"
+          ]
+        },
+        "withhold_loss": 441
+      }
+    },
+    "minds14.pt-PT": {
+      "1": {
+        "choice": "open.bm25-e5-small.unanimous",
+        "eligible": 1,
+        "receipt": "d5f27c3f2f379f6a0a5682cbcece86e99a1f550d61c0ff41f6d33bbd0fd31239",
+        "selected": {
+          "issues": [],
+          "loss": 227,
+          "pooled": {
+            "cases": 604,
+            "correct": 212,
+            "coverage": 0.35596026490066224,
+            "observed_precision_ge_98": true,
+            "precision": 0.986046511627907,
+            "proposed": 215,
+            "wrong": 3
+          },
+          "qualification_blockers": [
+            "missing_audit",
+            "missing_cost",
+            "no_independent_evaluation",
+            "not_mcp",
+            "selection",
+            "trace"
+          ],
+          "records": [
+            "8240bff149c4f161cae6b4dffebe6c64a1af2a47da58679ae669f559a33e8211",
+            "0b3784ab0d9365833ce16971d65321711a336a927188edf1f24d164a5140e991"
+          ]
+        },
+        "withhold_loss": 437
+      },
+      "10": {
+        "choice": "open.bm25-e5-small.unanimous",
+        "eligible": 1,
+        "receipt": "d14dab822dc178422a8da542c553a4af36aa555e23973a9796a47a65cc749904",
+        "selected": {
+          "issues": [],
+          "loss": 254,
+          "pooled": {
+            "cases": 604,
+            "correct": 212,
+            "coverage": 0.35596026490066224,
+            "observed_precision_ge_98": true,
+            "precision": 0.986046511627907,
+            "proposed": 215,
+            "wrong": 3
+          },
+          "qualification_blockers": [
+            "missing_audit",
+            "missing_cost",
+            "no_independent_evaluation",
+            "not_mcp",
+            "selection",
+            "trace"
+          ],
+          "records": [
+            "8240bff149c4f161cae6b4dffebe6c64a1af2a47da58679ae669f559a33e8211",
+            "0b3784ab0d9365833ce16971d65321711a336a927188edf1f24d164a5140e991"
+          ]
+        },
+        "withhold_loss": 437
+      },
+      "50": {
+        "choice": "open.bm25-e5-small.unanimous",
+        "eligible": 1,
+        "receipt": "697b32b64e7428752d9e54714c2d8bfa2d584cdcf435c4f598e4de9617e28714",
+        "selected": {
+          "issues": [],
+          "loss": 374,
+          "pooled": {
+            "cases": 604,
+            "correct": 212,
+            "coverage": 0.35596026490066224,
+            "observed_precision_ge_98": true,
+            "precision": 0.986046511627907,
+            "proposed": 215,
+            "wrong": 3
+          },
+          "qualification_blockers": [
+            "missing_audit",
+            "missing_cost",
+            "no_independent_evaluation",
+            "not_mcp",
+            "selection",
+            "trace"
+          ],
+          "records": [
+            "8240bff149c4f161cae6b4dffebe6c64a1af2a47da58679ae669f559a33e8211",
+            "0b3784ab0d9365833ce16971d65321711a336a927188edf1f24d164a5140e991"
+          ]
+        },
+        "withhold_loss": 437
+      },
+      "bounded": {
+        "choice": null,
+        "eligible": 0,
+        "receipt": "884795741b5f8f1eb9b7a56b9fdf7474e9100c04982a244ce8b73bad1170fa80",
+        "selected": null,
+        "withhold_loss": 437
+      },
+      "low_coverage": {
+        "choice": "open.bm25-e5-small.unanimous",
+        "eligible": 1,
+        "receipt": "7e192b0cd98024e8edb20f90dc846fd8514704da73afc84a183e7e2422932771",
+        "selected": {
+          "issues": [],
+          "loss": 254,
+          "pooled": {
+            "cases": 604,
+            "correct": 212,
+            "coverage": 0.35596026490066224,
+            "observed_precision_ge_98": true,
+            "precision": 0.986046511627907,
+            "proposed": 215,
+            "wrong": 3
+          },
+          "qualification_blockers": [
+            "missing_audit",
+            "missing_cost",
+            "no_independent_evaluation",
+            "not_mcp",
+            "selection",
+            "trace"
+          ],
+          "records": [
+            "8240bff149c4f161cae6b4dffebe6c64a1af2a47da58679ae669f559a33e8211",
+            "0b3784ab0d9365833ce16971d65321711a336a927188edf1f24d164a5140e991"
+          ]
+        },
+        "withhold_loss": 437
+      }
+    }
+  },
+  "promotion": false,
+  "reference": "8d7f334a68022b0cf9e007e89413e6461d31c170d7516869cd7c6b97572d6bb6",
+  "scope": "Post hoc in-sample diagnostic. Historical populations and engines. Human review only. Resource ceiling checks use each population separately and reject missing measurements.",
+  "wheel": "9bbc604ac46cf5e1e23d817d2b04cabf146f2a692c2968b92218df3d9d059d3c"
+}

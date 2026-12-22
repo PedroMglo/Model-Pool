@@ -1,0 +1,569 @@
+{
+  "receipt": {
+    "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+    "engine": "4078249d4ff23d142b0119ec855943d293318e01f9741fb2725fd838fb5004a4",
+    "adapter": "d20ede191b4dc8db9ed256fee8e1f778f485d339745cd08c74122bbe54563b03",
+    "helpers": {
+      "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+      "selection_review.py": "a4da6509dbf67dbce67fd8a4283ba8bcf519e40ca932d5ac88ed858762e0b046",
+      "m4_weekly.py": "7113847163b4a81f3375dc7a84e59fd88e416abbf64ca0721be888e72fda5dfc"
+    },
+    "previous": "943d2d2fb377c8f2d09d0f83e542a9e2792acf21acf9d7b7bce7f777615319f4",
+    "inventory": "39dbc54cf02ad44cc750325135cec7c0845b204df94e12de787451357f4e6a1f",
+    "policy": {
+      "risk": "standard",
+      "max_steps": 2,
+      "max_seconds": 30,
+      "max_mib": 2048,
+      "max_threads": 1
+    },
+    "effective_risk": "critical",
+    "prompts": [
+      "Otimiza a sele\u00e7\u00e3o",
+      "Optimize selection"
+    ],
+    "case_seconds": 240,
+    "scope": "KPLIB cases already studied in component trials. Exclude first stdio case of each group. All remaining cases via preview and analyze. First remaining case per group also PT/EN/CLI.",
+    "criterion": "Verified optimum via CP-SAT and independent dynamic program. Original greedy control. Any abstention or failure remains in denominator."
+  },
+  "sealed": "26295284efd5d179a01d8a726865ab8160b5a65549f4c721ccc1340beda92c3a",
+  "groups": {
+    "00Uncorrelated/n00050/R01000": {
+      "cases": 99,
+      "verified": 99,
+      "greedy_exact": 27,
+      "gap_sum": 5246.0,
+      "parity": [
+        true,
+        true,
+        true
+      ]
+    },
+    "00Uncorrelated/n00050/R10000": {
+      "cases": 99,
+      "verified": 99,
+      "greedy_exact": 26,
+      "gap_sum": 53398.0,
+      "parity": [
+        true,
+        true,
+        true
+      ]
+    },
+    "00Uncorrelated/n00100/R01000": {
+      "cases": 99,
+      "verified": 99,
+      "greedy_exact": 24,
+      "gap_sum": 4413.0,
+      "parity": [
+        true,
+        true,
+        true
+      ]
+    },
+    "00Uncorrelated/n00100/R10000": {
+      "cases": 99,
+      "verified": 99,
+      "greedy_exact": 21,
+      "gap_sum": 46896.0,
+      "parity": [
+        true,
+        true,
+        true
+      ]
+    },
+    "01WeaklyCorrelated/n00050/R01000": {
+      "cases": 99,
+      "verified": 99,
+      "greedy_exact": 9,
+      "gap_sum": 3890.0,
+      "parity": [
+        true,
+        true,
+        true
+      ]
+    },
+    "01WeaklyCorrelated/n00050/R10000": {
+      "cases": 99,
+      "verified": 99,
+      "greedy_exact": 11,
+      "gap_sum": 39387.0,
+      "parity": [
+        true,
+        true,
+        true
+      ]
+    },
+    "01WeaklyCorrelated/n00100/R01000": {
+      "cases": 99,
+      "verified": 99,
+      "greedy_exact": 8,
+      "gap_sum": 3594.0,
+      "parity": [
+        true,
+        true,
+        true
+      ]
+    },
+    "01WeaklyCorrelated/n00100/R10000": {
+      "cases": 99,
+      "verified": 99,
+      "greedy_exact": 8,
+      "gap_sum": 35721.0,
+      "parity": [
+        true,
+        true,
+        true
+      ]
+    },
+    "02StronglyCorrelated/n00050/R01000": {
+      "cases": 99,
+      "verified": 99,
+      "greedy_exact": 2,
+      "gap_sum": 31658.0,
+      "parity": [
+        true,
+        true,
+        true
+      ]
+    },
+    "02StronglyCorrelated/n00050/R10000": {
+      "cases": 99,
+      "verified": 99,
+      "greedy_exact": 1,
+      "gap_sum": 321427.0,
+      "parity": [
+        true,
+        true,
+        true
+      ]
+    },
+    "02StronglyCorrelated/n00100/R01000": {
+      "cases": 99,
+      "verified": 99,
+      "greedy_exact": 0,
+      "gap_sum": 34656.0,
+      "parity": [
+        true,
+        true,
+        true
+      ]
+    },
+    "02StronglyCorrelated/n00100/R10000": {
+      "cases": 99,
+      "verified": 99,
+      "greedy_exact": 1,
+      "gap_sum": 342017.0,
+      "parity": [
+        true,
+        true,
+        true
+      ]
+    },
+    "03InverseStronglyCorrelated/n00050/R01000": {
+      "cases": 99,
+      "verified": 99,
+      "greedy_exact": 22,
+      "gap_sum": 1611.0,
+      "parity": [
+        true,
+        true,
+        true
+      ]
+    },
+    "03InverseStronglyCorrelated/n00050/R10000": {
+      "cases": 99,
+      "verified": 99,
+      "greedy_exact": 21,
+      "gap_sum": 15548.0,
+      "parity": [
+        true,
+        true,
+        true
+      ]
+    },
+    "03InverseStronglyCorrelated/n00100/R01000": {
+      "cases": 99,
+      "verified": 99,
+      "greedy_exact": 26,
+      "gap_sum": 717.0,
+      "parity": [
+        true,
+        true,
+        true
+      ]
+    },
+    "03InverseStronglyCorrelated/n00100/R10000": {
+      "cases": 99,
+      "verified": 99,
+      "greedy_exact": 22,
+      "gap_sum": 7520.0,
+      "parity": [
+        true,
+        true,
+        true
+      ]
+    },
+    "04AlmostStronglyCorrelated/n00050/R01000": {
+      "cases": 99,
+      "verified": 99,
+      "greedy_exact": 2,
+      "gap_sum": 31848.0,
+      "parity": [
+        true,
+        true,
+        true
+      ]
+    },
+    "04AlmostStronglyCorrelated/n00050/R10000": {
+      "cases": 99,
+      "verified": 99,
+      "greedy_exact": 1,
+      "gap_sum": 323095.0,
+      "parity": [
+        true,
+        true,
+        true
+      ]
+    },
+    "04AlmostStronglyCorrelated/n00100/R01000": {
+      "cases": 99,
+      "verified": 99,
+      "greedy_exact": 2,
+      "gap_sum": 34962.0,
+      "parity": [
+        true,
+        true,
+        true
+      ]
+    },
+    "04AlmostStronglyCorrelated/n00100/R10000": {
+      "cases": 99,
+      "verified": 99,
+      "greedy_exact": 2,
+      "gap_sum": 344480.0,
+      "parity": [
+        true,
+        true,
+        true
+      ]
+    },
+    "05SubsetSum/n00050/R01000": {
+      "cases": 99,
+      "verified": 99,
+      "greedy_exact": 0,
+      "gap_sum": 3410.0,
+      "parity": [
+        true,
+        true,
+        true
+      ]
+    },
+    "05SubsetSum/n00050/R10000": {
+      "cases": 99,
+      "verified": 99,
+      "greedy_exact": 0,
+      "gap_sum": 35177.0,
+      "parity": [
+        true,
+        true,
+        true
+      ]
+    },
+    "05SubsetSum/n00100/R01000": {
+      "cases": 99,
+      "verified": 99,
+      "greedy_exact": 4,
+      "gap_sum": 1670.0,
+      "parity": [
+        true,
+        true,
+        true
+      ]
+    },
+    "05SubsetSum/n00100/R10000": {
+      "cases": 99,
+      "verified": 99,
+      "greedy_exact": 0,
+      "gap_sum": 17193.0,
+      "parity": [
+        true,
+        true,
+        true
+      ]
+    },
+    "07SpannerUncorrelated/n00050/R01000": {
+      "cases": 99,
+      "verified": 99,
+      "greedy_exact": 64,
+      "gap_sum": 1448.0,
+      "parity": [
+        true,
+        true,
+        true
+      ]
+    },
+    "07SpannerUncorrelated/n00050/R10000": {
+      "cases": 99,
+      "verified": 99,
+      "greedy_exact": 68,
+      "gap_sum": 11437.0,
+      "parity": [
+        true,
+        true,
+        true
+      ]
+    },
+    "07SpannerUncorrelated/n00100/R01000": {
+      "cases": 99,
+      "verified": 99,
+      "greedy_exact": 74,
+      "gap_sum": 1243.0,
+      "parity": [
+        true,
+        true,
+        true
+      ]
+    },
+    "07SpannerUncorrelated/n00100/R10000": {
+      "cases": 99,
+      "verified": 99,
+      "greedy_exact": 78,
+      "gap_sum": 9462.0,
+      "parity": [
+        true,
+        true,
+        true
+      ]
+    },
+    "08SpannerWeaklyCorrelated/n00050/R01000": {
+      "cases": 99,
+      "verified": 99,
+      "greedy_exact": 66,
+      "gap_sum": 3328.0,
+      "parity": [
+        true,
+        true,
+        true
+      ]
+    },
+    "08SpannerWeaklyCorrelated/n00050/R10000": {
+      "cases": 99,
+      "verified": 99,
+      "greedy_exact": 54,
+      "gap_sum": 37791.0,
+      "parity": [
+        true,
+        true,
+        true
+      ]
+    },
+    "08SpannerWeaklyCorrelated/n00100/R01000": {
+      "cases": 99,
+      "verified": 99,
+      "greedy_exact": 75,
+      "gap_sum": 1545.0,
+      "parity": [
+        true,
+        true,
+        true
+      ]
+    },
+    "08SpannerWeaklyCorrelated/n00100/R10000": {
+      "cases": 99,
+      "verified": 99,
+      "greedy_exact": 69,
+      "gap_sum": 22294.0,
+      "parity": [
+        true,
+        true,
+        true
+      ]
+    },
+    "09SpannerStronglyCorrelated/n00050/R01000": {
+      "cases": 99,
+      "verified": 99,
+      "greedy_exact": 44,
+      "gap_sum": 5005.0,
+      "parity": [
+        true,
+        true,
+        true
+      ]
+    },
+    "09SpannerStronglyCorrelated/n00050/R10000": {
+      "cases": 99,
+      "verified": 99,
+      "greedy_exact": 48,
+      "gap_sum": 43213.0,
+      "parity": [
+        true,
+        true,
+        true
+      ]
+    },
+    "09SpannerStronglyCorrelated/n00100/R01000": {
+      "cases": 99,
+      "verified": 99,
+      "greedy_exact": 52,
+      "gap_sum": 2107.0,
+      "parity": [
+        true,
+        true,
+        true
+      ]
+    },
+    "09SpannerStronglyCorrelated/n00100/R10000": {
+      "cases": 99,
+      "verified": 99,
+      "greedy_exact": 50,
+      "gap_sum": 25985.0,
+      "parity": [
+        true,
+        true,
+        true
+      ]
+    },
+    "10MultipleStronglyCorrelated/n00050/R01000": {
+      "cases": 99,
+      "verified": 99,
+      "greedy_exact": 0,
+      "gap_sum": 37496.0,
+      "parity": [
+        true,
+        true,
+        true
+      ]
+    },
+    "10MultipleStronglyCorrelated/n00050/R10000": {
+      "cases": 99,
+      "verified": 99,
+      "greedy_exact": 5,
+      "gap_sum": 319364.0,
+      "parity": [
+        true,
+        true,
+        true
+      ]
+    },
+    "10MultipleStronglyCorrelated/n00100/R01000": {
+      "cases": 99,
+      "verified": 99,
+      "greedy_exact": 4,
+      "gap_sum": 36847.0,
+      "parity": [
+        true,
+        true,
+        true
+      ]
+    },
+    "10MultipleStronglyCorrelated/n00100/R10000": {
+      "cases": 99,
+      "verified": 99,
+      "greedy_exact": 4,
+      "gap_sum": 343652.0,
+      "parity": [
+        true,
+        true,
+        true
+      ]
+    },
+    "11ProfitCeiling/n00050/R01000": {
+      "cases": 99,
+      "verified": 99,
+      "greedy_exact": 9,
+      "gap_sum": 1767.0,
+      "parity": [
+        true,
+        true,
+        true
+      ]
+    },
+    "11ProfitCeiling/n00050/R10000": {
+      "cases": 99,
+      "verified": 99,
+      "greedy_exact": 0,
+      "gap_sum": 14004.0,
+      "parity": [
+        true,
+        true,
+        true
+      ]
+    },
+    "11ProfitCeiling/n00100/R01000": {
+      "cases": 99,
+      "verified": 99,
+      "greedy_exact": 20,
+      "gap_sum": 882.0,
+      "parity": [
+        true,
+        true,
+        true
+      ]
+    },
+    "11ProfitCeiling/n00100/R10000": {
+      "cases": 99,
+      "verified": 99,
+      "greedy_exact": 1,
+      "gap_sum": 6990.0,
+      "parity": [
+        true,
+        true,
+        true
+      ]
+    },
+    "12Circle/n00050/R01000": {
+      "cases": 99,
+      "verified": 99,
+      "greedy_exact": 2,
+      "gap_sum": 28108.0,
+      "parity": [
+        true,
+        true,
+        true
+      ]
+    },
+    "12Circle/n00050/R10000": {
+      "cases": 99,
+      "verified": 99,
+      "greedy_exact": 0,
+      "gap_sum": 860684.0,
+      "parity": [
+        true,
+        true,
+        true
+      ]
+    },
+    "12Circle/n00100/R01000": {
+      "cases": 99,
+      "verified": 99,
+      "greedy_exact": 10,
+      "gap_sum": 16694.0,
+      "parity": [
+        true,
+        true,
+        true
+      ]
+    },
+    "12Circle/n00100/R10000": {
+      "cases": 99,
+      "verified": 99,
+      "greedy_exact": 1,
+      "gap_sum": 512642.0,
+      "parity": [
+        true,
+        true,
+        true
+      ]
+    }
+  },
+  "statuses": {
+    "ok": 4752
+  },
+  "errors": {},
+  "seconds": 4074.079378535156,
+  "p50": 0.7826559490058571,
+  "p95": 1.387835082015954,
+  "peak_kib": 622172,
+  "case_max": 6.876679602020886
+}

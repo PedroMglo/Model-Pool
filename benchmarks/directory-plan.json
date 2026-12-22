@@ -1,0 +1,80 @@
+{
+  "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "network": {
+    "interfaces": [
+      "lo"
+    ],
+    "ipv4_routes": 0,
+    "external_ipv6_routes": 0
+  },
+  "engine": "3ad4a1eff0f02f05d5e5e66b7f8456a0c515ab682a2d7d964d6ba96a8a021a64",
+  "helpers": {
+    "directory_trial.py": "b7583b452128fa370630d1ff64443f253943088ffb88cbb82be1e4d3a00bdf6a",
+    "directory_score.py": "299a306197be132e17783c75d604d3926b5a8689995fbad52c8808872d1bc239",
+    "record_probe.py": "4094673a87236b9de39fccd5ab7a108a22859aaf654b1f27176d1736d25d9803",
+    "belebele.py": "7d284e2cf8ebb0479701098922e15a051ddf7a6b7e7f85924e4b2921148f5975",
+    "belebele_score.py": "9507212798b62c586f7636c913c23ab7dbc8a83cd1ffa8ed9eaa09ca9944840b",
+    "bitext.py": "5086f4555add6872f75efa2f24ff61c3d6386e2e8e3fdc6e629716dfea6134e0",
+    "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+    "overlap_trial.py": "ed19e4e2e95a19afccef50a2a69355ad6e0a31e56a22366ec52e76762dea452f",
+    "cascade_trial.py": "53702ba598401a6923da8543ed53b1f772a9d7b4396929b6313a08031006f551"
+  },
+  "snapshot": "b837cc9e21e383bdabcbd33b947689276ff19b87be35366d3005663360a847d8",
+  "count": 54,
+  "split": "c7cdcbc0693f00e196cc85f5a30edd786e5b958a2a9ab8660baa2bbd06b222ce",
+  "policy": {
+    "e5-small": {
+      "inputs": {
+        "alignment_mode": "reciprocal",
+        "alignment_overflow": "pool"
+      },
+      "policy": {
+        "max_seconds": 120,
+        "max_mib": 3500,
+        "max_threads": 2,
+        "max_steps": 36,
+        "exclude_models": [
+          "paraphrase-minilm"
+        ]
+      }
+    },
+    "paraphrase-minilm": {
+      "inputs": {
+        "alignment_mode": "reciprocal",
+        "alignment_overflow": "pool"
+      },
+      "policy": {
+        "max_seconds": 120,
+        "max_mib": 3500,
+        "max_threads": 2,
+        "max_steps": 36,
+        "exclude_models": [
+          "e5-small"
+        ]
+      }
+    },
+    "consensus": {
+      "inputs": {
+        "alignment_mode": "consensus",
+        "alignment_overflow": "pool"
+      },
+      "policy": {
+        "max_seconds": 120,
+        "max_mib": 3500,
+        "max_threads": 2,
+        "max_steps": 36
+      }
+    }
+  },
+  "models": {
+    "e5-small": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "paraphrase-minilm": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42"
+  },
+  "rule": {
+    "size": 3,
+    "minimum": 2
+  },
+  "scope": "Private offline supplement on RPM-owned system desktop entry display labels. Default text to [pt]. Name, Comment, Keywords only. No user entries. No publication of strings or software inventory. Same entries may share publishers, libraries or translations. No promotion.",
+  "design": "Sort by hash of filename, take halves up to 42 each. Replace every fifth target starting at zero on partial, all on disjoint. Sort each side independently. No ids or order labels sent. Rotate arms. Check preview and denials, PT/EN ask and CLI on partial grouped E5. Seal predictions before scoring. No retries.",
+  "primary": "Compare grouped consensus majority with grouped single encoders, joined lines, unique exact name, reciprocal Jaccard and defer-all. Require strictly lower partial loss at 10 per wrong and one per omitted available source, >=98% precision with decisions on complete and partial, zero disjoint acceptances and controls passed. Strict 3 of 3 secondary from field evidence. Views dependent. Report each independently."
+}

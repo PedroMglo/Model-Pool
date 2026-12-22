@@ -1,0 +1,358 @@
+{
+  "receipt": {
+    "adapter": "21894538a8261f24f3c3a784206383ec7136f9ed4e9dcdec09206553b9bbd004",
+    "case_seconds": 600,
+    "comparison": "Cosine in each representation, query role for both sentences. Word Jaccard. Joint evaluator averages within-method percentile ranks, all combinations. Pearson primary, Spearman secondary. Bootstrap connected components, 2000 draws seed 20261218, fixed predicted scores. No causal inference or model training independence claim.",
+    "files": {
+      "README.md": "ca9ea2f5785a891d1c7dffc1d49ed341d2ce28329941b4141e4c9964e280848e",
+      "data/stsb_pt-PT/train.jsonl": "c0285c114d7aca87bcc505ae42ea9221c759cea1536b7b04674670e196e0b043",
+      "data/stsb_pt-PT/validation.jsonl": "d5f4c2f47244bde1050279fc8e1c49c76861a1bf34bef78c097fe78aab782dd9"
+    },
+    "helpers": {
+      "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+      "m4_weekly.py": "7113847163b4a81f3375dc7a84e59fd88e416abbf64ca0721be888e72fda5dfc",
+      "pt_similarity_score.py": "fefe4df6b005ea6757cc58e46edd5784a68a9d3996cd566410d5aad111445cfd",
+      "retrieval_diagnostic.py": "6a0fb6d17b0e251ddd34afc5804bddab14dbec630474582d7b60989852fc87f7"
+    },
+    "interfaces": "preview and analyze per <=8 pairs. PT, EN and CLI on every 25th batch starting at zero.",
+    "license": "MIT",
+    "models": {
+      "e5-small": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+      "paraphrase-minilm": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42"
+    },
+    "policy": {
+      "max_mib": 3500,
+      "max_seconds": 60,
+      "max_steps": 1,
+      "max_threads": 2
+    },
+    "prompts": [
+      "Cria embeddings para os textos",
+      "Create embeddings for these texts"
+    ],
+    "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+    "scope": "Supplement only. Machine-translated validation, all 1500 pairs. Also exclude components sharing any normalized sentence with 5749 training pairs. No training or threshold fitting.",
+    "source": "https://huggingface.co/datasets/PORTULAN/extraglue/tree/d3d7ee103cc4961d735ad0e4b403b5718498fd43"
+  },
+  "sealed": "fb611ac93d9a7b538ecb4e862d2bdf0632c7aedc3fc9ab80686caa745d698a72",
+  "execution": {
+    "e5-small": {
+      "engine": "9bf99427b07e53c0612e7dd098c43727dbfe66ff9b1c96e2d1ce678732c6181f",
+      "representation": "intfloat/multilingual-e5-small@614241f622f53c4eeff9890bdc4f31cfecc418b3:onnx-fp32:e5-mean-l2-v1",
+      "batches": 188,
+      "loads": 188,
+      "seconds": 668.6687535095261,
+      "cold": 2.8355006480123848,
+      "p50": 3.481739470968023,
+      "p95": 4.382075364002958,
+      "peak_kib": 1202764,
+      "parity": 8,
+      "traces": 212
+    },
+    "paraphrase-minilm": {
+      "engine": "0b95e4ffc11899fa4a0456f5fb8419e3ef02210bd353273a0bace46943750aae",
+      "representation": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2@e8f8c211226b894fcb81acc59f3b34ba3efd5f42:onnx-fp32:paraphrase-mean-l2-128-v1",
+      "batches": 188,
+      "loads": 188,
+      "seconds": 826.2894875677302,
+      "cold": 4.003336803987622,
+      "p50": 4.260227476013824,
+      "p95": 5.52724904200295,
+      "peak_kib": 1202372,
+      "parity": 8,
+      "traces": 212
+    }
+  },
+  "seconds": 1711.3361665949924,
+  "case_max": 41.44822862796718,
+  "strata": {
+    "validation": {
+      "pairs": 1500,
+      "groups": 1373,
+      "methods": {
+        "jaccard": {
+          "pearson": 0.6379171589198506,
+          "spearman": 0.6453769221734481,
+          "pearson_interval": [
+            0.5769576014083954,
+            0.6913464267857647
+          ]
+        },
+        "e5-small": {
+          "pearson": 0.8289208170578503,
+          "spearman": 0.8310381227264247,
+          "pearson_interval": [
+            0.8085981711098891,
+            0.8469179253628029
+          ]
+        },
+        "paraphrase-minilm": {
+          "pearson": 0.8435543721773433,
+          "spearman": 0.8472307107443035,
+          "pearson_interval": [
+            0.8238589428799207,
+            0.8597836341289811
+          ]
+        },
+        "jaccard+e5-small": {
+          "pearson": 0.7770523140083091,
+          "spearman": 0.7758889874968595,
+          "pearson_interval": [
+            0.7549618432911714,
+            0.8008822729448793
+          ]
+        },
+        "jaccard+paraphrase-minilm": {
+          "pearson": 0.8118438541271998,
+          "spearman": 0.8107345015715481,
+          "pearson_interval": [
+            0.7935254805232165,
+            0.8300958559889815
+          ]
+        },
+        "e5-small+paraphrase-minilm": {
+          "pearson": 0.8662271204117233,
+          "spearman": 0.8638954042285142,
+          "pearson_interval": [
+            0.8464264804935642,
+            0.8835212912226688
+          ]
+        },
+        "jaccard+e5-small+paraphrase-minilm": {
+          "pearson": 0.8344788686138933,
+          "spearman": 0.8335120253274384,
+          "pearson_interval": [
+            0.8161698368790442,
+            0.8500384745133595
+          ]
+        }
+      },
+      "marginal_pearson": {
+        "jaccard+e5-small": {
+          "jaccard": {
+            "over": "e5-small",
+            "delta": -0.05186850304954116,
+            "interval": [
+              -0.07492736463937599,
+              -0.030481633702026723
+            ]
+          },
+          "e5-small": {
+            "over": "jaccard",
+            "delta": 0.13913515508845853,
+            "interval": [
+              0.10392635155251018,
+              0.18377549403060023
+            ]
+          }
+        },
+        "jaccard+paraphrase-minilm": {
+          "jaccard": {
+            "over": "paraphrase-minilm",
+            "delta": -0.031710518050143466,
+            "interval": [
+              -0.04922288870745373,
+              -0.013745829672853316
+            ]
+          },
+          "paraphrase-minilm": {
+            "over": "jaccard",
+            "delta": 0.17392669520734927,
+            "interval": [
+              0.13031989645190223,
+              0.22970906652017598
+            ]
+          }
+        },
+        "e5-small+paraphrase-minilm": {
+          "e5-small": {
+            "over": "paraphrase-minilm",
+            "delta": 0.022672748234380036,
+            "interval": [
+              0.015098322437534728,
+              0.030267917667796573
+            ]
+          },
+          "paraphrase-minilm": {
+            "over": "e5-small",
+            "delta": 0.03730630335387308,
+            "interval": [
+              0.02889217598574323,
+              0.04553756418159771
+            ]
+          }
+        },
+        "jaccard+e5-small+paraphrase-minilm": {
+          "jaccard": {
+            "over": "e5-small+paraphrase-minilm",
+            "delta": -0.03174825179783003,
+            "interval": [
+              -0.041972431743234284,
+              -0.021641925483802837
+            ]
+          },
+          "e5-small": {
+            "over": "jaccard+paraphrase-minilm",
+            "delta": 0.022635014486693472,
+            "interval": [
+              0.015458197284325847,
+              0.030019092332125408
+            ]
+          },
+          "paraphrase-minilm": {
+            "over": "jaccard+e5-small",
+            "delta": 0.05742655460558421,
+            "interval": [
+              0.04212339614899541,
+              0.07445905797200802
+            ]
+          }
+        }
+      }
+    },
+    "without_train_overlap": {
+      "pairs": 1270,
+      "groups": 1258,
+      "methods": {
+        "jaccard": {
+          "pearson": 0.6747135041460313,
+          "spearman": 0.6868386842805987,
+          "pearson_interval": [
+            0.6458894390138102,
+            0.700956679877366
+          ]
+        },
+        "e5-small": {
+          "pearson": 0.8218626849728691,
+          "spearman": 0.8213637329812833,
+          "pearson_interval": [
+            0.8010816490722129,
+            0.8404628945768783
+          ]
+        },
+        "paraphrase-minilm": {
+          "pearson": 0.836322612526766,
+          "spearman": 0.8365575308850631,
+          "pearson_interval": [
+            0.8193878655125899,
+            0.8518976377119375
+          ]
+        },
+        "jaccard+e5-small": {
+          "pearson": 0.7850306374383164,
+          "spearman": 0.7840382517169279,
+          "pearson_interval": [
+            0.7619330939770519,
+            0.8062732390034473
+          ]
+        },
+        "jaccard+paraphrase-minilm": {
+          "pearson": 0.8127146251923806,
+          "spearman": 0.8119063042466615,
+          "pearson_interval": [
+            0.792827592363394,
+            0.8314968864480881
+          ]
+        },
+        "e5-small+paraphrase-minilm": {
+          "pearson": 0.8565439893707877,
+          "spearman": 0.85301470118927,
+          "pearson_interval": [
+            0.8393414297048944,
+            0.8726460545442611
+          ]
+        },
+        "jaccard+e5-small+paraphrase-minilm": {
+          "pearson": 0.8306906607420373,
+          "spearman": 0.8296010285794099,
+          "pearson_interval": [
+            0.8116655585045367,
+            0.8481268090865608
+          ]
+        }
+      },
+      "marginal_pearson": {
+        "jaccard+e5-small": {
+          "jaccard": {
+            "over": "e5-small",
+            "delta": -0.036832047534552714,
+            "interval": [
+              -0.04795895412477247,
+              -0.026736143218435204
+            ]
+          },
+          "e5-small": {
+            "over": "jaccard",
+            "delta": 0.1103171332922851,
+            "interval": [
+              0.09743505066914326,
+              0.12378346760178027
+            ]
+          }
+        },
+        "jaccard+paraphrase-minilm": {
+          "jaccard": {
+            "over": "paraphrase-minilm",
+            "delta": -0.023607987334385405,
+            "interval": [
+              -0.03572236337380186,
+              -0.011755771554384564
+            ]
+          },
+          "paraphrase-minilm": {
+            "over": "jaccard",
+            "delta": 0.13800112104634932,
+            "interval": [
+              0.12292503530623633,
+              0.1543288558309135
+            ]
+          }
+        },
+        "e5-small+paraphrase-minilm": {
+          "e5-small": {
+            "over": "paraphrase-minilm",
+            "delta": 0.0202213768440217,
+            "interval": [
+              0.012178887849426334,
+              0.02895664976172252
+            ]
+          },
+          "paraphrase-minilm": {
+            "over": "e5-small",
+            "delta": 0.03468130439791861,
+            "interval": [
+              0.026855760785173044,
+              0.04331370236977339
+            ]
+          }
+        },
+        "jaccard+e5-small+paraphrase-minilm": {
+          "jaccard": {
+            "over": "e5-small+paraphrase-minilm",
+            "delta": -0.02585332862875034,
+            "interval": [
+              -0.032230092255165266,
+              -0.019485984844008986
+            ]
+          },
+          "e5-small": {
+            "over": "jaccard+paraphrase-minilm",
+            "delta": 0.017976035549656766,
+            "interval": [
+              0.013402373045449334,
+              0.022776811053954904
+            ]
+          },
+          "paraphrase-minilm": {
+            "over": "jaccard+e5-small",
+            "delta": 0.04566002330372099,
+            "interval": [
+              0.03886732971221529,
+              0.05321914438310793
+            ]
+          }
+        }
+      }
+    }
+  }
+}

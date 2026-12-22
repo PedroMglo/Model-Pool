@@ -1,0 +1,157 @@
+{
+  "case_seconds": 1200,
+  "consumer": "sparse-matching",
+  "counts": {
+    "duplicate": 24,
+    "excluded": 24,
+    "invalid": 0,
+    "missing": 0,
+    "prior_extra": 11,
+    "universe": 1884
+  },
+  "design": {
+    "budget": "Two sequential calls per block and view, each <= 64 steps, 3500 MiB, 120 s, two threads. Require the same step and duration limits for the combined policy. Both refusals per call and PT, EN, CLI parity in the first half-overlap case. One resident process. Measure summed original seconds, steps and loads. Ignore controller overhead.",
+    "controls": "Each field encoder alone with and without support, both encoders always (intersection, unopposed union), MiniLM first, optional numeric title veto, unique identical fields, reciprocal lexical fields, defer. Rotate direct arm order. No reference labels for prediction or selection.",
+    "gates": "Minimize 10 per wrong and one per omitted available source. At each positive density beat each solo and defer on loss, at least 98% precision with one proposal per subject, no false links at zero density, save calls against unconditional union and do not increase loss there over all four views combined. Report descriptive intervals by subject. No promotion.",
+    "partition": "First 64 eligible records per subject sorted by hash of [density-v1, sample_id]. Left 32, distractors next 32. Replace first 0, 4, 8 or 16 distractors with the respective translation, sort each side independently by hash. Each tested list has 32 four-field entries on both sides. Same sources across views, no pooling as independent samples.",
+    "population": "Eight new subjects for record alignment in the existing Global-MMLU English and Portuguese test files. Exclude headings from earlier record sets and measurement trials in either language, invalid or duplicated records. No answer column. This is transfer within a known corpus.",
+    "primary": "Start with E5 on fields. Suppress every link and stop if fewer than four record matches. If all records matched, stop. Otherwise ask MiniLM on the same full fields, keep the unopposed union. Existing rule max(3, ceil(longer list / 8)). Simulate on sealed MCP calls. No heading or numeric filter in primary.",
+    "subjects": [
+      "global_facts",
+      "formal_logic",
+      "logical_fallacies",
+      "philosophy",
+      "moral_disputes",
+      "high_school_government_and_politics",
+      "high_school_psychology",
+      "us_foreign_policy"
+    ]
+  },
+  "eligible": {
+    "formal_logic": 125,
+    "global_facts": 98,
+    "high_school_government_and_politics": 191,
+    "high_school_psychology": 519,
+    "logical_fallacies": 163,
+    "moral_disputes": 345,
+    "philosophy": 311,
+    "us_foreign_policy": 97
+  },
+  "engine": "4118d0020dbfe58a6229dd26053720535590a7c1bbb86f3b3721d0be03e5ff29",
+  "hardware": "ccd1597cba349700eecdffedc077b05da104afcfb213135fa63c7ecb9238b021",
+  "helpers": {
+    "adaptive_trial.py": "106bb353d01e73fad07314d8cc7147e3e75fdfff4413b2119d5f51df34fa21b7",
+    "alternate_questions.py": "1a659b9f7389a25f27e08fdc1ff685d4689891439c175d82ff1e19adbb3e7046",
+    "assignment_trial.py": "85758760afaee4b6ef4c61815026dc27b596351820cf788eb69d07fffa08297e",
+    "belebele.py": "7d284e2cf8ebb0479701098922e15a051ddf7a6b7e7f85924e4b2921148f5975",
+    "belebele_score.py": "9507212798b62c586f7636c913c23ab7dbc8a83cd1ffa8ed9eaa09ca9944840b",
+    "bitext.py": "5086f4555add6872f75efa2f24ff61c3d6386e2e8e3fdc6e629716dfea6134e0",
+    "cascade_trial.py": "53702ba598401a6923da8543ed53b1f772a9d7b4396929b6313a08031006f551",
+    "certainty_trial.py": "ac837072a38dc6fbddbdf5c5ff8a5f1f1420e08c0246332a2c7f769038a6b3a5",
+    "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+    "commerce_audit.py": "6f1b2a7158a7d69bbb4da0094821a93b4faa7bd2bbc9ee3c9224b38ff3de7517",
+    "commerce_score.py": "1876fb54c48ee6412166721d9ec743c7ae411d701bfd403182fd9c48ba571684",
+    "commerce_trial.py": "174067895ae62109477a09ca958476e03ffca415713b10e10bf646778000dd8b",
+    "density-design.json": "03a7bcd70b1bf81759f0230832fa31ded41f5152f81d2e4dc60677d7c4f4069d",
+    "density_score.py": "a2ead6a9eb2656429a67b48d0c8cd4406b5ba53bb22bcb3d788ec258c5c94b03",
+    "density_trial.py": "2db8886286341707915a4c411e461e62d006cfa48b685fcd14c8a5a79762b655",
+    "disconnected_trial.py": "18ed05971ff11b4a8f7e2cee97759c37c1d5014a044ba06bf9c381dc67f3299b",
+    "field_ablation.py": "5a7a96780fd609446c0c40fc782f01ece9f3d1f447ab43b93bac4ad9f4647686",
+    "field_disagreement.py": "4be204d7a8a3f4b45dfbc9205b1c4adfbff7f0629b2680cf66a62fc16d5f0bcf",
+    "field_rescue.py": "b9affc87a35c6d602f5db87aff2bfb034f9f9929f9c20e46235064c0c80c749c",
+    "heading_audit.py": "f1bbbf14649ae3529d3ee2e123527f6d4355d8ae3ffbda10275d047b733c92ce",
+    "history_long.py": "a41a60fe99abdf534d2f1ca296ebc18438d6100a4c4787070beaafb771b1b118",
+    "history_read.py": "2f6f3b8f40e78d263a274bd89975d42f834c3abc716e7a313f294af4b8f6adeb",
+    "history_score.py": "bb9d614ab3ea589974e0fad71564f37426641d79e9c8d13fb4a5c05a3d1a87c2",
+    "history_trial.py": "5a91b2ab45ef210ad15054a3429357f5a097e613105a3702022271dbefc41954",
+    "horizon_trial.py": "ee6ecf12a09179ec96192abd9e2ccca4a44a953bb4bbc184da49025f294ea1e4",
+    "keyed_guard.py": "af734e8f32f8fe670956916557d680716975bea795a0d3be613e5781ff08736f",
+    "keyed_trial.py": "60e8efb0640c273d9d3b0f10c8d2c2c7745b1ce13e015f7bb4794cee502a320e",
+    "olm_review.py": "98690e3d0dcd8bcf43acbe21e33c7c2f72818ac4308ee40ba89f040860118780",
+    "option_fields.py": "86e13c0fb6e25e36f07066942728b9da1b420b501fbf23c9d102d610dfe4230c",
+    "overlap_trial.py": "ed19e4e2e95a19afccef50a2a69355ad6e0a31e56a22366ec52e76762dea452f",
+    "paired.py": "ee9014bfa4bc4918b30dd8bed73a5e658c404b1938ca7122a8039216bfe34516",
+    "results/field-disagreement.json": "ff8f5240c6f6ae470e5e0adc413d8c4bab6bdc75899767e5b91a83f5e8fab150",
+    "retrieval_diagnostic.py": "6a0fb6d17b0e251ddd34afc5804bddab14dbec630474582d7b60989852fc87f7",
+    "whole_score.py": "438553a3bd605b2d3bcb6a45a47667172a595f9edb8ba86bafdb905df6201733",
+    "whole_trial.py": "c034bde4ee4d8a1b76a965e4caef242a89c21290c46cbc0917d224a01713d03b"
+  },
+  "inputs": "7923350045c9b047754a1315376b1011ce7dd2b25862a7b314f3c141816337ae",
+  "interface": {
+    "external_ipv6_routes": 0,
+    "interfaces": [
+      "lo"
+    ],
+    "ipv4_routes": 0
+  },
+  "lock": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "partition": "bbf1e53152a2665c3c4bc5592edcd24b4def430d6379f28497414ade91788ede",
+  "pins": {
+    "e5-small": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "paraphrase-minilm": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42"
+  },
+  "policy": {
+    "e5-small": {
+      "inputs": {
+        "alignment_mode": "reciprocal",
+        "alignment_overflow": "pool",
+        "alignment_records": {
+          "minimum": 4,
+          "size": 4
+        }
+      },
+      "policy": {
+        "exclude_models": [
+          "paraphrase-minilm"
+        ],
+        "max_mib": 3500,
+        "max_seconds": 120,
+        "max_steps": 64,
+        "max_threads": 2
+      }
+    },
+    "paraphrase-minilm": {
+      "inputs": {
+        "alignment_mode": "reciprocal",
+        "alignment_overflow": "pool",
+        "alignment_records": {
+          "minimum": 4,
+          "size": 4
+        }
+      },
+      "policy": {
+        "exclude_models": [
+          "e5-small"
+        ],
+        "max_mib": 3500,
+        "max_seconds": 120,
+        "max_steps": 64,
+        "max_threads": 2
+      }
+    }
+  },
+  "prior": {
+    "commerce.json": "721f41a23a1275147407d1ccb18f4eaa0520d9c0316bf41dc2effa91cff46191",
+    "rows.json": "5f648d73f600b9e4271dad695790428d355da62d63f0c8cf4cd961bb0e4c8eba",
+    "scale.json": "735ec97e6766fb583cf7820f592d3cdebc3f7193e7e92c10604d86af8882f53e",
+    "units.json": "d60774a4142c2cb904f2e64903e03d22ea007f7902e0ae3a4a6663de738bbb05"
+  },
+  "prompts": [
+    "Alinha as passagens",
+    "Align the passages"
+  ],
+  "snapshot": {
+    "en": {
+      "file": "en/test-00000-of-00001.parquet",
+      "pointerSize": 132,
+      "sha256": "5baec81ba97243728cc9557b2cba2f03aaeedf8232473db9f20cf995c6b0a1a9",
+      "size": 3910925
+    },
+    "pt": {
+      "file": "pt/test-00000-of-00001.parquet",
+      "pointerSize": 132,
+      "sha256": "15dda0dd7dbd8eebbe66b6f8ce6087c1f0d29b18e48b7e3b225b6dba375c1048",
+      "size": 4211041
+    }
+  }
+}

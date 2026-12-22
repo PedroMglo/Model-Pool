@@ -1,0 +1,70 @@
+{
+  "adapter": "d4abc48ff869805537ed151fafa7b5f400dac7a16ddb95d5ad4cf0b434986170",
+  "arms": {
+    "cross": {},
+    "e5": {
+      "exclude_models": [
+        "paraphrase-minilm"
+      ]
+    },
+    "lexical": {
+      "exclude": [
+        "embed"
+      ]
+    },
+    "mini": {
+      "exclude_models": [
+        "e5-small"
+      ]
+    },
+    "pool": {},
+    "reject": {}
+  },
+  "articles": 48,
+  "case_seconds": 1100,
+  "engine": "906ca6fd9648e827738504ea774fa15cbd5d85f513bebff349a5522a8b720fac",
+  "hardware": "b078f061d1ed280272af558b93dc7cc4d228cc19f3b5f96227f49dd222c991ad",
+  "helpers": {
+    "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+    "disconnected_trial.py": "18ed05971ff11b4a8f7e2cee97759c37c1d5014a044ba06bf9c381dc67f3299b",
+    "mmlong_rank.py": "fd47c9f8e890b2f40492ec9fd6d9b11c9548d0a6ec41859c674bdede94011aff",
+    "olm_review.py": "98690e3d0dcd8bcf43acbe21e33c7c2f72818ac4308ee40ba89f040860118780",
+    "paired.py": "ee9014bfa4bc4918b30dd8bed73a5e658c404b1938ca7122a8039216bfe34516",
+    "retrieval_diagnostic.py": "6a0fb6d17b0e251ddd34afc5804bddab14dbec630474582d7b60989852fc87f7",
+    "squad_context_score.py": "f6552ffdf1e420078dde9fb30b2f900c0d7fb35476677397bd8dad21b9dfecf4"
+  },
+  "isolation": {
+    "external_ipv6_routes": 0,
+    "interfaces": [
+      "lo"
+    ],
+    "ipv4_routes": 0
+  },
+  "jobs": 3,
+  "license": "SQuAD 1.1 by Rajpurkar et al., CC BY-SA 4.0. Local analysis only. Line breaks replaced by single spaces without changing offsets.",
+  "methods": "lexical = cooperative without encoders. cross = E5 shortlist and mMARCO. e5 or mini = BM25 plus that encoder with pooling. reject = default cooperative overflow handling. pool = same with candidate pooling. Top three ranked fragments from the same calls serve as the dispersed reading control. No paid second call. No tuning.",
+  "metrics": "Primary: fraction of 48 cases with at least one annotated answer span fully covered by the union of selected source fragments. Compare pool to cross and pool vs its own dispersed hits, paired bootstrap by article. Also lexical, encoder ablations, status, top hit, paragraph, non-anchor gains, missing costs, parity and reading volume. No answer generation, verification or promotion.",
+  "partition": "af8f372f509a65d0b4a5fc809295f91e5abd9268aeb9029f425e9c235526133b",
+  "pins": {
+    "e5-small": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "mmarco-minilm": "1427fd652930e4ba29e8149678df786c240d8825",
+    "paraphrase-minilm": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42"
+  },
+  "policy": {
+    "max_mib": 3500,
+    "max_seconds": 90,
+    "max_steps": 3,
+    "max_threads": 2
+  },
+  "prompts": [
+    "Ordena as passagens por relev\u00e2ncia",
+    "Rank passages by relevance"
+  ],
+  "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "questions": 10570,
+  "reference": "https://rajpurkar.github.io/SQuAD-explorer/dataset/dev-v1.1.json",
+  "scope": "Supplement. Official dev set. One question per article, least SHA-256 of JSON-encoded ID. All 48 articles. Article retrieval supplied, no target passage, labels, or title. One paragraph per line, untouched punctuation. Actual MCP preview/analyze for all arms, cyclic order. Context of three fragments around one hit. PT and EN ask and CLI for pool on every eighth article. Three isolated stores. No retries. Unknown model exposure.",
+  "sha256": "95aa6a52d5d6a735563366753ca50492a658031da74f301ac5238b03966972c9",
+  "size": 4854279,
+  "source": "https://raw.githubusercontent.com/rajpurkar/SQuAD-explorer/240e165ab706d95bd4323653bb92421f446208cf/dataset/dev-v1.1.json"
+}

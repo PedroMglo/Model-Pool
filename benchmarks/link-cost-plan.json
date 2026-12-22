@@ -1,0 +1,137 @@
+{
+  "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "helpers": {
+    "cascade_trial.py": "53702ba598401a6923da8543ed53b1f772a9d7b4396929b6313a08031006f551",
+    "localization.py": "1dac23da873e2839d43070b45ab4d58efec3bc018b1e01864bd165ac1188f215",
+    "localization-plan.json": "a5236032f7dda5641a63931613eb17f352e8abf7ba5e0f70134f4131be5d6509",
+    "bitext.py": "5086f4555add6872f75efa2f24ff61c3d6386e2e8e3fdc6e629716dfea6134e0",
+    "bitext_score.py": "a612b0ef0e0d0a971a2e3e0993b1f3f81ed3c153534cd6640dd3edc83de82614",
+    "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+    "retrieval_diagnostic.py": "6a0fb6d17b0e251ddd34afc5804bddab14dbec630474582d7b60989852fc87f7",
+    "olm_review.py": "98690e3d0dcd8bcf43acbe21e33c7c2f72818ac4308ee40ba89f040860118780",
+    "isolation_probe.py": "baef16422f7bd164c8f02a5336391f901839c1f31cd77c6bbf5c66bc3d551c55",
+    "disconnected_trial.py": "18ed05971ff11b4a8f7e2cee97759c37c1d5014a044ba06bf9c381dc67f3299b",
+    "link_cost_trial.py": "8b849a6ec935d6b6fd581cb731b4c938737edddb1489f7c9924981d045dc0171",
+    "assignment_trial.py": "85758760afaee4b6ef4c61815026dc27b596351820cf788eb69d07fffa08297e",
+    "cascade-plan.json": "aa458f664dbe5e10e412fa1e426fd09cc538977dd6f331b59ce863df7493527f",
+    "assignment-plan.json": "68831602bae13c5e9a894571f3034c5e6316bb7e8fc241f84eba05f8d5cd07b5"
+  },
+  "sources": {
+    "gnome-calculator": {
+      "package": "gnome-calculator 50.0-1.fc44 GPL-3.0-or-later AND CC-BY-SA-3.0 AND CC0-1.0",
+      "dataset": "eaee31f8a854fc89e2a0c708bd33b3d55cc068da2c8ff11c5ee6f76c7f2feb73",
+      "universe": 788,
+      "counts": {
+        "plural_forms": 4,
+        "identical": 126,
+        "ambiguous": 42,
+        "eligible": 586,
+        "seen": 30
+      },
+      "partition": "39f46e7185f02b823dfc502e8efa58ce089d03910f977d8a24691834bf3f247f"
+    },
+    "tar": {
+      "package": "tar 1.35-9.fc44 GPL-3.0-or-later",
+      "dataset": "dba613f8652b6f70b9da1be0c760e5efd75a008117da0577bd61d75e8aefafb2",
+      "universe": 583,
+      "counts": {
+        "plural_forms": 12,
+        "identical": 7,
+        "ambiguous": 11,
+        "eligible": 509,
+        "seen": 44
+      },
+      "partition": "1a50aef007214166cf199f13e9621648f8334a0de5decbb69d7c6b653e9b2ec4"
+    },
+    "ark": {
+      "package": "ark 26.12.0-1.fc44 GPL-2.0-or-later AND LGPL-3.0-only",
+      "dataset": "801f8d7c138e988b1a690dac15f33e27905013dd1ee3b412f1b43e672856789b",
+      "universe": 382,
+      "counts": {
+        "identical": 24,
+        "plural_forms": 22,
+        "ambiguous": 27,
+        "eligible": 288,
+        "seen": 21
+      },
+      "partition": "18657c02a1b014b9ccfba3c59cb8bcaad02d6e86257cc1c020c8435dec867cbf"
+    }
+  },
+  "hardware": "9eb1cfbbda615065bf03003a804b4a22738e5358ad142ed6187afd41d85c4972",
+  "engines": {
+    "e5-small": "6e9f6b2f0c25c3066605290514daa4a1449cf98edd6992651f74b7f4bc00cafa",
+    "paraphrase-minilm": "6e9f6b2f0c25c3066605290514daa4a1449cf98edd6992651f74b7f4bc00cafa",
+    "dual_cosine": "6e9f6b2f0c25c3066605290514daa4a1449cf98edd6992651f74b7f4bc00cafa",
+    "consensus": "6e9f6b2f0c25c3066605290514daa4a1449cf98edd6992651f74b7f4bc00cafa",
+    "cascade": "6e9f6b2f0c25c3066605290514daa4a1449cf98edd6992651f74b7f4bc00cafa",
+    "assignment": "6e9f6b2f0c25c3066605290514daa4a1449cf98edd6992651f74b7f4bc00cafa"
+  },
+  "models": {
+    "e5-small": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "paraphrase-minilm": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42"
+  },
+  "policy": {
+    "max_seconds": 120,
+    "max_mib": 3500,
+    "max_threads": 2,
+    "max_steps": 36
+  },
+  "case_seconds": 1200,
+  "prompts": [
+    "Alinha as passagens",
+    "Align the passages"
+  ],
+  "configurations": {
+    "e5-small": {
+      "max_seconds": 120,
+      "max_mib": 3500,
+      "max_threads": 2,
+      "max_steps": 36,
+      "exclude_models": [
+        "paraphrase-minilm"
+      ]
+    },
+    "paraphrase-minilm": {
+      "max_seconds": 120,
+      "max_mib": 3500,
+      "max_threads": 2,
+      "max_steps": 36,
+      "exclude_models": [
+        "e5-small"
+      ]
+    },
+    "dual_cosine": {
+      "max_seconds": 120,
+      "max_mib": 3500,
+      "max_threads": 2,
+      "max_steps": 36
+    },
+    "consensus": {
+      "max_seconds": 120,
+      "max_mib": 3500,
+      "max_threads": 2,
+      "max_steps": 36
+    },
+    "cascade": {
+      "max_seconds": 120,
+      "max_mib": 3500,
+      "max_threads": 2,
+      "max_steps": 36
+    },
+    "assignment": {
+      "max_seconds": 120,
+      "max_mib": 3500,
+      "max_threads": 2,
+      "max_steps": 36
+    }
+  },
+  "scope": "Supplement. Installed public UI catalogues, English to Portuguese. One group per application. Exclude prior text on either side, plurals, identical, overlong, nonprintable and ambiguous pairs. All eligible pairs, no training or tuning. No redistribution of text.",
+  "method": "Balanced blocks up to 128, sorted by hash independently on each side. Rotate per block. Jaccard reference, E5, MiniLM, mean cosine, strict consensus, conditional cascade. Pool overflow. Same installation, E5 or MiniLM ablated via request policy. Link F1, precision and coverage. Compare each against all alternatives per application. Include assignment unchanged. Exclude both sides of eligible texts from nine earlier catalogs before scoring. Primary loss per source row is ten times wrong links plus untranslated sources with an available target, divided by eligible sources. A wrong link is charged once even if its correct target was available. No charge for silence on a missing target. Compare with abstain-all. Also report link prices 1, 5 and 20 as sensitivity, no selection on those results. Primary evaluation on complete blocks. Repeat after dropping targets at zero-based indices divisible by five for a paired diagnostic. Report no cost score for a method with failures. Keep all existing precision, coverage, resource and replication gates.",
+  "audit": "Preview, deny both encoders and analyze each model arm. First block of each source and method also via ask PT/EN and CLI. Charge end-to-end to the block. Check steps, memory, coordinates, identity, provenance, execution markers and parity. One session, external network disabled.",
+  "prices": [
+    10,
+    1,
+    5,
+    20
+  ]
+}

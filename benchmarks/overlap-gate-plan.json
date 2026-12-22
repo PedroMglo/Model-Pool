@@ -1,0 +1,230 @@
+{
+  "adapters": {
+    "anchor_score.py": "229538256d28208f0ad3fe7ad3a32a0bd56751b044921ddffa56ec96f4883319",
+    "balance_trial.py": "815f6217cca3714c7dde3d7a163557695c04c0a92754a2849f3e549705a8b0ff",
+    "center_audit.py": "ec06d71f95fa61adf69e3d214ac99e88f705f7731e9fd52921f94806d179de68",
+    "overlap_gate_score.py": "6568d050557db0577aae9ae2ec3319c0b715d1476a1c66a146820c21e878be48",
+    "overlap_gate_trial.py": "ee248df0edccfcf750b6f08ea952d43a9cf5fe6df199c365c284b9248a35299b",
+    "reciprocal_score.py": "1a9d3f6e7f298d6b788a7fa81044ff1ce4ee6050ea342b88436389afbb8d7bb1"
+  },
+  "arms": {
+    "equal": {
+      "models": [
+        "e5-small",
+        "paraphrase-minilm"
+      ],
+      "params": {
+        "first_weight": 0.5,
+        "penalty": 0.05,
+        "support": 0.5,
+        "threshold": 0.8
+      }
+    },
+    "matched-e5": {
+      "models": [
+        "e5-small"
+      ],
+      "params": {
+        "first_weight": 1,
+        "penalty": 0.05,
+        "support": 0.5,
+        "threshold": 0.8
+      }
+    },
+    "matched-mini": {
+      "models": [
+        "paraphrase-minilm"
+      ],
+      "params": {
+        "first_weight": 1,
+        "penalty": 0.05,
+        "support": 0.5,
+        "threshold": 0.8
+      }
+    },
+    "no-penalty": {
+      "models": [
+        "e5-small",
+        "paraphrase-minilm"
+      ],
+      "params": {
+        "first_weight": 0.75,
+        "penalty": 0,
+        "support": 0.5,
+        "threshold": 0.8
+      }
+    },
+    "no-support": {
+      "models": [
+        "e5-small",
+        "paraphrase-minilm"
+      ],
+      "params": {
+        "first_weight": 0.75,
+        "penalty": 0.05,
+        "support": 0,
+        "threshold": 0.8
+      }
+    },
+    "plain-e5": {
+      "models": [
+        "e5-small"
+      ],
+      "params": {
+        "first_weight": 1,
+        "penalty": 0,
+        "support": 0.5,
+        "threshold": 0.8
+      }
+    },
+    "plain-mini": {
+      "models": [
+        "paraphrase-minilm"
+      ],
+      "params": {
+        "first_weight": 1,
+        "penalty": 0,
+        "support": 0.5,
+        "threshold": 0.85
+      }
+    },
+    "plain-team": {
+      "models": [
+        "e5-small",
+        "paraphrase-minilm"
+      ],
+      "params": {
+        "first_weight": 0.75,
+        "penalty": 0,
+        "support": 0.5,
+        "threshold": 0.85
+      }
+    },
+    "stress-e5": {
+      "models": [
+        "e5-small"
+      ],
+      "params": {
+        "first_weight": 1,
+        "penalty": 0.05,
+        "support": 0.5,
+        "threshold": 0.75
+      }
+    },
+    "stress-mini": {
+      "models": [
+        "paraphrase-minilm"
+      ],
+      "params": {
+        "first_weight": 1,
+        "penalty": 0.05,
+        "support": 0.5,
+        "threshold": 0.85
+      }
+    },
+    "stress-team": {
+      "models": [
+        "e5-small",
+        "paraphrase-minilm"
+      ],
+      "params": {
+        "first_weight": 0.75,
+        "penalty": 0.05,
+        "support": 0.5,
+        "threshold": 0.8
+      }
+    },
+    "support-only": {
+      "models": [
+        "e5-small",
+        "paraphrase-minilm"
+      ],
+      "params": {
+        "first_weight": 0.75,
+        "penalty": 0,
+        "support": 0.5,
+        "threshold": 0.55
+      }
+    }
+  },
+  "build": "800365d0d11a1674bdca08bea5f2051a46517a75db840a9d495a4708b50118e5",
+  "calibration": "ddbea5503428a1b60fdaa6664b5d9d358ded5cdfec703d9b7e6b99da17199886",
+  "controls": [
+    "defer",
+    "lexical",
+    "raw-e5",
+    "raw-mini",
+    "consensus",
+    "cascade",
+    "margin"
+  ],
+  "decision": "Apply identical configuration in both locales. A link costs ten if wrong and an available omission costs one. Require strictly lower pooled loss than every control separately in each locale, >=98% precision when nonempty in every panel, >=50% source coverage when at least 64 partners exist, zero disjoint links. No promotion. Separately test whole-list abstention for <=32 partners versus >=48, target at least 95% recall in each class and locale. Stress near-duplicates separately.",
+  "design": "80 sources per app and view. Same 80 in seven dependent panels. Hashed missing partners get replacements from the same app. For near, greedily replace 16 English originals with the spare entries closest by English character trigram Jaccard. Only the scorer knows keys and membership. All alternatives share the same index and ceiling of two sets of 10 passage batches per panel. 60s/3500MiB/one CPU thread per encoder call and ten seconds per consumer arm. Report actual shared build costs and consumer times separately.",
+  "partition": "0b2b144e027c155b6cc66b83d377ced83fdda733e479dfa5f33c37933cdc3ed4",
+  "primary": "stress-team",
+  "reference": {
+    "balanced-e5": {
+      "models": [
+        "e5-small"
+      ],
+      "params": {
+        "balanced": true,
+        "first_weight": 1,
+        "null": 0.3,
+        "support": 0.3,
+        "temperature": 0.06,
+        "threshold": 0.65
+      }
+    },
+    "balanced-mini": {
+      "models": [
+        "paraphrase-minilm"
+      ],
+      "params": {
+        "balanced": true,
+        "first_weight": 1,
+        "null": 0.3,
+        "support": 0.3,
+        "temperature": 0.06,
+        "threshold": 0.75
+      }
+    },
+    "balanced-team": {
+      "models": [
+        "e5-small",
+        "paraphrase-minilm"
+      ],
+      "params": {
+        "balanced": true,
+        "first_weight": 0.75,
+        "null": 0.4,
+        "support": 0.3,
+        "temperature": 0.06,
+        "threshold": 0.55
+      }
+    },
+    "fixed-local": {
+      "models": [
+        "e5-small",
+        "paraphrase-minilm"
+      ],
+      "params": {
+        "balanced": false,
+        "first_weight": 0.75,
+        "null": 0.4,
+        "support": 0.3,
+        "temperature": 0.06,
+        "threshold": 0.55
+      }
+    }
+  },
+  "views": {
+    "complete": 80,
+    "disjoint": 0,
+    "limited": 32,
+    "medium": 48,
+    "near": 64,
+    "partial": 64,
+    "sparse": 16
+  }
+}

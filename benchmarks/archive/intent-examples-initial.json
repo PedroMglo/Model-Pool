@@ -1,0 +1,122 @@
+{
+  "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "dataset": "7df623fd2d300a4d235d6ee5bd396c9a28258d3a0ccb29abdb054506eba153f8",
+  "reference": "9c3a93117c6808d72f33a61b01e2ee9b7eee04222fc9c78ed18d24783f2e0d70",
+  "helpers": {
+    "massive.py": "8fd323931bd8cf3761978a9dc91c07982ef8a3f503069f1291d10a45c21bfb6f",
+    "massive_score.py": "fe7bc09478cad6a4aea910ceac529d38106331bd9fb93273c0168300e1b04fb5",
+    "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+    "olm_review.py": "98690e3d0dcd8bcf43acbe21e33c7c2f72818ac4308ee40ba89f040860118780",
+    "bitext.py": "5086f4555add6872f75efa2f24ff61c3d6386e2e8e3fdc6e629716dfea6134e0",
+    "retrieval_diagnostic.py": "6a0fb6d17b0e251ddd34afc5804bddab14dbec630474582d7b60989852fc87f7",
+    "paired.py": "ee9014bfa4bc4918b30dd8bed73a5e658c404b1938ca7122a8039216bfe34516",
+    "intent_examples.py": "1bc6f7020aab21656f118cbb88ca332921c6b523bb204e66914af5b4fe98f7f7"
+  },
+  "groups": {
+    "pt": {
+      "support": "f5d4e90d7773de399b321c06e9fb8f18ae027e6c1b3f8c825eddbaa64f385fb7",
+      "test": "1426498967cd45da13121a7e1bc2a4fe0645b3b9058bda59c59bfa1871ff4006",
+      "cases": 682,
+      "intents": {
+        "email_sendemail": 114,
+        "email_querycontact": 26,
+        "transport_ticket": 35,
+        "email_query": 119,
+        "transport_query": 51,
+        "social_query": 25,
+        "social_post": 81,
+        "news_query": 124,
+        "transport_traffic": 15,
+        "takeaway_order": 22,
+        "takeaway_query": 35,
+        "transport_taxi": 23,
+        "email_addcontact": 12
+      }
+    },
+    "en": {
+      "support": "f5d4e90d7773de399b321c06e9fb8f18ae027e6c1b3f8c825eddbaa64f385fb7",
+      "test": "1426498967cd45da13121a7e1bc2a4fe0645b3b9058bda59c59bfa1871ff4006",
+      "cases": 682,
+      "intents": {
+        "email_sendemail": 114,
+        "email_querycontact": 26,
+        "transport_ticket": 35,
+        "email_query": 119,
+        "transport_query": 51,
+        "social_query": 25,
+        "social_post": 81,
+        "news_query": 124,
+        "transport_traffic": 15,
+        "takeaway_order": 22,
+        "takeaway_query": 35,
+        "transport_taxi": 23,
+        "email_addcontact": 12
+      }
+    }
+  },
+  "labels": {
+    "email_query": [
+      "consultar mensagens de email",
+      "check email"
+    ],
+    "email_sendemail": [
+      "enviar um email",
+      "send email"
+    ],
+    "email_querycontact": [
+      "consultar um contacto",
+      "look up a contact"
+    ],
+    "email_addcontact": [
+      "adicionar um contacto",
+      "add a contact"
+    ],
+    "social_query": [
+      "consultar redes sociais",
+      "check social media"
+    ],
+    "social_post": [
+      "publicar nas redes sociais",
+      "post to social media"
+    ],
+    "transport_query": [
+      "consultar transportes",
+      "check transport options"
+    ],
+    "transport_ticket": [
+      "comprar um bilhete de transporte",
+      "buy a transport ticket"
+    ],
+    "transport_traffic": [
+      "consultar o tr\u00e2nsito",
+      "check traffic"
+    ],
+    "transport_taxi": [
+      "pedir um t\u00e1xi",
+      "book a taxi"
+    ],
+    "takeaway_query": [
+      "consultar entregas de comida",
+      "check food delivery"
+    ],
+    "takeaway_order": [
+      "encomendar comida",
+      "order food"
+    ]
+  },
+  "engines": {
+    "e5-small": "0a0c8e5e554ed1b4ae9abda6ac3845928161fb81c0ef0cd24e37666c1d0c7442",
+    "paraphrase-minilm": "ecfa505ae3117af8f2067ffa9c01a2695230d28b8b080b48f7d7ce52d6fc00a9"
+  },
+  "hardware": "9eb1cfbbda615065bf03003a804b4a22738e5358ad142ed6187afd41d85c4972",
+  "policy": {
+    "max_seconds": 60,
+    "max_threads": 1,
+    "max_mib": 3072,
+    "max_steps": 4
+  },
+  "case_seconds": 1200,
+  "scope": "Test email, transport, social, takeaway. Unseen news is outside, never an option. Train only, first 16 distinct normalized examples per label by SHA. Exclude test normalized matches to support from primary results. No actions, fitting or threshold selection.",
+  "retrieval": "Labels and examples as passages, requests as queries. MCP preview and analyze in groups of at most 16. CLI on first batch per role and encoder. Reuse fixed support across test batches, charge all setup to every case. Joint scoring after both languages sealed.",
+  "methods": "Rank descriptions, nearest example or mean of three best per label. BM25 and two dense cosines. Mean per example across encoders. Require both top-three leaders, optional BM25 agreement or margins of 0.03 on both. Ties abstain. No credit for rejecting unknowns. Diagnostic only."
+}

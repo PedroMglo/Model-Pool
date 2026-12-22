@@ -1,0 +1,303 @@
+{
+  "arms": [
+    "e5-small",
+    "paraphrase-minilm",
+    "consensus",
+    "cascade",
+    "assignment",
+    "dual_cosine",
+    "adaptive",
+    "e5-small-centered",
+    "paraphrase-minilm-centered"
+  ],
+  "case_seconds": 1200,
+  "consumer": "catalog-transfer",
+  "criterion": "E5 centered was strongest after opening the prior results. Require 98% precision, 50% source coverage, loss per source <=0.50 and strictly lower loss than every one of eight model alternatives, lexical and abstain-all on both views of EACH application. Wrong costs ten, withholding an available link costs one. Require every preview, denial, parity and trace check. Report latency, memory, loads, missed links and the marginal contributions of each model. Primary views are complete. Partial views can veto but never count as independent. No automatic promotion.",
+  "denials": [
+    [
+      {
+        "exclude_models": [
+          "e5-small",
+          "paraphrase-minilm"
+        ]
+      },
+      "model_excluded"
+    ],
+    [
+      {
+        "risk": "critical"
+      },
+      "independent_verification_unavailable"
+    ],
+    [
+      {
+        "max_steps": 1
+      },
+      "step_budget"
+    ]
+  ],
+  "design": "Three new installed applications. Remove text overlap with 51 prior catalogs on either side. Use the same hash selection, price and requests as priced-validation. Two 80-source blocks per application. Full target lists and paired replacement of 16 targets per block. Distinct PT and EN instructions. Match one-to-one ground truth by hidden catalog keys after sealing every arm. One attempt. No tuning.",
+  "engine": "f822dc2e37233f9e0a74edef5d304f7c2238e48505355cd74248037fa9de2c59",
+  "hardware": "1ef47d20f0211de6ea03a85c8100c358aff2a4c8af851ab6080a75660a178166",
+  "jobs": 4,
+  "limits": "Short EN to PT messages. Same source format and language as previous trials. Only two requests per application per method per view. Concurrent jobs may affect timing. Network namespace and Python event observer. Privacy checks limited to private markers and grants. No new weights or release.",
+  "models": {
+    "e5-small": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "paraphrase-minilm": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42"
+  },
+  "network": {
+    "external_ipv6_routes": 0,
+    "interfaces": [
+      "lo"
+    ],
+    "ipv4_routes": 0
+  },
+  "parity": [
+    "assignment",
+    "e5-small-centered"
+  ],
+  "partition": "36ade8b67b7f15da0d8baf6d1aefebd7e31c321ff1bfa7ec195d60d5032e4b97",
+  "policy": {
+    "max_mib": 3500,
+    "max_seconds": 120,
+    "max_steps": 36,
+    "max_threads": 2
+  },
+  "primary": "e5-small-centered",
+  "programs": {
+    "adaptive-plan.json": "3b3877e95b68d65ec65b91f0c53b23706309db0f61e34a80633b979d9e83bd38",
+    "adaptive_trial.py": "106bb353d01e73fad07314d8cc7147e3e75fdfff4413b2119d5f51df34fa21b7",
+    "assignment-plan.json": "68831602bae13c5e9a894571f3034c5e6316bb7e8fc241f84eba05f8d5cd07b5",
+    "assignment_trial.py": "85758760afaee4b6ef4c61815026dc27b596351820cf788eb69d07fffa08297e",
+    "audited-pairs-plan.json": "d2d540637c155407b4ddf67ff1145a023260eaa21cbe3e3df102f663583b21cd",
+    "audited_pairs.py": "b9be25d5b47f1234538b3b86f6258d9f8d82f09f976ef40e0a520da63a8e6fbf",
+    "audited_records.py": "1629687b330b38254317a86aa2c06579788c43104b91bc4fe56628dc8d54d222",
+    "audited_score.py": "1027f113bf3bca8a4edd7b117b0b0301aa42120316b8379b279bbb710e7824c8",
+    "audited_selection.py": "d75e3f4691c9b380bcb283e6d719942963b5baa47ef24ec8eb92f92fc5f7a355",
+    "belebele.py": "7d284e2cf8ebb0479701098922e15a051ddf7a6b7e7f85924e4b2921148f5975",
+    "bitext.py": "5086f4555add6872f75efa2f24ff61c3d6386e2e8e3fdc6e629716dfea6134e0",
+    "cascade-plan.json": "aa458f664dbe5e10e412fa1e426fd09cc538977dd6f331b59ce863df7493527f",
+    "cascade_trial.py": "53702ba598401a6923da8543ed53b1f772a9d7b4396929b6313a08031006f551",
+    "center_transfer.py": "324df43c9cae7dcfa26d683f94b290c98a0914b7d622e1d8922110d4adabe5fd",
+    "centering-vectors-plan.json": "5a8ae86172f23ace3da9ee3414692523532cbcad0ea69a7d366fce2233853ab3",
+    "certainty-plan.json": "fa0430b907b2c414f48f03f16f576795dc6d51bb80ee730ec68a06eebe505490",
+    "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+    "choice-transfer-plan.json": "727047834bdf4527707d83dba26f3ea884b86c7b64298746925654f0ca64cd15",
+    "choice_records.py": "773c5e1dabcb0077b730423ef7a82cf19ea189df536a80dfb0d711db56376428",
+    "choice_transfer.py": "216e5e6721b074802b50dce5608a7a5f3d5809aa721e60599a0790bce7d73dce",
+    "choice_transfer_score.py": "8758a6fc0a721c740fb3ccf3d7293ea1ce303ae49e4f83adb04537df70b380d8",
+    "context_migration.py": "1eb64558a732ccbcd448c2e835911bfb0ddd84bd9fbf2e90b524cd063e57e007",
+    "dense-plan.json": "ee2374f892531b31dbdc363fe44986fc9043b734e4f786ba6bc955cd6f1bef57",
+    "dense_trial.py": "90e6d7e1d671391d559505236bf3e128fba96377c4e5e83258bcb9bb85a653b9",
+    "disconnected_trial.py": "18ed05971ff11b4a8f7e2cee97759c37c1d5014a044ba06bf9c381dc67f3299b",
+    "distractors-plan.json": "79ccd2f8a5416181c0ccbc62667c8ef62b21a3db656fc3d928da0b3b79790490",
+    "horizon_trial.py": "ee6ecf12a09179ec96192abd9e2ccca4a44a953bb4bbc184da49025f294ea1e4",
+    "isolation_probe.py": "baef16422f7bd164c8f02a5336391f901839c1f31cd77c6bbf5c66bc3d551c55",
+    "link-cost-plan.json": "b23da2474d8bad46b3f638be82d39b52df6fb1e2983989e980be15612d75c184",
+    "link_cost_trial.py": "8b849a6ec935d6b6fd581cb731b4c938737edddb1489f7c9924981d045dc0171",
+    "localization-plan.json": "a5236032f7dda5641a63931613eb17f352e8abf7ba5e0f70134f4131be5d6509",
+    "localization.py": "1dac23da873e2839d43070b45ab4d58efec3bc018b1e01864bd165ac1188f215",
+    "observation/sitecustomize.py": "26a6d6947dd04ee680b497ec7c1fb10d3ef3a7e7a5737e3db4ec78085bd0c235",
+    "olm_review.py": "98690e3d0dcd8bcf43acbe21e33c7c2f72818ac4308ee40ba89f040860118780",
+    "overlap-plan.json": "76bf3831f27f04d859a10b12398c60e06709af24716c9fe3c6840d8eb24b36e2",
+    "overlap_trial.py": "ed19e4e2e95a19afccef50a2a69355ad6e0a31e56a22366ec52e76762dea452f",
+    "price-transfer-plan.json": "ab79147fa90fd2db977f41837a9eef569039c7a314592a659bc78a14d8e46384",
+    "priced-interruption.json": "2dd13a082583cdf21f518a6cd3c92404cc3711acdd3f35d30f6649b67fc50b3d",
+    "priced-pairs-plan.json": "26631c16168fbfff8b71ccd5cd93a936c3a36e2276160b92e06c94f38c6b6511",
+    "priced-validation-plan.json": "4545c218b20124da5c08740a1625dea4710de2b05f7c3b541d79c53c635f9a0c",
+    "priced_pairs.py": "9a4e95210e82d2759e0e4121fa0e95248c90460bb5bb72df457d1bd9621a8eba",
+    "priced_validation.py": "a504146d065c15c1e33578671c18cd8c9249f57137a8efbce9f71c3c3699efb2",
+    "reciprocal-repeat-vectors-plan.json": "190abbe459b2d1507fa8192b9455b692fb7b4f85d1dafc8f34834b13e00c4614",
+    "reciprocal-vectors-plan.json": "73d3ee2d4f7d0cfe7351d451290eca63761cbaf2e88a358e658ec7b49607fed6",
+    "reciprocal_score.py": "1a9d3f6e7f298d6b788a7fa81044ff1ce4ee6050ea342b88436389afbb8d7bb1",
+    "reciprocal_trial.py": "3918b4b258ae723be36a1312b8a3af654b59d71b0d9897db1c0416ee072ba1ce",
+    "reciprocal_vectors.py": "619bcc1bf9c1ac2e2b47ab44149bab89478eb3a68984311376bc6f318c2dcf25",
+    "results/audited-pairs.json": "23e4927c49cf7f1c0e1ec34f41fb7b341d8451090222d77a15a2f4db5d774a3e",
+    "results/delivery-runtimecheck.json": "b8dbb43d79d4afa0a5249f9a290de9eb9d4ba790aef17e64851a7d44670733b9",
+    "results/priced-pairs.json": "bddb6f9a82859e71821f0903cf642eafcfe328cde25367858fce508e873caf7e",
+    "results/stress-choice.json": "5f7967c4d832e98a0e40c7430d320b18f870ac624406bbd7dc3e6ea11acc8a2d",
+    "retrieval_diagnostic.py": "6a0fb6d17b0e251ddd34afc5804bddab14dbec630474582d7b60989852fc87f7",
+    "squad_context.py": "d4abc48ff869805537ed151fafa7b5f400dac7a16ddb95d5ad4cf0b434986170",
+    "stress-choice-plan.json": "a32342f101734e2aa0846979397b2f7d77b0a24cb3c7543222ed53c372c36a98",
+    "stress_choice.py": "b6a8f343a9f931be592dba95740f31f227f4e826d445326201a16f9cf882409c"
+  },
+  "prompts": [
+    "Alinha as passagens",
+    "Align the passages"
+  ],
+  "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "requests": {
+    "adaptive": {
+      "inputs": {
+        "alignment_error_cost": 10,
+        "alignment_mode": "adaptive",
+        "alignment_overflow": "pool"
+      },
+      "policy": {
+        "max_mib": 3500,
+        "max_seconds": 120,
+        "max_steps": 36,
+        "max_threads": 2
+      }
+    },
+    "assignment": {
+      "inputs": {
+        "alignment_mode": "assignment",
+        "alignment_overflow": "pool"
+      },
+      "policy": {
+        "max_mib": 3500,
+        "max_seconds": 120,
+        "max_steps": 36,
+        "max_threads": 2
+      }
+    },
+    "cascade": {
+      "inputs": {
+        "alignment_mode": "cascade",
+        "alignment_overflow": "pool"
+      },
+      "policy": {
+        "max_mib": 3500,
+        "max_seconds": 120,
+        "max_steps": 36,
+        "max_threads": 2
+      }
+    },
+    "consensus": {
+      "inputs": {
+        "alignment_mode": "consensus",
+        "alignment_overflow": "pool"
+      },
+      "policy": {
+        "max_mib": 3500,
+        "max_seconds": 120,
+        "max_steps": 36,
+        "max_threads": 2
+      }
+    },
+    "dual_cosine": {
+      "inputs": {
+        "alignment_mode": "dual_cosine",
+        "alignment_overflow": "pool"
+      },
+      "policy": {
+        "max_mib": 3500,
+        "max_seconds": 120,
+        "max_steps": 36,
+        "max_threads": 2
+      }
+    },
+    "e5-small": {
+      "inputs": {
+        "alignment_mode": "reciprocal",
+        "alignment_overflow": "pool"
+      },
+      "policy": {
+        "exclude_models": [
+          "paraphrase-minilm"
+        ],
+        "max_mib": 3500,
+        "max_seconds": 120,
+        "max_steps": 36,
+        "max_threads": 2
+      }
+    },
+    "e5-small-centered": {
+      "inputs": {
+        "alignment_mode": "centered",
+        "alignment_overflow": "pool",
+        "alignment_unit": "line"
+      },
+      "policy": {
+        "exclude_models": [
+          "paraphrase-minilm"
+        ],
+        "max_mib": 3500,
+        "max_seconds": 120,
+        "max_steps": 36,
+        "max_threads": 2
+      }
+    },
+    "paraphrase-minilm": {
+      "inputs": {
+        "alignment_mode": "reciprocal",
+        "alignment_overflow": "pool"
+      },
+      "policy": {
+        "exclude_models": [
+          "e5-small"
+        ],
+        "max_mib": 3500,
+        "max_seconds": 120,
+        "max_steps": 36,
+        "max_threads": 2
+      }
+    },
+    "paraphrase-minilm-centered": {
+      "inputs": {
+        "alignment_mode": "centered",
+        "alignment_overflow": "pool",
+        "alignment_unit": "line"
+      },
+      "policy": {
+        "exclude_models": [
+          "e5-small"
+        ],
+        "max_mib": 3500,
+        "max_seconds": 120,
+        "max_steps": 36,
+        "max_threads": 2
+      }
+    }
+  },
+  "sources": {
+    "grub": {
+      "counts": {
+        "ambiguous": 16,
+        "eligible": 1246,
+        "identical": 43,
+        "seen": 56
+      },
+      "dataset": "1e16f246f13d4c1d696fabf7a5cfaaed138612d4d0a78fa10ffa2dfc5bef5ff2",
+      "package": "grub2-common-2.12-67.fc44.noarch GPL-3.0-or-later",
+      "partition": "ee863f96f26229a45a422f07eccfeb6fa2875e75ee18bd04c82602c5a7e13fc3",
+      "selected": 320,
+      "short": 1226,
+      "universe": 1361
+    },
+    "gweather-locations": {
+      "counts": {
+        "ambiguous": 42,
+        "eligible": 555,
+        "identical": 4329,
+        "seen": 1
+      },
+      "dataset": "d26b2dfbfc87b9c828799f6080519d4aaca162cf54fd5eb64bd5f80de10ad379",
+      "package": "gweather-locations-2026.2-1.fc44.x86_64 GPL-2.0-or-later",
+      "partition": "490fad726298b3fea64e2117f31c6288516f79f4b26099242e835da30b2d2920",
+      "selected": 320,
+      "short": 555,
+      "universe": 4927
+    },
+    "system-config-printer": {
+      "counts": {
+        "ambiguous": 34,
+        "eligible": 619,
+        "identical": 22,
+        "seen": 136
+      },
+      "dataset": "57c008ae425aca647c84802a3ea47a405ad491abd3e25842a8b47c8d25605cbb",
+      "package": "system-config-printer-libs-1.5.18-21.fc44.noarch GPL-2.0-or-later",
+      "partition": "4cb82f3dee6a0b9f7112655eb9de81bdbe9e6d1f407a367578147b46fe61bbfd",
+      "selected": 320,
+      "short": 602,
+      "universe": 811
+    }
+  },
+  "views": {
+    "complete": 80,
+    "partial": 64
+  },
+  "wheel": "737a0abec6f9464410af5521a57cea1324949babd931fee82fcc35fb302ce893"
+}

@@ -1,0 +1,98 @@
+{
+  "arms": [
+    "full",
+    "bounded"
+  ],
+  "case_seconds": 240,
+  "cases": 397,
+  "catalogue": [
+    "1250c6ef6bc854627da80b43894896843efe540f17d190e1a0e578e28da26017",
+    "e68b67940fb9d8069d147516d6b5cf6d1eb8a5cd292a96191933bb3088c9a4f6",
+    "c45c0a95d5351adb27e007ce06681cb129e597a8abb8e334223219e48deee6cb",
+    "aa8893615f1aa8208898304236eb9ee9dde92ae3de7d16ef2808abeaf2219857",
+    "fdb2056b9d939fb1ebc1258fb4ca2e5b1955aa04c3270d0eb6b1517cf860c203",
+    "fa807265b6720a4f08b003d3e03fdd8c8c3a9ed04ee204c0ec1c0fa2bd140f0f",
+    "b1c65e4e2d977d0bedfccdb4eb1f682152358bd817947fa0da7856e9ab60e4df",
+    "403f67c12982c43ce9a17c4b0c3160d1fe28c03fb1b6dcb9aa52bccd5f0c5cde",
+    "94945f211d46fdd7ec9f4d5d829349bf36a0d17c4d91be618c9a9225b6012858",
+    "4fd2961c23e325591b88da3dd5d3a3284e3773195d60198368bc242b837a6e6e",
+    "ad137d5bd1c41450e3d5731bc3eec6cde2c97e83c9732375d0a3be4ab5df4be8",
+    "967939f1ce0987c5213c3f9b6840e4183e3222d9436e9e46bdfabb95885884d2",
+    "97552aa86e19689e97e12d872aeeb17070ba29c47711fafeb79fe84d37474582",
+    "88b8449c226045e31d59d6e1c569da1b0c9257475ed3bc3edd3f8b21e849db63",
+    "55ea7eabd0de77f91c0d2fcf227c3b3f8f1e7502f2bfb08db5347dc664cc65d5",
+    "0f7a058d05569b2631705eee59d28c2c60ead3dc4ba20820e1cd2f4723f17902",
+    "3d62d5aca338d86b084eaeb833626428388efb25cb7269515cc8f911afc15fcf",
+    "49056fae85ee731ba8d2637950aa7602eebcf807cb0a0044fc0c29cf04c9cc2a",
+    "f4bad4c0d0889ec0d481eb92de4d452f011ac6f42c425ceb560d6dfdfd85d6dc",
+    "499735e8b0f8c626a98ee146b9fd365894638e964b9b814384db90f25bb8562a",
+    "df11c75d01877864695bee78a2f83e83d7e5150834ca7289aad11ae2c2f58126"
+  ],
+  "criterion": "Zero proposal changes or false skips vs current full, compare all against prior team. Count skipped embeddings, total service time, cold first query per lane, p50 and p95, worker peak and per-query savings. Require fewer actual loads and lower total service time. Report tails even if worse.",
+  "design": "Five lanes, same installed package. Alternate which arm goes first per query. Full always embeds. Bounded first calls preview and analyze on anonymous lexical groups, withholds if proved impossible, otherwise embeds and fuses. Check PT/EN ask and CLI at endpoints outside primary cost. One E5 query per call. No retry. Include ranking, audit and transport in service time. Exclude indexing and startup. Worker peak excludes consumer and MCP parent.",
+  "embed_policy": {
+    "max_mib": 3500,
+    "max_seconds": 60,
+    "max_steps": 1,
+    "max_threads": 1
+  },
+  "embed_prompts": [
+    "Vetoriza os textos",
+    "Embed the texts"
+  ],
+  "engine": "71535900c146d5eaa2ca0c87db7d6082e8af8a2e8bf07663f02617a86490f1fd",
+  "hardware": "1ef47d20f0211de6ea03a85c8100c358aff2a4c8af851ab6080a75660a178166",
+  "helpers": {
+    "../examples/example_vote.py": "3374e914fc4fa1218fdb3f1cfa1f63f1d98215bd942871e3665dc186808042d2",
+    "../examples/field_search.py": "2a34387c53b837395762a06a739d5cb5d50bec3c43c03f1a6d171a14c08b9a2e",
+    "../examples/passage_index.py": "a3d53e6e30b20ae95bdc3d2d51bb90ed55eac288bf1bf8ff02031e9c98658b3d",
+    "../examples/semantic_index.py": "97bc156467fffc5cc2375f0055b39e5ebb2a854a6c108253d9060177d0af418f",
+    "../examples/unanimous_review.py": "1628ce07922e6785c4abcdd1c1e2709fb252f8d0e632b85598de2d4077bd3325",
+    "bitext.py": "5086f4555add6872f75efa2f24ff61c3d6386e2e8e3fdc6e629716dfea6134e0",
+    "bound_check.py": "cb3f6c0b5efc082ee7ac979de547f0c4f20d06917a2426476bc3ced113ca6647",
+    "bound_online.py": "7a0873692c549be615f48b3a4d8eb6be6d13f2500e050f7a285c2112d996325a",
+    "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+    "delivery.py": "06ab2c9727b7c3846c3221c542baf79835f334df91221da8a9a28727eb98235b",
+    "disconnected_trial.py": "18ed05971ff11b4a8f7e2cee97759c37c1d5014a044ba06bf9c381dc67f3299b",
+    "entity_validation.py": "5f9d534b102ff66fa8899bcf85ec971ee860a12bd334714c55bd7384a2f5c1da",
+    "faquad_score.py": "b37f127d42be7e205c2d9073c0169b9226e374ec4a5e17657f976f377ed54058",
+    "hint_trial.py": "257b3e18905dacf6ea6b3623656eb97392126c106708ac4fc024186c80143c83",
+    "hint_vectors.py": "43b3c0451479f9d34114a4bbb3360f24665987140a352b2077dab94012c3f4c9",
+    "horizon_trial.py": "ee6ecf12a09179ec96192abd9e2ccca4a44a953bb4bbc184da49025f294ea1e4",
+    "minds_replay.py": "ba922024e898d4781a9782c4fbce06b5e8e99952d8c5363b14edb257b94ed797",
+    "squad_context.py": "d4abc48ff869805537ed151fafa7b5f400dac7a16ddb95d5ad4cf0b434986170",
+    "title_rank.py": "e4ca1e5d81ededaa780b84edf75f553c3a889c1c928d6173dd5cd2254d8e38f9",
+    "title_vectors.py": "5601c10124cd046a5ed0b5648792e8a1cbefab6ba69c1f2329df2bb4bb55553f"
+  },
+  "inputs": "4c6f213f3e135b89d966534d29a369c97ba193017775aebc9b9208c986fd9d14",
+  "installation": "c001fb60ff791cf92c2dc0cf5c9f6bfff901554521796166a4e73cad5b2d58e7",
+  "jobs": 5,
+  "model": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+  "network": {
+    "external_ipv6_routes": 0,
+    "interfaces": [
+      "lo"
+    ],
+    "ipv4_routes": 0
+  },
+  "package": "d34b92ebcfb283a809d6de9da2b353a8d3390816a90f0b9ad7e2a8a74964f6be",
+  "policy": {
+    "exclude": [
+      "embed"
+    ],
+    "max_mib": 2048,
+    "max_seconds": 60,
+    "max_steps": 1,
+    "max_threads": 1
+  },
+  "prompts": [
+    "Reordena as listas",
+    "Rerank the lists"
+  ],
+  "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "scope": "Post hoc cost and equivalence on all 397 original Sofmattress queries. Frozen HINT3 team passage batches only. New independent BM25 and E5 rankings in both paths. No labels except those of examples. No transfer or promotion claim.",
+  "service": "sofmattress",
+  "source": "39ff9dc70e5c22c78a41ec61d02ee4465488693d401046838f71d8e706a372a8",
+  "total_seconds": 1200,
+  "wheel": "aedffe295268e04a729f20774d905afa366ed361482f5b94dbc857dd2fba1190"
+}

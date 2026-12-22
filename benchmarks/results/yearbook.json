@@ -1,0 +1,3877 @@
+{
+  "receipt": {
+    "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+    "publisher": "U.S. Bureau of Economic Analysis",
+    "terms": "https://www.bea.gov/help/faq/145",
+    "sources": {
+      "gdp": {
+        "release": "2025-01-30",
+        "pages": 17,
+        "article": "https://www.bea.gov/news/2025/gross-domestic-product-4th-quarter-and-year-2024-advance-estimate",
+        "file": "https://www.bea.gov/sites/default/files/2025-01/gdp4q24-adv",
+        "tables": {
+          "1": [
+            43,
+            19
+          ],
+          "2": [
+            60,
+            19
+          ],
+          "3": [
+            72,
+            15
+          ],
+          "4": [
+            39,
+            19
+          ],
+          "5": [
+            42,
+            16
+          ],
+          "6": [
+            42,
+            16
+          ],
+          "7": [
+            20,
+            8
+          ],
+          "8": [
+            49,
+            8
+          ],
+          "A": [
+            12,
+            19
+          ],
+          "B": [
+            9,
+            19
+          ]
+        }
+      },
+      "income": {
+        "release": "2025-06-27",
+        "pages": 10,
+        "article": "https://www.bea.gov/news/2025/personal-income-and-outlays-may-2025",
+        "file": "https://www.bea.gov/sites/default/files/2025-06/pi0525",
+        "tables": {
+          "1": [
+            49,
+            8
+          ],
+          "2": [
+            45,
+            8
+          ],
+          "3": [
+            20,
+            8
+          ],
+          "4": [
+            15,
+            8
+          ],
+          "5": [
+            20,
+            8
+          ],
+          "6": [
+            6,
+            8
+          ],
+          "7": [
+            10,
+            8
+          ]
+        }
+      }
+    },
+    "files": {
+      "gdp.html": "fdd97541f1c46cbc22aa1e9b5a749978e68cd005e3628c3ab500a9a89cc924a0",
+      "gdp.pdf": "65cdc63c9f33ec1ec0933c369494bf99e7f549c3381c9095d52a51e69b7d7af1",
+      "gdp.xlsx": "c08bbccea680481249bcd1ec96f2759d385c34890abddb0ef40d3e612a5f560f",
+      "income.html": "db65ddca353a259674568ca955b510d6f87c0533d11609af50e921a04a8434eb",
+      "income.pdf": "9f4502943fca1dbe1e8691cbebd13ea2aceb3d747425d82d06f091cadefd766a",
+      "income.xlsx": "70cab17b1788261f9754c923ea032ca9eaf6bfac2e8344ebde73a4b1bc7516a8"
+    },
+    "helpers": {
+      "yearbook.py": "fe3801d6a6bec54388c5dca5bcab73c4e6e274d1f7496a573c9f45482a884a04",
+      "yearbook_score.py": "7491b35c843885f94c6eece6da71c911461cfd8a0b401394c1a0c437f2acc3aa",
+      "bulletin.py": "a951e8c29594a8eb5cd7e507cc9fcc364590f59fd0ee1f7a5473abbb9fc50575",
+      "bulletin_audit.py": "a4f4f19b626067a2d1ea920b8cf981bf7994356b2f58f50fc47f5d8f63616a1e",
+      "bulletin_score.py": "34ccae52bbea5ba95d87b438e9b92c31f6d0c8ee4cb104006475a619161b9d0f",
+      "isolation_probe.py": "baef16422f7bd164c8f02a5336391f901839c1f31cd77c6bbf5c66bc3d551c55",
+      "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+      "disconnected_trial.py": "18ed05971ff11b4a8f7e2cee97759c37c1d5014a044ba06bf9c381dc67f3299b",
+      "olm_review.py": "98690e3d0dcd8bcf43acbe21e33c7c2f72818ac4308ee40ba89f040860118780"
+    },
+    "engine": "6093e3bc622d220c60162a9e7b166935e719ed78a8b1d8e6e37db5070c31ed9b",
+    "hardware": "b078f061d1ed280272af558b93dc7cc4d228cc19f3b5f96227f49dd222c991ad",
+    "isolation": {
+      "interfaces": [
+        "lo"
+      ],
+      "ipv4_routes": 0,
+      "external_ipv6_routes": 0
+    },
+    "raster": [
+      "5.15.2",
+      "159.0.8149.0@sourcebuild-toolchained",
+      "11.3.0",
+      3
+    ],
+    "xlsx": "3.1.5",
+    "ocr": "87416418657359cb625c412a48b6e1d6d41c29bd",
+    "binary": "4ab01762901ae42ce8b18c408022c413c22bf60f672b56ff68a8d559c679bc43",
+    "policy": {
+      "max_seconds": 60,
+      "max_mib": 2048,
+      "max_threads": 1,
+      "max_steps": 2
+    },
+    "case_seconds": 1200,
+    "modes": [
+      "native",
+      "raster",
+      "agreement",
+      "complement",
+      "row",
+      "column",
+      "both",
+      "guard_ocr",
+      "raster_both"
+    ],
+    "primary": "both",
+    "scope": "Two releases from one publisher. GDP table 1 for adapting the layout. All other numbered rows in all tables for evaluation. XLSX dimensions and row identifiers known. Exclude contents, headings, footnotes and nonnumeric placeholders from numeric denominators. No table to page map. Not C01.",
+    "budget": "One document per case. Whole PDF, one native and one rendered OCR pass per page, no retries. MCP preview then analyze, CLI parity on first and last pages for both modes, OCR exclusion checks and PT/EN ask for native on both. Charge common reads once. Same upper budget. Score after sealing both reports.",
+    "method": "Line numbers bound rows. Only unique rows of expected width. No supplied values. Baselines native and OCR separately, agreement and complement abstaining on conflicts. Transfer previous row, column and joint scale votes unchanged. Also guard only unilateral OCR with both votes and test missing native text. Preserve decimal precision. Primary metric correct eligible cells by exact numeric equality to XLSX, also accepted precision and coverage per table. Record wrong proposals on placeholders. Compare recovered, lost and common misses against native and complement. No promotion from joint evaluation."
+  },
+  "adapter": "cc64504eac9d959cb14ba6054bbc5534f345ffaf207739cbf3cbe7334f353719",
+  "recovery": "e12a9b3d37cc21475959da5727c1561abdab970aefe9ed71628662275c4892c6",
+  "results": {
+    "gdp": {
+      "proof": {
+        "capture": "b88a99aeb3792525ebf2c5eb48a0bd89b6fbe410de78a691b43e6124780147b1",
+        "positions": {
+          "native": {
+            "1": [
+              7
+            ],
+            "3": [
+              10
+            ],
+            "4": [
+              11
+            ],
+            "5": [
+              12
+            ],
+            "6": [
+              13
+            ],
+            "7": [
+              14
+            ],
+            "8": [
+              15
+            ],
+            "A": [
+              16
+            ],
+            "B": [
+              17
+            ]
+          },
+          "raster": {
+            "1": [
+              7
+            ],
+            "3": [
+              9,
+              10
+            ],
+            "4": [
+              11
+            ],
+            "5": [
+              12
+            ],
+            "6": [
+              13
+            ],
+            "7": [
+              14
+            ],
+            "8": [
+              15
+            ],
+            "A": [
+              16
+            ],
+            "B": [
+              17
+            ]
+          }
+        },
+        "predictions": {
+          "native": "07efa5fa3f0dabaec9afd0a407765674a23465e98f46bbd3c1529f66269c9837",
+          "raster": "fa952ab87cca30d43c9133f901ce163357b96da45c0d33653c6f1ef6857d6124",
+          "agreement": "57b8175dcf78fa9e35eee7dbf9c36567c0abe7afa2582cd7752cd71e5f506d24",
+          "complement": "79eb468962c0471ceea3c74f3dcd8e8ef61c4924fc9251962aedfe99dd4553bc",
+          "row": "10adec8ca3dd57d9c22f87c26b1116e66b95c6d416d2fa66dca61a665c923c4f",
+          "column": "fa0e1dfb93d3541b943c2b9654661da550870c8aae549e0f7f18190af11e6c4c",
+          "both": "e9918c528c0e3f703df0dcd89269bb1f74e4885c7cd472c860fcd924f88b0542",
+          "guard_ocr": "a48246c11dce51dd6aa5c77b606c66a2240e0574e2f432496e4dc595fed81253",
+          "raster_both": "b093bd5bb0d41bed6306a4d7deac40f8b20695949ef4e9733559c8fc1d43425c"
+        },
+        "seconds": 166.3038880176182
+      },
+      "costs": {
+        "native": {
+          "status": {
+            "ok": 15,
+            "lost": 2
+          },
+          "errors": {
+            "unrecorded_response": 2
+          },
+          "checks": [
+            {
+              "cli": true,
+              "pt": true,
+              "en": true
+            },
+            {
+              "cli": true,
+              "pt": true,
+              "en": true
+            }
+          ],
+          "model_loads": {
+            "0": 15,
+            "None": 2
+          },
+          "traced": 15,
+          "unknown_seconds": [
+            8,
+            9
+          ],
+          "unknown_peak": [
+            8,
+            9
+          ],
+          "timed_seconds": 3.9253810519999206,
+          "total_seconds": null,
+          "observed_peak_kib": 67604,
+          "peak_kib": null,
+          "cold_seconds": 0.29276693299971157,
+          "observed_warm_p50": 0.2581338019999748,
+          "observed_warm_p95": 0.3009361690001242
+        },
+        "raster": {
+          "status": {
+            "ok": 16,
+            "lost": 1
+          },
+          "errors": {
+            "unrecorded_response": 1
+          },
+          "checks": [
+            {
+              "cli": true,
+              "prohibited": true
+            },
+            {
+              "cli": true,
+              "prohibited": true
+            }
+          ],
+          "model_loads": {
+            "1": 16,
+            "None": 1
+          },
+          "traced": 16,
+          "unknown_seconds": [
+            8
+          ],
+          "unknown_peak": [
+            8
+          ],
+          "timed_seconds": 54.34301775200038,
+          "total_seconds": null,
+          "observed_peak_kib": 188464,
+          "peak_kib": null,
+          "cold_seconds": 1.2667530740000075,
+          "observed_warm_p50": 2.0579407770001126,
+          "observed_warm_p95": 8.966360694999821
+        }
+      },
+      "count": null,
+      "render_seconds": null,
+      "seconds": 166.63552732561857,
+      "tables": {
+        "1": {
+          "total": 817,
+          "eligible": 767,
+          "missing": 50,
+          "conflicts": 0,
+          "native_right_in_conflict": 0,
+          "raster_right_in_conflict": 0,
+          "methods": {
+            "native": {
+              "accepted": 767,
+              "correct": 767,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": 1.0,
+              "coverage": 1.0,
+              "recall": 1.0,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 0
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 0
+              }
+            },
+            "raster": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": null,
+              "coverage": 0.0,
+              "recall": 0.0,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 767,
+                "shared_misses": 0
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 767,
+                "shared_misses": 0
+              }
+            },
+            "agreement": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": null,
+              "coverage": 0.0,
+              "recall": 0.0,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 767,
+                "shared_misses": 0
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 767,
+                "shared_misses": 0
+              }
+            },
+            "complement": {
+              "accepted": 767,
+              "correct": 767,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": 1.0,
+              "coverage": 1.0,
+              "recall": 1.0,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 0
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 0
+              }
+            },
+            "row": {
+              "accepted": 767,
+              "correct": 767,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": 1.0,
+              "coverage": 1.0,
+              "recall": 1.0,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 0
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 0
+              }
+            },
+            "column": {
+              "accepted": 767,
+              "correct": 767,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": 1.0,
+              "coverage": 1.0,
+              "recall": 1.0,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 0
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 0
+              }
+            },
+            "both": {
+              "accepted": 767,
+              "correct": 767,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": 1.0,
+              "coverage": 1.0,
+              "recall": 1.0,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 0
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 0
+              }
+            },
+            "guard_ocr": {
+              "accepted": 767,
+              "correct": 767,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": 1.0,
+              "coverage": 1.0,
+              "recall": 1.0,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 0
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 0
+              }
+            },
+            "raster_both": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": null,
+              "coverage": 0.0,
+              "recall": 0.0,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 767,
+                "shared_misses": 0
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 767,
+                "shared_misses": 0
+              }
+            }
+          }
+        },
+        "2": {
+          "total": 1140,
+          "eligible": 1140,
+          "missing": 0,
+          "conflicts": 0,
+          "native_right_in_conflict": 0,
+          "raster_right_in_conflict": 0,
+          "methods": {
+            "native": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": null,
+              "coverage": 0.0,
+              "recall": 0.0,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 1140
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 1140
+              }
+            },
+            "raster": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": null,
+              "coverage": 0.0,
+              "recall": 0.0,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 1140
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 1140
+              }
+            },
+            "agreement": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": null,
+              "coverage": 0.0,
+              "recall": 0.0,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 1140
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 1140
+              }
+            },
+            "complement": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": null,
+              "coverage": 0.0,
+              "recall": 0.0,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 1140
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 1140
+              }
+            },
+            "row": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": null,
+              "coverage": 0.0,
+              "recall": 0.0,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 1140
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 1140
+              }
+            },
+            "column": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": null,
+              "coverage": 0.0,
+              "recall": 0.0,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 1140
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 1140
+              }
+            },
+            "both": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": null,
+              "coverage": 0.0,
+              "recall": 0.0,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 1140
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 1140
+              }
+            },
+            "guard_ocr": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": null,
+              "coverage": 0.0,
+              "recall": 0.0,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 1140
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 1140
+              }
+            },
+            "raster_both": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": null,
+              "coverage": 0.0,
+              "recall": 0.0,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 1140
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 1140
+              }
+            }
+          }
+        },
+        "3": {
+          "total": 1080,
+          "eligible": 1041,
+          "missing": 39,
+          "conflicts": 0,
+          "native_right_in_conflict": 0,
+          "raster_right_in_conflict": 0,
+          "methods": {
+            "native": {
+              "accepted": 411,
+              "correct": 411,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": 1.0,
+              "coverage": 0.39481268011527376,
+              "recall": 0.39481268011527376,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 630
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 630
+              }
+            },
+            "raster": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": null,
+              "coverage": 0.0,
+              "recall": 0.0,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 411,
+                "shared_misses": 630
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 411,
+                "shared_misses": 630
+              }
+            },
+            "agreement": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": null,
+              "coverage": 0.0,
+              "recall": 0.0,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 411,
+                "shared_misses": 630
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 411,
+                "shared_misses": 630
+              }
+            },
+            "complement": {
+              "accepted": 411,
+              "correct": 411,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": 1.0,
+              "coverage": 0.39481268011527376,
+              "recall": 0.39481268011527376,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 630
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 630
+              }
+            },
+            "row": {
+              "accepted": 411,
+              "correct": 411,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": 1.0,
+              "coverage": 0.39481268011527376,
+              "recall": 0.39481268011527376,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 630
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 630
+              }
+            },
+            "column": {
+              "accepted": 411,
+              "correct": 411,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": 1.0,
+              "coverage": 0.39481268011527376,
+              "recall": 0.39481268011527376,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 630
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 630
+              }
+            },
+            "both": {
+              "accepted": 411,
+              "correct": 411,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": 1.0,
+              "coverage": 0.39481268011527376,
+              "recall": 0.39481268011527376,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 630
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 630
+              }
+            },
+            "guard_ocr": {
+              "accepted": 411,
+              "correct": 411,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": 1.0,
+              "coverage": 0.39481268011527376,
+              "recall": 0.39481268011527376,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 630
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 630
+              }
+            },
+            "raster_both": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": null,
+              "coverage": 0.0,
+              "recall": 0.0,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 411,
+                "shared_misses": 630
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 411,
+                "shared_misses": 630
+              }
+            }
+          }
+        },
+        "4": {
+          "total": 741,
+          "eligible": 699,
+          "missing": 42,
+          "conflicts": 0,
+          "native_right_in_conflict": 0,
+          "raster_right_in_conflict": 0,
+          "methods": {
+            "native": {
+              "accepted": 699,
+              "correct": 699,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": 1.0,
+              "coverage": 1.0,
+              "recall": 1.0,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 0
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 0
+              }
+            },
+            "raster": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": null,
+              "coverage": 0.0,
+              "recall": 0.0,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 699,
+                "shared_misses": 0
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 699,
+                "shared_misses": 0
+              }
+            },
+            "agreement": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": null,
+              "coverage": 0.0,
+              "recall": 0.0,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 699,
+                "shared_misses": 0
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 699,
+                "shared_misses": 0
+              }
+            },
+            "complement": {
+              "accepted": 699,
+              "correct": 699,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": 1.0,
+              "coverage": 1.0,
+              "recall": 1.0,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 0
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 0
+              }
+            },
+            "row": {
+              "accepted": 699,
+              "correct": 699,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": 1.0,
+              "coverage": 1.0,
+              "recall": 1.0,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 0
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 0
+              }
+            },
+            "column": {
+              "accepted": 699,
+              "correct": 699,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": 1.0,
+              "coverage": 1.0,
+              "recall": 1.0,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 0
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 0
+              }
+            },
+            "both": {
+              "accepted": 699,
+              "correct": 699,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": 1.0,
+              "coverage": 1.0,
+              "recall": 1.0,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 0
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 0
+              }
+            },
+            "guard_ocr": {
+              "accepted": 699,
+              "correct": 699,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": 1.0,
+              "coverage": 1.0,
+              "recall": 1.0,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 0
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 0
+              }
+            },
+            "raster_both": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": null,
+              "coverage": 0.0,
+              "recall": 0.0,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 699,
+                "shared_misses": 0
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 699,
+                "shared_misses": 0
+              }
+            }
+          }
+        },
+        "5": {
+          "total": 672,
+          "eligible": 634,
+          "missing": 38,
+          "conflicts": 142,
+          "native_right_in_conflict": 142,
+          "raster_right_in_conflict": 0,
+          "methods": {
+            "native": {
+              "accepted": 634,
+              "correct": 634,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": 1.0,
+              "coverage": 1.0,
+              "recall": 1.0,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 0
+              },
+              "vs_complement": {
+                "recovered": 142,
+                "lost": 0,
+                "shared_misses": 0
+              }
+            },
+            "raster": {
+              "accepted": 144,
+              "correct": 2,
+              "wrong": 142,
+              "on_missing": 0,
+              "precision": 0.013888888888888888,
+              "coverage": 0.22712933753943218,
+              "recall": 0.0031545741324921135,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 632,
+                "shared_misses": 0
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 490,
+                "shared_misses": 142
+              }
+            },
+            "agreement": {
+              "accepted": 2,
+              "correct": 2,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": 1.0,
+              "coverage": 0.0031545741324921135,
+              "recall": 0.0031545741324921135,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 632,
+                "shared_misses": 0
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 490,
+                "shared_misses": 142
+              }
+            },
+            "complement": {
+              "accepted": 492,
+              "correct": 492,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": 1.0,
+              "coverage": 0.7760252365930599,
+              "recall": 0.7760252365930599,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 142,
+                "shared_misses": 0
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 142
+              }
+            },
+            "row": {
+              "accepted": 490,
+              "correct": 490,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": 1.0,
+              "coverage": 0.7728706624605678,
+              "recall": 0.7728706624605678,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 144,
+                "shared_misses": 0
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 2,
+                "shared_misses": 142
+              }
+            },
+            "column": {
+              "accepted": 492,
+              "correct": 492,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": 1.0,
+              "coverage": 0.7760252365930599,
+              "recall": 0.7760252365930599,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 142,
+                "shared_misses": 0
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 142
+              }
+            },
+            "both": {
+              "accepted": 490,
+              "correct": 490,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": 1.0,
+              "coverage": 0.7728706624605678,
+              "recall": 0.7728706624605678,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 144,
+                "shared_misses": 0
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 2,
+                "shared_misses": 142
+              }
+            },
+            "guard_ocr": {
+              "accepted": 492,
+              "correct": 492,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": 1.0,
+              "coverage": 0.7760252365930599,
+              "recall": 0.7760252365930599,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 142,
+                "shared_misses": 0
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 142
+              }
+            },
+            "raster_both": {
+              "accepted": 142,
+              "correct": 0,
+              "wrong": 142,
+              "on_missing": 0,
+              "precision": 0.0,
+              "coverage": 0.22397476340694006,
+              "recall": 0.0,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 634,
+                "shared_misses": 0
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 492,
+                "shared_misses": 142
+              }
+            }
+          }
+        },
+        "6": {
+          "total": 672,
+          "eligible": 637,
+          "missing": 35,
+          "conflicts": 0,
+          "native_right_in_conflict": 0,
+          "raster_right_in_conflict": 0,
+          "methods": {
+            "native": {
+              "accepted": 637,
+              "correct": 637,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": 1.0,
+              "coverage": 1.0,
+              "recall": 1.0,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 0
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 0
+              }
+            },
+            "raster": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": null,
+              "coverage": 0.0,
+              "recall": 0.0,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 637,
+                "shared_misses": 0
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 637,
+                "shared_misses": 0
+              }
+            },
+            "agreement": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": null,
+              "coverage": 0.0,
+              "recall": 0.0,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 637,
+                "shared_misses": 0
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 637,
+                "shared_misses": 0
+              }
+            },
+            "complement": {
+              "accepted": 637,
+              "correct": 637,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": 1.0,
+              "coverage": 1.0,
+              "recall": 1.0,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 0
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 0
+              }
+            },
+            "row": {
+              "accepted": 637,
+              "correct": 637,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": 1.0,
+              "coverage": 1.0,
+              "recall": 1.0,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 0
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 0
+              }
+            },
+            "column": {
+              "accepted": 637,
+              "correct": 637,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": 1.0,
+              "coverage": 1.0,
+              "recall": 1.0,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 0
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 0
+              }
+            },
+            "both": {
+              "accepted": 637,
+              "correct": 637,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": 1.0,
+              "coverage": 1.0,
+              "recall": 1.0,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 0
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 0
+              }
+            },
+            "guard_ocr": {
+              "accepted": 637,
+              "correct": 637,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": 1.0,
+              "coverage": 1.0,
+              "recall": 1.0,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 0
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 0
+              }
+            },
+            "raster_both": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": null,
+              "coverage": 0.0,
+              "recall": 0.0,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 637,
+                "shared_misses": 0
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 637,
+                "shared_misses": 0
+              }
+            }
+          }
+        },
+        "7": {
+          "total": 160,
+          "eligible": 142,
+          "missing": 18,
+          "conflicts": 23,
+          "native_right_in_conflict": 23,
+          "raster_right_in_conflict": 0,
+          "methods": {
+            "native": {
+              "accepted": 142,
+              "correct": 142,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": 1.0,
+              "coverage": 1.0,
+              "recall": 1.0,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 0
+              },
+              "vs_complement": {
+                "recovered": 23,
+                "lost": 0,
+                "shared_misses": 0
+              }
+            },
+            "raster": {
+              "accepted": 36,
+              "correct": 13,
+              "wrong": 23,
+              "on_missing": 4,
+              "precision": 0.3611111111111111,
+              "coverage": 0.2535211267605634,
+              "recall": 0.09154929577464789,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 129,
+                "shared_misses": 0
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 106,
+                "shared_misses": 23
+              }
+            },
+            "agreement": {
+              "accepted": 13,
+              "correct": 13,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": 1.0,
+              "coverage": 0.09154929577464789,
+              "recall": 0.09154929577464789,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 129,
+                "shared_misses": 0
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 106,
+                "shared_misses": 23
+              }
+            },
+            "complement": {
+              "accepted": 119,
+              "correct": 119,
+              "wrong": 0,
+              "on_missing": 4,
+              "precision": 1.0,
+              "coverage": 0.8380281690140845,
+              "recall": 0.8380281690140845,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 23,
+                "shared_misses": 0
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 23
+              }
+            },
+            "row": {
+              "accepted": 119,
+              "correct": 119,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": 1.0,
+              "coverage": 0.8380281690140845,
+              "recall": 0.8380281690140845,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 23,
+                "shared_misses": 0
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 23
+              }
+            },
+            "column": {
+              "accepted": 119,
+              "correct": 119,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": 1.0,
+              "coverage": 0.8380281690140845,
+              "recall": 0.8380281690140845,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 23,
+                "shared_misses": 0
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 23
+              }
+            },
+            "both": {
+              "accepted": 119,
+              "correct": 119,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": 1.0,
+              "coverage": 0.8380281690140845,
+              "recall": 0.8380281690140845,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 23,
+                "shared_misses": 0
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 23
+              }
+            },
+            "guard_ocr": {
+              "accepted": 119,
+              "correct": 119,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": 1.0,
+              "coverage": 0.8380281690140845,
+              "recall": 0.8380281690140845,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 23,
+                "shared_misses": 0
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 23
+              }
+            },
+            "raster_both": {
+              "accepted": 4,
+              "correct": 2,
+              "wrong": 2,
+              "on_missing": 4,
+              "precision": 0.5,
+              "coverage": 0.028169014084507043,
+              "recall": 0.014084507042253521,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 140,
+                "shared_misses": 0
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 117,
+                "shared_misses": 23
+              }
+            }
+          }
+        },
+        "8": {
+          "total": 392,
+          "eligible": 392,
+          "missing": 0,
+          "conflicts": 56,
+          "native_right_in_conflict": 56,
+          "raster_right_in_conflict": 0,
+          "methods": {
+            "native": {
+              "accepted": 392,
+              "correct": 392,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": 1.0,
+              "coverage": 1.0,
+              "recall": 1.0,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 0
+              },
+              "vs_complement": {
+                "recovered": 56,
+                "lost": 0,
+                "shared_misses": 0
+              }
+            },
+            "raster": {
+              "accepted": 200,
+              "correct": 144,
+              "wrong": 56,
+              "on_missing": 0,
+              "precision": 0.72,
+              "coverage": 0.5102040816326531,
+              "recall": 0.3673469387755102,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 248,
+                "shared_misses": 0
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 192,
+                "shared_misses": 56
+              }
+            },
+            "agreement": {
+              "accepted": 144,
+              "correct": 144,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": 1.0,
+              "coverage": 0.3673469387755102,
+              "recall": 0.3673469387755102,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 248,
+                "shared_misses": 0
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 192,
+                "shared_misses": 56
+              }
+            },
+            "complement": {
+              "accepted": 336,
+              "correct": 336,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": 1.0,
+              "coverage": 0.8571428571428571,
+              "recall": 0.8571428571428571,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 56,
+                "shared_misses": 0
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 56
+              }
+            },
+            "row": {
+              "accepted": 327,
+              "correct": 327,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": 1.0,
+              "coverage": 0.8341836734693877,
+              "recall": 0.8341836734693877,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 65,
+                "shared_misses": 0
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 9,
+                "shared_misses": 56
+              }
+            },
+            "column": {
+              "accepted": 312,
+              "correct": 312,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": 1.0,
+              "coverage": 0.7959183673469388,
+              "recall": 0.7959183673469388,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 80,
+                "shared_misses": 0
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 24,
+                "shared_misses": 56
+              }
+            },
+            "both": {
+              "accepted": 303,
+              "correct": 303,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": 1.0,
+              "coverage": 0.7729591836734694,
+              "recall": 0.7729591836734694,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 89,
+                "shared_misses": 0
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 33,
+                "shared_misses": 56
+              }
+            },
+            "guard_ocr": {
+              "accepted": 336,
+              "correct": 336,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": 1.0,
+              "coverage": 0.8571428571428571,
+              "recall": 0.8571428571428571,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 56,
+                "shared_misses": 0
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 56
+              }
+            },
+            "raster_both": {
+              "accepted": 122,
+              "correct": 115,
+              "wrong": 7,
+              "on_missing": 0,
+              "precision": 0.9426229508196722,
+              "coverage": 0.3112244897959184,
+              "recall": 0.29336734693877553,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 277,
+                "shared_misses": 0
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 221,
+                "shared_misses": 56
+              }
+            }
+          }
+        },
+        "A": {
+          "total": 228,
+          "eligible": 228,
+          "missing": 0,
+          "conflicts": 0,
+          "native_right_in_conflict": 0,
+          "raster_right_in_conflict": 0,
+          "methods": {
+            "native": {
+              "accepted": 228,
+              "correct": 228,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": 1.0,
+              "coverage": 1.0,
+              "recall": 1.0,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 0
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 0
+              }
+            },
+            "raster": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": null,
+              "coverage": 0.0,
+              "recall": 0.0,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 228,
+                "shared_misses": 0
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 228,
+                "shared_misses": 0
+              }
+            },
+            "agreement": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": null,
+              "coverage": 0.0,
+              "recall": 0.0,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 228,
+                "shared_misses": 0
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 228,
+                "shared_misses": 0
+              }
+            },
+            "complement": {
+              "accepted": 228,
+              "correct": 228,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": 1.0,
+              "coverage": 1.0,
+              "recall": 1.0,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 0
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 0
+              }
+            },
+            "row": {
+              "accepted": 228,
+              "correct": 228,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": 1.0,
+              "coverage": 1.0,
+              "recall": 1.0,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 0
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 0
+              }
+            },
+            "column": {
+              "accepted": 152,
+              "correct": 152,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": 1.0,
+              "coverage": 0.6666666666666666,
+              "recall": 0.6666666666666666,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 76,
+                "shared_misses": 0
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 76,
+                "shared_misses": 0
+              }
+            },
+            "both": {
+              "accepted": 152,
+              "correct": 152,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": 1.0,
+              "coverage": 0.6666666666666666,
+              "recall": 0.6666666666666666,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 76,
+                "shared_misses": 0
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 76,
+                "shared_misses": 0
+              }
+            },
+            "guard_ocr": {
+              "accepted": 228,
+              "correct": 228,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": 1.0,
+              "coverage": 1.0,
+              "recall": 1.0,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 0
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 0
+              }
+            },
+            "raster_both": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": null,
+              "coverage": 0.0,
+              "recall": 0.0,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 228,
+                "shared_misses": 0
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 228,
+                "shared_misses": 0
+              }
+            }
+          }
+        },
+        "B": {
+          "total": 171,
+          "eligible": 160,
+          "missing": 11,
+          "conflicts": 54,
+          "native_right_in_conflict": 54,
+          "raster_right_in_conflict": 0,
+          "methods": {
+            "native": {
+              "accepted": 160,
+              "correct": 160,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": 1.0,
+              "coverage": 1.0,
+              "recall": 1.0,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 0
+              },
+              "vs_complement": {
+                "recovered": 54,
+                "lost": 0,
+                "shared_misses": 0
+              }
+            },
+            "raster": {
+              "accepted": 95,
+              "correct": 41,
+              "wrong": 54,
+              "on_missing": 0,
+              "precision": 0.43157894736842106,
+              "coverage": 0.59375,
+              "recall": 0.25625,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 119,
+                "shared_misses": 0
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 65,
+                "shared_misses": 54
+              }
+            },
+            "agreement": {
+              "accepted": 41,
+              "correct": 41,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": 1.0,
+              "coverage": 0.25625,
+              "recall": 0.25625,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 119,
+                "shared_misses": 0
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 65,
+                "shared_misses": 54
+              }
+            },
+            "complement": {
+              "accepted": 106,
+              "correct": 106,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": 1.0,
+              "coverage": 0.6625,
+              "recall": 0.6625,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 54,
+                "shared_misses": 0
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 54
+              }
+            },
+            "row": {
+              "accepted": 106,
+              "correct": 106,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": 1.0,
+              "coverage": 0.6625,
+              "recall": 0.6625,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 54,
+                "shared_misses": 0
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 54
+              }
+            },
+            "column": {
+              "accepted": 80,
+              "correct": 80,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": 1.0,
+              "coverage": 0.5,
+              "recall": 0.5,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 80,
+                "shared_misses": 0
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 26,
+                "shared_misses": 54
+              }
+            },
+            "both": {
+              "accepted": 80,
+              "correct": 80,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": 1.0,
+              "coverage": 0.5,
+              "recall": 0.5,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 80,
+                "shared_misses": 0
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 26,
+                "shared_misses": 54
+              }
+            },
+            "guard_ocr": {
+              "accepted": 106,
+              "correct": 106,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": 1.0,
+              "coverage": 0.6625,
+              "recall": 0.6625,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 54,
+                "shared_misses": 0
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 54
+              }
+            },
+            "raster_both": {
+              "accepted": 18,
+              "correct": 0,
+              "wrong": 18,
+              "on_missing": 0,
+              "precision": 0.0,
+              "coverage": 0.1125,
+              "recall": 0.0,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 160,
+                "shared_misses": 0
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 106,
+                "shared_misses": 54
+              }
+            }
+          }
+        }
+      },
+      "evaluation": {
+        "total": 5256,
+        "eligible": 5073,
+        "missing": 183,
+        "conflicts": 275,
+        "native_right_in_conflict": 275,
+        "raster_right_in_conflict": 0,
+        "methods": {
+          "native": {
+            "accepted": 3303,
+            "correct": 3303,
+            "wrong": 0,
+            "on_missing": 0,
+            "precision": 1.0,
+            "coverage": 0.6510940272028386,
+            "recall": 0.6510940272028386,
+            "vs_native": {
+              "recovered": 0,
+              "lost": 0,
+              "shared_misses": 1770
+            },
+            "vs_complement": {
+              "recovered": 275,
+              "lost": 0,
+              "shared_misses": 1770
+            }
+          },
+          "raster": {
+            "accepted": 475,
+            "correct": 200,
+            "wrong": 275,
+            "on_missing": 4,
+            "precision": 0.42105263157894735,
+            "coverage": 0.09363295880149813,
+            "recall": 0.03942440370589395,
+            "vs_native": {
+              "recovered": 0,
+              "lost": 3103,
+              "shared_misses": 1770
+            },
+            "vs_complement": {
+              "recovered": 0,
+              "lost": 2828,
+              "shared_misses": 2045
+            }
+          },
+          "agreement": {
+            "accepted": 200,
+            "correct": 200,
+            "wrong": 0,
+            "on_missing": 0,
+            "precision": 1.0,
+            "coverage": 0.03942440370589395,
+            "recall": 0.03942440370589395,
+            "vs_native": {
+              "recovered": 0,
+              "lost": 3103,
+              "shared_misses": 1770
+            },
+            "vs_complement": {
+              "recovered": 0,
+              "lost": 2828,
+              "shared_misses": 2045
+            }
+          },
+          "complement": {
+            "accepted": 3028,
+            "correct": 3028,
+            "wrong": 0,
+            "on_missing": 4,
+            "precision": 1.0,
+            "coverage": 0.5968854721072344,
+            "recall": 0.5968854721072344,
+            "vs_native": {
+              "recovered": 0,
+              "lost": 275,
+              "shared_misses": 1770
+            },
+            "vs_complement": {
+              "recovered": 0,
+              "lost": 0,
+              "shared_misses": 2045
+            }
+          },
+          "row": {
+            "accepted": 3017,
+            "correct": 3017,
+            "wrong": 0,
+            "on_missing": 0,
+            "precision": 1.0,
+            "coverage": 0.5947171299034102,
+            "recall": 0.5947171299034102,
+            "vs_native": {
+              "recovered": 0,
+              "lost": 286,
+              "shared_misses": 1770
+            },
+            "vs_complement": {
+              "recovered": 0,
+              "lost": 11,
+              "shared_misses": 2045
+            }
+          },
+          "column": {
+            "accepted": 2902,
+            "correct": 2902,
+            "wrong": 0,
+            "on_missing": 0,
+            "precision": 1.0,
+            "coverage": 0.5720480977725212,
+            "recall": 0.5720480977725212,
+            "vs_native": {
+              "recovered": 0,
+              "lost": 401,
+              "shared_misses": 1770
+            },
+            "vs_complement": {
+              "recovered": 0,
+              "lost": 126,
+              "shared_misses": 2045
+            }
+          },
+          "both": {
+            "accepted": 2891,
+            "correct": 2891,
+            "wrong": 0,
+            "on_missing": 0,
+            "precision": 1.0,
+            "coverage": 0.5698797555686971,
+            "recall": 0.5698797555686971,
+            "vs_native": {
+              "recovered": 0,
+              "lost": 412,
+              "shared_misses": 1770
+            },
+            "vs_complement": {
+              "recovered": 0,
+              "lost": 137,
+              "shared_misses": 2045
+            }
+          },
+          "guard_ocr": {
+            "accepted": 3028,
+            "correct": 3028,
+            "wrong": 0,
+            "on_missing": 0,
+            "precision": 1.0,
+            "coverage": 0.5968854721072344,
+            "recall": 0.5968854721072344,
+            "vs_native": {
+              "recovered": 0,
+              "lost": 275,
+              "shared_misses": 1770
+            },
+            "vs_complement": {
+              "recovered": 0,
+              "lost": 0,
+              "shared_misses": 2045
+            }
+          },
+          "raster_both": {
+            "accepted": 286,
+            "correct": 117,
+            "wrong": 169,
+            "on_missing": 4,
+            "precision": 0.4090909090909091,
+            "coverage": 0.056376897299428345,
+            "recall": 0.023063276167947958,
+            "vs_native": {
+              "recovered": 0,
+              "lost": 3186,
+              "shared_misses": 1770
+            },
+            "vs_complement": {
+              "recovered": 0,
+              "lost": 2911,
+              "shared_misses": 2045
+            }
+          }
+        }
+      },
+      "observed_render_seconds": 2.1815284970011817
+    },
+    "income": {
+      "proof": {
+        "capture": "928a4db35d23728b0cf1f1ac3739a80a3e31dbb4e4b35de96a78fa5b5cdacfad",
+        "positions": {
+          "native": {
+            "1": [
+              6
+            ],
+            "2": [
+              7
+            ],
+            "7": [
+              10
+            ]
+          },
+          "raster": {
+            "1": [
+              6
+            ],
+            "2": [
+              7
+            ],
+            "7": [
+              10
+            ]
+          }
+        },
+        "predictions": {
+          "native": "141e25c2e5ad8c0824a3d4c39b84e77c2f1947988b0283264cc359a5dfd71c0c",
+          "raster": "fc680770c7fe1fced903f73bdbf3f450bf5bc8e85c53c129dc8f9e09eee54dff",
+          "agreement": "a898b3836e68600ecd062b510cb8c9710c6c5e0a9351a2007a1fe0631fe3d6a9",
+          "complement": "d7c7996f78ec6c0ae5553a9762a5290bca6c4d3039e1b56efb0aebaf08a6a042",
+          "row": "c542c22ba7edf95f81618b38b4b6e07c569d51a50be46f5498993fe3d927221c",
+          "column": "98a79f99c983931925d08ef3c54f5edfa994e15b3a3e23b570acb6543f027ec0",
+          "both": "c0c101aa843a6718c319c35bd6caeff886f80560bd97f449777f92af97fd9dbf",
+          "guard_ocr": "d7c7996f78ec6c0ae5553a9762a5290bca6c4d3039e1b56efb0aebaf08a6a042",
+          "raster_both": "dac540ea868b4b846a98537b011246e70e7ce6e9132132889c9667f9d7fc78d4"
+        },
+        "seconds": 34.35461824199956
+      },
+      "costs": {
+        "native": {
+          "status": {
+            "ok": 10
+          },
+          "errors": {},
+          "checks": [
+            {
+              "cli": true,
+              "pt": true,
+              "en": true
+            },
+            {
+              "cli": true,
+              "pt": true,
+              "en": true
+            }
+          ],
+          "model_loads": {
+            "0": 10
+          },
+          "traced": 10,
+          "unknown_seconds": [],
+          "unknown_peak": [],
+          "timed_seconds": 2.5535762219997196,
+          "total_seconds": 2.5535762219997196,
+          "observed_peak_kib": 68288,
+          "peak_kib": 68288,
+          "cold_seconds": 0.25451762400007283,
+          "observed_warm_p50": 0.2525282810001954,
+          "observed_warm_p95": 0.2748097999997299
+        },
+        "raster": {
+          "status": {
+            "ok": 10
+          },
+          "errors": {},
+          "checks": [
+            {
+              "cli": true,
+              "prohibited": true
+            },
+            {
+              "cli": true,
+              "prohibited": true
+            }
+          ],
+          "model_loads": {
+            "1": 10
+          },
+          "traced": 10,
+          "unknown_seconds": [],
+          "unknown_peak": [],
+          "timed_seconds": 21.25843614399946,
+          "total_seconds": 21.25843614399946,
+          "observed_peak_kib": 185812,
+          "peak_kib": 185812,
+          "cold_seconds": 1.6035048720000304,
+          "observed_warm_p50": 1.4971949349996976,
+          "observed_warm_p95": 5.678675643999668
+        }
+      },
+      "count": {
+        "text": "",
+        "seconds": 0.26476048900030946,
+        "status": "ok",
+        "error": null,
+        "checks": {},
+        "models": 0,
+        "peak_kib": 61252,
+        "traced": true
+      },
+      "render_seconds": 1.3275215499993465,
+      "seconds": 34.41642378299912,
+      "tables": {
+        "1": {
+          "total": 392,
+          "eligible": 392,
+          "missing": 0,
+          "conflicts": 0,
+          "native_right_in_conflict": 0,
+          "raster_right_in_conflict": 0,
+          "methods": {
+            "native": {
+              "accepted": 392,
+              "correct": 392,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": 1.0,
+              "coverage": 1.0,
+              "recall": 1.0,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 0
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 0
+              }
+            },
+            "raster": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": null,
+              "coverage": 0.0,
+              "recall": 0.0,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 392,
+                "shared_misses": 0
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 392,
+                "shared_misses": 0
+              }
+            },
+            "agreement": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": null,
+              "coverage": 0.0,
+              "recall": 0.0,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 392,
+                "shared_misses": 0
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 392,
+                "shared_misses": 0
+              }
+            },
+            "complement": {
+              "accepted": 392,
+              "correct": 392,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": 1.0,
+              "coverage": 1.0,
+              "recall": 1.0,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 0
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 0
+              }
+            },
+            "row": {
+              "accepted": 392,
+              "correct": 392,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": 1.0,
+              "coverage": 1.0,
+              "recall": 1.0,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 0
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 0
+              }
+            },
+            "column": {
+              "accepted": 368,
+              "correct": 368,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": 1.0,
+              "coverage": 0.9387755102040817,
+              "recall": 0.9387755102040817,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 24,
+                "shared_misses": 0
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 24,
+                "shared_misses": 0
+              }
+            },
+            "both": {
+              "accepted": 368,
+              "correct": 368,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": 1.0,
+              "coverage": 0.9387755102040817,
+              "recall": 0.9387755102040817,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 24,
+                "shared_misses": 0
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 24,
+                "shared_misses": 0
+              }
+            },
+            "guard_ocr": {
+              "accepted": 392,
+              "correct": 392,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": 1.0,
+              "coverage": 1.0,
+              "recall": 1.0,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 0
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 0
+              }
+            },
+            "raster_both": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": null,
+              "coverage": 0.0,
+              "recall": 0.0,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 392,
+                "shared_misses": 0
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 392,
+                "shared_misses": 0
+              }
+            }
+          }
+        },
+        "2": {
+          "total": 360,
+          "eligible": 360,
+          "missing": 0,
+          "conflicts": 37,
+          "native_right_in_conflict": 37,
+          "raster_right_in_conflict": 0,
+          "methods": {
+            "native": {
+              "accepted": 360,
+              "correct": 360,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": 1.0,
+              "coverage": 1.0,
+              "recall": 1.0,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 0
+              },
+              "vs_complement": {
+                "recovered": 37,
+                "lost": 0,
+                "shared_misses": 0
+              }
+            },
+            "raster": {
+              "accepted": 120,
+              "correct": 83,
+              "wrong": 37,
+              "on_missing": 0,
+              "precision": 0.6916666666666667,
+              "coverage": 0.3333333333333333,
+              "recall": 0.23055555555555557,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 277,
+                "shared_misses": 0
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 240,
+                "shared_misses": 37
+              }
+            },
+            "agreement": {
+              "accepted": 83,
+              "correct": 83,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": 1.0,
+              "coverage": 0.23055555555555557,
+              "recall": 0.23055555555555557,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 277,
+                "shared_misses": 0
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 240,
+                "shared_misses": 37
+              }
+            },
+            "complement": {
+              "accepted": 323,
+              "correct": 323,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": 1.0,
+              "coverage": 0.8972222222222223,
+              "recall": 0.8972222222222223,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 37,
+                "shared_misses": 0
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 37
+              }
+            },
+            "row": {
+              "accepted": 316,
+              "correct": 316,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": 1.0,
+              "coverage": 0.8777777777777778,
+              "recall": 0.8777777777777778,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 44,
+                "shared_misses": 0
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 7,
+                "shared_misses": 37
+              }
+            },
+            "column": {
+              "accepted": 323,
+              "correct": 323,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": 1.0,
+              "coverage": 0.8972222222222223,
+              "recall": 0.8972222222222223,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 37,
+                "shared_misses": 0
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 37
+              }
+            },
+            "both": {
+              "accepted": 316,
+              "correct": 316,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": 1.0,
+              "coverage": 0.8777777777777778,
+              "recall": 0.8777777777777778,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 44,
+                "shared_misses": 0
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 7,
+                "shared_misses": 37
+              }
+            },
+            "guard_ocr": {
+              "accepted": 323,
+              "correct": 323,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": 1.0,
+              "coverage": 0.8972222222222223,
+              "recall": 0.8972222222222223,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 37,
+                "shared_misses": 0
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 37
+              }
+            },
+            "raster_both": {
+              "accepted": 83,
+              "correct": 73,
+              "wrong": 10,
+              "on_missing": 0,
+              "precision": 0.8795180722891566,
+              "coverage": 0.23055555555555557,
+              "recall": 0.20277777777777778,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 287,
+                "shared_misses": 0
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 250,
+                "shared_misses": 37
+              }
+            }
+          }
+        },
+        "3": {
+          "total": 160,
+          "eligible": 160,
+          "missing": 0,
+          "conflicts": 0,
+          "native_right_in_conflict": 0,
+          "raster_right_in_conflict": 0,
+          "methods": {
+            "native": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": null,
+              "coverage": 0.0,
+              "recall": 0.0,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 160
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 160
+              }
+            },
+            "raster": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": null,
+              "coverage": 0.0,
+              "recall": 0.0,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 160
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 160
+              }
+            },
+            "agreement": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": null,
+              "coverage": 0.0,
+              "recall": 0.0,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 160
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 160
+              }
+            },
+            "complement": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": null,
+              "coverage": 0.0,
+              "recall": 0.0,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 160
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 160
+              }
+            },
+            "row": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": null,
+              "coverage": 0.0,
+              "recall": 0.0,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 160
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 160
+              }
+            },
+            "column": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": null,
+              "coverage": 0.0,
+              "recall": 0.0,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 160
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 160
+              }
+            },
+            "both": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": null,
+              "coverage": 0.0,
+              "recall": 0.0,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 160
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 160
+              }
+            },
+            "guard_ocr": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": null,
+              "coverage": 0.0,
+              "recall": 0.0,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 160
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 160
+              }
+            },
+            "raster_both": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": null,
+              "coverage": 0.0,
+              "recall": 0.0,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 160
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 160
+              }
+            }
+          }
+        },
+        "4": {
+          "total": 120,
+          "eligible": 120,
+          "missing": 0,
+          "conflicts": 0,
+          "native_right_in_conflict": 0,
+          "raster_right_in_conflict": 0,
+          "methods": {
+            "native": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": null,
+              "coverage": 0.0,
+              "recall": 0.0,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 120
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 120
+              }
+            },
+            "raster": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": null,
+              "coverage": 0.0,
+              "recall": 0.0,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 120
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 120
+              }
+            },
+            "agreement": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": null,
+              "coverage": 0.0,
+              "recall": 0.0,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 120
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 120
+              }
+            },
+            "complement": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": null,
+              "coverage": 0.0,
+              "recall": 0.0,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 120
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 120
+              }
+            },
+            "row": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": null,
+              "coverage": 0.0,
+              "recall": 0.0,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 120
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 120
+              }
+            },
+            "column": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": null,
+              "coverage": 0.0,
+              "recall": 0.0,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 120
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 120
+              }
+            },
+            "both": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": null,
+              "coverage": 0.0,
+              "recall": 0.0,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 120
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 120
+              }
+            },
+            "guard_ocr": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": null,
+              "coverage": 0.0,
+              "recall": 0.0,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 120
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 120
+              }
+            },
+            "raster_both": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": null,
+              "coverage": 0.0,
+              "recall": 0.0,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 120
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 120
+              }
+            }
+          }
+        },
+        "5": {
+          "total": 160,
+          "eligible": 160,
+          "missing": 0,
+          "conflicts": 0,
+          "native_right_in_conflict": 0,
+          "raster_right_in_conflict": 0,
+          "methods": {
+            "native": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": null,
+              "coverage": 0.0,
+              "recall": 0.0,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 160
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 160
+              }
+            },
+            "raster": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": null,
+              "coverage": 0.0,
+              "recall": 0.0,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 160
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 160
+              }
+            },
+            "agreement": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": null,
+              "coverage": 0.0,
+              "recall": 0.0,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 160
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 160
+              }
+            },
+            "complement": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": null,
+              "coverage": 0.0,
+              "recall": 0.0,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 160
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 160
+              }
+            },
+            "row": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": null,
+              "coverage": 0.0,
+              "recall": 0.0,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 160
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 160
+              }
+            },
+            "column": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": null,
+              "coverage": 0.0,
+              "recall": 0.0,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 160
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 160
+              }
+            },
+            "both": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": null,
+              "coverage": 0.0,
+              "recall": 0.0,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 160
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 160
+              }
+            },
+            "guard_ocr": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": null,
+              "coverage": 0.0,
+              "recall": 0.0,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 160
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 160
+              }
+            },
+            "raster_both": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": null,
+              "coverage": 0.0,
+              "recall": 0.0,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 160
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 160
+              }
+            }
+          }
+        },
+        "6": {
+          "total": 48,
+          "eligible": 48,
+          "missing": 0,
+          "conflicts": 0,
+          "native_right_in_conflict": 0,
+          "raster_right_in_conflict": 0,
+          "methods": {
+            "native": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": null,
+              "coverage": 0.0,
+              "recall": 0.0,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 48
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 48
+              }
+            },
+            "raster": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": null,
+              "coverage": 0.0,
+              "recall": 0.0,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 48
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 48
+              }
+            },
+            "agreement": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": null,
+              "coverage": 0.0,
+              "recall": 0.0,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 48
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 48
+              }
+            },
+            "complement": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": null,
+              "coverage": 0.0,
+              "recall": 0.0,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 48
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 48
+              }
+            },
+            "row": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": null,
+              "coverage": 0.0,
+              "recall": 0.0,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 48
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 48
+              }
+            },
+            "column": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": null,
+              "coverage": 0.0,
+              "recall": 0.0,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 48
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 48
+              }
+            },
+            "both": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": null,
+              "coverage": 0.0,
+              "recall": 0.0,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 48
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 48
+              }
+            },
+            "guard_ocr": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": null,
+              "coverage": 0.0,
+              "recall": 0.0,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 48
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 48
+              }
+            },
+            "raster_both": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": null,
+              "coverage": 0.0,
+              "recall": 0.0,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 48
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 48
+              }
+            }
+          }
+        },
+        "7": {
+          "total": 80,
+          "eligible": 80,
+          "missing": 0,
+          "conflicts": 16,
+          "native_right_in_conflict": 16,
+          "raster_right_in_conflict": 0,
+          "methods": {
+            "native": {
+              "accepted": 80,
+              "correct": 80,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": 1.0,
+              "coverage": 1.0,
+              "recall": 1.0,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 0
+              },
+              "vs_complement": {
+                "recovered": 16,
+                "lost": 0,
+                "shared_misses": 0
+              }
+            },
+            "raster": {
+              "accepted": 24,
+              "correct": 8,
+              "wrong": 16,
+              "on_missing": 0,
+              "precision": 0.3333333333333333,
+              "coverage": 0.3,
+              "recall": 0.1,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 72,
+                "shared_misses": 0
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 56,
+                "shared_misses": 16
+              }
+            },
+            "agreement": {
+              "accepted": 8,
+              "correct": 8,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": 1.0,
+              "coverage": 0.1,
+              "recall": 0.1,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 72,
+                "shared_misses": 0
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 56,
+                "shared_misses": 16
+              }
+            },
+            "complement": {
+              "accepted": 64,
+              "correct": 64,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": 1.0,
+              "coverage": 0.8,
+              "recall": 0.8,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 16,
+                "shared_misses": 0
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 16
+              }
+            },
+            "row": {
+              "accepted": 60,
+              "correct": 60,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": 1.0,
+              "coverage": 0.75,
+              "recall": 0.75,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 20,
+                "shared_misses": 0
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 4,
+                "shared_misses": 16
+              }
+            },
+            "column": {
+              "accepted": 64,
+              "correct": 64,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": 1.0,
+              "coverage": 0.8,
+              "recall": 0.8,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 16,
+                "shared_misses": 0
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 16
+              }
+            },
+            "both": {
+              "accepted": 60,
+              "correct": 60,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": 1.0,
+              "coverage": 0.75,
+              "recall": 0.75,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 20,
+                "shared_misses": 0
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 4,
+                "shared_misses": 16
+              }
+            },
+            "guard_ocr": {
+              "accepted": 64,
+              "correct": 64,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": 1.0,
+              "coverage": 0.8,
+              "recall": 0.8,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 16,
+                "shared_misses": 0
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 0,
+                "shared_misses": 16
+              }
+            },
+            "raster_both": {
+              "accepted": 0,
+              "correct": 0,
+              "wrong": 0,
+              "on_missing": 0,
+              "precision": null,
+              "coverage": 0.0,
+              "recall": 0.0,
+              "vs_native": {
+                "recovered": 0,
+                "lost": 80,
+                "shared_misses": 0
+              },
+              "vs_complement": {
+                "recovered": 0,
+                "lost": 64,
+                "shared_misses": 16
+              }
+            }
+          }
+        }
+      },
+      "evaluation": {
+        "total": 1320,
+        "eligible": 1320,
+        "missing": 0,
+        "conflicts": 53,
+        "native_right_in_conflict": 53,
+        "raster_right_in_conflict": 0,
+        "methods": {
+          "native": {
+            "accepted": 832,
+            "correct": 832,
+            "wrong": 0,
+            "on_missing": 0,
+            "precision": 1.0,
+            "coverage": 0.6303030303030303,
+            "recall": 0.6303030303030303,
+            "vs_native": {
+              "recovered": 0,
+              "lost": 0,
+              "shared_misses": 488
+            },
+            "vs_complement": {
+              "recovered": 53,
+              "lost": 0,
+              "shared_misses": 488
+            }
+          },
+          "raster": {
+            "accepted": 144,
+            "correct": 91,
+            "wrong": 53,
+            "on_missing": 0,
+            "precision": 0.6319444444444444,
+            "coverage": 0.10909090909090909,
+            "recall": 0.06893939393939394,
+            "vs_native": {
+              "recovered": 0,
+              "lost": 741,
+              "shared_misses": 488
+            },
+            "vs_complement": {
+              "recovered": 0,
+              "lost": 688,
+              "shared_misses": 541
+            }
+          },
+          "agreement": {
+            "accepted": 91,
+            "correct": 91,
+            "wrong": 0,
+            "on_missing": 0,
+            "precision": 1.0,
+            "coverage": 0.06893939393939394,
+            "recall": 0.06893939393939394,
+            "vs_native": {
+              "recovered": 0,
+              "lost": 741,
+              "shared_misses": 488
+            },
+            "vs_complement": {
+              "recovered": 0,
+              "lost": 688,
+              "shared_misses": 541
+            }
+          },
+          "complement": {
+            "accepted": 779,
+            "correct": 779,
+            "wrong": 0,
+            "on_missing": 0,
+            "precision": 1.0,
+            "coverage": 0.5901515151515152,
+            "recall": 0.5901515151515152,
+            "vs_native": {
+              "recovered": 0,
+              "lost": 53,
+              "shared_misses": 488
+            },
+            "vs_complement": {
+              "recovered": 0,
+              "lost": 0,
+              "shared_misses": 541
+            }
+          },
+          "row": {
+            "accepted": 768,
+            "correct": 768,
+            "wrong": 0,
+            "on_missing": 0,
+            "precision": 1.0,
+            "coverage": 0.5818181818181818,
+            "recall": 0.5818181818181818,
+            "vs_native": {
+              "recovered": 0,
+              "lost": 64,
+              "shared_misses": 488
+            },
+            "vs_complement": {
+              "recovered": 0,
+              "lost": 11,
+              "shared_misses": 541
+            }
+          },
+          "column": {
+            "accepted": 755,
+            "correct": 755,
+            "wrong": 0,
+            "on_missing": 0,
+            "precision": 1.0,
+            "coverage": 0.571969696969697,
+            "recall": 0.571969696969697,
+            "vs_native": {
+              "recovered": 0,
+              "lost": 77,
+              "shared_misses": 488
+            },
+            "vs_complement": {
+              "recovered": 0,
+              "lost": 24,
+              "shared_misses": 541
+            }
+          },
+          "both": {
+            "accepted": 744,
+            "correct": 744,
+            "wrong": 0,
+            "on_missing": 0,
+            "precision": 1.0,
+            "coverage": 0.5636363636363636,
+            "recall": 0.5636363636363636,
+            "vs_native": {
+              "recovered": 0,
+              "lost": 88,
+              "shared_misses": 488
+            },
+            "vs_complement": {
+              "recovered": 0,
+              "lost": 35,
+              "shared_misses": 541
+            }
+          },
+          "guard_ocr": {
+            "accepted": 779,
+            "correct": 779,
+            "wrong": 0,
+            "on_missing": 0,
+            "precision": 1.0,
+            "coverage": 0.5901515151515152,
+            "recall": 0.5901515151515152,
+            "vs_native": {
+              "recovered": 0,
+              "lost": 53,
+              "shared_misses": 488
+            },
+            "vs_complement": {
+              "recovered": 0,
+              "lost": 0,
+              "shared_misses": 541
+            }
+          },
+          "raster_both": {
+            "accepted": 83,
+            "correct": 73,
+            "wrong": 10,
+            "on_missing": 0,
+            "precision": 0.8795180722891566,
+            "coverage": 0.06287878787878788,
+            "recall": 0.055303030303030305,
+            "vs_native": {
+              "recovered": 0,
+              "lost": 759,
+              "shared_misses": 488
+            },
+            "vs_complement": {
+              "recovered": 0,
+              "lost": 706,
+              "shared_misses": 541
+            }
+          }
+        }
+      },
+      "observed_render_seconds": 1.3275215499993465
+    }
+  }
+}

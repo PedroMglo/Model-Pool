@@ -1,0 +1,143 @@
+{
+  "delivery": "4436028bb1cef73f513dd081875c1856fc73e22c87fac5ccd6634a8928706353",
+  "design": "All 44 local MP3 resources in two directories, no playback, download, redistribution, or transcription. Fixed simulated priorities 1 to 10 from file fingerprints. Four batches of eight signals and one of twelve voice samples. Measure once, reuse across five scenarios. Earlier rehearsal only on WAV files from another package.",
+  "distinct": 44,
+  "engine": "f69f6218d541ae17ca54157398c8e6c02831014f14b0cf9b5da5a2c44ca1bc44",
+  "files": 56,
+  "groups": {
+    "signals-0": {
+      "items": 8,
+      "manifest": "94a10858f6ebc8af0d3b8ec8cf6553367d6d6a1e2b5b3bd451ecb5e26afed752",
+      "priorities": [
+        1,
+        4,
+        5,
+        4,
+        6,
+        8,
+        1,
+        8
+      ]
+    },
+    "signals-1": {
+      "items": 8,
+      "manifest": "5e3b0a9fc8276a36f507a6cb5f9fab0dd9ed75b80d2324002685b7a2c308ae28",
+      "priorities": [
+        8,
+        8,
+        8,
+        8,
+        6,
+        10,
+        9,
+        7
+      ]
+    },
+    "signals-2": {
+      "items": 8,
+      "manifest": "1e21f0ef8a7714e8f9d452e49515f12b0d2cda4d5b128b98d72e8e33313a2875",
+      "priorities": [
+        3,
+        9,
+        6,
+        10,
+        6,
+        5,
+        4,
+        8
+      ]
+    },
+    "signals-3": {
+      "items": 8,
+      "manifest": "48a61ac2a078f40f04d20ca8d85c28dc91380c4a589a1a535fc7dcaeb8bb4d65",
+      "priorities": [
+        2,
+        8,
+        3,
+        10,
+        5,
+        10,
+        1,
+        9
+      ]
+    },
+    "voices-0": {
+      "items": 12,
+      "manifest": "5ba9d6ab419eecd055a50c2af84aff9059db41af5a398e0c78a780d2f26a0884",
+      "priorities": [
+        7,
+        9,
+        6,
+        2,
+        3,
+        8,
+        8,
+        2,
+        9,
+        2,
+        3,
+        5
+      ]
+    }
+  },
+  "helpers": {
+    "benchmarks/check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+    "benchmarks/context_migration.py": "1eb64558a732ccbcd448c2e835911bfb0ddd84bd9fbf2e90b524cd063e57e007",
+    "benchmarks/disconnected_trial.py": "18ed05971ff11b4a8f7e2cee97759c37c1d5014a044ba06bf9c381dc67f3299b",
+    "benchmarks/horizon_trial.py": "ee6ecf12a09179ec96192abd9e2ccca4a44a953bb4bbc184da49025f294ea1e4",
+    "benchmarks/observation/sitecustomize.py": "26a6d6947dd04ee680b497ec7c1fb10d3ef3a7e7a5737e3db4ec78085bd0c235",
+    "benchmarks/sound_schedule.py": "04101b109eca533719460f920824441c889a894dbed59bfaff90f556b5289bc1",
+    "benchmarks/sound_schedule_score.py": "be3d6e024d97fb59aeac963b4c5db02b69742a82886e519cec28c8f34d873104",
+    "benchmarks/squad_context.py": "d4abc48ff869805537ed151fafa7b5f400dac7a16ddb95d5ad4cf0b434986170",
+    "examples/bounded_client.py": "690857452248e8e169b6f39d041ad9204c8e9e345e90f06794130b8f95174634",
+    "examples/review_budget.py": "217ae1fb6e7581ae205131b22121ae996e28161fe44f705adc0c6aa835f7c697",
+    "examples/sound_review.py": "09dc3e90fb6c432c84b3b990fc8420e041e840172ead28109cbdc3d77e20fd40"
+  },
+  "network": {
+    "external_ipv6_routes": 0,
+    "interfaces": [
+      "lo"
+    ],
+    "ipv4_routes": 0
+  },
+  "padding": 1,
+  "policy": {
+    "exclude": [
+      "transcribe"
+    ],
+    "max_mib": 1024,
+    "max_seconds": 15,
+    "max_steps": 2,
+    "max_threads": 1
+  },
+  "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "scenarios": [
+    [
+      1,
+      1
+    ],
+    [
+      25,
+      2
+    ],
+    [
+      40,
+      4
+    ],
+    [
+      60,
+      4
+    ],
+    [
+      75,
+      6
+    ]
+  ],
+  "seconds": 240,
+  "sources": [
+    "code 1.151.1-1797643298.el8 Multiple, see https://code.visualstudio.com/license",
+    "python3-mutagen 1.47.0-12.fc44 GPL-2.0-or-later AND MIT"
+  ],
+  "target": "Each time cost is the duration rounded up to 100 ms plus one tick. Budget is the specified whole percent of total cost rounded down. Enforce the item limit. Abstain on no feasible nonempty set. Verify critical integer sum and selection via the MCP and exhaustively recount all subsets. Compare fixed priority and priority per tick under identical constraints. Separately compare MP3 rate and channels exactly and estimated duration within 100 ms with Mutagen. Check selected total independent duration against the actual budget. Do not rank correctness on repeated variants as independent evidence.",
+  "wheel": "22a4bbd2c5c2a34e39e63de61075342f98fd6b3989d3b6405a6fff5d6ed489c9"
+}

@@ -1,0 +1,864 @@
+{
+  "receipt": {
+    "adapter": "5086f4555add6872f75efa2f24ff61c3d6386e2e8e3fdc6e629716dfea6134e0",
+    "case_seconds": 720,
+    "engine": "9595e380001e6fe6f81f8b1305e567800f9677c7da29098571fbb0866dc556cc",
+    "format": "Strip one final LF per Tatoeba field before joining sentences. Preflight on the first 125 E5 Tatoeba complete rows failed offset validation before any scoring. This block is a replay.",
+    "helpers": {
+      "bitext_score.py": "a612b0ef0e0d0a971a2e3e0993b1f3f81ed3c153534cd6640dd3edc83de82614",
+      "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+      "olm_review.py": "98690e3d0dcd8bcf43acbe21e33c7c2f72818ac4308ee40ba89f040860118780",
+      "retrieval_diagnostic.py": "6a0fb6d17b0e251ddd34afc5804bddab14dbec630474582d7b60989852fc87f7"
+    },
+    "lock": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+    "methods": "Reciprocal word Jaccard, E5 alone, research MiniLM alone, mean cosine, both reciprocal with cosine >=0.5 and gap >=0.02 in both directions. Each arm gets identical inputs. Preview and analyze all, ask PT/EN and CLI first complete and first missing per arm and corpus.",
+    "metric": "Micro F1 of exact links. Report incorrect links to missing targets separately. Wall time excludes preview and parity. No official score or promotion.",
+    "models": {
+      "e5-small": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+      "paraphrase-minilm": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42"
+    },
+    "partitions": {
+      "flores-complete-0": "569a5f5fe66ff996831788249b2981b8b5aebd14986d843d6a59a67c42c309a8",
+      "flores-complete-1": "07049c5606f3f889d75aff38cde4d207806d28a490fcf918e000b10509f6e069",
+      "flores-complete-2": "f90d36e76ff817852bad1ed75b1ae9b992abca841f5456088273bf0b1e4e5699",
+      "flores-complete-3": "5e9096837bedf9253c518ea55a2df2b8c35dfff495ab0f4d4fcf76d8d3351e99",
+      "flores-complete-4": "44cdaa5d109377750aa6fe1e879701a7b3076db19f7d8581f213828808dbcc79",
+      "flores-complete-5": "7084de4c797c420a48bbe37520b98dfc799e0f78b7ddb6faa0cc37e2b66c0499",
+      "flores-complete-6": "994b9264ff7ceb3f01b7bc552879a29ba46455aa0458479e25f40fa47b70a50e",
+      "flores-complete-7": "e7f58450f30b5dc79393e5fde97a2aa9d405a85f5512813d97338e498f0131aa",
+      "flores-missing-0": "a78994fe9b1c5a889e20ae0c54bf51f82bd74e64a932b72fa3bc469ffa9ff8b3",
+      "flores-missing-1": "5aa2a5f239a4209626b153ae40c3701651c0ff827639932b48ead846cd50eebf",
+      "flores-missing-2": "cd264aa7d10b71da652c0d8aa1ad14b03385cae018765fad465691b3c968850c",
+      "flores-missing-3": "13804fd74df79c92b7a11f183f7128fb36beeb8e188f4f8f7940ca2d846daf6b",
+      "flores-missing-4": "b31a4823b7f327a47e2f45d4032045d9f60ff1299b32f9a142b965a14bb6f0b4",
+      "flores-missing-5": "13f38ae86166ea9957650ed6045a082bf1d64284566c99b484c67781614d50d9",
+      "flores-missing-6": "507c05dd2bfc2f56052515bfe028490959f5a6d89b7fde59a7545feafd6aa82a",
+      "flores-missing-7": "f194e3d5c98b21da5e59c0b0d48ceaa7dba8081b7547d70f4cd083cb88667acc",
+      "tatoeba-complete-0": "3fd45decdb05c6e22d7d09e71ab4dad6f6c30dfbe2a6777134a969d0258fd23f",
+      "tatoeba-complete-1": "08ff52197ab4f4706eaeea87e3c7631eec17e0e5506594fb141f66eb75d01006",
+      "tatoeba-complete-2": "7f734ab1bc94d836be968b31a2da231dd5c6dbf1ff58653b74e1ffae96831d06",
+      "tatoeba-complete-3": "7106051d606fa0e5944569aae8c6bd68d2199fd0da18bffa30a8b99ad4b35db5",
+      "tatoeba-complete-4": "116b53562f87394dc65ee1244ce86f6859d0d90e812a98db56888ef40e63e6a1",
+      "tatoeba-complete-5": "087446b75e60a152c95a4c82737b1ff3960554c2d788486836cf684e4092f6d4",
+      "tatoeba-complete-6": "dfde6a8c95ec8c0ee8f9e6800fd054391d71ee85cb15416dcc99b9394ae8cb6e",
+      "tatoeba-complete-7": "01164e7217a24391011ec5020fee96f9a86d31d7654bc83ffbf7293ca490c30f",
+      "tatoeba-missing-0": "c88cd6fc866056bfcd3afb42ec542f3deed375a8b2569b42190948f913e5510f",
+      "tatoeba-missing-1": "d0b59a2a27e0a67e79a7e633ad8afaf48eb056bbb66940591c40c50d357fb5e7",
+      "tatoeba-missing-2": "72379b0e66f5d6475cea8af71cb8b851a264a8f1dc7d852cb89371508983e147",
+      "tatoeba-missing-3": "5aabb0fe520c6d7ab1f628743c889340a5b9501bf74323e3413234009bc30c9c",
+      "tatoeba-missing-4": "d962064374dc47abcf6369c91d9b947a7d74a37d995b734acd6b8261abcd2e85",
+      "tatoeba-missing-5": "2d2c6927f1959844afc8fce507f4317c482ec724364175d7ad7dcca4092554f0",
+      "tatoeba-missing-6": "4def9dd2b447c3b3177f3f1d2d5c190320f701b28ad1b1e0bc330d80d2571779",
+      "tatoeba-missing-7": "a55ef8278bb7e63faba81c631a40c99beb0f73433ad589e5ac6581e295d2d75b"
+    },
+    "policy": {
+      "max_mib": 3500,
+      "max_seconds": 120,
+      "max_steps": 36,
+      "max_threads": 2
+    },
+    "preflight": {
+      "bitext_raw_lines.py.txt": "4c8c20541a1c4f4828d72bfefc956e5e3c99a433910cf430443a935976ec81a4",
+      "bitext_raw_receipt.json": "f57f4ad18e2cc374055566b5fbbf240c226a5acd1477a8864bbbedda7120313d"
+    },
+    "prompts": [
+      "Alinha as passagens",
+      "Align the passages"
+    ],
+    "pyarrow": "26.0.1",
+    "scope": "Supplement. Portuguese to English, eight consecutive blocks per corpus. Shuffle targets by SHA256. Also withhold floor(n/5) English rows per block. Errors retain all sources. No threshold fitting. Single origin per corpus, no independence assumed between lines or tracks.",
+    "shared_rows": [
+      0,
+      0
+    ],
+    "sources": {
+      "flores": {
+        "license": "CC-BY-SA-4.0",
+        "path": "data/devtest-00000-of-00001.parquet",
+        "repo": "https://huggingface.co/datasets/mteb/FloresBitextMining",
+        "revision": "863ac039b06990daec7190e6af00ea12ec854cfa",
+        "rows": 1012,
+        "sha256": "9afae9ab5d7c7de09565d69c7b685bb4f25c8299b75e46b9f9488bcf885edba5"
+      },
+      "tatoeba": {
+        "license": "CC-BY-2.0",
+        "path": "test/por-eng.jsonl.gz",
+        "repo": "https://huggingface.co/datasets/mteb/tatoeba-bitext-mining",
+        "revision": "4f65d2990c55534b6aa84eeb7da78b1f13c97426",
+        "rows": 1000,
+        "sha256": "7c4ac9e395b249e06fe85a80022079bc2f5a0b94fe50c0d7ec60f47c8efcfd12"
+      }
+    }
+  },
+  "sealed": "10caccd77f2262944727de48fbb58325528c391e11481988c9b72d9b9bcbb814",
+  "trials": {
+    "tatoeba/complete": {
+      "methods": {
+        "e5-small": {
+          "eligible": 1000,
+          "targets": 1000,
+          "accepted": 930,
+          "correct": 911,
+          "false_links": 19,
+          "false_on_missing": 0,
+          "failed_rows": 0,
+          "failure_codes": {},
+          "precision": 0.9795698924731183,
+          "coverage": 0.93,
+          "recall": 0.911,
+          "f1": 0.944041450777202,
+          "seconds": 80.01560272200732,
+          "ms_per_correct": 87.83271429419025,
+          "p50": 9.877686531981453,
+          "p95": 10.880472961987834,
+          "max_case_seconds": 38.795201328000985,
+          "parity": [
+            true,
+            true,
+            true
+          ],
+          "traced_blocks": 8,
+          "peak_kib": 1202776,
+          "loads": 16,
+          "steps": 136
+        },
+        "paraphrase-minilm": {
+          "eligible": 1000,
+          "targets": 1000,
+          "accepted": 832,
+          "correct": 819,
+          "false_links": 13,
+          "false_on_missing": 0,
+          "failed_rows": 125,
+          "failure_codes": {
+            "token_limit": 1
+          },
+          "precision": 0.984375,
+          "coverage": 0.832,
+          "recall": 0.819,
+          "f1": 0.8941048034934498,
+          "seconds": 70.55872124293819,
+          "ms_per_correct": 86.15228478991231,
+          "p50": 9.5541187080089,
+          "p95": 10.299547171976883,
+          "max_case_seconds": 36.932685308973305,
+          "parity": [
+            true,
+            true,
+            true
+          ],
+          "traced_blocks": 7,
+          "peak_kib": 1202532,
+          "loads": 14,
+          "steps": 119
+        },
+        "dual_cosine": {
+          "eligible": 1000,
+          "targets": 1000,
+          "accepted": 832,
+          "correct": 821,
+          "false_links": 11,
+          "false_on_missing": 0,
+          "failed_rows": 125,
+          "failure_codes": {
+            "token_limit": 1
+          },
+          "precision": 0.9867788461538461,
+          "coverage": 0.832,
+          "recall": 0.821,
+          "f1": 0.8962882096069869,
+          "seconds": 151.344953723019,
+          "ms_per_correct": 184.34220916323872,
+          "p50": 19.22256381000625,
+          "p95": 21.980087795003783,
+          "max_case_seconds": 78.44424223597161,
+          "parity": [
+            true,
+            true,
+            true
+          ],
+          "traced_blocks": 7,
+          "peak_kib": 1202796,
+          "loads": 28,
+          "steps": 231
+        },
+        "consensus": {
+          "eligible": 1000,
+          "targets": 1000,
+          "accepted": 686,
+          "correct": 686,
+          "false_links": 0,
+          "false_on_missing": 0,
+          "failed_rows": 125,
+          "failure_codes": {
+            "token_limit": 1
+          },
+          "precision": 1.0,
+          "coverage": 0.686,
+          "recall": 0.686,
+          "f1": 0.8137603795966786,
+          "seconds": 152.2028895629919,
+          "ms_per_correct": 221.8701014037783,
+          "p50": 19.847952183976304,
+          "p95": 20.687115837004967,
+          "max_case_seconds": 78.47203173395246,
+          "parity": [
+            true,
+            true,
+            true
+          ],
+          "traced_blocks": 7,
+          "peak_kib": 1202788,
+          "loads": 28,
+          "steps": 231
+        },
+        "lexical": {
+          "eligible": 1000,
+          "targets": 1000,
+          "accepted": 73,
+          "correct": 48,
+          "false_links": 25,
+          "false_on_missing": 0,
+          "failed_rows": 0,
+          "failure_codes": {},
+          "precision": 0.6575342465753424,
+          "coverage": 0.073,
+          "recall": 0.048,
+          "f1": 0.08946877912395154,
+          "seconds": 0.20037259091623127,
+          "ms_per_correct": 4.174428977421485,
+          "p50": 0.02630059700459242,
+          "p95": 0.03137990599498153,
+          "max_case_seconds": 0.03138699900591746
+        }
+      },
+      "versus": {
+        "dual_cosine": {
+          "e5-small": {
+            "gained": 35,
+            "lost": 125,
+            "common_errors": 9,
+            "new_errors": 2,
+            "avoided_errors": 10,
+            "seconds_delta": 71.32935100101167
+          },
+          "paraphrase-minilm": {
+            "gained": 9,
+            "lost": 7,
+            "common_errors": 6,
+            "new_errors": 5,
+            "avoided_errors": 7,
+            "seconds_delta": 80.7862324800808
+          },
+          "lexical": {
+            "gained": 780,
+            "lost": 7,
+            "common_errors": 0,
+            "new_errors": 11,
+            "avoided_errors": 25,
+            "seconds_delta": 151.14458113210276
+          }
+        },
+        "consensus": {
+          "e5-small": {
+            "gained": 0,
+            "lost": 225,
+            "common_errors": 0,
+            "new_errors": 0,
+            "avoided_errors": 19,
+            "seconds_delta": 72.1872868409846
+          },
+          "paraphrase-minilm": {
+            "gained": 0,
+            "lost": 133,
+            "common_errors": 0,
+            "new_errors": 0,
+            "avoided_errors": 13,
+            "seconds_delta": 81.64416832005372
+          },
+          "lexical": {
+            "gained": 647,
+            "lost": 9,
+            "common_errors": 0,
+            "new_errors": 0,
+            "avoided_errors": 25,
+            "seconds_delta": 152.00251697207568
+          }
+        }
+      }
+    },
+    "tatoeba/missing": {
+      "methods": {
+        "e5-small": {
+          "eligible": 1000,
+          "targets": 800,
+          "accepted": 749,
+          "correct": 729,
+          "false_links": 20,
+          "false_on_missing": 6,
+          "failed_rows": 0,
+          "failure_codes": {},
+          "precision": 0.9732977303070761,
+          "coverage": 0.749,
+          "recall": 0.91125,
+          "f1": 0.9412524209167205,
+          "seconds": 77.38770212896634,
+          "ms_per_correct": 106.15596999858208,
+          "p50": 9.4871492300299,
+          "p95": 10.698176463018171,
+          "max_case_seconds": 40.23418073501671,
+          "parity": [
+            true,
+            true,
+            true
+          ],
+          "traced_blocks": 8,
+          "peak_kib": 1202784,
+          "loads": 16,
+          "steps": 128
+        },
+        "paraphrase-minilm": {
+          "eligible": 1000,
+          "targets": 800,
+          "accepted": 670,
+          "correct": 653,
+          "false_links": 17,
+          "false_on_missing": 8,
+          "failed_rows": 125,
+          "failure_codes": {
+            "token_limit": 1
+          },
+          "precision": 0.9746268656716418,
+          "coverage": 0.67,
+          "recall": 0.81625,
+          "f1": 0.8884353741496599,
+          "seconds": 68.29276193398982,
+          "ms_per_correct": 104.58309637670723,
+          "p50": 9.042416687996592,
+          "p95": 10.374481711012777,
+          "max_case_seconds": 37.00207783601945,
+          "parity": [
+            true,
+            true,
+            true
+          ],
+          "traced_blocks": 7,
+          "peak_kib": 1202472,
+          "loads": 14,
+          "steps": 112
+        },
+        "dual_cosine": {
+          "eligible": 1000,
+          "targets": 800,
+          "accepted": 670,
+          "correct": 655,
+          "false_links": 15,
+          "false_on_missing": 6,
+          "failed_rows": 125,
+          "failure_codes": {
+            "token_limit": 1
+          },
+          "precision": 0.9776119402985075,
+          "coverage": 0.67,
+          "recall": 0.81875,
+          "f1": 0.891156462585034,
+          "seconds": 145.30578266095836,
+          "ms_per_correct": 221.84088955871505,
+          "p50": 18.451991290959995,
+          "p95": 20.12525848101359,
+          "max_case_seconds": 72.30014726298396,
+          "parity": [
+            true,
+            true,
+            true
+          ],
+          "traced_blocks": 7,
+          "peak_kib": 1202780,
+          "loads": 28,
+          "steps": 217
+        },
+        "consensus": {
+          "eligible": 1000,
+          "targets": 800,
+          "accepted": 554,
+          "correct": 554,
+          "false_links": 0,
+          "false_on_missing": 0,
+          "failed_rows": 125,
+          "failure_codes": {
+            "token_limit": 1
+          },
+          "precision": 1.0,
+          "coverage": 0.554,
+          "recall": 0.6925,
+          "f1": 0.8183161004431314,
+          "seconds": 141.88626395299798,
+          "ms_per_correct": 256.11238980685556,
+          "p50": 18.304703784990124,
+          "p95": 19.10606794798514,
+          "max_case_seconds": 74.09092020598473,
+          "parity": [
+            true,
+            true,
+            true
+          ],
+          "traced_blocks": 7,
+          "peak_kib": 1202712,
+          "loads": 28,
+          "steps": 217
+        },
+        "lexical": {
+          "eligible": 1000,
+          "targets": 800,
+          "accepted": 70,
+          "correct": 43,
+          "false_links": 27,
+          "false_on_missing": 8,
+          "failed_rows": 0,
+          "failure_codes": {},
+          "precision": 0.6142857142857143,
+          "coverage": 0.07,
+          "recall": 0.05375,
+          "f1": 0.09885057471264368,
+          "seconds": 0.1808060510084033,
+          "ms_per_correct": 4.204791883916356,
+          "p50": 0.022060592018533498,
+          "p95": 0.02389897801913321,
+          "max_case_seconds": 0.023908365983515978
+        }
+      },
+      "versus": {
+        "dual_cosine": {
+          "e5-small": {
+            "gained": 26,
+            "lost": 100,
+            "common_errors": 10,
+            "new_errors": 5,
+            "avoided_errors": 10,
+            "seconds_delta": 67.91808053199202
+          },
+          "paraphrase-minilm": {
+            "gained": 9,
+            "lost": 7,
+            "common_errors": 10,
+            "new_errors": 5,
+            "avoided_errors": 7,
+            "seconds_delta": 77.01302072696853
+          },
+          "lexical": {
+            "gained": 619,
+            "lost": 7,
+            "common_errors": 0,
+            "new_errors": 15,
+            "avoided_errors": 27,
+            "seconds_delta": 145.12497660994995
+          }
+        },
+        "consensus": {
+          "e5-small": {
+            "gained": 0,
+            "lost": 175,
+            "common_errors": 0,
+            "new_errors": 0,
+            "avoided_errors": 20,
+            "seconds_delta": 64.49856182403164
+          },
+          "paraphrase-minilm": {
+            "gained": 0,
+            "lost": 99,
+            "common_errors": 0,
+            "new_errors": 0,
+            "avoided_errors": 17,
+            "seconds_delta": 73.59350201900816
+          },
+          "lexical": {
+            "gained": 520,
+            "lost": 9,
+            "common_errors": 0,
+            "new_errors": 0,
+            "avoided_errors": 27,
+            "seconds_delta": 141.70545790198958
+          }
+        }
+      }
+    },
+    "flores/complete": {
+      "methods": {
+        "e5-small": {
+          "eligible": 1012,
+          "targets": 1012,
+          "accepted": 1009,
+          "correct": 1009,
+          "false_links": 0,
+          "false_on_missing": 0,
+          "failed_rows": 0,
+          "failure_codes": {},
+          "precision": 1.0,
+          "coverage": 0.9970355731225297,
+          "recall": 0.9970355731225297,
+          "f1": 0.9985155863433943,
+          "seconds": 95.13522514811484,
+          "ms_per_correct": 94.28664534005435,
+          "p50": 11.630437579005957,
+          "p95": 12.965054094034713,
+          "max_case_seconds": 51.12343752104789,
+          "parity": [
+            true,
+            true,
+            true
+          ],
+          "traced_blocks": 8,
+          "peak_kib": 1202784,
+          "loads": 16,
+          "steps": 136
+        },
+        "paraphrase-minilm": {
+          "eligible": 1012,
+          "targets": 1012,
+          "accepted": 1009,
+          "correct": 1009,
+          "false_links": 0,
+          "false_on_missing": 0,
+          "failed_rows": 0,
+          "failure_codes": {},
+          "precision": 1.0,
+          "coverage": 0.9970355731225297,
+          "recall": 0.9970355731225297,
+          "f1": 0.9985155863433943,
+          "seconds": 100.70538916200167,
+          "ms_per_correct": 99.80712503667162,
+          "p50": 12.415721771947574,
+          "p95": 13.132761960965581,
+          "max_case_seconds": 50.224858861998655,
+          "parity": [
+            true,
+            true,
+            true
+          ],
+          "traced_blocks": 8,
+          "peak_kib": 1202636,
+          "loads": 16,
+          "steps": 136
+        },
+        "dual_cosine": {
+          "eligible": 1012,
+          "targets": 1012,
+          "accepted": 1010,
+          "correct": 1010,
+          "false_links": 0,
+          "false_on_missing": 0,
+          "failed_rows": 0,
+          "failure_codes": {},
+          "precision": 1.0,
+          "coverage": 0.9980237154150198,
+          "recall": 0.9980237154150198,
+          "f1": 0.9990108803165183,
+          "seconds": 204.44795241212705,
+          "ms_per_correct": 202.42371525953175,
+          "p50": 25.315356670005713,
+          "p95": 26.483187455043662,
+          "max_case_seconds": 100.93107556400355,
+          "parity": [
+            true,
+            true,
+            true
+          ],
+          "traced_blocks": 8,
+          "peak_kib": 1203040,
+          "loads": 32,
+          "steps": 264
+        },
+        "consensus": {
+          "eligible": 1012,
+          "targets": 1012,
+          "accepted": 978,
+          "correct": 978,
+          "false_links": 0,
+          "false_on_missing": 0,
+          "failed_rows": 0,
+          "failure_codes": {},
+          "precision": 1.0,
+          "coverage": 0.9664031620553359,
+          "recall": 0.9664031620553359,
+          "f1": 0.9829145728643216,
+          "seconds": 191.43356671911897,
+          "ms_per_correct": 195.7398432710828,
+          "p50": 23.319294554006774,
+          "p95": 26.71681481099222,
+          "max_case_seconds": 94.79833386099199,
+          "parity": [
+            true,
+            true,
+            true
+          ],
+          "traced_blocks": 8,
+          "peak_kib": 1202868,
+          "loads": 32,
+          "steps": 264
+        },
+        "lexical": {
+          "eligible": 1012,
+          "targets": 1012,
+          "accepted": 352,
+          "correct": 324,
+          "false_links": 28,
+          "false_on_missing": 0,
+          "failed_rows": 0,
+          "failure_codes": {},
+          "precision": 0.9204545454545454,
+          "coverage": 0.34782608695652173,
+          "recall": 0.3201581027667984,
+          "f1": 0.4750733137829912,
+          "seconds": 0.4034279800252989,
+          "ms_per_correct": 1.2451480864978361,
+          "p50": 0.04689062503166497,
+          "p95": 0.05904603801900521,
+          "max_case_seconds": 0.05906369199510664
+        }
+      },
+      "versus": {
+        "dual_cosine": {
+          "e5-small": {
+            "gained": 3,
+            "lost": 2,
+            "common_errors": 0,
+            "new_errors": 0,
+            "avoided_errors": 0,
+            "seconds_delta": 109.31272726401221
+          },
+          "paraphrase-minilm": {
+            "gained": 1,
+            "lost": 0,
+            "common_errors": 0,
+            "new_errors": 0,
+            "avoided_errors": 0,
+            "seconds_delta": 103.74256325012539
+          },
+          "lexical": {
+            "gained": 686,
+            "lost": 0,
+            "common_errors": 0,
+            "new_errors": 0,
+            "avoided_errors": 28,
+            "seconds_delta": 204.04452443210175
+          }
+        },
+        "consensus": {
+          "e5-small": {
+            "gained": 0,
+            "lost": 31,
+            "common_errors": 0,
+            "new_errors": 0,
+            "avoided_errors": 0,
+            "seconds_delta": 96.29834157100413
+          },
+          "paraphrase-minilm": {
+            "gained": 0,
+            "lost": 31,
+            "common_errors": 0,
+            "new_errors": 0,
+            "avoided_errors": 0,
+            "seconds_delta": 90.7281775571173
+          },
+          "lexical": {
+            "gained": 656,
+            "lost": 2,
+            "common_errors": 0,
+            "new_errors": 0,
+            "avoided_errors": 28,
+            "seconds_delta": 191.03013873909367
+          }
+        }
+      }
+    },
+    "flores/missing": {
+      "methods": {
+        "e5-small": {
+          "eligible": 1012,
+          "targets": 812,
+          "accepted": 810,
+          "correct": 809,
+          "false_links": 1,
+          "false_on_missing": 1,
+          "failed_rows": 0,
+          "failure_codes": {},
+          "precision": 0.9987654320987654,
+          "coverage": 0.8003952569169961,
+          "recall": 0.9963054187192119,
+          "f1": 0.9975339087546239,
+          "seconds": 92.83449386799475,
+          "ms_per_correct": 114.75215558466594,
+          "p50": 11.459496725001372,
+          "p95": 12.385700257960707,
+          "max_case_seconds": 44.89891827700194,
+          "parity": [
+            true,
+            true,
+            true
+          ],
+          "traced_blocks": 8,
+          "peak_kib": 1202824,
+          "loads": 16,
+          "steps": 128
+        },
+        "paraphrase-minilm": {
+          "eligible": 1012,
+          "targets": 812,
+          "accepted": 810,
+          "correct": 809,
+          "false_links": 1,
+          "false_on_missing": 1,
+          "failed_rows": 0,
+          "failure_codes": {},
+          "precision": 0.9987654320987654,
+          "coverage": 0.8003952569169961,
+          "recall": 0.9963054187192119,
+          "f1": 0.9975339087546239,
+          "seconds": 96.740322745929,
+          "ms_per_correct": 119.58012700362053,
+          "p50": 11.712120844982564,
+          "p95": 13.3402196179959,
+          "max_case_seconds": 49.04799858003389,
+          "parity": [
+            true,
+            true,
+            true
+          ],
+          "traced_blocks": 8,
+          "peak_kib": 1202636,
+          "loads": 16,
+          "steps": 128
+        },
+        "dual_cosine": {
+          "eligible": 1012,
+          "targets": 812,
+          "accepted": 810,
+          "correct": 810,
+          "false_links": 0,
+          "false_on_missing": 0,
+          "failed_rows": 0,
+          "failure_codes": {},
+          "precision": 1.0,
+          "coverage": 0.8003952569169961,
+          "recall": 0.9975369458128078,
+          "f1": 0.998766954377312,
+          "seconds": 190.6412830199115,
+          "ms_per_correct": 235.3596086665574,
+          "p50": 23.47044070996344,
+          "p95": 25.44082142499974,
+          "max_case_seconds": 97.61286057002144,
+          "parity": [
+            true,
+            true,
+            true
+          ],
+          "traced_blocks": 8,
+          "peak_kib": 1202840,
+          "loads": 32,
+          "steps": 248
+        },
+        "consensus": {
+          "eligible": 1012,
+          "targets": 812,
+          "accepted": 784,
+          "correct": 784,
+          "false_links": 0,
+          "false_on_missing": 0,
+          "failed_rows": 0,
+          "failure_codes": {},
+          "precision": 1.0,
+          "coverage": 0.7747035573122529,
+          "recall": 0.9655172413793104,
+          "f1": 0.9824561403508771,
+          "seconds": 207.990041106008,
+          "ms_per_correct": 265.29341977807144,
+          "p50": 25.88466034497833,
+          "p95": 27.66740654298337,
+          "max_case_seconds": 102.71094326802995,
+          "parity": [
+            true,
+            true,
+            true
+          ],
+          "traced_blocks": 8,
+          "peak_kib": 1202784,
+          "loads": 32,
+          "steps": 248
+        },
+        "lexical": {
+          "eligible": 1012,
+          "targets": 812,
+          "accepted": 293,
+          "correct": 265,
+          "false_links": 28,
+          "false_on_missing": 10,
+          "failed_rows": 0,
+          "failure_codes": {},
+          "precision": 0.9044368600682594,
+          "coverage": 0.28952569169960474,
+          "recall": 0.3263546798029557,
+          "f1": 0.4796380090497738,
+          "seconds": 0.32646117702824995,
+          "ms_per_correct": 1.2319289699179243,
+          "p50": 0.04004806198645383,
+          "p95": 0.04539297200972214,
+          "max_case_seconds": 0.04540154797723517
+        }
+      },
+      "versus": {
+        "dual_cosine": {
+          "e5-small": {
+            "gained": 3,
+            "lost": 2,
+            "common_errors": 0,
+            "new_errors": 0,
+            "avoided_errors": 1,
+            "seconds_delta": 97.80678915191675
+          },
+          "paraphrase-minilm": {
+            "gained": 1,
+            "lost": 0,
+            "common_errors": 0,
+            "new_errors": 0,
+            "avoided_errors": 1,
+            "seconds_delta": 93.90096027398249
+          },
+          "lexical": {
+            "gained": 545,
+            "lost": 0,
+            "common_errors": 0,
+            "new_errors": 0,
+            "avoided_errors": 28,
+            "seconds_delta": 190.31482184288325
+          }
+        },
+        "consensus": {
+          "e5-small": {
+            "gained": 0,
+            "lost": 25,
+            "common_errors": 0,
+            "new_errors": 0,
+            "avoided_errors": 1,
+            "seconds_delta": 115.15554723801324
+          },
+          "paraphrase-minilm": {
+            "gained": 0,
+            "lost": 25,
+            "common_errors": 0,
+            "new_errors": 0,
+            "avoided_errors": 1,
+            "seconds_delta": 111.24971836007899
+          },
+          "lexical": {
+            "gained": 521,
+            "lost": 2,
+            "common_errors": 0,
+            "new_errors": 0,
+            "avoided_errors": 28,
+            "seconds_delta": 207.66357992897974
+          }
+        }
+      }
+    }
+  }
+}

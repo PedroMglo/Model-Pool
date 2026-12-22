@@ -1,17 +1,53 @@
 """CPU ONNX adapter; no PyTorch, no remote model code."""
 import json
 from pathlib import Path
-from .contracts import PoolError
+
+from .errors import ClaimTokenLimit, PoolError
+
+PAIR_LIMIT = 512
+
+DEFAULT_INTENTS = (
+    "verify evidence",
+    "classify text",
+    "embed text",
+    "rank passages",
+    "extract entities",
+    "inspect code",
+    "analyze a document",
+    "recognize text in an image",
+    "transcribe audio",
+    "solve a mathematical problem",
+    "optimize a decision",
+    "forecast values",
+    "detect anomalies",
+)
+
 
 class Engine:
-    def __init__(self, directory: Path, threads: int, artifacts: dict[str, str]):
-        import numpy as np
-        import onnxruntime as ort
+    symmetric = False
+
+    def __init__(self, directory: Path, threads: int, artifacts: dict[str, str], *, claim_pairs=None):
         from tokenizers import Tokenizer
-        self.np = np
         self.tokenizer = Tokenizer.from_file(str(directory / artifacts["tokenizer.json"]))
         self.tokenizer.no_truncation()
         self.tokenizer.no_padding()
+        if claim_pairs:
+            # One request per worker. Reuse exactly the encodings that passed
+            # inspection, including special tokens and the premise-first order.
+            self._pairs = {}
+            invalid = []
+            for index, pair in enumerate(claim_pairs):
+                key = (pair["evidence"], pair["claim"])
+                encoded = self.tokenizer.encode(*key)
+                if len(encoded.ids) > PAIR_LIMIT:
+                    invalid.append(index)
+                else:
+                    self._pairs[key] = encoded
+            if invalid:
+                raise ClaimTokenLimit(invalid)
+        import numpy as np
+        import onnxruntime as ort
+        self.np = np
         self.config = json.loads((directory / artifacts["config.json"]).read_text())
         opts = ort.SessionOptions()
         opts.intra_op_num_threads = threads
@@ -20,9 +56,12 @@ class Engine:
                                             sess_options=opts, providers=["CPUExecutionProvider"])
 
     def infer(self, first: str, second: str | None = None, output: str = "logits"):
-        enc = self.tokenizer.encode(first, second)
-        if len(enc.ids) > 512:
-            raise PoolError("token_limit", "Input exceeds 512 tokens; split explicitly")
+        enc = getattr(self, "_pairs", {}).get((first, second))
+        if enc is None:
+            enc = self.tokenizer.encode(first, second)
+        limit = 128 if self.symmetric else PAIR_LIMIT
+        if len(enc.ids) > limit:
+            raise PoolError("token_limit", f"Input exceeds {limit} tokens; split explicitly")
         np = self.np
         data = {"input_ids": enc.ids, "attention_mask": enc.attention_mask,
                 "token_type_ids": enc.type_ids}
@@ -47,6 +86,35 @@ class Engine:
         exp = self.np.exp(logits - logits.max())
         return {labels[i]: float(exp[i] / exp.sum()) for i in labels}
 
+    def _passage(self, item, prefix, dimension, pool):
+        pending = [item]
+        count = tokens = 0
+        total = None
+        while pending:
+            piece = pending.pop()
+            try:
+                hidden, mask = self.infer(prefix + piece, output="last_hidden_state")
+            except PoolError as exc:
+                if (
+                    not pool or exc.code != "token_limit" or len(piece) < 2
+                    or count + len(pending) + 2 > 16
+                ):
+                    raise
+                middle = len(piece) // 2
+                radius = len(piece) // 4
+                cuts = (i for i in range(middle-radius, middle+radius+1)
+                        if piece[i].isspace())
+                cut = min(cuts, key=lambda i: abs(i-middle), default=middle)
+                pending.extend([piece[cut:], piece[:cut]])
+                continue
+            if hidden.shape != (1, len(mask), dimension) or mask.sum() <= 0:
+                raise PoolError("incompatible_model", "Unexpected embedding hidden shape")
+            contribution = (hidden[0] * mask[:, None]).sum(axis=0)
+            total = contribution if total is None else total + contribution
+            tokens += int(mask.sum())
+            count += 1
+        return total / tokens, count
+
     def run(self, capability: str, data: dict, language: str) -> dict:
         np = self.np
         if capability == "verify_claim":
@@ -58,7 +126,7 @@ class Engine:
             items = []
             labels = data["labels"]
             if capability == "classify_intent" and not labels:
-                labels = ["verify evidence","classify text","embed text","rank passages","extract entities","inspect code","analyze a document","recognize text in an image","transcribe audio","solve a mathematical problem","optimize a decision","forecast values","detect anomalies"]
+                labels = DEFAULT_INTENTS
             intent = capability == "classify_intent"
             if intent:
                 template = "O pedido é para {}." if language == "pt" else "The user wants to {}."
@@ -84,18 +152,20 @@ class Engine:
                     "limitations": ["Raw relevance logits, not probability or factual correctness."]}
         if capability in ("embed", "embed_code"):
             vectors = []
+            counts = []
+            pool = capability == "embed" and data.get("pool_fragments", False)
             for item in data["texts"]:
                 expected_dim = 384 if capability == "embed" else 768
-                text = data["embedding_role"] + ": " + item if capability == "embed" else item
-                hidden, mask = self.infer(text, output="last_hidden_state")
-                if hidden.shape != (1, len(mask), expected_dim):
-                    raise PoolError("incompatible_model", "Unexpected embedding hidden shape")
-                vec = (hidden[0] * mask[:, None]).sum(axis=0) / max(1, mask.sum())
+                prefix = capability == "embed" and not self.symmetric
+                role = data["embedding_role"] + ": " if prefix else ""
+                vec, count = self._passage(item, role, expected_dim, pool)
+                counts.append(count)
                 norm = np.linalg.norm(vec)
                 if not np.isfinite(norm) or norm == 0:
                     raise PoolError("invalid_output", "Invalid embedding norm")
                 vectors.append((vec / norm).tolist())
             return {"vectors": vectors, "dimension": expected_dim, "role": data["embedding_role"],
+                    **({"fragment_counts": counts} if pool else {}),
                     "pooling": "masked_mean_l2", "limitations": ["Use same representation ID for all indexed vectors."]}
         raise PoolError("unsupported_capability", capability)
 

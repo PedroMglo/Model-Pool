@@ -1,0 +1,60 @@
+{
+  "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "wheel": "e528f44cbe134adca2ce89fcbd4b7abb4c8484c1ecbe2c4b67c05ca9a015c49b",
+  "engine": "ff0ecaddb9cccbd0d956a36a36e0a4ee0dc33a8d183c8147fad79ce066bfd938",
+  "network": {
+    "interfaces": [
+      "lo"
+    ],
+    "ipv4_routes": 0,
+    "external_ipv6_routes": 0
+  },
+  "hardware": "1ef47d20f0211de6ea03a85c8100c358aff2a4c8af851ab6080a75660a178166",
+  "sources": {
+    "pci-ids": "6537dd81c73e63a39897a50be13ba2b177ba25b3e49c71ac92e667bbda179f39",
+    "iso-codes": "2c61a9bb90a8c50c46bfbab484838863a12335bfdd0a92b4809f3faf1756b22d"
+  },
+  "groups": {
+    "pci-ids": "320cc07e3f30316c2ee8126a2f35313bc75c3f486c9f1486e0ca53c1f04841d8",
+    "iso-codes": "4d0e6971080acaf88d83177aa5f00a1177591238208149f9372eabd2b350cf8d"
+  },
+  "distinct_vectors": {
+    "pci-ids": 192,
+    "iso-codes": 191
+  },
+  "files": {
+    "registry_trial.py": "1c27e46679d0a208c03dd8f4a25f11264b6a80ecb3f68e1bb48f710fef904b75",
+    "registry_reference.py": "48125df169e7a3230e9ef90916172ea2d2f7323fde34511bc4c88d0c7235c620",
+    "context_migration.py": "1eb64558a732ccbcd448c2e835911bfb0ddd84bd9fbf2e90b524cd063e57e007",
+    "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+    "disconnected_trial.py": "18ed05971ff11b4a8f7e2cee97759c37c1d5014a044ba06bf9c381dc67f3299b",
+    "isolation_probe.py": "baef16422f7bd164c8f02a5336391f901839c1f31cd77c6bbf5c66bc3d551c55",
+    "observation/sitecustomize.py": "26a6d6947dd04ee680b497ec7c1fb10d3ef3a7e7a5737e3db4ec78085bd0c235"
+  },
+  "policy": {
+    "risk": "critical",
+    "max_steps": 2,
+    "max_mib": 1024,
+    "max_seconds": 20,
+    "max_threads": 1,
+    "include_intermediate": true
+  },
+  "prompts": {
+    "pt": [
+      "Estima a taxa posterior de ocorr\u00eancias.",
+      "Qual \u00e9 a distribui\u00e7\u00e3o posterior da taxa de sucesso?",
+      "Estimativa bayesiana da probabilidade de ocorr\u00eancia.",
+      "Faz uma an\u00e1lise bayesiana destes eventos."
+    ],
+    "en": [
+      "Estimate the posterior rate of occurrences.",
+      "What is the posterior distribution of the success rate?",
+      "Bayesian estimate of the probability of occurrence.",
+      "Run a Bayesian analysis on these events."
+    ]
+  },
+  "groups_per_source": 192,
+  "limit_seconds": 1200,
+  "population": "PCI ID Project devices with at least one subsystem, and ISO 639-3 entries marked L. Sort by hash of source and ID, deal all rows into 192 disjoint groups per source. Only flags sent to MCP. No inference about the population or the validity of iid assumptions.",
+  "evaluation": "Two isolated local stores in parallel, one process per source. Ask preview and critical execution, PT and EN alternating first language, four prompts rotating per language. No retries. Score every eligible group. Check plan, operation, provenance, both evidence items, recomputed counts, ratio, exact bounds via negative binomial expansion, localized answer and user-visible numbers. Count refusals as misses. Audit subprocess and network events. Cost covers both calls per case. Independent data by source, paired instructions are not independent samples. No promotion."
+}

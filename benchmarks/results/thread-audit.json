@@ -1,0 +1,216 @@
+{
+  "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "adapter": "093664e23145ec6c1ba7b9b3d19b98d7503d5b17d401f8f261eb95a445df6181",
+  "probe": "6008bdcdfa226f30a4981ffd6d17169d03d6482532e1d8ca806e0cb0e65cb786",
+  "input": "6889339836385b7f7ff1a816ea4c1f35089d13061052cb051f5b30a61a0fc9da",
+  "scope": "Repeated synthetic prompt, not a population test. Before and after were launched with OMP_THREAD_LIMIT, OMP_NUM_THREADS and OPENBLAS_NUM_THREADS set to 1. Default and post-default had no such overrides. The worker always sets OMP_NUM_THREADS and OPENBLAS_NUM_THREADS from admission. The server defaults to two threads and the request caps are 1 and 16.",
+  "first_installation": {
+    "tests": 250,
+    "failures": 1,
+    "log": "3c4a4778aa437310d6d1784cfb739d60ed0b0a26f1342face4661c55e31048e9",
+    "rollback": "5e21c78d2a46c098b5bc6f80018836c67723cb4a82b635cb3522ffa61b323da3",
+    "candidate": "d07cbec5049f8045cf989a4ba87b0f7ebac2fb58c3a91a865aafc9ba0a25e85a"
+  },
+  "results": {
+    "before": {
+      "source": "a1f8a453abafe87a2bfec201dbace3f8d263f67177d8f6e05c5cf2a0b5d3068f",
+      "engine": "a7b2202be926ee992915f3f607a8e9bc638f60472309b33162e0f03a9e9b7656",
+      "groups": {
+        "adaptive-1": {
+          "n": 5,
+          "ok": 5,
+          "traced": 5,
+          "target": 5,
+          "empty_success": 0,
+          "signatures": {
+            "d3731361d7147faf92b1f58c38bd0af2ccaeac9cfa6ea08ec654675541034689": 5
+          },
+          "p50_ms": 2320
+        },
+        "adaptive-16": {
+          "n": 5,
+          "ok": 5,
+          "traced": 5,
+          "target": 0,
+          "empty_success": 5,
+          "signatures": {
+            "bf1b0605e876d07b5db9708f3ffc558b61900808a2778b393a7b4669a3d3805b": 5
+          },
+          "p50_ms": 27299
+        },
+        "fixed-1": {
+          "n": 5,
+          "ok": 5,
+          "traced": 5,
+          "target": 5,
+          "empty_success": 0,
+          "signatures": {
+            "d3731361d7147faf92b1f58c38bd0af2ccaeac9cfa6ea08ec654675541034689": 5
+          },
+          "p50_ms": 2316
+        },
+        "fixed-16": {
+          "n": 5,
+          "ok": 5,
+          "traced": 5,
+          "target": 0,
+          "empty_success": 5,
+          "signatures": {
+            "bf1b0605e876d07b5db9708f3ffc558b61900808a2778b393a7b4669a3d3805b": 5
+          },
+          "p50_ms": 5122
+        }
+      }
+    },
+    "default": {
+      "source": "fec890545c96be4676ce47e7199c2eb4c8bdf0ee48659d7a541a86bee473a9dc",
+      "engine": "a7b2202be926ee992915f3f607a8e9bc638f60472309b33162e0f03a9e9b7656",
+      "groups": {
+        "adaptive-1": {
+          "n": 5,
+          "ok": 5,
+          "traced": 5,
+          "target": 5,
+          "empty_success": 0,
+          "signatures": {
+            "d3731361d7147faf92b1f58c38bd0af2ccaeac9cfa6ea08ec654675541034689": 5
+          },
+          "p50_ms": 2499
+        },
+        "adaptive-16": {
+          "n": 5,
+          "ok": 5,
+          "traced": 5,
+          "target": 5,
+          "empty_success": 0,
+          "signatures": {
+            "d3731361d7147faf92b1f58c38bd0af2ccaeac9cfa6ea08ec654675541034689": 5
+          },
+          "p50_ms": 1823
+        },
+        "fixed-1": {
+          "n": 5,
+          "ok": 5,
+          "traced": 5,
+          "target": 5,
+          "empty_success": 0,
+          "signatures": {
+            "d3731361d7147faf92b1f58c38bd0af2ccaeac9cfa6ea08ec654675541034689": 5
+          },
+          "p50_ms": 2464
+        },
+        "fixed-16": {
+          "n": 5,
+          "ok": 5,
+          "traced": 5,
+          "target": 5,
+          "empty_success": 0,
+          "signatures": {
+            "d3731361d7147faf92b1f58c38bd0af2ccaeac9cfa6ea08ec654675541034689": 5
+          },
+          "p50_ms": 1789
+        }
+      }
+    },
+    "after": {
+      "source": "d32bbd56894a4fef804cee89e19c753425a1a8a4e8b3a7d72d955ccc61213a21",
+      "engine": "bf223bb136bded6300ef78c91c120ac139c52c5ba647849a93c137cc960e28ee",
+      "groups": {
+        "adaptive-1": {
+          "n": 5,
+          "ok": 5,
+          "traced": 5,
+          "target": 5,
+          "empty_success": 0,
+          "signatures": {
+            "d3731361d7147faf92b1f58c38bd0af2ccaeac9cfa6ea08ec654675541034689": 5
+          },
+          "p50_ms": 2362
+        },
+        "adaptive-16": {
+          "n": 5,
+          "ok": 5,
+          "traced": 5,
+          "target": 5,
+          "empty_success": 0,
+          "signatures": {
+            "d3731361d7147faf92b1f58c38bd0af2ccaeac9cfa6ea08ec654675541034689": 5
+          },
+          "p50_ms": 2383
+        },
+        "fixed-1": {
+          "n": 5,
+          "ok": 5,
+          "traced": 5,
+          "target": 5,
+          "empty_success": 0,
+          "signatures": {
+            "d3731361d7147faf92b1f58c38bd0af2ccaeac9cfa6ea08ec654675541034689": 5
+          },
+          "p50_ms": 2341
+        },
+        "fixed-16": {
+          "n": 5,
+          "ok": 5,
+          "traced": 5,
+          "target": 5,
+          "empty_success": 0,
+          "signatures": {
+            "d3731361d7147faf92b1f58c38bd0af2ccaeac9cfa6ea08ec654675541034689": 5
+          },
+          "p50_ms": 2356
+        }
+      }
+    },
+    "post-default": {
+      "source": "0cd9117077bcfb881ec2d0ed07232f5d38b3ef2da2860ebbb79d2c477f179050",
+      "engine": "655bd0fe6d5b66453b3396092a90c495a2e0b5afe5af2db048b3ee4e4a40eac1",
+      "groups": {
+        "adaptive-1": {
+          "n": 5,
+          "ok": 5,
+          "traced": 5,
+          "target": 5,
+          "empty_success": 0,
+          "signatures": {
+            "d3731361d7147faf92b1f58c38bd0af2ccaeac9cfa6ea08ec654675541034689": 5
+          },
+          "p50_ms": 2338
+        },
+        "adaptive-16": {
+          "n": 5,
+          "ok": 5,
+          "traced": 5,
+          "target": 5,
+          "empty_success": 0,
+          "signatures": {
+            "d3731361d7147faf92b1f58c38bd0af2ccaeac9cfa6ea08ec654675541034689": 5
+          },
+          "p50_ms": 1703
+        },
+        "fixed-1": {
+          "n": 5,
+          "ok": 5,
+          "traced": 5,
+          "target": 5,
+          "empty_success": 0,
+          "signatures": {
+            "d3731361d7147faf92b1f58c38bd0af2ccaeac9cfa6ea08ec654675541034689": 5
+          },
+          "p50_ms": 2337
+        },
+        "fixed-16": {
+          "n": 5,
+          "ok": 5,
+          "traced": 5,
+          "target": 5,
+          "empty_success": 0,
+          "signatures": {
+            "d3731361d7147faf92b1f58c38bd0af2ccaeac9cfa6ea08ec654675541034689": 5
+          },
+          "p50_ms": 1674
+        }
+      }
+    }
+  }
+}

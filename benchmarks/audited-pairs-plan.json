@@ -1,0 +1,290 @@
+{
+  "arms": [
+    "e5-small",
+    "paraphrase-minilm",
+    "consensus",
+    "cascade",
+    "assignment",
+    "dual_cosine",
+    "adaptive",
+    "e5-small-centered",
+    "paraphrase-minilm-centered"
+  ],
+  "case_seconds": 1200,
+  "consumer": "pair-audit",
+  "criterion": "Compare assignment against all eight fixed model alternatives and lexical Jaccard. Primary loss per source (10 times wrong plus withheld available) on complete lists. Require strictly lower loss than every control, >=98% precision, >=50% coverage, loss <=0.50 per source and full audits on each application and its diagnostic. Offline select and stress separately with these limits. No promotion or change to installed models.",
+  "denials": [
+    [
+      {
+        "exclude_models": [
+          "e5-small",
+          "paraphrase-minilm"
+        ]
+      },
+      "model_excluded"
+    ],
+    [
+      {
+        "risk": "critical"
+      },
+      "independent_verification_unavailable"
+    ],
+    [
+      {
+        "max_steps": 1
+      },
+      "step_budget"
+    ]
+  ],
+  "design": "New installed catalogs excluding both languages from 42 studies' applications. 160 English messages per app. Two 80-row blocks with shuffled Portuguese candidates. One complete evaluation and one paired diagnostic replacing 16 correct targets by unrelated targets in each block. No tuning or retry. Rotate methods. Ask PT on first block, EN on second. Count selection per request and alignment precision per accepted link. Preview and deny exclusions, insufficient steps and critical risk on every method. Compare analyze and CLI for assignment and centered E5 on block zero. Jaccard reference outside MCP.",
+  "engine": "37e968986594f126b3fc74de16d8e82d08773cda0f8ef4b2bd58726856b7a0a9",
+  "hardware": "1ef47d20f0211de6ea03a85c8100c358aff2a4c8af851ab6080a75660a178166",
+  "jobs": 4,
+  "limits": "Short EN to PT catalogs. Two routing decisions per origin, method and view. Network namespace plus Python event observer, offline worker flags, pinned weights before and after. No native syscall tracing. Leakage checks cover refs, paths, private markers on wire and stderr, not all possible disclosures. Peak is worker-tree only. Concurrent jobs may affect timing.",
+  "models": {
+    "e5-small": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "paraphrase-minilm": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42"
+  },
+  "network": {
+    "external_ipv6_routes": 0,
+    "interfaces": [
+      "lo"
+    ],
+    "ipv4_routes": 0
+  },
+  "parity": [
+    "assignment",
+    "e5-small-centered"
+  ],
+  "partition": "aab5634746d57199e01953a3594ae448e70ae9f0c4bb0e7000a5bd3aaedd9c86",
+  "policy": {
+    "max_mib": 3500,
+    "max_seconds": 120,
+    "max_steps": 36,
+    "max_threads": 2
+  },
+  "programs": {
+    "adaptive-plan.json": "3b3877e95b68d65ec65b91f0c53b23706309db0f61e34a80633b979d9e83bd38",
+    "adaptive_trial.py": "106bb353d01e73fad07314d8cc7147e3e75fdfff4413b2119d5f51df34fa21b7",
+    "assignment-plan.json": "68831602bae13c5e9a894571f3034c5e6316bb7e8fc241f84eba05f8d5cd07b5",
+    "assignment_trial.py": "85758760afaee4b6ef4c61815026dc27b596351820cf788eb69d07fffa08297e",
+    "audited_pairs.py": "b9be25d5b47f1234538b3b86f6258d9f8d82f09f976ef40e0a520da63a8e6fbf",
+    "belebele.py": "7d284e2cf8ebb0479701098922e15a051ddf7a6b7e7f85924e4b2921148f5975",
+    "bitext.py": "5086f4555add6872f75efa2f24ff61c3d6386e2e8e3fdc6e629716dfea6134e0",
+    "cascade-plan.json": "aa458f664dbe5e10e412fa1e426fd09cc538977dd6f331b59ce863df7493527f",
+    "cascade_trial.py": "53702ba598401a6923da8543ed53b1f772a9d7b4396929b6313a08031006f551",
+    "centering-vectors-plan.json": "5a8ae86172f23ace3da9ee3414692523532cbcad0ea69a7d366fce2233853ab3",
+    "certainty-plan.json": "fa0430b907b2c414f48f03f16f576795dc6d51bb80ee730ec68a06eebe505490",
+    "check.py": "871d415d0ef9b37ac7fcd4413059a466db12470d8fc618641401ef373d707a8b",
+    "choice-transfer-plan.json": "727047834bdf4527707d83dba26f3ea884b86c7b64298746925654f0ca64cd15",
+    "choice_transfer.py": "216e5e6721b074802b50dce5608a7a5f3d5809aa721e60599a0790bce7d73dce",
+    "context_migration.py": "1eb64558a732ccbcd448c2e835911bfb0ddd84bd9fbf2e90b524cd063e57e007",
+    "dense-plan.json": "ee2374f892531b31dbdc363fe44986fc9043b734e4f786ba6bc955cd6f1bef57",
+    "dense_trial.py": "90e6d7e1d671391d559505236bf3e128fba96377c4e5e83258bcb9bb85a653b9",
+    "disconnected_trial.py": "18ed05971ff11b4a8f7e2cee97759c37c1d5014a044ba06bf9c381dc67f3299b",
+    "distractors-plan.json": "79ccd2f8a5416181c0ccbc62667c8ef62b21a3db656fc3d928da0b3b79790490",
+    "horizon_trial.py": "ee6ecf12a09179ec96192abd9e2ccca4a44a953bb4bbc184da49025f294ea1e4",
+    "isolation_probe.py": "baef16422f7bd164c8f02a5336391f901839c1f31cd77c6bbf5c66bc3d551c55",
+    "link-cost-plan.json": "b23da2474d8bad46b3f638be82d39b52df6fb1e2983989e980be15612d75c184",
+    "link_cost_trial.py": "8b849a6ec935d6b6fd581cb731b4c938737edddb1489f7c9924981d045dc0171",
+    "localization-plan.json": "a5236032f7dda5641a63931613eb17f352e8abf7ba5e0f70134f4131be5d6509",
+    "localization.py": "1dac23da873e2839d43070b45ab4d58efec3bc018b1e01864bd165ac1188f215",
+    "observation/sitecustomize.py": "26a6d6947dd04ee680b497ec7c1fb10d3ef3a7e7a5737e3db4ec78085bd0c235",
+    "olm_review.py": "98690e3d0dcd8bcf43acbe21e33c7c2f72818ac4308ee40ba89f040860118780",
+    "overlap-plan.json": "76bf3831f27f04d859a10b12398c60e06709af24716c9fe3c6840d8eb24b36e2",
+    "overlap_trial.py": "ed19e4e2e95a19afccef50a2a69355ad6e0a31e56a22366ec52e76762dea452f",
+    "price-transfer-plan.json": "ab79147fa90fd2db977f41837a9eef569039c7a314592a659bc78a14d8e46384",
+    "reciprocal-repeat-vectors-plan.json": "190abbe459b2d1507fa8192b9455b692fb7b4f85d1dafc8f34834b13e00c4614",
+    "reciprocal-vectors-plan.json": "73d3ee2d4f7d0cfe7351d451290eca63761cbaf2e88a358e658ec7b49607fed6",
+    "reciprocal_score.py": "1a9d3f6e7f298d6b788a7fa81044ff1ce4ee6050ea342b88436389afbb8d7bb1",
+    "reciprocal_trial.py": "3918b4b258ae723be36a1312b8a3af654b59d71b0d9897db1c0416ee072ba1ce",
+    "reciprocal_vectors.py": "619bcc1bf9c1ac2e2b47ab44149bab89478eb3a68984311376bc6f318c2dcf25",
+    "results/stress-choice.json": "5f7967c4d832e98a0e40c7430d320b18f870ac624406bbd7dc3e6ea11acc8a2d",
+    "squad_context.py": "d4abc48ff869805537ed151fafa7b5f400dac7a16ddb95d5ad4cf0b434986170",
+    "stress-choice-plan.json": "a32342f101734e2aa0846979397b2f7d77b0a24cb3c7543222ed53c372c36a98",
+    "stress_choice.py": "b6a8f343a9f931be592dba95740f31f227f4e826d445326201a16f9cf882409c"
+  },
+  "prompts": [
+    "Alinha as passagens",
+    "Align the passages"
+  ],
+  "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "requests": {
+    "adaptive": {
+      "inputs": {
+        "alignment_error_cost": 10,
+        "alignment_mode": "adaptive",
+        "alignment_overflow": "pool"
+      },
+      "policy": {
+        "max_mib": 3500,
+        "max_seconds": 120,
+        "max_steps": 36,
+        "max_threads": 2
+      }
+    },
+    "assignment": {
+      "inputs": {
+        "alignment_mode": "assignment",
+        "alignment_overflow": "pool"
+      },
+      "policy": {
+        "max_mib": 3500,
+        "max_seconds": 120,
+        "max_steps": 36,
+        "max_threads": 2
+      }
+    },
+    "cascade": {
+      "inputs": {
+        "alignment_mode": "cascade",
+        "alignment_overflow": "pool"
+      },
+      "policy": {
+        "max_mib": 3500,
+        "max_seconds": 120,
+        "max_steps": 36,
+        "max_threads": 2
+      }
+    },
+    "consensus": {
+      "inputs": {
+        "alignment_mode": "consensus",
+        "alignment_overflow": "pool"
+      },
+      "policy": {
+        "max_mib": 3500,
+        "max_seconds": 120,
+        "max_steps": 36,
+        "max_threads": 2
+      }
+    },
+    "dual_cosine": {
+      "inputs": {
+        "alignment_mode": "dual_cosine",
+        "alignment_overflow": "pool"
+      },
+      "policy": {
+        "max_mib": 3500,
+        "max_seconds": 120,
+        "max_steps": 36,
+        "max_threads": 2
+      }
+    },
+    "e5-small": {
+      "inputs": {
+        "alignment_mode": "reciprocal",
+        "alignment_overflow": "pool"
+      },
+      "policy": {
+        "exclude_models": [
+          "paraphrase-minilm"
+        ],
+        "max_mib": 3500,
+        "max_seconds": 120,
+        "max_steps": 36,
+        "max_threads": 2
+      }
+    },
+    "e5-small-centered": {
+      "inputs": {
+        "alignment_mode": "centered",
+        "alignment_overflow": "pool",
+        "alignment_unit": "line"
+      },
+      "policy": {
+        "exclude_models": [
+          "paraphrase-minilm"
+        ],
+        "max_mib": 3500,
+        "max_seconds": 120,
+        "max_steps": 36,
+        "max_threads": 2
+      }
+    },
+    "paraphrase-minilm": {
+      "inputs": {
+        "alignment_mode": "reciprocal",
+        "alignment_overflow": "pool"
+      },
+      "policy": {
+        "exclude_models": [
+          "e5-small"
+        ],
+        "max_mib": 3500,
+        "max_seconds": 120,
+        "max_steps": 36,
+        "max_threads": 2
+      }
+    },
+    "paraphrase-minilm-centered": {
+      "inputs": {
+        "alignment_mode": "centered",
+        "alignment_overflow": "pool",
+        "alignment_unit": "line"
+      },
+      "policy": {
+        "exclude_models": [
+          "e5-small"
+        ],
+        "max_mib": 3500,
+        "max_seconds": 120,
+        "max_steps": 36,
+        "max_threads": 2
+      }
+    }
+  },
+  "sources": {
+    "dpkg": {
+      "counts": {
+        "ambiguous": 19,
+        "eligible": 835,
+        "identical": 10,
+        "plural_forms": 16,
+        "seen": 11
+      },
+      "dataset": "554a0fb28ee181065ad0c0dcd1a01389749818875747b5e2c421cf6a2f3349ad",
+      "package": "dpkg 1.23.11-2.fc44 GPL-2.0-only AND GPL-2.0-or-later AND FSFAP AND FSFULLR",
+      "partition": "e9388e03f7caa63f9edc1fe982ccc4bf600a81312297018cc77012020747640b",
+      "selected": 320,
+      "short": 823,
+      "universe": 891
+    },
+    "remmina": {
+      "counts": {
+        "ambiguous": 65,
+        "eligible": 793,
+        "format": 1,
+        "identical": 36,
+        "plural_forms": 2,
+        "seen": 91
+      },
+      "dataset": "4fc16057a0069fcd92dd6f3bdd8b5d08d3b9a95175de47eea83e150e0e247dee",
+      "package": "remmina 1.4.41-3.fc44 GPL-2.0-or-later and MIT",
+      "partition": "e9c461450f6655c05ba389eb99cfdb64cb8180f495c7f14f1dc27bdf6c571e18",
+      "selected": 320,
+      "short": 764,
+      "universe": 988
+    },
+    "rhythmbox": {
+      "counts": {
+        "ambiguous": 86,
+        "eligible": 708,
+        "identical": 43,
+        "plural_forms": 40,
+        "seen": 95
+      },
+      "dataset": "82c04558506d6bdb6cacc5674c14c1423f01c32624a147f1de9851fb207b91ac",
+      "package": "rhythmbox 3.4.9-2.fc44 LicenseRef-Callaway-GPLv2+-with-exceptions AND GFDL-1.1-no-invariants-or-later",
+      "partition": "b04bbd68d4b716eb06283a608ca2118fbd5a9895a79f13cc32b91230ed49be64",
+      "selected": 320,
+      "short": 694,
+      "universe": 972
+    }
+  },
+  "views": {
+    "complete": 80,
+    "partial": 64
+  },
+  "wheel": "926a00f6b31785c7715df522b182582b4e6f5b45274927b8252d63b05d991ad6"
+}
