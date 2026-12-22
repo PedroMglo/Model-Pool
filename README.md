@@ -235,6 +235,8 @@ The [topic review example](examples/topic_review.py) compares texts against your
 
 In a [second sample of 384 requests](benchmarks/qualification-060.md#repetição-com-volume-fixado), the team suggested 53 labels and got 47 right. Ranking by the gap between the two best E5 similarities got 50 right at the same volume. All six team errors involved Portuguese requests with no valid category. Neither approach met the 98% target. Keep a way to reject all categories.
 
+The [scope review example](examples/scope_review.py) accepts two maps from topic names to descriptions, `allowed` and `excluded`. An excluded topic can veto a suggestion. The example checks the remaining candidates in one NLI batch and skips that call if none remain. It takes up to eight topics in total. Keep a human in the loop. In a [transfer test on annotated transcripts](benchmarks/qualification-060.md#descrições-e-temas-excluídos), it returned one suggestion for 128 English requests and 21 for 128 Portuguese requests. One Portuguese suggestion was wrong.
+
 ### Resource policy
 
 CPU workers normally share one execution slot per store. A separate native slot is optional. Admission considers estimated memory, available RAM and visible cgroup limits. A watchdog samples the worker tree and stops it on timeout or excess use. These checks cannot guarantee protection against host-wide memory exhaustion. Workers run under the local account and share its trust boundary.

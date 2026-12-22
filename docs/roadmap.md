@@ -14,6 +14,8 @@ Na [verificação de pedidos parciais](../benchmarks/qualification-060.md#origem
 
 Na [segunda prova de classificação temática](../benchmarks/qualification-060.md#repetição-com-volume-fixado), o E5 acertou 51 de 54 sugestões em 384 pedidos com quota prévia. Ao volume da equipa acertou 50 de 53 e a equipa 47 de 53. As quatro operações de linguagem têm agora medições de precisão. Continua por demonstrar a recusa consistente quando o tema verdadeiro falta em português.
 
+O [ensaio de descrições e exclusões](../benchmarks/qualification-060.md#descrições-e-temas-excluídos) eliminou os seis erros observados em cozinha, mas reteve todas as propostas nos dois painéis de dispositivos. Na transferência para MInDS a equipa ficou abaixo de 98% em português e só fez uma proposta em inglês. Mantém-se a revisão humana.
+
 ### Maturidade estimada para a 1.0 · 60/100
 
 Estimativa de engenharia revista em 21 de dezembro de 2026. Atribuí o mesmo peso a cinco áreas. Cada uma tem quatro marcos de cinco pontos. A coluna central enumera os marcos que já têm evidência. A última coluna indica o que falta para chegar a 20 nessa área. A pontuação ajuda a acompanhar o trabalho. A autorização de uma versão depende de todos os [critérios de aceitação](#critérios-para-a-versão-estável), mesmo com pontuação alta.

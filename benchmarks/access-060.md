@@ -3415,3 +3415,25 @@ unshare --map-current-user --net "$py" -B benchmarks/topic_repeat_score.py > "$r
 ```
 
 Comparar as métricas por painel com o [segundo relatório](results/topic-repeat.json). As duas amostras provêm do mesmo conjunto de desenvolvimento.
+
+### Temas descritos e exclusões explícitas
+
+O [plano](topic-scope-plan.json) reutiliza os 384 pedidos da [repetição MASSIVE](#triagem-de-temas-com-opções-em-falta), mais 128 pedidos de outros cenários, e 256 [transcrições do MInDS-14](#pedidos-falados-em-português-e-inglês). A seleção, o vocabulário e os dois catálogos de origem ficam identificados no [adaptador](topic_scope_data.py). Os cenários MASSIVE usam identificadores comuns aos dois idiomas. Os exemplos do MInDS são diferentes em cada idioma e já tinham sido usados em estudos anteriores. O ensaio lê as colunas anotadas, sem descodificar gravações.
+
+A repetição requer os blocos privados originais de `topic-review/repeat`, a instalação local de `traceaudit`, os dois arquivos públicos e o leitor Parquet de Q05. A execução mantém a rede externa desligada. As previsões por pedido ficam no projeto. Os resultados públicos conservam agregados, referências e resumos criptográficos. Usar uma pasta nova para repetir, com os pesos e os dados no projeto.
+
+```sh
+set -euC
+umask 077
+p="$PWD/artifacts/benchmarks/v1"
+r="$p/scope-review"
+mkdir "$r" "$r/cache"
+py="$p/traceaudit/full/env/bin/python"
+export PYTHONPATH="$PWD:$PWD/benchmarks" MODEL_POOL_HOME="$PWD/artifacts/store"
+export TMPDIR="$r" XDG_RUNTIME_DIR="$r" XDG_CACHE_HOME="$r/cache"
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 OMP_THREAD_LIMIT=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+unshare --map-current-user --net "$py" -B benchmarks/topic_scope_trial.py run
+unshare --map-current-user --net "$py" -B benchmarks/topic_scope_score.py > "$r/summary.json"
+```
+
+O coletor retoma blocos do mesmo plano. O avaliador confirma que cada bloco corresponde à amostra e que as 384 decisões históricas coincidem. Numa nova execução comparar as contagens por painel, já que os tempos e os resumos dos blocos podem mudar.

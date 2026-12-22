@@ -5049,3 +5049,22 @@ O [segundo plano](topic-repeat-plan.json) duplicou a quota observada em cada pai
 Nos [resultados](results/topic-repeat.json), ordenar pela diferença do E5 atingiu 94,44% de precisão com 14,06% de cobertura na quota fixada. A equipa deu 53 sugestões (13,80%), com 88,68% de precisão. Ao mesmo volume o E5 atingiu 94,34%. A equipa sugeriu uma categoria em seis dos 128 casos sem opção válida, todos em português no painel quotidiano. A ordenação do E5 fez o mesmo em três. As chamadas de codificação somaram 68,06 segundos, incluídos nos 101,32 segundos da equipa. A segunda opinião custou mais 33,26 segundos e acrescentou três erros ao mesmo volume. A métrica compara contagens e não pressupõe coincidência dos pedidos selecionados.
 
 As duas línguas partilham identificadores. As quotas fixas pressupõem uma fila para revisão conjunta. Não se demonstrou um limiar de decisão por pedido, transferência para outra origem ou precisão suficiente para automatizar a classificação.
+
+### Descrições e temas excluídos
+
+O [plano](topic-scope-plan.json) cruza nomes curtos e descrições com a presença ou ausência de dois temas explícitos de recusa. Cada painel tem 64 pedidos com categoria, 32 com exclusão identificada e 32 com temas ausentes até da lista de exclusões. O [consumidor experimental](../examples/scope_review.py) retém a sugestão quando um tema excluído iguala ou supera a melhor opção permitida. Mantêm-se a margem mínima de 0,01 entre opções permitidas e o mínimo de 0,8 na implicação. Estas regras semânticas destinam-se a revisão humana. As permissões de acesso continuam a cargo da aplicação.
+
+O [avaliador](topic_scope_score.py) reproduziu as 384 decisões de origem. Nos seis erros anteriores, o motor sugeriu cozinha em quatro pedidos de entregas e dois de recomendações. Descrever a categoria como receitas e instruções para preparar alimentos eliminou os seis erros nesse subconjunto. Apenas acrescentar as duas exclusões aos nomes curtos eliminou cinco. A prova ampliada acrescentou temas desconhecidos e transferiu o procedimento para as [transcrições anotadas do MInDS-14](access-060.md#temas-descritos-e-exclusões-explícitas).
+
+| Painel com 128 pedidos | Nomes | Nomes com exclusões | Descrições | Descrições com exclusões | E5 no mesmo volume da última equipa |
+|---|---:|---:|---:|---:|---:|
+| Quotidiano PT | 14/22 | 13/16 | 9/9 | 9/9 | 9/9 |
+| Quotidiano EN | 7/7 | 7/7 | 2/2 | 2/2 | 2/2 |
+| Dispositivos PT | 23/26 | 23/26 | 0/0 | 0/0 | 0/0 |
+| Dispositivos EN | 3/3 | 3/3 | 0/0 | 0/0 | 0/0 |
+| MInDS PT | 31/46 | 31/38 | 20/22 | 20/21 | 21/21 |
+| MInDS EN | 5/6 | 5/5 | 1/1 | 1/1 | 1/1 |
+
+Cada célula mostra acertos sobre sugestões. Sem sugestões a precisão é indefinida. Nos [resultados](results/topic-scope.json), a equipa de descrições com exclusões falhou o critério de transferência. Obteve 95,24% de precisão em português no MInDS e só cobriu um pedido em inglês. A ordenação por margem do E5 igualou ou superou o número de acertos em cada painel ao mesmo volume. A forte perda de cobertura impede recomendar esta configuração para uso automático.
+
+O [ensaio](topic_scope_trial.py) fez 48 lotes de 16. Repetiu 24 com a verificação limitada às propostas sobreviventes, incluindo todo o MInDS. As 384 respostas repetidas coincidiram. O custo passou de 816 para 219 passos e de 81,74 para 79,68 segundos, com 72 chamadas em cada variante. A execução completa inclui duas formulações por texto. Esta medição compara o custo com o diagnóstico completo. Não prova uma redução de latência face a uma única formulação. Os [controlos](results/topic-scope-controls.json) confirmam a recusa em empate, a omissão da chamada NLI quando todo o lote é excluído e a rejeição de seis alterações.
