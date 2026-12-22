@@ -10,7 +10,13 @@ def root() -> Path:
     path = Path(configured or Path.home() / ".local/share/model-pool-mcp").expanduser()
     if configured and not path.is_dir():
         raise PoolError("invalid_storage", "Selected MODEL_POOL_HOME is not available; mount/create it explicitly")
-    return path.resolve()
+    resolved = path.resolve()
+    for prefix in map(Path, ("/mnt", "/media", "/run/media")):
+        if resolved.is_relative_to(prefix):
+            if not any(x.is_mount() for x in (resolved,*resolved.parents)
+                       if x != prefix and x.is_relative_to(prefix)):
+                raise PoolError("invalid_storage", "External filesystem is not mounted")
+    return resolved
 
 def catalog() -> list[dict]:
     data = json.loads(files("model_pool_mcp").joinpath("catalog.json").read_text())

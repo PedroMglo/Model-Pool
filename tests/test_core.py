@@ -21,7 +21,7 @@ class Core(unittest.TestCase):
 
     def test_catalog(self):
         models = catalog()
-        self.assertEqual(len(models), 10)
+        self.assertEqual(len(models), 12)
         self.assertEqual(len({m["id"] for m in models}), len(models))
         self.assertTrue(all(m["files"] for m in models if m["installable"]))
 
@@ -76,7 +76,7 @@ class Core(unittest.TestCase):
                 resolve("verify_claim", "pt")
             self.assertEqual(error.exception.code, "resource_budget")
         with patch.dict(os.environ, {"MODEL_POOL_MAX_ESTIMATED_MIB": "2500"}), patch(
-            "model_pool_mcp.service.psutil.virtual_memory") as memory:
+            "model_pool_mcp.resources.psutil.virtual_memory") as memory:
             memory.return_value.available = 10 * 1024**3
             model, lock = resolve("verify_claim", "pt")
             self.assertEqual(model["id"], "nli-minilm")

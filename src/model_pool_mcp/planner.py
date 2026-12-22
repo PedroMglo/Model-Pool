@@ -4,6 +4,11 @@ import unicodedata
 from .contracts import PoolError, Request
 
 INTENTS = {
+    "read_page": r"\b(read page|ler pagina)\b",
+    "analyze_video": r"\b(video|cenas|scenes|frames)\b",
+    "detect_objects": r"\b(objects|objetos)\b",
+    "embed_image": r"\b(visual search|image embedding|pesquisa visual)\b",
+    "estimate_rate": r"\b(bayes|bayesian|bayesiana|posterior)\b",
     "verify_claim": r"\b(verif\w*|contradi\w*|entailment|claim|afirmacao|afirmacoes)\b",
     "classify": r"\b(classif\w*|categor\w*)\b",
     "embed": r"\b(embed\w*|vetoriz\w*|vectoriz\w*)\b",
@@ -23,6 +28,9 @@ INTENTS = {
     "classify_intent": r"\b(intent classification|classificacao de intencao)\b",
 }
 REQUIRED = {
+    "read_page":("file_b64","file_type"),
+    "analyze_video":("file_b64","file_type"),"estimate_rate":("values",),
+    "detect_objects":("file_b64","file_type"),"embed_image":("file_b64","file_type"),
     "verify_claim": ("claim", "evidence"), "classify": ("text", "labels"),
     "embed": ("texts", "embedding_role"), "rerank": ("query", "passages"),
     "inspect_python": ("code",), "extract_entities": ("text", "labels"),
@@ -41,12 +49,25 @@ def plan(req: Request) -> list[str]:
         normalized = "".join(c for c in unicodedata.normalize("NFKD", req.prompt.casefold())
                              if not unicodedata.combining(c))
         steps = [cap for cap, pattern in INTENTS.items() if re.search(pattern, normalized)]
+        if "analyze_video" in steps and req.inputs.file_type in ("mp4","mkv","webm","mov"):
+            steps = ["analyze_video"]
+        for specific,generic in [("embed_code","embed"),("embed_image","embed"),("classify_intent","classify")]:
+            if specific in steps and generic in steps:
+                steps.remove(generic)
+        if "read_page" in steps and req.inputs.file_type=="pdf":
+            steps=[s for s in steps if s not in ("ocr","analyze_document")]
+        if "ocr" in steps and "analyze_document" in steps and req.inputs.file_type=="pdf":
+            steps.remove("ocr")
         if not steps:
             raise PoolError("ambiguous_request", "Specify an intended capability or a supported intent in the prompt")
+    if "verify_claim" in steps and not req.inputs.evidence and req.inputs.claim and req.inputs.query and req.inputs.passages:
+        steps=["rerank",*(s for s in steps if s!="rerank")]
     if len(steps) > 4:
         raise PoolError("too_many_steps", "At most four operations")
     for step in steps:
         missing = [key for key in REQUIRED[step] if getattr(req.inputs, key) is None or getattr(req.inputs,key) == "" or getattr(req.inputs,key) == []]
+        if step=="verify_claim" and "rerank" in steps and "evidence" in missing:
+            missing.remove("evidence")
         if missing:
             raise PoolError("missing_inputs", f"{step} needs {', '.join(missing)}")
     return list(steps)

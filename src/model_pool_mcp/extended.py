@@ -4,10 +4,12 @@ import binascii
 import json
 import logging
 import sys
+import re
 import os
 import shutil
 import subprocess
 import tempfile
+import time
 from pathlib import Path
 from .contracts import PoolError
 
@@ -35,8 +37,9 @@ def builtins(cap, data):
                 nodes.append({"type": node.type, "line": node.start_point.row + 1})
             todo.extend(reversed(node.children))
         result = {"has_error": tree.root_node.has_error, "nodes": nodes, "limitations": ["Up to 500 AST nodes; no code execution or semantic proof."]}
-        if language == "python" and shutil.which("ruff"):
-            r = subprocess.run(["ruff","check","--isolated","--no-cache","--output-format","json","--stdin-filename","input.py","-"],
+        ruff=Path(sys.executable).parent/"ruff"
+        if language == "python" and (ruff.is_file() or shutil.which("ruff")):
+            r = subprocess.run([str(ruff) if ruff.is_file() else "ruff","check","--isolated","--no-cache","--output-format","json","--stdin-filename","input.py","-"],
                                input=data["code"],capture_output=True,text=True,timeout=10)
             if r.returncode in (0,1):
                 result["ruff_diagnostics"] = json.loads(r.stdout)[:200]
@@ -78,15 +81,11 @@ def builtins(cap, data):
         chosen = [i for i,x in enumerate(xs) if solver.value(x)] if status in (cp_model.OPTIMAL,cp_model.FEASIBLE) else []
         return {"status": solver.status_name(status), "selected": chosen, "total_value": sum(values[i] for i in chosen), "limitations": ["Single bounded knapsack objective; only OPTIMAL is proven optimal."]}
     if cap == "forecast":
-        import numpy as np
-        from sklearn.linear_model import LinearRegression
-        y = np.asarray(data["values"], dtype=float)
-        if len(y) < 5:
-            raise PoolError("invalid_input", "At least five regularly spaced observations")
-        x = np.arange(len(y)).reshape(-1,1)
-        model = LinearRegression().fit(x, y)
-        pred = model.predict(np.arange(len(y),len(y)+data["horizon"]).reshape(-1,1))
-        return {"forecast": pred.tolist(), "method": "linear_trend", "limitations": ["Simple in-request fitted baseline; no seasonality or calibrated uncertainty."]}
+        from .statistics import forecast
+        return forecast(data)
+    if cap == "estimate_rate":
+        from .statistics import posterior
+        return posterior(data["values"])
     if cap == "detect_anomalies":
         from sklearn.ensemble import IsolationForest
         rows = _matrix(data["matrix"])
@@ -133,6 +132,7 @@ def specialized(job):
             if len(list(model.data_processor.words_splitter(data["text"]))) > cfg["max_len"]:
                 raise PoolError("token_limit", "Split entity inputs into shorter spans")
             model.eval()
+            job["loaded"] = time.monotonic()
             with torch.no_grad():
                 entities = model.predict_entities(data["text"], data["labels"], threshold=.5)
         return {"entities": entities, "limitations": ["Uncalibrated entity scores; benchmark multilingual precision and recall."]}
@@ -149,18 +149,21 @@ def specialized(job):
                     "truncated": len(r.stdout) > 100000,
                     "limitations": ["OCR may misread characters; empty output means no text recognized, not proof of no text; limited to 100k chars."]}
         if cap == "transcribe":
-            from faster_whisper import WhisperModel
+            from .media import speech
             file = _file(data,tmp,{"wav","mp3","flac","m4a","ogg"})
-            model = WhisperModel(str(directory), device="cpu", compute_type="int8", cpu_threads=job["threads"], local_files_only=True)
-            segments, info = model.transcribe(str(file), language=None if job["language"]=="multilingual" else job["language"], vad_filter=False)
-            result = [{"start":s.start,"end":s.end,"text":s.text} for s in segments]
-            return {"language":info.language, "segments":result, "limitations":["Speech recognition may omit or misrecognize words."]}
+            result,lang,job["loaded"] = speech(file,directory,job["language"],job["threads"],300)
+            return {"language":lang, "segments":result, "limitations":["Speech recognition may omit or misrecognize words."]}
         if cap == "analyze_document":
             from docling.datamodel.base_models import InputFormat
             from docling.datamodel.pipeline_options import PdfPipelineOptions, TableFormerMode, TesseractCliOcrOptions
             from docling.datamodel.accelerator_options import AcceleratorOptions, AcceleratorDevice
             from docling.document_converter import DocumentConverter, PdfFormatOption
             file = _file(data,tmp,{"pdf","docx","xlsx","pptx"})
+            if file.suffix==".pdf":
+                import pypdfium2 as pdf
+                with pdf.PdfDocument(file) as document:
+                    if len(document)>30:
+                        raise PoolError("page_limit","PDF exceeds 30 pages. Use read_page for individual pages.")
             # Explicit prefetched layout paths; no auto-download at inference.
             artifacts = Path(tmp)/"artifacts"
             artifacts.mkdir()
@@ -176,7 +179,15 @@ def specialized(job):
             converter = DocumentConverter(format_options={InputFormat.PDF:PdfFormatOption(pipeline_options=opts)})
             conversion = converter.convert(file,max_num_pages=30,max_file_size=16*1024**2)
             markdown = document_text(conversion)
-            return {"pages":len(conversion.document.pages),"tables":len(conversion.document.tables),"markdown":markdown[:100000],"truncated":len(markdown)>100000,"limitations":["At most 30 pages and 100k output chars; verify extracted table values. No orientation weights, supply upright scans."]}
+            cells=[]
+            errors=[]
+            if file.suffix==".pdf" and conversion.document.tables:
+                from .table_ocr import supplement
+                try:
+                    cells=supplement(file,deps["tesseract-fast"],job["language"])
+                except (OSError,ValueError,RuntimeError,subprocess.SubprocessError):
+                    errors.append({"component":"grid_ocr","code":"inference_failed"})
+            return {"cell_evidence":cells,"errors":errors,"pages":len(conversion.document.pages),"tables":len(conversion.document.tables),"markdown":markdown[:100000],"truncated":len(markdown)>100000,"limitations":["At most 30 pages and 100k output chars; verify extracted table values. No orientation weights, supply upright scans."]}
     raise PoolError("unsupported_capability",cap)
 
 
@@ -195,6 +206,6 @@ def document_text(conversion):
     if conversion.status.value != "success" or conversion.errors:
         raise PoolError("conversion_failure", "Incomplete document conversion")
     text = conversion.document.export_to_markdown()
-    if not text.replace("<!-- image -->", "").strip():
+    if not re.sub(r"<!--.*?-->|[|#*_ \t\n\r:-]", "", text, flags=re.DOTALL):
         raise PoolError("empty_document", "No readable document content")
     return text

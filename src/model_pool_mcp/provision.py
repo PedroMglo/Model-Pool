@@ -16,6 +16,7 @@ PROFILES = {
     "core": CORE,
     "documents": ("docling-heron", "docling-tableformer", "tesseract-fast", "gliner-multi"),
     "code": ("jina-code",),
+    "vision": ("clip-int8","yolos-int8"),
     "audio": ("whisper-base",),
 }
 

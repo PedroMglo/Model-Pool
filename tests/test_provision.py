@@ -73,7 +73,7 @@ class ProvisionTests(unittest.TestCase):
         self.assertEqual(p["storage"]["download_bytes"],21)
         self.download.assert_not_called()
         self.assertEqual(expand(["core"]),["nli-minilm","e5-small","mmarco-minilm"])
-        self.assertEqual(len(expand(["full"])),10)
+        self.assertEqual(len(expand(["full"])),12)
         self.assertLess(expand(["full"]).index("gliner-backbone"),expand(["full"]).index("gliner-multi"))
 
     def test_existing_install_not_redownloaded(self):

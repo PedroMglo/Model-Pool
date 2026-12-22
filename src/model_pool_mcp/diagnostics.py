@@ -9,7 +9,7 @@ PACKAGES = (
     "huggingface-hub", "safetensors", "docling", "docling-core", "docling-ibm-models",
     "docling-parse", "pypdfium2", "faster-whisper", "av", "ctranslate2",
     "onnxruntime", "numpy", "scikit-learn", "sympy", "z3-solver", "ortools",
-    "tree-sitter", "sqlglot", "ruff", "pillow"
+    "tree-sitter", "sqlglot", "ruff", "pillow","scipy","protobuf","psutil","mcp","pydantic"
 )
 
 def doctor():

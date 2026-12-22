@@ -2,7 +2,7 @@
 
 Standalone, local-first intelligence service for applications and AI agents. Consumers request **capabilities**, not model names. The service resolves specialized providers behind a stable MCP/CLI contract. This is not a new LLM router, chatbot, knowledge store, or inference engine.
 
-**Status: experimental full profile (0.2.1)** — software and MCP protocol smoke tests can run without model weights; the original three models passed local smoke tests; SQL, exact linear systems, selection optimization and simple forecasting also passed initial local tests; other new providers and broader hardware/quality qualification are pending. Python 3.11–3.13 on Linux, CPU-first. No changes to Coucou or Tesy.
+**Experimental profile 0.3.0** for Python 3.11–3.13 on Linux. See the [local evaluation](docs/evaluation.md) for measured results and failed cases. The full catalog contains twelve artifacts. Optional local Ollama synthesis stays disabled unless both the operator and the caller opt in.
 
 ## Quick start (Fedora / Linux)
 
@@ -52,10 +52,24 @@ Launch `.venv/bin/model-pool-mcp` as a stdio MCP subprocess. This is a JSON-RPC 
 | rerank | Relevance ordering of supplied passages |
 | inspect_python | AST syntax, imports and symbols; never executes code |
 
-`analyze` does not interpret arbitrary prompts like a chat LLM; unknown intent or missing fields returns an explicit error. Multiple matching capabilities execute sequentially against supplied inputs, not an autonomous agent. If no rule matches, the new experimental NLI planner may classify the prompt among input-compatible capabilities; it abstains on low or marginal scores. The model pool selects providers without a consumer model override.
+`analyze` does not interpret arbitrary prompts like a chat LLM; unknown intent or missing fields returns an explicit error. Matching capabilities execute sequentially. A claim accompanied by a query and passages can use a reranker to select evidence. If no rule matches, the new experimental NLI planner may classify the prompt among input-compatible capabilities; it abstains on low or marginal scores. The model pool selects providers without a consumer model override.
+
+## Additional operations
+
+```bash
+.venv/bin/model-pool run < examples/extended/evidence.json
+.venv/bin/model-pool run < examples/extended/bayesian.json
+.venv/bin/model-pool file analyze_video film.mp4 --query "yellow background" --seconds 60
+.venv/bin/model-pool file embed_image photo.jpg --query "an astronaut"
+.venv/bin/model-pool file detect_objects photo.jpg
+```
+
+For an existing full 0.2.1 store, run `bash scripts/setup.sh` to refresh the project environment and add the two vision models. The `vision` profile alone supports CLIP and YOLOS. Use `full` for video with OCR and speech. FFmpeg CLI and espeak-ng are needed only to generate benchmark fixtures. Video decoding uses PyAV.
+
+The [operation contract](docs/operations.md) describes selection, evidence provenance, partial failures, file limits, Bayesian rates, seasonal forecasting and local assistance.
 
 ## Resource policy
-Default CPU-only, one isolated operation at a time per MODEL_POOL_HOME, one process per capability. The operating system releases worker memory at exit. Model selection checks estimated peak memory and available host RAM; estimates are **not measured limits** or a guarantee against OOM (other processes, cgroups and download overhead can change availability). Each operation has a timeout. No automatic fallback across incompatible embedding representations.
+Default CPU-only, one isolated operation at a time per MODEL_POOL_HOME, one process per capability. The operating system releases worker memory at exit. Admission checks estimated peak memory, host RAM and visible cgroup v2 limits. A watchdog samples process-tree RSS and remaining headroom every 80 ms. The worker group is killed on timeout or detected excess. These estimates are **not measured limits** or a guarantee against OOM (other processes, cgroups and download overhead can change availability). Each operation has a timeout. No automatic fallback across incompatible embedding representations.
 
 | Environment variable | Default |
 | --- | --- |
@@ -63,7 +77,7 @@ Default CPU-only, one isolated operation at a time per MODEL_POOL_HOME, one proc
 | MODEL_POOL_MAX_ESTIMATED_MIB | 6000 |
 | MODEL_POOL_RESERVE_MIB | 2048 |
 | MODEL_POOL_THREADS | 2 |
-| MODEL_POOL_TIMEOUT_SECONDS | 60 per core operation, 180 for documents/NER/audio |
+| MODEL_POOL_TIMEOUT_SECONDS | 60 per core operation, 180 for documents/NER/audio, video 60 + twice the requested seconds capped at 600 |
 
 Inputs are bounded and models reject sequences over 512 tokens rather than silently truncating. NLI and reranking scores are not calibrated truth probabilities. Embedding representation identity includes model revision; rebuild indexes if identity changes.
 

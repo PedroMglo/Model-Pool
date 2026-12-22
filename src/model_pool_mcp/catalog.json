@@ -235,6 +235,54 @@
       "installable": true,
       "status": "experimental",
       "notes": "Multilingual Whisper base native CTranslate2 binary; int8 compute."
+    },
+    {
+      "id": "clip-int8",
+      "source": "Xenova/clip-vit-base-patch32",
+      "files": [
+        "config.json",
+        "preprocessor_config.json",
+        "onnx/text_model_quantized.onnx",
+        "onnx/vision_model_quantized.onnx",
+        "tokenizer.json"
+      ],
+      "capabilities": [
+        "embed_image"
+      ],
+      "engine": "vision-onnx-cpu",
+      "estimated_peak_mib": 1500,
+      "installable": true,
+      "status": "experimental",
+      "languages": [
+        "multilingual",
+        "pt",
+        "en"
+      ],
+      "license": "MIT",
+      "notes": "Image inference. Use English CLIP queries."
+    },
+    {
+      "id": "yolos-int8",
+      "source": "Xenova/yolos-tiny",
+      "files": [
+        "config.json",
+        "preprocessor_config.json",
+        "onnx/model_quantized.onnx"
+      ],
+      "capabilities": [
+        "detect_objects"
+      ],
+      "engine": "vision-onnx-cpu",
+      "estimated_peak_mib": 1500,
+      "installable": true,
+      "status": "experimental",
+      "languages": [
+        "multilingual",
+        "pt",
+        "en"
+      ],
+      "license": "Apache-2.0",
+      "notes": "Image inference. Use English CLIP queries."
     }
   ]
 }

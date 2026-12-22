@@ -16,8 +16,8 @@ def benchmark(request, repeat):
         result = execute(request)
         sample = {"wall_ms": round((time.monotonic() - start) * 1000),
                   "status": result["status"]}
-        if result["status"] == "ok":
-            sample["operations"] = [{k: op[k] for k in ("capability", "elapsed_ms", "provenance", "peak_worker_rss_kib")}
+        if result["status"] in ("ok","partial"):
+            sample["operations"] = [{k: op[k] for k in ("capability", "elapsed_ms", "provenance", "peak_worker_rss_kib", "peak_tree_rss_kib", "timings")}
                                     for op in result["operations"]]
         else:
             sample["error_code"] = result["error"]["code"]
@@ -33,5 +33,5 @@ def benchmark(request, repeat):
             "p95_wall_ms": percentile(times, .95) if times else None,
             "max_worker_rss_mib": round(max(peaks) / 1024, 2) if peaks else None,
             "samples": samples,
-            "limitations": ["Every run loads a new worker. Worker peak RSS excludes the parent and other processes.",
+            "limitations": ["Every run loads a new worker. Tree RSS sampled every 80 ms, excludes the caller and can count shared pages twice.",
                             "No VRAM or quality measurement; not a hard memory cap."]}

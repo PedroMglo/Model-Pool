@@ -1,4 +1,6 @@
-# Experimental full capability profile (0.2.1)
+# Historical full capability profile (0.2.1)
+
+For 0.3.0 see the [operation changes](operations.md) and [local evaluation](evaluation.md). The installation cache now defaults to the internal user store.
 
 This release extends the *standalone* MCP. Coucou integration remains dormant until Pedro explicitly authorizes it. No router, runtime replacement, or changes to Paperless.
 

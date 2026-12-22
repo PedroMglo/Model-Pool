@@ -4,7 +4,6 @@ import sys
 import os
 import base64
 from pathlib import Path
-from .catalog import catalog
 from .contracts import PoolError, Request
 from .provision import install_many, plan_install, verify_artifacts
 from .service import discover, execute, execution_slot
@@ -22,8 +21,11 @@ def main():
     plan = sub.add_parser("plan", help="Resolve sizes and check storage before downloading weights")
     plan.add_argument("models", nargs="+")
     file = sub.add_parser("file",help="Send an explicitly selected local file to a capability")
-    file.add_argument("capability",choices=["analyze_document","ocr","transcribe"])
+    file.add_argument("capability",choices=["analyze_document","ocr","transcribe","embed_image","detect_objects","analyze_video","read_page"])
     file.add_argument("path")
+    file.add_argument("--page",type=int,default=1)
+    file.add_argument("--query")
+    file.add_argument("--seconds",type=int,default=180)
     file.add_argument("--language",choices=["pt","en","multilingual"],default="multilingual")
     verify = sub.add_parser("verify", help="Verify installed artifact SHA-256 against local manifest")
     verify.add_argument("model")
@@ -54,10 +56,20 @@ def main():
                 response["status"] = response["storage"]["status"]
         elif args.command == "file":
             path = Path(args.path)
+            if args.capability=="read_page":
+                from .service import page_file
+                response=page_file(path,args.page,args.language,args.debug)
+                print(json.dumps(response,ensure_ascii=False))
+                return 0
+            if args.capability=="analyze_video":
+                from .service import video_file
+                response=video_file(path,args.language,args.query,args.seconds,args.debug)
+                print(json.dumps(response,ensure_ascii=False))
+                return 0
             if path.stat().st_size > 16*1024**2:
                 raise PoolError("invalid_input","File exceeds 16 MiB")
             response = execute(Request(capabilities=[args.capability],language=args.language,
-                inputs={"file_b64":base64.b64encode(path.read_bytes()).decode(),"file_type":path.suffix.lower().lstrip(".")}), diagnostics=args.debug)
+                inputs={"query":args.query,"file_b64":base64.b64encode(path.read_bytes()).decode(),"file_type":path.suffix.lower().lstrip(".")}), diagnostics=args.debug)
         elif args.command == "verify":
             with execution_slot():
                 response = verify_artifacts(args.model)

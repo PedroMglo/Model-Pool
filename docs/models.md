@@ -12,6 +12,8 @@ The packaged JSON catalog is the source of truth for current candidates. The fir
 | docling-heron + docling-tableformer | Docling Heron + TableFormer FAST | PDF layout/table | CPU Docling | provisionable, unqualified |
 | tesseract-fast | official tessdata_fast por/eng | OCR | CPU Tesseract | provisionable, unqualified |
 | whisper-base | Systran/faster-whisper-base | transcription | CTranslate2 CPU int8 | provisionable, unqualified |
+| clip-int8 | [Xenova CLIP ViT B/32](https://huggingface.co/Xenova/clip-vit-base-patch32) | Image embeddings and image-text cosine | ONNX CPU | experimental |
+| yolos-int8 | [Xenova YOLOS Tiny](https://huggingface.co/Xenova/yolos-tiny) | COCO detection | ONNX CPU | experimental |
 
 Source model cards and repository licenses must be reviewed before sharing weights. We do not redistribute them. At install time the exact publisher commit is recorded rather than relying on a mutable branch during inference. Local SHA-256 manifests can detect subsequent changes via the admin verify command. Publisher-signed integrity, signed catalog and upgrade workflow are follow-up items.
 

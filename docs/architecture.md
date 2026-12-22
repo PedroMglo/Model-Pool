@@ -18,9 +18,9 @@ flowchart TD
 ```
 
 - MCP is a transport; the service owns capability resolution and execution.
-- The caller may choose a capability, never weights or engine. In v0.1 deterministic multilingual intent patterns are deliberately limited; no LLM decides which model to load. Unknown intents abstain. Composed requests are bounded and sequential; stop on first failure, no partial success claimed.
+- The caller may choose a capability, never weights or engine. In v0.1 deterministic multilingual intent patterns are deliberately limited; no LLM decides which model to load. Unknown intents abstain. Composed requests are bounded and sequential; stop on first failure by default. See [composition semantics](operations.md).
 - The catalog is shipped with the package. Model entries are not production-qualified until benchmarked; explicit local installation admits experimental providers for testing. Model revision, source and engine accompany outputs. No silent substitution for an embedding representation.
-- Use prebuilt ONNX graphs through ONNX Runtime CPU with native tokenizers; no Torch dependency for MVP. PyTorch, GLiNER, scikit-learn, Docling, OCR, existing Ollama/Tesy/vLLM interfaces are later candidates, not implemented providers. Existing LLM routing and runtimes remain untouched.
+- Core and visual embeddings use ONNX CPU. Torch is confined to the NER and document extras. Optional loopback assistance consumes compact operation results. No other project is a runtime dependency.
 - No arbitrary local file reads, external URLs, remote code or dynamic plugins from consumers. The admin CLI resolves approved catalog sources and downloads exact artifact paths; serving is offline and local stdio. Trusted local operator/model artifacts are the trust boundary.
 - Execution isolation is subprocess lifetime, not a sandbox. Linux advisory lock coordinates pool calls sharing the same home; no hard memory limit or cross-application scheduler. Timeout is per step, not a guaranteed end-to-end deadline. No persistence of requests; use caution with logs of third-party packages.
 
