@@ -83,10 +83,10 @@ See [HPC tools, credentials and recovery](docs/hpc-mcp.md).
 ```bash
 ssh -NT -o ExitOnForwardFailure=yes \
   -F ~/Projects/contabo-vps-base/private/ssh_config \
-  -L 127.0.0.1:8893:127.0.0.1:8890 pedrolabs-prd
+  -L 127.0.0.1:8890:127.0.0.1:8890 pedrolabs-prd
 ```
 
-Keep the SSH session open and go to [the HPC dashboard](http://127.0.0.1:8893/).
+Keep the SSH session open and go to [the HPC dashboard](http://127.0.0.1:8890/).
 The dashboard uses the VPS task history and identifies estimated balances.
 Colab refreshes access automatically. Modal Starter requires a current billing
 observation to admit new allocations. The [operator guide](docs/hpc-mcp.md#usage-and-limits)
