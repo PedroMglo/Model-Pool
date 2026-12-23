@@ -26,7 +26,10 @@ def make_documents(out: Path):
         draw.text((100, 120 + 130 * index), line, fill="black", font=font)
     image.save(out / "ocr.png")
     image.save(out / "scanned.pdf", resolution=150)
+    make_native_pdf(out / "native.pdf")
 
+
+def make_native_pdf(path: Path):
     # Minimal, one-page PDF with selectable text and valid cross-reference table.
     stream = b"BT /F1 24 Tf 72 720 Td (MODEL POOL TEST) Tj 0 -45 Td (Total: 123.45 EUR) Tj ET"
     objects = [
@@ -40,7 +43,7 @@ def make_documents(out: Path):
         + stream
         + b"\nendstream",
     ]
-    write_pdf(out / "native.pdf", objects)
+    write_pdf(path, objects)
 
 
 def write_pdf(path, objects):

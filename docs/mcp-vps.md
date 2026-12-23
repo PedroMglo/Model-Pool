@@ -6,13 +6,17 @@ fixadas do perfil de ferramentas e o instalador. O acesso em produção usa
 o transporte MCP stdio pela ligação SSH privada existente. O instalador
 usa a conta de operação, sem privilégios de root.
 
-O perfil inclui os runtimes do catálogo ONNX em CPU e as dependências
-das ferramentas de código, matemática e folhas de cálculo. Os pesos
-especializados e o estado persistente vivem em
+O perfil inclui os runtimes do catálogo ONNX em CPU, das ferramentas de
+código, matemática e folhas de cálculo, PDFium para PDF nativo, Pillow e
+PyAV para leitura de media, faster-whisper para ASR e o adaptador psycopg
+com libpq. Os pesos especializados e o estado persistente vivem em
 `~/.local/share/model-pool-mcp`, fora da release. As capacidades de outros
 perfis continuam a depender dos respetivos pacotes, executáveis e pesos
 locais. O comando de produção inicia o servidor stdio, com a assistência
-generativa desativada. [Arquitetura](architecture.md) · [Operação do MCP](operations.md)
+generativa desativada. O OCR exige Tesseract e dados de idioma no anfitrião.
+As operações de transcrição, visão e layout requerem os pesos do respetivo
+perfil. O provider PostgreSQL exige configuração privada e uma role dedicada
+de leitura na projeção aprovada. [Arquitetura](architecture.md) · [Operação do MCP](operations.md) · [Provider PostgreSQL](knowledge.md#provider-based-evidence)
 
 ## Publicar e instalar
 
@@ -38,7 +42,9 @@ scripts/deploy_mcp_vps.sh RUN_ID COMMIT CONFIG_SSH ALIAS_VPS
 A instalação na VPS exige Python 3.13 com `venv` e `ensurepip`, além de
 `tar`, `sha256sum` e `flock`. O ambiente é criado no diretório final a
 partir dos wheels do artefacto. O teste de arranque inicializa uma sessão
-MCP, lista ferramentas e chama uma operação nativa sobre valores sintéticos.
+MCP, lista ferramentas e verifica estatísticas, leitura de PDF nativo e
+metadados WAV em fixtures sintéticas. Também carrega as dependências
+nativas de ASR e PostgreSQL sem contactar a base ou carregar modelos.
 Só depois é ativado o apontador `current` numa operação atómica. O script
 regista a ativação no ambiente `mcp-vps` do GitHub Deployments e só marca
 sucesso após a validação na VPS. O GitHub
