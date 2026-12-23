@@ -68,6 +68,7 @@ class Workload(Contract):
     semantics: Slug | None = None
     precision: Slug | None = None
     representation: Slug | None = None
+    input_sha256: Annotated[str, Field(pattern=r"^[a-f0-9]{64}$")] | None = None
 
 
 EmbeddingTokenCount = Annotated[int, Field(ge=1, le=512, strict=True)]
@@ -517,6 +518,17 @@ class SlabMeasurement(Contract):
         return abs(final.transmitted / final.samples - SLAB_REFERENCE) <= self.tolerance
 
 
+Similarity = Annotated[float, Field(ge=-1.00001, le=1.00001)]
+SimilarityRow = Annotated[tuple[Similarity, ...], Field(min_length=2, max_length=32)]
+
+
+class VectorMeasurement(Contract):
+    hardware: Literal["Tesla T4", "NVIDIA T4"]
+    computation_ms: NonNegative
+    pipeline_ms: NonNegative
+    similarities: Annotated[tuple[SimilarityRow, ...], Field(min_length=2, max_length=32)]
+
+
 class Receipt(Contract):
     schema_version: Literal["1.0.0"] = "1.0.0"
     source: Literal["local-worker", "synthetic", "provider-pilot"]
@@ -577,6 +589,7 @@ class Receipt(Contract):
     notebook_measurement: NotebookMeasurement | None = None
     tensor_measurement: TensorProbeMeasurement | None = None
     tensor_capacity_measurement: TensorCapacityMeasurement | None = None
+    vector_measurement: VectorMeasurement | None = None
     embedding_measurement: EmbeddingProbeMeasurement | None = None
     slab_measurement: SlabMeasurement | None = None
     credit: CreditReservation | None = None
@@ -590,6 +603,17 @@ class Receipt(Contract):
 
     @model_validator(mode="after")
     def check_invariants(self):
+        if self.vector_measurement is not None and (
+            self.source != "provider-pilot"
+            or self.target is None
+            or not self.owned
+            or self.outcome != "completed"
+            or self.workload.capability != "vector-similarity"
+            or self.workload.input_sha256 is None
+            or len(self.vector_measurement.similarities) != self.workload.size
+            or any(len(row) != self.workload.size for row in self.vector_measurement.similarities)
+        ):
+            raise ValueError("Vector similarities require a matching completed GPU attempt")
         if self.slab_measurement is not None and (
             self.source != "local-worker"
             or self.target is None
@@ -766,6 +790,7 @@ class Receipt(Contract):
                 self.notebook_measurement,
                 self.tensor_measurement,
                 self.tensor_capacity_measurement,
+                self.vector_measurement,
                 self.embedding_measurement,
             )
         )

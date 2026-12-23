@@ -10,11 +10,13 @@ from model_pool_mcp.compute.contracts import (
     CreditReservation,
     Target,
     TensorCapacityMeasurement,
+    VectorMeasurement,
     utcnow,
 )
 from model_pool_mcp.compute.credits import (
     CPU_CORES,
     CREATE_SECONDS,
+    CreditsExhausted,
     MEMORY_MIB,
     SANDBOX_SECONDS,
     check_budget,
@@ -22,7 +24,7 @@ from model_pool_mcp.compute.credits import (
 )
 from model_pool_mcp.compute.lifecycle import DurableAttempt, external_slot
 from model_pool_mcp.compute.modal_transport import _recover, _release, workspace_name
-from scripts import t4_capacity_probe
+from scripts import t4_capacity_probe, t4_vector_workload
 from scripts.t4_pilot_fixture import (
     fixture_source,
     measure_fixture,
@@ -37,7 +39,7 @@ IMAGE = (
 LOG = logging.getLogger(__name__)
 
 
-async def run(modal, ledger, account_ref, *, size=None, workspace=None):
+async def run(modal, ledger, account_ref, *, size=None, workspace=None, dispatch_id=None, client=None):
     """Run the pinned fixture in a single non-detached, operator-approved App."""
     return await _run(
         modal,
@@ -50,19 +52,35 @@ async def run(modal, ledger, account_ref, *, size=None, workspace=None):
         lambda stdout, assigned: measure_fixture(
             stdout, "modal-sandbox", assigned, size
         ),
+        dispatch_id=dispatch_id,
+        client=client,
     )
 
 
-async def run_capacity(modal, ledger, account_ref, *, workspace):
+async def run_capacity(modal, ledger, account_ref, *, workspace, dispatch_id=None, client=None):
     """Run the one fixed, operator-approved capacity experiment."""
     if not workspace:
         raise ValueError("A capacity pilot requires a verified billing workspace")
     return await _run(
-        modal, ledger, account_ref, workspace, *t4_capacity_probe.prepare()
+        modal, ledger, account_ref, workspace, *t4_capacity_probe.prepare(),
+        dispatch_id=dispatch_id,
+        client=client,
     )
 
 
-async def _run(modal, ledger, account_ref, workspace, workload, code, decide, measure):
+async def run_similarity(modal, ledger, account_ref, *, batch, workspace, dispatch_id, client=None):
+    """Execute a validated vector batch in one budget-gated Sandbox."""
+    return await _run(
+        modal, ledger, account_ref, workspace, *t4_vector_workload.prepare(batch),
+        dispatch_id=dispatch_id,
+        client=client,
+    )
+
+
+async def _run(
+    modal, ledger, account_ref, workspace, workload, code, decide, measure, *,
+    dispatch_id=None, client=None,
+):
     target = Target(
         provider_id="modal",
         plan_id="starter",
@@ -71,12 +89,15 @@ async def _run(modal, ledger, account_ref, workspace, workload, code, decide, me
         hardware="tesla-t4",
         account_ref=account_ref,
     )
-    request_id = uuid4().hex
+    request_id = dispatch_id or uuid4().hex
     tag = uuid4().hex
     name = "model-pool-hpc-" + tag
+    decision = decide(target)
+    connection = {"client": client} if client is not None else {}
     with external_slot(ledger):
         attempt = DurableAttempt(
-            ledger, request_id, 0, workload, source="provider-pilot"
+            ledger, request_id, 0, workload, source="provider-pilot",
+            attempt_id=dispatch_id, decision=decision if dispatch_id is not None else None,
         )
         amount = pilot_reserve_cents()
 
@@ -87,7 +108,6 @@ async def _run(modal, ledger, account_ref, workspace, workload, code, decide, me
                 )
             check_budget(db, account_ref, amount)
 
-        decision = decide(target)
         try:
             attempt.update(
                 decision=decision,
@@ -95,22 +115,22 @@ async def _run(modal, ledger, account_ref, workspace, workload, code, decide, me
                 credit=CreditReservation(reserved_cents=amount, reserved_at=utcnow()),
                 guard=reserve,
             )
-        except (RuntimeError, ValueError):
+        except (RuntimeError, ValueError) as error:
             attempt.update(
                 decision=decision,
                 credit=None,
                 state="final",
                 outcome="refused",
-                error_code="admission-gate",
+                error_code="credits-exhausted" if isinstance(error, CreditsExhausted) else "admission-gate",
                 ended_at=attempt.stamp(),
             )
             raise
         try:
-            if workspace is not None and await workspace_name(modal) != workspace:
+            if workspace is not None and await workspace_name(modal, **connection) != workspace:
                 raise ValueError(
                     "Authenticated Modal workspace differs from approved billing scope"
                 )
-            async with modal.App(name).run.aio(detach=False) as app:
+            async with modal.App(name).run.aio(detach=False, **connection) as app:
                 image = modal.Image.from_registry(IMAGE)
                 attempt.update(
                     recovery={"app_id": app.app_id, "tag": tag, "workspace": workspace},
@@ -124,7 +144,7 @@ async def _run(modal, ledger, account_ref, workspace, workload, code, decide, me
                     ),
                 )
                 return await _execute(
-                    modal, app, attempt, target, image, code, measure, tag, workspace
+                    modal, app, attempt, target, image, code, measure, tag, workspace, **connection
                 )
         finally:
             # A failed App connection or budget recheck did not send Sandbox.create.
@@ -138,13 +158,13 @@ async def _run(modal, ledger, account_ref, workspace, workload, code, decide, me
                 )
 
 
-async def _execute(modal, app, attempt, target, image, code, measure, tag, workspace):
+async def _execute(modal, app, attempt, target, image, code, measure, tag, workspace, **connection):
     requested = monotonic()
     tags = {"model-pool-pilot": tag}
     sandbox = None
     assigned = started = None
     outcome, error_code = "failed", None
-    measurement = capacity_measurement = pipeline_ms = None
+    measurement = capacity_measurement = vector_measurement = pipeline_ms = None
 
     def record_assignment():
         attempt.update(
@@ -175,6 +195,7 @@ async def _execute(modal, app, attempt, target, image, code, measure, tag, works
                 idle_timeout=60,
                 block_network=True,
                 tags=tags,
+                **connection,
             )
         assigned = monotonic()
         record_assignment()
@@ -191,6 +212,8 @@ async def _execute(modal, app, attempt, target, image, code, measure, tag, works
         result, pipeline_ms = measure(stdout, (assigned - requested) * 1000)
         if isinstance(result, TensorCapacityMeasurement):
             capacity_measurement = result
+        elif isinstance(result, VectorMeasurement):
+            vector_measurement = result
         else:
             measurement = result
         outcome = "completed"
@@ -205,7 +228,7 @@ async def _execute(modal, app, attempt, target, image, code, measure, tag, works
     finally:
         elapsed_ms = (monotonic() - started) * 1000 if started is not None else None
         if sandbox is None:
-            sandbox = await _recover(modal, app.app_id, tags)
+            sandbox = await _recover(modal, app.app_id, tags, **connection)
             if sandbox is not None:
                 assigned = monotonic()
                 try:
@@ -228,6 +251,7 @@ async def _execute(modal, app, attempt, target, image, code, measure, tag, works
                 worker_pipeline_ms=pipeline_ms,
                 notebook_measurement=measurement,
                 tensor_capacity_measurement=capacity_measurement,
+                vector_measurement=vector_measurement,
             )
             checkpoint = attempt.receipt.sequence
         except Exception as error:  # noqa: BLE001 - cleanup still runs after storage failure
@@ -240,7 +264,7 @@ async def _execute(modal, app, attempt, target, image, code, measure, tag, works
             release_requested_at = attempt.stamp()
             teardown_start = monotonic()
             LOG.info("Terminating the owned Modal Sandbox and checking its final state")
-            confirmed = await _release(modal, sandbox)
+            confirmed = await _release(modal, sandbox, **connection)
             teardown_ms = (monotonic() - teardown_start) * 1000
             release_status = "confirmed" if confirmed else "unknown"
             if confirmed:
@@ -272,5 +296,6 @@ async def _execute(modal, app, attempt, target, image, code, measure, tag, works
             worker_pipeline_ms=pipeline_ms,
             notebook_measurement=measurement,
             tensor_capacity_measurement=capacity_measurement,
+            vector_measurement=vector_measurement,
         )
     return attempt.receipt

@@ -22,11 +22,13 @@ from model_pool_mcp.compute.contracts import (
     Target,
     TensorCapacityMeasurement,
     TensorProbeMeasurement,
+    VectorMeasurement,
     utcnow,
 )
 from model_pool_mcp.compute.lifecycle import DurableAttempt, external_slot
+from model_pool_mcp.compute.hour_budget import HoursExhausted, check_colab_hours
 from model_pool_mcp.compute.recovery import colab_assignment_id
-from scripts import colab_tensor_fixture, e5_pilot_fixture, t4_capacity_probe
+from scripts import colab_tensor_fixture, e5_pilot_fixture, t4_capacity_probe, t4_vector_workload
 from scripts.t4_pilot_fixture import (
     fixture_source,
     measure_fixture,
@@ -47,7 +49,10 @@ def _measure(result, identity, assignment_ms, measure):
     return measure(result["stdout"], assignment_ms)
 
 
-async def run(session, ledger, account_ref, *, size=None, credential_scope=None):
+async def run(
+    session, ledger, account_ref, *, size=None, credential_scope=None, dispatch_id=None,
+    budget_hours=None,
+):
     """Run one reviewed fixture with an authenticated, operator-approved MCP session."""
     target = Target(
         provider_id="google-colab",
@@ -65,16 +70,39 @@ async def run(session, ledger, account_ref, *, size=None, credential_scope=None)
         fixture_source(size),
         credential_scope,
         profile="t4",
+        dispatch_id=dispatch_id,
+        budget_hours=budget_hours,
         measure=lambda stdout, assignment: measure_fixture(
             stdout, "colab-remote-mcp", assignment, size
         ),
     )
 
 
-async def run_capacity(session, ledger, account_ref, *, credential_scope):
+async def run_capacity(
+    session, ledger, account_ref, *, credential_scope, dispatch_id=None, budget_hours=None
+):
     """Run the same reviewed capacity fixture on one Colab Free T4."""
     if not credential_scope:
         raise ValueError("This pilot requires a credential scope for recovery")
+    fixture = await asyncio.to_thread(t4_capacity_probe.prepare)
+    return await _run_prepared_t4(
+        session, ledger, account_ref, credential_scope, dispatch_id, fixture, budget_hours
+    )
+
+
+async def run_similarity(
+    session, ledger, account_ref, *, batch, credential_scope, dispatch_id, budget_hours=None
+):
+    """Execute a validated vector batch through the same owned T4 lifecycle."""
+    if not credential_scope:
+        raise ValueError("This pilot requires a credential scope for recovery")
+    return await _run_prepared_t4(
+        session, ledger, account_ref, credential_scope, dispatch_id,
+        t4_vector_workload.prepare(batch), budget_hours,
+    )
+
+
+async def _run_prepared_t4(session, ledger, account_ref, credential_scope, dispatch_id, fixture, budget_hours):
     target = Target(
         provider_id="google-colab",
         plan_id="free",
@@ -83,7 +111,7 @@ async def run_capacity(session, ledger, account_ref, *, credential_scope):
         hardware="tesla-t4",
         account_ref=account_ref,
     )
-    workload, source, decide, measure = await asyncio.to_thread(t4_capacity_probe.prepare)
+    workload, source, decide, measure = fixture
     return await _run(
         session,
         ledger,
@@ -92,6 +120,8 @@ async def run_capacity(session, ledger, account_ref, *, credential_scope):
         source,
         credential_scope,
         profile="t4",
+        dispatch_id=dispatch_id,
+        budget_hours=budget_hours,
         measure=measure,
     )
 
@@ -206,6 +236,8 @@ async def _run(
     *,
     profile: ColabProfile,
     measure,
+    dispatch_id=None,
+    budget_hours=None,
 ):
     created_at = utcnow()
     target = decision.selection.target
@@ -214,11 +246,13 @@ async def _run(
     session = ObservedColabSession(session)
     attempt = DurableAttempt(
         ledger,
-        uuid4().hex,
+        dispatch_id or uuid4().hex,
         0,
         workload,
         source="provider-pilot",
         created_at=created_at,
+        attempt_id=dispatch_id,
+        decision=decision if dispatch_id is not None else None,
     )
     submitted = False
     try:
@@ -235,6 +269,8 @@ async def _run(
                 raise RuntimeError(
                     "An unresolved pilot needs reconciliation before allocating again"
                 )
+            if budget_hours is not None:
+                check_colab_hours(ledger, target.account_ref, budget_hours)
             if await _lookup(session, plan) is not None:
                 raise ValueError("The generated runtime name is already in use")
             attempt.update(
@@ -265,7 +301,7 @@ async def _run(
                     decision=decision,
                     state="final",
                     outcome=outcome,
-                    error_code=f"colab-preflight-{outcome}",
+                    error_code="local-hours-budget-exhausted" if isinstance(error, HoursExhausted) else f"colab-preflight-{outcome}",
                     ended_at=attempt.stamp(),
                     **session.timings(),
                 )
@@ -311,6 +347,7 @@ async def _execute(session, attempt, plan, target, code, measure):
         None
     )
     capacity_measurement = None
+    vector_measurement = None
     execution_started = None
 
     def record_assignment():
@@ -353,6 +390,8 @@ async def _execute(session, attempt, plan, target, code, measure):
             capacity_measurement = measurement
         elif isinstance(measurement, EmbeddingProbeMeasurement):
             embedding_measurement = measurement
+        elif isinstance(measurement, VectorMeasurement):
+            vector_measurement = measurement
         else:
             notebook_measurement = measurement
         outcome = "completed"
@@ -409,6 +448,7 @@ async def _execute(session, attempt, plan, target, code, measure):
                 tensor_measurement=tensor_measurement,
                 tensor_capacity_measurement=capacity_measurement,
                 embedding_measurement=embedding_measurement,
+                vector_measurement=vector_measurement,
                 **session.timings(),
             )
             checkpoint = attempt.receipt.sequence
@@ -457,6 +497,7 @@ async def _execute(session, attempt, plan, target, code, measure):
             tensor_measurement=tensor_measurement,
             tensor_capacity_measurement=capacity_measurement,
             embedding_measurement=embedding_measurement,
+            vector_measurement=vector_measurement,
             **session.timings(),
         )
     return attempt.receipt

@@ -55,8 +55,13 @@ def colab_assignment_id(plan):
     return hashlib.sha256(plan.runtime_name.encode()).hexdigest()[:32]
 
 
-def colab_credential_scope(quota_project, token):
-    return hashlib.sha256(f"{quota_project}\0{token}".encode()).hexdigest()
+def colab_credential_scope(quota_project, token, *, refresh_grant=None):
+    identity = (
+        f"refresh-grant\0{quota_project}\0{refresh_grant}"
+        if refresh_grant
+        else f"{quota_project}\0{token}"
+    )
+    return hashlib.sha256(identity.encode()).hexdigest()
 
 
 async def _colab(client, receipt, handle, credential_scope):
@@ -87,10 +92,13 @@ async def _colab(client, receipt, handle, credential_scope):
     return ("present", colab_assignment_id(plan), lambda: _release(client, owned))
 
 
-async def _modal(client, receipt, handle):
+async def _modal(client, receipt, handle, **connection):
     from .modal_transport import _recover, _release, workspace_name
 
-    if handle.get("workspace") and await workspace_name(client) != handle["workspace"]:
+    if (
+        handle.get("workspace")
+        and await workspace_name(client, **connection) != handle["workspace"]
+    ):
         raise ValueError(
             "The authenticated Modal workspace differs from the original workspace"
         )
@@ -100,13 +108,14 @@ async def _modal(client, receipt, handle):
             client,
             handle["app_id"],
             {"model-pool-pilot": handle["tag"]},
+            **connection,
         )
         if sandbox is None:
             return "allocation-uncertain", None, None
         existing = sandbox.object_id
         handle = {**handle, "sandbox_id": existing}
     else:
-        sandbox = client.Sandbox.from_id(existing)
+        sandbox = client.Sandbox.from_id(existing, **connection)
     if (
         not isinstance(existing, str)
         or not existing.startswith("sb-")
@@ -120,11 +129,21 @@ async def _modal(client, receipt, handle):
         stopped = await sandbox.poll.aio() is not None
     if stopped:
         return "confirmed", assignment_id, handle
-    return "present", assignment_id, (handle, lambda: _release(client, sandbox))
+    return (
+        "present",
+        assignment_id,
+        (handle, lambda: _release(client, sandbox, **connection)),
+    )
 
 
 async def reconcile(
-    ledger, attempt_id, client, *, release=False, credential_scope=None
+    ledger,
+    attempt_id,
+    client,
+    *,
+    release=False,
+    credential_scope=None,
+    modal_client=None,
 ):
     """Observe the exact provider resource and mutate it only on explicit release."""
     with external_slot(ledger):
@@ -159,7 +178,10 @@ async def reconcile(
 
         call_timings = None
         if target.provider_id == "modal":
-            status, assignment, proof = await _modal(client, receipt, handle)
+            connection = {"client": modal_client} if modal_client is not None else {}
+            status, assignment, proof = await _modal(
+                client, receipt, handle, **connection
+            )
             if status == "present":
                 handle, cleanup = proof
             elif status == "confirmed":

@@ -16,25 +16,32 @@ MEMORY_MIB = 4096
 PRICING_SOURCE = "https://modal.com/pricing"
 
 
-def pilot_reserve_cents():
+class CreditsExhausted(ValueError):
+    """The available included credit cannot cover the required reservation."""
+
+
+def estimated_t4_usd_per_second():
     # Conservative rates include non-preemptible CPU/RAM and historical higher T4 pricing.
     # Price the entire creation, lifetime and cleanup budgets at full caps.
-    usd_per_second = (
+    return (
         Decimal("0.000164")
         + CPU_CORES * Decimal("0.00003942")
         + (Decimal(MEMORY_MIB) / 1024) * Decimal("0.00000667")
     )
+
+
+def pilot_reserve_cents():
     budget_seconds = (
         CREATE_SECONDS + SANDBOX_SECONDS + RELEASE_SECONDS + RECOVERY_LOOKUP_SECONDS
     )
     return int(
-        (budget_seconds * usd_per_second * 100).to_integral_value(
+        (budget_seconds * estimated_t4_usd_per_second() * 100).to_integral_value(
             rounding=ROUND_CEILING
         )
     )
 
 
-def check_budget(db, account_ref, amount, *, exclude_attempt=None):
+def starter_balance(db, account_ref, *, exclude_attempt=None):
     if not db.execute(
         "SELECT 1 FROM sqlite_master WHERE name='account_evidence'"
     ).fetchone():
@@ -79,9 +86,16 @@ def check_budget(db, account_ref, amount, *, exclude_attempt=None):
         facts.usage_limit_cents - facts.usage_cents,
         facts.displayed_credits_cents,
     )
-    if headroom < amount + pending:
-        raise ValueError("Insufficient unreserved Modal Starter credits")
-    return observation.observed_at
+    return observation.observed_at, facts, max(0, headroom - pending), pending
+
+
+def check_budget(db, account_ref, amount, *, exclude_attempt=None):
+    observed_at, _, remaining, _ = starter_balance(
+        db, account_ref, exclude_attempt=exclude_attempt
+    )
+    if remaining < amount:
+        raise CreditsExhausted("Insufficient unreserved Modal Starter credits")
+    return observed_at
 
 
 def confirm_billing(ledger, receipt, cents, observed_at):

@@ -172,7 +172,9 @@ def _billing(data):
 
 def _capacity(data):
     return (
-        _table(
+        '<p class="muted">Provider T4 hours cover assignments with observed and confirmed release. '
+        'The account quota below shows balances published by the provider.</p>'
+        + _table(
             (
                 "Source",
                 "Provider",
@@ -183,6 +185,8 @@ def _capacity(data):
                 "CPU core-h measured",
                 "Accelerator-h confirmed",
                 "Accelerator-h active measured",
+                "Provider T4-h observed",
+                "Provider GPU computation h",
             ),
             [
                 (
@@ -195,6 +199,8 @@ def _capacity(data):
                     r["measured_cpu_core_hours"],
                     r["confirmed_allocated_accelerator_hours"],
                     r["measured_active_accelerator_hours"],
+                    r["observed_provider_t4_hours"],
+                    r["measured_provider_computation_hours"],
                 )
                 for r in data["resource_usage"]
             ],
@@ -290,6 +296,17 @@ def _capacity(data):
         )
         + "<h2>Credit reservations and confirmed usage</h2>"
         + _billing(data)
+        + (
+            "<h2>HPC budget estimates</h2>"
+            '<p class="muted">Local hour budgets use a rolling seven-day window. '
+            'Estimates cover work recorded by this HPC ledger.</p>'
+            + _table(
+                ("Provider", "Account", "Local cap h", "Accounted h",
+                 "Estimated remaining h", "Official remaining h", "Unreserved USD"),
+                data["hpc_budget_rows"],
+                "No account budget observations.",
+            ) if "hpc_budget_rows" in data else ""
+        )
         + "<h2>Workspace billing observations</h2>"
         + _table(
             (
@@ -1096,7 +1113,7 @@ def render(data, view, params):
  · As of {_value(_stamp(data["as_of"]))}</p>{form}{body}</main></html>"""
 
 
-def make_server(ledger, port=8890):
+def make_server(ledger, port=8890, *, budget_rows=None, usage_view=None):
     class Handler(BaseHTTPRequestHandler):
         def setup(self):
             self.request.settimeout(2)
@@ -1119,7 +1136,11 @@ def make_server(ledger, port=8890):
                     raise ValueError
                 url = urlsplit(self.path)
                 view = url.path.removeprefix("/") or "overview"
-                if url.netloc or view not in (*dict(VIEWS), "benchmark-export", "portfolio", "portfolio-export"):
+                allowed = (
+                    ("overview", "capacity") if usage_view is not None
+                    else (*dict(VIEWS), "benchmark-export", "portfolio", "portfolio-export")
+                )
+                if url.netloc or view not in allowed:
                     self.send_error(404)
                     return
                 pairs = parse_qsl(url.query, max_num_fields=17, keep_blank_values=False)
@@ -1127,7 +1148,9 @@ def make_server(ledger, port=8890):
                 if len(params) != len(pairs):
                     raise ValueError
                 filename = None
-                if view in ("portfolio", "portfolio-export"):
+                if usage_view is not None:
+                    body, mime = usage_view(ledger, params), "text/html"
+                elif view in ("portfolio", "portfolio-export"):
                     studies = ledger.portfolios()
                     identity = params.get("study", studies[0][0] if studies else None)
                     if identity is not None and not fullmatch(r"[a-f0-9]{32}", identity):
@@ -1168,8 +1191,11 @@ def make_server(ledger, port=8890):
                     body, mime = export_slab(receipt, kind)
                     filename = f"absorbing-slab-{receipt.attempt_id}.{kind}"
                 else:
+                    data = report(ledger, params)
+                    if view == "capacity" and budget_rows is not None:
+                        data["hpc_budget_rows"] = budget_rows(ledger, data["filters"])
                     body, mime = (
-                        render(report(ledger, params), view, params),
+                        render(data, view, params),
                         "text/html",
                     )
                 result = body.encode()

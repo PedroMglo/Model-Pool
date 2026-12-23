@@ -11,7 +11,7 @@ from .local import target
 from .ledger import MAX_WINDOW_ROWS
 from .provider_profiles import profiles
 from .credits import PRICING_SOURCE, USABLE_CENTS
-from .phases import phases
+from .phases import observed_t4_usage, phases
 from .recovery import scope as attempt_target, unresolved as needs_reconciliation
 from .scientific import slab_result
 
@@ -233,6 +233,7 @@ def _measure(rows, start, end):
         "active_measurement_samples": len(complete_activity)
         if active is not None
         else 0,
+        **observed_t4_usage(rows, start, end),
         "notebook_pilots": sum(row.notebook_measurement is not None for row in counted),
         "tensor_pilots": sum(row.tensor_measurement is not None for row in counted),
         "embedding_pilots": sum(

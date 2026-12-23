@@ -498,6 +498,10 @@ def record(ledger, receipt):
         LOG.warning("Compute receipt unavailable (%s)", type(exc).__name__)
 
 
+class DuplicateDispatch(RuntimeError):
+    """A provider dispatch already owns this attempt ID."""
+
+
 class Attempt:
     def __init__(
         self,
@@ -509,18 +513,24 @@ class Attempt:
         source="local-worker",
         created_at=None,
         job_id=None,
+        attempt_id=None,
+        decision=None,
     ):
         self.ledger = ledger
         self.receipt = Receipt(
             source=source,
             request_id=request_id,
             job_id=job_id or uuid4().hex,
-            attempt_id=uuid4().hex,
+            attempt_id=attempt_id or uuid4().hex,
             operation_index=operation_index,
             workload=workload,
             created_at=created_at or utcnow(),
+            decision=decision,
         )
-        record(self.ledger, self.receipt)
+        if attempt_id is None:
+            record(self.ledger, self.receipt)
+        elif not self.ledger.save(self.receipt):
+            raise DuplicateDispatch("The dispatch was already recorded")
 
     def update(self, *, persist=True, **changes):
         self.receipt = self.receipt.model_copy(

@@ -8,14 +8,14 @@ from .credits import RECOVERY_LOOKUP_SECONDS
 LOG = logging.getLogger(__name__)
 
 
-async def workspace_name(modal):
+async def workspace_name(modal, **connection):
     async with asyncio.timeout(15):
-        workspace = modal.Workspace.from_context()
+        workspace = modal.Workspace.from_context(**connection)
         await workspace.hydrate.aio()
         return workspace.name
 
 
-async def _release(modal, sandbox):
+async def _release(modal, sandbox, **connection):
     for _ in range(2):
         try:
             async with asyncio.timeout(20):
@@ -27,7 +27,7 @@ async def _release(modal, sandbox):
             )
         try:
             async with asyncio.timeout(15):
-                check = modal.Sandbox.from_id(sandbox.object_id)
+                check = modal.Sandbox.from_id(sandbox.object_id, **connection)
                 if (
                     check.object_id == sandbox.object_id
                     and await check.poll.aio() is not None
@@ -40,11 +40,11 @@ async def _release(modal, sandbox):
     return False
 
 
-async def _recover(modal, app_id, tags):
+async def _recover(modal, app_id, tags, **connection):
     try:
         async with asyncio.timeout(RECOVERY_LOOKUP_SECONDS):
             match = None
-            async for candidate in modal.Sandbox.list.aio(app_id=app_id, tags=tags):
+            async for candidate in modal.Sandbox.list.aio(app_id=app_id, tags=tags, **connection):
                 if match is not None:
                     return None
                 match = candidate

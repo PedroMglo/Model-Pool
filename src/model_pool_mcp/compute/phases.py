@@ -91,4 +91,40 @@ def phases(row):
             public_artifact_acquisition_ms=embedding.artifact_ms,
             embedding_pass_ms=embedding.embedding_ms,
         )
+    if row.vector_measurement:
+        timings["computation_ms"] = row.vector_measurement.computation_ms
     return timings
+
+
+def observed_t4_usage(rows, start, end):
+    """Local observations for single-GPU provider pilots, independent of billing."""
+    confirmed = [
+        row
+        for row in rows
+        if row.source == "provider-pilot"
+        and row.target
+        and row.target.resource_id == "nvidia-t4"
+        and row.owned
+        and row.release_status == "confirmed"
+        and row.assigned_at
+        and row.released_at
+    ]
+    lease_time = sum(
+        max(
+            0, (min(end, row.released_at) - max(start, row.assigned_at)).total_seconds()
+        )
+        for row in confirmed
+    )
+    compute = [
+        value
+        for row in confirmed
+        if start <= row.assigned_at < row.released_at <= end
+        and (value := phases(row)["computation_ms"]) is not None
+    ]
+    return {
+        "observed_provider_t4_hours": lease_time / 3600 if confirmed else None,
+        "measured_provider_computation_hours": sum(compute) / 3_600_000
+        if compute
+        else None,
+        "measured_provider_computation_jobs": len(compute),
+    }

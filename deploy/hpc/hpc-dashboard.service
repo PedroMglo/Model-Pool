@@ -1,0 +1,13 @@
+[Unit]
+Description=HPC MCP GPU dashboard
+
+[Service]
+Type=exec
+ExecStart=%h/.local/opt/hpc-mcp/bin/hpc-mcp dashboard --port 8890
+Restart=on-failure
+RestartSec=2s
+UMask=0077
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=default.target

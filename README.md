@@ -54,6 +54,69 @@ Launch `.venv/bin/model-pool-mcp` as a stdio MCP subprocess. This is a JSON-RPC 
 
 `analyze` does not interpret arbitrary prompts like a chat LLM; unknown intent or missing fields returns an explicit error. Multiple matching capabilities execute sequentially against supplied inputs, not an autonomous agent. If no rule matches, the new experimental NLI planner may classify the prompt among input-compatible capabilities; it abstains on low or marginal scores. The model pool selects providers without a consumer model override.
 
+## HPC MCP for cloud GPUs
+
+HPC MCP runs on a CPU-only VPS and delegates approved GPU jobs to Google Colab
+or Modal. It records allocation, task state and release in `~/.local/share/hpc-mcp`.
+From a client installed on the VPS, configure a separate stdio MCP server with
+this absolute command and an empty argument list:
+
+```text
+/home/pmglo/.local/opt/hpc-mcp/bin/hpc-mcp
+```
+
+For a client on your PC, use `ssh` as the stdio command with these arguments:
+
+```text
+-T -F /home/pmglo/Projects/contabo-vps-base/private/ssh_config pedrolabs-prd ~/.local/opt/hpc-mcp/bin/hpc-mcp
+```
+
+Start with `hpc_capabilities`. Send `hpc_run` a UUIDv4, a reviewed workload such
+as `t4-classifier-v1`, and a provider (`google-colab` or `modal`). Read progress
+or the final result with `hpc_status` and the same UUID. For batches, use
+`hpc_batch_submit`, `hpc_batch_step` and `hpc_batch_status`. Enable
+`auto_failover` on a step to retry with another provider approved in the batch.
+See [HPC tools, credentials and recovery](docs/hpc-mcp.md).
+
+### Open the VPS dashboard on your PC
+
+```bash
+ssh -NT -o ExitOnForwardFailure=yes \
+  -F ~/Projects/contabo-vps-base/private/ssh_config \
+  -L 127.0.0.1:8893:127.0.0.1:8890 pedrolabs-prd
+```
+
+Keep the SSH session open and go to [the HPC dashboard](http://127.0.0.1:8893/).
+The dashboard uses the VPS task history and identifies estimated balances.
+Colab refreshes access automatically. Modal Starter requires a current billing
+observation to admit new allocations. The [operator guide](docs/hpc-mcp.md#usage-and-limits)
+documents the observation and the balance calculation.
+
+### Deploy a version to the VPS
+
+Run the deployment from a local checkout with the desired Git revision:
+
+```bash
+bash scripts/deploy_hpc_vps.sh \
+  ~/Projects/contabo-vps-base/private/ssh_config pedrolabs-prd HEAD
+```
+
+The deployment uses files from that commit, checks the archive on the VPS and
+installs the pinned dependencies into the release's Python 3.13 environment.
+It activates the release, restarts the dashboard user service and checks the
+MCP handshake and dashboard. A failed activation restores the previous release.
+To roll back to an earlier deployable revision, rerun the same command with its
+commit SHA. The VPS retains the task database and private provider credentials
+outside each release.
+
+On a new VPS, prepare Python 3.13 with `venv`, a persistent systemd user manager,
+and the private SSH dashboard permission. On `pedrolabs-prd`, the host
+configuration is versioned in [sysworkspace](https://github.com/PedroMglo/sysworkspace).
+Use [the environment example](deploy/hpc/providers.env.example) for the private
+`~/.local/share/hpc-mcp/private/providers.env` file. Keep its credentials and
+configuration at mode `0600`. Enable live dispatch after reviewing the provider
+credentials and spending limits.
+
 ## Resource policy
 Default CPU-only, one isolated operation at a time per MODEL_POOL_HOME, one process per capability. The operating system releases worker memory at exit. Model selection checks estimated peak memory and available host RAM; estimates are **not measured limits** or a guarantee against OOM (other processes, cgroups and download overhead can change availability). Each operation has a timeout. No automatic fallback across incompatible embedding representations.
 
