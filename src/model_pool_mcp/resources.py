@@ -45,11 +45,16 @@ def available_mib():
     return max(0, available // MIB)
 
 
-def gpu():
+def ram_ceiling(budget_mib, reserve_mib, available):
+    return min(budget_mib, available - reserve_mib)
+
+
+def gpu(index=None):
     try:
         row = subprocess.check_output(
             [
                 "nvidia-smi",
+                *(["-i", str(index)] if index is not None else []),
                 "--query-gpu=memory.total,memory.free",
                 "--format=csv,noheader,nounits",
             ],
@@ -61,6 +66,21 @@ def gpu():
         return {"total_mib": total, "free_mib": free}
     except (OSError, subprocess.SubprocessError, ValueError, IndexError):
         return None
+
+
+def admit_attached(
+    *, ram_mib, vram_mib, device, budget_mib, reserve_mib, resident_ram_mib
+):
+    if max(0, ram_mib - resident_ram_mib) > ram_ceiling(
+        budget_mib, reserve_mib, available_mib()
+    ):
+        raise PoolError("resource_budget", "Estimated RAM admission failed")
+    if vram_mib:
+        observed = gpu(device)
+        if observed is None:
+            raise PoolError("resource_budget", "GPU memory availability is unknown")
+        if vram_mib > observed["free_mib"]:
+            raise PoolError("resource_budget", "Estimated VRAM admission failed")
 
 
 def tree_kib(pid):

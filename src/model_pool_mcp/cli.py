@@ -6,10 +6,12 @@ from pathlib import Path
 
 from .contracts import PoolError, Request
 from .provision import install_many, plan_install, verify_artifacts
+from .router import configure_metrics
 from .service import discover, execute, execution_slot
 
 
 def main():
+    configure_metrics()
     parser = argparse.ArgumentParser(prog="model-pool")
     parser.add_argument(
         "--debug",
@@ -148,6 +150,9 @@ def main():
         help="Compare supported/outside pairs offline. JSON with error_cost, minimum_coverage and optional max_p95_ms, max_peak_mib",
     )
     sub.add_parser("serve")
+    inference = sub.add_parser("serve-inference", help="Start the optional loopback inference API")
+    inference.add_argument("--config", type=Path, required=True)
+    inference.add_argument("--port", type=int, default=8765)
     args = parser.parse_args()
     if args.debug and args.command not in ("run", "file"):
         parser.error("--debug is only available for local run/file commands")
@@ -204,6 +209,15 @@ def main():
                 response = freeze()
         elif args.command in ("status", "capabilities"):
             response = discover()
+        elif args.command == "serve-inference":
+            if not 1 <= args.port <= 65535:
+                parser.error("--port must be between 1 and 65535")
+            try:
+                from .inference_api import serve as serve_inference
+            except ImportError:
+                raise PoolError("dependency_missing", "Install the project's inference extra") from None
+            serve_inference(args.config, args.port)
+            return 0
         elif args.command == "doctor":
             from .diagnostics import doctor
 

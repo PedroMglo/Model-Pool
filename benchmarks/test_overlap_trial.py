@@ -240,6 +240,9 @@ class MatrixChecks(unittest.TestCase):
             reports = {delivery.INSTALL: ledger.read(delivery.INSTALL)}
             for i, f in zip((11, 12, 13), delivery.CI, strict=True):
                 ci = ledger.read(ROOT / f"ci3{i}-distractors.json")
+                # These are generated fixtures for the current workflow; the
+                # historical receipts retain their original workflow fingerprint.
+                ci["workflow"] = digest(HERE.parent / ".github/workflows/ci.yml")
                 ci["wheel"] = wheel
                 ci["suites"]["tests"].update(passed=235, ran=242)
                 ci["suites"]["benchmarks"]["tests"] = seal(
@@ -248,6 +251,11 @@ class MatrixChecks(unittest.TestCase):
                 reports[f] = ci
             with patch.object(delivery, "read", side_effect=reports.__getitem__):
                 receipt.check_matrix()
+                with (
+                    patch.dict(reports[delivery.CI[-1]], {"workflow": "f" * 64}),
+                    self.assertRaisesRegex(ValueError, "Matrix drift"),
+                ):
+                    receipt.check_matrix()
                 suite = reports[delivery.CI[-1]]["suites"]["benchmarks"]
                 for key, value in (
                     ("skipped", ["unexpected"]),

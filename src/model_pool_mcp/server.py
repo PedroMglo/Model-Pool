@@ -12,6 +12,7 @@ from .knowledge import ProviderRegistry, compose, encode_chunks
 from .knowledge_contracts import ChunkRequest, EncodeChunksRequest, KnowledgeRequest
 from .media_evidence import MediaEvidenceRequest, observe_media
 from .policy import consumer_scope
+from .router import configure_metrics
 from .service import discover, execute, get_int
 from .source_question import FORMATS, SOURCE_LIMITS, SourceQuestion, ask_sources
 
@@ -441,6 +442,7 @@ def _check_stdio_wakeup():
 
 
 def main():
+    configure_metrics()
     import os
 
     global _timing, _retrieval

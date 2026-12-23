@@ -35,7 +35,7 @@ Use the existing issues. The MCP receives neither credentials nor writable
 resources from callers. Private comparisons are local, separate from the
 public qualification tables. No consumer integration is part of these gates.
 
-The audit of [#16](https://github.com/PedroMglo/Model-Pool-MCP-/issues/16)
+The audit of [#16](https://github.com/PedroMglo/Model-Pool/issues/16)
 found live PyAV sampling, Whisper timestamps, Tesseract frame OCR, YOLOS
 detections and CLIP image/text scoring. The existing field report covers
 cut timing, OCR and part of the speech evaluation. COCO/Open Images studies
