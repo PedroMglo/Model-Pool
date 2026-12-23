@@ -1,0 +1,13 @@
+[
+  {"id":"chat","question":"Reply only with the word READY.","route":"llm","value":"READY"},
+  {"id":"inspect","question":"Model-Pool: Inspect Python syntax and symbols:\n```python\ndef hello(): pass\n```","route":"specialized","value":"hello"},
+  {"id":"publication","files":["apollo-11-press-kit.txt"],"field":"Press release date","route":"specialized","status":"verified","value":"1969-07-06"},
+  {"id":"launch","files":["apollo-11-press-kit.txt"],"field":"Earliest planned launch date","route":"specialized","status":"verified","value":"1969-07-16"},
+  {"id":"estimate","files":["household-estimate.txt"],"field":"Item A17 estimate","route":"specialized","status":"verified","value":"44.50 EUR"},
+  {"id":"missing","files":["apollo-11-press-kit.txt"],"field":"Actual launch date","route":"specialized","status":"insufficient"},
+  {"id":"similar-field","files":["household-estimate.txt"],"field":"Item A1 estimate","route":"specialized","status":"insufficient"},
+  {"id":"conflict","files":["apollo-11-press-kit.txt","conflicting-launch-date.txt"],"field":"Earliest planned launch date","route":"specialized","status":"conflict"},
+  {"id":"retrieve","files":["apollo-11-press-kit.txt"],"question":"Find the earliest planned Apollo 11 launch date.","route":"specialized","status":"evidence","in_excerpt":"1969-07-16"},
+  {"id":"summarize","files":["apollo-11-press-kit.txt"],"question":"Summarize evidence for the earliest planned Apollo 11 launch date.","route":"combined","status":"evidence","in_excerpt":"1969-07-16"},
+  {"id":"no-grant","question":"Sources: What is the exact value of \"Earliest planned launch date\"?","route":"specialized","status":"clarify"}
+]

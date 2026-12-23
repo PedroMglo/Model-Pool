@@ -23,6 +23,9 @@ def _text(
         return
     run.characters += len(body)
     require(run.characters <= SOURCE_LIMITS["text_characters"], "input_limit")
+    if run.field_pattern:
+        run.read_literal_field(source, body, derivation, offset)
+        return
     key = f"{source.source_id}-{len(run.texts)}"
     ref = (
         (model.get("id") or model.get("model") or model.get("engine"))

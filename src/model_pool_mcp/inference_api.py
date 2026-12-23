@@ -214,7 +214,15 @@ def _chat_response(document, id, *, streaming=False):
     return document
 
 
-def _direct_completion(result):
+def _direct_completion(result, *, reply=None, usage=None):
+    source = result.decision.source
+    message = {"role": "assistant", "content": None}
+    if source and source.tool_call:
+        message["tool_calls"] = [source.tool_call]
+    else:
+        if reply is None:
+            reply = source.reply if source else result.operations
+        message["content"] = json.dumps(reply, ensure_ascii=False)
     return {
         "id": f"chatcmpl-{result.request_id}",
         "object": "chat.completion",
@@ -223,14 +231,12 @@ def _direct_completion(result):
         "choices": [
             {
                 "index": 0,
-                "finish_reason": "stop",
-                "message": {
-                    "role": "assistant",
-                    "content": json.dumps(result.operations, ensure_ascii=False),
-                },
+                "finish_reason": "tool_calls" if "tool_calls" in message else "stop",
+                "message": message,
             }
         ],
-        "usage": {"prompt_tokens": 0, "completion_tokens": 0, "total_tokens": 0},
+        "usage": usage
+        or {"prompt_tokens": 0, "completion_tokens": 0, "total_tokens": 0},
     }
 
 
@@ -254,6 +260,50 @@ def _event(data):
         ).encode()
         + b"\n\n"
     )
+
+
+async def _local_completion(document, chat, headers, scope, receive, send):
+    if not chat.get("stream"):
+        await JSONResponse(document, headers=headers)(scope, receive, send)
+        return
+    headers.update({"content-type": "text/event-stream", "cache-control": "no-cache"})
+    await send(
+        {
+            "type": "http.response.start",
+            "status": 200,
+            "headers": [
+                (name.encode(), value.encode()) for name, value in headers.items()
+            ],
+        }
+    )
+    base = {key: document[key] for key in ("id", "created", "model")}
+    base["object"] = "chat.completion.chunk"
+    choice = document["choices"][0]
+    delta = choice["message"].copy()
+    if "tool_calls" in delta:
+        delta["tool_calls"] = [
+            dict(call, index=i) for i, call in enumerate(delta["tool_calls"])
+        ]
+    for fields in (
+        {"delta": delta, "finish_reason": None},
+        {"delta": {}, "finish_reason": choice["finish_reason"]},
+    ):
+        await send(
+            {
+                "type": "http.response.body",
+                "more_body": True,
+                "body": _event({**base, "choices": [dict(fields, index=0)]}),
+            }
+        )
+    if chat.get("stream_options", {}).get("include_usage"):
+        await send(
+            {
+                "type": "http.response.body",
+                "more_body": True,
+                "body": _event({**base, "choices": [], "usage": document["usage"]}),
+            }
+        )
+    await send({"type": "http.response.body", "body": b"data: [DONE]\n\n"})
 
 
 async def _stream(response, result, model_id, send):
@@ -322,7 +372,7 @@ async def _wait_disconnect(receive):
 class InferenceAPI:
     def __init__(self, config, client):
         self.pool = LLMPool(config, client)
-        self.router = Router(llm=self.pool)
+        self.router = Router(llm=self.pool, source_tool=config.auto_source_tool)
         self.timeout = config.timeout_seconds
 
     async def __call__(self, scope, receive, send):
@@ -439,15 +489,44 @@ class InferenceAPI:
                 "x-model-pool-reason": result.decision.reason,
             }
             if completion is None:
-                await JSONResponse(_direct_completion(result), headers=headers)(
-                    scope, receive, send
+                await _local_completion(
+                    _direct_completion(result),
+                    envelope.chat,
+                    headers,
+                    scope,
+                    receive,
+                    send,
                 )
                 return
             response, state = completion
             headers["x-model-pool-provider"] = result.decision.provider
             if state.revision:
                 headers["x-model-pool-revision"] = state.revision
-            if envelope.chat.get("stream"):
+            if result.decision.source:
+                from .auto_sources import select_excerpts
+
+                document = _chat_response(decode(await body_bytes(response)), AUTO)
+                choices = document["choices"]
+                message = (
+                    choices[0].get("message")
+                    if choices and isinstance(choices[0], dict)
+                    else None
+                )
+                answer = select_excerpts(
+                    message.get("content") if isinstance(message, dict) else None,
+                    result.decision.source.excerpts,
+                )
+                await _local_completion(
+                    _direct_completion(
+                        result, reply=answer, usage=document.get("usage")
+                    ),
+                    envelope.chat,
+                    headers,
+                    scope,
+                    receive,
+                    send,
+                )
+            elif envelope.chat.get("stream"):
                 if not response.headers.get("content-type", "").startswith(
                     "text/event-stream"
                 ):

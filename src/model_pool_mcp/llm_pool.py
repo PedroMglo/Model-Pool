@@ -98,6 +98,9 @@ class Config(BaseModel):
     schema_version: Literal[1]
     models: Annotated[list[Model], Field(min_length=1, max_length=64)]
     auto_model: str | None = None
+    auto_source_tool: (
+        Annotated[str, Field(pattern=r"^[a-zA-Z0-9_-]{1,48}_ask_sources_v1$")] | None
+    ) = None
     timeout_seconds: Annotated[float, Field(gt=0, le=600)] = 180
 
     @model_validator(mode="after")
@@ -109,6 +112,8 @@ class Config(BaseModel):
             raise ValueError(
                 "Model IDs must be unique and auto_model must be registered"
             )
+        if self.auto_source_tool and self.auto_model is None:
+            raise ValueError("auto_source_tool requires auto_model")
         return self
 
 

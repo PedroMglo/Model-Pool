@@ -4,6 +4,7 @@ import csv
 import hashlib
 import math
 import os
+import re
 import time
 from contextlib import ExitStack
 from typing import Annotated, Literal
@@ -32,6 +33,12 @@ SOURCE_LIMITS = {
     "visual_candidates": 256,
     "required_terms_per_source": 8,
 }
+
+
+def literal_field_pattern(label):
+    return re.compile(
+        r"[ \t]*" + re.escape(label) + r"[ \t]*:[ \t]*(\S(?:.*\S)?)[ \t]*"
+    )
 
 
 class GrantedSource(Contract):
@@ -111,6 +118,12 @@ class SourceQuestion(Contract):
     selection: Literal["shared", "per_source"] = "shared"
     limit: int = Field(default=5, ge=1, le=16, strict=True)
     policy: Policy = Field(default_factory=Policy)
+    literal_field: (
+        Annotated[
+            str, StringConstraints(strip_whitespace=True, min_length=1, max_length=96)
+        ]
+        | None
+    ) = None
 
     @model_validator(mode="after")
     def check_sources(self):
@@ -120,6 +133,14 @@ class SourceQuestion(Contract):
             raise ValueError("Supply a nonblank question and distinct grants")
         if self.limit < sum(bool(s.required_terms) for s in self.sources):
             raise ValueError("Provide at least one result slot per required source")
+        if self.literal_field is not None and (
+            self.strategy != "lexical"
+            or any(s.required_terms for s in self.sources)
+            or not re.fullmatch(r"[^:\r\n\x00-\x1f]+", self.literal_field)
+        ):
+            raise ValueError(
+                "Literal fields require lexical reading and a single label"
+            )
         return self
 
 
@@ -142,6 +163,60 @@ class QuestionRun:
         self.frames = []
         self.detections = []
         self.characters = 0
+        self.field_sources = set()
+        self.field_matches = []
+        self.field_pattern = (
+            literal_field_pattern(request.literal_field)
+            if request.literal_field is not None
+            else None
+        )
+
+    def read_literal_field(self, source, body, derivation, offset):
+        if derivation != "native_text":
+            self.gap("literal_field", "non_native_projection")
+            return
+        self.field_sources.add(source.source_id)
+        for line in body.splitlines(keepends=True):
+            quote = line.rstrip("\r\n")
+            match = self.field_pattern.fullmatch(quote)
+            if match:
+                require(len(quote) <= 480, "output_limit")
+                require(
+                    len(self.field_matches) < SOURCE_LIMITS["chunks"], "output_limit"
+                )
+                self.field_matches.append(
+                    {
+                        "value": match[1],
+                        "quote": quote,
+                        "start": offset,
+                        "end": offset + len(quote),
+                        "source": source.model_dump(exclude_none=True),
+                    }
+                )
+            offset += len(line)
+
+    def literal_result(self):
+        complete = not self.gaps and len(self.field_sources) == len(
+            self.request.sources
+        )
+        values = {entry["value"] for entry in self.field_matches}
+        status = (
+            "conflict"
+            if len(values) > 1
+            else "verified"
+            if complete and values
+            else "insufficient"
+        )
+        return {
+            "status": "ok" if status == "verified" else "abstain",
+            "hits": [],
+            "literal_field": {
+                "label": self.request.literal_field,
+                "status": status,
+                "matches": self.field_matches[: self.request.limit],
+                "coverage_complete": complete,
+            },
+        }
 
     def check(self):
         for src, stream, _ in self.active:
@@ -302,7 +377,11 @@ class QuestionRun:
                 text_chunks=len(self.texts) - first,
                 visual_candidates=len(self.frames) - start,
             )
-            if first == len(self.texts) and start == len(self.frames):
+            if (
+                first == len(self.texts)
+                and start == len(self.frames)
+                and source.source_id not in self.field_sources
+            ):
                 self.gap("source", "no_usable_evidence")
 
     def receipt(self):
@@ -336,7 +415,7 @@ def ask_sources(request: SourceQuestion, *, cancelled=None):
         with ExitStack() as stack:
             run.open(stack)
             run.read()
-            result = match(run)
+            result = run.literal_result() if run.field_pattern else match(run)
             run.check()
             check_profile(run.policy)
         # ExitStack rechecks every grant and file identity after the final model.
@@ -353,6 +432,11 @@ def ask_sources(request: SourceQuestion, *, cancelled=None):
         "gaps": run.gaps,
         "execution": run.receipt(),
         "limitations": [
+            "Literal fields represent complete native text within the selected scope only.",
+            "An absent literal field does not establish that the concept is absent.",
+        ]
+        if request.literal_field is not None
+        else [
             "Ranked evidence only. A matching term, score or observation does not verify an answer.",
             "Video uses sampled frames. OCR, detection and speech can miss content or substitute words.",
             "Time intervals, pages and records address the selected source. Absence of a hit does not establish absence in the source.",

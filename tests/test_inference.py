@@ -25,6 +25,12 @@ DIRECT = [
         "content": "Inspect Python syntax and symbols:\n```python\ndef hello(): pass\n```",
     }
 ]
+SOURCE_TOOL = "pool_ask_sources_v1"
+SOURCE = {
+    "role": "user",
+    "content": "Sources local:" + "b" * 64 + ': What is the exact value of "Field"?',
+}
+SOURCE_TOOLS = [{"type": "function", "function": {"name": SOURCE_TOOL}}]
 
 
 def model(id="local", backend="runtime/chat", **overrides):
@@ -179,6 +185,180 @@ class InferenceTests(unittest.IsolatedAsyncioTestCase):
         return await self.client.post(
             CHAT, json={"model": "local", "messages": MESSAGES, **overrides}
         )
+
+    async def source_call(self, **overrides):
+        response = await self.chat(
+            **{
+                "model": "auto",
+                "messages": [SOURCE],
+                "tools": SOURCE_TOOLS,
+                **overrides,
+            }
+        )
+        self.assertEqual(
+            response.headers["x-model-pool-reason"], "source_tool_requested"
+        )
+        return response
+
+    @staticmethod
+    def continuation(call, receipt, *, source=SOURCE):
+        return [
+            source,
+            {"role": "assistant", "content": None, "tool_calls": [call]},
+            {
+                "role": "tool",
+                "content": json.dumps(receipt),
+                "tool_call_id": call["id"],
+            },
+        ]
+
+    def source_receipt(self):
+        source = {"source_id": "source-1", "revision": REVISION}
+        return {
+            "schema_version": 1,
+            "status": "ok",
+            "gaps": [],
+            "sources": [source],
+            "literal_field": {
+                "status": "verified",
+                "label": "Field",
+                "coverage_complete": True,
+                "matches": [
+                    {
+                        "source": source,
+                        "value": "chosen",
+                        "quote": "Field: chosen",
+                        "start": 2,
+                        "end": 15,
+                    }
+                ],
+            },
+            "hits": [
+                {
+                    "candidate": {
+                        "source": source,
+                        "text": "Field: chosen",
+                        "start": 2,
+                        "end": 15,
+                    }
+                }
+            ],
+        }
+
+    async def test_source_turn_streams_one_declared_tool_call_and_verifies_receipt(
+        self,
+    ):
+        self.set_api(config(auto_source_tool=SOURCE_TOOL))
+        streamed = await self.source_call(
+            stream=True, stream_options={"include_usage": True}
+        )
+        events = [
+            json.loads(line[6:])
+            for line in streamed.text.splitlines()
+            if line.startswith("data: {")
+        ]
+        self.assertEqual(events[1]["choices"][0]["finish_reason"], "tool_calls")
+        self.assertEqual(events[2]["usage"]["total_tokens"], 0)
+        self.assertTrue(streamed.text.endswith("data: [DONE]\n\n"))
+        first = await self.source_call()
+        call = first.json()["choices"][0]["message"]["tool_calls"][0]
+        self.assertEqual(call["function"]["name"], SOURCE_TOOL)
+        self.assertEqual(
+            json.loads(call["function"]["arguments"])["request"]["literal_field"],
+            "Field",
+        )
+        messages = self.continuation(call, self.source_receipt())
+        continued = await self.chat(model="auto", messages=messages, tools=SOURCE_TOOLS)
+        answer = json.loads(continued.json()["choices"][0]["message"]["content"])
+        self.assertEqual(answer["value"], "chosen")
+        self.assertEqual(answer["citations"][0]["revision"], REVISION)
+        self.assertEqual(self.calls, [])
+        self.assertEqual(self.specialized_calls, [])
+
+    async def test_pdf_page_scope_survives_tool_arguments_round_trip(self):
+        self.set_api(config(auto_source_tool=SOURCE_TOOL))
+        source = {
+            **SOURCE,
+            "content": SOURCE["content"].replace(": What", "#p2-3: What"),
+        }
+        first = await self.source_call(messages=[source])
+        call = first.json()["choices"][0]["message"]["tool_calls"][0]
+        self.assertEqual(
+            json.loads(call["function"]["arguments"])["request"]["sources"][0]["pages"],
+            [2, 3],
+        )
+        response = await self.chat(
+            model="auto",
+            messages=self.continuation(call, self.source_receipt(), source=source),
+            tools=SOURCE_TOOLS,
+        )
+        self.assertEqual(
+            response.headers["x-model-pool-reason"], "source_evidence_complete"
+        )
+
+    async def test_source_turn_abstains_when_tool_is_denied_or_history_is_lost(self):
+        self.set_api(config(auto_source_tool=SOURCE_TOOL))
+        missing = await self.chat(model="auto", messages=[SOURCE])
+        self.assertEqual(
+            missing.headers["x-model-pool-reason"], "source_tool_unavailable"
+        )
+        reply = await self.source_call()
+        call = reply.json()["choices"][0]["message"]["tool_calls"][0]
+        messages = self.continuation(call, {"error": "permission denied"})
+        denied = await self.chat(model="auto", messages=messages, tools=SOURCE_TOOLS)
+        self.assertEqual(
+            json.loads(denied.json()["choices"][0]["message"]["content"]),
+            {"status": "unavailable", "reason": "invalid_source_evidence"},
+        )
+        compacted = await self.chat(
+            model="auto", messages=messages[-2:], tools=SOURCE_TOOLS
+        )
+        self.assertEqual(
+            compacted.headers["x-model-pool-reason"], "source_history_missing"
+        )
+        receipt = self.source_receipt()
+        receipt["literal_field"]["matches"][0]["value"] = "unverified"
+        tampered = await self.chat(
+            model="auto", messages=self.continuation(call, receipt), tools=SOURCE_TOOLS
+        )
+        self.assertEqual(
+            json.loads(tampered.json()["choices"][0]["message"]["content"]),
+            {"status": "unavailable", "reason": "invalid_source_evidence"},
+        )
+        self.assertEqual(self.calls, [])
+
+    async def test_client_tool_choice_and_explicit_model_preserve_llm_path(self):
+        self.set_api(config(auto_source_tool=SOURCE_TOOL))
+        explicit = await self.chat(messages=[SOURCE], tools=SOURCE_TOOLS)
+        self.assertEqual(explicit.headers["x-model-pool-reason"], "explicit_model")
+        disabled = await self.chat(
+            model="auto", messages=[SOURCE], tools=SOURCE_TOOLS, tool_choice="none"
+        )
+        self.assertEqual(
+            disabled.headers["x-model-pool-reason"], "configured_auto_model"
+        )
+        self.assertEqual(self.calls[-1][1]["tool_choice"], "none")
+        self.assertEqual(self.calls[-1][1]["messages"], [SOURCE])
+
+    async def test_source_synthesis_cannot_render_invented_claims(self):
+        self.set_api(config(auto_source_tool=SOURCE_TOOL))
+        source = {
+            **SOURCE,
+            "content": SOURCE["content"].split(": What")[0]
+            + ": Summarize evidence for the field",
+        }
+        start = await self.source_call(messages=[source])
+        call = start.json()["choices"][0]["message"]["tool_calls"][0]
+        messages = self.continuation(call, self.source_receipt(), source=source)
+        continued = await self.chat(
+            model="auto", messages=messages, tools=SOURCE_TOOLS, stream=True
+        )
+        self.assertEqual(continued.headers["x-model-pool-route"], "combined")
+        self.assertIn("Field: chosen", continued.text)
+        self.assertIn("unverified", continued.text)
+        self.assertNotIn("hello", continued.text)
+        self.assertNotIn("tools", self.calls[-1][1])
+        self.assertTrue(continued.text.endswith("data: [DONE]\n\n"))
 
     async def test_health_inventory_configured_ids_and_one_probe(self):
         self.inventory.append(
