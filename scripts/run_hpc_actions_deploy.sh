@@ -25,6 +25,8 @@ package=$(gh api "repos/$repo/actions/runners/downloads" \
 read -r url checksum <<< "$package"
 [[ $url =~ ^https://github.com/actions/runner/releases/download/v[0-9.]+/actions-runner-linux-x64-[0-9.]+\.tar\.gz$ ]]
 [[ $checksum =~ ^[a-f0-9]{64}$ ]]
+
+git -C "$checkout" tag -s -m "Deploy HPC MCP $commit" "$tag" "$commit"
 token=$(gh api --method POST "repos/$repo/actions/runners/registration-token" --jq .token)
 
 ssh_args=(-F "$1" -T)
@@ -38,7 +40,6 @@ fi
     "read -r HPC_RUNNER_TOKEN; export HPC_RUNNER_TOKEN; exec bash -s -- $tag $url $checksum"
 unset token
 
-git -C "$checkout" tag "$tag" "$commit"
 git -C "$checkout" -c credential.helper= -c 'credential.helper=!gh auth git-credential' \
     push "https://github.com/$repo.git" "refs/tags/$tag"
 printf 'GitHub Actions deploy requested for %s (%s).\n' "$commit" "$tag"
