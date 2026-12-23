@@ -1,6 +1,14 @@
-# Model Pool MCP · Roteiro até à versão 1.0
+# Model-Pool · Roteiro até à versão 1.0
 
-**23 de dezembro de 2026 · 0.5.1 experimental · 0.6 em desenvolvimento. Fase 5 em curso, com ensaios das fases 6 e 7.**
+**23 de dezembro de 2026 · 0.5.1 experimental · 0.6 em desenvolvimento.**
+
+| Fase do projeto | Âmbito |
+| --- | --- |
+| 0 · Bloqueio arquitetural | [#22](https://github.com/PedroMglo/Model-Pool/issues/22) integra o router partilhado, o MCP Pool independente, a API opcional do LLM Pool e a mudança de nome do repositório. |
+| 1 · Equipas e ferramentas especializadas | Retomar exclusivamente o plano do MCP Pool abaixo. Completar testes com pesos reais e qualificação dos trabalhos #3, #4, #6, #7, #8, #9, #13, #14, #15, #16 e #21, conforme os critérios de cada issue. |
+| 2 · LLMs de chat, raciocínio e programação | Selecionar, medir e afinar os candidatos locais, incluindo modelos Qwen. A decisão de entrada em produção e integrações posteriores terão autorização própria. |
+
+O plano do MCP Pool abaixo preserva o estado das suas etapas internas à data do bloqueio. Os trabalhos diferidos #10, #11, #17, #18 e #20 conservam o âmbito e a evidência já registados.
 
 ### Perguntas, recuperação e evidências multimodais
 
@@ -446,12 +454,12 @@ This table tracks local work only. No issue closure or integration is implied.
 
 Consultar a [auditoria e os critérios por fase](document-knowledge-roadmap.md)
 e a [decisão de arquitetura](adr/0001-document-knowledge-contracts.md). A
-[issue #21](https://github.com/PedroMglo/Model-Pool-MCP-/issues/21) acompanha os
+[issue #21](https://github.com/PedroMglo/Model-Pool/issues/21) acompanha os
 contratos de recuperação e a referência PostgreSQL/pgvector.
 
 ## Inteligência multimodal
 
 A [extensão do roteiro](multimodal-roadmap.md) liga o trabalho de vídeo e
-imagem do [issue #16](https://github.com/PedroMglo/Model-Pool-MCP-/issues/16)
+imagem do [issue #16](https://github.com/PedroMglo/Model-Pool/issues/16)
 aos contratos de recuperação e evidência do
-[issue #21](https://github.com/PedroMglo/Model-Pool-MCP-/issues/21).
+[issue #21](https://github.com/PedroMglo/Model-Pool/issues/21).

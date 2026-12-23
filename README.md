@@ -1,6 +1,8 @@
-# Model Pool MCP
+# Model-Pool
 
 Run specialized analysis on local CPU through a command line or an MCP client. Ask in Portuguese or English, or send a typed request. The service plans the work, selects available providers and returns results with evidence. Applications keep control of files, permissions and what happens next.
+
+The **MCP Pool** keeps the existing typed stdio and CLI workflows. The optional **LLM Pool** connects OpenCode and other local clients to already installed chat runtimes through the same dispatcher and resource policy. [Architecture](docs/architecture.md) · [Inference setup](docs/inference.md) · [Issue #22 gate](https://github.com/PedroMglo/Model-Pool/issues/22)
 
 **Experimental 0.5.1** · Linux · Python 3.11–3.13 · 40 operations in 10 families · 15 MCP tools
 
@@ -11,8 +13,8 @@ Run specialized analysis on local CPU through a command line or an MCP client. A
 From a fresh checkout with Python and uv available, install the package in a project environment. This first workflow needs no model weights. Package installation can require network access. Inference uses local resources and never installs dependencies or weights.
 
 ```bash
-git clone https://github.com/PedroMglo/Model-Pool-MCP-.git
-cd Model-Pool-MCP-
+git clone https://github.com/PedroMglo/Model-Pool.git
+cd Model-Pool
 uv venv --python 3.12
 uv pip install --python .venv/bin/python .
 . .venv/bin/activate

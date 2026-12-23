@@ -15,7 +15,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python }}
-      - run: python -m pip install '.[onnx,code,math]'
+      - run: python -m pip install '.[onnx,code,math,inference]'
       - run: python -m unittest discover -s tests -v
       - run: python -m unittest discover -s benchmarks -v
       - run: python benchmarks/check.py --stdio

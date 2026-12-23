@@ -1,0 +1,13 @@
+# ADR 0001 · One router with independent MCP and LLM pools
+
+**Status** Accepted for [issue #22](https://github.com/PedroMglo/Model-Pool/issues/22)
+
+Model-Pool evolves the specialist service in place, preserving both the v0.2.1 interface and later extensions already on the default branch. The existing MCP SDK and CLI contracts, package import identity, artifact store, CPU inference, and provisioning rules provide the compatibility boundary. Operator-declared local chat, reasoning, and coding models enter through an optional Chat Completions API. Their production selection and qualification belong to the final roadmap phase.
+
+The single dispatcher delegates specialized planning and execution to the existing deterministic decision rules, graph and evidence pipeline. The router owns mode selection and dispatch and calls the pre-existing specialist resolver and worker for each scheduled step. Each pool owns its provider contracts: the packaged specialist catalog and manifests are authoritative for specialized models, while the optional operator declarations map stable chat IDs to existing runtime IDs. The API reads runtime inventory to assess availability. It does not create backend registrations. Both dispatch paths share the existing home-level reservation and host resource policy.
+
+An explicit specialized capability bypasses semantic classification and has no path to a chat model. A chat model ID selects one backend and preserves the conversation. Opting into `auto` enables a deterministic, whole-message inspection template for a safe read-only operation. Instructions, history, tools, streaming or generation controls keep that request on the configured chat backend. A typed combined request runs the specialist steps once before passing their evidence to one completion. This keeps the agent loop, tool invocation, and permissions with the client.
+
+The v1 internal contract separates plan metadata and correlation from the legacy response shape. HTTP's fail-fast reservation uses the same slot as MCP and keeps them coordinated without a manager daemon, a cache requiring invalidation, or a routing-model call. Parallel execution would require independently verifiable resource budgets and dependency information. This phase keeps plans serial, including work against externally managed providers.
+
+The repository rename uses the existing GitHub repository identity. The optional listener is disabled unless launched explicitly. Disabling it or reverting the architecture commit restores the earlier execution surface without moving model data. [Operator migration and rollback](../inference.md#migration-and-rollback)

@@ -4,7 +4,7 @@ import base64
 import csv
 import re
 import time
-from contextlib import ExitStack
+from contextlib import ExitStack, nullcontext
 from functools import cached_property
 
 from . import __version__, native, service
@@ -64,6 +64,7 @@ class Run:
         trace=None,
         budget=None,
         index=0,
+        reserved=False,
     ):
         self.limits = limits(req.policy) if budget is None else budget
         self.trace = trace or Trace(
@@ -79,6 +80,7 @@ class Run:
         self.structured = structured
         self.diagnostics = diagnostics
         self.index = index
+        self.reserved = reserved
         self.image_text = req.policy.include_image_text or bool(
             re.search(
                 r"\b(?:including images?|including (?:differences |text )?in (?:the )?images|incluindo (?:diferencas |texto )?(?:que estejam )?(?:nas |em )?imagens)\b",
@@ -1449,7 +1451,7 @@ class Run:
 
     def execute(self):
         graph = self.prepare()
-        self.trace.native_slot = self.native_admission(graph)
+        self.trace.native_slot = not self.reserved and self.native_admission(graph)
         plan = self.d.describe(self.ext)
         plan["execution_slot"] = "native" if self.trace.native_slot else "shared"
         if self.data.literal_with:
@@ -1661,13 +1663,14 @@ class Run:
             )
         elif not self.req.preview and self.d.goals:
             self.trace.phase = "admission"
-            with execution_slot(
+            slot = nullcontext(False) if self.reserved else execution_slot(
                 wait_ms=self.limits["wait_ms"],
                 queue_ms=self.limits["queue_ms"],
                 queue_per_consumer=self.limits["queue_per_consumer"],
                 check=self.trace.check,
                 native=self.trace.native_slot,
-            ) as waited:
+            )
+            with slot as waited:
                 if waited:
                     self.check_access()
                 check_profile(self.req.policy)
@@ -2080,8 +2083,15 @@ class Run:
         return out
 
 
-def dispatch(
-    req: AskRequest | Request, *, path=None, cancelled=None, diagnostics=False
+def dispatch(req: AskRequest | Request, *, path=None, cancelled=None, diagnostics=False):
+    from .router import RequestEnvelope, SPECIALIZED_ROUTER
+
+    return SPECIALIZED_ROUTER.specialized(RequestEnvelope(specialized=req), path=path,
+                                          cancelled=cancelled, diagnostics=diagnostics)
+
+
+def execute_specialized(
+    req: AskRequest | Request, *, path=None, cancelled=None, diagnostics=False, reserved=False
 ):
     # One clock across policy, source grants, waiting, execution and return.
     started = time.monotonic()
@@ -2128,6 +2138,7 @@ def dispatch(
                         trace=trace,
                         budget=budget,
                         index=i,
+                        reserved=reserved,
                     )
                 )
                 trace.check()

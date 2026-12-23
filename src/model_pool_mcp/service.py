@@ -30,7 +30,7 @@ from .policy import (
     provider_floor,
     verify_models,
 )
-from .resources import WorkerBudget, available_mib, gpu, supervise
+from .resources import WorkerBudget, available_mib, gpu, ram_ceiling, supervise
 
 
 class NoMatches(PoolError):
@@ -336,7 +336,7 @@ def resolve(
         if policy.profile == "reproducible":
             minimum = max(minimum, "qualified", key=levels.get)
     reproducible = policy and policy.profile == "reproducible"
-    ceiling = budget if reproducible else min(budget, available - reserve)
+    ceiling = budget if reproducible else ram_ceiling(budget, reserve, available)
     if comparison is not None:
         comparison.update(
             family=FAMILY[capability],

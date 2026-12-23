@@ -180,6 +180,9 @@ class Decision:
 
 
 def decide(instruction, ext, data):
+    if not instruction.strip():
+        page = data.page if "page" in data.model_fields_set else None
+        return Decision("en", [], set(), data.query, page, "", [])
     quoted = []
 
     def mark(match):
