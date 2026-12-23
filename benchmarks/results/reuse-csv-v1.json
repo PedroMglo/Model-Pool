@@ -1,0 +1,789 @@
+{
+  "schema_version": 1,
+  "kind": "csv",
+  "k": 5,
+  "resources": {
+    "period_s": 0.25,
+    "samples": 461,
+    "process_tree_peak_rss_kib": 1362212,
+    "device_start_mib": 2,
+    "device_peak_mib": 2,
+    "device_samples": 462,
+    "elapsed_ms": 115174.75
+  },
+  "joint_preparation_resources": {
+    "period_s": 0.25,
+    "samples": 108,
+    "process_tree_peak_rss_kib": 1268568,
+    "device_start_mib": 2,
+    "device_peak_mib": 2,
+    "device_samples": 109,
+    "elapsed_ms": 26940.97
+  },
+  "preparation": {
+    "observe_ms": 54.759,
+    "chunk_and_encode_ms": 5105.042,
+    "tables": {
+      "read_again_csv_v1": 133
+    },
+    "index_and_verify_ms": 413.014,
+    "total_ms": 5573.317,
+    "created": true
+  },
+  "results": {
+    "direct_lexical": {
+      "elapsed": {
+        "n": 16,
+        "p50_ms": 12.2,
+        "p95_ms": 56.438,
+        "total_ms": 251.958
+      },
+      "query_encoding": null,
+      "positive": 14,
+      "negative": 2,
+      "correct_top_k": 14,
+      "correct_first": 14,
+      "mrr": 1.0,
+      "correct_with_contact": 14,
+      "negative_with_contact": 0,
+      "frame_in_range": 0
+    },
+    "indexed_lexical": {
+      "elapsed": {
+        "n": 16,
+        "p50_ms": 18.773,
+        "p95_ms": 24.449,
+        "total_ms": 292.951
+      },
+      "query_encoding": null,
+      "positive": 14,
+      "negative": 2,
+      "correct_top_k": 2,
+      "correct_first": 2,
+      "mrr": 0.142857,
+      "correct_with_contact": 2,
+      "negative_with_contact": 0,
+      "frame_in_range": 0
+    },
+    "direct_hybrid": {
+      "elapsed": {
+        "n": 16,
+        "p50_ms": 5997.081,
+        "p95_ms": 6419.357,
+        "total_ms": 97052.653
+      },
+      "query_encoding": null,
+      "positive": 14,
+      "negative": 2,
+      "correct_top_k": 14,
+      "correct_first": 14,
+      "mrr": 1.0,
+      "correct_with_contact": 14,
+      "negative_with_contact": 0,
+      "frame_in_range": 0
+    },
+    "indexed_hybrid": {
+      "elapsed": {
+        "n": 16,
+        "p50_ms": 1047.76,
+        "p95_ms": 1116.614,
+        "total_ms": 16817.774
+      },
+      "query_encoding": {
+        "n": 16,
+        "p50_ms": 1016.928,
+        "p95_ms": 1097.603,
+        "total_ms": 16392.773
+      },
+      "positive": 14,
+      "negative": 2,
+      "correct_top_k": 7,
+      "correct_first": 2,
+      "mrr": 0.255952,
+      "correct_with_contact": 7,
+      "negative_with_contact": 0,
+      "frame_in_range": 0
+    }
+  },
+  "comparison": {
+    "median_saved_ms": 4954.605,
+    "break_even": 2,
+    "identical_text_order": 1,
+    "identical_visual_order": null,
+    "paired_positives": 7
+  },
+  "observations": [
+    {
+      "language": "pt",
+      "target": true,
+      "direct_lexical": {
+        "elapsed_ms": 56.438,
+        "encoding_ms": 0.0,
+        "contact": true,
+        "correct": true,
+        "first_correct": true,
+        "mrr": 1.0,
+        "frame_in_range": false
+      },
+      "indexed_lexical": {
+        "elapsed_ms": 18.845,
+        "encoding_ms": 0,
+        "contact": true,
+        "correct": true,
+        "first_correct": true,
+        "mrr": 1.0,
+        "frame_in_range": false
+      },
+      "direct_hybrid": {
+        "elapsed_ms": 6419.357,
+        "encoding_ms": 0.0,
+        "contact": true,
+        "correct": true,
+        "first_correct": true,
+        "mrr": 1.0,
+        "frame_in_range": false
+      },
+      "indexed_hybrid": {
+        "elapsed_ms": 1049.03,
+        "encoding_ms": 1027.55,
+        "contact": true,
+        "correct": true,
+        "first_correct": true,
+        "mrr": 1.0,
+        "frame_in_range": false
+      },
+      "same_text": false,
+      "same_frames": true
+    },
+    {
+      "language": "en",
+      "target": true,
+      "indexed_lexical": {
+        "elapsed_ms": 17.902,
+        "encoding_ms": 0,
+        "contact": true,
+        "correct": true,
+        "first_correct": true,
+        "mrr": 1.0,
+        "frame_in_range": false
+      },
+      "direct_hybrid": {
+        "elapsed_ms": 5997.043,
+        "encoding_ms": 0.0,
+        "contact": true,
+        "correct": true,
+        "first_correct": true,
+        "mrr": 1.0,
+        "frame_in_range": false
+      },
+      "indexed_hybrid": {
+        "elapsed_ms": 1042.17,
+        "encoding_ms": 1012.969,
+        "contact": true,
+        "correct": true,
+        "first_correct": true,
+        "mrr": 1.0,
+        "frame_in_range": false
+      },
+      "direct_lexical": {
+        "elapsed_ms": 11.94,
+        "encoding_ms": 0.0,
+        "contact": true,
+        "correct": true,
+        "first_correct": true,
+        "mrr": 1.0,
+        "frame_in_range": false
+      },
+      "same_text": false,
+      "same_frames": true
+    },
+    {
+      "language": "pt",
+      "target": true,
+      "direct_hybrid": {
+        "elapsed_ms": 6080.382,
+        "encoding_ms": 0.0,
+        "contact": true,
+        "correct": true,
+        "first_correct": true,
+        "mrr": 1.0,
+        "frame_in_range": false
+      },
+      "indexed_hybrid": {
+        "elapsed_ms": 1036.088,
+        "encoding_ms": 999.059,
+        "contact": true,
+        "correct": true,
+        "first_correct": false,
+        "mrr": 0.3333333333333333,
+        "frame_in_range": false
+      },
+      "direct_lexical": {
+        "elapsed_ms": 15.377,
+        "encoding_ms": 0.0,
+        "contact": true,
+        "correct": true,
+        "first_correct": true,
+        "mrr": 1.0,
+        "frame_in_range": false
+      },
+      "indexed_lexical": {
+        "elapsed_ms": 21.16,
+        "encoding_ms": 0,
+        "contact": false,
+        "correct": false,
+        "first_correct": false,
+        "mrr": 0,
+        "frame_in_range": false
+      },
+      "same_text": false,
+      "same_frames": true
+    },
+    {
+      "language": "en",
+      "target": true,
+      "indexed_hybrid": {
+        "elapsed_ms": 1085.049,
+        "encoding_ms": 1048.373,
+        "contact": true,
+        "correct": true,
+        "first_correct": false,
+        "mrr": 0.25,
+        "frame_in_range": false
+      },
+      "direct_lexical": {
+        "elapsed_ms": 22.999,
+        "encoding_ms": 0.0,
+        "contact": true,
+        "correct": true,
+        "first_correct": true,
+        "mrr": 1.0,
+        "frame_in_range": false
+      },
+      "indexed_lexical": {
+        "elapsed_ms": 18.702,
+        "encoding_ms": 0,
+        "contact": false,
+        "correct": false,
+        "first_correct": false,
+        "mrr": 0,
+        "frame_in_range": false
+      },
+      "direct_hybrid": {
+        "elapsed_ms": 5942.663,
+        "encoding_ms": 0.0,
+        "contact": true,
+        "correct": true,
+        "first_correct": true,
+        "mrr": 1.0,
+        "frame_in_range": false
+      },
+      "same_text": false,
+      "same_frames": true
+    },
+    {
+      "language": "pt",
+      "target": true,
+      "direct_lexical": {
+        "elapsed_ms": 13.415,
+        "encoding_ms": 0.0,
+        "contact": true,
+        "correct": true,
+        "first_correct": true,
+        "mrr": 1.0,
+        "frame_in_range": false
+      },
+      "indexed_lexical": {
+        "elapsed_ms": 19.552,
+        "encoding_ms": 0,
+        "contact": false,
+        "correct": false,
+        "first_correct": false,
+        "mrr": 0,
+        "frame_in_range": false
+      },
+      "direct_hybrid": {
+        "elapsed_ms": 5997.119,
+        "encoding_ms": 0.0,
+        "contact": true,
+        "correct": true,
+        "first_correct": true,
+        "mrr": 1.0,
+        "frame_in_range": false
+      },
+      "indexed_hybrid": {
+        "elapsed_ms": 1042.781,
+        "encoding_ms": 1014.527,
+        "contact": true,
+        "correct": true,
+        "first_correct": false,
+        "mrr": 0.25,
+        "frame_in_range": false
+      },
+      "same_text": false,
+      "same_frames": true
+    },
+    {
+      "language": "en",
+      "target": true,
+      "indexed_lexical": {
+        "elapsed_ms": 19.02,
+        "encoding_ms": 0,
+        "contact": false,
+        "correct": false,
+        "first_correct": false,
+        "mrr": 0,
+        "frame_in_range": false
+      },
+      "direct_hybrid": {
+        "elapsed_ms": 5993.055,
+        "encoding_ms": 0.0,
+        "contact": true,
+        "correct": true,
+        "first_correct": true,
+        "mrr": 1.0,
+        "frame_in_range": false
+      },
+      "indexed_hybrid": {
+        "elapsed_ms": 1076.738,
+        "encoding_ms": 1043.594,
+        "contact": true,
+        "correct": true,
+        "first_correct": false,
+        "mrr": 0.5,
+        "frame_in_range": false
+      },
+      "direct_lexical": {
+        "elapsed_ms": 17.719,
+        "encoding_ms": 0.0,
+        "contact": true,
+        "correct": true,
+        "first_correct": true,
+        "mrr": 1.0,
+        "frame_in_range": false
+      },
+      "same_text": false,
+      "same_frames": true
+    },
+    {
+      "language": "pt",
+      "target": true,
+      "direct_hybrid": {
+        "elapsed_ms": 5988.401,
+        "encoding_ms": 0.0,
+        "contact": true,
+        "correct": true,
+        "first_correct": true,
+        "mrr": 1.0,
+        "frame_in_range": false
+      },
+      "indexed_hybrid": {
+        "elapsed_ms": 1096.505,
+        "encoding_ms": 1072.408,
+        "contact": false,
+        "correct": false,
+        "first_correct": false,
+        "mrr": 0,
+        "frame_in_range": false
+      },
+      "direct_lexical": {
+        "elapsed_ms": 14.836,
+        "encoding_ms": 0.0,
+        "contact": true,
+        "correct": true,
+        "first_correct": true,
+        "mrr": 1.0,
+        "frame_in_range": false
+      },
+      "indexed_lexical": {
+        "elapsed_ms": 24.449,
+        "encoding_ms": 0,
+        "contact": false,
+        "correct": false,
+        "first_correct": false,
+        "mrr": 0,
+        "frame_in_range": false
+      },
+      "same_text": false,
+      "same_frames": true
+    },
+    {
+      "language": "en",
+      "target": true,
+      "indexed_hybrid": {
+        "elapsed_ms": 1106.046,
+        "encoding_ms": 1079.503,
+        "contact": true,
+        "correct": true,
+        "first_correct": false,
+        "mrr": 0.25,
+        "frame_in_range": false
+      },
+      "direct_lexical": {
+        "elapsed_ms": 10.717,
+        "encoding_ms": 0.0,
+        "contact": true,
+        "correct": true,
+        "first_correct": true,
+        "mrr": 1.0,
+        "frame_in_range": false
+      },
+      "indexed_lexical": {
+        "elapsed_ms": 12.826,
+        "encoding_ms": 0,
+        "contact": false,
+        "correct": false,
+        "first_correct": false,
+        "mrr": 0,
+        "frame_in_range": false
+      },
+      "direct_hybrid": {
+        "elapsed_ms": 6289.098,
+        "encoding_ms": 0.0,
+        "contact": true,
+        "correct": true,
+        "first_correct": true,
+        "mrr": 1.0,
+        "frame_in_range": false
+      },
+      "same_text": false,
+      "same_frames": true
+    },
+    {
+      "language": "pt",
+      "target": true,
+      "direct_lexical": {
+        "elapsed_ms": 12.46,
+        "encoding_ms": 0.0,
+        "contact": true,
+        "correct": true,
+        "first_correct": true,
+        "mrr": 1.0,
+        "frame_in_range": false
+      },
+      "indexed_lexical": {
+        "elapsed_ms": 18.147,
+        "encoding_ms": 0,
+        "contact": false,
+        "correct": false,
+        "first_correct": false,
+        "mrr": 0,
+        "frame_in_range": false
+      },
+      "direct_hybrid": {
+        "elapsed_ms": 5882.04,
+        "encoding_ms": 0.0,
+        "contact": true,
+        "correct": true,
+        "first_correct": true,
+        "mrr": 1.0,
+        "frame_in_range": false
+      },
+      "indexed_hybrid": {
+        "elapsed_ms": 1056.358,
+        "encoding_ms": 1019.329,
+        "contact": false,
+        "correct": false,
+        "first_correct": false,
+        "mrr": 0,
+        "frame_in_range": false
+      },
+      "same_text": false,
+      "same_frames": true
+    },
+    {
+      "language": "en",
+      "target": true,
+      "indexed_lexical": {
+        "elapsed_ms": 16.398,
+        "encoding_ms": 0,
+        "contact": false,
+        "correct": false,
+        "first_correct": false,
+        "mrr": 0,
+        "frame_in_range": false
+      },
+      "direct_hybrid": {
+        "elapsed_ms": 5960.822,
+        "encoding_ms": 0.0,
+        "contact": true,
+        "correct": true,
+        "first_correct": true,
+        "mrr": 1.0,
+        "frame_in_range": false
+      },
+      "indexed_hybrid": {
+        "elapsed_ms": 1050.977,
+        "encoding_ms": 1031.984,
+        "contact": false,
+        "correct": false,
+        "first_correct": false,
+        "mrr": 0,
+        "frame_in_range": false
+      },
+      "direct_lexical": {
+        "elapsed_ms": 11.082,
+        "encoding_ms": 0.0,
+        "contact": true,
+        "correct": true,
+        "first_correct": true,
+        "mrr": 1.0,
+        "frame_in_range": false
+      },
+      "same_text": false,
+      "same_frames": true
+    },
+    {
+      "language": "pt",
+      "target": true,
+      "direct_hybrid": {
+        "elapsed_ms": 5873.386,
+        "encoding_ms": 0.0,
+        "contact": true,
+        "correct": true,
+        "first_correct": true,
+        "mrr": 1.0,
+        "frame_in_range": false
+      },
+      "indexed_hybrid": {
+        "elapsed_ms": 999.576,
+        "encoding_ms": 978.591,
+        "contact": false,
+        "correct": false,
+        "first_correct": false,
+        "mrr": 0,
+        "frame_in_range": false
+      },
+      "direct_lexical": {
+        "elapsed_ms": 10.421,
+        "encoding_ms": 0.0,
+        "contact": true,
+        "correct": true,
+        "first_correct": true,
+        "mrr": 1.0,
+        "frame_in_range": false
+      },
+      "indexed_lexical": {
+        "elapsed_ms": 16.189,
+        "encoding_ms": 0,
+        "contact": false,
+        "correct": false,
+        "first_correct": false,
+        "mrr": 0,
+        "frame_in_range": false
+      },
+      "same_text": false,
+      "same_frames": true
+    },
+    {
+      "language": "en",
+      "target": true,
+      "indexed_hybrid": {
+        "elapsed_ms": 1012.185,
+        "encoding_ms": 991.07,
+        "contact": false,
+        "correct": false,
+        "first_correct": false,
+        "mrr": 0,
+        "frame_in_range": false
+      },
+      "direct_lexical": {
+        "elapsed_ms": 9.579,
+        "encoding_ms": 0.0,
+        "contact": true,
+        "correct": true,
+        "first_correct": true,
+        "mrr": 1.0,
+        "frame_in_range": false
+      },
+      "indexed_lexical": {
+        "elapsed_ms": 11.697,
+        "encoding_ms": 0,
+        "contact": false,
+        "correct": false,
+        "first_correct": false,
+        "mrr": 0,
+        "frame_in_range": false
+      },
+      "direct_hybrid": {
+        "elapsed_ms": 6260.914,
+        "encoding_ms": 0.0,
+        "contact": true,
+        "correct": true,
+        "first_correct": true,
+        "mrr": 1.0,
+        "frame_in_range": false
+      },
+      "same_text": false,
+      "same_frames": true
+    },
+    {
+      "language": "pt",
+      "target": true,
+      "direct_lexical": {
+        "elapsed_ms": 12.692,
+        "encoding_ms": 0.0,
+        "contact": true,
+        "correct": true,
+        "first_correct": true,
+        "mrr": 1.0,
+        "frame_in_range": false
+      },
+      "indexed_lexical": {
+        "elapsed_ms": 19.787,
+        "encoding_ms": 0,
+        "contact": false,
+        "correct": false,
+        "first_correct": false,
+        "mrr": 0,
+        "frame_in_range": false
+      },
+      "direct_hybrid": {
+        "elapsed_ms": 5824.906,
+        "encoding_ms": 0.0,
+        "contact": true,
+        "correct": true,
+        "first_correct": true,
+        "mrr": 1.0,
+        "frame_in_range": false
+      },
+      "indexed_hybrid": {
+        "elapsed_ms": 1046.491,
+        "encoding_ms": 1013.459,
+        "contact": false,
+        "correct": false,
+        "first_correct": false,
+        "mrr": 0,
+        "frame_in_range": false
+      },
+      "same_text": false,
+      "same_frames": true
+    },
+    {
+      "language": "en",
+      "target": true,
+      "indexed_lexical": {
+        "elapsed_ms": 22.184,
+        "encoding_ms": 0,
+        "contact": false,
+        "correct": false,
+        "first_correct": false,
+        "mrr": 0,
+        "frame_in_range": false
+      },
+      "direct_hybrid": {
+        "elapsed_ms": 6377.981,
+        "encoding_ms": 0.0,
+        "contact": true,
+        "correct": true,
+        "first_correct": true,
+        "mrr": 1.0,
+        "frame_in_range": false
+      },
+      "indexed_hybrid": {
+        "elapsed_ms": 1116.614,
+        "encoding_ms": 1097.603,
+        "contact": false,
+        "correct": false,
+        "first_correct": false,
+        "mrr": 0,
+        "frame_in_range": false
+      },
+      "direct_lexical": {
+        "elapsed_ms": 10.8,
+        "encoding_ms": 0.0,
+        "contact": true,
+        "correct": true,
+        "first_correct": true,
+        "mrr": 1.0,
+        "frame_in_range": false
+      },
+      "same_text": false,
+      "same_frames": true
+    },
+    {
+      "language": "pt",
+      "target": false,
+      "direct_hybrid": {
+        "elapsed_ms": 6072.85,
+        "encoding_ms": 0.0,
+        "contact": false,
+        "correct": false,
+        "first_correct": false,
+        "mrr": 0,
+        "frame_in_range": false
+      },
+      "indexed_hybrid": {
+        "elapsed_ms": 970.085,
+        "encoding_ms": 950.99,
+        "contact": false,
+        "correct": false,
+        "first_correct": false,
+        "mrr": 0,
+        "frame_in_range": false
+      },
+      "direct_lexical": {
+        "elapsed_ms": 10.476,
+        "encoding_ms": 0.0,
+        "contact": false,
+        "correct": false,
+        "first_correct": false,
+        "mrr": 0,
+        "frame_in_range": false
+      },
+      "indexed_lexical": {
+        "elapsed_ms": 23.511,
+        "encoding_ms": 0,
+        "contact": false,
+        "correct": false,
+        "first_correct": false,
+        "mrr": 0,
+        "frame_in_range": false
+      },
+      "same_text": false,
+      "same_frames": true
+    },
+    {
+      "language": "en",
+      "target": false,
+      "indexed_hybrid": {
+        "elapsed_ms": 1031.081,
+        "encoding_ms": 1011.764,
+        "contact": false,
+        "correct": false,
+        "first_correct": false,
+        "mrr": 0,
+        "frame_in_range": false
+      },
+      "direct_lexical": {
+        "elapsed_ms": 11.007,
+        "encoding_ms": 0.0,
+        "contact": false,
+        "correct": false,
+        "first_correct": false,
+        "mrr": 0,
+        "frame_in_range": false
+      },
+      "indexed_lexical": {
+        "elapsed_ms": 12.582,
+        "encoding_ms": 0,
+        "contact": false,
+        "correct": false,
+        "first_correct": false,
+        "mrr": 0,
+        "frame_in_range": false
+      },
+      "direct_hybrid": {
+        "elapsed_ms": 6092.636,
+        "encoding_ms": 0.0,
+        "contact": false,
+        "correct": false,
+        "first_correct": false,
+        "mrr": 0,
+        "frame_in_range": false
+      },
+      "same_text": true,
+      "same_frames": true
+    }
+  ]
+}

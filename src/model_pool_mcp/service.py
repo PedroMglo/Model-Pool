@@ -367,7 +367,8 @@ def resolve(
             reason = "combined_budget" if committed_mib else "resource_budget"
         elif missing := missing_runtime(
             model.get("engine"),
-            image_query=capability == "embed_image" and image_query,
+            image_query=capability == "embed_visual_query"
+            or (capability == "embed_image" and image_query),
             file_type=file_type,
         ):
             runtime_blocked = True
@@ -487,6 +488,10 @@ BUILTINS = {
     "estimate_rate": "scipy-beta",
     "analyze_video": "pyav",
     "media_info": "pyav",
+    "detect_speech_activity": "faster-whisper-silero-vad",
+    "embed_acoustic": "acoustic-texture",
+    "read_sheet": "openpyxl-read-only",
+    "image_signature": "luminance-differences",
     "count_pages": "pdfium",
     "read_page": "pdfium",
     "forecast": "rolling-mae",
@@ -596,11 +601,29 @@ def _run_step(
     rejected = []
     if capability in req.policy.exclude:
         raise PoolError("excluded", "Operation forbidden")
-    if capability in BUILTINS:
+    if capability == "embed_acoustic" and req.policy.minimum_quality != "experimental":
+        raise PoolError("quality_threshold", "Acoustic encoding is experimental")
+    acoustic_provider = None
+    if capability == "embed_acoustic" and req.inputs.acoustic_representation == "encoder_mean":
+        from .acoustics import ENCODER
+
+        acoustic_provider = ENCODER
+    if capability == "read_sheet" and req.policy.minimum_quality != "experimental":
+        raise PoolError("quality_threshold", "Worksheet extraction is experimental")
+    if capability == "image_signature" and req.policy.minimum_quality != "experimental":
+        raise PoolError("quality_threshold", "Image signature search is experimental")
+    if req.policy.minimum_quality != "experimental" and (
+        capability == "detect_speech_activity"
+        or capability == "analyze_video" and req.inputs.video_cut_mode == "sensitive"
+    ):
+        raise PoolError("quality_threshold", "This media detection mode is experimental")
+    if capability in BUILTINS and acoustic_provider is None:
         estimate = {
             "inspect_python": 128,
             "inspect_code": 256,
             "analyze_video": 512,
+            "embed_acoustic": 256 if req.inputs.acoustic_segment_ms else 128,
+            "detect_speech_activity": 256,
         }.get(capability, 512)
         if estimate > budget or available_mib() < reserve + estimate:
             raise ProviderRefusal("resource_budget", "Insufficient capacity for engine")
@@ -672,7 +695,7 @@ def _run_step(
             if capability == "embed"
             else options.get("speech_provider")
             if capability == "transcribe"
-            else None,
+            else acoustic_provider,
         )
         if capability == "transcribe":
             job["asr_provider"] = model["id"]
@@ -722,6 +745,11 @@ def _run_step(
     provenance["rejected"] = rejected
     packages = {
         "media_info": ["av"],
+        "detect_speech_activity": ["av", "numpy", "onnxruntime", "faster-whisper"],
+        "embed_acoustic": ["av", "numpy", "faster-whisper", "ctranslate2"]
+        if acoustic_provider else ["av", "numpy"],
+        "read_sheet": ["openpyxl", "defusedxml"],
+        "image_signature": ["pillow"],
         "count_pages": ["pypdfium2"],
         "inspect_code": ["sqlglot"]
         if req.inputs.code_language == "sql"
@@ -739,6 +767,7 @@ def _run_step(
         "optimize_selection": ["ortools"],
         "analyze_video": ["av", "onnxruntime", "faster-whisper"],
         "detect_objects": ["numpy", "onnxruntime", "pillow"],
+        "embed_visual_query": ["numpy", "onnxruntime", "tokenizers"],
         "embed_image": ["numpy", "onnxruntime", "pillow"]
         + (["tokenizers"] if req.inputs.query else []),
         "transcribe": ["faster-whisper", "av", "ctranslate2"],
@@ -996,6 +1025,14 @@ def _run_step(
         provenance["ocr_language"] = req.inputs.ocr_language or req.language
     if capability == "analyze_video":
         provenance["video_sampling"] = req.inputs.video_sampling
+        provenance["video_cut_mode"] = req.inputs.video_cut_mode
+    if req.inputs.media_window_ms is not None:
+        window = list(req.inputs.media_window_ms)
+        provenance["media_window_ms"] = window
+        result["media_window_ms"] = window
+        result["time_origin"] = "window_start"
+    if capability == "detect_speech_activity":
+        provenance["revision"] = provenance["packages"]["faster-whisper"]
     if capability == "transcribe":
         provenance["compute_type"] = options.get("speech_precision", "int8")
     if capability == "transcribe" or "transcribe" in provenance.get("components", {}):
@@ -1021,10 +1058,60 @@ def _run_step(
             for name, error in result["validation_mae"].items()
             if name != "weighted_ensemble"
         ]
-    if capability == "embed_image":
-        result["representation_id"] = (
-            f"{provenance['source']}@{provenance['revision']}:clip-int8-l2-v1"
+    if capability == "image_signature":
+        provenance["revision"] = "1-pillow-" + provenance["packages"]["pillow"]
+        result.update(
+            representation_id="luminance-difference:horizontal-9x8-v1",
+            modality="image",
+            processing="exif_grayscale_lanczos_9x8_horizontal",
         )
+    if capability in ("embed_image", "embed_visual_query"):
+        result["representation_id"] = visual_representation(
+            provenance["source"], provenance["revision"]
+        )
+        result["modality"] = "image" if capability == "embed_image" else "text"
+        result["processing"] = (
+            "clip_center_crop_224" if capability == "embed_image" else "clip_text_tokenized"
+        )
+    if capability == "embed_acoustic":
+        from . import acoustics
+
+        if acoustic_provider:
+            representation = acoustics.encoder_representation(provenance)
+            processing = acoustics.ENCODER_PROCESSING
+            note = "Mean speech encoder states for acoustic similarity. No transcript or verified event label."
+        else:
+            provenance["revision"] = acoustics.REVISION
+            representation = acoustics.REPRESENTATION
+            processing = acoustics.PROCESSING
+            note = "Acoustic texture similarity for short segments. Semantic labels require external evidence."
+        if req.inputs.acoustic_segment_ms:
+            provenance["acoustic_segment_ms"] = req.inputs.acoustic_segment_ms
+            provenance["acoustic_gap_policy"] = req.inputs.acoustic_gap_policy
+        result.update(
+            representation_id=representation,
+            modality="audio",
+            processing=processing,
+            limitations=[note],
+        )
+        if req.inputs.acoustic_gap_policy == "report":
+            result["unavailable_segments"] = sum(
+                "unavailable" in window for window in result["vector_windows"]
+            )
+            result["limitations"].append(
+                "No vector for windows with no usable descriptor. This does not establish absence of speech."
+            )
+    if capability == "analyze_video" and req.inputs.video_embeddings:
+        component = provenance.get("components", {}).get("embed_image")
+        if component and any("vector" in event for event in result["events"]):
+            result["frame_representation"] = {
+                "representation_id": visual_representation(
+                    candidate(component["id"])["source"], component["revision"]
+                ),
+                "revision": component["revision"],
+                "dimension": 512,
+            }
+            result["frame_processing"] = "video_probe_thumbnail_clip_center_crop_224"
     if capability in ("embed", "embed_code"):
         suffix = (
             "onnx-fp32:paraphrase-mean-l2-128-v1"
@@ -1038,6 +1125,19 @@ def _run_step(
         result["representation_id"] = (
             f"{provenance['source']}@{provenance['revision']}:{suffix}"
         )
+    # Cooperative scoring returns similarities for two roles. Only a
+    # materialized vector batch has a single encoding route.
+    if capability in ("embed", "embed_code") and "vectors" in result:
+        result["modality"] = "code" if capability == "embed_code" else "text"
+        result["processing"] = (
+            "jina_code_masked_mean"
+            if capability == "embed_code"
+            else "paraphrase_symmetric"
+            if job.get("symmetric_embedding")
+            else f"e5_{result['role']}_prefix"
+        )
+        if options.get("pool_fragments"):
+            result["processing"] += "_bisect_masked_mean"
     return {
         "capability": capability,
         "provenance": provenance,
@@ -1047,6 +1147,10 @@ def _run_step(
         "peak_worker_rss_kib": payload.get("peak_worker_rss_kib"),
         "result": result,
     }
+
+
+def visual_representation(source, revision):
+    return f"{source}@{revision}:clip-int8-l2-v1"
 
 
 def execute(req: Request, *, diagnostics: bool = False, cancelled=None) -> dict:

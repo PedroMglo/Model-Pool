@@ -2,7 +2,7 @@
 
 Run specialized analysis on local CPU through a command line or an MCP client. Ask in Portuguese or English, or send a typed request. The service plans the work, selects available providers and returns results with evidence. Applications keep control of files, permissions and what happens next.
 
-**Experimental 0.5.1** · Linux · Python 3.11–3.13 · 35 operations in 9 families · 10 MCP tools
+**Experimental 0.5.1** · Linux · Python 3.11–3.13 · 40 operations in 10 families · 15 MCP tools
 
 [Quick start](#quick-start) · [Capability reference](#capability-reference) · [MCP integration](#mcp-integration) · [File access](#file-access) · [Optional models](#optional-models) · [Validation](#validation-and-development) · [Guia em português](docs/capacidades.md)
 
@@ -40,6 +40,35 @@ model-pool ask 'Count words' --file README.md --diagnostic
 
 With the `math` extra installed, try `model-pool ask 'Resolve o sistema de equações 2x+y=7, x-y=2'`. See [daily use](docs/daily.md) for supported wording and [the engine guide](docs/engine.md) for policies, dependencies and result formats.
 
+### One question across sources
+
+The experimental `ask-sources` command accepts a question and up to four local
+files. Try the first example without weights. With the optional specialists,
+the second command combines a video with a document. The CLI grants access
+for this request and revokes its grants on exit.
+
+```bash
+model-pool ask-sources 'Onde consulto o arquivo de fotografia?' --file examples/knowledge-sample.csv --strategy lexical
+model-pool ask-sources 'Em que momento é indicada a porta de embarque e o que diz o manual?' --file percurso.mp4 --file manual.pdf --json
+```
+
+An MCP client calls [`ask_sources_v1`](docs/knowledge.md#questions-over-granted-sources)
+with short-lived grants. The response includes source locations, ranked
+excerpts, visual suggestions and gaps. Inspect `abstained` and each source's
+coverage before using the evidence. No database or generative model is required.
+
+With sources that each have a distinct role, try `--selection per_source`.
+Use `--require 1 A17 --unique 1` to require one matching excerpt from the
+first file. Repeat `--require` with the same number to bind a second literal to
+that excerpt, or change the number to apply a different condition elsewhere.
+See the [multi-source measurements](benchmarks/complex-report.md) and
+[media and retrieval comparisons](benchmarks/generic-multimodal-report.md).
+
+Review individual claims against the cited passages. On SciFact only
+three of 35 citations flagged as contradictions matched the annotations.
+Treat these flags as leads. For measured quantities, compare cited values
+with matching subject, period, number format and units.
+
 ## Capability reference
 
 Use the operation names in the `capabilities` array of a structured request. The inputs column shows the primary fields advertised by discovery. Fields belong inside `inputs` except for `file_ref` and `file_refs`, which belong at the top level. Supported files can replace inline content. A request using only references still supplies `"inputs": {}`.
@@ -54,6 +83,11 @@ This is the full development catalogue. Check `model-pool capabilities` on your 
 | vision | `media_info` | `file_b64`, `file_type` | Duration and stream metadata including codecs, audio sample rates and channels when available. [WAV evaluation](benchmarks/qualification-060.md#leitura-de-gravações-wav-com-pedidos-simultâneos). |
 | vision | `detect_objects` | `file_b64`, `file_type` | COCO object labels, scores and normalized boxes from YOLOS. Missed detections are possible. |
 | vision | `embed_image` | `file_b64`, `file_type` | CLIP image vector, representation ID and optional similarity to an English query. |
+| vision | `embed_visual_query` | `query` | CLIP text query for the corresponding image space. |
+| vision | `image_signature` | `file_b64`, `file_type` | Lightweight copy-search descriptor with its own representation ID. |
+| acoustic | `embed_acoustic` | `file_b64`, `file_type` | Acoustic texture of a short sound or a bounded sequence of windows. Optional `acoustic_representation="encoder_mean"` requires complete five-second intervals. |
+| speech | `detect_speech_activity` | `file_b64`, `file_type` | Timed voice activity intervals without speaker attribution. |
+| documents | `read_sheet` | `file_b64`, `file_type` | Sparse XLSX cells, inert formula text, coordinates and continuation across sheets. |
 | speech | `transcribe` | `file_b64`, `file_type` | Timed speech segments from the first audio stream. [Portuguese options](docs/pt-forecast-review.md). |
 | documents | `analyze_document` | `file_b64`, `file_type` | Document layout, Markdown and tables. Review the reconstructed cells before reuse. |
 | documents | `ocr` | `file_b64`, `file_type` | Text recognized in an image using Tesseract with local language data. |
@@ -112,6 +146,18 @@ Configure the client to launch the absolute path to `.venv/bin/model-pool-mcp` o
 | `embed` | Pass texts and the role `query` or `passage`. |
 | `rerank` | Pass a query and candidate passages. |
 | `inspect_python` | Pass Python code for static inspection without executing it. |
+| `chunk_v1` | Segment supplied records with exact offsets and source references. |
+| `embed_chunks_v1` | Encode a bounded passage batch and check the required representation. |
+| `observe_media_v1` | Project one bounded media analysis into attributed observations and any actual vectors. |
+| `ask_sources_v1` | Ask one PT/EN question about 1–4 granted sources. Get ranked excerpts, source locations, separate visual matches and gaps. |
+| `knowledge_v1` | Search small collections or registered sources, or review caller-supplied candidates. |
+
+The [experimental knowledge contracts](docs/knowledge.md) cover one-hop references,
+time and region filters, evidence requirements, claim review and cited numeric
+comparisons. The [CSV example](examples/knowledge_csv.py) grants a file, requests
+selected records through MCP, encodes the returned text and searches in memory.
+External clients own persistence. An optional [read-only PostgreSQL adapter](docs/knowledge.md#provider-based-evidence)
+uses explicitly registered projections. The service does not require a database or a generative model.
 
 **Example tool arguments for `ask`**
 
@@ -258,7 +304,7 @@ Keep diagnostic logs private. Local `--debug run` and `--debug file` can expose 
 
 ## Validation and development
 
-Run these checks in an activated development environment. The [README check](benchmarks/readme_check.py) compares both reference tables and the Portuguese guide with live MCP discovery. It previews requests covering all 35 operations, checks conditional steps, executes deterministic examples and tests file access before and after revocation. Media previews use temporary placeholders and do not test decoding or model quality. The [CI workflow](.github/workflows/readme.yml) runs it with a temporary empty model store. When changing a contract, update its row, the guide and the affected examples together.
+Run these checks in an activated development environment. The [README check](benchmarks/readme_check.py) compares both reference tables and the Portuguese guide with live MCP discovery. It previews requests covering all 40 operations, checks conditional steps, executes deterministic examples and tests file access before and after revocation. Media previews use temporary placeholders and do not test decoding or model quality. The [CI workflow](.github/workflows/readme.yml) runs it with a temporary empty model store. When changing a contract, update its row, the guide and the affected examples together.
 
 ```bash
 uv pip install --python .venv/bin/python -e '.[onnx,code,math]'
@@ -270,7 +316,7 @@ model-pool benchmark --repeat 3 < examples/extended/capacity.json
 ```
 
 - [Local evaluation](docs/evaluation.md), [daily regression](benchmarks/results/daily-traceaudit.json) and [operational review](docs/field-review.md) distinguish expected behavior from task quality. A correct refusal can pass a regression case.
-- [Family and language coverage](benchmarks/readiness.md) and [per-run results](benchmarks/results/decision-coverage.csv) report precision and coverage separately. 12 of 35 operations passed individual audits in both Portuguese and English on at least two sources. The 98% target applies to accepted automatic decisions in a defined scope. Direct measurement alone does not qualify a provider.
+- [Family and language coverage](benchmarks/readiness.md) and [per-run results](benchmarks/results/decision-coverage.csv) report precision and coverage separately. 12 of 40 operations passed individual audits in both Portuguese and English on at least two sources. The 98% target applies to accepted automatic decisions in a defined scope. Direct measurement alone does not qualify a provider.
 - [Clean installation and rollback](docs/operations.md#rehearsing-the-trace-package) passed locally with 685 tests and real weights. The [offline kit](benchmarks/portable.md) for the earlier `workeruid` build repeats the installation without the checkout and tests rollback after a simulated rejection. [Evidence and limitations](benchmarks/qualification-060.md#instalação-sem-acesso-ao-projeto) cover one Linux host. Independent deployment validation remains open.
 - The [benchmark programme](benchmarks/README.md) tracks [24 capability challenges and three protocol or agent evaluations](benchmarks/v1/desafios.md). See [current progress](benchmarks/status.md), [cooperation trials](benchmarks/cooperation.md) and [qualification evidence](benchmarks/qualification-060.md).
 - [Team research](docs/team-research.md) includes an offline catalogue generated with `python scripts/team_catalog.py`. Use [`model-pool qualification --tradeoff`](docs/operations.md#price-the-time-spent-reducing-errors) on paired audited records to evaluate the cost of a second opinion.

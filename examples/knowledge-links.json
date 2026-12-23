@@ -1,0 +1,123 @@
+{
+  "request": {
+    "schema_version": 1,
+    "limit": 2,
+    "follow_references": {
+      "seeds": 1,
+      "targets": 1,
+      "per_target": 1
+    },
+    "collections": [
+      {
+        "id": "shelf",
+        "query": {
+          "representation": {
+            "representation_id": "example:two-dimensional",
+            "revision": "demo-1",
+            "dimension": 2
+          },
+          "values": [
+            1,
+            0
+          ],
+          "modality": "text",
+          "processing": "demo_exact_v1"
+        },
+        "vector_profile": {
+          "queries": [
+            {
+              "modality": "text",
+              "processing": "demo_exact_v1"
+            }
+          ],
+          "indexed": [
+            {
+              "modality": "text",
+              "processing": "demo_exact_v1"
+            }
+          ]
+        },
+        "items": [
+          {
+            "candidate": {
+              "id": "manifest",
+              "text": "See the Blue Atlas.",
+              "source": {
+                "source_id": "manifest",
+                "document_id": "manifest",
+                "revision": "edition-1",
+                "modality": "text"
+              },
+              "derivation": "native_text",
+              "source_links": [
+                {
+                  "source_id": "atlas",
+                  "document_id": "atlas",
+                  "revision": "edition-1",
+                  "start": 8,
+                  "quote": "Blue Atlas"
+                }
+              ],
+              "representation": {
+                "representation_id": "example:two-dimensional",
+                "revision": "demo-1",
+                "dimension": 2
+              },
+              "embedding_processing": "demo_exact_v1"
+            },
+            "vector": [
+              1,
+              0
+            ]
+          },
+          {
+            "candidate": {
+              "id": "distractor",
+              "text": "Other maps.",
+              "source": {
+                "source_id": "distractor",
+                "document_id": "distractor",
+                "revision": "edition-1",
+                "modality": "text"
+              },
+              "derivation": "native_text",
+              "representation": {
+                "representation_id": "example:two-dimensional",
+                "revision": "demo-1",
+                "dimension": 2
+              },
+              "embedding_processing": "demo_exact_v1"
+            },
+            "vector": [
+              1,
+              0.12
+            ]
+          },
+          {
+            "candidate": {
+              "id": "atlas",
+              "text": "The Blue Atlas contains harbour maps.",
+              "source": {
+                "source_id": "atlas",
+                "document_id": "atlas",
+                "revision": "edition-1",
+                "modality": "text"
+              },
+              "derivation": "native_text",
+              "representation": {
+                "representation_id": "example:two-dimensional",
+                "revision": "demo-1",
+                "dimension": 2
+              },
+              "embedding_processing": "demo_exact_v1"
+            },
+            "vector": [
+              0.2,
+              0.8
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

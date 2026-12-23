@@ -1,0 +1,286 @@
+{
+  "schema_version": 1,
+  "policy": {
+    "max_threads": 2,
+    "max_seconds": 60,
+    "max_mib": 4096,
+    "max_vram_mib": 0
+  },
+  "source_sha256": {
+    "test": "29013cdc302139e18f0610d549321b203b1cb01bf901e90f796a24bb58d78841",
+    "validation": "f6cf524ce76572086a7a540810326a69d0fa633a236191eb309342893304ef24"
+  },
+  "passages": 64,
+  "batch": {
+    "1": {
+      "counts": {
+        "ok": 64
+      },
+      "completed": {
+        "n": 64,
+        "p50_ms": 1071.922,
+        "p95_ms": 1239.061,
+        "total_ms": 69360.495
+      },
+      "worker_tree_peak_kib": 1186460,
+      "loads": 64,
+      "max_coordinate_delta": 0,
+      "exact_vectors": 64,
+      "resources": {
+        "period_s": 0.25,
+        "samples": 278,
+        "process_tree_peak_rss_kib": 1304308,
+        "device_start_mib": 2,
+        "device_peak_mib": 2,
+        "device_samples": 279,
+        "elapsed_ms": 69363.78
+      },
+      "passages_per_s": 0.923
+    },
+    "4": {
+      "counts": {
+        "ok": 16
+      },
+      "completed": {
+        "n": 16,
+        "p50_ms": 1285.631,
+        "p95_ms": 1530.199,
+        "total_ms": 21232.234
+      },
+      "worker_tree_peak_kib": 1186416,
+      "loads": 16,
+      "max_coordinate_delta": 0,
+      "exact_vectors": 64,
+      "resources": {
+        "period_s": 0.25,
+        "samples": 85,
+        "process_tree_peak_rss_kib": 1205940,
+        "device_start_mib": 2,
+        "device_peak_mib": 2,
+        "device_samples": 86,
+        "elapsed_ms": 21235.07
+      },
+      "passages_per_s": 3.014
+    },
+    "16": {
+      "counts": {
+        "ok": 4
+      },
+      "completed": {
+        "n": 4,
+        "p50_ms": 1393.764,
+        "p95_ms": 1433.731,
+        "total_ms": 5577.396
+      },
+      "worker_tree_peak_kib": 1186256,
+      "loads": 4,
+      "max_coordinate_delta": 0,
+      "exact_vectors": 64,
+      "resources": {
+        "period_s": 0.25,
+        "samples": 23,
+        "process_tree_peak_rss_kib": 1326004,
+        "device_start_mib": 2,
+        "device_peak_mib": 2,
+        "device_samples": 24,
+        "elapsed_ms": 5578.92
+      },
+      "passages_per_s": 11.475
+    },
+    "64": {
+      "counts": {
+        "ok": 1
+      },
+      "completed": {
+        "n": 1,
+        "p50_ms": 2318.218,
+        "p95_ms": 2318.218,
+        "total_ms": 2318.218
+      },
+      "worker_tree_peak_kib": 1186120,
+      "loads": 1,
+      "max_coordinate_delta": 0,
+      "exact_vectors": 64,
+      "resources": {
+        "period_s": 0.25,
+        "samples": 10,
+        "process_tree_peak_rss_kib": 1045408,
+        "device_start_mib": 2,
+        "device_peak_mib": 2,
+        "device_samples": 11,
+        "elapsed_ms": 2319.61
+      },
+      "passages_per_s": 27.607
+    }
+  },
+  "serial": {
+    "rounds": 12,
+    "queue_ms": 0,
+    "parallel": false,
+    "resources": {
+      "period_s": 0.25,
+      "samples": 174,
+      "process_tree_peak_rss_kib": 1408204,
+      "device_start_mib": 2,
+      "device_peak_mib": 2,
+      "device_samples": 175,
+      "elapsed_ms": 43420.1
+    },
+    "success_fraction": 1.0,
+    "completed_per_s": 0.553,
+    "tools": {
+      "knowledge_v1": {
+        "counts": {
+          "ok": 12
+        },
+        "completed": {
+          "n": 12,
+          "p50_ms": 2167.469,
+          "p95_ms": 2514.292,
+          "total_ms": 26744.962
+        },
+        "worker_tree_peak_kib": 1186736,
+        "reference": [
+          [
+            "1",
+            "2"
+          ],
+          "conflicting_evidence"
+        ]
+      },
+      "embed_chunks_v1": {
+        "counts": {
+          "ok": 12
+        },
+        "completed": {
+          "n": 12,
+          "p50_ms": 1381.398,
+          "p95_ms": 1601.491,
+          "total_ms": 16669.994
+        },
+        "worker_tree_peak_kib": 1186572,
+        "loads": 12,
+        "max_coordinate_delta": 0,
+        "exact_vectors": 192
+      }
+    }
+  },
+  "immediate": {
+    "rounds": 12,
+    "queue_ms": 0,
+    "parallel": true,
+    "resources": {
+      "period_s": 0.25,
+      "samples": 97,
+      "process_tree_peak_rss_kib": 1418236,
+      "device_start_mib": 2,
+      "device_peak_mib": 2,
+      "device_samples": 98,
+      "elapsed_ms": 24048.53
+    },
+    "success_fraction": 0.5,
+    "completed_per_s": 0.499,
+    "tools": {
+      "knowledge_v1": {
+        "counts": {
+          "busy": 2,
+          "ok": 10
+        },
+        "busy": {
+          "n": 2,
+          "p50_ms": 12.041,
+          "p95_ms": 18.101,
+          "total_ms": 24.083
+        },
+        "completed": {
+          "n": 10,
+          "p50_ms": 2094.305,
+          "p95_ms": 2449.3,
+          "total_ms": 21381.954
+        },
+        "worker_tree_peak_kib": 1186920,
+        "reference": [
+          [
+            "1",
+            "2"
+          ],
+          "conflicting_evidence"
+        ]
+      },
+      "embed_chunks_v1": {
+        "counts": {
+          "ok": 2,
+          "busy": 10
+        },
+        "busy": {
+          "n": 10,
+          "p50_ms": 7.155,
+          "p95_ms": 7.998,
+          "total_ms": 70.399
+        },
+        "completed": {
+          "n": 2,
+          "p50_ms": 1330.669,
+          "p95_ms": 1364.014,
+          "total_ms": 2661.338
+        },
+        "worker_tree_peak_kib": 1186124,
+        "loads": 2,
+        "max_coordinate_delta": 0,
+        "exact_vectors": 32
+      }
+    }
+  },
+  "ordered": {
+    "rounds": 12,
+    "queue_ms": 10000,
+    "parallel": true,
+    "resources": {
+      "period_s": 0.25,
+      "samples": 168,
+      "process_tree_peak_rss_kib": 1394380,
+      "device_start_mib": 2,
+      "device_peak_mib": 2,
+      "device_samples": 169,
+      "elapsed_ms": 41800.24
+    },
+    "success_fraction": 1.0,
+    "completed_per_s": 0.574,
+    "tools": {
+      "knowledge_v1": {
+        "counts": {
+          "ok": 12
+        },
+        "completed": {
+          "n": 12,
+          "p50_ms": 3316.318,
+          "p95_ms": 4166.44,
+          "total_ms": 41782.774
+        },
+        "worker_tree_peak_kib": 1186984,
+        "reference": [
+          [
+            "1",
+            "2"
+          ],
+          "conflicting_evidence"
+        ]
+      },
+      "embed_chunks_v1": {
+        "counts": {
+          "ok": 12
+        },
+        "completed": {
+          "n": 12,
+          "p50_ms": 2336.99,
+          "p95_ms": 2827.334,
+          "total_ms": 28282.147
+        },
+        "worker_tree_peak_kib": 1186448,
+        "loads": 12,
+        "max_coordinate_delta": 0,
+        "exact_vectors": 192
+      }
+    }
+  }
+}

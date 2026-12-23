@@ -4,6 +4,8 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from .errors import PoolError  # noqa: F401 - retained public import
 
+NormalizedCoordinate = Annotated[float, Field(ge=0, le=1, allow_inf_nan=False)]
+
 Capability = Literal[
     "verify_claim",
     "classify",
@@ -17,6 +19,8 @@ Capability = Literal[
     "analyze_document",
     "ocr",
     "transcribe",
+    "detect_speech_activity",
+    "embed_acoustic",
     "solve_linear",
     "check_constraints",
     "optimize_selection",
@@ -24,9 +28,12 @@ Capability = Literal[
     "detect_anomalies",
     "estimate_rate",
     "embed_image",
+    "image_signature",
+    "embed_visual_query",
     "detect_objects",
     "analyze_video",
     "read_page",
+    "read_sheet",
     "count_pages",
     "media_info",
     "stats",
@@ -53,6 +60,26 @@ class AlertCosts(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True)
     false_alarm: int = Field(ge=1, le=1_000_000)
     miss: int = Field(ge=1, le=1_000_000)
+
+
+class RecordWindow(BaseModel):
+    """Named projection on an authorised delimited file, with explicit continuation."""
+
+    model_config = ConfigDict(extra="forbid", strict=True)
+    columns: list[ColumnName] = Field(min_length=1, max_length=32)
+    first_record: int = Field(default=1, ge=1, le=1_000_000)
+    record_count: int = Field(default=50, ge=1, le=100)
+    equals: dict[ColumnName, Annotated[str, Field(max_length=256)]] = Field(
+        default_factory=dict, max_length=16
+    )
+    delimiter: Literal[",", ";", "\t"] | None = None
+
+    @model_validator(mode="after")
+    def unambiguous(self):
+        names = [*self.columns, *self.equals]
+        if len(set(self.columns)) != len(self.columns) or any(not n.strip() for n in names):
+            raise ValueError("Select distinct, named columns")
+        return self
 
 
 class TableSummary(BaseModel):
@@ -206,12 +233,23 @@ class ClaimPair(BaseModel):
         return self
 
 
+MediaMillis = Annotated[int, Field(ge=0, le=604800000, strict=True)]
+
+
+class SheetWindow(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+    sheet: int = Field(default=1, ge=1, le=1024)
+    first_row: int = Field(default=1, ge=1, le=1048576)
+    row_count: int = Field(default=100, ge=1, le=200)
+
+
 class Inputs(BaseModel):
     model_config = ConfigDict(extra="forbid")
     invoice_currency: str | None = Field(
         default=None, pattern=r"^[A-Z]{3}$", strict=True
     )
     table_summary: TableSummary | None = None
+    record_window: RecordWindow | None = None
     text: str | None = Field(default=None, max_length=12000)
     claim: str | None = Field(default=None, max_length=12000)
     claim_pairs: list[ClaimPair] | None = Field(
@@ -306,7 +344,16 @@ class Inputs(BaseModel):
     selection_max_items: int | None = Field(default=None, ge=1, le=100, strict=True)
     capacity: NumericInput | None = None
     page: int = Field(default=1, ge=1, le=100000)
-    page_order: Literal["native", "rows"] = "native"
+    sheet_window: SheetWindow | None = None
+    page_order: Literal["native", "rows", "scan"] = "native"
+    table_grid: bool = Field(default=False, strict=True)
+    document_pages: (
+        tuple[
+            Annotated[int, Field(ge=1, le=100000)],
+            Annotated[int, Field(ge=1, le=100000)],
+        ]
+        | None
+    ) = None
     ocr_language: Literal["pt", "en", "multilingual"] | None = None
     speech_decoding: Literal["adaptive", "fixed"] = "adaptive"
     speech_repetition_guard: bool = False
@@ -341,11 +388,53 @@ class Inputs(BaseModel):
     alert_selector: Literal["cost", "brier"] | None = None
     alert_scenarios: list[AlertCosts] = Field(default_factory=list, max_length=3)
     video_seconds: int = Field(default=180, ge=1, le=300)
-    video_sampling: Literal["adaptive", "uniform"] = "adaptive"
+    media_window_ms: tuple[MediaMillis, MediaMillis] | None = None
+    acoustic_segment_ms: int | None = Field(
+        default=None, ge=50, le=5000, multiple_of=10, strict=True
+    )
+    acoustic_gap_policy: Literal["reject", "report"] = "reject"
+    acoustic_representation: Literal["texture", "encoder_mean"] = "texture"
+    video_sampling: Literal["adaptive", "uniform", "scene"] = "adaptive"
+    video_cut_mode: Literal["standard", "sensitive"] = "standard"
+    video_ocr_region: (
+        tuple[
+            NormalizedCoordinate,
+            NormalizedCoordinate,
+            NormalizedCoordinate,
+            NormalizedCoordinate,
+        ]
+        | None
+    ) = None
+    video_embeddings: bool = False
+    video_deduplicate: bool = False
     horizon: int = Field(default=3, ge=1, le=30)
 
     @model_validator(mode="after")
     def bound_items(self):
+        if self.media_window_ms is not None:
+            start, end = self.media_window_ms
+            if not 0 < end - start <= 300000:
+                raise ValueError("A media window must contain 1 to 300000 milliseconds")
+        if self.acoustic_gap_policy == "report" and self.acoustic_segment_ms is None:
+            raise ValueError("Gap reporting requires a segmented acoustic request")
+        if self.acoustic_representation == "encoder_mean":
+            width = self.acoustic_segment_ms
+            if width is None and self.media_window_ms:
+                start, end = self.media_window_ms
+                width = end - start
+            if width is not None and width != 5000:
+                raise ValueError("Encoder mean requires complete five-second windows")
+        if self.acoustic_segment_ms is not None:
+            if self.media_window_ms is None:
+                raise ValueError("An acoustic batch needs an explicit interval")
+            width = self.acoustic_segment_ms
+            start, end = self.media_window_ms
+            if (end - start) % width or (end - start) // width > 32:
+                raise ValueError("Select 1–32 complete acoustic segments")
+        if self.video_ocr_region is not None:
+            left, top, right, bottom = self.video_ocr_region
+            if left >= right or top >= bottom:
+                raise ValueError("Video OCR region must have positive width and height")
         if self.claim_pairs:
             if (
                 any(

@@ -167,8 +167,13 @@ def ask_gaps(rows):
         "",
         f"Dos {len(caps)} contratos, {len(any_ask)} têm pelo menos uma medição via `ask` e {len(paired)} têm registos separados em português e inglês. O idioma pode referir-se à instrução ou aos dados. Uma etiqueta bilingue como `en-pt` não demonstra duas medições separadas. A presença de registos não garante qualidade nem transferência.",
         "",
-        f"- Sem medição via `ask` ({len(caps - any_ask)}) — {names(caps - any_ask)}",
-        f"- Com medição via `ask` mas sem registos separados nos dois idiomas ({len(any_ask - paired)}) — {names(any_ask - paired)}",
+    ] + [
+        f"- {label} ({len(group)}) — {names(group)}"
+        for label, group in (
+            ("Sem medição via `ask`", caps - any_ask),
+            ("Com medição via `ask` mas sem registos separados nos dois idiomas", any_ask - paired),
+        )
+        if group
     ]
 
 
@@ -567,6 +572,9 @@ def markdown(rows):
         "# Cobertura experimental por família e idioma",
         "",
         f"O [registo](results/ledger.json) contém {len(rows)} medições em {len(covered)} dos {len(caps)} contratos. Há pelo menos uma medição direta em {len(direct)} contratos. Os diagnósticos fora do registo e a paridade entre interfaces têm [relatórios separados](qualification-060.md).",
+        "",
+        "A [pesquisa multimodal](independent-multimodal-report.md) e a [semelhança acústica](acoustic-retrieval-report.md) têm campanhas experimentais com dados públicos e validação PostgreSQL/MCP.",
+        "A [qualificação de PDFs, cortes e atividade de fala](public-qualification-report.md) compara os modos opcionais e regista os resultados negativos.",
         "",
         *breadth(rows),
         "",

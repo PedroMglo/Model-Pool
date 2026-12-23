@@ -1,0 +1,210 @@
+{
+  "schema_version": 1,
+  "manifest_sha256": "d4d54ac346621451209226e209c4193853fdc0e9256ab976b848994c69a10511",
+  "projections": {
+    "texture": {
+      "model": "acoustic-texture",
+      "model_revision": "1",
+      "embedding_processing": "mono44100_log_bands_rms_envelope",
+      "representation": {
+        "representation_id": "acoustic-texture:mono44100-spectrum-envelope-v1",
+        "revision": "1",
+        "dimension": 58
+      }
+    },
+    "mean": {
+      "model": "whisper-base",
+      "model_revision": "ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66",
+      "embedding_processing": "mono16000_logmel80_encoder_mean_l2_5s",
+      "representation": {
+        "representation_id": "whisper-base@ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66:ct2-4.9.4:fw-1.2.1:cpu-int8:mono16000_logmel80_encoder_mean_l2_5s-v1",
+        "dimension": 512,
+        "revision": "ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66"
+      }
+    }
+  },
+  "probes": 100,
+  "rows": 100,
+  "verified_float32_values": 28500,
+  "rejected": 5,
+  "searches": 300,
+  "different_top_three": 0,
+  "encoding": {
+    "texture": {
+      "n": 100,
+      "p50_ms": 116.863,
+      "p95_ms": 162.073,
+      "total_ms": 12126.515
+    },
+    "mean": {
+      "n": 100,
+      "p50_ms": 396.088,
+      "p95_ms": 460.797,
+      "total_ms": 40154.034
+    }
+  },
+  "encoding_resources": {
+    "period_s": 0.25,
+    "samples": 233,
+    "process_tree_peak_rss_kib": 621308,
+    "device_start_mib": 2,
+    "device_peak_mib": 2,
+    "device_samples": 234,
+    "elapsed_ms": 58068.84
+  },
+  "summary": [
+    {
+      "arm": "mean",
+      "k": 3,
+      "n": 50,
+      "answered": 50,
+      "hit_one": 0.74,
+      "precision": 0.62667,
+      "recall": 0.47,
+      "mrr": 0.81333,
+      "ndcg": 0.64793,
+      "p50_ms": 16.581,
+      "p95_ms": 23.686,
+      "window": "aligned",
+      "by_group": [
+        7,
+        8,
+        7,
+        8,
+        7
+      ],
+      "hit_one_count": 37,
+      "gained_count": 13,
+      "lost_count": 6
+    },
+    {
+      "arm": "mean",
+      "k": 3,
+      "n": 50,
+      "answered": 50,
+      "hit_one": 0.68,
+      "precision": 0.51333,
+      "recall": 0.385,
+      "mrr": 0.76667,
+      "ndcg": 0.55162,
+      "p50_ms": 16.239,
+      "p95_ms": 22.371,
+      "window": "shift_1s",
+      "by_group": [
+        8,
+        6,
+        6,
+        8,
+        6
+      ],
+      "hit_one_count": 34,
+      "gained_count": 12,
+      "lost_count": 7
+    },
+    {
+      "arm": "texture",
+      "k": 3,
+      "n": 50,
+      "answered": 50,
+      "hit_one": 0.6,
+      "precision": 0.56,
+      "recall": 0.42,
+      "mrr": 0.66333,
+      "ndcg": 0.56693,
+      "p50_ms": 15.768,
+      "p95_ms": 22.048,
+      "window": "aligned",
+      "by_group": [
+        7,
+        4,
+        6,
+        7,
+        6
+      ],
+      "hit_one_count": 30,
+      "gained_count": 0,
+      "lost_count": 0
+    },
+    {
+      "arm": "texture",
+      "k": 3,
+      "n": 50,
+      "answered": 50,
+      "hit_one": 0.58,
+      "precision": 0.5,
+      "recall": 0.375,
+      "mrr": 0.63333,
+      "ndcg": 0.51877,
+      "p50_ms": 15.637,
+      "p95_ms": 20.912,
+      "window": "shift_1s",
+      "by_group": [
+        7,
+        4,
+        6,
+        7,
+        5
+      ],
+      "hit_one_count": 29,
+      "gained_count": 0,
+      "lost_count": 0
+    },
+    {
+      "arm": "texture+mean",
+      "k": 3,
+      "n": 50,
+      "answered": 50,
+      "hit_one": 0.74,
+      "precision": 0.63333,
+      "recall": 0.475,
+      "mrr": 0.79333,
+      "ndcg": 0.66,
+      "p50_ms": 28.258,
+      "p95_ms": 38.352,
+      "window": "aligned",
+      "by_group": [
+        8,
+        7,
+        7,
+        7,
+        8
+      ],
+      "hit_one_count": 37,
+      "gained_count": 9,
+      "lost_count": 2
+    },
+    {
+      "arm": "texture+mean",
+      "k": 3,
+      "n": 50,
+      "answered": 50,
+      "hit_one": 0.72,
+      "precision": 0.61333,
+      "recall": 0.46,
+      "mrr": 0.77667,
+      "ndcg": 0.63631,
+      "p50_ms": 28.117,
+      "p95_ms": 39.353,
+      "window": "shift_1s",
+      "by_group": [
+        7,
+        7,
+        7,
+        8,
+        7
+      ],
+      "hit_one_count": 36,
+      "gained_count": 8,
+      "lost_count": 1
+    }
+  ],
+  "resources": {
+    "period_s": 0.25,
+    "samples": 34,
+    "process_tree_peak_rss_kib": 180588,
+    "device_start_mib": 2,
+    "device_peak_mib": 2,
+    "device_samples": 35,
+    "elapsed_ms": 8513.45
+  }
+}

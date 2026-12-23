@@ -34,6 +34,9 @@ def main():
     mode = daily.add_mutually_exclusive_group()
     mode.add_argument("--json", "--structured", action="store_true")
     mode.add_argument("--diagnostic", action="store_true")
+    from .source_cli import add_source_questions
+
+    add_source_questions(sub)
     grant = sub.add_parser("grant")
     grant.add_argument("file", type=Path)
     grant.add_argument("--ttl", type=int, default=300)
@@ -157,6 +160,10 @@ def main():
                     "Create the chosen directory on the mounted SSD first",
                 )
             os.environ["MODEL_POOL_HOME"] = str(home)
+        if args.command == "ask-sources":
+            from .source_cli import run_source_question
+
+            return run_source_question(args)
         if args.command == "ask":
             from .contracts import AskRequest
             from .daily import ask
@@ -293,7 +300,7 @@ def main():
         print(json.dumps(response, indent=2, ensure_ascii=False))
         return 1 if response.get("status") in ("error", "abstain") else 0
     except (PoolError, ValueError, OSError) as exc:
-        if args.command in ("grant", "ask", "revoke"):
+        if args.command in ("grant", "ask", "ask-sources", "revoke"):
             print(getattr(exc, "code", "invalid_request"), file=sys.stderr)
             return 1
         print(

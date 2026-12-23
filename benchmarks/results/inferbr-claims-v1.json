@@ -1,0 +1,136 @@
+{
+  "source": "https://huggingface.co/datasets/hapaxlegomenon/InferBR/tree/304b2ca358c4f315a908b69d3d0c607ee101176d",
+  "sha256": "cdb42d5e61f573d3ed11421321223f5917827af72a631465233223bd257cb5ec",
+  "model": {
+    "model": "nli-minilm",
+    "revision": "0a71e92a985b6e1ad1828cf67ce9c459639c1dca"
+  },
+  "input_csv": {
+    "calls": 18,
+    "records": 1705
+  },
+  "label_csv": {
+    "calls": 18,
+    "records": 1705
+  },
+  "direct_batches": {
+    "n": 27,
+    "p50_ms": 1273.116,
+    "p95_ms": 1451.066,
+    "total_ms": 35280.777
+  },
+  "cited_batches": {
+    "n": 16,
+    "p50_ms": 1105.907,
+    "p95_ms": 1351.421,
+    "total_ms": 18049.031
+  },
+  "identical_scoped_decisions": 64,
+  "argmax": {
+    "by_label": {
+      "contradiction": {
+        "matched": 443,
+        "expected": 573,
+        "called": 678,
+        "precision": 0.6533923303834809,
+        "recall": 0.7731239092495636,
+        "f1": 0.7082334132693845,
+        "predictions": {
+          "contradiction": 443,
+          "entailment": 95,
+          "neutral": 35,
+          "abstain": 0
+        }
+      },
+      "entailment": {
+        "matched": 485,
+        "expected": 568,
+        "called": 641,
+        "precision": 0.7566302652106084,
+        "recall": 0.8538732394366197,
+        "f1": 0.8023159636062862,
+        "predictions": {
+          "contradiction": 51,
+          "entailment": 485,
+          "neutral": 32,
+          "abstain": 0
+        }
+      },
+      "neutral": {
+        "matched": 319,
+        "expected": 564,
+        "called": 386,
+        "precision": 0.8264248704663213,
+        "recall": 0.5656028368794326,
+        "f1": 0.671578947368421,
+        "predictions": {
+          "contradiction": 184,
+          "entailment": 61,
+          "neutral": 319,
+          "abstain": 0
+        }
+      }
+    },
+    "total": 1705,
+    "abstained": 0,
+    "correct": 1247
+  },
+  "evidence_v1": {
+    "by_label": {
+      "contradiction": {
+        "matched": 365,
+        "expected": 573,
+        "called": 500,
+        "precision": 0.73,
+        "recall": 0.6369982547993019,
+        "f1": 0.6803355079217148,
+        "predictions": {
+          "contradiction": 365,
+          "entailment": 50,
+          "neutral": 0,
+          "abstain": 158
+        }
+      },
+      "entailment": {
+        "matched": 438,
+        "expected": 568,
+        "called": 524,
+        "precision": 0.8358778625954199,
+        "recall": 0.7711267605633803,
+        "f1": 0.8021978021978022,
+        "predictions": {
+          "contradiction": 21,
+          "entailment": 438,
+          "neutral": 0,
+          "abstain": 109
+        }
+      },
+      "neutral": {
+        "matched": 0,
+        "expected": 564,
+        "called": 0,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "predictions": {
+          "contradiction": 114,
+          "entailment": 36,
+          "neutral": 0,
+          "abstain": 414
+        }
+      }
+    },
+    "total": 1705,
+    "abstained": 681,
+    "correct": 803
+  },
+  "resources": {
+    "period_s": 0.25,
+    "samples": 219,
+    "process_tree_peak_rss_kib": 1298496,
+    "device_start_mib": 2,
+    "device_peak_mib": 2,
+    "device_samples": 220,
+    "elapsed_ms": 54653.0
+  }
+}

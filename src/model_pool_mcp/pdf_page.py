@@ -47,7 +47,7 @@ def validate_rows(result, page):
         start = end + 1
 
 
-def row_text(words):
+def row_text(words, *, table_grid=False):
     """Group horizontal words around a fixed line centre to avoid chaining rows."""
     lines = []
     anchor = size = 0.0
@@ -76,10 +76,35 @@ def row_text(words):
         )
         output.append(text)
         start = end + 1
-    return "\n".join(output), rows
+    text = "\n".join(output)
+    if table_grid:
+        from .pdf_grid import project_grid
+
+        return text, rows, project_grid(lines, rows)
+    return text, rows
 
 
-def ordered_text(page, layer, native):
+def _generated_breaks_only(layer, chars, native, generated):
+    """Some bounded reads elide PDFium-generated line breaks between cells."""
+    cursor = 0
+    i = len(chars) - len(chars.lstrip())
+    end = len(chars.rstrip())
+    while i < end:
+        if cursor < len(native) and chars[i] == native[cursor]:
+            cursor += 1
+            i += 1
+        elif (
+            chars.startswith("\r\n", i)
+            and generated(layer, i) == 1
+            and generated(layer, i+1) == 1
+        ):
+            i += 2
+        else:
+            return False
+    return cursor == len(native)
+
+
+def ordered_text(page, layer, native, *, table_grid=False):
     from pypdfium2 import raw
 
     if not native:
@@ -87,11 +112,15 @@ def ordered_text(page, layer, native):
     if page.get_rotation() != 0:
         raise PoolError("unsupported_format", "Rotated page")
     # PDFium character indices can differ from offsets in the bounded string.
-    # Reject any discrepancy, including text outside the selected page bounds.
+    # Row text remains strict. Grid projection can reconcile only a generated
+    # CRLF omitted by the bounded read, never a user-authored character.
     chars = "".join(
         chr(raw.FPDFText_GetUnicode(layer, i)) for i in range(layer.count_chars())
     )
-    if chars.strip() != native or any(
+    different = chars.strip() != native
+    if (different and not (
+        table_grid and _generated_breaks_only(layer, chars, native, raw.FPDFText_IsGenerated)
+    )) or any(
         unicodedata.bidirectional(c) in {"R", "AL", "AN", "RLE", "RLO", "RLI"}
         or (not c.isspace() and unicodedata.category(c) in {"Cc", "Cs"})
         for c in chars
@@ -107,7 +136,10 @@ def ordered_text(page, layer, native):
             boxes.append(box)
         left, bottom, right, top = zip(*boxes, strict=True)
         words.append((token[0], (min(left), min(bottom), max(right), max(top))))
-    return row_text(words)
+    projected = row_text(words, table_grid=table_grid)
+    if different:
+        projected[2]["mapping"] = "reconciled_generated_breaks"
+    return projected
 
 
 def read_page(job):
@@ -132,18 +164,25 @@ def read_page(job):
                 raise PoolError("invalid_input", "Page text exceeds 100k chars")
             text = layer.get_text_bounded().strip()
             if data.get("page_order") == "rows":
-                text, rows = ordered_text(page, layer, text)
+                grid = data.get("table_grid", False)
+                text, rows, *extra = ordered_text(page, layer, text, table_grid=grid)
                 return {
                     "method": "pdfium_rows",
                     "page": page_number,
                     "pages": len(doc),
                     "text": text,
                     "rows": rows,
+                    **(extra[0] if grid else {}),
                     "truncated": False,
                     "limitations": [
-                        "Approximate horizontal rows, left to right. Columns may merge. Native text only. Boxes use PDF canvas coordinates."
+                        "Approximate horizontal rows, left to right. Columns may merge. Native text only. Boxes use PDF canvas coordinates.",
+                        *(["Table boundaries are inferred from whitespace and repeated left edges. No header or merged-cell semantics."] if grid else []),
                     ],
                 }
+            if data.get("page_order") == "scan":
+                from .document_scan import scan_page
+
+                return scan_page(job, page, text, len(doc))
             method = "pdfium_text"
             include_images = job.get("options", {}).get("include_image_text")
             if not text or include_images:

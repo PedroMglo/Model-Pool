@@ -1,0 +1,19 @@
+{
+  "request": {
+    "schema_version": 1,
+    "query": "library Saturdays",
+    "provider_id": "manuals-reference",
+    "search": {
+      "query": "library Saturdays",
+      "strategy": "hybrid",
+      "vector": {
+        "representation": {"representation_id": "synthetic:v1", "revision": "r1", "dimension": 3},
+        "role": "query",
+        "values": [1, 0, 0]
+      },
+      "filters": {"document_id": "schedule", "metadata": {"region": "north"}}
+    },
+    "rerank": true,
+    "claims": [{"id": "opening", "text": "The library opens at 08:00 on Saturdays."}]
+  }
+}

@@ -1,0 +1,252 @@
+{
+  "schema_version": 1,
+  "k": 4,
+  "pool": 16,
+  "calls": 8000,
+  "projected_rows": 4000,
+  "rejected_mismatches": 3,
+  "projection": {
+    "prefix": {
+      "resources": {
+        "period_s": 0.25,
+        "samples": 402,
+        "process_tree_peak_rss_kib": 1440688,
+        "device_start_mib": 2,
+        "device_peak_mib": 2,
+        "device_samples": 403,
+        "elapsed_ms": 100444.78
+      },
+      "costs": {
+        "query": {
+          "batches": 32,
+          "loads": 32,
+          "ms": 48579,
+          "peak_tree_kib": 1186540
+        },
+        "passage": {
+          "batches": 32,
+          "loads": 32,
+          "ms": 49012,
+          "peak_tree_kib": 1186508
+        }
+      },
+      "space": {
+        "representation_id": "intfloat/multilingual-e5-small@614241f622f53c4eeff9890bdc4f31cfecc418b3:onnx-fp32:e5-mean-l2-v1",
+        "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+        "dimension": 384
+      }
+    },
+    "symmetric": {
+      "resources": {
+        "period_s": 0.25,
+        "samples": 392,
+        "process_tree_peak_rss_kib": 1437668,
+        "device_start_mib": 2,
+        "device_peak_mib": 2,
+        "device_samples": 393,
+        "elapsed_ms": 98132.34
+      },
+      "costs": {
+        "query": {
+          "batches": 32,
+          "loads": 32,
+          "ms": 47803,
+          "peak_tree_kib": 1186384
+        },
+        "passage": {
+          "batches": 32,
+          "loads": 32,
+          "ms": 47504,
+          "peak_tree_kib": 1186396
+        }
+      },
+      "space": {
+        "representation_id": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2@e8f8c211226b894fcb81acc59f3b34ba3efd5f42:onnx-fp32:paraphrase-mean-l2-128-v1",
+        "revision": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
+        "dimension": 384
+      }
+    }
+  },
+  "resources": {
+    "period_s": 0.25,
+    "samples": 1101,
+    "process_tree_peak_rss_kib": 326132,
+    "device_start_mib": 2,
+    "device_peak_mib": 2,
+    "device_samples": 1102,
+    "elapsed_ms": 275333.62
+  },
+  "summary": [
+    {
+      "from_language": "pt",
+      "method": "lexical",
+      "n": 1000,
+      "p50_ms": 17.531,
+      "p95_ms": 24.246,
+      "total_ms": 18149.503,
+      "hit_one": 332,
+      "gained": 2,
+      "lost": 622,
+      "votes": 0,
+      "empty": 30,
+      "precision": 0.11125,
+      "recall": 0.445,
+      "mrr": 0.377667,
+      "ndcg": 0.394723
+    },
+    {
+      "from_language": "pt",
+      "method": "prefix",
+      "n": 1000,
+      "p50_ms": 30.008,
+      "p95_ms": 42.453,
+      "total_ms": 31086.541,
+      "hit_one": 952,
+      "gained": 0,
+      "lost": 0,
+      "votes": 0,
+      "empty": 0,
+      "precision": 0.245,
+      "recall": 0.98,
+      "mrr": 0.964,
+      "ndcg": 0.968079
+    },
+    {
+      "from_language": "pt",
+      "method": "symmetric",
+      "n": 1000,
+      "p50_ms": 29.881,
+      "p95_ms": 42.825,
+      "total_ms": 30909.292,
+      "hit_one": 999,
+      "gained": 48,
+      "lost": 1,
+      "votes": 0,
+      "empty": 0,
+      "precision": 0.24975,
+      "recall": 0.999,
+      "mrr": 0.999,
+      "ndcg": 0.999
+    },
+    {
+      "from_language": "pt",
+      "method": "dual",
+      "n": 1000,
+      "p50_ms": 54.576,
+      "p95_ms": 76.435,
+      "total_ms": 56587.783,
+      "hit_one": 984,
+      "gained": 33,
+      "lost": 1,
+      "votes": 0,
+      "empty": 0,
+      "precision": 0.25,
+      "recall": 1.0,
+      "mrr": 0.990917,
+      "ndcg": 0.993232
+    },
+    {
+      "from_language": "pt",
+      "method": "entity_vote",
+      "n": 1000,
+      "p50_ms": 30.028,
+      "p95_ms": 42.477,
+      "total_ms": 31113.217,
+      "hit_one": 950,
+      "gained": 5,
+      "lost": 7,
+      "votes": 415,
+      "empty": 0,
+      "precision": 0.24525,
+      "recall": 0.981,
+      "mrr": 0.96325,
+      "ndcg": 0.967772
+    },
+    {
+      "from_language": "en",
+      "method": "lexical",
+      "n": 1000,
+      "p50_ms": 17.445,
+      "p95_ms": 24.148,
+      "total_ms": 18099.967,
+      "hit_one": 279,
+      "gained": 0,
+      "lost": 719,
+      "votes": 0,
+      "empty": 18,
+      "precision": 0.111,
+      "recall": 0.444,
+      "mrr": 0.347333,
+      "ndcg": 0.371859
+    },
+    {
+      "from_language": "en",
+      "method": "prefix",
+      "n": 1000,
+      "p50_ms": 30.118,
+      "p95_ms": 42.305,
+      "total_ms": 30999.843,
+      "hit_one": 998,
+      "gained": 0,
+      "lost": 0,
+      "votes": 0,
+      "empty": 0,
+      "precision": 0.25,
+      "recall": 1.0,
+      "mrr": 0.999,
+      "ndcg": 0.999262
+    },
+    {
+      "from_language": "en",
+      "method": "symmetric",
+      "n": 1000,
+      "p50_ms": 29.788,
+      "p95_ms": 43.446,
+      "total_ms": 30898.603,
+      "hit_one": 998,
+      "gained": 2,
+      "lost": 2,
+      "votes": 0,
+      "empty": 0,
+      "precision": 0.24975,
+      "recall": 0.999,
+      "mrr": 0.9985,
+      "ndcg": 0.998631
+    },
+    {
+      "from_language": "en",
+      "method": "dual",
+      "n": 1000,
+      "p50_ms": 54.683,
+      "p95_ms": 77.931,
+      "total_ms": 57049.822,
+      "hit_one": 998,
+      "gained": 1,
+      "lost": 1,
+      "votes": 0,
+      "empty": 0,
+      "precision": 0.25,
+      "recall": 1.0,
+      "mrr": 0.999,
+      "ndcg": 0.999262
+    },
+    {
+      "from_language": "en",
+      "method": "entity_vote",
+      "n": 1000,
+      "p50_ms": 30.145,
+      "p95_ms": 42.326,
+      "total_ms": 31025.773,
+      "hit_one": 995,
+      "gained": 1,
+      "lost": 4,
+      "votes": 412,
+      "empty": 0,
+      "precision": 0.24975,
+      "recall": 0.999,
+      "mrr": 0.99675,
+      "ndcg": 0.997323
+    }
+  ],
+  "cost_scope": "Search only. The entity arm adds an in-process vote over cached mentions. Charge the entity extraction study separately."
+}

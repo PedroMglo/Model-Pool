@@ -1,0 +1,43 @@
+{
+  "request": {
+    "schema_version": 1,
+    "query": "Where is the emergency stop control mentioned?",
+    "fusion": "independent_rankings",
+    "rankings": [
+      {
+        "id": "visual",
+        "channel": "dense",
+        "representation": {"representation_id": "clip:example", "revision": "sample-a", "dimension": 512},
+        "hits": [
+          {
+            "candidate": {
+              "id": "frame-12.14",
+              "source": {"source_id": "public-demonstration", "modality": "video", "timestamp_start": 12.14, "segment_id": "frame-12.14"},
+              "derivation": "direct_observation",
+              "embedding_processing": "clip_center_crop_224",
+              "representation": {"representation_id": "clip:example", "revision": "sample-a", "dimension": 512}
+            }
+          }
+        ]
+      },
+      {
+        "id": "transcript",
+        "channel": "dense",
+        "representation": {"representation_id": "e5:example", "revision": "sample-b", "dimension": 384},
+        "hits": [
+          {
+            "candidate": {
+              "id": "speech-11",
+              "text": "The emergency stop is next to the main display.",
+              "source": {"source_id": "public-demonstration", "modality": "video", "timestamp_start": 11.8, "timestamp_end": 14.4, "segment_id": "speech-11"},
+              "derivation": "transcript",
+              "related_ids": ["frame-12.14"],
+              "representation": {"representation_id": "e5:example", "revision": "sample-b", "dimension": 384}
+            }
+          }
+        ]
+      }
+    ],
+    "claims": [{"id": "location", "text": "The emergency stop is next to the main display."}]
+  }
+}

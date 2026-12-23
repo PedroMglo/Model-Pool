@@ -1,0 +1,2701 @@
+{
+  "schema_version": 1,
+  "boundary": {
+    "postgres": "18.7 (Debian 18.7-1.pgdg12+2)",
+    "pgvector": "0.8.2",
+    "mismatch_rejected": true,
+    "writer_rejected": true,
+    "reader_select_only": true
+  },
+  "evaluation_batch": "33eb297fa773a19a36e9",
+  "sample_counts": {
+    "text_passages": 62,
+    "visual_evidence": 24
+  },
+  "summary": {
+    "text_passages/None/text/lexical/False": {
+      "n": 6,
+      "recall": 0.0,
+      "precision": 0.0,
+      "mrr": 0,
+      "ndcg": 0.0,
+      "rank_one": 0,
+      "p50_ms": 78.40950000000001,
+      "p95_ms": 107.444
+    },
+    "text_passages/None/text/dense/False": {
+      "n": 6,
+      "recall": 0.19708110516934046,
+      "precision": 0.9444444444444444,
+      "mrr": 1.0,
+      "ndcg": 0.9506530148390224,
+      "rank_one": 1,
+      "p50_ms": 81.5065,
+      "p95_ms": 101.524
+    },
+    "text_passages/None/text/hybrid/False": {
+      "n": 6,
+      "recall": 0.19708110516934046,
+      "precision": 0.9444444444444444,
+      "mrr": 1.0,
+      "ndcg": 0.9506530148390224,
+      "rank_one": 1,
+      "p50_ms": 84.3215,
+      "p95_ms": 105.706
+    },
+    "text_passages/None/text/hybrid/True": {
+      "n": 6,
+      "recall": 0.1920120320855615,
+      "precision": 0.8888888888888888,
+      "mrr": 1.0,
+      "ndcg": 0.9115464543371261,
+      "rank_one": 1,
+      "p50_ms": 1482.6529999999998,
+      "p95_ms": 1741.996
+    },
+    "text_any_terms/None/text/lexical/False": {
+      "n": 6,
+      "recall": 0.14148841354723707,
+      "precision": 0.6666666666666666,
+      "mrr": 0.9166666666666666,
+      "ndcg": 0.7160136518276442,
+      "rank_one": 0.8333333333333334,
+      "p50_ms": 65.67,
+      "p95_ms": 69.564
+    },
+    "text_any_terms/None/text/hybrid/False": {
+      "n": 6,
+      "recall": 0.19262477718360071,
+      "precision": 0.8888888888888888,
+      "mrr": 1.0,
+      "ndcg": 0.9217868789962073,
+      "rank_one": 1,
+      "p50_ms": 69.4545,
+      "p95_ms": 78.552
+    },
+    "visual_evidence/image/text/dense/False": {
+      "n": 6,
+      "recall": 0.8333333333333334,
+      "precision": 0.5555555555555556,
+      "mrr": 0.9166666666666666,
+      "ndcg": 0.8333333333333334,
+      "rank_one": 0.8333333333333334,
+      "p50_ms": 68.2995,
+      "p95_ms": 80.169
+    },
+    "visual_evidence/video/text/dense/False": {
+      "n": 6,
+      "recall": 0.625,
+      "precision": 0.8333333333333333,
+      "mrr": 1.0,
+      "ndcg": 0.8826803184943108,
+      "rank_one": 1,
+      "p50_ms": 66.9165,
+      "p95_ms": 69.586
+    },
+    "visual_evidence/image/image/dense/False": {
+      "n": 6,
+      "recall": 1.0,
+      "precision": 0.3333333333333333,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "rank_one": 1,
+      "p50_ms": 64.27250000000001,
+      "p95_ms": 66.751
+    },
+    "visual_evidence/text/image/dense/False": {
+      "n": 6,
+      "recall": 1.0,
+      "precision": 0.6666666666666666,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "rank_one": 1,
+      "p50_ms": 70.244,
+      "p95_ms": 74.236
+    },
+    "text_passages/audio/text/dense/False": {
+      "n": 4,
+      "recall": 0.475,
+      "precision": 0.6666666666666666,
+      "mrr": 1.0,
+      "ndcg": 0.7653606369886217,
+      "rank_one": 1,
+      "p50_ms": 69.104,
+      "p95_ms": 71.959
+    }
+  },
+  "samples": [
+    {
+      "provider": "text_passages",
+      "modality": null,
+      "query_modality": "text",
+      "strategy": "lexical",
+      "rerank": false,
+      "language": "pt",
+      "status": "insufficient_evidence",
+      "elapsed_ms": 107.444,
+      "recall": 0.0,
+      "precision": 0.0,
+      "mrr": 0,
+      "ndcg": 0.0,
+      "rank_one": false,
+      "rank_one_label": null,
+      "query_label": "controlflow",
+      "rank_one_time": null,
+      "candidate_count": 0
+    },
+    {
+      "provider": "text_passages",
+      "modality": null,
+      "query_modality": "text",
+      "strategy": "lexical",
+      "rerank": false,
+      "language": "en",
+      "status": "insufficient_evidence",
+      "elapsed_ms": 83.275,
+      "recall": 0.0,
+      "precision": 0.0,
+      "mrr": 0,
+      "ndcg": 0.0,
+      "rank_one": false,
+      "rank_one_label": null,
+      "query_label": "controlflow",
+      "rank_one_time": null,
+      "candidate_count": 0
+    },
+    {
+      "provider": "text_passages",
+      "modality": null,
+      "query_modality": "text",
+      "strategy": "lexical",
+      "rerank": false,
+      "language": "pt",
+      "status": "insufficient_evidence",
+      "elapsed_ms": 69.347,
+      "recall": 0.0,
+      "precision": 0.0,
+      "mrr": 0,
+      "ndcg": 0.0,
+      "rank_one": false,
+      "rank_one_label": null,
+      "query_label": "datastructures",
+      "rank_one_time": null,
+      "candidate_count": 0
+    },
+    {
+      "provider": "text_passages",
+      "modality": null,
+      "query_modality": "text",
+      "strategy": "lexical",
+      "rerank": false,
+      "language": "en",
+      "status": "insufficient_evidence",
+      "elapsed_ms": 73.544,
+      "recall": 0.0,
+      "precision": 0.0,
+      "mrr": 0,
+      "ndcg": 0.0,
+      "rank_one": false,
+      "rank_one_label": null,
+      "query_label": "datastructures",
+      "rank_one_time": null,
+      "candidate_count": 0
+    },
+    {
+      "provider": "text_passages",
+      "modality": null,
+      "query_modality": "text",
+      "strategy": "lexical",
+      "rerank": false,
+      "language": "pt",
+      "status": "insufficient_evidence",
+      "elapsed_ms": 94.036,
+      "recall": 0.0,
+      "precision": 0.0,
+      "mrr": 0,
+      "ndcg": 0.0,
+      "rank_one": false,
+      "rank_one_label": null,
+      "query_label": "errors",
+      "rank_one_time": null,
+      "candidate_count": 0
+    },
+    {
+      "provider": "text_passages",
+      "modality": null,
+      "query_modality": "text",
+      "strategy": "lexical",
+      "rerank": false,
+      "language": "en",
+      "status": "insufficient_evidence",
+      "elapsed_ms": 69.237,
+      "recall": 0.0,
+      "precision": 0.0,
+      "mrr": 0,
+      "ndcg": 0.0,
+      "rank_one": false,
+      "rank_one_label": null,
+      "query_label": "errors",
+      "rank_one_time": null,
+      "candidate_count": 0
+    },
+    {
+      "provider": "text_passages",
+      "modality": null,
+      "query_modality": "text",
+      "strategy": "dense",
+      "rerank": false,
+      "language": "pt",
+      "status": "ok",
+      "elapsed_ms": 82.915,
+      "recall": 0.17647058823529413,
+      "precision": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "rank_one": true,
+      "rank_one_label": "controlflow",
+      "query_label": "controlflow",
+      "rank_one_time": null,
+      "candidate_count": 3
+    },
+    {
+      "provider": "text_passages",
+      "modality": null,
+      "query_modality": "text",
+      "strategy": "dense",
+      "rerank": false,
+      "language": "en",
+      "status": "ok",
+      "elapsed_ms": 71.159,
+      "recall": 0.17647058823529413,
+      "precision": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "rank_one": true,
+      "rank_one_label": "controlflow",
+      "query_label": "controlflow",
+      "rank_one_time": null,
+      "candidate_count": 3
+    },
+    {
+      "provider": "text_passages",
+      "modality": null,
+      "query_modality": "text",
+      "strategy": "dense",
+      "rerank": false,
+      "language": "pt",
+      "status": "ok",
+      "elapsed_ms": 89.908,
+      "recall": 0.2727272727272727,
+      "precision": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "rank_one": true,
+      "rank_one_label": "datastructures",
+      "query_label": "datastructures",
+      "rank_one_time": null,
+      "candidate_count": 3
+    },
+    {
+      "provider": "text_passages",
+      "modality": null,
+      "query_modality": "text",
+      "strategy": "dense",
+      "rerank": false,
+      "language": "en",
+      "status": "ok",
+      "elapsed_ms": 79.996,
+      "recall": 0.18181818181818182,
+      "precision": 0.6666666666666666,
+      "mrr": 1.0,
+      "ndcg": 0.7039180890341347,
+      "rank_one": true,
+      "rank_one_label": "datastructures",
+      "query_label": "datastructures",
+      "rank_one_time": null,
+      "candidate_count": 3
+    },
+    {
+      "provider": "text_passages",
+      "modality": null,
+      "query_modality": "text",
+      "strategy": "dense",
+      "rerank": false,
+      "language": "pt",
+      "status": "ok",
+      "elapsed_ms": 80.098,
+      "recall": 0.1875,
+      "precision": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "rank_one": true,
+      "rank_one_label": "errors",
+      "query_label": "errors",
+      "rank_one_time": null,
+      "candidate_count": 3
+    },
+    {
+      "provider": "text_passages",
+      "modality": null,
+      "query_modality": "text",
+      "strategy": "dense",
+      "rerank": false,
+      "language": "en",
+      "status": "ok",
+      "elapsed_ms": 101.524,
+      "recall": 0.1875,
+      "precision": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "rank_one": true,
+      "rank_one_label": "errors",
+      "query_label": "errors",
+      "rank_one_time": null,
+      "candidate_count": 3
+    },
+    {
+      "provider": "text_passages",
+      "modality": null,
+      "query_modality": "text",
+      "strategy": "hybrid",
+      "rerank": false,
+      "language": "pt",
+      "status": "ok",
+      "elapsed_ms": 68.864,
+      "recall": 0.17647058823529413,
+      "precision": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "rank_one": true,
+      "rank_one_label": "controlflow",
+      "query_label": "controlflow",
+      "rank_one_time": null,
+      "candidate_count": 3
+    },
+    {
+      "provider": "text_passages",
+      "modality": null,
+      "query_modality": "text",
+      "strategy": "hybrid",
+      "rerank": false,
+      "language": "en",
+      "status": "ok",
+      "elapsed_ms": 84.336,
+      "recall": 0.17647058823529413,
+      "precision": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "rank_one": true,
+      "rank_one_label": "controlflow",
+      "query_label": "controlflow",
+      "rank_one_time": null,
+      "candidate_count": 3
+    },
+    {
+      "provider": "text_passages",
+      "modality": null,
+      "query_modality": "text",
+      "strategy": "hybrid",
+      "rerank": false,
+      "language": "pt",
+      "status": "ok",
+      "elapsed_ms": 84.307,
+      "recall": 0.2727272727272727,
+      "precision": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "rank_one": true,
+      "rank_one_label": "datastructures",
+      "query_label": "datastructures",
+      "rank_one_time": null,
+      "candidate_count": 3
+    },
+    {
+      "provider": "text_passages",
+      "modality": null,
+      "query_modality": "text",
+      "strategy": "hybrid",
+      "rerank": false,
+      "language": "en",
+      "status": "ok",
+      "elapsed_ms": 67.157,
+      "recall": 0.18181818181818182,
+      "precision": 0.6666666666666666,
+      "mrr": 1.0,
+      "ndcg": 0.7039180890341347,
+      "rank_one": true,
+      "rank_one_label": "datastructures",
+      "query_label": "datastructures",
+      "rank_one_time": null,
+      "candidate_count": 3
+    },
+    {
+      "provider": "text_passages",
+      "modality": null,
+      "query_modality": "text",
+      "strategy": "hybrid",
+      "rerank": false,
+      "language": "pt",
+      "status": "ok",
+      "elapsed_ms": 100.898,
+      "recall": 0.1875,
+      "precision": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "rank_one": true,
+      "rank_one_label": "errors",
+      "query_label": "errors",
+      "rank_one_time": null,
+      "candidate_count": 3
+    },
+    {
+      "provider": "text_passages",
+      "modality": null,
+      "query_modality": "text",
+      "strategy": "hybrid",
+      "rerank": false,
+      "language": "en",
+      "status": "ok",
+      "elapsed_ms": 105.706,
+      "recall": 0.1875,
+      "precision": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "rank_one": true,
+      "rank_one_label": "errors",
+      "query_label": "errors",
+      "rank_one_time": null,
+      "candidate_count": 3
+    },
+    {
+      "provider": "text_passages",
+      "modality": null,
+      "query_modality": "text",
+      "strategy": "hybrid",
+      "rerank": true,
+      "language": "pt",
+      "status": "ok",
+      "elapsed_ms": 1424.526,
+      "recall": 0.11764705882352941,
+      "precision": 0.6666666666666666,
+      "mrr": 1.0,
+      "ndcg": 0.7653606369886217,
+      "rank_one": true,
+      "rank_one_label": "controlflow",
+      "query_label": "controlflow",
+      "rank_one_time": null,
+      "candidate_count": 3
+    },
+    {
+      "provider": "text_passages",
+      "modality": null,
+      "query_modality": "text",
+      "strategy": "hybrid",
+      "rerank": true,
+      "language": "en",
+      "status": "ok",
+      "elapsed_ms": 1433.409,
+      "recall": 0.17647058823529413,
+      "precision": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "rank_one": true,
+      "rank_one_label": "controlflow",
+      "query_label": "controlflow",
+      "rank_one_time": null,
+      "candidate_count": 3
+    },
+    {
+      "provider": "text_passages",
+      "modality": null,
+      "query_modality": "text",
+      "strategy": "hybrid",
+      "rerank": true,
+      "language": "pt",
+      "status": "ok",
+      "elapsed_ms": 1578.825,
+      "recall": 0.2727272727272727,
+      "precision": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "rank_one": true,
+      "rank_one_label": "datastructures",
+      "query_label": "datastructures",
+      "rank_one_time": null,
+      "candidate_count": 3
+    },
+    {
+      "provider": "text_passages",
+      "modality": null,
+      "query_modality": "text",
+      "strategy": "hybrid",
+      "rerank": true,
+      "language": "en",
+      "status": "ok",
+      "elapsed_ms": 1461.061,
+      "recall": 0.2727272727272727,
+      "precision": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "rank_one": true,
+      "rank_one_label": "datastructures",
+      "query_label": "datastructures",
+      "rank_one_time": null,
+      "candidate_count": 3
+    },
+    {
+      "provider": "text_passages",
+      "modality": null,
+      "query_modality": "text",
+      "strategy": "hybrid",
+      "rerank": true,
+      "language": "pt",
+      "status": "ok",
+      "elapsed_ms": 1741.996,
+      "recall": 0.125,
+      "precision": 0.6666666666666666,
+      "mrr": 1.0,
+      "ndcg": 0.7039180890341347,
+      "rank_one": true,
+      "rank_one_label": "errors",
+      "query_label": "errors",
+      "rank_one_time": null,
+      "candidate_count": 3
+    },
+    {
+      "provider": "text_passages",
+      "modality": null,
+      "query_modality": "text",
+      "strategy": "hybrid",
+      "rerank": true,
+      "language": "en",
+      "status": "ok",
+      "elapsed_ms": 1504.245,
+      "recall": 0.1875,
+      "precision": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "rank_one": true,
+      "rank_one_label": "errors",
+      "query_label": "errors",
+      "rank_one_time": null,
+      "candidate_count": 3
+    },
+    {
+      "provider": "text_any_terms",
+      "modality": null,
+      "query_modality": "text",
+      "strategy": "lexical",
+      "rerank": false,
+      "language": "pt",
+      "status": "ok",
+      "elapsed_ms": 66.391,
+      "recall": 0.11764705882352941,
+      "precision": 0.6666666666666666,
+      "mrr": 1.0,
+      "ndcg": 0.7653606369886217,
+      "rank_one": true,
+      "rank_one_label": "controlflow",
+      "query_label": "controlflow",
+      "rank_one_time": null,
+      "candidate_count": 3
+    },
+    {
+      "provider": "text_any_terms",
+      "modality": null,
+      "query_modality": "text",
+      "strategy": "lexical",
+      "rerank": false,
+      "language": "en",
+      "status": "ok",
+      "elapsed_ms": 67.682,
+      "recall": 0.11764705882352941,
+      "precision": 0.6666666666666666,
+      "mrr": 1.0,
+      "ndcg": 0.7653606369886217,
+      "rank_one": true,
+      "rank_one_label": "controlflow",
+      "query_label": "controlflow",
+      "rank_one_time": null,
+      "candidate_count": 3
+    },
+    {
+      "provider": "text_any_terms",
+      "modality": null,
+      "query_modality": "text",
+      "strategy": "lexical",
+      "rerank": false,
+      "language": "pt",
+      "status": "ok",
+      "elapsed_ms": 69.564,
+      "recall": 0.09090909090909091,
+      "precision": 0.3333333333333333,
+      "mrr": 1.0,
+      "ndcg": 0.46927872602275644,
+      "rank_one": true,
+      "rank_one_label": "datastructures",
+      "query_label": "datastructures",
+      "rank_one_time": null,
+      "candidate_count": 3
+    },
+    {
+      "provider": "text_any_terms",
+      "modality": null,
+      "query_modality": "text",
+      "strategy": "lexical",
+      "rerank": false,
+      "language": "en",
+      "status": "ok",
+      "elapsed_ms": 63.613,
+      "recall": 0.2727272727272727,
+      "precision": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "rank_one": true,
+      "rank_one_label": "datastructures",
+      "query_label": "datastructures",
+      "rank_one_time": null,
+      "candidate_count": 3
+    },
+    {
+      "provider": "text_any_terms",
+      "modality": null,
+      "query_modality": "text",
+      "strategy": "lexical",
+      "rerank": false,
+      "language": "pt",
+      "status": "ok",
+      "elapsed_ms": 63.412,
+      "recall": 0.1875,
+      "precision": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "rank_one": true,
+      "rank_one_label": "errors",
+      "query_label": "errors",
+      "rank_one_time": null,
+      "candidate_count": 3
+    },
+    {
+      "provider": "text_any_terms",
+      "modality": null,
+      "query_modality": "text",
+      "strategy": "lexical",
+      "rerank": false,
+      "language": "en",
+      "status": "ok",
+      "elapsed_ms": 64.949,
+      "recall": 0.0625,
+      "precision": 0.3333333333333333,
+      "mrr": 0.5,
+      "ndcg": 0.2960819109658652,
+      "rank_one": false,
+      "rank_one_label": "controlflow",
+      "query_label": "errors",
+      "rank_one_time": null,
+      "candidate_count": 3
+    },
+    {
+      "provider": "text_any_terms",
+      "modality": null,
+      "query_modality": "text",
+      "strategy": "hybrid",
+      "rerank": false,
+      "language": "pt",
+      "status": "ok",
+      "elapsed_ms": 65.712,
+      "recall": 0.11764705882352941,
+      "precision": 0.6666666666666666,
+      "mrr": 1.0,
+      "ndcg": 0.7653606369886217,
+      "rank_one": true,
+      "rank_one_label": "controlflow",
+      "query_label": "controlflow",
+      "rank_one_time": null,
+      "candidate_count": 3
+    },
+    {
+      "provider": "text_any_terms",
+      "modality": null,
+      "query_modality": "text",
+      "strategy": "hybrid",
+      "rerank": false,
+      "language": "en",
+      "status": "ok",
+      "elapsed_ms": 72.441,
+      "recall": 0.11764705882352941,
+      "precision": 0.6666666666666666,
+      "mrr": 1.0,
+      "ndcg": 0.7653606369886217,
+      "rank_one": true,
+      "rank_one_label": "controlflow",
+      "query_label": "controlflow",
+      "rank_one_time": null,
+      "candidate_count": 3
+    },
+    {
+      "provider": "text_any_terms",
+      "modality": null,
+      "query_modality": "text",
+      "strategy": "hybrid",
+      "rerank": false,
+      "language": "pt",
+      "status": "ok",
+      "elapsed_ms": 66.236,
+      "recall": 0.2727272727272727,
+      "precision": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "rank_one": true,
+      "rank_one_label": "datastructures",
+      "query_label": "datastructures",
+      "rank_one_time": null,
+      "candidate_count": 3
+    },
+    {
+      "provider": "text_any_terms",
+      "modality": null,
+      "query_modality": "text",
+      "strategy": "hybrid",
+      "rerank": false,
+      "language": "en",
+      "status": "ok",
+      "elapsed_ms": 74.688,
+      "recall": 0.2727272727272727,
+      "precision": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "rank_one": true,
+      "rank_one_label": "datastructures",
+      "query_label": "datastructures",
+      "rank_one_time": null,
+      "candidate_count": 3
+    },
+    {
+      "provider": "text_any_terms",
+      "modality": null,
+      "query_modality": "text",
+      "strategy": "hybrid",
+      "rerank": false,
+      "language": "pt",
+      "status": "ok",
+      "elapsed_ms": 66.468,
+      "recall": 0.1875,
+      "precision": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "rank_one": true,
+      "rank_one_label": "errors",
+      "query_label": "errors",
+      "rank_one_time": null,
+      "candidate_count": 3
+    },
+    {
+      "provider": "text_any_terms",
+      "modality": null,
+      "query_modality": "text",
+      "strategy": "hybrid",
+      "rerank": false,
+      "language": "en",
+      "status": "ok",
+      "elapsed_ms": 78.552,
+      "recall": 0.1875,
+      "precision": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "rank_one": true,
+      "rank_one_label": "errors",
+      "query_label": "errors",
+      "rank_one_time": null,
+      "candidate_count": 3
+    },
+    {
+      "provider": "visual_evidence",
+      "modality": "image",
+      "query_modality": "text",
+      "strategy": "dense",
+      "rerank": false,
+      "language": "pt",
+      "status": "ok",
+      "elapsed_ms": 66.41,
+      "recall": 1.0,
+      "precision": 0.6666666666666666,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "rank_one": true,
+      "rank_one_label": "horse",
+      "query_label": "horse",
+      "rank_one_time": null,
+      "candidate_count": 3
+    },
+    {
+      "provider": "visual_evidence",
+      "modality": "image",
+      "query_modality": "text",
+      "strategy": "dense",
+      "rerank": false,
+      "language": "en",
+      "status": "ok",
+      "elapsed_ms": 65.567,
+      "recall": 1.0,
+      "precision": 0.6666666666666666,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "rank_one": true,
+      "rank_one_label": "horse",
+      "query_label": "horse",
+      "rank_one_time": null,
+      "candidate_count": 3
+    },
+    {
+      "provider": "visual_evidence",
+      "modality": "image",
+      "query_modality": "text",
+      "strategy": "dense",
+      "rerank": false,
+      "language": "pt",
+      "status": "ok",
+      "elapsed_ms": 65.098,
+      "recall": 0.5,
+      "precision": 0.3333333333333333,
+      "mrr": 1.0,
+      "ndcg": 0.6131471927654584,
+      "rank_one": true,
+      "rank_one_label": "airplane",
+      "query_label": "airplane",
+      "rank_one_time": null,
+      "candidate_count": 3
+    },
+    {
+      "provider": "visual_evidence",
+      "modality": "image",
+      "query_modality": "text",
+      "strategy": "dense",
+      "rerank": false,
+      "language": "en",
+      "status": "ok",
+      "elapsed_ms": 75.033,
+      "recall": 1.0,
+      "precision": 0.6666666666666666,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "rank_one": true,
+      "rank_one_label": "airplane",
+      "query_label": "airplane",
+      "rank_one_time": null,
+      "candidate_count": 3
+    },
+    {
+      "provider": "visual_evidence",
+      "modality": "image",
+      "query_modality": "text",
+      "strategy": "dense",
+      "rerank": false,
+      "language": "pt",
+      "status": "ok",
+      "elapsed_ms": 80.169,
+      "recall": 0.5,
+      "precision": 0.3333333333333333,
+      "mrr": 0.5,
+      "ndcg": 0.38685280723454163,
+      "rank_one": false,
+      "rank_one_label": "horse",
+      "query_label": "bicycle",
+      "rank_one_time": null,
+      "candidate_count": 3
+    },
+    {
+      "provider": "visual_evidence",
+      "modality": "image",
+      "query_modality": "text",
+      "strategy": "dense",
+      "rerank": false,
+      "language": "en",
+      "status": "ok",
+      "elapsed_ms": 70.189,
+      "recall": 1.0,
+      "precision": 0.6666666666666666,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "rank_one": true,
+      "rank_one_label": "bicycle",
+      "query_label": "bicycle",
+      "rank_one_time": null,
+      "candidate_count": 3
+    },
+    {
+      "provider": "visual_evidence",
+      "modality": "video",
+      "query_modality": "text",
+      "strategy": "dense",
+      "rerank": false,
+      "language": "pt",
+      "status": "ok",
+      "elapsed_ms": 67.932,
+      "recall": 0.5,
+      "precision": 0.6666666666666666,
+      "mrr": 1.0,
+      "ndcg": 0.7653606369886217,
+      "rank_one": true,
+      "rank_one_label": "horse",
+      "query_label": "horse",
+      "rank_one_time": 0.0,
+      "candidate_count": 3
+    },
+    {
+      "provider": "visual_evidence",
+      "modality": "video",
+      "query_modality": "text",
+      "strategy": "dense",
+      "rerank": false,
+      "language": "en",
+      "status": "ok",
+      "elapsed_ms": 65.959,
+      "recall": 0.75,
+      "precision": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "rank_one": true,
+      "rank_one_label": "horse",
+      "query_label": "horse",
+      "rank_one_time": 0.0,
+      "candidate_count": 3
+    },
+    {
+      "provider": "visual_evidence",
+      "modality": "video",
+      "query_modality": "text",
+      "strategy": "dense",
+      "rerank": false,
+      "language": "pt",
+      "status": "ok",
+      "elapsed_ms": 60.636,
+      "recall": 0.5,
+      "precision": 0.6666666666666666,
+      "mrr": 1.0,
+      "ndcg": 0.7653606369886217,
+      "rank_one": true,
+      "rank_one_label": "airplane",
+      "query_label": "airplane",
+      "rank_one_time": 4.0,
+      "candidate_count": 3
+    },
+    {
+      "provider": "visual_evidence",
+      "modality": "video",
+      "query_modality": "text",
+      "strategy": "dense",
+      "rerank": false,
+      "language": "en",
+      "status": "ok",
+      "elapsed_ms": 67.204,
+      "recall": 0.75,
+      "precision": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "rank_one": true,
+      "rank_one_label": "airplane",
+      "query_label": "airplane",
+      "rank_one_time": 4.0,
+      "candidate_count": 3
+    },
+    {
+      "provider": "visual_evidence",
+      "modality": "video",
+      "query_modality": "text",
+      "strategy": "dense",
+      "rerank": false,
+      "language": "pt",
+      "status": "ok",
+      "elapsed_ms": 66.629,
+      "recall": 0.5,
+      "precision": 0.6666666666666666,
+      "mrr": 1.0,
+      "ndcg": 0.7653606369886217,
+      "rank_one": true,
+      "rank_one_label": "bicycle",
+      "query_label": "bicycle",
+      "rank_one_time": 10.0,
+      "candidate_count": 3
+    },
+    {
+      "provider": "visual_evidence",
+      "modality": "video",
+      "query_modality": "text",
+      "strategy": "dense",
+      "rerank": false,
+      "language": "en",
+      "status": "ok",
+      "elapsed_ms": 69.586,
+      "recall": 0.75,
+      "precision": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "rank_one": true,
+      "rank_one_label": "bicycle",
+      "query_label": "bicycle",
+      "rank_one_time": 10.0,
+      "candidate_count": 3
+    },
+    {
+      "provider": "visual_evidence",
+      "modality": "image",
+      "query_modality": "image",
+      "strategy": "dense",
+      "rerank": false,
+      "language": "multilingual",
+      "status": "ok",
+      "elapsed_ms": 66.251,
+      "recall": 1.0,
+      "precision": 0.3333333333333333,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "rank_one": true,
+      "rank_one_label": "horse",
+      "query_label": "horse",
+      "rank_one_time": null,
+      "candidate_count": 3
+    },
+    {
+      "provider": "visual_evidence",
+      "modality": "image",
+      "query_modality": "image",
+      "strategy": "dense",
+      "rerank": false,
+      "language": "multilingual",
+      "status": "ok",
+      "elapsed_ms": 63.586,
+      "recall": 1.0,
+      "precision": 0.3333333333333333,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "rank_one": true,
+      "rank_one_label": "horse",
+      "query_label": "horse",
+      "rank_one_time": null,
+      "candidate_count": 3
+    },
+    {
+      "provider": "visual_evidence",
+      "modality": "image",
+      "query_modality": "image",
+      "strategy": "dense",
+      "rerank": false,
+      "language": "multilingual",
+      "status": "ok",
+      "elapsed_ms": 62.449,
+      "recall": 1.0,
+      "precision": 0.3333333333333333,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "rank_one": true,
+      "rank_one_label": "airplane",
+      "query_label": "airplane",
+      "rank_one_time": null,
+      "candidate_count": 3
+    },
+    {
+      "provider": "visual_evidence",
+      "modality": "image",
+      "query_modality": "image",
+      "strategy": "dense",
+      "rerank": false,
+      "language": "multilingual",
+      "status": "ok",
+      "elapsed_ms": 62.438,
+      "recall": 1.0,
+      "precision": 0.3333333333333333,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "rank_one": true,
+      "rank_one_label": "airplane",
+      "query_label": "airplane",
+      "rank_one_time": null,
+      "candidate_count": 3
+    },
+    {
+      "provider": "visual_evidence",
+      "modality": "image",
+      "query_modality": "image",
+      "strategy": "dense",
+      "rerank": false,
+      "language": "multilingual",
+      "status": "ok",
+      "elapsed_ms": 66.751,
+      "recall": 1.0,
+      "precision": 0.3333333333333333,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "rank_one": true,
+      "rank_one_label": "bicycle",
+      "query_label": "bicycle",
+      "rank_one_time": null,
+      "candidate_count": 3
+    },
+    {
+      "provider": "visual_evidence",
+      "modality": "image",
+      "query_modality": "image",
+      "strategy": "dense",
+      "rerank": false,
+      "language": "multilingual",
+      "status": "ok",
+      "elapsed_ms": 64.959,
+      "recall": 1.0,
+      "precision": 0.3333333333333333,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "rank_one": true,
+      "rank_one_label": "bicycle",
+      "query_label": "bicycle",
+      "rank_one_time": null,
+      "candidate_count": 3
+    },
+    {
+      "provider": "visual_evidence",
+      "modality": "text",
+      "query_modality": "image",
+      "strategy": "dense",
+      "rerank": false,
+      "language": "multilingual",
+      "status": "ok",
+      "elapsed_ms": 65.226,
+      "recall": 1.0,
+      "precision": 0.6666666666666666,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "rank_one": true,
+      "rank_one_label": "horse",
+      "query_label": "horse",
+      "rank_one_time": null,
+      "candidate_count": 3
+    },
+    {
+      "provider": "visual_evidence",
+      "modality": "text",
+      "query_modality": "image",
+      "strategy": "dense",
+      "rerank": false,
+      "language": "multilingual",
+      "status": "ok",
+      "elapsed_ms": 70.443,
+      "recall": 1.0,
+      "precision": 0.6666666666666666,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "rank_one": true,
+      "rank_one_label": "horse",
+      "query_label": "horse",
+      "rank_one_time": null,
+      "candidate_count": 3
+    },
+    {
+      "provider": "visual_evidence",
+      "modality": "text",
+      "query_modality": "image",
+      "strategy": "dense",
+      "rerank": false,
+      "language": "multilingual",
+      "status": "ok",
+      "elapsed_ms": 70.045,
+      "recall": 1.0,
+      "precision": 0.6666666666666666,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "rank_one": true,
+      "rank_one_label": "airplane",
+      "query_label": "airplane",
+      "rank_one_time": null,
+      "candidate_count": 3
+    },
+    {
+      "provider": "visual_evidence",
+      "modality": "text",
+      "query_modality": "image",
+      "strategy": "dense",
+      "rerank": false,
+      "language": "multilingual",
+      "status": "ok",
+      "elapsed_ms": 74.236,
+      "recall": 1.0,
+      "precision": 0.6666666666666666,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "rank_one": true,
+      "rank_one_label": "airplane",
+      "query_label": "airplane",
+      "rank_one_time": null,
+      "candidate_count": 3
+    },
+    {
+      "provider": "visual_evidence",
+      "modality": "text",
+      "query_modality": "image",
+      "strategy": "dense",
+      "rerank": false,
+      "language": "multilingual",
+      "status": "ok",
+      "elapsed_ms": 60.453,
+      "recall": 1.0,
+      "precision": 0.6666666666666666,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "rank_one": true,
+      "rank_one_label": "bicycle",
+      "query_label": "bicycle",
+      "rank_one_time": null,
+      "candidate_count": 3
+    },
+    {
+      "provider": "visual_evidence",
+      "modality": "text",
+      "query_modality": "image",
+      "strategy": "dense",
+      "rerank": false,
+      "language": "multilingual",
+      "status": "ok",
+      "elapsed_ms": 70.509,
+      "recall": 1.0,
+      "precision": 0.6666666666666666,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "rank_one": true,
+      "rank_one_label": "bicycle",
+      "query_label": "bicycle",
+      "rank_one_time": null,
+      "candidate_count": 3
+    },
+    {
+      "provider": "text_passages",
+      "modality": "audio",
+      "query_modality": "text",
+      "strategy": "dense",
+      "rerank": false,
+      "language": "pt",
+      "status": "ok",
+      "elapsed_ms": 70.769,
+      "recall": 0.5,
+      "precision": 0.6666666666666666,
+      "mrr": 1.0,
+      "ndcg": 0.7653606369886217,
+      "rank_one": true,
+      "rank_one_label": "falar-test-1364",
+      "query_label": "falar-test-1364",
+      "rank_one_time": 0.0,
+      "candidate_count": 3
+    },
+    {
+      "provider": "text_passages",
+      "modality": "audio",
+      "query_modality": "text",
+      "strategy": "dense",
+      "rerank": false,
+      "language": "pt",
+      "status": "ok",
+      "elapsed_ms": 63.945,
+      "recall": 0.4,
+      "precision": 0.6666666666666666,
+      "mrr": 1.0,
+      "ndcg": 0.7653606369886217,
+      "rank_one": true,
+      "rank_one_label": "falar-test-4094",
+      "query_label": "falar-test-4094",
+      "rank_one_time": 0.0,
+      "candidate_count": 3
+    },
+    {
+      "provider": "text_passages",
+      "modality": "audio",
+      "query_modality": "text",
+      "strategy": "dense",
+      "rerank": false,
+      "language": "en",
+      "status": "ok",
+      "elapsed_ms": 67.439,
+      "recall": 0.3333333333333333,
+      "precision": 0.6666666666666666,
+      "mrr": 1.0,
+      "ndcg": 0.7653606369886217,
+      "rank_one": true,
+      "rank_one_label": "ami-ES2004a-20",
+      "query_label": "ami-ES2004a-20",
+      "rank_one_time": 20.0,
+      "candidate_count": 3
+    },
+    {
+      "provider": "text_passages",
+      "modality": "audio",
+      "query_modality": "text",
+      "strategy": "dense",
+      "rerank": false,
+      "language": "en",
+      "status": "ok",
+      "elapsed_ms": 71.959,
+      "recall": 0.6666666666666666,
+      "precision": 0.6666666666666666,
+      "mrr": 1.0,
+      "ndcg": 0.7653606369886217,
+      "rank_one": true,
+      "rank_one_label": "ami-ES2004a-100",
+      "query_label": "ami-ES2004a-100",
+      "rank_one_time": 100.0,
+      "candidate_count": 3
+    }
+  ],
+  "public_sources": [
+    {
+      "id": "python-3.13-pt-controlflow",
+      "url": "https://docs.python.org/pt-br/3.13/tutorial/controlflow.html",
+      "sha256": "af42875a4b0a466453ad17d3af1ccb29b08c543aad30416eff0b0ae03a106771",
+      "license": "PSF-2.0"
+    },
+    {
+      "id": "python-3.13-en-controlflow",
+      "url": "https://docs.python.org/3.13/tutorial/controlflow.html",
+      "sha256": "80310a10adb8fa6144e1b84be2158a91bbe58a81062c0486735be16d5791a4be",
+      "license": "PSF-2.0"
+    },
+    {
+      "id": "python-3.13-pt-datastructures",
+      "url": "https://docs.python.org/pt-br/3.13/tutorial/datastructures.html",
+      "sha256": "6cbb7818f46ee23deb73fc237443630cccb9a1603ca1db481b3a43f7b67f0d1e",
+      "license": "PSF-2.0"
+    },
+    {
+      "id": "python-3.13-en-datastructures",
+      "url": "https://docs.python.org/3.13/tutorial/datastructures.html",
+      "sha256": "c2ea7743e121306b7f785477b76307ef097fb7fb108dbe95124352cf90be8aa9",
+      "license": "PSF-2.0"
+    },
+    {
+      "id": "python-3.13-pt-errors",
+      "url": "https://docs.python.org/pt-br/3.13/tutorial/errors.html",
+      "sha256": "5d0ee9c0867cbe0c34272e192ba69b8079db8970cf3781c1f4839fea1c163ab2",
+      "license": "PSF-2.0"
+    },
+    {
+      "id": "python-3.13-en-errors",
+      "url": "https://docs.python.org/3.13/tutorial/errors.html",
+      "sha256": "e612a84c2af56360e323f953edcca6c275830338d21bd02609125672e4f838ce",
+      "license": "PSF-2.0"
+    },
+    {
+      "source_id": "coco2017:45070",
+      "modality": "image",
+      "locator": "http://images.cocodataset.org/val2017/000000045070.jpg",
+      "provenance": {
+        "licence": "CC-BY-2.0"
+      },
+      "sha256": "0048f03ce376c1c3de6143ea8462c609cf0ff15847e20a20d042f0c4d968eeb8"
+    },
+    {
+      "source_id": "coco2017:51309",
+      "modality": "image",
+      "locator": "http://images.cocodataset.org/val2017/000000051309.jpg",
+      "provenance": {
+        "licence": "CC-BY-2.0"
+      },
+      "sha256": "843073a1b40d454f132da06607d3ed525ce46eddd87c7f4de0b59378b8a02164"
+    },
+    {
+      "source_id": "coco2017:96549",
+      "modality": "image",
+      "locator": "http://images.cocodataset.org/val2017/000000096549.jpg",
+      "provenance": {
+        "licence": "CC-BY-2.0"
+      },
+      "sha256": "1cb2d1fa59bd7f84952f4e24ab7562e3f2939c71fce88a9ae6d55a630ba5a53a"
+    },
+    {
+      "source_id": "coco2017:110721",
+      "modality": "image",
+      "locator": "http://images.cocodataset.org/val2017/000000110721.jpg",
+      "provenance": {
+        "licence": "CC-BY-2.0"
+      },
+      "sha256": "f84ea80728eb631e44811b1909c2022728fd01284d124942fa3e167305e6eb81"
+    },
+    {
+      "source_id": "coco2017:11149",
+      "modality": "image",
+      "locator": "http://images.cocodataset.org/val2017/000000011149.jpg",
+      "provenance": {
+        "licence": "CC-BY-2.0"
+      },
+      "sha256": "5973b8f1d5a30de98b1dcb715f1c94928a676fff8e45283515d0474e51ac0abc"
+    },
+    {
+      "source_id": "coco2017:242287",
+      "modality": "image",
+      "locator": "http://images.cocodataset.org/val2017/000000242287.jpg",
+      "provenance": {
+        "licence": "CC-BY-2.0"
+      },
+      "sha256": "28926e1727c30c84dc8be5537cd607817dd39f44c40a03c822779135755d2d23"
+    }
+  ],
+  "image_results": [
+    {
+      "status": "ok",
+      "elapsed_ms": 366.142,
+      "peak_tree_rss_kib": 230228,
+      "errors": [],
+      "provenance": {
+        "model": "clip-int8",
+        "estimated_peak_mib": 1500,
+        "profile": {
+          "id": "clip-int8",
+          "task": "embed_image",
+          "language": "en",
+          "revision": "6b7c523703ae26e39be4b03774966f8571c7f523",
+          "status": "experimental",
+          "quality": null,
+          "samples": 3,
+          "latency_ms": 880,
+          "peak_kib": 228088
+        },
+        "source": "Xenova/clip-vit-base-patch32",
+        "engine": "vision-onnx-cpu",
+        "revision": "6b7c523703ae26e39be4b03774966f8571c7f523",
+        "qualification": "experimental",
+        "dependencies": {},
+        "family": "vision",
+        "rejected": [],
+        "packages": {
+          "numpy": "2.5.5",
+          "onnxruntime": "1.32.0",
+          "pillow": "11.3.0"
+        }
+      },
+      "image": "coco2017:45070",
+      "class": "horse",
+      "object_detection": {
+        "status": "ok",
+        "elapsed_ms": 399.21,
+        "peak_tree_rss_kib": 171132,
+        "errors": [],
+        "provenance": {
+          "model": "yolos-int8",
+          "estimated_peak_mib": 1500,
+          "profile": {
+            "id": "yolos-int8",
+            "task": "detect_objects",
+            "language": "en",
+            "revision": "4c9a10a995f309a4183e74e0f5e9963418e7462d",
+            "status": "experimental",
+            "quality": null,
+            "samples": 1,
+            "latency_ms": 746,
+            "peak_kib": 152228
+          },
+          "source": "Xenova/yolos-tiny",
+          "engine": "vision-onnx-cpu",
+          "revision": "4c9a10a995f309a4183e74e0f5e9963418e7462d",
+          "qualification": "experimental",
+          "dependencies": {},
+          "family": "vision",
+          "rejected": [],
+          "packages": {
+            "numpy": "2.5.5",
+            "onnxruntime": "1.32.0",
+            "pillow": "11.3.0"
+          }
+        },
+        "class_support": false,
+        "image_label_true_positive": 1,
+        "image_label_predicted": 2,
+        "image_label_reference": 2
+      }
+    },
+    {
+      "status": "ok",
+      "elapsed_ms": 301.177,
+      "peak_tree_rss_kib": 234048,
+      "errors": [],
+      "provenance": {
+        "model": "clip-int8",
+        "estimated_peak_mib": 1500,
+        "profile": {
+          "id": "clip-int8",
+          "task": "embed_image",
+          "language": "en",
+          "revision": "6b7c523703ae26e39be4b03774966f8571c7f523",
+          "status": "experimental",
+          "quality": null,
+          "samples": 3,
+          "latency_ms": 880,
+          "peak_kib": 228088
+        },
+        "source": "Xenova/clip-vit-base-patch32",
+        "engine": "vision-onnx-cpu",
+        "revision": "6b7c523703ae26e39be4b03774966f8571c7f523",
+        "qualification": "experimental",
+        "dependencies": {},
+        "family": "vision",
+        "rejected": [],
+        "packages": {
+          "numpy": "2.5.5",
+          "onnxruntime": "1.32.0",
+          "pillow": "11.3.0"
+        }
+      },
+      "image": "coco2017:51309",
+      "class": "horse",
+      "object_detection": {
+        "status": "ok",
+        "elapsed_ms": 591.498,
+        "peak_tree_rss_kib": 207552,
+        "errors": [],
+        "provenance": {
+          "model": "yolos-int8",
+          "estimated_peak_mib": 1500,
+          "profile": {
+            "id": "yolos-int8",
+            "task": "detect_objects",
+            "language": "en",
+            "revision": "4c9a10a995f309a4183e74e0f5e9963418e7462d",
+            "status": "experimental",
+            "quality": null,
+            "samples": 1,
+            "latency_ms": 746,
+            "peak_kib": 152228
+          },
+          "source": "Xenova/yolos-tiny",
+          "engine": "vision-onnx-cpu",
+          "revision": "4c9a10a995f309a4183e74e0f5e9963418e7462d",
+          "qualification": "experimental",
+          "dependencies": {},
+          "family": "vision",
+          "rejected": [],
+          "packages": {
+            "numpy": "2.5.5",
+            "onnxruntime": "1.32.0",
+            "pillow": "11.3.0"
+          }
+        },
+        "class_support": true,
+        "image_label_true_positive": 1,
+        "image_label_predicted": 1,
+        "image_label_reference": 1
+      }
+    },
+    {
+      "status": "ok",
+      "elapsed_ms": 247.148,
+      "peak_tree_rss_kib": 231736,
+      "errors": [],
+      "provenance": {
+        "model": "clip-int8",
+        "estimated_peak_mib": 1500,
+        "profile": {
+          "id": "clip-int8",
+          "task": "embed_image",
+          "language": "en",
+          "revision": "6b7c523703ae26e39be4b03774966f8571c7f523",
+          "status": "experimental",
+          "quality": null,
+          "samples": 3,
+          "latency_ms": 880,
+          "peak_kib": 228088
+        },
+        "source": "Xenova/clip-vit-base-patch32",
+        "engine": "vision-onnx-cpu",
+        "revision": "6b7c523703ae26e39be4b03774966f8571c7f523",
+        "qualification": "experimental",
+        "dependencies": {},
+        "family": "vision",
+        "rejected": [],
+        "packages": {
+          "numpy": "2.5.5",
+          "onnxruntime": "1.32.0",
+          "pillow": "11.3.0"
+        }
+      },
+      "image": "coco2017:96549",
+      "class": "airplane",
+      "object_detection": {
+        "status": "ok",
+        "elapsed_ms": 574.605,
+        "peak_tree_rss_kib": 266260,
+        "errors": [],
+        "provenance": {
+          "model": "yolos-int8",
+          "estimated_peak_mib": 1500,
+          "profile": {
+            "id": "yolos-int8",
+            "task": "detect_objects",
+            "language": "en",
+            "revision": "4c9a10a995f309a4183e74e0f5e9963418e7462d",
+            "status": "experimental",
+            "quality": null,
+            "samples": 1,
+            "latency_ms": 746,
+            "peak_kib": 152228
+          },
+          "source": "Xenova/yolos-tiny",
+          "engine": "vision-onnx-cpu",
+          "revision": "4c9a10a995f309a4183e74e0f5e9963418e7462d",
+          "qualification": "experimental",
+          "dependencies": {},
+          "family": "vision",
+          "rejected": [],
+          "packages": {
+            "numpy": "2.5.5",
+            "onnxruntime": "1.32.0",
+            "pillow": "11.3.0"
+          }
+        },
+        "class_support": true,
+        "image_label_true_positive": 1,
+        "image_label_predicted": 1,
+        "image_label_reference": 1
+      }
+    },
+    {
+      "status": "ok",
+      "elapsed_ms": 260.477,
+      "peak_tree_rss_kib": 233400,
+      "errors": [],
+      "provenance": {
+        "model": "clip-int8",
+        "estimated_peak_mib": 1500,
+        "profile": {
+          "id": "clip-int8",
+          "task": "embed_image",
+          "language": "en",
+          "revision": "6b7c523703ae26e39be4b03774966f8571c7f523",
+          "status": "experimental",
+          "quality": null,
+          "samples": 3,
+          "latency_ms": 880,
+          "peak_kib": 228088
+        },
+        "source": "Xenova/clip-vit-base-patch32",
+        "engine": "vision-onnx-cpu",
+        "revision": "6b7c523703ae26e39be4b03774966f8571c7f523",
+        "qualification": "experimental",
+        "dependencies": {},
+        "family": "vision",
+        "rejected": [],
+        "packages": {
+          "numpy": "2.5.5",
+          "onnxruntime": "1.32.0",
+          "pillow": "11.3.0"
+        }
+      },
+      "image": "coco2017:110721",
+      "class": "airplane",
+      "object_detection": {
+        "status": "ok",
+        "elapsed_ms": 421.908,
+        "peak_tree_rss_kib": 180584,
+        "errors": [],
+        "provenance": {
+          "model": "yolos-int8",
+          "estimated_peak_mib": 1500,
+          "profile": {
+            "id": "yolos-int8",
+            "task": "detect_objects",
+            "language": "en",
+            "revision": "4c9a10a995f309a4183e74e0f5e9963418e7462d",
+            "status": "experimental",
+            "quality": null,
+            "samples": 1,
+            "latency_ms": 746,
+            "peak_kib": 152228
+          },
+          "source": "Xenova/yolos-tiny",
+          "engine": "vision-onnx-cpu",
+          "revision": "4c9a10a995f309a4183e74e0f5e9963418e7462d",
+          "qualification": "experimental",
+          "dependencies": {},
+          "family": "vision",
+          "rejected": [],
+          "packages": {
+            "numpy": "2.5.5",
+            "onnxruntime": "1.32.0",
+            "pillow": "11.3.0"
+          }
+        },
+        "class_support": true,
+        "image_label_true_positive": 1,
+        "image_label_predicted": 1,
+        "image_label_reference": 2
+      }
+    },
+    {
+      "status": "ok",
+      "elapsed_ms": 254.535,
+      "peak_tree_rss_kib": 235256,
+      "errors": [],
+      "provenance": {
+        "model": "clip-int8",
+        "estimated_peak_mib": 1500,
+        "profile": {
+          "id": "clip-int8",
+          "task": "embed_image",
+          "language": "en",
+          "revision": "6b7c523703ae26e39be4b03774966f8571c7f523",
+          "status": "experimental",
+          "quality": null,
+          "samples": 3,
+          "latency_ms": 880,
+          "peak_kib": 228088
+        },
+        "source": "Xenova/clip-vit-base-patch32",
+        "engine": "vision-onnx-cpu",
+        "revision": "6b7c523703ae26e39be4b03774966f8571c7f523",
+        "qualification": "experimental",
+        "dependencies": {},
+        "family": "vision",
+        "rejected": [],
+        "packages": {
+          "numpy": "2.5.5",
+          "onnxruntime": "1.32.0",
+          "pillow": "11.3.0"
+        }
+      },
+      "image": "coco2017:11149",
+      "class": "bicycle",
+      "object_detection": {
+        "status": "ok",
+        "elapsed_ms": 352.839,
+        "peak_tree_rss_kib": 171132,
+        "errors": [],
+        "provenance": {
+          "model": "yolos-int8",
+          "estimated_peak_mib": 1500,
+          "profile": {
+            "id": "yolos-int8",
+            "task": "detect_objects",
+            "language": "en",
+            "revision": "4c9a10a995f309a4183e74e0f5e9963418e7462d",
+            "status": "experimental",
+            "quality": null,
+            "samples": 1,
+            "latency_ms": 746,
+            "peak_kib": 152228
+          },
+          "source": "Xenova/yolos-tiny",
+          "engine": "vision-onnx-cpu",
+          "revision": "4c9a10a995f309a4183e74e0f5e9963418e7462d",
+          "qualification": "experimental",
+          "dependencies": {},
+          "family": "vision",
+          "rejected": [],
+          "packages": {
+            "numpy": "2.5.5",
+            "onnxruntime": "1.32.0",
+            "pillow": "11.3.0"
+          }
+        },
+        "class_support": true,
+        "image_label_true_positive": 3,
+        "image_label_predicted": 3,
+        "image_label_reference": 3
+      }
+    },
+    {
+      "status": "ok",
+      "elapsed_ms": 337.915,
+      "peak_tree_rss_kib": 232636,
+      "errors": [],
+      "provenance": {
+        "model": "clip-int8",
+        "estimated_peak_mib": 1500,
+        "profile": {
+          "id": "clip-int8",
+          "task": "embed_image",
+          "language": "en",
+          "revision": "6b7c523703ae26e39be4b03774966f8571c7f523",
+          "status": "experimental",
+          "quality": null,
+          "samples": 3,
+          "latency_ms": 880,
+          "peak_kib": 228088
+        },
+        "source": "Xenova/clip-vit-base-patch32",
+        "engine": "vision-onnx-cpu",
+        "revision": "6b7c523703ae26e39be4b03774966f8571c7f523",
+        "qualification": "experimental",
+        "dependencies": {},
+        "family": "vision",
+        "rejected": [],
+        "packages": {
+          "numpy": "2.5.5",
+          "onnxruntime": "1.32.0",
+          "pillow": "11.3.0"
+        }
+      },
+      "image": "coco2017:242287",
+      "class": "bicycle",
+      "object_detection": {
+        "status": "ok",
+        "elapsed_ms": 434.669,
+        "peak_tree_rss_kib": 180772,
+        "errors": [],
+        "provenance": {
+          "model": "yolos-int8",
+          "estimated_peak_mib": 1500,
+          "profile": {
+            "id": "yolos-int8",
+            "task": "detect_objects",
+            "language": "en",
+            "revision": "4c9a10a995f309a4183e74e0f5e9963418e7462d",
+            "status": "experimental",
+            "quality": null,
+            "samples": 1,
+            "latency_ms": 746,
+            "peak_kib": 152228
+          },
+          "source": "Xenova/yolos-tiny",
+          "engine": "vision-onnx-cpu",
+          "revision": "4c9a10a995f309a4183e74e0f5e9963418e7462d",
+          "qualification": "experimental",
+          "dependencies": {},
+          "family": "vision",
+          "rejected": [],
+          "packages": {
+            "numpy": "2.5.5",
+            "onnxruntime": "1.32.0",
+            "pillow": "11.3.0"
+          }
+        },
+        "class_support": true,
+        "image_label_true_positive": 1,
+        "image_label_predicted": 1,
+        "image_label_reference": 1
+      }
+    }
+  ],
+  "video_results": [
+    {
+      "status": "ok",
+      "elapsed_ms": 10105.281,
+      "peak_tree_rss_kib": 481932,
+      "errors": [],
+      "provenance": {
+        "engine": "pyav",
+        "revision": "0.5.1",
+        "python": "3.12.13",
+        "components": {
+          "ocr": {
+            "id": "tesseract-fast",
+            "revision": "87416418657359cb625c412a48b6e1d6d41c29bd"
+          },
+          "detect_objects": {
+            "id": "yolos-int8",
+            "revision": "4c9a10a995f309a4183e74e0f5e9963418e7462d"
+          },
+          "embed_image": {
+            "id": "clip-int8",
+            "revision": "6b7c523703ae26e39be4b03774966f8571c7f523"
+          }
+        },
+        "estimated_peak_mib": 4512,
+        "family": "vision",
+        "rejected": [],
+        "packages": {
+          "av": "18.1.1",
+          "onnxruntime": "1.32.0",
+          "faster-whisper": "1.2.1"
+        },
+        "ocr_language": "pt",
+        "video_sampling": "uniform"
+      },
+      "language": "pt",
+      "sampling": "uniform",
+      "deduplication": false,
+      "cuts": [
+        4.0,
+        8.0
+      ],
+      "cuts_within_300ms": 2,
+      "selected": 24,
+      "ocr_events_correct": 2,
+      "coverage": {
+        "sampling": {
+          "mode": "uniform",
+          "span_seconds": 12.0,
+          "limit": 24,
+          "first_skipped_at_limit": null,
+          "probes": 48,
+          "deduplicated": 0
+        },
+        "truncated": false,
+        "decoded": 144,
+        "last_probe": 11.75,
+        "metadata": {
+          "width": 880,
+          "height": 500,
+          "audio": false,
+          "codec": "mpeg4",
+          "duration": 12.0
+        }
+      },
+      "throughput_minute_ms": 50526.4
+    },
+    {
+      "status": "ok",
+      "elapsed_ms": 1557.117,
+      "peak_tree_rss_kib": 444108,
+      "errors": [],
+      "provenance": {
+        "engine": "pyav",
+        "revision": "0.5.1",
+        "python": "3.12.13",
+        "components": {
+          "ocr": {
+            "id": "tesseract-fast",
+            "revision": "87416418657359cb625c412a48b6e1d6d41c29bd"
+          },
+          "detect_objects": {
+            "id": "yolos-int8",
+            "revision": "4c9a10a995f309a4183e74e0f5e9963418e7462d"
+          },
+          "embed_image": {
+            "id": "clip-int8",
+            "revision": "6b7c523703ae26e39be4b03774966f8571c7f523"
+          }
+        },
+        "estimated_peak_mib": 4512,
+        "family": "vision",
+        "rejected": [],
+        "packages": {
+          "av": "18.1.1",
+          "onnxruntime": "1.32.0",
+          "faster-whisper": "1.2.1"
+        },
+        "ocr_language": "pt",
+        "video_sampling": "scene"
+      },
+      "language": "pt",
+      "sampling": "scene",
+      "deduplication": false,
+      "cuts": [
+        4.0,
+        8.0
+      ],
+      "cuts_within_300ms": 2,
+      "selected": 3,
+      "ocr_events_correct": 2,
+      "coverage": {
+        "sampling": {
+          "mode": "scene",
+          "span_seconds": 12.0,
+          "limit": 24,
+          "first_skipped_at_limit": null,
+          "probes": 48,
+          "deduplicated": 0
+        },
+        "truncated": false,
+        "decoded": 144,
+        "last_probe": 11.75,
+        "metadata": {
+          "width": 880,
+          "height": 500,
+          "audio": false,
+          "codec": "mpeg4",
+          "duration": 12.0
+        }
+      },
+      "throughput_minute_ms": 7785.6
+    },
+    {
+      "status": "ok",
+      "elapsed_ms": 2746.588,
+      "peak_tree_rss_kib": 472940,
+      "errors": [],
+      "provenance": {
+        "engine": "pyav",
+        "revision": "0.5.1",
+        "python": "3.12.13",
+        "components": {
+          "ocr": {
+            "id": "tesseract-fast",
+            "revision": "87416418657359cb625c412a48b6e1d6d41c29bd"
+          },
+          "detect_objects": {
+            "id": "yolos-int8",
+            "revision": "4c9a10a995f309a4183e74e0f5e9963418e7462d"
+          },
+          "embed_image": {
+            "id": "clip-int8",
+            "revision": "6b7c523703ae26e39be4b03774966f8571c7f523"
+          }
+        },
+        "estimated_peak_mib": 4512,
+        "family": "vision",
+        "rejected": [],
+        "packages": {
+          "av": "18.1.1",
+          "onnxruntime": "1.32.0",
+          "faster-whisper": "1.2.1"
+        },
+        "ocr_language": "pt",
+        "video_sampling": "adaptive"
+      },
+      "language": "pt",
+      "sampling": "adaptive",
+      "deduplication": false,
+      "cuts": [
+        4.0,
+        8.0
+      ],
+      "cuts_within_300ms": 2,
+      "selected": 6,
+      "ocr_events_correct": 2,
+      "coverage": {
+        "sampling": {
+          "mode": "adaptive",
+          "span_seconds": 12.0,
+          "limit": 24,
+          "first_skipped_at_limit": null,
+          "probes": 48,
+          "deduplicated": 0
+        },
+        "truncated": false,
+        "decoded": 144,
+        "last_probe": 11.75,
+        "metadata": {
+          "width": 880,
+          "height": 500,
+          "audio": false,
+          "codec": "mpeg4",
+          "duration": 12.0
+        }
+      },
+      "throughput_minute_ms": 13732.9
+    },
+    {
+      "status": "ok",
+      "elapsed_ms": 2568.735,
+      "peak_tree_rss_kib": 479088,
+      "errors": [],
+      "provenance": {
+        "engine": "pyav",
+        "revision": "0.5.1",
+        "python": "3.12.13",
+        "components": {
+          "ocr": {
+            "id": "tesseract-fast",
+            "revision": "87416418657359cb625c412a48b6e1d6d41c29bd"
+          },
+          "detect_objects": {
+            "id": "yolos-int8",
+            "revision": "4c9a10a995f309a4183e74e0f5e9963418e7462d"
+          },
+          "embed_image": {
+            "id": "clip-int8",
+            "revision": "6b7c523703ae26e39be4b03774966f8571c7f523"
+          }
+        },
+        "estimated_peak_mib": 4512,
+        "family": "vision",
+        "rejected": [],
+        "packages": {
+          "av": "18.1.1",
+          "onnxruntime": "1.32.0",
+          "faster-whisper": "1.2.1"
+        },
+        "ocr_language": "pt",
+        "video_sampling": "adaptive"
+      },
+      "language": "pt",
+      "sampling": "adaptive",
+      "deduplication": true,
+      "cuts": [
+        4.0,
+        8.0
+      ],
+      "cuts_within_300ms": 2,
+      "selected": 5,
+      "ocr_events_correct": 2,
+      "coverage": {
+        "sampling": {
+          "mode": "adaptive",
+          "span_seconds": 12.0,
+          "limit": 24,
+          "first_skipped_at_limit": null,
+          "probes": 48,
+          "deduplicated": 9
+        },
+        "truncated": false,
+        "decoded": 144,
+        "last_probe": 11.75,
+        "metadata": {
+          "width": 880,
+          "height": 500,
+          "audio": false,
+          "codec": "mpeg4",
+          "duration": 12.0
+        }
+      },
+      "throughput_minute_ms": 12843.7
+    },
+    {
+      "status": "ok",
+      "elapsed_ms": 11422.025,
+      "peak_tree_rss_kib": 491120,
+      "errors": [],
+      "provenance": {
+        "engine": "pyav",
+        "revision": "0.5.1",
+        "python": "3.12.13",
+        "components": {
+          "ocr": {
+            "id": "tesseract-fast",
+            "revision": "87416418657359cb625c412a48b6e1d6d41c29bd"
+          },
+          "detect_objects": {
+            "id": "yolos-int8",
+            "revision": "4c9a10a995f309a4183e74e0f5e9963418e7462d"
+          },
+          "embed_image": {
+            "id": "clip-int8",
+            "revision": "6b7c523703ae26e39be4b03774966f8571c7f523"
+          }
+        },
+        "estimated_peak_mib": 4512,
+        "family": "vision",
+        "rejected": [],
+        "packages": {
+          "av": "18.1.1",
+          "onnxruntime": "1.32.0",
+          "faster-whisper": "1.2.1"
+        },
+        "ocr_language": "en",
+        "video_sampling": "uniform"
+      },
+      "language": "en",
+      "sampling": "uniform",
+      "deduplication": false,
+      "cuts": [
+        4.0,
+        8.0
+      ],
+      "cuts_within_300ms": 2,
+      "selected": 24,
+      "ocr_events_correct": 3,
+      "coverage": {
+        "sampling": {
+          "mode": "uniform",
+          "span_seconds": 12.0,
+          "limit": 24,
+          "first_skipped_at_limit": null,
+          "probes": 48,
+          "deduplicated": 0
+        },
+        "truncated": false,
+        "decoded": 144,
+        "last_probe": 11.75,
+        "metadata": {
+          "width": 880,
+          "height": 500,
+          "audio": false,
+          "codec": "mpeg4",
+          "duration": 12.0
+        }
+      },
+      "throughput_minute_ms": 57110.1
+    },
+    {
+      "status": "ok",
+      "elapsed_ms": 1553.678,
+      "peak_tree_rss_kib": 450392,
+      "errors": [],
+      "provenance": {
+        "engine": "pyav",
+        "revision": "0.5.1",
+        "python": "3.12.13",
+        "components": {
+          "ocr": {
+            "id": "tesseract-fast",
+            "revision": "87416418657359cb625c412a48b6e1d6d41c29bd"
+          },
+          "detect_objects": {
+            "id": "yolos-int8",
+            "revision": "4c9a10a995f309a4183e74e0f5e9963418e7462d"
+          },
+          "embed_image": {
+            "id": "clip-int8",
+            "revision": "6b7c523703ae26e39be4b03774966f8571c7f523"
+          }
+        },
+        "estimated_peak_mib": 4512,
+        "family": "vision",
+        "rejected": [],
+        "packages": {
+          "av": "18.1.1",
+          "onnxruntime": "1.32.0",
+          "faster-whisper": "1.2.1"
+        },
+        "ocr_language": "en",
+        "video_sampling": "scene"
+      },
+      "language": "en",
+      "sampling": "scene",
+      "deduplication": false,
+      "cuts": [
+        4.0,
+        8.0
+      ],
+      "cuts_within_300ms": 2,
+      "selected": 3,
+      "ocr_events_correct": 2,
+      "coverage": {
+        "sampling": {
+          "mode": "scene",
+          "span_seconds": 12.0,
+          "limit": 24,
+          "first_skipped_at_limit": null,
+          "probes": 48,
+          "deduplicated": 0
+        },
+        "truncated": false,
+        "decoded": 144,
+        "last_probe": 11.75,
+        "metadata": {
+          "width": 880,
+          "height": 500,
+          "audio": false,
+          "codec": "mpeg4",
+          "duration": 12.0
+        }
+      },
+      "throughput_minute_ms": 7768.4
+    },
+    {
+      "status": "ok",
+      "elapsed_ms": 2825.673,
+      "peak_tree_rss_kib": 478776,
+      "errors": [],
+      "provenance": {
+        "engine": "pyav",
+        "revision": "0.5.1",
+        "python": "3.12.13",
+        "components": {
+          "ocr": {
+            "id": "tesseract-fast",
+            "revision": "87416418657359cb625c412a48b6e1d6d41c29bd"
+          },
+          "detect_objects": {
+            "id": "yolos-int8",
+            "revision": "4c9a10a995f309a4183e74e0f5e9963418e7462d"
+          },
+          "embed_image": {
+            "id": "clip-int8",
+            "revision": "6b7c523703ae26e39be4b03774966f8571c7f523"
+          }
+        },
+        "estimated_peak_mib": 4512,
+        "family": "vision",
+        "rejected": [],
+        "packages": {
+          "av": "18.1.1",
+          "onnxruntime": "1.32.0",
+          "faster-whisper": "1.2.1"
+        },
+        "ocr_language": "en",
+        "video_sampling": "adaptive"
+      },
+      "language": "en",
+      "sampling": "adaptive",
+      "deduplication": false,
+      "cuts": [
+        4.0,
+        8.0
+      ],
+      "cuts_within_300ms": 2,
+      "selected": 6,
+      "ocr_events_correct": 2,
+      "coverage": {
+        "sampling": {
+          "mode": "adaptive",
+          "span_seconds": 12.0,
+          "limit": 24,
+          "first_skipped_at_limit": null,
+          "probes": 48,
+          "deduplicated": 0
+        },
+        "truncated": false,
+        "decoded": 144,
+        "last_probe": 11.75,
+        "metadata": {
+          "width": 880,
+          "height": 500,
+          "audio": false,
+          "codec": "mpeg4",
+          "duration": 12.0
+        }
+      },
+      "throughput_minute_ms": 14128.4
+    },
+    {
+      "status": "ok",
+      "elapsed_ms": 2324.183,
+      "peak_tree_rss_kib": 475804,
+      "errors": [],
+      "provenance": {
+        "engine": "pyav",
+        "revision": "0.5.1",
+        "python": "3.12.13",
+        "components": {
+          "ocr": {
+            "id": "tesseract-fast",
+            "revision": "87416418657359cb625c412a48b6e1d6d41c29bd"
+          },
+          "detect_objects": {
+            "id": "yolos-int8",
+            "revision": "4c9a10a995f309a4183e74e0f5e9963418e7462d"
+          },
+          "embed_image": {
+            "id": "clip-int8",
+            "revision": "6b7c523703ae26e39be4b03774966f8571c7f523"
+          }
+        },
+        "estimated_peak_mib": 4512,
+        "family": "vision",
+        "rejected": [],
+        "packages": {
+          "av": "18.1.1",
+          "onnxruntime": "1.32.0",
+          "faster-whisper": "1.2.1"
+        },
+        "ocr_language": "en",
+        "video_sampling": "adaptive"
+      },
+      "language": "en",
+      "sampling": "adaptive",
+      "deduplication": true,
+      "cuts": [
+        4.0,
+        8.0
+      ],
+      "cuts_within_300ms": 2,
+      "selected": 5,
+      "ocr_events_correct": 2,
+      "coverage": {
+        "sampling": {
+          "mode": "adaptive",
+          "span_seconds": 12.0,
+          "limit": 24,
+          "first_skipped_at_limit": null,
+          "probes": 48,
+          "deduplicated": 9
+        },
+        "truncated": false,
+        "decoded": 144,
+        "last_probe": 11.75,
+        "metadata": {
+          "width": 880,
+          "height": 500,
+          "audio": false,
+          "codec": "mpeg4",
+          "duration": 12.0
+        }
+      },
+      "throughput_minute_ms": 11620.9
+    }
+  ],
+  "audio_results": [
+    {
+      "status": "ok",
+      "elapsed_ms": 1500.291,
+      "peak_tree_rss_kib": 368984,
+      "errors": [],
+      "provenance": {
+        "model": "whisper-base",
+        "estimated_peak_mib": 2000,
+        "profile": {
+          "id": "whisper-base",
+          "task": "transcribe",
+          "language": "pt",
+          "revision": "ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66",
+          "status": "experimental",
+          "quality": {
+            "wer": 0.39186991869918697,
+            "words": 615,
+            "dataset": "FalAR test sample (pt-PT)"
+          },
+          "samples": 12,
+          "latency_ms": 2919.5,
+          "peak_kib": 379892
+        },
+        "source": "Systran/faster-whisper-base",
+        "engine": "ctranslate2-cpu",
+        "revision": "ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66",
+        "qualification": "experimental",
+        "dependencies": {},
+        "family": "speech",
+        "rejected": [],
+        "packages": {
+          "faster-whisper": "1.2.1",
+          "av": "18.1.1",
+          "ctranslate2": "4.9.4"
+        },
+        "compute_type": "int8",
+        "speech_decoding": "adaptive"
+      },
+      "reference_words": 35,
+      "word_edits": 14,
+      "wer": 0.4,
+      "source": {
+        "source_id": "falar-test-1364",
+        "modality": "audio",
+        "timestamp_start": 0,
+        "provenance": {
+          "dataset": "FalAR",
+          "licence": "CC-BY-4.0",
+          "revision": "2a48bad7c7a2248fbb38fdaddceb55a0c0f20d56"
+        }
+      },
+      "segments": 4
+    },
+    {
+      "status": "ok",
+      "elapsed_ms": 1325.176,
+      "peak_tree_rss_kib": 335512,
+      "errors": [],
+      "provenance": {
+        "model": "whisper-base",
+        "estimated_peak_mib": 2000,
+        "profile": {
+          "id": "whisper-base",
+          "task": "transcribe",
+          "language": "pt",
+          "revision": "ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66",
+          "status": "experimental",
+          "quality": {
+            "wer": 0.39186991869918697,
+            "words": 615,
+            "dataset": "FalAR test sample (pt-PT)"
+          },
+          "samples": 12,
+          "latency_ms": 2919.5,
+          "peak_kib": 379892
+        },
+        "source": "Systran/faster-whisper-base",
+        "engine": "ctranslate2-cpu",
+        "revision": "ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66",
+        "qualification": "experimental",
+        "dependencies": {},
+        "family": "speech",
+        "rejected": [],
+        "packages": {
+          "faster-whisper": "1.2.1",
+          "av": "18.1.1",
+          "ctranslate2": "4.9.4"
+        },
+        "compute_type": "int8",
+        "speech_decoding": "adaptive"
+      },
+      "reference_words": 57,
+      "word_edits": 21,
+      "wer": 0.3684210526315789,
+      "source": {
+        "source_id": "falar-test-4094",
+        "modality": "audio",
+        "timestamp_start": 0,
+        "provenance": {
+          "dataset": "FalAR",
+          "licence": "CC-BY-4.0",
+          "revision": "2a48bad7c7a2248fbb38fdaddceb55a0c0f20d56"
+        }
+      },
+      "segments": 5
+    },
+    {
+      "status": "ok",
+      "elapsed_ms": 927.299,
+      "peak_tree_rss_kib": 333748,
+      "errors": [],
+      "provenance": {
+        "model": "whisper-base",
+        "estimated_peak_mib": 2000,
+        "profile": {
+          "id": "whisper-base",
+          "task": "transcribe",
+          "language": "en",
+          "revision": "ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66",
+          "status": "experimental",
+          "quality": {
+            "wer": 0.0
+          },
+          "samples": 1,
+          "latency_ms": 1634,
+          "peak_kib": 344212
+        },
+        "source": "Systran/faster-whisper-base",
+        "engine": "ctranslate2-cpu",
+        "revision": "ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66",
+        "qualification": "experimental",
+        "dependencies": {},
+        "family": "speech",
+        "rejected": [],
+        "packages": {
+          "faster-whisper": "1.2.1",
+          "av": "18.1.1",
+          "ctranslate2": "4.9.4"
+        },
+        "compute_type": "int8",
+        "speech_decoding": "adaptive"
+      },
+      "reference_words": 34,
+      "word_edits": 8,
+      "wer": 0.23529411764705882,
+      "source": {
+        "source_id": "ami-ES2004a-20",
+        "modality": "audio",
+        "timestamp_start": 20,
+        "provenance": {
+          "dataset": "AMI Corpus",
+          "licence": "CC-BY-4.0",
+          "sha256": "3e2560b19bee6952c7c7ce041b0f1ea8a7ea9468044c4eea79d2a2c67e24ab0f"
+        }
+      },
+      "segments": 6
+    },
+    {
+      "status": "ok",
+      "elapsed_ms": 1343.873,
+      "peak_tree_rss_kib": 332788,
+      "errors": [],
+      "provenance": {
+        "model": "whisper-base",
+        "estimated_peak_mib": 2000,
+        "profile": {
+          "id": "whisper-base",
+          "task": "transcribe",
+          "language": "en",
+          "revision": "ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66",
+          "status": "experimental",
+          "quality": {
+            "wer": 0.0
+          },
+          "samples": 1,
+          "latency_ms": 1634,
+          "peak_kib": 344212
+        },
+        "source": "Systran/faster-whisper-base",
+        "engine": "ctranslate2-cpu",
+        "revision": "ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66",
+        "qualification": "experimental",
+        "dependencies": {},
+        "family": "speech",
+        "rejected": [],
+        "packages": {
+          "faster-whisper": "1.2.1",
+          "av": "18.1.1",
+          "ctranslate2": "4.9.4"
+        },
+        "compute_type": "int8",
+        "speech_decoding": "adaptive"
+      },
+      "reference_words": 41,
+      "word_edits": 6,
+      "wer": 0.14634146341463414,
+      "source": {
+        "source_id": "ami-ES2004a-100",
+        "modality": "audio",
+        "timestamp_start": 100,
+        "provenance": {
+          "dataset": "AMI Corpus",
+          "licence": "CC-BY-4.0",
+          "sha256": "3e2560b19bee6952c7c7ce041b0f1ea8a7ea9468044c4eea79d2a2c67e24ab0f"
+        }
+      },
+      "segments": 3
+    }
+  ],
+  "audio_video_alignment": [
+    {
+      "status": "ok",
+      "elapsed_ms": 3831.464,
+      "peak_tree_rss_kib": 401960,
+      "errors": [],
+      "provenance": {
+        "engine": "pyav",
+        "revision": "0.5.1",
+        "python": "3.12.13",
+        "components": {
+          "ocr": {
+            "id": "tesseract-fast",
+            "revision": "87416418657359cb625c412a48b6e1d6d41c29bd"
+          },
+          "transcribe": {
+            "id": "whisper-base",
+            "revision": "ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66"
+          },
+          "detect_objects": {
+            "id": "yolos-int8",
+            "revision": "4c9a10a995f309a4183e74e0f5e9963418e7462d"
+          }
+        },
+        "estimated_peak_mib": 3012,
+        "family": "vision",
+        "rejected": [],
+        "packages": {
+          "av": "18.1.1",
+          "onnxruntime": "1.32.0",
+          "faster-whisper": "1.2.1"
+        },
+        "ocr_language": "pt",
+        "video_sampling": "adaptive",
+        "speech_decoding": "adaptive"
+      },
+      "language": "pt",
+      "frames": 6,
+      "transcripts": 3,
+      "timestamp_links": 6,
+      "verified_links": 6
+    },
+    {
+      "status": "ok",
+      "elapsed_ms": 3798.782,
+      "peak_tree_rss_kib": 402512,
+      "errors": [],
+      "provenance": {
+        "engine": "pyav",
+        "revision": "0.5.1",
+        "python": "3.12.13",
+        "components": {
+          "ocr": {
+            "id": "tesseract-fast",
+            "revision": "87416418657359cb625c412a48b6e1d6d41c29bd"
+          },
+          "transcribe": {
+            "id": "whisper-base",
+            "revision": "ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66"
+          },
+          "detect_objects": {
+            "id": "yolos-int8",
+            "revision": "4c9a10a995f309a4183e74e0f5e9963418e7462d"
+          }
+        },
+        "estimated_peak_mib": 3012,
+        "family": "vision",
+        "rejected": [],
+        "packages": {
+          "av": "18.1.1",
+          "onnxruntime": "1.32.0",
+          "faster-whisper": "1.2.1"
+        },
+        "ocr_language": "en",
+        "video_sampling": "adaptive",
+        "speech_decoding": "adaptive"
+      },
+      "language": "en",
+      "frames": 6,
+      "transcripts": 4,
+      "timestamp_links": 6,
+      "verified_links": 6
+    }
+  ],
+  "mcp_stdio": {
+    "providers": 2,
+    "image_search": true,
+    "visual_nli_abstained": true,
+    "top_class": "horse"
+  }
+}

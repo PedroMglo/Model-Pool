@@ -10,9 +10,9 @@ from . import __version__
 from .contracts import Capability, PoolError
 from .decisions import AUDIO, CODE, IMAGE, TEXT, VIDEO
 from .families import FAMILY
+from .media_validation import validate_media
 from .native import require
 from .planner import REQUIRED
-from .speech_quality import has_speech
 
 # The public structured vocabulary and the bilingual goal vocabulary share providers.
 GOALS = {
@@ -82,12 +82,17 @@ OUTPUTS = {
     "embed": "vectors",
     "embed_code": "vectors",
     "embed_image": "vector",
+    "image_signature": "vector",
+    "embed_visual_query": "vector",
+    "embed_acoustic": "vector|vector_windows",
     "extract_entities": "entities",
     "detect_objects": "objects",
     "analyze_document": "markdown",
     "read_page": "text",
+    "read_sheet": "cells",
     "ocr": "text",
     "transcribe": "segments",
+    "detect_speech_activity": "intervals",
     "analyze_video": "events",
     "inspect_python": "syntax_valid",
     "inspect_code": "tables|symbols",
@@ -114,11 +119,14 @@ OUTPUTS = {
 FORMATS = {
     "analyze_document": ["docx", "xlsx", "pptx", "pdf"],
     "read_page": ["pdf"],
+    "read_sheet": ["xlsx"],
     "count_pages": ["pdf"],
     "transcribe": sorted(AUDIO | VIDEO),
+    "detect_speech_activity": sorted(AUDIO | VIDEO),
+    "embed_acoustic": sorted(AUDIO | VIDEO),
     "media_info": sorted(AUDIO | VIDEO),
     "analyze_video": sorted(VIDEO),
-    **{k: sorted(IMAGE) for k in ("ocr", "detect_objects", "embed_image")},
+    **{k: sorted(IMAGE) for k in ("ocr", "detect_objects", "embed_image", "image_signature")},
 }
 
 
@@ -166,9 +174,36 @@ def contracts():
         ),
     }
     modes = {
+        "image_signature": {
+            "quality": "experimental",
+            "scope": "64 normalized horizontal luminance differences for copy search. Use within this representation only. No semantic labels or proof of identity.",
+        },
+        "rows": {
+            "record_window": {
+                "source": "One UTF-8 CSV or TSV grant. Up to 64 MiB, one million records.",
+                "columns": "1–32 exact header names, optionally equals on up to 16 columns. Delimiter may be comma, semicolon or tab.",
+                "first_record": "One-based nonempty record after the header, before filters. Use next_record until null, with the same grant and selectors.",
+                "record_count": "1–100 whole matches and up to 100000 projected value characters per response. Includes physical line ranges.",
+            },
+        },
+        "read_sheet": {
+            "quality": "experimental",
+            "sheet_window": "One-based sheet and first_row, row_count 1–200. Follow next_window until null. Sparse non-empty cells, formulas returned as inert text.",
+        },
         "media_info": {
             "audio_streams": "Audio streams include sample_rate_hz and channels when available. Null means unknown. No transcription or frame extraction.",
             "codec": "codec retains the decoder name. Prefer canonical_codec when present for the encoded format.",
+        },
+        "embed_acoustic": {
+            "quality": "experimental",
+            "audio_window": "One bounded audio excerpt from 47 ms to 5 s for texture. Encoder mean requires exactly 5 s per excerpt.",
+            "acoustic_representation": "Default texture (58 dimensions). Optional encoder_mean (512 dimensions, separate space, local CPU model required). Match processing and representation, never substitute.",
+            "acoustic_segment_ms": "Optional 50–5000 ms in steps of 10. Explicit interval covering 1–32 complete consecutive segments. Returns vector_windows or fails as a batch.",
+            "acoustic_gap_policy": "Default reject. With report, mark each fully decoded segment lacking usable signal as unavailable. Never substitute a vector or ignore a decode failure.",
+        },
+        "detect_speech_activity": {
+            "quality": "experimental",
+            "audio_window": "First audio stream, up to 300 seconds. Returns half-open voice activity intervals.",
         },
         "count": plain_text,
         "literal": {
@@ -215,19 +250,31 @@ def contracts():
                 "delimiter": "Optional comma, semicolon or tab.",
             },
         },
-        "read_page": {**visual_text, "page_order": ["native", "rows"]},
+        "read_page": {
+            **visual_text,
+            "page_order": ["native", "rows", "scan"],
+            "table_grid": "Experimental with rows only. Attempt a single regular, left-aligned native PDF table. Check grid_status for abstention.",
+        },
         "analyze_document": {
             **visual_text,
+            "document_pages": "Experimental. Inclusive PDF page range of up to 30 pages. Returns layout schema v1 with original page references.",
             "formulas": "Unsupported. A formula placeholder makes extraction partial. The marker count cannot rule out other missing formulas.",
         },
         "analyze_video": {
             **visual_text,
             **speech,
+            "video_coverage": "Observed visual timeline in seconds, based on decoded frames.",
+            "video_embeddings": "Attach a CLIP image-space vector to each selected frame.",
+            "video_deduplicate": "Skip identical adjacent selected thumbnails outside detected cuts.",
+            "video_cut_mode": "Standard by default. Sensitive is experimental and uses a lower RGB change threshold.",
+            "video_ocr_region": "Optional normalized top-left [left, top, right, bottom] crop for OCR. The worker reports the region with the excerpt.",
             "video_sampling": {
                 "adaptive": "Default. Up to 24 samples selected by cuts and elapsed time.",
                 "uniform": "First available probe per equal time bin, at most 24 samples. Cuts are reported separately.",
+                "scene": "First probe and detected scene changes only. Cuts remain independent of inference.",
             },
         },
+        "embed_visual_query": {"query": "Encode text in the shared CLIP image/text space. English prompts are the baseline."},
         "transcribe": {
             **speech,
             "speech_recovery": "Optional pt_small for a single Portuguese audio transcription or literal search. Requires fixed decoding and speech_repetition_guard=true. Try Whisper Base, then Whisper Small only on speech_repetition and within the original limits.",
@@ -304,6 +351,11 @@ def contracts():
             },
         },
     }
+    for cap in ("embed_acoustic", "analyze_video", "detect_speech_activity", "transcribe"):
+        modes[cap] = {
+            **modes.get(cap, {}),
+            "media_window_ms": "Optional half-open interval relative to the file. At most 300 s, limited to 5 s per acoustic vector and video_seconds for video. Operation timestamps are relative to the interval.",
+        }
     return {
         cap: {
             "family": FAMILY[cap],
@@ -345,57 +397,6 @@ def validate_entity_coverage(result, data, seen):
             and values == expected,
             "invalid_output",
         )
-
-
-def _unit_vector(vector, dimension):
-    # Bound components before squaring, including very large JSON integers.
-    return (
-        isinstance(vector, list)
-        and len(vector) == dimension
-        and all(type(x) in (float, int) and -1.00001 <= x <= 1.00001 for x in vector)
-        and abs(sum(x * x for x in vector) - 1) <= 1e-4
-    )
-
-
-def _validate_embedding(cap, result, data):
-    # Check the representation promised by the current adapters independently
-    # of the worker's own dimension field, before attaching its representation ID.
-    dimension = {"embed": 384, "embed_code": 768, "embed_image": 512}[cap]
-    require(
-        type(result["dimension"]) is int and result["dimension"] == dimension,
-        "invalid_output",
-    )
-    if cap == "embed_image":
-        score = result["similarity"]
-        require(_unit_vector(result["vector"], dimension), "invalid_output")
-        require(
-            (type(score) in (float, int) and -1.00001 <= score <= 1.00001)
-            if data.query
-            else score is None,
-            "invalid_output",
-        )
-        return
-    vectors = result["vectors"]
-    groups = data.embedding_batches if cap == "embed" else []
-    if groups:
-        sizes = result["batch_sizes"]
-        require(
-            isinstance(sizes, list)
-            and all(type(n) is int for n in sizes)
-            and sizes == list(map(len, groups)),
-            "invalid_output",
-        )
-    else:
-        require("batch_sizes" not in result, "invalid_output")
-    require(
-        result["role"] == data.embedding_role
-        and result["role"] in ("passage", "query")
-        and result["pooling"] == "masked_mean_l2"
-        and isinstance(vectors, list)
-        and len(vectors) == (sum(map(len, groups)) if groups else len(data.texts))
-        and all(_unit_vector(v, dimension) for v in vectors),
-        "invalid_output",
-    )
 
 
 def validate(cap, result, data=None):
@@ -492,6 +493,10 @@ def _validate(cap, result, data):
     keys = OUTPUTS.get(cap)
     if keys and not any(k in result for k in keys.split("|")):
         raise PoolError("invalid_output", "Missing result field")
+    if cap == "read_sheet":
+        from .sheet_window import validate_sheet
+
+        validate_sheet(result, getattr(data, "sheet_window", None))
     if cap == "optimize_selection":
         require(isinstance(result.get("status"), str), "invalid_output")
         require(feasible_selection(result, data), "verification_conflict")
@@ -512,40 +517,7 @@ def _validate(cap, result, data):
         if key in result and not (key == "ranking" and cap == "analyze_video"):
             value = result[key]
             require(value.strip() if isinstance(value, str) else value, "empty_result")
-    if cap == "media_info":
-        streams = result["streams"]
-        duration = result.get("duration_seconds")
-        require(
-            isinstance(streams, list)
-            and all(
-                isinstance(s, dict)
-                and s.get("type") in ("audio", "video")
-                and isinstance(s.get("codec"), str)
-                and s["codec"].strip()
-                and (
-                    "canonical_codec" not in s
-                    or (
-                        isinstance(s["canonical_codec"], str)
-                        and s["canonical_codec"].strip()
-                    )
-                )
-                and all(
-                    s.get(k) is None
-                    or (s["type"] == "audio" and type(s[k]) is int and s[k] > 0)
-                    for k in ("channels", "sample_rate_hz")
-                )
-                for s in streams
-            )
-            and (
-                duration is None
-                or (
-                    type(duration) in (float, int)
-                    and isfinite(duration)
-                    and duration > 0
-                )
-            ),
-            "invalid_output",
-        )
+    validate_media(cap, result, data)
     if cap in ("read_page", "count_pages"):
         require(
             type(result.get("pages")) is int and result["pages"] > 0, "invalid_output"
@@ -559,39 +531,26 @@ def _validate(cap, result, data):
             and type(result.get("truncated")) is bool,
             "invalid_output",
         )
-    if cap == "read_page" and data is not None and data.page_order == "rows":
-        from .pdf_page import validate_rows
+    if cap == "read_page" and data is not None:
+        if data.page_order == "rows":
+            from .pdf_page import validate_rows
 
-        validate_rows(result, data.page)
-    if cap == "analyze_video":
-        sampling = result["sampling"]
-        events = result["events"]
-        speech = result["transcribed"]
-        require(not speech or has_speech(speech), "empty_result")
-        require(
-            sampling["mode"] == data.video_sampling
-            and 0 < sampling["span_seconds"] <= data.video_seconds
-            and len(events) <= sampling["limit"] == 24
-            and all(0 <= s["start"] <= s["end"] <= data.video_seconds for s in speech),
-            "invalid_output",
-        )
-        previous = -1
-        for event in events:
-            at = event["at"]
+            validate_rows(result, data.page)
+            if data.table_grid:
+                from .pdf_grid import validate_grid
+
+                validate_grid(result)
+        elif data.page_order == "scan":
             require(
-                previous < at < data.video_seconds
-                and at >= 0
-                and event["speech_indices"]
-                == [i for i, s in enumerate(speech) if s["start"] <= at < s["end"]],
+                result.get("schema_version") == 1
+                and result.get("page_kind") in (
+                    "native", "hybrid_candidate", "scanned_candidate", "no_native_text"
+                )
+                and isinstance(result.get("quality"), dict)
+                and isinstance(result.get("ocr_attempted"), bool)
+                and result["truncated"] is False,
                 "invalid_output",
             )
-            previous = at
-    if "segments" in result:
-        require(has_speech(result["segments"]), "empty_result")
-        require(
-            all(0 <= s["start"] <= s["end"] for s in result["segments"]),
-            "invalid_output",
-        )
     if cap == "forecast":
         require(
             len(result["forecast"]) == data.horizon == len(result["empirical_band"]),
@@ -729,10 +688,6 @@ def _validate(cap, result, data):
             == list(range(len(data.passages))),
             "invalid_output",
         )
-    if cap in ("embed", "embed_code", "embed_image"):
-        _validate_embedding(cap, result, data)
-    if cap == "detect_objects":
-        require(all(len(x["cxcywh"]) == 4 for x in result["objects"]), "invalid_output")
     if cap == "detect_anomalies":
         sizes = list(map(len, data.anomaly_windows or [data.matrix]))
         if data.anomaly_windows:
@@ -746,6 +701,14 @@ def _validate(cap, result, data):
         )
     if cap == "analyze_document":
         require(result["tables"] >= 0, "invalid_output")
+        if data is not None and data.document_pages:
+            layout = result.get("layout", {})
+            require(
+                layout.get("schema_version") == 1
+                and layout.get("range") == list(data.document_pages)
+                and isinstance(layout.get("blocks"), list),
+                "invalid_output",
+            )
     if cap == "verify_claim":
         scores = result.get("scores")
         require(
@@ -851,7 +814,9 @@ def compile_graph(run):
                     "ocr",
                     [key],
                     i,
-                    "required" if item.image_text else "empty_text_layer",
+                    "required" if item.image_text else (
+                        "scan_requires_ocr" if item.data.page_order == "scan" else "empty_text_layer"
+                    ),
                 )
             ids.append(key)
         return ids
@@ -1023,11 +988,15 @@ def compile_graph(run):
                 "fallback:page",
                 "ocr",
                 [goal],
-                condition="required" if run.image_text else "empty_text_layer",
+                condition="required" if run.image_text else (
+                    "scan_requires_ocr" if run.data.page_order == "scan" else "empty_text_layer"
+                ),
             )
         if goal == "analyze_video":
+            if run.data.video_embeddings and "embed_image" in run.denied:
+                raise PoolError("excluded", "Frame embeddings were excluded by policy")
             for task in ("ocr", "transcribe", "detect_objects", "embed_image"):
-                if task != "embed_image" or run.data.query:
+                if task != "embed_image" or run.data.query or run.data.video_embeddings:
                     add("video:" + task, task, [goal], condition="available_track")
         if goal == "code" and run.requests_lint:
             add("code:lint", "inspect_code", [goal])
@@ -1047,8 +1016,10 @@ def compile_graph(run):
             add("verify:" + goal, verifier, [goal])
     plan = [asdict(node) for node in nodes.values()]
     for step in plan:
-        if step["capability"] == "read_page" and run.data.page_order == "rows":
-            step["page_order"] = "rows"
+        if step["capability"] == "read_page" and run.data.page_order != "native":
+            step["page_order"] = run.data.page_order
+            if run.data.table_grid:
+                step["table_grid"] = True
         if step["id"] == "verify:linear":
             step["verification_by_status"] = dict(LINEAR_PROOFS)
         if step["id"] == "verify:constraints":

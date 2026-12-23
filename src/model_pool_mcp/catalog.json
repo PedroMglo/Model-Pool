@@ -237,7 +237,8 @@
       "source": "Systran/faster-whisper-base",
       "engine": "ctranslate2-cpu",
       "capabilities": [
-        "transcribe"
+        "transcribe",
+        "embed_acoustic"
       ],
       "languages": [
         "pt",
@@ -254,7 +255,7 @@
       "estimated_peak_mib": 2000,
       "installable": true,
       "status": "experimental",
-      "notes": "Multilingual Whisper base native CTranslate2 binary; int8 compute."
+      "notes": "Multilingual Whisper base native CTranslate2 binary, int8 compute. Experimental five-second audio encoder mean on explicit request."
     },
     {
       "id": "whisper-small",
@@ -319,7 +320,8 @@
         "tokenizer.json"
       ],
       "capabilities": [
-        "embed_image"
+        "embed_image",
+        "embed_visual_query"
       ],
       "engine": "vision-onnx-cpu",
       "estimated_peak_mib": 1500,
@@ -331,7 +333,7 @@
         "en"
       ],
       "license": "MIT",
-      "notes": "Image inference. Use English CLIP queries."
+      "notes": "Shared CLIP image/text space. English prompts are the initial benchmark baseline."
     },
     {
       "id": "yolos-int8",
@@ -354,7 +356,7 @@
         "en"
       ],
       "license": "Apache-2.0",
-      "notes": "Image inference. Use English CLIP queries."
+      "notes": "Shared CLIP image/text space. English prompts are the initial benchmark baseline."
     }
   ]
 }

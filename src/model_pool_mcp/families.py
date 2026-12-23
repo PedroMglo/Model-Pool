@@ -11,12 +11,17 @@ GROUPS = {
         "analyze_document",
         "ocr",
         "read_page",
+        "read_sheet",
         "count_pages",
         "fields",
         "invoice",
     ),
-    "speech": ("transcribe",),
-    "vision": ("detect_objects", "embed_image", "analyze_video", "media_info"),
+    "speech": ("transcribe", "detect_speech_activity"),
+    "acoustic": ("embed_acoustic",),
+    "vision": (
+        "detect_objects", "embed_image", "image_signature", "embed_visual_query",
+        "analyze_video", "media_info",
+    ),
     "code": ("inspect_python", "inspect_code", "embed_code"),
     "exact": ("solve_linear", "check_constraints", "optimize_selection"),
     "statistics": (
@@ -68,10 +73,21 @@ def describe_providers(run, graph):
     workers = {}
     for node in graph:
         cap = node["capability"]
+        if run.data.media_window_ms is not None:
+            node["media_window_ms"] = list(run.data.media_window_ms)
+        if run.data.acoustic_segment_ms is not None:
+            node["acoustic_segment_ms"] = run.data.acoustic_segment_ms
+        if cap == "read_sheet" and run.data.sheet_window:
+            node["sheet_window"] = run.data.sheet_window.model_dump()
         if cap == "analyze_video":
             node["video_sampling"] = run.data.video_sampling
         if cap in FAMILY:
             node["family"] = FAMILY[cap]
+        if cap == "embed_acoustic":
+            node["acoustic_representation"] = run.data.acoustic_representation
+            if run.data.acoustic_representation == "texture":
+                node["engine"] = service.BUILTINS[cap]
+                continue
         if cap == "rerank" and run.data.retrieval_mode != "rerank":
             node["engine"] = run.data.retrieval_mode
             node["excluded"] = ["embed"] if "embed" in run.denied else []
@@ -101,7 +117,11 @@ def describe_providers(run, graph):
         node["comparison"] = {"rejected": [], "shadow_provider": None}
         try:
             provider_id = None
-            if cap == "transcribe" and run.data.speech_recovery:
+            if cap == "embed_acoustic":
+                from .acoustics import ENCODER
+
+                provider_id = ENCODER
+            elif cap == "transcribe" and run.data.speech_recovery:
                 provider_id = (
                     "whisper-small"
                     if node["condition"] == "speech_repetition"

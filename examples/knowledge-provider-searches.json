@@ -1,0 +1,31 @@
+{
+  "request": {
+    "schema_version": 1,
+    "query": "library Saturdays",
+    "limit": 4,
+    "searches": [
+      {
+        "id": "notices",
+        "provider_id": "manuals-reference",
+        "search": {
+          "strategy": "lexical",
+          "query": "library Saturdays",
+          "filters": {"source_id": "notice-en"}
+        }
+      },
+      {
+        "id": "recording",
+        "provider_id": "temporal-reference",
+        "search": {
+          "strategy": "hybrid",
+          "query": "library Saturdays",
+          "vector": {
+            "representation": {"representation_id": "synthetic:v1", "revision": "r1", "dimension": 3},
+            "values": [1, 0, 0]
+          },
+          "filters": {"source_id": "clip", "time_window": {"start": 3, "end": 4}}
+        }
+      }
+    ]
+  }
+}

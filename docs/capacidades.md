@@ -1,8 +1,8 @@
 # O que o Model Pool MCP faz hoje
 
-**22 de dezembro de 2026 · motor de desenvolvimento 0.5.1 · 35 operações em 9 famílias.** O perfil completo usa CPU, ficheiros autorizados e pesos locais. A disponibilidade depende das bibliotecas, dos modelos instalados e das permissões do consumidor. A ferramenta `capabilities` permite consultar o que está disponível na instalação em uso.
+**23 de dezembro de 2026 · motor de desenvolvimento 0.5.1 · 40 operações em 10 famílias.** O perfil completo usa CPU, ficheiros autorizados e pesos locais. A disponibilidade depende das bibliotecas, dos modelos instalados e das permissões do consumidor. A ferramenta `capabilities` permite consultar o que está disponível na instalação em uso.
 
-Os [pedidos de exemplo](../examples/requests.md) complementam os [ficheiros JSON do README](../README.md#capability-reference). Em conjunto permitem pré-visualizar as 35 operações. Nos exemplos com ficheiros, substitui cada marcador pela respetiva autorização temporária e revoga-a no fim.
+Os [pedidos de exemplo](../examples/requests.md) complementam os [ficheiros JSON do README](../README.md#capability-reference). Em conjunto permitem pré-visualizar as 40 operações. Nos exemplos com ficheiros, substitui cada marcador pela respetiva autorização temporária e revoga-a no fim.
 
 ## Imagem, vídeo e áudio
 
@@ -10,10 +10,15 @@ Os [pedidos de exemplo](../examples/requests.md) complementam os [ficheiros JSON
 - **Metadados** (`media_info`) incluem duração, codecs, frequência de amostragem e canais quando disponíveis. É possível pedir apenas estes dados.
 - **Objetos** (`detect_objects`) identifica categorias do conjunto COCO e indica posição, dimensão e pontuação. Uma deteção em falta deixa a presença do objeto em aberto.
 - **Pesquisa visual** (`embed_image`) produz um vetor CLIP da imagem e pode compará-lo com uma descrição em inglês. O recorte central pode excluir pormenores das margens.
+- **Consulta visual** (`embed_visual_query`) representa a descrição no espaço das imagens CLIP. A qualidade em português varia com o vocabulário.
+- **Cópias de imagens** (`image_signature`) compara padrões de luminosidade para localizar possíveis cópias. Uma correspondência ainda exige inspeção.
+- **Semelhança acústica** (`embed_acoustic`) mede a textura do sinal numa janela curta ou em lotes de intervalos completos. A opção experimental `acoustic_representation="encoder_mean"` reutiliza o codificador de fala para segmentos completos de cinco segundos. Os dois espaços são independentes. As janelas sem sinal utilizável podem ser assinaladas sem produzir vetores.
+- **Atividade de fala** (`detect_speech_activity`) indica os intervalos em que detetou voz. A identidade do locutor fica por determinar.
 - **Fala** (`transcribe`) devolve segmentos com tempos. Processa a primeira faixa de áudio, até cinco minutos. Há opções de português com ativação e condições de utilização próprias. Confirma nomes, números e negações no áudio original. No [ensaio com 224 pedidos falados](../benchmarks/qualification-060.md#do-áudio-à-identificação-de-uma-transcrição), o sistema conseguiu identificar a gravação certa mesmo quando a transcrição tinha erros.
 
 ## Documentos, imagens digitalizadas e faturas
 
+- **Folhas de cálculo** (`read_sheet`) devolve células XLSX com folha, linha, coordenada e tipo. As fórmulas ficam como texto. Segue `next_window` até ao fim do livro.
 - **Estrutura** (`analyze_document`) recupera texto, disposição da página e tabelas. A estrutura reconhecida pode exigir conferência manual.
 - **Leitura de imagem** (`ocr`) reconhece texto com Tesseract, incluindo opções para português e inglês.
 - **PDF** (`count_pages`, `read_page`) conta páginas e lê o texto da página pedida. Pode recorrer a OCR quando falta a camada de texto.
@@ -51,9 +56,64 @@ Os [pedidos de exemplo](../examples/requests.md) complementam os [ficheiros JSON
 - Um pedido pode reunir até quatro objetivos explícitos e reutilizar evidências. É possível impor limites de tempo e recursos, excluir operações, conceder e revogar acesso temporário a ficheiros e aceitar resultados parciais. [Guia do motor](engine.md).
 - Se faltar informação num pedido parcial, consulte `failure_trace.phase` e `failure_trace.code`. Ao pedir para contar palavras e classificar o texto sem indicar categorias, a contagem pode ser entregue. A falta de categorias foi detetada no planeamento. O passo de contagem fica registado em `charged_steps`. [Como interpretar o diagnóstico](engine.md#reading-a-failure-trace).
 - O motor pode pedir esclarecimentos, recusar uma conclusão ou indicar informação insuficiente. As opções de colaboração, segunda opinião e escalada dependem do perfil. Nenhuma nova equipa foi promovida a escolha automática geral. A assistência generativa fica desligada por defeito.
-- Há [medições diretas das 35 operações](../benchmarks/readiness.md). 12 das 35 operações passaram auditorias individuais em português e inglês em pelo menos duas origens. Na [prova de áudio](../benchmarks/qualification-060.md#leitura-de-gravações-wav-com-pedidos-simultâneos), a auditoria abrange a duração e os metadados de duas variantes WAV mono. O limiar de 98% refere-se ao acerto entre decisões automáticas aceites dentro de um âmbito definido. A cobertura mede a fração de casos em que o motor aceitou decidir. [Estado e critérios da versão estável](roadmap.md).
+- Há [medições diretas de 35 das 40 operações](../benchmarks/readiness.md). 12 das 40 operações passaram auditorias individuais em português e inglês em pelo menos duas origens. Na [prova de áudio](../benchmarks/qualification-060.md#leitura-de-gravações-wav-com-pedidos-simultâneos), a auditoria abrange a duração e os metadados de duas variantes WAV mono. O limiar de 98% refere-se ao acerto entre decisões automáticas aceites dentro de um âmbito definido. A cobertura mede a fração de casos em que o motor aceitou decidir. [Estado e critérios da versão estável](roadmap.md).
 
 ## Instalação e recuperação
 
 - Num ambiente Linux sem nome de utilizador, o processo de extração de entidades ou de análise de documentos pode usar o número do utilizador para identificar a cache do PyTorch. As permissões e o ambiente da aplicação mantêm-se. A [comparação em português e inglês](../benchmarks/results/uid-trial.json) usou duas frases para testar a extração de entidades.
 - Consulte a [instalação limpa e reversão](operations.md#rehearsing-the-trace-package) e o [ensaio anterior sem acesso à pasta do projeto](../benchmarks/portable.md). A validação num segundo anfitrião continua em aberto.
+
+## Inteligência documental e de conhecimento v1
+
+Para fazer uma pergunta sobre vários ficheiros, indicar o caminho de cada
+um no cliente local. O exemplo sem modelos procura a linha original e mostra
+a localização. O segundo exemplo usa os especialistas instalados.
+
+```bash
+model-pool ask-sources 'Onde consulto o arquivo de fotografia?' --file examples/knowledge-sample.csv --strategy lexical
+model-pool ask-sources 'Quando aparece a tarifa de fevereiro e o que consta na folha?' --file visita.mp4 --file precos.xlsx --selection per_source --json
+```
+
+O cliente concede acesso temporário e revoga as referências que criou ao
+terminar. Um consumidor MCP envia uma pergunta e referências já autorizadas
+em [`ask_sources_v1`](knowledge.md#questions-over-granted-sources). O resultado
+indica os excertos, as localizações, as pistas visuais e as lacunas.
+Uma coincidência de termos pode corresponder a outra data ou a uma negação.
+Verificar `abstained` e as fontes antes de decidir.
+
+Na [prova SciFact](../benchmarks/generic-multimodal-report.md#evidências-e-afirmações),
+apenas três das 35 citações indicadas pelo modelo como contraditórias
+coincidiram com as anotações. Reservar a avaliação de contradições para
+triagem e rever sempre a frase e a sua origem.
+
+Com `--selection per_source`, a pesquisa reserva candidatos para cada
+fonte antes da fusão dos resultados. A condição `--require 2 Stone --require
+2 2026-03 --unique 2` exige um único excerto da segunda fonte com ambos os
+termos, incluindo o título da folha. Se a condição falhar, o MCP indica
+o motivo e mantém as pistas disponíveis para revisão. Consultar os
+[ensaios com várias fontes](../benchmarks/complex-report.md) e a
+[comparação multimodal](../benchmarks/generic-multimodal-report.md).
+
+| Capacidade | Acesso | Estado |
+| --- | --- | --- |
+| Pergunta sobre uma a quatro fontes locais com limites de leitura e proveniência | `ask_sources_v1` ou `model-pool ask-sources` | Experimental |
+| Leitura nativa com diagnóstico de raster, OCR e orientação | `read_page` com `page_order=scan` | Experimental |
+| Blocos, hierarquia, páginas, tabelas e células com referências | `analyze_document` com `document_pages=[primeira, última]` | Experimental |
+| Leitura paginada de CSV e TSV com colunas escolhidas e linhas físicas | `rows` com `record_window` | Experimental |
+| Grelha de uma tabela nativa regular com células referenciadas | `read_page` com `page_order=rows` e `table_grid=true` | Experimental |
+| Segmentação e vetores em lotes com posições e representação | `chunk_v1`, `embed_chunks_v1` | Experimental |
+| Pesquisa de coleções em memória, diversidade de fontes e uma ligação por percurso | `knowledge_v1` com `collections`, `selection` ou `follow_references` | Experimental |
+| Cobertura por fonte, comparação de quantidades e citações por afirmação | `knowledge_v1` com `requirements`, `quantities` ou `claims` | Experimental |
+| Associação temporal na mesma fonte e revisão | `knowledge_v1` com `temporal_alignment` | Experimental |
+| Composição de candidatos, RRF, reranking e NLI | `knowledge_v1` | Experimental |
+| Pesquisa lexical, densa e híbrida em até quatro providers aprovados, com filtros temporais | `knowledge_v1` com providers configurados | Referência experimental |
+| Semelhança acústica em excertos curtos de áudio | `embed_acoustic` no espaço acústico dedicado | Experimental |
+| Intervalos de atividade de fala em áudio ou vídeo | `detect_speech_activity`, com tempos e proveniência | Experimental |
+
+Consultar o [contrato e os exemplos](knowledge.md) e a [qualificação por fase](document-knowledge-roadmap.md).
+
+A extensão multimodal disponibiliza `observe_media_v1` para evidência
+temporal e espacial, `embed_visual_query` para consultas no espaço CLIP
+partilhado e `knowledge_v1` para composição de rankings independentes.
+Os modos uniforme, por cena e adaptativo estão em avaliação.
+[Contrato multimodal](knowledge.md#multimodal-evidence).

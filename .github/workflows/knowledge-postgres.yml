@@ -1,0 +1,38 @@
+name: Knowledge PostgreSQL reference
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  postgres-reference:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector@sha256:daa6fb8da6420762abb3c120329cc5718851dc0eedff0e7cfbdbf88f0d3dd5a2
+        env:
+          POSTGRES_DB: model_pool_fixture
+          POSTGRES_PASSWORD: fixture-admin-only
+        ports:
+          - 5432/tcp
+        options: >-
+          --health-cmd "pg_isready -U postgres -d model_pool_fixture"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install . 'psycopg[binary]>=3.2,<4'
+      - name: Load the disposable fixture
+        env:
+          PGPASSWORD: fixture-admin-only
+          PGPORT: ${{ job.services.postgres.ports[5432] }}
+        run: psql -h 127.0.0.1 -U postgres -d model_pool_fixture -f tests/fixtures/knowledge/postgres.sql
+      - name: Test the read-only adapter
+        env:
+          MODEL_POOL_TEST_PG_DSN: host=127.0.0.1 port=${{ job.services.postgres.ports[5432] }} user=fixture_reader dbname=model_pool_fixture password=fixture-reader-only
+          MODEL_POOL_TEST_PG_ADMIN_DSN: host=127.0.0.1 port=${{ job.services.postgres.ports[5432] }} user=postgres dbname=model_pool_fixture password=fixture-admin-only
+        run: python -m unittest discover -s tests -p test_knowledge_postgres.py -v

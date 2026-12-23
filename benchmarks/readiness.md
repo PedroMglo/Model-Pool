@@ -1,6 +1,9 @@
 # Cobertura experimental por família e idioma
 
-O [registo](results/ledger.json) contém 6448 medições em 35 dos 35 contratos. Há pelo menos uma medição direta em 35 contratos. Os diagnósticos fora do registo e a paridade entre interfaces têm [relatórios separados](qualification-060.md).
+O [registo](results/ledger.json) contém 6448 medições em 35 dos 40 contratos. Há pelo menos uma medição direta em 35 contratos. Os diagnósticos fora do registo e a paridade entre interfaces têm [relatórios separados](qualification-060.md).
+
+A [pesquisa multimodal](independent-multimodal-report.md) e a [semelhança acústica](acoustic-retrieval-report.md) têm campanhas experimentais com dados públicos e validação PostgreSQL/MCP.
+A [qualificação de PDFs, cortes e atividade de fala](public-qualification-report.md) compara os modos opcionais e regista os resultados negativos.
 
 ## Quantos contratos têm evidência por família
 
@@ -12,18 +15,21 @@ As chamadas estruturadas por `analyze` também contam como diretas. A coluna `as
 |---|---:|---:|---:|---:|---:|---:|
 | retrieval | 5 | 5 | 5 | 3 | 2 | 2 |
 | language | 4 | 4 | 4 | 4 | 0 | 0 |
-| documents | 6 | 6 | 6 | 4 | 4 | 2 |
-| speech | 1 | 1 | 1 | 0 | 0 | 0 |
-| vision | 4 | 4 | 4 | 1 | 1 | 1 |
+| documents | 7 | 6 | 6 | 4 | 4 | 2 |
+| speech | 2 | 1 | 1 | 0 | 0 | 0 |
+| acoustic | 1 | 0 | 0 | 0 | 0 | 0 |
+| vision | 6 | 4 | 4 | 1 | 1 | 1 |
 | code | 3 | 3 | 3 | 2 | 2 | 1 |
 | exact | 3 | 3 | 3 | 3 | 3 | 3 |
 | statistics | 6 | 6 | 6 | 4 | 3 | 3 |
 | inspection | 3 | 3 | 3 | 3 | 3 | 2 |
-| **Total** | 35 | 35 | 35 | 24 | 18 | 14 |
+| **Total** | 40 | 35 | 35 | 24 | 18 | 14 |
 
 ## Lacunas nos pedidos em linguagem natural
 
-Os 35 contratos têm medições via `ask` separadas em português e inglês. O idioma pode referir-se à instrução ou aos dados. Uma etiqueta bilingue como `en-pt` não conta como duas medições. Os resultados incluem diagnósticos e repetições.
+Dos 40 contratos, 35 têm pelo menos uma medição via `ask` e 35 têm registos separados em português e inglês. O idioma pode referir-se à instrução ou aos dados. Uma etiqueta bilingue como `en-pt` não demonstra duas medições separadas. A presença de registos não garante qualidade nem transferência.
+
+- Sem medição via `ask` (5) — `detect_speech_activity`, `embed_acoustic`, `embed_visual_query`, `image_signature`, `read_sheet`
 
 ## Auditorias em português e inglês
 
@@ -93,6 +99,7 @@ O idioma é o do registo. `und` indica idioma indeterminado ou sem aplicação. 
 | documents | `ocr` | pt | 1 | 1 | 1 | 0 | 1 | 0 |
 | documents | `read_page` | en | 59 | 14 | 6 | 6 | 6 | 4 |
 | documents | `read_page` | pt | 6 | 6 | 6 | 6 | 6 | 4 |
+| documents | `read_sheet` | — | 0 | 0 | 0 | 0 | 0 | 0 |
 | documents | `count_pages` | en | 7 | 7 | 7 | 7 | 7 | 4 |
 | documents | `count_pages` | pt | 6 | 6 | 6 | 6 | 6 | 4 |
 | documents | `fields` | en | 8 | 8 | 8 | 6 | 8 | 0 |
@@ -104,12 +111,16 @@ O idioma é o do registo. `und` indica idioma indeterminado ou sem aplicação. 
 | speech | `transcribe` | pt | 7 | 7 | 7 | 0 | 6 | 0 |
 | speech | `transcribe` | pt-BR | 4 | 4 | 4 | 0 | 0 | 0 |
 | speech | `transcribe` | pt-PT | 6 | 6 | 6 | 0 | 0 | 0 |
+| speech | `detect_speech_activity` | — | 0 | 0 | 0 | 0 | 0 | 0 |
+| acoustic | `embed_acoustic` | — | 0 | 0 | 0 | 0 | 0 | 0 |
 | vision | `detect_objects` | en | 1 | 1 | 1 | 0 | 1 | 0 |
 | vision | `detect_objects` | pt | 1 | 1 | 1 | 0 | 1 | 0 |
 | vision | `detect_objects` | und | 7 | 6 | 4 | 0 | 2 | 0 |
 | vision | `embed_image` | en | 1 | 1 | 1 | 0 | 1 | 0 |
 | vision | `embed_image` | pt | 1 | 1 | 1 | 0 | 1 | 0 |
 | vision | `embed_image` | und | 3 | 3 | 2 | 0 | 2 | 0 |
+| vision | `image_signature` | — | 0 | 0 | 0 | 0 | 0 | 0 |
+| vision | `embed_visual_query` | — | 0 | 0 | 0 | 0 | 0 | 0 |
 | vision | `analyze_video` | en | 10 | 4 | 4 | 0 | 2 | 0 |
 | vision | `analyze_video` | pt | 2 | 2 | 2 | 0 | 2 | 0 |
 | vision | `media_info` | en | 8 | 8 | 8 | 8 | 8 | 2 |

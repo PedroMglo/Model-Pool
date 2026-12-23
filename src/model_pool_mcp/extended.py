@@ -243,11 +243,13 @@ def specialized(job):
                     "limitations":["OCR can misread characters. First image only, limited to 100k chars."]}
         if cap == "transcribe":
             from .decisions import AUDIO, VIDEO
-            from .media import speech
+            from .media import speech, window_bounds
             file = Path(job["local_file"]) if job.get("local_file") else _file(data,tmp,AUDIO | VIDEO)
             # Internal paired qualification only. No consumer precision override.
+            offset, seconds = window_bounds(data, 300)
             result,lang,job["loaded"] = speech(
-                file,directory,job["language"],job["threads"],300,
+                file,directory,job["language"],job["threads"],seconds,
+                offset=offset,clip=bool(data.get("media_window_ms")),
                 compute_type=job.get("options",{}).get("speech_precision","int8"),
                 provider=job.get("asr_provider"),
                 fixed=job.get("fixed_speech", False),
@@ -267,11 +269,21 @@ def specialized(job):
             )
             from docling.document_converter import DocumentConverter, PdfFormatOption
             file = _file(data,tmp,{"pdf","docx","xlsx","pptx"})
-            if file.suffix==".pdf":
+            page_range = data.get("document_pages")
+            total_pages = None
+            if page_range and file.suffix != ".pdf":
+                raise PoolError("unsupported_format", "Structured page ranges require PDF")
+            if file.suffix == ".pdf":
                 import pypdfium2 as pdf
+
                 with pdf.PdfDocument(file) as document:
-                    if len(document)>30:
-                        raise PoolError("page_limit","PDF exceeds 30 pages. Use read_page for individual pages.")
+                    total_pages = len(document)
+                if page_range:
+                    first, last = page_range
+                    if not 1 <= first <= last <= total_pages or last - first >= 30:
+                        raise PoolError("page_limit", "Choose up to 30 existing PDF pages")
+                elif total_pages > 30:
+                    raise PoolError("page_limit", "Select up to 30 PDF pages per range")
             # Explicit prefetched layout paths; no auto-download at inference.
             artifacts = Path(tmp)/"artifacts"
             artifacts.mkdir()
@@ -285,8 +297,28 @@ def specialized(job):
                 accelerator_options=AcceleratorOptions(device=AcceleratorDevice.CPU,num_threads=job["threads"]))
             opts.table_structure_options.mode = TableFormerMode.FAST
             converter = DocumentConverter(format_options={InputFormat.PDF:PdfFormatOption(pipeline_options=opts)})
-            conversion = converter.convert(file,max_num_pages=30,max_file_size=16*1024**2)
+            conversion = converter.convert(
+                file,
+                max_num_pages=total_pages if page_range else 30,
+                max_file_size=16 * 1024**2,
+                **({"page_range": (first, last)} if page_range else {}),
+            )
             markdown = document_text(conversion)
+            if page_range:
+                from .document_layout import project
+
+                layout = project(conversion.document, first, last, total_pages)
+                errors = [
+                    {"component": "layout", "code": "page_without_text", "page": page}
+                    for page in layout["pages_without_text"]
+                ]
+                return {
+                    **document_output(markdown, errors),
+                    "layout": layout,
+                    "cell_evidence": [],
+                    "pages": len(conversion.document.pages),
+                    "tables": len(conversion.document.tables),
+                }
             cells=[]
             errors=[]
             if file.suffix==".pdf" and conversion.document.tables:
@@ -309,7 +341,7 @@ def prepare_tessdata(parent, weights):
     directory = parent / "tessdata"
     (directory / "configs").mkdir(parents=True)
     (directory / "configs/tsv").write_text("tessedit_create_tsv 1\n")
-    for lang in ("eng", "por"):
+    for lang in ("eng", "por", "osd"):
         name = f"{lang}.traineddata"
         (directory / name).symlink_to(weights / name)
     return directory

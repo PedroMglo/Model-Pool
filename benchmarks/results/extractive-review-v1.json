@@ -1,0 +1,155 @@
+{
+  "schema_version": 1,
+  "model": {
+    "repository": "onnx-community/xlm-roberta-base-squad2-distilled-ONNX",
+    "revision": "484112fae76dde6ad01b640192d559cbc2d488e1",
+    "files": {
+      "onnx/model_int8.onnx": "7e9eb6a4b524a076b137eb976d0457378216e195b218a4d63fd6f4f694bc26cc",
+      "tokenizer.json": "3a56def25aa40facc030ea8b0b87f3688e4b3c39eb8b45d5702b3a1300fe2a20",
+      "config.json": "2c2ee6cd0b05fbbfe23cc46aa7ceb994e8a3be5406d05578fd6223e7a3d07c34"
+    },
+    "max_span_tokens": 30,
+    "threads": 2,
+    "provider": "CPUExecutionProvider"
+  },
+  "scope": "client_review_only",
+  "calls": 4808,
+  "pairs_scored": 9225,
+  "csv": {},
+  "threshold_exclusive": 12.61893892288208,
+  "summary": [
+    {
+      "split": "calibration",
+      "language": "en",
+      "method": "positive",
+      "positives": 218,
+      "negatives": 218,
+      "negative_contact": 200,
+      "positive_contact": 213,
+      "available_spans": 211,
+      "false_accept": 65,
+      "positive_accept": 179,
+      "exact": 141,
+      "overlap": 163
+    },
+    {
+      "split": "calibration",
+      "language": "en",
+      "method": "calibrated",
+      "positives": 218,
+      "negatives": 218,
+      "negative_contact": 200,
+      "positive_contact": 213,
+      "available_spans": 211,
+      "false_accept": 2,
+      "positive_accept": 58,
+      "exact": 54,
+      "overlap": 58
+    },
+    {
+      "split": "calibration",
+      "language": "pt",
+      "method": "positive",
+      "positives": 218,
+      "negatives": 218,
+      "negative_contact": 199,
+      "positive_contact": 212,
+      "available_spans": 208,
+      "false_accept": 71,
+      "positive_accept": 173,
+      "exact": 39,
+      "overlap": 137
+    },
+    {
+      "split": "calibration",
+      "language": "pt",
+      "method": "calibrated",
+      "positives": 218,
+      "negatives": 218,
+      "negative_contact": 199,
+      "positive_contact": 212,
+      "available_spans": 208,
+      "false_accept": 4,
+      "positive_accept": 38,
+      "exact": 13,
+      "overlap": 32
+    },
+    {
+      "split": "test",
+      "language": "en",
+      "method": "positive",
+      "positives": 984,
+      "negatives": 984,
+      "negative_contact": 919,
+      "positive_contact": 959,
+      "available_spans": 955,
+      "false_accept": 265,
+      "positive_accept": 814,
+      "exact": 622,
+      "overlap": 741
+    },
+    {
+      "split": "test",
+      "language": "en",
+      "method": "calibrated",
+      "positives": 984,
+      "negatives": 984,
+      "negative_contact": 919,
+      "positive_contact": 959,
+      "available_spans": 955,
+      "false_accept": 22,
+      "positive_accept": 252,
+      "exact": 229,
+      "overlap": 251
+    },
+    {
+      "split": "test",
+      "language": "pt",
+      "method": "positive",
+      "positives": 984,
+      "negatives": 984,
+      "negative_contact": 910,
+      "positive_contact": 943,
+      "available_spans": 932,
+      "false_accept": 289,
+      "positive_accept": 738,
+      "exact": 192,
+      "overlap": 611
+    },
+    {
+      "split": "test",
+      "language": "pt",
+      "method": "calibrated",
+      "positives": 984,
+      "negatives": 984,
+      "negative_contact": 910,
+      "positive_contact": 943,
+      "available_spans": 932,
+      "false_accept": 14,
+      "positive_accept": 159,
+      "exact": 49,
+      "overlap": 147
+    }
+  ],
+  "search_stdio": {
+    "n": 4808,
+    "p50_ms": 5.45,
+    "p95_ms": 8.476,
+    "total_ms": 151184.105
+  },
+  "reader_offline": {
+    "n": 4555,
+    "p50_ms": 52.675,
+    "p95_ms": 108.261,
+    "total_ms": 259206.505
+  },
+  "resources": {
+    "period_s": 0.25,
+    "samples": 1656,
+    "process_tree_peak_rss_kib": 841860,
+    "device_start_mib": 2,
+    "device_peak_mib": 2,
+    "device_samples": 1657,
+    "elapsed_ms": 414293.96
+  }
+}

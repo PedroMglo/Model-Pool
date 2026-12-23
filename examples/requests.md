@@ -53,6 +53,19 @@ Three of four observations were positive. Read the interval alongside the estima
 
 ## Language and search
 
+For a question over one or more files, use [`ask_sources_v1`](../docs/knowledge.md#questions-over-granted-sources)
+with short-lived grants. The local CLI handles these grants for you.
+
+```sh
+model-pool ask-sources 'Onde consulto o arquivo A17?' --file examples/knowledge-sample.csv --strategy lexical --require 1 A17 --unique 1
+```
+
+Check the source, section and coverage before using an excerpt. For explicit
+claims, treat NLI labels as suggestions for review. In the [SciFact
+trial](../benchmarks/generic-multimodal-report.md), only 3 of 35 proposed
+contradiction citations matched the annotated reference. Check the original
+premise and the scope of each claim before reporting a conflict.
+
 ### Retrieve by meaning
 
 Review the returned passage against the question.
@@ -119,6 +132,46 @@ The English phrase requests a similarity score alongside the vector.
 
 ```json
 {"capabilities":["embed_image"],"file_ref":"PHOTO_PNG","inputs":{"query":"a red bicycle"}}
+```
+
+### Project a phrase into image space
+
+Check the returned representation before searching a matching CLIP index.
+
+```json
+{"capabilities":["embed_visual_query"],"language":"en","inputs":{"query":"an orange sailing boat"}}
+```
+
+### Find image copy candidates
+
+Use only the matching descriptor for queries. Flat images and repeated patterns can collide.
+
+```json
+{"capabilities":["image_signature"],"file_ref":"PHOTO_PNG","inputs":{}}
+```
+
+### Locate voice activity
+
+Return intervals in the selected recording. No speaker identification is implied.
+
+```json
+{"capabilities":["detect_speech_activity"],"file_ref":"SPEECH_WAV","inputs":{}}
+```
+
+### Compare short sounds
+
+Select two complete one-second windows. Use a recording long enough to cover the request.
+
+```json
+{"capabilities":["embed_acoustic"],"file_ref":"SPEECH_WAV","inputs":{"media_window_ms":[0,2000],"acoustic_segment_ms":1000,"acoustic_gap_policy":"report"}}
+```
+
+### Inspect sparse worksheet cells
+
+Select a bounded part of one XLSX sheet, then follow the returned cursor. Formulas stay inert.
+
+```json
+{"capabilities":["read_sheet"],"file_ref":"BOOK_XLSX","inputs":{"sheet_window":{"sheet":1,"first_row":1,"row_count":25}}}
 ```
 
 ### Transcribe speech

@@ -287,6 +287,7 @@ async def check_recipes(session, text, covered, contracts):
         "REPORT_PDF": "report.pdf",
         "SPEECH_WAV": "speech.wav",
         "PRICES_CSV": "prices.csv",
+        "BOOK_XLSX": "inventory.xlsx",
         "LEFT_TXT": "left.txt",
         "RIGHT_TXT": "right.txt",
     }
@@ -358,6 +359,33 @@ async def exercise():
         names = [tool.name for tool in (await session.list_tools()).tools]
         discovery = await call(session, "capabilities", {})
         compare(text, discovery, names)
+        examples_root = ROOT / "examples"
+        token = grant(examples_root / "knowledge-sample.csv")["file_ref"]
+        try:
+            reply = await call(session, "ask_sources_v1", {"request": {
+                "sources": [{"file_ref": token}], "strategy": "lexical",
+                "question": "Onde consulto o arquivo de fotografia?",
+            }})
+            require(
+                not reply["abstained"]
+                and reply["hits"][0]["candidate"]["source"]["locator"] == "record=1&lines=2-3"
+                and reply["execution"]["generative_calls"] == 0,
+                "Source question must preserve the original multiline record",
+            )
+        finally:
+            revoke(token)
+        for filename, stage in (
+            ("knowledge-links.json", "reference_expansion"),
+            ("knowledge-quantities.json", "quantities"),
+        ):
+            request = json.loads((examples_root / filename).read_text())
+            reply = await call(session, "knowledge_v1", request)
+            require(reply["status"] == "ok" and not reply["abstained"], filename)
+            outcome = reply["stages"][stage]
+            if stage == "reference_expansion":
+                require(outcome["paths"][0]["candidate_ids"] == ["atlas"], filename)
+            else:
+                require(outcome["comparisons"][0]["status"] == "equal", filename)
         partial = await call(
             session,
             "analyze",
@@ -429,7 +457,9 @@ async def exercise():
                 "grant",
                 "revoke",
                 "bilingual audit coverage",
+                "linked evidence and versioned quantities",
                 "partial request trace",
+                "one question over granted sources",
             ],
         }
 

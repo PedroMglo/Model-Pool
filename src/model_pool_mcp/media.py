@@ -14,27 +14,36 @@ from .extended import _file
 from .speech_quality import has_speech, rapid_repetition
 
 MAX_EVENTS = 24
+CUT_THRESHOLDS = {"standard": 0.20, "sensitive": 0.16}
 
 
-def speech(
-    path,
-    directory,
-    language,
-    threads,
-    seconds,
-    *,
-    clip=False,
-    compute_type="int8",
-    provider=None,
-    fixed=False,
-    guard=False,
-):
+def _seek(media, origin, offset):
+    """Seek from the closest preceding keyframe, then trim by actual PTS."""
     import av
-    from faster_whisper import WhisperModel
+
+    if offset > 1:
+        try:
+            media.seek(int((origin + offset - 1) * av.time_base), backward=True)
+        except (OSError, ValueError, av.error.FFmpegError) as exc:
+            raise PoolError("unsupported_format", "Could not seek to the selected interval") from exc
+
+
+def window_bounds(data, default_seconds):
+    window = data.get("media_window_ms")
+    if window is None:
+        return 0, default_seconds
+    start, end = window
+    if not 0 <= start < end <= start + 1000 * default_seconds:
+        raise PoolError("input_limit", "Media interval exceeds the operation budget")
+    return start / 1000, (end - start) / 1000
+
+
+def audio_samples(path, seconds, rate, *, clip=False, offset=0):
+    import av
 
     # Decode into a bounded mono waveform. Use presentation timestamps for
     # gaps and delayed audio. Ignore container-supplied duration estimates.
-    pcm = np.zeros(16000 * seconds, np.float32)
+    pcm = np.zeros(int(rate * seconds + 1e-6), np.float32)
     used = 0
     with (
         path.open("rb") as stream,
@@ -43,20 +52,24 @@ def speech(
         if not media.streams.audio:
             raise PoolError("invalid_input", "No audio stream")
         origin = (media.start_time or 0) / av.time_base
-        resampler = av.AudioResampler(format="flt", layout="mono", rate=16000)
+        _seek(media, origin, offset)
+        resampler = av.AudioResampler(format="flt", layout="mono", rate=rate)
         for frame in itertools.chain(media.decode(audio=0), [None]):
             for sample in resampler.resample(frame):
+                if offset and sample.time is None:
+                    raise PoolError("invalid_input", "Missing timestamps for audio interval")
                 start = (
-                    round((sample.time - origin) * 16000)
+                    round((sample.time - origin - offset) * rate)
                     if sample.time is not None
                     else used
                 )
                 end = start + sample.samples
                 if end > len(pcm) and not clip:
-                    raise PoolError("invalid_input", "Audio exceeds 300 seconds")
+                    raise PoolError("invalid_input", f"Audio exceeds {seconds} seconds")
                 if start >= len(pcm) and clip:
-                    used = len(pcm)
-                    break
+                    if not used:
+                        raise PoolError("empty_result", "No audio in the selected interval")
+                    return pcm[:used]
                 if end <= 0 or start >= len(pcm):
                     continue
                 pcm[max(start, 0) : min(end, len(pcm))] = sample.to_ndarray().reshape(
@@ -67,6 +80,27 @@ def speech(
                 break
     if not used:
         raise PoolError("invalid_input", "No decodable samples")
+    return pcm[:used]
+
+
+def speech(
+    path,
+    directory,
+    language,
+    threads,
+    seconds,
+    *,
+    clip=False,
+    offset=0,
+    compute_type="int8",
+    provider=None,
+    fixed=False,
+    guard=False,
+):
+    from faster_whisper import WhisperModel
+
+    rate = 16000
+    pcm = audio_samples(path, seconds, rate, clip=clip, offset=offset)
     if compute_type not in ("int8", "float32"):
         raise PoolError("invalid_config", "Unsupported speech precision")
     model = WhisperModel(
@@ -82,7 +116,7 @@ def speech(
     if regional:
         decoding["beam_size"] = 1
     segments, info = model.transcribe(
-        pcm[:used],
+        pcm,
         language=None if language == "multilingual" else language,
         vad_filter=language == "pt",
         without_timestamps=regional,
@@ -91,7 +125,7 @@ def speech(
         **decoding,
         vad_parameters={"min_silence_duration_ms": 500} if language == "pt" else None,
     )
-    duration = used / 16000
+    duration = len(pcm) / rate
     timed = []
     for segment in segments:
         if regional and segment.words:
@@ -101,7 +135,7 @@ def speech(
             for word in segment.words:
                 start = max(0.0, word.start)
                 end = min(duration, word.end)
-                if start >= duration or end < start:
+                if start >= duration or end <= start:
                     continue
                 if (
                     chunk is None
@@ -125,6 +159,20 @@ def speech(
     return timed, info.language, loaded
 
 
+def speech_activity(pcm):
+    from faster_whisper.vad import VadOptions, get_speech_timestamps
+
+    rate = 16000
+    spans = get_speech_timestamps(
+        pcm,
+        VadOptions(min_silence_duration_ms=300, speech_pad_ms=40),
+        sampling_rate=rate,
+    )
+    return [
+        {"start": span["start"] / rate, "end": span["end"] / rate} for span in spans
+    ]
+
+
 def recognize(image, directory, language, limit=2000):
     lang = {"pt": "por", "en": "eng", "multilingual": "por+eng"}[language]
     import io
@@ -146,6 +194,8 @@ def sample_frame(events, at, cut, span, mode):
     if not events:
         return True
     previous = events[-1]["at"]
+    if mode == "scene":
+        return cut
     if mode == "uniform":
         width = span / MAX_EVENTS
         return int(max(0, at) / width) > int(max(0, previous) / width)
@@ -156,7 +206,7 @@ def video(job, path):
     import av
 
     data = job["inputs"]
-    seconds = data["video_seconds"]
+    offset, seconds = window_bounds(data, data["video_seconds"])
     providers = job["providers"]
     events = []
     errors = []
@@ -165,7 +215,7 @@ def video(job, path):
     language = job["language"]
     threads = job["threads"]
     tasks = ["ocr", "detect_objects"]
-    if data["query"]:
+    if data["query"] or data.get("video_embeddings"):
         tasks.append("embed_image")
 
     options = job.get("options", {})
@@ -201,6 +251,7 @@ def video(job, path):
             "duration": media.duration / av.time_base if media.duration else None,
         }
         origin = (media.start_time or 0) / av.time_base
+        _seek(media, origin, offset)
         for task in tasks:
             if task not in providers:
                 fail(task, "provider_unavailable")
@@ -221,22 +272,45 @@ def video(job, path):
         last_cut = -1
         decoded = 0
         truncated = False
-        span = min(seconds, meta["duration"] or seconds)
+        span = min(seconds, meta["duration"] - offset if meta["duration"] else seconds)
         if not 0 < span <= seconds:
             span = seconds
         sampling = data.get("video_sampling", "adaptive")
+        cut_mode = data.get("video_cut_mode", "standard")
+        ocr_region = data.get("video_ocr_region")
         first_skipped = None
+        last_selected = None
+        first_frame = None
+        last_frame_end = None
+        probes = duplicates = preroll = 0
+        reached_end = False
         for frame in media.decode(video=0):
             if frame.time is None:
                 raise PoolError("invalid_input", "Missing video timestamps")
-            at = round(frame.time - origin, 4)
-            if at >= seconds or decoded >= 18000:
+            at = round(frame.time - origin - offset, 4)
+            if at >= seconds:
+                reached_end = True
+                truncated = data.get("media_window_ms") is None
+                break
+            if decoded >= 18000:
                 truncated = True
                 break
+            if at < 0:
+                preroll += 1
+                if preroll > 1800:
+                    raise PoolError("input_limit", "Video seek exceeds the preroll budget")
+                continue
             decoded += 1
+            if first_frame is None:
+                first_frame = at
+            frame_duration = float(
+                (getattr(frame, "duration", 0) or 0) * frame.time_base
+            )
+            last_frame_end = min(seconds, round(at + max(0, frame_duration), 4))
             if at - last_probe < 0.24:
                 continue
             last_probe = at
+            probes += 1
             thumb = (
                 frame.reformat(width=64, height=36, format="rgb24")
                 .to_ndarray()
@@ -248,18 +322,38 @@ def video(job, path):
                 else 0
             )
             previous = thumb
-            cut = delta >= 0.20 and at - last_cut >= 0.7
+            cut = delta >= CUT_THRESHOLDS[cut_mode] and at - last_cut >= 0.7
             if cut:
                 last_cut = at
                 cuts.append(at)
             if not sample_frame(events, at, cut, span, sampling):
                 continue
+            if (
+                data.get("video_deduplicate")
+                and not cut
+                and last_selected is not None
+                and np.array_equal(thumb, last_selected)
+            ):
+                duplicates += 1
+                continue
             if len(events) >= MAX_EVENTS:
                 if first_skipped is None:
                     first_skipped = at
                 continue
+            last_selected = thumb
+            ocr_image = None
             if models or options.get("frames"):
                 image = frame.to_image()
+                if "ocr" in models and ocr_region is not None:
+                    width, height = image.size
+                    left, top, right, bottom = ocr_region
+                    x0, x1 = round(left * width), round(right * width)
+                    y0, y1 = round(top * height), round(bottom * height)
+                    if x0 >= x1 or y0 >= y1:
+                        fail("ocr", "invalid_input")
+                    else:
+                        ocr_image = image.crop((x0, y0, x1, y1))
+                        ocr_image.thumbnail((1280, 960))
                 image.thumbnail((1280, 960))
             event = {
                 "at": at,
@@ -276,13 +370,25 @@ def video(job, path):
             for task in list(models):
                 try:
                     if task == "ocr":
-                        event["ocr"] = recognize(
-                            image, providers[task], data.get("ocr_language") or language
+                        text = recognize(
+                            ocr_image if ocr_image is not None else image,
+                            providers[task],
+                            data.get("ocr_language") or language,
+                            limit=2001,
                         )
+                        event["ocr"] = text[:2000]
+                        if ocr_region is not None:
+                            event["ocr_region"] = ocr_region
+                        if len(text) > 2000:
+                            event["ocr_truncated"] = True
                     elif task == "detect_objects":
                         event["classified"] = models[task](image)["objects"]
                     else:
-                        event["cosine"] = models[task](image)["similarity"]
+                        encoded = models[task](image)
+                        if encoded["similarity"] is not None:
+                            event["cosine"] = encoded["similarity"]
+                        if data.get("video_embeddings"):
+                            event["vector"] = encoded["vector"]
                 except Exception as exc:  # noqa: BLE001
                     fail(task, getattr(exc, "code", "inference_failed"))
             events.append(event)
@@ -303,6 +409,7 @@ def video(job, path):
                     threads,
                     seconds,
                     clip=True,
+                    offset=offset,
                     provider=job.get("asr_provider"),
                     fixed=job.get("fixed_speech", False),
                     guard=job.get("speech_repetition_guard", False),
@@ -325,11 +432,20 @@ def video(job, path):
         "decoded": decoded,
         "truncated": truncated,
         "last_probe": last_probe,
+        "video_coverage": {"start": first_frame, "end": last_frame_end},
+        **({"window_decoding": {
+            "preroll_frames": preroll,
+            "reached_window_end": reached_end,
+            "frame_budget_exhausted": first_skipped is not None,
+        }} if data.get("media_window_ms") else {}),
         "sampling": {
             "mode": sampling,
+            "cut_mode": cut_mode,
             "span_seconds": span,
             "limit": MAX_EVENTS,
             "first_skipped_at_limit": first_skipped,
+            "probes": probes,
+            "deduplicated": duplicates,
         },
         "cuts": cuts,
         "events": events,
@@ -364,6 +480,66 @@ def stream_info(stream):
 def analyze(job):
     task = job["capability"]
     with tempfile.TemporaryDirectory() as tmp:
+        if task == "detect_speech_activity":
+            path = (
+                Path(job["local_file"])
+                if job.get("local_file")
+                else _file(job["inputs"], tmp, AUDIO | VIDEO)
+            )
+            offset, seconds = window_bounds(job["inputs"], 300)
+            pcm = audio_samples(path, seconds, 16000, clip=bool(job["inputs"].get("media_window_ms")), offset=offset)
+            if not np.isfinite(pcm).all():
+                raise PoolError("invalid_input", "Audio must contain finite samples")
+            spans = speech_activity(pcm)
+            return {
+                "intervals": spans,
+                "duration_seconds": len(pcm) / 16000,
+                "limitations": [
+                    "Detected voice activity can miss quiet or overlapping speech."
+                ],
+            }
+        if task == "embed_acoustic":
+            from .acoustics import LIMIT_SECONDS, projector
+
+            path = (
+                Path(job["local_file"])
+                if job.get("local_file")
+                else _file(job["inputs"], tmp, AUDIO | VIDEO)
+            )
+            width = job["inputs"].get("acoustic_segment_ms")
+            offset, seconds = window_bounds(
+                job["inputs"], LIMIT_SECONDS * (32 if width else 1)
+            )
+            rate, dimension, project = projector(job)
+            samples = audio_samples(
+                path, seconds, rate,
+                clip=bool(job["inputs"].get("media_window_ms")), offset=offset,
+            )
+            if width:
+                size = width * rate // 1000
+                if len(samples) != round(seconds * rate) or len(samples) % size:
+                    raise PoolError("coverage_conflict", "Not all requested audio windows were decoded")
+                windows = []
+                report_gaps = job["inputs"].get("acoustic_gap_policy") == "report"
+                for index, window in enumerate(samples.reshape(-1, size)):
+                    record = {"start_ms": index * width, "end_ms": (index + 1) * width}
+                    try:
+                        record["vector"] = project(window)
+                    except PoolError as exc:
+                        if exc.code != "empty_result" or not report_gaps:
+                            raise
+                        record["unavailable"] = "no_usable_signal"
+                    windows.append(record)
+                return {
+                    "dimension": dimension,
+                    "duration_seconds": len(samples) / rate,
+                    "vector_windows": windows,
+                }
+            return {
+                "dimension": dimension,
+                "vector": project(samples),
+                "duration_seconds": len(samples) / rate,
+            }
         if task in ("media_info", "analyze_video"):
             allowed = VIDEO if task == "analyze_video" else VIDEO | AUDIO
             path = (
@@ -391,6 +567,20 @@ def analyze(job):
         from PIL import Image, ImageOps
 
         from .vision import Vision
+
+        if task == "embed_visual_query":
+            query = job["inputs"]["query"]
+            if not query or not query.strip():
+                raise PoolError("invalid_input", "CLIP query requires text")
+            model = Vision(job["directory"], job["threads"], task, query)
+            job["loaded"] = time.monotonic()
+            return {
+                "vector": model.query.tolist(),
+                "dimension": len(model.query),
+                "limitations": [
+                    "Shared CLIP image/text space. English queries are the baseline."
+                ],
+            }
 
         path = _file(job["inputs"], tmp, {"jpg", "jpeg", "png", "tiff"})
         with Image.open(path) as image:

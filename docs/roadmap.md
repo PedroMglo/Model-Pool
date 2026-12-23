@@ -1,6 +1,20 @@
 # Model Pool MCP · Roteiro até à versão 1.0
 
-**22 de dezembro de 2026 · 0.5.1 experimental · 0.6 em desenvolvimento. Fase 5 em curso, com ensaios das fases 6 e 7.**
+**23 de dezembro de 2026 · 0.5.1 experimental · 0.6 em desenvolvimento. Fase 5 em curso, com ensaios das fases 6 e 7.**
+
+### Perguntas, recuperação e evidências multimodais
+
+A [via documental](document-knowledge-roadmap.md) e a
+[via multimodal](multimodal-roadmap.md) partilham representações,
+referências e validação. O pedido experimental
+[`ask_sources_v1`](knowledge.md#questions-over-granted-sources) aceita
+uma pergunta sobre uma a quatro fontes locais. A qualificação separa a
+[comparação de motores e modalidades](../benchmarks/generic-multimodal-report.md)
+da [recuperação de todas as fontes necessárias](../benchmarks/complex-report.md).
+Continuam em avaliação a transferência das regras PT/EN, a leitura de
+tabelas complexas e a abstenção perante afirmações sem suporte. Os ensaios
+de PostgreSQL usam um cliente externo para preparar os dados e um leitor
+restrito para a pesquisa. Não há integração com aplicações consumidoras.
 
 O motor local já resolve tarefas de várias famílias e partilha resultados entre especialistas. O próximo salto é conseguir escolher, para cada pedido, **quando basta um método simples, quando uma segunda opinião melhora a resposta e quando é preciso parar**. Para isso temos de comparar alternativas por tarefa, idioma, risco e orçamento.
 
@@ -427,3 +441,17 @@ The new operations remain experimental. No integration follows from an issue clo
 | 8 · #9, #13, #15 | Offline wheel, clean code/math environment and request supervision. Fresh full installation, external storage and contention trials remain open |
 
 This table tracks local work only. No issue closure or integration is implied.
+
+## Inteligência documental e de conhecimento
+
+Consultar a [auditoria e os critérios por fase](document-knowledge-roadmap.md)
+e a [decisão de arquitetura](adr/0001-document-knowledge-contracts.md). A
+[issue #21](https://github.com/PedroMglo/Model-Pool-MCP-/issues/21) acompanha os
+contratos de recuperação e a referência PostgreSQL/pgvector.
+
+## Inteligência multimodal
+
+A [extensão do roteiro](multimodal-roadmap.md) liga o trabalho de vídeo e
+imagem do [issue #16](https://github.com/PedroMglo/Model-Pool-MCP-/issues/16)
+aos contratos de recuperação e evidência do
+[issue #21](https://github.com/PedroMglo/Model-Pool-MCP-/issues/21).

@@ -1,4 +1,4 @@
-"""Bounded aggregate-only CSV queries for local grants."""
+"""Bounded streaming CSV projections and independent aggregate checks."""
 
 import csv
 import hashlib
@@ -25,7 +25,7 @@ def key_digest(keys, check):
     return digest.hexdigest()
 
 
-def summarize(stream, ext, spec, check):
+def _records(stream, ext, delimiter, check):
     require(os.fstat(stream.fileno()).st_size <= MAX_BYTES, "input_limit")
     remaining = MAX_RECORD
 
@@ -41,9 +41,60 @@ def summarize(stream, ext, spec, check):
             yield raw.decode("utf-8-sig" if first else "utf-8")
             first = False
 
-    delimiter = spec.delimiter or ("\t" if ext == "tsv" else ",")
+    delimiter = delimiter or ("\t" if ext == "tsv" else ",")
     reader = csv.reader(lines(), delimiter=delimiter, strict=True)
-    header = next(reader, None)
+    for row in reader:
+        remaining = MAX_RECORD
+        yield row, reader.line_num
+
+
+def project_records(stream, ext, spec, check):
+    reader = _records(stream, ext, spec.delimiter, check)
+    header, line = next(reader, ([], 0))
+    require(0 < len(header) <= 64, "table")
+    # Unnamed index columns are common. Never rename, include or guess them.
+    selected = set(spec.columns) | set(spec.equals)
+    require(all(header.count(name) == 1 for name in selected), "column")
+    positions = {key: header.index(key) for key in selected}
+    rows, records, lines = [], [], []
+    characters = index = 0
+    following = None
+    for row, end_line in reader:
+        start_line, line = line + 1, end_line
+        if not row:
+            continue
+        require(len(row) == len(header), "table")
+        index += 1
+        require(index <= 1_000_000, "input_limit")
+        if index < spec.first_record or any(
+            row[positions[k]] != value for k, value in spec.equals.items()
+        ):
+            continue
+        size = sum(len(row[positions[k]]) for k in spec.columns)
+        if len(rows) == spec.record_count or characters + size > 100_000:
+            require(rows, "input_limit")
+            following = index
+            break
+        characters += size
+        rows.append({k: row[positions[k]] for k in spec.columns})
+        records.append(index)
+        lines.append([start_line, line])
+    check()
+    return {
+        "rows": rows,
+        "records": records,
+        "line_ranges": lines,
+        "column_indices": {k: positions[k] + 1 for k in spec.columns},
+        "returned": len(rows),
+        "characters": characters,
+        "next_record": following,
+        "has_more": following is not None,
+    }
+
+
+def summarize(stream, ext, spec, check):
+    reader = _records(stream, ext, spec.delimiter, check)
+    header, _ = next(reader, (None, 0))
     require(
         header
         and len(header) <= 64
@@ -66,11 +117,9 @@ def summarize(stream, ext, spec, check):
     amount = columns.get(spec.sum_column)
     groups = {}
     scanned = matched = 0
-    remaining = MAX_RECORD
     with localcontext() as ctx:
         ctx.prec = 40
-        for row in reader:
-            remaining = MAX_RECORD
+        for row, _ in reader:
             if not row:
                 continue
             require(len(row) == len(header), "table")

@@ -1,0 +1,2336 @@
+{
+  "schema_version": 1,
+  "scope": "synthetic_smoke",
+  "python": "3.12.13",
+  "machine": "x86_64",
+  "policy": {
+    "version": 1,
+    "risk": "standard",
+    "minimum_quality": "experimental",
+    "profile": "adaptive",
+    "fingerprint": null,
+    "exclude": [],
+    "exclude_models": [],
+    "max_seconds": 60,
+    "max_mib": 6144,
+    "max_threads": 2,
+    "max_steps": 64,
+    "max_vram_mib": 0,
+    "include_intermediate": false,
+    "include_image_text": false
+  },
+  "vram": {
+    "worker_gpu_enabled": false,
+    "measured_mib": null
+  },
+  "external_generation": null,
+  "repeat": 2,
+  "documents": {
+    "samples": [
+      {
+        "case": "native.pdf",
+        "capability": "read_page",
+        "status": "ok",
+        "errors": [],
+        "elapsed_ms": 102.665,
+        "peak_tree_rss_kib": 75764,
+        "revisions": [
+          {
+            "provider": "pdfium",
+            "revision": "0.5.1",
+            "components": {},
+            "dependencies": {}
+          }
+        ],
+        "cer": 0.0,
+        "wer": 0.0,
+        "exact_text": true,
+        "quality": {
+          "page_rotation": 0,
+          "estimated_image_dpi": [],
+          "orientation": null,
+          "skew_correction_deg": null,
+          "flags": []
+        }
+      },
+      {
+        "case": "scanned.pdf",
+        "capability": "read_page",
+        "status": "ok",
+        "errors": [],
+        "elapsed_ms": 418.305,
+        "peak_tree_rss_kib": 133136,
+        "revisions": [
+          {
+            "provider": "pdfium",
+            "revision": "0.5.1",
+            "components": {
+              "ocr": {
+                "id": "tesseract-fast",
+                "revision": "87416418657359cb625c412a48b6e1d6d41c29bd"
+              }
+            },
+            "dependencies": {}
+          }
+        ],
+        "cer": 0.0,
+        "wer": 0.0,
+        "exact_text": true,
+        "quality": {
+          "page_rotation": 0,
+          "estimated_image_dpi": [
+            150
+          ],
+          "orientation": {
+            "rotate_clockwise": 0,
+            "score": 1.09
+          },
+          "skew_correction_deg": null,
+          "flags": [
+            "orientation_uncertain"
+          ]
+        }
+      },
+      {
+        "case": "hybrid.pdf",
+        "capability": "read_page",
+        "status": "ok",
+        "errors": [],
+        "elapsed_ms": 472.134,
+        "peak_tree_rss_kib": 158936,
+        "revisions": [
+          {
+            "provider": "pdfium",
+            "revision": "0.5.1",
+            "components": {
+              "ocr": {
+                "id": "tesseract-fast",
+                "revision": "87416418657359cb625c412a48b6e1d6d41c29bd"
+              }
+            },
+            "dependencies": {}
+          }
+        ],
+        "cer": 0.0,
+        "wer": 0.0,
+        "exact_text": true,
+        "quality": {
+          "page_rotation": 0,
+          "estimated_image_dpi": [
+            187
+          ],
+          "orientation": {
+            "rotate_clockwise": 0,
+            "score": 1.56
+          },
+          "skew_correction_deg": null,
+          "flags": [
+            "orientation_uncertain"
+          ]
+        }
+      },
+      {
+        "case": "rotated.pdf",
+        "capability": "read_page",
+        "status": "ok",
+        "errors": [],
+        "elapsed_ms": 940.069,
+        "peak_tree_rss_kib": 153776,
+        "revisions": [
+          {
+            "provider": "pdfium",
+            "revision": "0.5.1",
+            "components": {
+              "ocr": {
+                "id": "tesseract-fast",
+                "revision": "87416418657359cb625c412a48b6e1d6d41c29bd"
+              }
+            },
+            "dependencies": {}
+          }
+        ],
+        "cer": 0.0,
+        "wer": 0.0,
+        "exact_text": true,
+        "quality": {
+          "page_rotation": 0,
+          "estimated_image_dpi": [
+            180
+          ],
+          "orientation": {
+            "rotate_clockwise": 90,
+            "score": 16.64
+          },
+          "skew_correction_deg": null,
+          "flags": [
+            "orientation_corrected"
+          ]
+        }
+      },
+      {
+        "case": "skewed.pdf",
+        "capability": "read_page",
+        "status": "ok",
+        "errors": [],
+        "elapsed_ms": 1000.64,
+        "peak_tree_rss_kib": 160756,
+        "revisions": [
+          {
+            "provider": "pdfium",
+            "revision": "0.5.1",
+            "components": {
+              "ocr": {
+                "id": "tesseract-fast",
+                "revision": "87416418657359cb625c412a48b6e1d6d41c29bd"
+              }
+            },
+            "dependencies": {}
+          }
+        ],
+        "cer": 0.0,
+        "wer": 0.0,
+        "exact_text": true,
+        "quality": {
+          "page_rotation": 0,
+          "estimated_image_dpi": [
+            180
+          ],
+          "orientation": {
+            "rotate_clockwise": 0,
+            "score": 15.12
+          },
+          "skew_correction_deg": -3,
+          "flags": [
+            "possible_skew"
+          ]
+        }
+      },
+      {
+        "case": "blank.pdf",
+        "capability": "read_page",
+        "status": "error",
+        "errors": [
+          "empty_document"
+        ],
+        "elapsed_ms": 363.585,
+        "peak_tree_rss_kib": null,
+        "revisions": [],
+        "expected_empty": true
+      },
+      {
+        "case": "scanned.pdf",
+        "capability": "analyze_document",
+        "status": "ok",
+        "errors": [],
+        "elapsed_ms": 6095.609,
+        "peak_tree_rss_kib": 1057720,
+        "revisions": [
+          {
+            "provider": "docling-heron",
+            "revision": "8f39ad3c0b4c58e9c2d2c84a38465abf757272d8",
+            "components": {},
+            "dependencies": {
+              "docling-tableformer": "2199320848bb9a8a519d22e4b528185a4f9a6f64",
+              "tesseract-fast": "87416418657359cb625c412a48b6e1d6d41c29bd"
+            }
+          }
+        ],
+        "correct_page_references": true,
+        "cer": 0.0,
+        "wer": 0.0,
+        "exact_text": true
+      },
+      {
+        "case": "combined.pdf",
+        "capability": "analyze_document",
+        "status": "ok",
+        "errors": [],
+        "elapsed_ms": 5379.309,
+        "peak_tree_rss_kib": 1023288,
+        "revisions": [
+          {
+            "provider": "docling-heron",
+            "revision": "8f39ad3c0b4c58e9c2d2c84a38465abf757272d8",
+            "components": {},
+            "dependencies": {
+              "docling-tableformer": "2199320848bb9a8a519d22e4b528185a4f9a6f64",
+              "tesseract-fast": "87416418657359cb625c412a48b6e1d6d41c29bd"
+            }
+          }
+        ],
+        "correct_page_references": true,
+        "cells": {
+          "reference": 9,
+          "extracted": 9,
+          "exact_matches": 3
+        }
+      },
+      {
+        "case": "native.pdf",
+        "capability": "read_page",
+        "status": "ok",
+        "errors": [],
+        "elapsed_ms": 98.629,
+        "peak_tree_rss_kib": 75764,
+        "revisions": [
+          {
+            "provider": "pdfium",
+            "revision": "0.5.1",
+            "components": {},
+            "dependencies": {}
+          }
+        ],
+        "cer": 0.0,
+        "wer": 0.0,
+        "exact_text": true,
+        "quality": {
+          "page_rotation": 0,
+          "estimated_image_dpi": [],
+          "orientation": null,
+          "skew_correction_deg": null,
+          "flags": []
+        }
+      },
+      {
+        "case": "scanned.pdf",
+        "capability": "read_page",
+        "status": "ok",
+        "errors": [],
+        "elapsed_ms": 498.791,
+        "peak_tree_rss_kib": 133176,
+        "revisions": [
+          {
+            "provider": "pdfium",
+            "revision": "0.5.1",
+            "components": {
+              "ocr": {
+                "id": "tesseract-fast",
+                "revision": "87416418657359cb625c412a48b6e1d6d41c29bd"
+              }
+            },
+            "dependencies": {}
+          }
+        ],
+        "cer": 0.0,
+        "wer": 0.0,
+        "exact_text": true,
+        "quality": {
+          "page_rotation": 0,
+          "estimated_image_dpi": [
+            150
+          ],
+          "orientation": {
+            "rotate_clockwise": 0,
+            "score": 1.09
+          },
+          "skew_correction_deg": null,
+          "flags": [
+            "orientation_uncertain"
+          ]
+        }
+      },
+      {
+        "case": "hybrid.pdf",
+        "capability": "read_page",
+        "status": "ok",
+        "errors": [],
+        "elapsed_ms": 496.644,
+        "peak_tree_rss_kib": 158852,
+        "revisions": [
+          {
+            "provider": "pdfium",
+            "revision": "0.5.1",
+            "components": {
+              "ocr": {
+                "id": "tesseract-fast",
+                "revision": "87416418657359cb625c412a48b6e1d6d41c29bd"
+              }
+            },
+            "dependencies": {}
+          }
+        ],
+        "cer": 0.0,
+        "wer": 0.0,
+        "exact_text": true,
+        "quality": {
+          "page_rotation": 0,
+          "estimated_image_dpi": [
+            187
+          ],
+          "orientation": {
+            "rotate_clockwise": 0,
+            "score": 1.56
+          },
+          "skew_correction_deg": null,
+          "flags": [
+            "orientation_uncertain"
+          ]
+        }
+      },
+      {
+        "case": "rotated.pdf",
+        "capability": "read_page",
+        "status": "ok",
+        "errors": [],
+        "elapsed_ms": 1144.4,
+        "peak_tree_rss_kib": 153832,
+        "revisions": [
+          {
+            "provider": "pdfium",
+            "revision": "0.5.1",
+            "components": {
+              "ocr": {
+                "id": "tesseract-fast",
+                "revision": "87416418657359cb625c412a48b6e1d6d41c29bd"
+              }
+            },
+            "dependencies": {}
+          }
+        ],
+        "cer": 0.0,
+        "wer": 0.0,
+        "exact_text": true,
+        "quality": {
+          "page_rotation": 0,
+          "estimated_image_dpi": [
+            180
+          ],
+          "orientation": {
+            "rotate_clockwise": 90,
+            "score": 16.64
+          },
+          "skew_correction_deg": null,
+          "flags": [
+            "orientation_corrected"
+          ]
+        }
+      },
+      {
+        "case": "skewed.pdf",
+        "capability": "read_page",
+        "status": "ok",
+        "errors": [],
+        "elapsed_ms": 1085.424,
+        "peak_tree_rss_kib": 160724,
+        "revisions": [
+          {
+            "provider": "pdfium",
+            "revision": "0.5.1",
+            "components": {
+              "ocr": {
+                "id": "tesseract-fast",
+                "revision": "87416418657359cb625c412a48b6e1d6d41c29bd"
+              }
+            },
+            "dependencies": {}
+          }
+        ],
+        "cer": 0.0,
+        "wer": 0.0,
+        "exact_text": true,
+        "quality": {
+          "page_rotation": 0,
+          "estimated_image_dpi": [
+            180
+          ],
+          "orientation": {
+            "rotate_clockwise": 0,
+            "score": 15.12
+          },
+          "skew_correction_deg": -3,
+          "flags": [
+            "possible_skew"
+          ]
+        }
+      },
+      {
+        "case": "blank.pdf",
+        "capability": "read_page",
+        "status": "error",
+        "errors": [
+          "empty_document"
+        ],
+        "elapsed_ms": 368.957,
+        "peak_tree_rss_kib": null,
+        "revisions": [],
+        "expected_empty": true
+      },
+      {
+        "case": "scanned.pdf",
+        "capability": "analyze_document",
+        "status": "ok",
+        "errors": [],
+        "elapsed_ms": 5300.448,
+        "peak_tree_rss_kib": 1059416,
+        "revisions": [
+          {
+            "provider": "docling-heron",
+            "revision": "8f39ad3c0b4c58e9c2d2c84a38465abf757272d8",
+            "components": {},
+            "dependencies": {
+              "docling-tableformer": "2199320848bb9a8a519d22e4b528185a4f9a6f64",
+              "tesseract-fast": "87416418657359cb625c412a48b6e1d6d41c29bd"
+            }
+          }
+        ],
+        "correct_page_references": true,
+        "cer": 0.0,
+        "wer": 0.0,
+        "exact_text": true
+      },
+      {
+        "case": "combined.pdf",
+        "capability": "analyze_document",
+        "status": "ok",
+        "errors": [],
+        "elapsed_ms": 5487.115,
+        "peak_tree_rss_kib": 1023228,
+        "revisions": [
+          {
+            "provider": "docling-heron",
+            "revision": "8f39ad3c0b4c58e9c2d2c84a38465abf757272d8",
+            "components": {},
+            "dependencies": {
+              "docling-tableformer": "2199320848bb9a8a519d22e4b528185a4f9a6f64",
+              "tesseract-fast": "87416418657359cb625c412a48b6e1d6d41c29bd"
+            }
+          }
+        ],
+        "correct_page_references": true,
+        "cells": {
+          "reference": 9,
+          "extracted": 9,
+          "exact_matches": 3
+        }
+      },
+      {
+        "case": "pt",
+        "capability": "extract_entities",
+        "status": "ok",
+        "errors": [],
+        "elapsed_ms": 8048.46,
+        "peak_tree_rss_kib": 2944120,
+        "revisions": [
+          {
+            "provider": "gliner-multi",
+            "revision": "443d26d654e0324125a96bebd8e796c14ff2efe6",
+            "components": {},
+            "dependencies": {
+              "gliner-backbone": "a0484667b22365f84929a935b5e50a51f71f159d"
+            }
+          }
+        ],
+        "span_precision": 1.0,
+        "span_recall": 1.0
+      },
+      {
+        "case": "pt",
+        "capability": "extract_entities",
+        "status": "ok",
+        "errors": [],
+        "elapsed_ms": 8072.804,
+        "peak_tree_rss_kib": 2941284,
+        "revisions": [
+          {
+            "provider": "gliner-multi",
+            "revision": "443d26d654e0324125a96bebd8e796c14ff2efe6",
+            "components": {},
+            "dependencies": {
+              "gliner-backbone": "a0484667b22365f84929a935b5e50a51f71f159d"
+            }
+          }
+        ],
+        "span_precision": 1.0,
+        "span_recall": 1.0
+      },
+      {
+        "case": "en",
+        "capability": "extract_entities",
+        "status": "ok",
+        "errors": [],
+        "elapsed_ms": 8266.595,
+        "peak_tree_rss_kib": 2944164,
+        "revisions": [
+          {
+            "provider": "gliner-multi",
+            "revision": "443d26d654e0324125a96bebd8e796c14ff2efe6",
+            "components": {},
+            "dependencies": {
+              "gliner-backbone": "a0484667b22365f84929a935b5e50a51f71f159d"
+            }
+          }
+        ],
+        "span_precision": 1.0,
+        "span_recall": 1.0
+      },
+      {
+        "case": "en",
+        "capability": "extract_entities",
+        "status": "ok",
+        "errors": [],
+        "elapsed_ms": 8160.758,
+        "peak_tree_rss_kib": 2943336,
+        "revisions": [
+          {
+            "provider": "gliner-multi",
+            "revision": "443d26d654e0324125a96bebd8e796c14ff2efe6",
+            "components": {},
+            "dependencies": {
+              "gliner-backbone": "a0484667b22365f84929a935b5e50a51f71f159d"
+            }
+          }
+        ],
+        "span_precision": 1.0,
+        "span_recall": 1.0
+      }
+    ],
+    "summary": {
+      "read_page": {
+        "observations": 12,
+        "p50_ms": 472.134,
+        "p95_ms": 1144.4,
+        "peak_tree_rss_kib": 160756,
+        "non_ok": 2
+      },
+      "analyze_document": {
+        "observations": 4,
+        "p50_ms": 5379.309,
+        "p95_ms": 6095.609,
+        "peak_tree_rss_kib": 1059416,
+        "non_ok": 0
+      },
+      "extract_entities": {
+        "observations": 4,
+        "p50_ms": 8072.804,
+        "p95_ms": 8266.595,
+        "peak_tree_rss_kib": 2944164,
+        "non_ok": 0
+      }
+    },
+    "paperless": null
+  },
+  "retrieval": {
+    "k": 3,
+    "index": {
+      "batch_12_ms": 1070.157,
+      "three_4_item_loads_ms": 2901.43,
+      "same_vectors_for_overlap": true,
+      "representation": {
+        "representation_id": "intfloat/multilingual-e5-small@614241f622f53c4eeff9890bdc4f31cfecc418b3:onnx-fp32:e5-mean-l2-v1",
+        "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+        "dimension": 384
+      },
+      "execution": {
+        "engine": "onnx-cpu",
+        "models_loaded": 1,
+        "generative_calls": 0,
+        "steps_used": 1,
+        "rss_scope": "worker_tree_only",
+        "peak_tree_rss_kib": 1185432,
+        "steps": [
+          "embed"
+        ],
+        "elapsed_ms": 1070
+      }
+    },
+    "provenance": {
+      "rerank": {
+        "model": "mmarco-minilm",
+        "estimated_peak_mib": 2000,
+        "profile": {
+          "id": "mmarco-minilm",
+          "task": "rerank",
+          "language": "pt",
+          "revision": "1427fd652930e4ba29e8149678df786c240d8825",
+          "status": "experimental",
+          "quality": {
+            "rr": 1.0
+          },
+          "samples": 1,
+          "latency_ms": 1995,
+          "peak_kib": 1199992
+        },
+        "source": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+        "engine": "onnx-cpu",
+        "revision": "1427fd652930e4ba29e8149678df786c240d8825",
+        "qualification": "experimental",
+        "dependencies": {},
+        "family": "retrieval",
+        "rejected": [],
+        "packages": {
+          "onnxruntime": "1.32.0",
+          "tokenizers": "0.22.2"
+        }
+      },
+      "nli": {
+        "model": "nli-minilm",
+        "estimated_peak_mib": 1800,
+        "profile": {
+          "id": "nli-minilm",
+          "task": "verify_claim",
+          "language": "pt",
+          "revision": "0a71e92a985b6e1ad1828cf67ce9c459639c1dca",
+          "status": "experimental",
+          "quality": {
+            "accuracy": 1.0
+          },
+          "samples": 3,
+          "latency_ms": 1765,
+          "peak_kib": 1158284
+        },
+        "source": "MoritzLaurer/multilingual-MiniLMv2-L6-mnli-xnli",
+        "engine": "onnx-cpu",
+        "revision": "0a71e92a985b6e1ad1828cf67ce9c459639c1dca",
+        "qualification": "experimental",
+        "dependencies": {},
+        "family": "language",
+        "rejected": [],
+        "packages": {
+          "onnxruntime": "1.32.0",
+          "tokenizers": "0.22.2"
+        }
+      }
+    },
+    "summary": {
+      "lexical": {
+        "observations": 16,
+        "p50_ms": 0.147,
+        "p95_ms": 0.274,
+        "peak_tree_rss_kib": null,
+        "non_ok": 0,
+        "precision": 0.5,
+        "recall": 0.5,
+        "mrr": 1.0,
+        "ndcg": 0.8546197938870321,
+        "lexical_stops": 0
+      },
+      "dense": {
+        "observations": 16,
+        "p50_ms": 954.667,
+        "p95_ms": 1059.007,
+        "peak_tree_rss_kib": 1186512,
+        "non_ok": 0,
+        "precision": 0.6666666666666666,
+        "recall": 0.7083333333333334,
+        "mrr": 1.0,
+        "ndcg": 0.9401336432387356,
+        "lexical_stops": 0
+      },
+      "hybrid": {
+        "observations": 16,
+        "p50_ms": 954.829,
+        "p95_ms": 1059.125,
+        "peak_tree_rss_kib": 1186512,
+        "non_ok": 0,
+        "precision": 0.5555555555555556,
+        "recall": 0.5833333333333334,
+        "mrr": 1.0,
+        "ndcg": 0.8957200196188166,
+        "lexical_stops": 0
+      },
+      "hybrid_rerank": {
+        "observations": 16,
+        "p50_ms": 1984.825,
+        "p95_ms": 2281.254,
+        "peak_tree_rss_kib": 1186512,
+        "non_ok": 0,
+        "precision": 0.8333333333333333,
+        "recall": 0.875,
+        "mrr": 1.0,
+        "ndcg": 0.9352124638823933,
+        "lexical_stops": 0
+      },
+      "hybrid_rerank_nli": {
+        "observations": 16,
+        "p50_ms": 2956.26,
+        "p95_ms": 3256.327,
+        "peak_tree_rss_kib": 1186584,
+        "non_ok": 0,
+        "precision": 0.8333333333333333,
+        "recall": 0.875,
+        "mrr": 1.0,
+        "ndcg": 0.9352124638823933,
+        "lexical_stops": 0,
+        "evidence_totals": {
+          "support_correct": 18,
+          "support_proposed": 20,
+          "support_reference": 28,
+          "contradiction_correct": 2,
+          "contradiction_proposed": 6,
+          "contradiction_reference": 8,
+          "unavailable": 0,
+          "abstained": 10,
+          "unsupported_claims_accepted": 0,
+          "conflicts_correct": 4,
+          "conflicts_reference": 4
+        }
+      },
+      "adaptive_lexical_stop": {
+        "observations": 16,
+        "p50_ms": 927.87,
+        "p95_ms": 1059.089,
+        "peak_tree_rss_kib": 1186512,
+        "non_ok": 0,
+        "precision": 0.5,
+        "recall": 0.5,
+        "mrr": 1.0,
+        "ndcg": 0.8546197938870321,
+        "lexical_stops": 6
+      }
+    },
+    "samples": [
+      {
+        "stage": "lexical",
+        "query": "pt-simple",
+        "language": "pt",
+        "answerable": true,
+        "status": "ok",
+        "peak_tree_rss_kib": null,
+        "elapsed_ms": 0.274,
+        "precision": 0.3333333333333333,
+        "recall": 0.5,
+        "mrr": 1.0,
+        "ndcg": 0.8262346571285599,
+        "lexical_stop": false
+      },
+      {
+        "stage": "dense",
+        "query": "pt-simple",
+        "language": "pt",
+        "answerable": true,
+        "status": "ok",
+        "peak_tree_rss_kib": 1185612,
+        "elapsed_ms": 951.546,
+        "precision": 0.3333333333333333,
+        "recall": 0.5,
+        "mrr": 1.0,
+        "ndcg": 0.8262346571285599,
+        "lexical_stop": false
+      },
+      {
+        "stage": "hybrid",
+        "query": "pt-simple",
+        "language": "pt",
+        "answerable": true,
+        "status": "ok",
+        "peak_tree_rss_kib": 1185612,
+        "elapsed_ms": 951.792,
+        "precision": 0.3333333333333333,
+        "recall": 0.5,
+        "mrr": 1.0,
+        "ndcg": 0.8262346571285599,
+        "lexical_stop": false
+      },
+      {
+        "stage": "hybrid_rerank",
+        "query": "pt-simple",
+        "language": "pt",
+        "answerable": true,
+        "status": "ok",
+        "peak_tree_rss_kib": 1186168,
+        "elapsed_ms": 2007.758,
+        "precision": 0.6666666666666666,
+        "recall": 1.0,
+        "mrr": 1.0,
+        "ndcg": 0.7967075809905066,
+        "lexical_stop": false
+      },
+      {
+        "stage": "hybrid_rerank_nli",
+        "query": "pt-simple",
+        "language": "pt",
+        "answerable": true,
+        "status": "ok",
+        "peak_tree_rss_kib": 1186472,
+        "elapsed_ms": 2965.37,
+        "precision": 0.6666666666666666,
+        "recall": 1.0,
+        "mrr": 1.0,
+        "ndcg": 0.7967075809905066,
+        "evidence": {
+          "support_correct": 2,
+          "support_proposed": 2,
+          "support_reference": 2,
+          "contradiction_correct": 0,
+          "contradiction_proposed": 0,
+          "contradiction_reference": 0,
+          "unavailable": false,
+          "abstained": false,
+          "unsupported_claims_accepted": 0,
+          "conflicts_correct": 0,
+          "conflicts_reference": 0
+        },
+        "lexical_stop": false
+      },
+      {
+        "stage": "adaptive_lexical_stop",
+        "query": "pt-simple",
+        "language": "pt",
+        "answerable": true,
+        "status": "ok",
+        "peak_tree_rss_kib": null,
+        "elapsed_ms": 0.288,
+        "precision": 0.3333333333333333,
+        "recall": 0.5,
+        "mrr": 1.0,
+        "ndcg": 0.8262346571285599,
+        "lexical_stop": true
+      },
+      {
+        "stage": "lexical",
+        "query": "pt-complex",
+        "language": "pt",
+        "answerable": true,
+        "status": "ok",
+        "peak_tree_rss_kib": null,
+        "elapsed_ms": 0.218,
+        "precision": 0.6666666666666666,
+        "recall": 0.5,
+        "mrr": 1.0,
+        "ndcg": 0.9072836011519267,
+        "lexical_stop": false
+      },
+      {
+        "stage": "dense",
+        "query": "pt-complex",
+        "language": "pt",
+        "answerable": true,
+        "status": "ok",
+        "peak_tree_rss_kib": 1186512,
+        "elapsed_ms": 931.005,
+        "precision": 0.6666666666666666,
+        "recall": 0.5,
+        "mrr": 1.0,
+        "ndcg": 0.9072836011519267,
+        "lexical_stop": false
+      },
+      {
+        "stage": "hybrid",
+        "query": "pt-complex",
+        "language": "pt",
+        "answerable": true,
+        "status": "ok",
+        "peak_tree_rss_kib": 1186512,
+        "elapsed_ms": 931.198,
+        "precision": 0.6666666666666666,
+        "recall": 0.5,
+        "mrr": 1.0,
+        "ndcg": 0.9072836011519267,
+        "lexical_stop": false
+      },
+      {
+        "stage": "hybrid_rerank",
+        "query": "pt-complex",
+        "language": "pt",
+        "answerable": true,
+        "status": "ok",
+        "peak_tree_rss_kib": 1186512,
+        "elapsed_ms": 1957.001,
+        "precision": 1.0,
+        "recall": 0.75,
+        "mrr": 1.0,
+        "ndcg": 0.8145672023038535,
+        "lexical_stop": false
+      },
+      {
+        "stage": "hybrid_rerank_nli",
+        "query": "pt-complex",
+        "language": "pt",
+        "answerable": true,
+        "status": "ok",
+        "peak_tree_rss_kib": 1186512,
+        "elapsed_ms": 2903.658,
+        "precision": 1.0,
+        "recall": 0.75,
+        "mrr": 1.0,
+        "ndcg": 0.8145672023038535,
+        "evidence": {
+          "support_correct": 3,
+          "support_proposed": 3,
+          "support_reference": 4,
+          "contradiction_correct": 0,
+          "contradiction_proposed": 0,
+          "contradiction_reference": 0,
+          "unavailable": false,
+          "abstained": false,
+          "unsupported_claims_accepted": 0,
+          "conflicts_correct": 0,
+          "conflicts_reference": 0
+        },
+        "lexical_stop": false
+      },
+      {
+        "stage": "adaptive_lexical_stop",
+        "query": "pt-complex",
+        "language": "pt",
+        "answerable": true,
+        "status": "ok",
+        "peak_tree_rss_kib": 1186512,
+        "elapsed_ms": 931.225,
+        "precision": 0.6666666666666666,
+        "recall": 0.5,
+        "mrr": 1.0,
+        "ndcg": 0.9072836011519267,
+        "lexical_stop": false
+      },
+      {
+        "stage": "lexical",
+        "query": "pt-conflict",
+        "language": "pt",
+        "answerable": true,
+        "status": "ok",
+        "peak_tree_rss_kib": null,
+        "elapsed_ms": 0.14,
+        "precision": 0.6666666666666666,
+        "recall": 0.5,
+        "mrr": 1.0,
+        "ndcg": 0.8344475896326595,
+        "lexical_stop": false
+      },
+      {
+        "stage": "dense",
+        "query": "pt-conflict",
+        "language": "pt",
+        "answerable": true,
+        "status": "ok",
+        "peak_tree_rss_kib": 1185960,
+        "elapsed_ms": 930.508,
+        "precision": 0.6666666666666666,
+        "recall": 0.5,
+        "mrr": 1.0,
+        "ndcg": 0.9072836011519267,
+        "lexical_stop": false
+      },
+      {
+        "stage": "hybrid",
+        "query": "pt-conflict",
+        "language": "pt",
+        "answerable": true,
+        "status": "ok",
+        "peak_tree_rss_kib": 1185960,
+        "elapsed_ms": 930.617,
+        "precision": 0.6666666666666666,
+        "recall": 0.5,
+        "mrr": 1.0,
+        "ndcg": 0.9072836011519267,
+        "lexical_stop": false
+      },
+      {
+        "stage": "hybrid_rerank",
+        "query": "pt-conflict",
+        "language": "pt",
+        "answerable": true,
+        "status": "ok",
+        "peak_tree_rss_kib": 1186036,
+        "elapsed_ms": 1970.873,
+        "precision": 1.0,
+        "recall": 0.75,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "lexical_stop": false
+      },
+      {
+        "stage": "hybrid_rerank_nli",
+        "query": "pt-conflict",
+        "language": "pt",
+        "answerable": true,
+        "status": "ok",
+        "peak_tree_rss_kib": 1185960,
+        "elapsed_ms": 2862.056,
+        "precision": 1.0,
+        "recall": 0.75,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "evidence": {
+          "support_correct": 1,
+          "support_proposed": 2,
+          "support_reference": 2,
+          "contradiction_correct": 0,
+          "contradiction_proposed": 1,
+          "contradiction_reference": 2,
+          "unavailable": false,
+          "abstained": true,
+          "unsupported_claims_accepted": 0,
+          "conflicts_correct": 1,
+          "conflicts_reference": 1
+        },
+        "lexical_stop": false
+      },
+      {
+        "stage": "adaptive_lexical_stop",
+        "query": "pt-conflict",
+        "language": "pt",
+        "answerable": true,
+        "status": "ok",
+        "peak_tree_rss_kib": null,
+        "elapsed_ms": 0.122,
+        "precision": 0.6666666666666666,
+        "recall": 0.5,
+        "mrr": 1.0,
+        "ndcg": 0.8344475896326595,
+        "lexical_stop": true
+      },
+      {
+        "stage": "lexical",
+        "query": "pt-missing",
+        "language": "pt",
+        "answerable": false,
+        "status": "ok",
+        "peak_tree_rss_kib": null,
+        "elapsed_ms": 0.137,
+        "precision": 0.0,
+        "recall": null,
+        "mrr": null,
+        "ndcg": null,
+        "lexical_stop": false
+      },
+      {
+        "stage": "dense",
+        "query": "pt-missing",
+        "language": "pt",
+        "answerable": false,
+        "status": "ok",
+        "peak_tree_rss_kib": 1185992,
+        "elapsed_ms": 977.257,
+        "precision": 0.0,
+        "recall": null,
+        "mrr": null,
+        "ndcg": null,
+        "lexical_stop": false
+      },
+      {
+        "stage": "hybrid",
+        "query": "pt-missing",
+        "language": "pt",
+        "answerable": false,
+        "status": "ok",
+        "peak_tree_rss_kib": 1185992,
+        "elapsed_ms": 977.37,
+        "precision": 0.0,
+        "recall": null,
+        "mrr": null,
+        "ndcg": null,
+        "lexical_stop": false
+      },
+      {
+        "stage": "hybrid_rerank",
+        "query": "pt-missing",
+        "language": "pt",
+        "answerable": false,
+        "status": "ok",
+        "peak_tree_rss_kib": 1186472,
+        "elapsed_ms": 2049.355,
+        "precision": 0.0,
+        "recall": null,
+        "mrr": null,
+        "ndcg": null,
+        "lexical_stop": false
+      },
+      {
+        "stage": "hybrid_rerank_nli",
+        "query": "pt-missing",
+        "language": "pt",
+        "answerable": false,
+        "status": "ok",
+        "peak_tree_rss_kib": 1186576,
+        "elapsed_ms": 2958.97,
+        "precision": 0.0,
+        "recall": null,
+        "mrr": null,
+        "ndcg": null,
+        "evidence": {
+          "support_correct": 0,
+          "support_proposed": 0,
+          "support_reference": 0,
+          "contradiction_correct": 0,
+          "contradiction_proposed": 0,
+          "contradiction_reference": 0,
+          "unavailable": false,
+          "abstained": true,
+          "unsupported_claims_accepted": 0,
+          "conflicts_correct": 0,
+          "conflicts_reference": 0
+        },
+        "lexical_stop": false
+      },
+      {
+        "stage": "adaptive_lexical_stop",
+        "query": "pt-missing",
+        "language": "pt",
+        "answerable": false,
+        "status": "ok",
+        "peak_tree_rss_kib": 1185992,
+        "elapsed_ms": 977.381,
+        "precision": 0.0,
+        "recall": null,
+        "mrr": null,
+        "ndcg": null,
+        "lexical_stop": false
+      },
+      {
+        "stage": "lexical",
+        "query": "en-simple",
+        "language": "en",
+        "answerable": true,
+        "status": "ok",
+        "peak_tree_rss_kib": null,
+        "elapsed_ms": 0.175,
+        "precision": 0.3333333333333333,
+        "recall": 0.5,
+        "mrr": 1.0,
+        "ndcg": 0.8262346571285599,
+        "lexical_stop": false
+      },
+      {
+        "stage": "dense",
+        "query": "en-simple",
+        "language": "en",
+        "answerable": true,
+        "status": "ok",
+        "peak_tree_rss_kib": 1185704,
+        "elapsed_ms": 1058.96,
+        "precision": 0.6666666666666666,
+        "recall": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "lexical_stop": false
+      },
+      {
+        "stage": "hybrid",
+        "query": "en-simple",
+        "language": "en",
+        "answerable": true,
+        "status": "ok",
+        "peak_tree_rss_kib": 1185704,
+        "elapsed_ms": 1059.117,
+        "precision": 0.3333333333333333,
+        "recall": 0.5,
+        "mrr": 1.0,
+        "ndcg": 0.8262346571285599,
+        "lexical_stop": false
+      },
+      {
+        "stage": "hybrid_rerank",
+        "query": "en-simple",
+        "language": "en",
+        "answerable": true,
+        "status": "ok",
+        "peak_tree_rss_kib": 1186440,
+        "elapsed_ms": 2281.254,
+        "precision": 0.6666666666666666,
+        "recall": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "lexical_stop": false
+      },
+      {
+        "stage": "hybrid_rerank_nli",
+        "query": "en-simple",
+        "language": "en",
+        "answerable": true,
+        "status": "ok",
+        "peak_tree_rss_kib": 1185704,
+        "elapsed_ms": 3151.367,
+        "precision": 0.6666666666666666,
+        "recall": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "evidence": {
+          "support_correct": 1,
+          "support_proposed": 1,
+          "support_reference": 2,
+          "contradiction_correct": 0,
+          "contradiction_proposed": 1,
+          "contradiction_reference": 0,
+          "unavailable": false,
+          "abstained": true,
+          "unsupported_claims_accepted": 0,
+          "conflicts_correct": 0,
+          "conflicts_reference": 0
+        },
+        "lexical_stop": false
+      },
+      {
+        "stage": "adaptive_lexical_stop",
+        "query": "en-simple",
+        "language": "en",
+        "answerable": true,
+        "status": "ok",
+        "peak_tree_rss_kib": 1185704,
+        "elapsed_ms": 1059.089,
+        "precision": 0.3333333333333333,
+        "recall": 0.5,
+        "mrr": 1.0,
+        "ndcg": 0.8262346571285599,
+        "lexical_stop": false
+      },
+      {
+        "stage": "lexical",
+        "query": "en-conflict",
+        "language": "en",
+        "answerable": true,
+        "status": "ok",
+        "peak_tree_rss_kib": null,
+        "elapsed_ms": 0.147,
+        "precision": 0.6666666666666666,
+        "recall": 0.5,
+        "mrr": 1.0,
+        "ndcg": 0.9072836011519267,
+        "lexical_stop": false
+      },
+      {
+        "stage": "dense",
+        "query": "en-conflict",
+        "language": "en",
+        "answerable": true,
+        "status": "ok",
+        "peak_tree_rss_kib": 1185152,
+        "elapsed_ms": 958.282,
+        "precision": 1.0,
+        "recall": 0.75,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "lexical_stop": false
+      },
+      {
+        "stage": "hybrid",
+        "query": "en-conflict",
+        "language": "en",
+        "answerable": true,
+        "status": "ok",
+        "peak_tree_rss_kib": 1185152,
+        "elapsed_ms": 958.408,
+        "precision": 0.6666666666666666,
+        "recall": 0.5,
+        "mrr": 1.0,
+        "ndcg": 0.9072836011519267,
+        "lexical_stop": false
+      },
+      {
+        "stage": "hybrid_rerank",
+        "query": "en-conflict",
+        "language": "en",
+        "answerable": true,
+        "status": "ok",
+        "peak_tree_rss_kib": 1186020,
+        "elapsed_ms": 2067.353,
+        "precision": 1.0,
+        "recall": 0.75,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "lexical_stop": false
+      },
+      {
+        "stage": "hybrid_rerank_nli",
+        "query": "en-conflict",
+        "language": "en",
+        "answerable": true,
+        "status": "ok",
+        "peak_tree_rss_kib": 1185388,
+        "elapsed_ms": 3014.114,
+        "precision": 1.0,
+        "recall": 0.75,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "evidence": {
+          "support_correct": 1,
+          "support_proposed": 1,
+          "support_reference": 2,
+          "contradiction_correct": 1,
+          "contradiction_proposed": 1,
+          "contradiction_reference": 2,
+          "unavailable": false,
+          "abstained": true,
+          "unsupported_claims_accepted": 0,
+          "conflicts_correct": 1,
+          "conflicts_reference": 1
+        },
+        "lexical_stop": false
+      },
+      {
+        "stage": "adaptive_lexical_stop",
+        "query": "en-conflict",
+        "language": "en",
+        "answerable": true,
+        "status": "ok",
+        "peak_tree_rss_kib": 1185152,
+        "elapsed_ms": 958.429,
+        "precision": 0.6666666666666666,
+        "recall": 0.5,
+        "mrr": 1.0,
+        "ndcg": 0.9072836011519267,
+        "lexical_stop": false
+      },
+      {
+        "stage": "lexical",
+        "query": "en-missing",
+        "language": "en",
+        "answerable": false,
+        "status": "ok",
+        "peak_tree_rss_kib": null,
+        "elapsed_ms": 0.167,
+        "precision": 0.0,
+        "recall": null,
+        "mrr": null,
+        "ndcg": null,
+        "lexical_stop": false
+      },
+      {
+        "stage": "dense",
+        "query": "en-missing",
+        "language": "en",
+        "answerable": false,
+        "status": "ok",
+        "peak_tree_rss_kib": 1186392,
+        "elapsed_ms": 927.541,
+        "precision": 0.0,
+        "recall": null,
+        "mrr": null,
+        "ndcg": null,
+        "lexical_stop": false
+      },
+      {
+        "stage": "hybrid",
+        "query": "en-missing",
+        "language": "en",
+        "answerable": false,
+        "status": "ok",
+        "peak_tree_rss_kib": 1186392,
+        "elapsed_ms": 927.692,
+        "precision": 0.0,
+        "recall": null,
+        "mrr": null,
+        "ndcg": null,
+        "lexical_stop": false
+      },
+      {
+        "stage": "hybrid_rerank",
+        "query": "en-missing",
+        "language": "en",
+        "answerable": false,
+        "status": "ok",
+        "peak_tree_rss_kib": 1186392,
+        "elapsed_ms": 1930.517,
+        "precision": 0.0,
+        "recall": null,
+        "mrr": null,
+        "ndcg": null,
+        "lexical_stop": false
+      },
+      {
+        "stage": "hybrid_rerank_nli",
+        "query": "en-missing",
+        "language": "en",
+        "answerable": false,
+        "status": "ok",
+        "peak_tree_rss_kib": 1186392,
+        "elapsed_ms": 2867.67,
+        "precision": 0.0,
+        "recall": null,
+        "mrr": null,
+        "ndcg": null,
+        "evidence": {
+          "support_correct": 0,
+          "support_proposed": 0,
+          "support_reference": 0,
+          "contradiction_correct": 0,
+          "contradiction_proposed": 0,
+          "contradiction_reference": 0,
+          "unavailable": false,
+          "abstained": true,
+          "unsupported_claims_accepted": 0,
+          "conflicts_correct": 0,
+          "conflicts_reference": 0
+        },
+        "lexical_stop": false
+      },
+      {
+        "stage": "adaptive_lexical_stop",
+        "query": "en-missing",
+        "language": "en",
+        "answerable": false,
+        "status": "ok",
+        "peak_tree_rss_kib": 1186392,
+        "elapsed_ms": 927.756,
+        "precision": 0.0,
+        "recall": null,
+        "mrr": null,
+        "ndcg": null,
+        "lexical_stop": false
+      },
+      {
+        "stage": "lexical",
+        "query": "en-cross-lingual",
+        "language": "en",
+        "answerable": true,
+        "status": "ok",
+        "peak_tree_rss_kib": null,
+        "elapsed_ms": 0.181,
+        "precision": 0.3333333333333333,
+        "recall": 0.5,
+        "mrr": 1.0,
+        "ndcg": 0.8262346571285599,
+        "lexical_stop": false
+      },
+      {
+        "stage": "dense",
+        "query": "en-cross-lingual",
+        "language": "en",
+        "answerable": true,
+        "status": "ok",
+        "peak_tree_rss_kib": 1185608,
+        "elapsed_ms": 941.012,
+        "precision": 0.6666666666666666,
+        "recall": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "lexical_stop": false
+      },
+      {
+        "stage": "hybrid",
+        "query": "en-cross-lingual",
+        "language": "en",
+        "answerable": true,
+        "status": "ok",
+        "peak_tree_rss_kib": 1185608,
+        "elapsed_ms": 941.179,
+        "precision": 0.6666666666666666,
+        "recall": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "lexical_stop": false
+      },
+      {
+        "stage": "hybrid_rerank",
+        "query": "en-cross-lingual",
+        "language": "en",
+        "answerable": true,
+        "status": "ok",
+        "peak_tree_rss_kib": 1186048,
+        "elapsed_ms": 1984.825,
+        "precision": 0.6666666666666666,
+        "recall": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "lexical_stop": false
+      },
+      {
+        "stage": "hybrid_rerank_nli",
+        "query": "en-cross-lingual",
+        "language": "en",
+        "answerable": true,
+        "status": "ok",
+        "peak_tree_rss_kib": 1185608,
+        "elapsed_ms": 2985.953,
+        "precision": 0.6666666666666666,
+        "recall": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "evidence": {
+          "support_correct": 1,
+          "support_proposed": 1,
+          "support_reference": 2,
+          "contradiction_correct": 0,
+          "contradiction_proposed": 0,
+          "contradiction_reference": 0,
+          "unavailable": false,
+          "abstained": false,
+          "unsupported_claims_accepted": 0,
+          "conflicts_correct": 0,
+          "conflicts_reference": 0
+        },
+        "lexical_stop": false
+      },
+      {
+        "stage": "adaptive_lexical_stop",
+        "query": "en-cross-lingual",
+        "language": "en",
+        "answerable": true,
+        "status": "ok",
+        "peak_tree_rss_kib": null,
+        "elapsed_ms": 0.179,
+        "precision": 0.3333333333333333,
+        "recall": 0.5,
+        "mrr": 1.0,
+        "ndcg": 0.8262346571285599,
+        "lexical_stop": true
+      },
+      {
+        "stage": "lexical",
+        "query": "en-simple",
+        "language": "en",
+        "answerable": true,
+        "status": "ok",
+        "peak_tree_rss_kib": null,
+        "elapsed_ms": 0.178,
+        "precision": 0.3333333333333333,
+        "recall": 0.5,
+        "mrr": 1.0,
+        "ndcg": 0.8262346571285599,
+        "lexical_stop": false
+      },
+      {
+        "stage": "dense",
+        "query": "en-simple",
+        "language": "en",
+        "answerable": true,
+        "status": "ok",
+        "peak_tree_rss_kib": 1186180,
+        "elapsed_ms": 954.667,
+        "precision": 0.6666666666666666,
+        "recall": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "lexical_stop": false
+      },
+      {
+        "stage": "hybrid",
+        "query": "en-simple",
+        "language": "en",
+        "answerable": true,
+        "status": "ok",
+        "peak_tree_rss_kib": 1186180,
+        "elapsed_ms": 954.829,
+        "precision": 0.3333333333333333,
+        "recall": 0.5,
+        "mrr": 1.0,
+        "ndcg": 0.8262346571285599,
+        "lexical_stop": false
+      },
+      {
+        "stage": "hybrid_rerank",
+        "query": "en-simple",
+        "language": "en",
+        "answerable": true,
+        "status": "ok",
+        "peak_tree_rss_kib": 1186340,
+        "elapsed_ms": 1969.296,
+        "precision": 0.6666666666666666,
+        "recall": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "lexical_stop": false
+      },
+      {
+        "stage": "hybrid_rerank_nli",
+        "query": "en-simple",
+        "language": "en",
+        "answerable": true,
+        "status": "ok",
+        "peak_tree_rss_kib": 1186348,
+        "elapsed_ms": 3256.327,
+        "precision": 0.6666666666666666,
+        "recall": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "evidence": {
+          "support_correct": 1,
+          "support_proposed": 1,
+          "support_reference": 2,
+          "contradiction_correct": 0,
+          "contradiction_proposed": 1,
+          "contradiction_reference": 0,
+          "unavailable": false,
+          "abstained": true,
+          "unsupported_claims_accepted": 0,
+          "conflicts_correct": 0,
+          "conflicts_reference": 0
+        },
+        "lexical_stop": false
+      },
+      {
+        "stage": "adaptive_lexical_stop",
+        "query": "en-simple",
+        "language": "en",
+        "answerable": true,
+        "status": "ok",
+        "peak_tree_rss_kib": 1186180,
+        "elapsed_ms": 954.854,
+        "precision": 0.3333333333333333,
+        "recall": 0.5,
+        "mrr": 1.0,
+        "ndcg": 0.8262346571285599,
+        "lexical_stop": false
+      },
+      {
+        "stage": "lexical",
+        "query": "en-conflict",
+        "language": "en",
+        "answerable": true,
+        "status": "ok",
+        "peak_tree_rss_kib": null,
+        "elapsed_ms": 0.146,
+        "precision": 0.6666666666666666,
+        "recall": 0.5,
+        "mrr": 1.0,
+        "ndcg": 0.9072836011519267,
+        "lexical_stop": false
+      },
+      {
+        "stage": "dense",
+        "query": "en-conflict",
+        "language": "en",
+        "answerable": true,
+        "status": "ok",
+        "peak_tree_rss_kib": 1186324,
+        "elapsed_ms": 962.65,
+        "precision": 1.0,
+        "recall": 0.75,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "lexical_stop": false
+      },
+      {
+        "stage": "hybrid",
+        "query": "en-conflict",
+        "language": "en",
+        "answerable": true,
+        "status": "ok",
+        "peak_tree_rss_kib": 1186324,
+        "elapsed_ms": 962.777,
+        "precision": 0.6666666666666666,
+        "recall": 0.5,
+        "mrr": 1.0,
+        "ndcg": 0.9072836011519267,
+        "lexical_stop": false
+      },
+      {
+        "stage": "hybrid_rerank",
+        "query": "en-conflict",
+        "language": "en",
+        "answerable": true,
+        "status": "ok",
+        "peak_tree_rss_kib": 1186324,
+        "elapsed_ms": 2019.002,
+        "precision": 1.0,
+        "recall": 0.75,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "lexical_stop": false
+      },
+      {
+        "stage": "hybrid_rerank_nli",
+        "query": "en-conflict",
+        "language": "en",
+        "answerable": true,
+        "status": "ok",
+        "peak_tree_rss_kib": 1186324,
+        "elapsed_ms": 2947.799,
+        "precision": 1.0,
+        "recall": 0.75,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "evidence": {
+          "support_correct": 1,
+          "support_proposed": 1,
+          "support_reference": 2,
+          "contradiction_correct": 1,
+          "contradiction_proposed": 1,
+          "contradiction_reference": 2,
+          "unavailable": false,
+          "abstained": true,
+          "unsupported_claims_accepted": 0,
+          "conflicts_correct": 1,
+          "conflicts_reference": 1
+        },
+        "lexical_stop": false
+      },
+      {
+        "stage": "adaptive_lexical_stop",
+        "query": "en-conflict",
+        "language": "en",
+        "answerable": true,
+        "status": "ok",
+        "peak_tree_rss_kib": 1186324,
+        "elapsed_ms": 962.807,
+        "precision": 0.6666666666666666,
+        "recall": 0.5,
+        "mrr": 1.0,
+        "ndcg": 0.9072836011519267,
+        "lexical_stop": false
+      },
+      {
+        "stage": "lexical",
+        "query": "en-missing",
+        "language": "en",
+        "answerable": false,
+        "status": "ok",
+        "peak_tree_rss_kib": null,
+        "elapsed_ms": 0.135,
+        "precision": 0.0,
+        "recall": null,
+        "mrr": null,
+        "ndcg": null,
+        "lexical_stop": false
+      },
+      {
+        "stage": "dense",
+        "query": "en-missing",
+        "language": "en",
+        "answerable": false,
+        "status": "ok",
+        "peak_tree_rss_kib": 1185796,
+        "elapsed_ms": 927.726,
+        "precision": 0.0,
+        "recall": null,
+        "mrr": null,
+        "ndcg": null,
+        "lexical_stop": false
+      },
+      {
+        "stage": "hybrid",
+        "query": "en-missing",
+        "language": "en",
+        "answerable": false,
+        "status": "ok",
+        "peak_tree_rss_kib": 1185796,
+        "elapsed_ms": 927.843,
+        "precision": 0.0,
+        "recall": null,
+        "mrr": null,
+        "ndcg": null,
+        "lexical_stop": false
+      },
+      {
+        "stage": "hybrid_rerank",
+        "query": "en-missing",
+        "language": "en",
+        "answerable": false,
+        "status": "ok",
+        "peak_tree_rss_kib": 1186180,
+        "elapsed_ms": 1966.199,
+        "precision": 0.0,
+        "recall": null,
+        "mrr": null,
+        "ndcg": null,
+        "lexical_stop": false
+      },
+      {
+        "stage": "hybrid_rerank_nli",
+        "query": "en-missing",
+        "language": "en",
+        "answerable": false,
+        "status": "ok",
+        "peak_tree_rss_kib": 1186580,
+        "elapsed_ms": 2879.501,
+        "precision": 0.0,
+        "recall": null,
+        "mrr": null,
+        "ndcg": null,
+        "evidence": {
+          "support_correct": 0,
+          "support_proposed": 0,
+          "support_reference": 0,
+          "contradiction_correct": 0,
+          "contradiction_proposed": 0,
+          "contradiction_reference": 0,
+          "unavailable": false,
+          "abstained": true,
+          "unsupported_claims_accepted": 0,
+          "conflicts_correct": 0,
+          "conflicts_reference": 0
+        },
+        "lexical_stop": false
+      },
+      {
+        "stage": "adaptive_lexical_stop",
+        "query": "en-missing",
+        "language": "en",
+        "answerable": false,
+        "status": "ok",
+        "peak_tree_rss_kib": 1185796,
+        "elapsed_ms": 927.87,
+        "precision": 0.0,
+        "recall": null,
+        "mrr": null,
+        "ndcg": null,
+        "lexical_stop": false
+      },
+      {
+        "stage": "lexical",
+        "query": "en-cross-lingual",
+        "language": "en",
+        "answerable": true,
+        "status": "ok",
+        "peak_tree_rss_kib": null,
+        "elapsed_ms": 0.14,
+        "precision": 0.3333333333333333,
+        "recall": 0.5,
+        "mrr": 1.0,
+        "ndcg": 0.8262346571285599,
+        "lexical_stop": false
+      },
+      {
+        "stage": "dense",
+        "query": "en-cross-lingual",
+        "language": "en",
+        "answerable": true,
+        "status": "ok",
+        "peak_tree_rss_kib": 1186436,
+        "elapsed_ms": 1008.24,
+        "precision": 0.6666666666666666,
+        "recall": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "lexical_stop": false
+      },
+      {
+        "stage": "hybrid",
+        "query": "en-cross-lingual",
+        "language": "en",
+        "answerable": true,
+        "status": "ok",
+        "peak_tree_rss_kib": 1186436,
+        "elapsed_ms": 1008.37,
+        "precision": 0.6666666666666666,
+        "recall": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "lexical_stop": false
+      },
+      {
+        "stage": "hybrid_rerank",
+        "query": "en-cross-lingual",
+        "language": "en",
+        "answerable": true,
+        "status": "ok",
+        "peak_tree_rss_kib": 1186436,
+        "elapsed_ms": 2054.123,
+        "precision": 0.6666666666666666,
+        "recall": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "lexical_stop": false
+      },
+      {
+        "stage": "hybrid_rerank_nli",
+        "query": "en-cross-lingual",
+        "language": "en",
+        "answerable": true,
+        "status": "ok",
+        "peak_tree_rss_kib": 1186584,
+        "elapsed_ms": 2956.26,
+        "precision": 0.6666666666666666,
+        "recall": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "evidence": {
+          "support_correct": 1,
+          "support_proposed": 1,
+          "support_reference": 2,
+          "contradiction_correct": 0,
+          "contradiction_proposed": 0,
+          "contradiction_reference": 0,
+          "unavailable": false,
+          "abstained": false,
+          "unsupported_claims_accepted": 0,
+          "conflicts_correct": 0,
+          "conflicts_reference": 0
+        },
+        "lexical_stop": false
+      },
+      {
+        "stage": "adaptive_lexical_stop",
+        "query": "en-cross-lingual",
+        "language": "en",
+        "answerable": true,
+        "status": "ok",
+        "peak_tree_rss_kib": null,
+        "elapsed_ms": 0.124,
+        "precision": 0.3333333333333333,
+        "recall": 0.5,
+        "mrr": 1.0,
+        "ndcg": 0.8262346571285599,
+        "lexical_stop": true
+      },
+      {
+        "stage": "lexical",
+        "query": "pt-simple",
+        "language": "pt",
+        "answerable": true,
+        "status": "ok",
+        "peak_tree_rss_kib": null,
+        "elapsed_ms": 0.151,
+        "precision": 0.3333333333333333,
+        "recall": 0.5,
+        "mrr": 1.0,
+        "ndcg": 0.8262346571285599,
+        "lexical_stop": false
+      },
+      {
+        "stage": "dense",
+        "query": "pt-simple",
+        "language": "pt",
+        "answerable": true,
+        "status": "ok",
+        "peak_tree_rss_kib": 1185320,
+        "elapsed_ms": 1059.007,
+        "precision": 0.3333333333333333,
+        "recall": 0.5,
+        "mrr": 1.0,
+        "ndcg": 0.8262346571285599,
+        "lexical_stop": false
+      },
+      {
+        "stage": "hybrid",
+        "query": "pt-simple",
+        "language": "pt",
+        "answerable": true,
+        "status": "ok",
+        "peak_tree_rss_kib": 1185320,
+        "elapsed_ms": 1059.125,
+        "precision": 0.3333333333333333,
+        "recall": 0.5,
+        "mrr": 1.0,
+        "ndcg": 0.8262346571285599,
+        "lexical_stop": false
+      },
+      {
+        "stage": "hybrid_rerank",
+        "query": "pt-simple",
+        "language": "pt",
+        "answerable": true,
+        "status": "ok",
+        "peak_tree_rss_kib": 1185752,
+        "elapsed_ms": 2236.739,
+        "precision": 0.6666666666666666,
+        "recall": 1.0,
+        "mrr": 1.0,
+        "ndcg": 0.7967075809905066,
+        "lexical_stop": false
+      },
+      {
+        "stage": "hybrid_rerank_nli",
+        "query": "pt-simple",
+        "language": "pt",
+        "answerable": true,
+        "status": "ok",
+        "peak_tree_rss_kib": 1185808,
+        "elapsed_ms": 3249.067,
+        "precision": 0.6666666666666666,
+        "recall": 1.0,
+        "mrr": 1.0,
+        "ndcg": 0.7967075809905066,
+        "evidence": {
+          "support_correct": 2,
+          "support_proposed": 2,
+          "support_reference": 2,
+          "contradiction_correct": 0,
+          "contradiction_proposed": 0,
+          "contradiction_reference": 0,
+          "unavailable": false,
+          "abstained": false,
+          "unsupported_claims_accepted": 0,
+          "conflicts_correct": 0,
+          "conflicts_reference": 0
+        },
+        "lexical_stop": false
+      },
+      {
+        "stage": "adaptive_lexical_stop",
+        "query": "pt-simple",
+        "language": "pt",
+        "answerable": true,
+        "status": "ok",
+        "peak_tree_rss_kib": null,
+        "elapsed_ms": 0.121,
+        "precision": 0.3333333333333333,
+        "recall": 0.5,
+        "mrr": 1.0,
+        "ndcg": 0.8262346571285599,
+        "lexical_stop": true
+      },
+      {
+        "stage": "lexical",
+        "query": "pt-complex",
+        "language": "pt",
+        "answerable": true,
+        "status": "ok",
+        "peak_tree_rss_kib": null,
+        "elapsed_ms": 0.18,
+        "precision": 0.6666666666666666,
+        "recall": 0.5,
+        "mrr": 1.0,
+        "ndcg": 0.9072836011519267,
+        "lexical_stop": false
+      },
+      {
+        "stage": "dense",
+        "query": "pt-complex",
+        "language": "pt",
+        "answerable": true,
+        "status": "ok",
+        "peak_tree_rss_kib": 1185784,
+        "elapsed_ms": 1038.515,
+        "precision": 0.6666666666666666,
+        "recall": 0.5,
+        "mrr": 1.0,
+        "ndcg": 0.9072836011519267,
+        "lexical_stop": false
+      },
+      {
+        "stage": "hybrid",
+        "query": "pt-complex",
+        "language": "pt",
+        "answerable": true,
+        "status": "ok",
+        "peak_tree_rss_kib": 1185784,
+        "elapsed_ms": 1038.656,
+        "precision": 0.6666666666666666,
+        "recall": 0.5,
+        "mrr": 1.0,
+        "ndcg": 0.9072836011519267,
+        "lexical_stop": false
+      },
+      {
+        "stage": "hybrid_rerank",
+        "query": "pt-complex",
+        "language": "pt",
+        "answerable": true,
+        "status": "ok",
+        "peak_tree_rss_kib": 1185892,
+        "elapsed_ms": 2214.335,
+        "precision": 1.0,
+        "recall": 0.75,
+        "mrr": 1.0,
+        "ndcg": 0.8145672023038535,
+        "lexical_stop": false
+      },
+      {
+        "stage": "hybrid_rerank_nli",
+        "query": "pt-complex",
+        "language": "pt",
+        "answerable": true,
+        "status": "ok",
+        "peak_tree_rss_kib": 1186284,
+        "elapsed_ms": 3123.379,
+        "precision": 1.0,
+        "recall": 0.75,
+        "mrr": 1.0,
+        "ndcg": 0.8145672023038535,
+        "evidence": {
+          "support_correct": 3,
+          "support_proposed": 3,
+          "support_reference": 4,
+          "contradiction_correct": 0,
+          "contradiction_proposed": 0,
+          "contradiction_reference": 0,
+          "unavailable": false,
+          "abstained": false,
+          "unsupported_claims_accepted": 0,
+          "conflicts_correct": 0,
+          "conflicts_reference": 0
+        },
+        "lexical_stop": false
+      },
+      {
+        "stage": "adaptive_lexical_stop",
+        "query": "pt-complex",
+        "language": "pt",
+        "answerable": true,
+        "status": "ok",
+        "peak_tree_rss_kib": 1185784,
+        "elapsed_ms": 1038.632,
+        "precision": 0.6666666666666666,
+        "recall": 0.5,
+        "mrr": 1.0,
+        "ndcg": 0.9072836011519267,
+        "lexical_stop": false
+      },
+      {
+        "stage": "lexical",
+        "query": "pt-conflict",
+        "language": "pt",
+        "answerable": true,
+        "status": "ok",
+        "peak_tree_rss_kib": null,
+        "elapsed_ms": 0.135,
+        "precision": 0.6666666666666666,
+        "recall": 0.5,
+        "mrr": 1.0,
+        "ndcg": 0.8344475896326595,
+        "lexical_stop": false
+      },
+      {
+        "stage": "dense",
+        "query": "pt-conflict",
+        "language": "pt",
+        "answerable": true,
+        "status": "ok",
+        "peak_tree_rss_kib": 1186200,
+        "elapsed_ms": 901.819,
+        "precision": 0.6666666666666666,
+        "recall": 0.5,
+        "mrr": 1.0,
+        "ndcg": 0.9072836011519267,
+        "lexical_stop": false
+      },
+      {
+        "stage": "hybrid",
+        "query": "pt-conflict",
+        "language": "pt",
+        "answerable": true,
+        "status": "ok",
+        "peak_tree_rss_kib": 1186200,
+        "elapsed_ms": 901.929,
+        "precision": 0.6666666666666666,
+        "recall": 0.5,
+        "mrr": 1.0,
+        "ndcg": 0.9072836011519267,
+        "lexical_stop": false
+      },
+      {
+        "stage": "hybrid_rerank",
+        "query": "pt-conflict",
+        "language": "pt",
+        "answerable": true,
+        "status": "ok",
+        "peak_tree_rss_kib": 1186428,
+        "elapsed_ms": 1910.325,
+        "precision": 1.0,
+        "recall": 0.75,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "lexical_stop": false
+      },
+      {
+        "stage": "hybrid_rerank_nli",
+        "query": "pt-conflict",
+        "language": "pt",
+        "answerable": true,
+        "status": "ok",
+        "peak_tree_rss_kib": 1186312,
+        "elapsed_ms": 2868.638,
+        "precision": 1.0,
+        "recall": 0.75,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "evidence": {
+          "support_correct": 1,
+          "support_proposed": 2,
+          "support_reference": 2,
+          "contradiction_correct": 0,
+          "contradiction_proposed": 1,
+          "contradiction_reference": 2,
+          "unavailable": false,
+          "abstained": true,
+          "unsupported_claims_accepted": 0,
+          "conflicts_correct": 1,
+          "conflicts_reference": 1
+        },
+        "lexical_stop": false
+      },
+      {
+        "stage": "adaptive_lexical_stop",
+        "query": "pt-conflict",
+        "language": "pt",
+        "answerable": true,
+        "status": "ok",
+        "peak_tree_rss_kib": null,
+        "elapsed_ms": 0.124,
+        "precision": 0.6666666666666666,
+        "recall": 0.5,
+        "mrr": 1.0,
+        "ndcg": 0.8344475896326595,
+        "lexical_stop": true
+      },
+      {
+        "stage": "lexical",
+        "query": "pt-missing",
+        "language": "pt",
+        "answerable": false,
+        "status": "ok",
+        "peak_tree_rss_kib": null,
+        "elapsed_ms": 0.134,
+        "precision": 0.0,
+        "recall": null,
+        "mrr": null,
+        "ndcg": null,
+        "lexical_stop": false
+      },
+      {
+        "stage": "dense",
+        "query": "pt-missing",
+        "language": "pt",
+        "answerable": false,
+        "status": "ok",
+        "peak_tree_rss_kib": 1185804,
+        "elapsed_ms": 963.865,
+        "precision": 0.0,
+        "recall": null,
+        "mrr": null,
+        "ndcg": null,
+        "lexical_stop": false
+      },
+      {
+        "stage": "hybrid",
+        "query": "pt-missing",
+        "language": "pt",
+        "answerable": false,
+        "status": "ok",
+        "peak_tree_rss_kib": 1185804,
+        "elapsed_ms": 963.974,
+        "precision": 0.0,
+        "recall": null,
+        "mrr": null,
+        "ndcg": null,
+        "lexical_stop": false
+      },
+      {
+        "stage": "hybrid_rerank",
+        "query": "pt-missing",
+        "language": "pt",
+        "answerable": false,
+        "status": "ok",
+        "peak_tree_rss_kib": 1186104,
+        "elapsed_ms": 1968.439,
+        "precision": 0.0,
+        "recall": null,
+        "mrr": null,
+        "ndcg": null,
+        "lexical_stop": false
+      },
+      {
+        "stage": "hybrid_rerank_nli",
+        "query": "pt-missing",
+        "language": "pt",
+        "answerable": false,
+        "status": "ok",
+        "peak_tree_rss_kib": 1185976,
+        "elapsed_ms": 2917.424,
+        "precision": 0.0,
+        "recall": null,
+        "mrr": null,
+        "ndcg": null,
+        "evidence": {
+          "support_correct": 0,
+          "support_proposed": 0,
+          "support_reference": 0,
+          "contradiction_correct": 0,
+          "contradiction_proposed": 0,
+          "contradiction_reference": 0,
+          "unavailable": false,
+          "abstained": true,
+          "unsupported_claims_accepted": 0,
+          "conflicts_correct": 0,
+          "conflicts_reference": 0
+        },
+        "lexical_stop": false
+      },
+      {
+        "stage": "adaptive_lexical_stop",
+        "query": "pt-missing",
+        "language": "pt",
+        "answerable": false,
+        "status": "ok",
+        "peak_tree_rss_kib": 1185804,
+        "elapsed_ms": 964.052,
+        "precision": 0.0,
+        "recall": null,
+        "mrr": null,
+        "ndcg": null,
+        "lexical_stop": false
+      }
+    ]
+  }
+}

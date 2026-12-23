@@ -73,8 +73,22 @@ def main():
                 from .pdf_page import read_page
 
                 result = read_page(job)
+            elif job["capability"] == "read_sheet":
+                from .sheet_window import read_sheet
+
+                result = read_sheet(job["inputs"])
+            elif job["capability"] == "image_signature":
+                from .image_signature import analyze
+
+                result = analyze(job["inputs"])
             elif (
-                job["capability"] in ("analyze_video", "media_info")
+                job["capability"]
+                in (
+                    "analyze_video",
+                    "media_info",
+                    "embed_acoustic",
+                    "detect_speech_activity",
+                )
                 or job.get("engine") == "vision-onnx-cpu"
             ):
                 from .media import analyze

@@ -1,0 +1,61 @@
+{
+  "corpus": [
+    ["pt-abertura", "pt", "horario", 2, "A piscina municipal abre às oito horas aos sábados."],
+    ["pt-entrada", "pt", "horario", 3, "A entrada sul é a única entrada acessível a cadeiras de rodas."],
+    ["pt-encerramento", "pt", "aviso-obras", 1, "A piscina municipal está encerrada aos sábados durante as obras."],
+    ["pt-bilhetes", "pt", "bilhetes", 1, "Os bilhetes para crianças custam dois euros. São vendidos na receção."],
+    ["pt-transporte", "pt", "transportes", 4, "A carreira 31 passa na paragem do mercado a cada vinte minutos."],
+    ["pt-biblioteca", "pt", "biblioteca", 1, "A biblioteca fecha às cinco às segundas-feiras."],
+    ["en-opening", "en", "schedule", 2, "The community pool opens at eight on Saturdays."],
+    ["en-entrance", "en", "schedule", 3, "Wheelchair users can enter by the south entrance only."],
+    ["en-closure", "en", "maintenance", 1, "The community pool does not open on Saturdays during repairs."],
+    ["en-tickets", "en", "tickets", 1, "A child ticket costs two euros and can be bought at the front desk."],
+    ["en-transport", "en", "transport", 4, "Bus route 31 calls at the market stop every twenty minutes."],
+    ["en-library", "en", "library", 1, "The library closes at five on Mondays."]
+  ],
+  "queries": [
+    {
+      "id": "pt-simple", "language": "pt", "query": "Onde é que se compram os bilhetes para crianças?",
+      "relevant": {"pt-bilhetes": 2, "en-tickets": 1},
+      "claims": [{"text": "Os bilhetes para crianças são vendidos na receção.", "support": ["pt-bilhetes", "en-tickets"], "contradiction": []}]
+    },
+    {
+      "id": "en-simple", "language": "en", "query": "When does the library close on Monday?",
+      "relevant": {"en-library": 2, "pt-biblioteca": 1},
+      "claims": [{"text": "The library closes at five on Mondays.", "support": ["en-library", "pt-biblioteca"], "contradiction": []}]
+    },
+    {
+      "id": "pt-complex", "language": "pt", "query": "Que entrada é acessível e qual é o preço para crianças?",
+      "relevant": {"pt-entrada": 2, "pt-bilhetes": 2, "en-entrance": 1, "en-tickets": 1},
+      "claims": [
+        {"text": "A entrada sul é acessível a cadeiras de rodas.", "support": ["pt-entrada", "en-entrance"], "contradiction": []},
+        {"text": "Os bilhetes para crianças custam dois euros.", "support": ["pt-bilhetes", "en-tickets"], "contradiction": []}
+      ]
+    },
+    {
+      "id": "en-conflict", "language": "en", "query": "Can I swim at the community pool at eight on Saturday during repairs?",
+      "relevant": {"en-opening": 2, "en-closure": 2, "pt-abertura": 1, "pt-encerramento": 1},
+      "claims": [{"text": "The community pool opens on Saturdays.", "support": ["en-opening", "pt-abertura"], "contradiction": ["en-closure", "pt-encerramento"]}]
+    },
+    {
+      "id": "pt-conflict", "language": "pt", "query": "Qual é o horário da piscina ao sábado durante as obras?",
+      "relevant": {"pt-abertura": 2, "pt-encerramento": 2, "en-opening": 1, "en-closure": 1},
+      "claims": [{"text": "A piscina municipal abre aos sábados.", "support": ["pt-abertura", "en-opening"], "contradiction": ["pt-encerramento", "en-closure"]}]
+    },
+    {
+      "id": "en-missing", "language": "en", "query": "Is the community pool heated in winter?",
+      "relevant": {},
+      "claims": [{"text": "The community pool is heated in winter.", "support": [], "contradiction": []}]
+    },
+    {
+      "id": "pt-missing", "language": "pt", "query": "Qual é o telefone da biblioteca?",
+      "relevant": {},
+      "claims": [{"text": "O telefone da biblioteca é 210 000 000.", "support": [], "contradiction": []}]
+    },
+    {
+      "id": "en-cross-lingual", "language": "en", "query": "How often does bus route 31 stop at the market?",
+      "relevant": {"en-transport": 2, "pt-transporte": 1},
+      "claims": [{"text": "Bus route 31 stops at the market every twenty minutes.", "support": ["en-transport", "pt-transporte"], "contradiction": []}]
+    }
+  ]
+}

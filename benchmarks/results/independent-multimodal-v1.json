@@ -1,0 +1,1359 @@
+{
+  "schema_version": 1,
+  "assets": {
+    "udhr-pt": [
+      "udhr-pt.ogg",
+      "5ae63cacc022e98c4f2564af646810983de280ba12f9442dacc054b04a35d0f6",
+      "https://commons.wikimedia.org/wiki/File:Universal_Declaration_of_Human_Rights_-_por_-_as_-_Art1.ogg"
+    ],
+    "udhr-en": [
+      "udhr-en.ogg",
+      "df4405833160eba107abf37021cfa46391e8284b1b26cee990bfb1068a3dbe44",
+      "https://commons.wikimedia.org/wiki/File:Universal_Declaration_of_Human_Rights_-_eng_-_ks_-_Article_1.ogg"
+    ],
+    "award-pt": [
+      "award-pt.webm",
+      "1ca4ff605c41a54a4f277f40a1fefe6f480b139beca5293062c8650b1031054d",
+      "https://commons.wikimedia.org/wiki/File:Comercial_Pr%C3%AAmio_AMAERJ_Patr%C3%ADcia_Acioli_de_Direitos_Humanos.webm"
+    ],
+    "apollo-en": [
+      "apollo-plaque.mpg",
+      "44b579abe18f3c1d4e87e0c840ee52f4b069c51bd0450a259b0fb0d1789128bc",
+      "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/video11.html"
+    ]
+  },
+  "speech": [
+    {
+      "status": "ok",
+      "elapsed_ms": 1169.048,
+      "peak_tree_rss_kib": 342568,
+      "errors": [],
+      "provenance": {
+        "model": "whisper-base",
+        "estimated_peak_mib": 2000,
+        "profile": {
+          "id": "whisper-base",
+          "task": "transcribe",
+          "language": "pt",
+          "revision": "ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66",
+          "status": "experimental",
+          "quality": {
+            "wer": 0.39186991869918697,
+            "words": 615,
+            "dataset": "FalAR test sample (pt-PT)"
+          },
+          "samples": 12,
+          "latency_ms": 2919.5,
+          "peak_kib": 379892
+        },
+        "source": "Systran/faster-whisper-base",
+        "engine": "ctranslate2-cpu",
+        "revision": "ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66",
+        "qualification": "experimental",
+        "dependencies": {},
+        "family": "speech",
+        "rejected": [],
+        "packages": {
+          "faster-whisper": "1.2.1",
+          "av": "18.1.1",
+          "ctranslate2": "4.9.4"
+        },
+        "compute_type": "int8",
+        "speech_decoding": "adaptive"
+      },
+      "source_id": "udhr-pt",
+      "reference_words": 29,
+      "word_edits": 10,
+      "wer": 0.3448275862068966,
+      "segments": 2
+    },
+    {
+      "status": "ok",
+      "elapsed_ms": 1307.612,
+      "peak_tree_rss_kib": 333508,
+      "errors": [],
+      "provenance": {
+        "model": "whisper-base",
+        "estimated_peak_mib": 2000,
+        "profile": {
+          "id": "whisper-base",
+          "task": "transcribe",
+          "language": "en",
+          "revision": "ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66",
+          "status": "experimental",
+          "quality": {
+            "wer": 0.0
+          },
+          "samples": 1,
+          "latency_ms": 1634,
+          "peak_kib": 344212
+        },
+        "source": "Systran/faster-whisper-base",
+        "engine": "ctranslate2-cpu",
+        "revision": "ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66",
+        "qualification": "experimental",
+        "dependencies": {},
+        "family": "speech",
+        "rejected": [],
+        "packages": {
+          "faster-whisper": "1.2.1",
+          "av": "18.1.1",
+          "ctranslate2": "4.9.4"
+        },
+        "compute_type": "int8",
+        "speech_decoding": "adaptive"
+      },
+      "source_id": "udhr-en",
+      "reference_words": 30,
+      "word_edits": 2,
+      "wer": 0.06666666666666667,
+      "segments": 3
+    }
+  ],
+  "video": [
+    {
+      "status": "ok",
+      "elapsed_ms": 15399.771,
+      "peak_tree_rss_kib": 566756,
+      "errors": [],
+      "provenance": {
+        "engine": "pyav",
+        "revision": "0.5.1",
+        "python": "3.12.13",
+        "components": {
+          "ocr": {
+            "id": "tesseract-fast",
+            "revision": "87416418657359cb625c412a48b6e1d6d41c29bd"
+          },
+          "transcribe": {
+            "id": "whisper-base",
+            "revision": "ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66"
+          },
+          "detect_objects": {
+            "id": "yolos-int8",
+            "revision": "4c9a10a995f309a4183e74e0f5e9963418e7462d"
+          },
+          "embed_image": {
+            "id": "clip-int8",
+            "revision": "6b7c523703ae26e39be4b03774966f8571c7f523"
+          }
+        },
+        "estimated_peak_mib": 4512,
+        "family": "vision",
+        "rejected": [],
+        "packages": {
+          "av": "18.1.1",
+          "onnxruntime": "1.32.0",
+          "faster-whisper": "1.2.1"
+        },
+        "ocr_language": "pt",
+        "video_sampling": "uniform",
+        "speech_decoding": "adaptive"
+      },
+      "source_id": "award-pt",
+      "sampling": "uniform",
+      "deduplicated": false,
+      "encoded_frames": 24,
+      "cuts": [
+        25.25
+      ],
+      "coverage": {
+        "sampling": {
+          "mode": "uniform",
+          "span_seconds": 27.788,
+          "limit": 24,
+          "first_skipped_at_limit": null,
+          "probes": 111,
+          "deduplicated": 0
+        },
+        "truncated": false,
+        "decoded": 666,
+        "last_probe": 27.5,
+        "metadata": {
+          "width": 1920,
+          "height": 1080,
+          "audio": true,
+          "codec": "libdav1d",
+          "duration": 27.788
+        },
+        "video_coverage": {
+          "start": 0.0,
+          "end": 27.749
+        }
+      },
+      "wall_seconds_per_video_minute": 33.251,
+      "time_links": 24,
+      "valid_time_links": 24,
+      "ocr_labels": [
+        {
+          "label": "reportagens jornalísticas",
+          "found": false
+        },
+        {
+          "label": "trabalhos acadêmicos",
+          "found": false
+        },
+        {
+          "label": "inscrições",
+          "found": true
+        },
+        {
+          "label": "amaerj",
+          "found": false
+        }
+      ],
+      "person_detection": {
+        "positive_frames": 14,
+        "negative_frames": 5,
+        "true_positive": 13,
+        "false_positive": 1
+      }
+    },
+    {
+      "status": "ok",
+      "elapsed_ms": 3632.706,
+      "peak_tree_rss_kib": 519200,
+      "errors": [],
+      "provenance": {
+        "engine": "pyav",
+        "revision": "0.5.1",
+        "python": "3.12.13",
+        "components": {
+          "ocr": {
+            "id": "tesseract-fast",
+            "revision": "87416418657359cb625c412a48b6e1d6d41c29bd"
+          },
+          "transcribe": {
+            "id": "whisper-base",
+            "revision": "ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66"
+          },
+          "detect_objects": {
+            "id": "yolos-int8",
+            "revision": "4c9a10a995f309a4183e74e0f5e9963418e7462d"
+          },
+          "embed_image": {
+            "id": "clip-int8",
+            "revision": "6b7c523703ae26e39be4b03774966f8571c7f523"
+          }
+        },
+        "estimated_peak_mib": 4512,
+        "family": "vision",
+        "rejected": [],
+        "packages": {
+          "av": "18.1.1",
+          "onnxruntime": "1.32.0",
+          "faster-whisper": "1.2.1"
+        },
+        "ocr_language": "pt",
+        "video_sampling": "scene",
+        "speech_decoding": "adaptive"
+      },
+      "source_id": "award-pt",
+      "sampling": "scene",
+      "deduplicated": false,
+      "encoded_frames": 2,
+      "cuts": [
+        25.25
+      ],
+      "coverage": {
+        "sampling": {
+          "mode": "scene",
+          "span_seconds": 27.788,
+          "limit": 24,
+          "first_skipped_at_limit": null,
+          "probes": 111,
+          "deduplicated": 0
+        },
+        "truncated": false,
+        "decoded": 666,
+        "last_probe": 27.5,
+        "metadata": {
+          "width": 1920,
+          "height": 1080,
+          "audio": true,
+          "codec": "libdav1d",
+          "duration": 27.788
+        },
+        "video_coverage": {
+          "start": 0.0,
+          "end": 27.749
+        }
+      },
+      "wall_seconds_per_video_minute": 7.844,
+      "time_links": 2,
+      "valid_time_links": 2,
+      "ocr_labels": [
+        {
+          "label": "reportagens jornalísticas",
+          "found": false
+        },
+        {
+          "label": "trabalhos acadêmicos",
+          "found": false
+        },
+        {
+          "label": "inscrições",
+          "found": false
+        },
+        {
+          "label": "amaerj",
+          "found": false
+        }
+      ],
+      "person_detection": {
+        "positive_frames": 1,
+        "negative_frames": 0,
+        "true_positive": 1,
+        "false_positive": 0
+      }
+    },
+    {
+      "status": "ok",
+      "elapsed_ms": 8521.571,
+      "peak_tree_rss_kib": 538056,
+      "errors": [],
+      "provenance": {
+        "engine": "pyav",
+        "revision": "0.5.1",
+        "python": "3.12.13",
+        "components": {
+          "ocr": {
+            "id": "tesseract-fast",
+            "revision": "87416418657359cb625c412a48b6e1d6d41c29bd"
+          },
+          "transcribe": {
+            "id": "whisper-base",
+            "revision": "ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66"
+          },
+          "detect_objects": {
+            "id": "yolos-int8",
+            "revision": "4c9a10a995f309a4183e74e0f5e9963418e7462d"
+          },
+          "embed_image": {
+            "id": "clip-int8",
+            "revision": "6b7c523703ae26e39be4b03774966f8571c7f523"
+          }
+        },
+        "estimated_peak_mib": 4512,
+        "family": "vision",
+        "rejected": [],
+        "packages": {
+          "av": "18.1.1",
+          "onnxruntime": "1.32.0",
+          "faster-whisper": "1.2.1"
+        },
+        "ocr_language": "pt",
+        "video_sampling": "adaptive",
+        "speech_decoding": "adaptive"
+      },
+      "source_id": "award-pt",
+      "sampling": "adaptive",
+      "deduplicated": false,
+      "encoded_frames": 12,
+      "cuts": [
+        25.25
+      ],
+      "coverage": {
+        "sampling": {
+          "mode": "adaptive",
+          "span_seconds": 27.788,
+          "limit": 24,
+          "first_skipped_at_limit": null,
+          "probes": 111,
+          "deduplicated": 0
+        },
+        "truncated": false,
+        "decoded": 666,
+        "last_probe": 27.5,
+        "metadata": {
+          "width": 1920,
+          "height": 1080,
+          "audio": true,
+          "codec": "libdav1d",
+          "duration": 27.788
+        },
+        "video_coverage": {
+          "start": 0.0,
+          "end": 27.749
+        }
+      },
+      "wall_seconds_per_video_minute": 18.4,
+      "time_links": 12,
+      "valid_time_links": 12,
+      "ocr_labels": [
+        {
+          "label": "reportagens jornalísticas",
+          "found": false
+        },
+        {
+          "label": "trabalhos acadêmicos",
+          "found": false
+        },
+        {
+          "label": "inscrições",
+          "found": true
+        },
+        {
+          "label": "amaerj",
+          "found": false
+        }
+      ],
+      "person_detection": {
+        "positive_frames": 7,
+        "negative_frames": 1,
+        "true_positive": 6,
+        "false_positive": 0
+      }
+    },
+    {
+      "status": "ok",
+      "elapsed_ms": 8486.789,
+      "peak_tree_rss_kib": 546768,
+      "errors": [],
+      "provenance": {
+        "engine": "pyav",
+        "revision": "0.5.1",
+        "python": "3.12.13",
+        "components": {
+          "ocr": {
+            "id": "tesseract-fast",
+            "revision": "87416418657359cb625c412a48b6e1d6d41c29bd"
+          },
+          "transcribe": {
+            "id": "whisper-base",
+            "revision": "ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66"
+          },
+          "detect_objects": {
+            "id": "yolos-int8",
+            "revision": "4c9a10a995f309a4183e74e0f5e9963418e7462d"
+          },
+          "embed_image": {
+            "id": "clip-int8",
+            "revision": "6b7c523703ae26e39be4b03774966f8571c7f523"
+          }
+        },
+        "estimated_peak_mib": 4512,
+        "family": "vision",
+        "rejected": [],
+        "packages": {
+          "av": "18.1.1",
+          "onnxruntime": "1.32.0",
+          "faster-whisper": "1.2.1"
+        },
+        "ocr_language": "pt",
+        "video_sampling": "adaptive",
+        "speech_decoding": "adaptive"
+      },
+      "source_id": "award-pt",
+      "sampling": "adaptive",
+      "deduplicated": true,
+      "encoded_frames": 12,
+      "cuts": [
+        25.25
+      ],
+      "coverage": {
+        "sampling": {
+          "mode": "adaptive",
+          "span_seconds": 27.788,
+          "limit": 24,
+          "first_skipped_at_limit": null,
+          "probes": 111,
+          "deduplicated": 0
+        },
+        "truncated": false,
+        "decoded": 666,
+        "last_probe": 27.5,
+        "metadata": {
+          "width": 1920,
+          "height": 1080,
+          "audio": true,
+          "codec": "libdav1d",
+          "duration": 27.788
+        },
+        "video_coverage": {
+          "start": 0.0,
+          "end": 27.749
+        }
+      },
+      "wall_seconds_per_video_minute": 18.325,
+      "time_links": 12,
+      "valid_time_links": 12,
+      "ocr_labels": [
+        {
+          "label": "reportagens jornalísticas",
+          "found": false
+        },
+        {
+          "label": "trabalhos acadêmicos",
+          "found": false
+        },
+        {
+          "label": "inscrições",
+          "found": true
+        },
+        {
+          "label": "amaerj",
+          "found": false
+        }
+      ],
+      "person_detection": {
+        "positive_frames": 7,
+        "negative_frames": 1,
+        "true_positive": 6,
+        "false_positive": 0
+      }
+    },
+    {
+      "status": "ok",
+      "elapsed_ms": 10543.247,
+      "peak_tree_rss_kib": 450972,
+      "errors": [],
+      "provenance": {
+        "engine": "pyav",
+        "revision": "0.5.1",
+        "python": "3.12.13",
+        "components": {
+          "ocr": {
+            "id": "tesseract-fast",
+            "revision": "87416418657359cb625c412a48b6e1d6d41c29bd"
+          },
+          "transcribe": {
+            "id": "whisper-base",
+            "revision": "ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66"
+          },
+          "detect_objects": {
+            "id": "yolos-int8",
+            "revision": "4c9a10a995f309a4183e74e0f5e9963418e7462d"
+          },
+          "embed_image": {
+            "id": "clip-int8",
+            "revision": "6b7c523703ae26e39be4b03774966f8571c7f523"
+          }
+        },
+        "estimated_peak_mib": 4512,
+        "family": "vision",
+        "rejected": [],
+        "packages": {
+          "av": "18.1.1",
+          "onnxruntime": "1.32.0",
+          "faster-whisper": "1.2.1"
+        },
+        "ocr_language": "en",
+        "video_sampling": "uniform",
+        "speech_decoding": "adaptive"
+      },
+      "source_id": "apollo-en",
+      "sampling": "uniform",
+      "deduplicated": false,
+      "encoded_frames": 24,
+      "cuts": [],
+      "coverage": {
+        "sampling": {
+          "mode": "uniform",
+          "span_seconds": 48.291341,
+          "limit": 24,
+          "first_skipped_at_limit": null,
+          "probes": 193,
+          "deduplicated": 0
+        },
+        "truncated": false,
+        "decoded": 1157,
+        "last_probe": 48.083,
+        "metadata": {
+          "width": 320,
+          "height": 240,
+          "audio": true,
+          "codec": "h264",
+          "duration": 48.291341
+        },
+        "video_coverage": {
+          "start": 0.083,
+          "end": 48.2914
+        }
+      },
+      "wall_seconds_per_video_minute": 13.1,
+      "time_links": 21,
+      "valid_time_links": 21,
+      "confirmed_static_camera": true
+    },
+    {
+      "status": "ok",
+      "elapsed_ms": 3230.968,
+      "peak_tree_rss_kib": 448992,
+      "errors": [],
+      "provenance": {
+        "engine": "pyav",
+        "revision": "0.5.1",
+        "python": "3.12.13",
+        "components": {
+          "ocr": {
+            "id": "tesseract-fast",
+            "revision": "87416418657359cb625c412a48b6e1d6d41c29bd"
+          },
+          "transcribe": {
+            "id": "whisper-base",
+            "revision": "ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66"
+          },
+          "detect_objects": {
+            "id": "yolos-int8",
+            "revision": "4c9a10a995f309a4183e74e0f5e9963418e7462d"
+          },
+          "embed_image": {
+            "id": "clip-int8",
+            "revision": "6b7c523703ae26e39be4b03774966f8571c7f523"
+          }
+        },
+        "estimated_peak_mib": 4512,
+        "family": "vision",
+        "rejected": [],
+        "packages": {
+          "av": "18.1.1",
+          "onnxruntime": "1.32.0",
+          "faster-whisper": "1.2.1"
+        },
+        "ocr_language": "en",
+        "video_sampling": "scene",
+        "speech_decoding": "adaptive"
+      },
+      "source_id": "apollo-en",
+      "sampling": "scene",
+      "deduplicated": false,
+      "encoded_frames": 1,
+      "cuts": [],
+      "coverage": {
+        "sampling": {
+          "mode": "scene",
+          "span_seconds": 48.291341,
+          "limit": 24,
+          "first_skipped_at_limit": null,
+          "probes": 193,
+          "deduplicated": 0
+        },
+        "truncated": false,
+        "decoded": 1157,
+        "last_probe": 48.083,
+        "metadata": {
+          "width": 320,
+          "height": 240,
+          "audio": true,
+          "codec": "h264",
+          "duration": 48.291341
+        },
+        "video_coverage": {
+          "start": 0.083,
+          "end": 48.2914
+        }
+      },
+      "wall_seconds_per_video_minute": 4.014,
+      "time_links": 1,
+      "valid_time_links": 1,
+      "confirmed_static_camera": true
+    },
+    {
+      "status": "ok",
+      "elapsed_ms": 6427.558,
+      "peak_tree_rss_kib": 442324,
+      "errors": [],
+      "provenance": {
+        "engine": "pyav",
+        "revision": "0.5.1",
+        "python": "3.12.13",
+        "components": {
+          "ocr": {
+            "id": "tesseract-fast",
+            "revision": "87416418657359cb625c412a48b6e1d6d41c29bd"
+          },
+          "transcribe": {
+            "id": "whisper-base",
+            "revision": "ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66"
+          },
+          "detect_objects": {
+            "id": "yolos-int8",
+            "revision": "4c9a10a995f309a4183e74e0f5e9963418e7462d"
+          },
+          "embed_image": {
+            "id": "clip-int8",
+            "revision": "6b7c523703ae26e39be4b03774966f8571c7f523"
+          }
+        },
+        "estimated_peak_mib": 4512,
+        "family": "vision",
+        "rejected": [],
+        "packages": {
+          "av": "18.1.1",
+          "onnxruntime": "1.32.0",
+          "faster-whisper": "1.2.1"
+        },
+        "ocr_language": "en",
+        "video_sampling": "adaptive",
+        "speech_decoding": "adaptive"
+      },
+      "source_id": "apollo-en",
+      "sampling": "adaptive",
+      "deduplicated": false,
+      "encoded_frames": 12,
+      "cuts": [],
+      "coverage": {
+        "sampling": {
+          "mode": "adaptive",
+          "span_seconds": 48.291341,
+          "limit": 24,
+          "first_skipped_at_limit": null,
+          "probes": 193,
+          "deduplicated": 0
+        },
+        "truncated": false,
+        "decoded": 1157,
+        "last_probe": 48.083,
+        "metadata": {
+          "width": 320,
+          "height": 240,
+          "audio": true,
+          "codec": "h264",
+          "duration": 48.291341
+        },
+        "video_coverage": {
+          "start": 0.083,
+          "end": 48.2914
+        }
+      },
+      "wall_seconds_per_video_minute": 7.986,
+      "time_links": 9,
+      "valid_time_links": 9,
+      "confirmed_static_camera": true
+    },
+    {
+      "status": "ok",
+      "elapsed_ms": 6368.426,
+      "peak_tree_rss_kib": 439856,
+      "errors": [],
+      "provenance": {
+        "engine": "pyav",
+        "revision": "0.5.1",
+        "python": "3.12.13",
+        "components": {
+          "ocr": {
+            "id": "tesseract-fast",
+            "revision": "87416418657359cb625c412a48b6e1d6d41c29bd"
+          },
+          "transcribe": {
+            "id": "whisper-base",
+            "revision": "ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66"
+          },
+          "detect_objects": {
+            "id": "yolos-int8",
+            "revision": "4c9a10a995f309a4183e74e0f5e9963418e7462d"
+          },
+          "embed_image": {
+            "id": "clip-int8",
+            "revision": "6b7c523703ae26e39be4b03774966f8571c7f523"
+          }
+        },
+        "estimated_peak_mib": 4512,
+        "family": "vision",
+        "rejected": [],
+        "packages": {
+          "av": "18.1.1",
+          "onnxruntime": "1.32.0",
+          "faster-whisper": "1.2.1"
+        },
+        "ocr_language": "en",
+        "video_sampling": "adaptive",
+        "speech_decoding": "adaptive"
+      },
+      "source_id": "apollo-en",
+      "sampling": "adaptive",
+      "deduplicated": true,
+      "encoded_frames": 12,
+      "cuts": [],
+      "coverage": {
+        "sampling": {
+          "mode": "adaptive",
+          "span_seconds": 48.291341,
+          "limit": 24,
+          "first_skipped_at_limit": null,
+          "probes": 193,
+          "deduplicated": 0
+        },
+        "truncated": false,
+        "decoded": 1157,
+        "last_probe": 48.083,
+        "metadata": {
+          "width": 320,
+          "height": 240,
+          "audio": true,
+          "codec": "h264",
+          "duration": 48.291341
+        },
+        "video_coverage": {
+          "start": 0.083,
+          "end": 48.2914
+        }
+      },
+      "wall_seconds_per_video_minute": 7.913,
+      "time_links": 9,
+      "valid_time_links": 9,
+      "confirmed_static_camera": true
+    }
+  ],
+  "evaluation_batch": "a630d47a2046191c243c",
+  "mcp_temporal_filter_cases": 2,
+  "rows": {
+    "independent_text": 21,
+    "independent_visual": 24
+  },
+  "samples": [
+    {
+      "recall": 0.25,
+      "precision": 0.3333333333333333,
+      "mrr": 1.0,
+      "ndcg": 0.46927872602275644,
+      "rank_one": true,
+      "rank_one_label": null,
+      "query_label": "award",
+      "rank_one_time": null,
+      "candidate_count": 3,
+      "arm": "e5_hybrid",
+      "elapsed_ms": 117.781,
+      "record_found": true,
+      "frame_in_reference_interval": false
+    },
+    {
+      "recall": 0.5,
+      "precision": 0.6666666666666666,
+      "mrr": 0.5,
+      "ndcg": 0.5307212739772434,
+      "rank_one": false,
+      "rank_one_label": null,
+      "query_label": "award",
+      "rank_one_time": 12.5,
+      "candidate_count": 3,
+      "arm": "clip_dense",
+      "elapsed_ms": 103.866,
+      "record_found": false,
+      "frame_in_reference_interval": true
+    },
+    {
+      "recall": 0.5,
+      "precision": 0.6666666666666666,
+      "mrr": 1.0,
+      "ndcg": 0.7039180890341347,
+      "rank_one": true,
+      "rank_one_label": null,
+      "query_label": "award",
+      "rank_one_time": null,
+      "candidate_count": 3,
+      "arm": "mixed",
+      "elapsed_ms": 206.164,
+      "record_found": true,
+      "frame_in_reference_interval": true
+    },
+    {
+      "recall": 0.07692307692307693,
+      "precision": 0.3333333333333333,
+      "mrr": 1.0,
+      "ndcg": 0.46927872602275644,
+      "rank_one": true,
+      "rank_one_label": null,
+      "query_label": "apollo",
+      "rank_one_time": null,
+      "candidate_count": 3,
+      "arm": "e5_hybrid",
+      "elapsed_ms": 73.797,
+      "record_found": true,
+      "frame_in_reference_interval": false
+    },
+    {
+      "recall": 0.23076923076923078,
+      "precision": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "rank_one": true,
+      "rank_one_label": null,
+      "query_label": "apollo",
+      "rank_one_time": 8.583,
+      "candidate_count": 3,
+      "arm": "clip_dense",
+      "elapsed_ms": 71.494,
+      "record_found": false,
+      "frame_in_reference_interval": true
+    },
+    {
+      "recall": 0.15384615384615385,
+      "precision": 0.6666666666666666,
+      "mrr": 1.0,
+      "ndcg": 0.7039180890341347,
+      "rank_one": true,
+      "rank_one_label": null,
+      "query_label": "apollo",
+      "rank_one_time": null,
+      "candidate_count": 3,
+      "arm": "mixed",
+      "elapsed_ms": 183.109,
+      "record_found": true,
+      "frame_in_reference_interval": true
+    }
+  ],
+  "reviews": [
+    {
+      "case": "award",
+      "video_derivative_to_record_at_1": true,
+      "status": "ok",
+      "elapsed_ms": 2465.242,
+      "temporal_hits": 2,
+      "rerank": {
+        "status": "ok",
+        "provenance": {
+          "model": "mmarco-minilm",
+          "estimated_peak_mib": 2000,
+          "profile": {
+            "status": "experimental",
+            "quality": null,
+            "latency_ms": null,
+            "peak_kib": null,
+            "samples": 0
+          },
+          "source": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+          "engine": "onnx-cpu",
+          "revision": "1427fd652930e4ba29e8149678df786c240d8825",
+          "qualification": "experimental",
+          "dependencies": {},
+          "family": "retrieval",
+          "rejected": [],
+          "packages": {
+            "onnxruntime": "1.32.0",
+            "tokenizers": "0.22.2"
+          }
+        },
+        "elapsed_ms": 1159,
+        "peak_tree_rss_kib": 1186396
+      },
+      "nli": {
+        "status": "ok",
+        "provenance": {
+          "model": "nli-minilm",
+          "estimated_peak_mib": 1800,
+          "profile": {
+            "status": "experimental",
+            "quality": null,
+            "latency_ms": null,
+            "peak_kib": null,
+            "samples": 0
+          },
+          "source": "MoritzLaurer/multilingual-MiniLMv2-L6-mnli-xnli",
+          "engine": "onnx-cpu",
+          "revision": "0a71e92a985b6e1ad1828cf67ce9c459639c1dca",
+          "qualification": "experimental",
+          "dependencies": {},
+          "family": "language",
+          "rejected": [],
+          "packages": {
+            "onnxruntime": "1.32.0",
+            "tokenizers": "0.22.2"
+          }
+        },
+        "elapsed_ms": 966,
+        "peak_tree_rss_kib": 1145128,
+        "excluded_candidates": [
+          "54e1ca351d23c23f631fdda4a28f4e850738a852af7955de527c68f01c8e6858:frame-20.0000:0",
+          "54e1ca351d23c23f631fdda4a28f4e850738a852af7955de527c68f01c8e6858:frame-17.5000:0"
+        ]
+      },
+      "claims": [
+        {
+          "id": "stated",
+          "status": "documentary_support",
+          "checked_derivations": [
+            "ocr",
+            "structured_record"
+          ]
+        },
+        {
+          "id": "unknown",
+          "status": "insufficient_evidence",
+          "checked_derivations": [
+            "ocr",
+            "structured_record"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "apollo",
+      "video_derivative_to_record_at_1": true,
+      "status": "ok",
+      "elapsed_ms": 2236.963,
+      "temporal_hits": 2,
+      "rerank": {
+        "status": "ok",
+        "provenance": {
+          "model": "mmarco-minilm",
+          "estimated_peak_mib": 2000,
+          "profile": {
+            "status": "experimental",
+            "quality": null,
+            "latency_ms": null,
+            "peak_kib": null,
+            "samples": 0
+          },
+          "source": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+          "engine": "onnx-cpu",
+          "revision": "1427fd652930e4ba29e8149678df786c240d8825",
+          "qualification": "experimental",
+          "dependencies": {},
+          "family": "retrieval",
+          "rejected": [],
+          "packages": {
+            "onnxruntime": "1.32.0",
+            "tokenizers": "0.22.2"
+          }
+        },
+        "elapsed_ms": 1032,
+        "peak_tree_rss_kib": 1186132
+      },
+      "nli": {
+        "status": "ok",
+        "provenance": {
+          "model": "nli-minilm",
+          "estimated_peak_mib": 1800,
+          "profile": {
+            "status": "experimental",
+            "quality": null,
+            "latency_ms": null,
+            "peak_kib": null,
+            "samples": 0
+          },
+          "source": "MoritzLaurer/multilingual-MiniLMv2-L6-mnli-xnli",
+          "engine": "onnx-cpu",
+          "revision": "0a71e92a985b6e1ad1828cf67ce9c459639c1dca",
+          "qualification": "experimental",
+          "dependencies": {},
+          "family": "language",
+          "rejected": [],
+          "packages": {
+            "onnxruntime": "1.32.0",
+            "tokenizers": "0.22.2"
+          }
+        },
+        "elapsed_ms": 939,
+        "peak_tree_rss_kib": 1144344,
+        "excluded_candidates": [
+          "a5fe34af1e3274540be33a5d2fd835b6f86bb63c6af50b8e5b90dbf08232d2d1:frame-8.5830:0",
+          "a5fe34af1e3274540be33a5d2fd835b6f86bb63c6af50b8e5b90dbf08232d2d1:frame-46.8330:0"
+        ]
+      },
+      "claims": [
+        {
+          "id": "stated",
+          "status": "documentary_support",
+          "checked_derivations": [
+            "structured_record",
+            "transcript"
+          ]
+        },
+        {
+          "id": "unknown",
+          "status": "insufficient_evidence",
+          "checked_derivations": [
+            "structured_record",
+            "transcript"
+          ]
+        }
+      ]
+    }
+  ],
+  "cut_study": [
+    {
+      "source_id": "award-pt",
+      "threshold": 0.08,
+      "cuts": [
+        1.5,
+        2.25,
+        3.0,
+        3.75,
+        7.75,
+        10.25,
+        16.75,
+        23.0,
+        25.25
+      ],
+      "annotated_windows": [
+        [
+          16.0,
+          17.0
+        ],
+        [
+          22.5,
+          23.5
+        ],
+        [
+          24.5,
+          25.5
+        ]
+      ],
+      "matched_windows": 3,
+      "extraneous_detections": 6
+    },
+    {
+      "source_id": "award-pt",
+      "threshold": 0.16,
+      "cuts": [
+        16.75,
+        23.0,
+        25.25
+      ],
+      "annotated_windows": [
+        [
+          16.0,
+          17.0
+        ],
+        [
+          22.5,
+          23.5
+        ],
+        [
+          24.5,
+          25.5
+        ]
+      ],
+      "matched_windows": 3,
+      "extraneous_detections": 0
+    },
+    {
+      "source_id": "award-pt",
+      "threshold": 0.2,
+      "cuts": [
+        25.25
+      ],
+      "annotated_windows": [
+        [
+          16.0,
+          17.0
+        ],
+        [
+          22.5,
+          23.5
+        ],
+        [
+          24.5,
+          25.5
+        ]
+      ],
+      "matched_windows": 1,
+      "extraneous_detections": 0
+    },
+    {
+      "source_id": "apollo-en",
+      "threshold": 0.08,
+      "cuts": [],
+      "annotated_windows": [],
+      "matched_windows": 0,
+      "extraneous_detections": 0
+    },
+    {
+      "source_id": "apollo-en",
+      "threshold": 0.16,
+      "cuts": [],
+      "annotated_windows": [],
+      "matched_windows": 0,
+      "extraneous_detections": 0
+    },
+    {
+      "source_id": "apollo-en",
+      "threshold": 0.2,
+      "cuts": [],
+      "annotated_windows": [],
+      "matched_windows": 0,
+      "extraneous_detections": 0
+    }
+  ],
+  "admission": {
+    "solo": [
+      {
+        "source_id": "udhr-pt",
+        "status": "ok",
+        "errors": [],
+        "elapsed_ms": 1056.525,
+        "peak_tree_rss_kib": 341968
+      },
+      {
+        "source_id": "udhr-en",
+        "status": "ok",
+        "errors": [],
+        "elapsed_ms": 1257.5,
+        "peak_tree_rss_kib": 334160
+      }
+    ],
+    "pairs": [
+      [
+        {
+          "source_id": "udhr-pt",
+          "status": "error",
+          "errors": [
+            "busy"
+          ],
+          "elapsed_ms": 2.042,
+          "peak_tree_rss_kib": null
+        },
+        {
+          "source_id": "udhr-en",
+          "status": "ok",
+          "errors": [],
+          "elapsed_ms": 1342.107,
+          "peak_tree_rss_kib": 333600
+        }
+      ],
+      [
+        {
+          "source_id": "udhr-pt",
+          "status": "error",
+          "errors": [
+            "busy"
+          ],
+          "elapsed_ms": 1.166,
+          "peak_tree_rss_kib": null
+        },
+        {
+          "source_id": "udhr-en",
+          "status": "ok",
+          "errors": [],
+          "elapsed_ms": 1272.106,
+          "peak_tree_rss_kib": 334372
+        }
+      ],
+      [
+        {
+          "source_id": "udhr-pt",
+          "status": "error",
+          "errors": [
+            "busy"
+          ],
+          "elapsed_ms": 0.675,
+          "peak_tree_rss_kib": null
+        },
+        {
+          "source_id": "udhr-en",
+          "status": "ok",
+          "errors": [],
+          "elapsed_ms": 1238.19,
+          "peak_tree_rss_kib": 333976
+        }
+      ]
+    ],
+    "policy": {
+      "version": 1,
+      "risk": "standard",
+      "minimum_quality": "experimental",
+      "profile": "adaptive",
+      "fingerprint": null,
+      "exclude": [],
+      "exclude_models": [],
+      "max_seconds": 100,
+      "max_mib": 6144,
+      "max_threads": 2,
+      "max_steps": 64,
+      "max_vram_mib": 0,
+      "include_intermediate": false,
+      "include_image_text": false
+    }
+  },
+  "cpu_admission_repeat_gpu": {
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "scope": "device-wide samples collected around a repeated CPU admission study",
+    "sample_interval_ms": 250,
+    "samples": 56,
+    "minimum_memory_mib": 2,
+    "maximum_memory_mib": 2,
+    "maximum_utilization_pct": 0,
+    "repeated_admission": {
+      "solo": [
+        {
+          "source_id": "udhr-pt",
+          "status": "ok",
+          "errors": [],
+          "elapsed_ms": 1027.489,
+          "peak_tree_rss_kib": 340920
+        },
+        {
+          "source_id": "udhr-en",
+          "status": "ok",
+          "errors": [],
+          "elapsed_ms": 1369.015,
+          "peak_tree_rss_kib": 335256
+        }
+      ],
+      "pairs": [
+        [
+          {
+            "source_id": "udhr-pt",
+            "status": "error",
+            "errors": [
+              "busy"
+            ],
+            "elapsed_ms": 1.634,
+            "peak_tree_rss_kib": null
+          },
+          {
+            "source_id": "udhr-en",
+            "status": "ok",
+            "errors": [],
+            "elapsed_ms": 1423.93,
+            "peak_tree_rss_kib": 335608
+          }
+        ],
+        [
+          {
+            "source_id": "udhr-pt",
+            "status": "error",
+            "errors": [
+              "busy"
+            ],
+            "elapsed_ms": 1.839,
+            "peak_tree_rss_kib": null
+          },
+          {
+            "source_id": "udhr-en",
+            "status": "ok",
+            "errors": [],
+            "elapsed_ms": 1417.758,
+            "peak_tree_rss_kib": 334336
+          }
+        ],
+        [
+          {
+            "source_id": "udhr-pt",
+            "status": "ok",
+            "errors": [],
+            "elapsed_ms": 1162.289,
+            "peak_tree_rss_kib": 341524
+          },
+          {
+            "source_id": "udhr-en",
+            "status": "error",
+            "errors": [
+              "busy"
+            ],
+            "elapsed_ms": 3.092,
+            "peak_tree_rss_kib": null
+          }
+        ]
+      ],
+      "policy": {
+        "version": 1,
+        "risk": "standard",
+        "minimum_quality": "experimental",
+        "profile": "adaptive",
+        "fingerprint": null,
+        "exclude": [],
+        "exclude_models": [],
+        "max_seconds": 100,
+        "max_mib": 6144,
+        "max_threads": 2,
+        "max_steps": 64,
+        "max_vram_mib": 0,
+        "include_intermediate": false,
+        "include_image_text": false
+      }
+    }
+  }
+}

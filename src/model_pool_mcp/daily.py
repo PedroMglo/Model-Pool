@@ -48,6 +48,7 @@ from .search import (
     verify_claim,
 )
 from .service import execution_slot
+from .source_context import validate_source_options, worker_location
 
 
 class Run:
@@ -199,34 +200,7 @@ class Run:
                 and "verify_claim" not in goals
             ):
                 require(set(self.d.arguments) == {data.query}, "conflict")
-        if data.page_order == "rows":
-            require(
-                self.ext == "pdf"
-                and len(self.sources) == 1
-                and list(self.explicit or self.d.goals) in (["read_page"], ["read"])
-                and not self.image_text,
-                "unsupported_combination",
-            )
-        if data.invoice_currency is not None:
-            require(
-                "invoice" in (self.explicit or self.d.goals), "unsupported_combination"
-            )
-        if data.table_summary is not None:
-            require(
-                (self.explicit or self.d.goals) == ["stats"]
-                and len(self.sources) == 1
-                and self.ext in ("csv", "tsv")
-                and self.stream is not None
-                and not (data.values or data.matrix),
-                "unsupported_combination",
-            )
-            require(
-                not re.search(
-                    r"[<>=]|\b(?:group\w* by|agrupa\w* por|filtr\w*|filter\w*|top|where|onde|sort\w*|ordena\w*)\b",
-                    self.d.positive,
-                ),
-                "conflicting_sources",
-            )
+        validate_source_options(self, data)
         if data.scenario_bounds is not None or data.alert_costs is not None:
             require(
                 bool(
@@ -654,8 +628,10 @@ class Run:
                 self.trace.check(charge=cap)
         if self.stream and cap in (
             "ocr",
+            "read_sheet",
             "analyze_document",
             "embed_image",
+            "image_signature",
             "detect_objects",
         ):
             changes["file_b64"] = self.encoded
@@ -675,7 +651,7 @@ class Run:
             tasks = (options or {}).get(
                 "tasks",
                 ["ocr", "transcribe", "detect_objects"]
-                + (["embed_image"] if data.query else []),
+                + (["embed_image"] if data.query or data.video_embeddings else []),
             )
             options = {
                 **(options or {}),
@@ -763,81 +739,9 @@ class Run:
             )
         if cap == "verify_claim" and getattr(self, "passage_index", None) is not None:
             op["provenance"]["passage_index"] = self.passage_index
-        location = {"page": data.page} if cap == "read_page" else {}
-        if cap in ("classify", "classify_intent"):
-            location = {
-                "template_language": "pt" if lang == "pt" else "en",
-                "alternatives": len(result["labels"]),
-            }
-            if cap == "classify_intent":
-                location["abstained"] = result["abstained"]
-        if candidate_indices is not None:
-            location["candidate_indices"] = candidate_indices
-        if (
-            cap == "embed"
-            and (options or {}).get("candidates")
-            and "fragment_counts" in result
-        ):
-            location["fragment_counts"] = result["fragment_counts"]
-        if cap == "read_page" and data.page_order == "rows":
-            op["provenance"]["page_order"] = "rows"
-            location["row_count"] = len(result["rows"])
-        if cap == "detect_anomalies" and data.anomaly_windows:
-            location["window_sizes"] = result["window_sizes"]
-        if cap == "embed" and data.embedding_batches:
-            location["batch_sizes"] = result["batch_sizes"]
-            location["texts"] = len(result["vectors"])
-        if cap == "embed" and "additional_passages" in (options or {}):
-            location["passages"] = len(result["vectors"])
-            if self.data.alignment_mode == "record_review":
-                location.update(
-                    role=key[-2], lines=list(key[-1]), first_line=key[-1][0]
-                )
-            elif self.data.alignment_records or self.data.alignment_unit == "line":
-                # Alignment cache keys end with the zero-based passage offset.
-                location["first_line"] = key[-1] + 1
-            if "fragment_counts" in result:
-                location["fragment_counts"] = result["fragment_counts"]
-            op["provenance"]["representation_id"] = result["representation_id"]
-        if cap == "transcribe":
-            location["intervals"] = [[s["start"], s["end"]] for s in result["segments"]]
-        if cap == "analyze_video":
-            location["timestamps"] = [e["at"] for e in result["events"]]
-            location["intervals"] = [
-                [s["start"], s["end"]] for s in result.get("transcribed", [])
-            ]
-        if cap == "detect_objects":
-            location["regions"] = [x["cxcywh"] for x in result["objects"]]
-        if cap == "analyze_document":
-            location["tables"] = result["tables"]
-            if result.get("undecoded_formula_markers"):
-                location["undecoded_formula_markers"] = result[
-                    "undecoded_formula_markers"
-                ]
-        if cap == "forecast":
-            location["observations"] = len(data.values)
-            if "selection" in result:
-                location["validation_origins"] = result["selection"]["origins"]
-            if data.alert_costs:
-                location["cost_source"] = "inputs.alert_costs"
-                location["validation_origins"] = result["alert_selection"]["origins"]
-            if data.scenario_bounds is not None:
-                location["scenario_source"] = "inputs.scenario_bounds"
-            if self.history_window:
-                location.update(self.history_window)
-        if cap == "extract_entities" and "text_count" in result:
-            location["batch_sizes"] = result["batch_sizes"]
-            location["texts"] = result["text_count"]
-            location["spans"] = [
-                [item["text_index"], item["start"], item["end"]]
-                for item in result["entities"]
-            ]
-        if cap == "verify_claim" and "passage_indices" in op["provenance"]:
-            location["passage_indices"] = op["provenance"]["passage_indices"]
-        elif cap == "verify_claim" and data.claim_pairs:
-            location["pair_indices"] = list(range(len(data.claim_pairs)))
-        elif cap == "verify_claim":
-            location["passage_index"] = getattr(self, "passage_index", None)
+        location = worker_location(
+            self, op, cap, result, data, lang, candidate_indices, options, key
+        )
         upstream = (
             self.deps
             if cap
@@ -1019,6 +923,12 @@ class Run:
         return result
 
     def numbers(self, goal):
+        if goal == "rows" and self.data.record_window is not None:
+            from .table_summary import project_records
+
+            return project_records(
+                self.stream, self.ext, self.data.record_window, self.trace.check
+            )
         if goal == "stats" and self.data.table_summary is not None:
             from .table_summary import summarize
 
@@ -1160,6 +1070,7 @@ class Run:
         if goal in (
             "read_page",
             "analyze_video",
+            "embed_visual_query",
             "embed_code",
             "detect_anomalies",
             "classify_intent",
@@ -1171,6 +1082,8 @@ class Run:
                 changes["page"] = self.d.page
             if goal == "analyze_video":
                 require(ext in VIDEO, "file")
+            if goal == "embed_visual_query":
+                require(data.query and data.query.strip() and not ext, "missing_inputs")
             if goal == "embed_code":
                 require(data.texts and data.embedding_role, "missing_inputs")
             if goal == "classify_intent":
@@ -1251,6 +1164,18 @@ class Run:
             if goal == "visual":
                 events.sort(key=lambda e: -e[field])
             return {**common, "events": events}
+        if goal == "detect_speech_activity":
+            require(ext in AUDIO | VIDEO, "file")
+            return self.worker(goal, stream=True)
+        if goal == "image_signature":
+            require(ext in IMAGE and not data.query, "unsupported_combination")
+            return self.worker(goal)
+        if goal == "read_sheet":
+            require(ext == "xlsx", "file")
+            return self.worker(goal)
+        if goal == "embed_acoustic":
+            require(ext in AUDIO | VIDEO, "file")
+            return self.worker(goal, stream=True)
         if goal in ("objects", "visual", "transcribe"):
             require(ext in (AUDIO if goal == "transcribe" else IMAGE), "file")
             result = self.worker(
@@ -1511,8 +1436,12 @@ class Run:
     def may_load_model(self, cap):
         if cap == "read_page":
             return "ocr" not in self.denied and self.data.page_order != "rows"
+        if cap == "embed_acoustic":
+            return self.data.acoustic_representation == "encoder_mean"
         return FAMILY.get(cap) != "exact" and cap not in (
             "media_info",
+            "read_sheet",
+            "image_signature",
             "count_pages",
             "inspect_python",
             "inspect_code",
@@ -1539,6 +1468,14 @@ class Run:
             }
         if self.data.invoice_currency is not None:
             plan["invoice_currency"] = self.data.invoice_currency
+        if self.data.record_window is not None:
+            spec = self.data.record_window
+            plan["record_window"] = {
+                "columns": spec.columns,
+                "filter_columns": sorted(spec.equals),
+                "first_record": spec.first_record,
+                "record_count": spec.record_count,
+            }
         if self.data.table_summary is not None:
             spec = self.data.table_summary
             plan["table_summary"] = {
@@ -1885,6 +1822,11 @@ class Run:
                             if self.data.literal_with:
                                 provenance.update(plan["literal_lookup"])
                                 location = result["matches"][0]
+                            if self.data.record_window is not None:
+                                location = {"records": result["records"]}
+                                provenance.update(
+                                    method="streaming_projection", **plan["record_window"]
+                                )
                             if self.data.table_summary is not None:
                                 location = {"records": result["scanned"]}
                                 provenance.update(

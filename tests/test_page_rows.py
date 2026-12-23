@@ -53,7 +53,7 @@ class PageRows(unittest.TestCase):
 
     def test_plan_and_exclusions(self):
         self.assertEqual(Inputs().page_order, "native")
-        self.assertEqual(contracts()["read_page"]["page_order"], ["native", "rows"])
+        self.assertEqual(contracts()["read_page"]["page_order"], ["native", "rows", "scan"])
         with self.assertRaises(ValueError):
             Inputs(page_order="auto")
 

@@ -22,7 +22,7 @@ class Vision:
 
         folder = Path(directory)
         self.config = json.loads((folder / "preprocessor_config.json").read_text())
-        self.clip = task == "embed_image"
+        self.clip = task in ("embed_image", "embed_visual_query")
         opts = rt.SessionOptions()
         opts.intra_op_num_threads = threads
         opts.inter_op_num_threads = 1
@@ -49,7 +49,8 @@ class Vision:
             )
         if not self.clip:
             self.labels = json.loads((folder / "config.json").read_text())["id2label"]
-        self.model = session("vision_" if self.clip else "")
+        if task != "embed_visual_query":
+            self.model = session("vision_" if self.clip else "")
 
     def __call__(self, image):
         c = self.config

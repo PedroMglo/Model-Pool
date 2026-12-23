@@ -6,9 +6,14 @@ from mcp.server.fastmcp import FastMCP
 from mcp.server.fastmcp.exceptions import ToolError
 from pydantic import ValidationError
 
+from .chunking import chunk
 from .contracts import AskRequest, Inputs, Policy, PoolError, Request
+from .knowledge import ProviderRegistry, compose, encode_chunks
+from .knowledge_contracts import ChunkRequest, EncodeChunksRequest, KnowledgeRequest
+from .media_evidence import MediaEvidenceRequest, observe_media
 from .policy import consumer_scope
 from .service import discover, execute, get_int
+from .source_question import FORMATS, SOURCE_LIMITS, SourceQuestion, ask_sources
 
 
 class PoolServer(FastMCP):
@@ -145,6 +150,7 @@ class SessionTiming:
 
 
 _timing = None
+_retrieval = ProviderRegistry()
 
 
 @mcp.tool()
@@ -199,6 +205,51 @@ def capabilities() -> dict[str, Any]:
     # A local administrator may inspect the store through the CLI. Even an
     # unscoped stdio client only needs the availability of its providers.
     out = {**discover(), "storage_path": None}
+    out["knowledge"] = {
+        "schema_version": 1,
+        "qualification": "experimental",
+        "tools": ["chunk_v1", "embed_chunks_v1", "knowledge_v1", "observe_media_v1", "ask_sources_v1"],
+        "source_questions": {
+            "input": "Distinct, short-lived file grants only",
+            "formats": sorted(FORMATS),
+            "limits": SOURCE_LIMITS,
+            "strategies": ["lexical", "hybrid"],
+            "selection": ["shared", "per_source"],
+            "required_terms": "Optional literals must share a returned text chunk and its section in the selected source. require_unique requests exactly one matching chunk.",
+            "output": "Ranked evidence, separate visual leads and coverage gaps",
+        },
+        "modes": ["consumer", "provider"],
+        "consumer_inputs": ["rankings", "collections"],
+        "selection": ["ranked", "distinct_parents"],
+        "follow_references": {
+            "mode": "opt_in",
+            "scope": "One dense provider or one supplied collection, original filters retained",
+            "max_hops": 1,
+            "max_seeds": 2,
+            "max_targets": 4,
+            "max_per_target": 2,
+            "collection_pool": 16,
+        },
+        "fusion": ["same_space", "independent_rankings"],
+        "evidence": {
+            "optional": ["rerank", "claims", "entity_labels", "requirements", "temporal_alignment", "quantities"],
+            "quantities": "Versioned, exact decimal fields in one explicit unit across distinct sources",
+            "claim_scope": "Exact candidate, offset, quote and optional source revision",
+            "temporal_scope": "One source, document, revision and clock per alignment",
+            "nli_media": ["ocr", "transcript"],
+        },
+        "limits": {
+            "provider_searches": 4,
+            "collections": 4,
+            "collection_values": 65536,
+            "candidate_limit": 16,
+            "claims": 4,
+            "quantities": 8,
+            "chunks_per_batch": 64,
+            "segments_per_chunk_request": 64,
+        },
+        "providers": _retrieval.discover(),
+    }
     if _timing is not None:
         out["session_timing"] = {
             "capability": "rerank",
@@ -303,6 +354,61 @@ async def specialized(request: Request) -> dict[str, Any]:
     return await analyze(request)
 
 
+@mcp.tool()
+def chunk_v1(request: ChunkRequest) -> dict[str, Any]:
+    """Segment caller-provided regions and preserve exact source offsets."""
+    try:
+        return chunk(request)
+    except PoolError as exc:
+        return _knowledge_error(exc)
+
+
+async def _knowledge_call(func, *args):
+    import asyncio
+    import threading
+
+    cancelled = threading.Event()
+    try:
+        return await asyncio.to_thread(func, *args, cancelled=cancelled)
+    except asyncio.CancelledError:
+        cancelled.set()
+        raise
+    except PoolError as exc:
+        return _knowledge_error(exc)
+
+
+def _knowledge_error(exc):
+    return {
+        "schema_version": 1,
+        "status": "error",
+        "errors": [{"code": exc.code, "message": str(exc)}],
+    }
+
+
+@mcp.tool()
+async def embed_chunks_v1(request: EncodeChunksRequest) -> dict[str, Any]:
+    """Encode source-linked chunks in one admitted worker in a versioned vector space."""
+    return await _knowledge_call(encode_chunks, request)
+
+
+@mcp.tool()
+async def knowledge_v1(request: KnowledgeRequest) -> dict[str, Any]:
+    """Review caller rankings, bounded vector collections or explicitly registered searches."""
+    return await _knowledge_call(compose, request, _retrieval)
+
+
+@mcp.tool()
+async def ask_sources_v1(request: SourceQuestion) -> dict[str, Any]:
+    """Find evidence for a PT/EN question in 1–4 granted local sources. Returns cited excerpts, visual leads and gaps. No paths or generation."""
+    return await _knowledge_call(ask_sources, request)
+
+
+@mcp.tool()
+async def observe_media_v1(request: MediaEvidenceRequest) -> dict[str, Any]:
+    """Project one bounded local media analysis to source-linked evidence and vectors."""
+    return await _knowledge_call(observe_media, request)
+
+
 def _check_stdio_wakeup():
     """Check the local worker-to-loop notification path before accepting input."""
     import socket
@@ -335,7 +441,16 @@ def _check_stdio_wakeup():
 
 
 def main():
-    global _timing
+    import os
+
+    global _timing, _retrieval
+    if config := os.environ.pop("MODEL_POOL_PG_CONFIG", None):
+        from .providers.postgres import configured_providers
+
+        try:
+            _retrieval = ProviderRegistry(configured_providers(config))
+        except PoolError as exc:
+            raise SystemExit(f"{exc.code}: {exc}") from None
     if get_int("MODEL_POOL_SESSION_TIMING", 0, 0, 1):
         _timing = SessionTiming()
     try:
@@ -343,6 +458,7 @@ def main():
         mcp.run(transport="stdio")
     finally:
         _timing = None
+        _retrieval = ProviderRegistry()
 
 
 if __name__ == "__main__":

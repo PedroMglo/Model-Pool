@@ -1,0 +1,59 @@
+{
+  "request": {
+    "schema_version": 1,
+    "rankings": [
+      {
+        "id": "received",
+        "channel": "provided",
+        "hits": [
+          {
+            "candidate": {
+              "id": "row-4",
+              "source": {
+                "source_id": "manifest",
+                "revision": "3",
+                "modality": "structured",
+                "locator": "record=4&column=mass"
+              },
+              "text": "31,5 kg",
+              "derivation": "structured_record"
+            }
+          },
+          {
+            "candidate": {
+              "id": "label-1",
+              "source": {
+                "source_id": "label",
+                "revision": "2",
+                "modality": "image"
+              },
+              "text": "Massa: 31,50 kg",
+              "derivation": "ocr"
+            }
+          }
+        ]
+      }
+    ],
+    "quantities": [
+      {
+        "id": "parcel-4-mass",
+        "unit": "kg",
+        "decimal_separator": ",",
+        "citations": [
+          {
+            "candidate_id": "row-4",
+            "revision": "3",
+            "start": 0,
+            "quote": "31,5 kg"
+          },
+          {
+            "candidate_id": "label-1",
+            "revision": "2",
+            "start": 7,
+            "quote": "31,50 kg"
+          }
+        ]
+      }
+    ]
+  }
+}
