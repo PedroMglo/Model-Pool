@@ -23,6 +23,7 @@ Use the same `MODEL_POOL_HOME` for stdio, CLI and HTTP, or omit it in all three 
 | `context_tokens`, `output_tokens` | Backend context size for client configuration and a server-enforced output cap/default. The application forwards the supplied conversation and uses the runtime's tokenizer. |
 | `timeout_seconds` | Global request deadline and optional tighter per-model runtime deadline |
 | `auto_model` | Stable registered model behind the optional `auto` alias |
+| `auto_source_tool` | Optional exact name of the OpenCode-exposed `ask_sources_v1` function, including its MCP server prefix |
 
 Have the runtime enforce its local-only policy and configure OpenCode's context limits to match it. The listener binds to `127.0.0.1`, rejects browser-origin requests, and uses no upstream proxy, credentials, redirects, or cloud fallback. It is intended for trusted clients on the same host. Backend health and generation can fail independently of MCP.
 
@@ -30,7 +31,55 @@ Have the runtime enforce its local-only policy and configure OpenCode's context 
 
 Copy [the OpenCode v2 example](../examples/opencode.json) into the project configuration and fill in the absolute MCP executable path and matching stable ID. Register the optional HTTP provider under `providers` and the existing stdio command under `mcp.servers`. OpenCode v1 uses `provider.<name>.npm: "@ai-sdk/openai-compatible"`, `provider.<name>.options.baseURL`, and places the local MCP server directly under `mcp`. Original Airflow and other MCP consumers can continue to use [the existing client example](../examples/mcp-client.json). [OpenCode provider configuration](https://opencode.ai/docs/providers/) · [OpenCode MCP servers](https://opencode.ai/docs/mcp-servers/) · [OpenCode v1 providers](https://opencode.ai/docs/v1/providers/)
 
-Choose a stable model for normal agent sessions. OpenCode sends its system instructions, message history and tool metadata to that model, and chooses when to call MCP. Use the same ID throughout an ongoing session. Setting `auto_model` makes `auto` available for opt-in clients regardless of consumer choice of model ID.
+Use the provider's stable ID throughout a session when you want to pin an
+explicit model. Ordinary `auto` questions use the same configured local
+model. OpenCode still controls its tools and permissions.
+
+### Verified source turns
+
+Set `auto_source_tool` in the inference configuration to the exact exposed
+name of the existing MCP `ask_sources_v1` tool. The example uses
+`model-pool_ask_sources_v1`. Set `codemode: false` on that OpenCode MCP
+server to expose its native tools. The inference server proposes the matching
+tool call and OpenCode applies the usual permission check.
+
+Create a short-lived source grant with `model-pool grant /absolute/file`.
+The local OpenCode session using `model-pool/auto` accepts the following forms.
+
+- `Sources <grant>: What is the exact value of "Earliest planned launch date"?`
+- `Fontes <grant>: Qual é o valor literal de "Preço estimado"?`
+- `Sources <grant>#p6: Find when the Apollo 11 spacecraft was scheduled for launch.`
+- `Sources <grant>: Summarize evidence for the planned Apollo 11 launch date.`
+
+Separate up to four grants with spaces. A PDF grant can end in `#p2` or
+`#p2-4` to select pages. PDF reading uses the existing optional PDFium
+dependency in the environment that launches MCP. For a literal answer, the
+selected native text must contain a complete line such as `Preço estimado: 44,50 EUR`. The
+label is case-sensitive. Identical values can have several citations.
+Missing, incomplete and conflicting coverage give insufficiency or conflict.
+Revoke grants with `model-pool revoke <grant>` when finished. Keep grant
+tokens within the authorized local client.
+
+For general questions, the result contains relevant excerpts for review.
+Extractive synthesis calls the LLM once to select excerpts, then renders only
+the cited source text. The application preserves revision and source-view
+offsets. Those citations establish what the file says within the selected
+region. Arbitrary natural-language requests and wider RAG discovery retain
+the normal OpenCode tool flow.
+
+For specialized Python inspection in a streaming OpenCode session, use
+`Model-Pool: Inspect Python syntax and symbols:` followed by a newline and
+one fenced Python block. Ordinary instructions, tools and conversation stay
+on their existing path outside the reserved forms.
+
+Configure `"model": "model-pool/auto"` at the root of `opencode.json` for new
+sessions after reviewing the deployment's benchmark. Revert that setting
+to `model-pool/local-chat` to pin the same local model for new sessions.
+Existing sessions retain their chosen ID. Remove `auto_source_tool` to
+disable verified source turns on the listener.
+[OpenCode model defaults](https://opencode.ai/docs/models/#defaults) ·
+[OpenCode MCP servers](https://opencode.ai/docs/mcp-servers/) ·
+[Routing benchmark](../benchmarks/auto-routing.md)
 
 ## Chat Completions subset
 

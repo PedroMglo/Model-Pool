@@ -5,6 +5,7 @@
 | Fase do projeto | Âmbito |
 | --- | --- |
 | 0 · Bloqueio arquitetural | [#22](https://github.com/PedroMglo/Model-Pool/issues/22) integra o router partilhado, o MCP Pool independente, a API opcional do LLM Pool e a mudança de nome do repositório. |
+| 0 · Encaminhamento OpenCode | [#24](https://github.com/PedroMglo/Model-Pool/issues/24) introduz consultas com fontes autorizadas, valores literais verificáveis e síntese extrativa no modo `auto`. [Protocolo de validação](../benchmarks/auto-routing.md) |
 | 1 · Equipas e ferramentas especializadas | Retomar exclusivamente o plano do MCP Pool abaixo. Completar testes com pesos reais e qualificação dos trabalhos #3, #4, #6, #7, #8, #9, #13, #14, #15, #16 e #21, conforme os critérios de cada issue. |
 | 2 · LLMs de chat, raciocínio e programação | Selecionar, medir e afinar os candidatos locais, incluindo modelos Qwen. A decisão de entrada em produção e integrações posteriores terão autorização própria. |
 

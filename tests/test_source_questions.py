@@ -62,6 +62,44 @@ class SourceTests(unittest.TestCase):
             ask_sources(req, **kw)
         self.assertEqual(err.exception.code, code)
 
+    def test_literal_fields_require_exact_labels_and_complete_agreement(self):
+        body = (
+            "Press release date: 1969-07-06\nEarliest planned launch date: 1969-07-16\n"
+        )
+        document = self.root / "press.txt"
+        document.write_text(body)
+        press = self.token(document)
+        result = ask_sources(
+            self.query([press], literal_field="Earliest planned launch date")
+        )
+        proof = result["literal_field"]
+        self.assertEqual(proof["status"], "verified")
+        self.assertEqual(proof["matches"][0]["value"], "1969-07-16")
+        citation = proof["matches"][0]
+        self.assertEqual(body[citation["start"] : citation["end"]], citation["quote"])
+        self.assertEqual(result["execution"]["generative_calls"], 0)
+        self.assertEqual(
+            ask_sources(self.query([press], literal_field="Actual launch date"))[
+                "literal_field"
+            ]["status"],
+            "insufficient",
+        )
+        conflicting = self.root / "conflicting.txt"
+        conflicting.write_text("Earliest planned launch date: 1969-07-17\n")
+        # A limiting response must not hide a second, conflicting value.
+        conflict = ask_sources(
+            self.query(
+                [press, self.token(conflicting)],
+                literal_field="Earliest planned launch date",
+                limit=1,
+            )
+        )
+        self.assertEqual(conflict["literal_field"]["status"], "conflict")
+        incomplete = ask_sources(
+            self.query([press, self.spec], literal_field="Earliest planned launch date")
+        )
+        self.assertEqual(incomplete["literal_field"]["status"], "insufficient")
+
     def test_scoped_multiline_csv_and_another_source_keep_locations(self):
         other = self.root / "log.md"
         other.write_text("O arquivo está aberto aos sábados.")

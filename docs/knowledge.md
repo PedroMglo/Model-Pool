@@ -115,6 +115,13 @@ Use one call with the following argument shape. Replace both placeholders.
   codes 0 for matches, 2 for abstention and 1 for a request error. Use
   `--json` for full source order, costs and candidates. For explicit
   comparison or verification use `knowledge_v1` with citations and requirements.
+* Pass `literal_field` in an MCP request with `strategy: lexical` to look
+  for one exact case-sensitive label on a complete native-text line of the
+  form `label: value`. The tool checks all selected sources before
+  limiting returned citations. `literal_field.status` distinguishes a
+  verified value, conflicting values and insufficient coverage. Each
+  match retains the source revision, quote and source-view character
+  offsets. A match verifies what was written in the selected file view.
 
 No grants, model vectors or sources are persisted by this question interface.
 The CLI revokes grants it created. A client passing a previously issued
