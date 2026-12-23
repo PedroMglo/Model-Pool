@@ -134,7 +134,7 @@ With a uniform prior, the posterior mean is 4/6. Inspect `result.verification` f
 
 ## MCP integration
 
-Configure the client to launch the absolute path to `.venv/bin/model-pool-mcp` over stdio. Adapt [the client configuration](examples/mcp-client.json) to your client and set the same model store and runtime directory as the granting CLI. `model-pool serve` starts the same JSON-RPC server. The server exposes no public socket. The client handles initialization, timeouts, cancellation and reconnection. See the [bounded Python client](examples/bounded_client.py).
+Configure the client to launch the absolute path to `.venv/bin/model-pool-mcp` over stdio. Adapt [the client configuration](examples/mcp-client.json) to your client and set the same model store and runtime directory as the granting CLI. `model-pool serve` starts the same JSON-RPC server. The server exposes no public socket. The client handles initialization, timeouts, cancellation and reconnection. See the [bounded Python client](examples/bounded_client.py). Production installation is documented in the [MCP Pool VPS deployment](docs/mcp-vps.md).
 
 | MCP tool | How to call it |
 |---|---|
