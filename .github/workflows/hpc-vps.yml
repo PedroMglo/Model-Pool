@@ -1,0 +1,25 @@
+name: Deploy HPC MCP to VPS
+
+on:
+  push:
+    tags:
+      - 'hpc-vps-*'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hpc-vps-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.repository == 'PedroMglo/Model-Pool' && github.actor == github.repository_owner
+    runs-on: ${{ format('hpc-{0}', github.ref_name) }}
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Activate and check the Git revision on the VPS
+        run: bash scripts/deploy_hpc_vps.sh --local "$GITHUB_SHA"

@@ -94,14 +94,23 @@ documents the observation and the balance calculation.
 
 ### Deploy a version to the VPS
 
-Run the deployment from a local checkout with the desired Git revision:
+Use the signed Git revision you want to deploy. This command prepares a
+single-job runner on `pedrolabs-prd` and pushes a deployment tag to
+`PedroMglo/Model-Pool`. The [GitHub Actions workflow](.github/workflows/hpc-vps.yml)
+then performs the deployment on the VPS:
 
 ```bash
-bash scripts/deploy_hpc_vps.sh \
+bash scripts/run_hpc_actions_deploy.sh \
   ~/Projects/contabo-vps-base/private/ssh_config pedrolabs-prd HEAD
 ```
 
-The deployment uses files from that commit, checks the archive on the VPS and
+The operator needs GitHub repository administration access to register the
+runner and permission to push the deployment tag. For a public repository,
+require approval for workflow runs from all external contributors before
+starting the runner. The same runner accepts one job and deregisters afterward.
+Review the result in [GitHub Actions](https://github.com/PedroMglo/Model-Pool/actions/workflows/hpc-vps.yml).
+
+Each run uses files from the tagged commit, checks the archive on the VPS and
 installs the pinned dependencies into the release's Python 3.13 environment.
 It activates the release, restarts the dashboard user service and checks the
 MCP handshake and dashboard. A failed activation restores the previous release.
