@@ -1,5 +1,6 @@
 import json
 import unittest
+from numbers import Real
 
 import numpy as np
 from alarm_cost import run, sensitivity
@@ -8,8 +9,28 @@ from scifact_score import bm25, clusters, differences, metrics
 
 
 class Comparisons(unittest.TestCase):
+    def assert_cost_report_equal(self, actual, expected):
+        if isinstance(expected, dict):
+            self.assertIsInstance(actual, dict)
+            self.assertEqual(actual.keys(), expected.keys())
+            for key, value in expected.items():
+                with self.subTest(key=key):
+                    self.assert_cost_report_equal(actual[key], value)
+        elif isinstance(expected, list):
+            self.assertIsInstance(actual, list)
+            self.assertEqual(len(actual), len(expected))
+            for index, (item, value) in enumerate(zip(actual, expected, strict=True)):
+                with self.subTest(index=index):
+                    self.assert_cost_report_equal(item, value)
+        elif isinstance(expected, float):
+            self.assertIsInstance(actual, Real)
+            # BLAS may round the same matrix reduction differently across runners.
+            self.assertAlmostEqual(actual, expected, delta=1e-10)
+        else:
+            self.assertEqual(actual, expected)
+
     def test_alarm_sensitivity(self):
-        self.assertEqual(
+        self.assert_cost_report_equal(
             run(), json.loads((HERE / "results/q02-cost.json").read_text())
         )
         row = {"tp": 1, "fp": 0, "fn": 0, "events": 1, "delay_s": [3600]}
