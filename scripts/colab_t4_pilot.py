@@ -2,6 +2,7 @@
 
 import asyncio
 import logging
+from subprocess import TimeoutExpired
 from time import monotonic
 from uuid import uuid4
 
@@ -28,6 +29,7 @@ from model_pool_mcp.compute.contracts import (
 from model_pool_mcp.compute.lifecycle import DurableAttempt, external_slot
 from model_pool_mcp.compute.hour_budget import HoursExhausted, check_colab_hours
 from model_pool_mcp.compute.recovery import colab_assignment_id
+from model_pool_mcp.contracts import PoolError
 from scripts import colab_tensor_fixture, e5_pilot_fixture, t4_capacity_probe, t4_vector_workload
 from scripts.t4_pilot_fixture import (
     fixture_source,
@@ -180,14 +182,40 @@ async def run_tensor_probe(
     )
 
 
+class E5ReferenceUnavailable(Exception):
+    """The reviewed fixture or its local CPU reference could not be prepared."""
+
+
+async def prepare_e5_probe():
+    try:
+        source = e5_pilot_fixture.fixture_source()
+        reference = await asyncio.to_thread(e5_pilot_fixture.local_reference)
+    except (
+        OSError,
+        ValueError,
+        RuntimeError,
+        ImportError,
+        TimeoutExpired,
+        PoolError,
+    ) as error:
+        raise E5ReferenceUnavailable("The local E5 reference is unavailable") from error
+    return source, reference
+
+
 async def run_e5_probe(
-    session, ledger, account_ref, *, credential_scope, dispatch_id=None, budget_hours=None
+    session,
+    ledger,
+    account_ref,
+    *,
+    credential_scope,
+    prepared,
+    dispatch_id=None,
+    budget_hours=None,
 ):
     """Run the fixed public E5 workload on one approved Colab Free T4."""
     if not credential_scope:
         raise ValueError("This pilot requires a credential scope for recovery")
-    code = e5_pilot_fixture.fixture_source()
-    reference = await asyncio.to_thread(e5_pilot_fixture.local_reference)
+    code, reference = prepared
     target = Target(
         provider_id="google-colab",
         plan_id="free",

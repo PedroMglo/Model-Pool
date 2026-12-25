@@ -239,11 +239,13 @@ async def _dispatch(provider, workload, ledger, job_id, account, setting, batch)
                 **connection,
             )
 
-    headers, credential_scope = await _colab_auth(setting, account)
     budget = colab_limit(os.environ.get("HPC_COLAB_BUDGET_HOURS"))
     run = colab_t4_pilot.run_capacity if capacity else colab_t4_pilot.run
+    options = {}
     if workload == e5_pilot_fixture.FIXTURE_ID:
         run = colab_t4_pilot.run_e5_probe
+        options["prepared"] = await colab_t4_pilot.prepare_e5_probe()
+    headers, credential_scope = await _colab_auth(setting, account)
     async with provider_mcp._session(provider, headers=headers, timeout=105) as session:
         if batch is not None:
             return await colab_t4_pilot.run_similarity(
@@ -262,6 +264,7 @@ async def _dispatch(provider, workload, ledger, job_id, account, setting, batch)
             credential_scope=credential_scope,
             dispatch_id=job_id,
             budget_hours=budget,
+            **options,
         )
 
 
@@ -443,6 +446,14 @@ async def hpc_run(
         error_code = "provider-busy"
     except TimeoutError:
         error_code = "dispatch-timeout"
+    except colab_t4_pilot.E5ReferenceUnavailable:
+        return Job(
+            job_id=job_id,
+            provider=provider,
+            workload=workload,
+            status="refused",
+            error_code="e5-reference-unavailable",
+        )
     except Exception as error:
         LOG.warning("HPC dispatch failed (%s)", type(error).__name__)
         error_code = "dispatch-failed"

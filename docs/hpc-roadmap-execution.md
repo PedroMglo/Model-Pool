@@ -398,7 +398,10 @@ each byte count and digest, and removes the files with the fixture's directory.
 The existing pilot lifecycle owns and verifies release of the runtime.
 [Multilingual E5 small model card](https://huggingface.co/intfloat/multilingual-e5-small)
 
-The client computes a fresh CPU reference. For each of the 16 vectors, the
+The HPC server computes a fresh CPU reference before authenticating to Colab.
+If the reviewed local runtime, fixture or weights are unavailable, it returns
+`e5-reference-unavailable`. The client may retry the same job ID after restoring
+the prerequisite. For each of the 16 vectors, the
 provider returns four ordered fingerprints of shifted component bins. A
 matching fingerprint for each vector bounds the component differences by
 1/16,384. This preserves order, shape and the FP32 representation ID without
