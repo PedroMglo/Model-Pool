@@ -10,16 +10,17 @@ import signal
 import subprocess
 import tempfile
 import time
-from contextlib import asynccontextmanager, contextmanager
+from contextlib import contextmanager
 from pathlib import Path
 from urllib.error import URLError
 from urllib.request import ProxyHandler, Request, build_opener
+from unittest.mock import patch
 
+import mixed_queue
 import psutil
 
 from check import HERE, LOCK, digest, require, verify
 from disconnected_trial import network
-from mixed_queue import exercise
 from model_pool_mcp.catalog import root
 from model_pool_mcp.provision import digest as file_digest
 
@@ -174,10 +175,15 @@ async def run(seconds, source):
                         "qwen_tokens": 0,
                         "qwen_generation_ns": 0,
                     }
+                    start = asyncio.Event()
                     stop = asyncio.Event()
                     samples = []
+                    digests = []
+                    finished = 0
+                    drive = mixed_queue.drive
 
                     async def sample():
+                        await start.wait()
                         while not stop.is_set():
                             samples.append(
                                 (resources(pid), psutil.virtual_memory().available)
@@ -185,6 +191,7 @@ async def run(seconds, source):
                             await asyncio.sleep(0.2)
 
                     async def generate():
+                        await start.wait()
                         while not stop.is_set():
                             index = telemetry["qwen_requests"]
                             result = await asyncio.to_thread(
@@ -199,24 +206,40 @@ async def run(seconds, source):
                             telemetry["qwen_tokens"] += result["eval_count"]
                             telemetry["qwen_generation_ns"] += result["eval_duration"]
 
-                    @asynccontextmanager
-                    async def observe(digests):
-                        nonlocal reference
-                        if reference is None:
-                            reference = digests
-                        require(reference == digests, "E5 vectors changed across arms")
+                    async def observed_drive(
+                        client, started, request, signature, duration
+                    ):
+                        nonlocal finished
+                        digests.append(signature)
+                        if len(digests) == len(mixed_queue.OWNERS):
+                            start.set()
+                        try:
+                            return await drive(
+                                client, started, request, signature, duration
+                            )
+                        finally:
+                            finished += 1
+                            if finished == len(mixed_queue.OWNERS):
+                                stop.set()
+
+                    # Attach only to this replay. The recorded queue studies pin
+                    # the original traffic module and must remain reproducible.
+                    with patch.object(mixed_queue, "drive", observed_drive):
                         async with asyncio.TaskGroup() as tasks:
                             tasks.create_task(sample())
                             if mode == "active":
                                 tasks.create_task(generate())
                             try:
-                                yield
+                                traffic = await mixed_queue.exercise(
+                                    model, queue=1, heavy=0, duration=seconds
+                                )
                             finally:
                                 stop.set()
-
-                    traffic = await exercise(
-                        model, queue=1, heavy=0, duration=seconds, observe=observe
-                    )
+                                start.set()
+                    signatures = sorted(digests)
+                    if reference is None:
+                        reference = signatures
+                    require(reference == signatures, "E5 vectors changed across arms")
                     require(
                         samples and all(r["served"] for r in traffic["consumers"]),
                         "Starvation or missing samples",

@@ -102,7 +102,7 @@ def metrics(rows, duration, count):
     }
 
 
-async def exercise(model, queue, heavy, duration, *, observe=None):
+async def exercise(model, queue, heavy, duration):
     requests = [request(i, owner == heavy) for i, owner in enumerate(OWNERS)]
     configs = [
         {
@@ -159,8 +159,6 @@ async def exercise(model, queue, heavy, duration, *, observe=None):
                 expected.append(signature)
                 warmup.append(ms)
             require(len(set(expected)) == len(clients), "Mixed inputs")
-            if observe is not None:
-                await stack.enter_async_context(observe(expected))
             start = time.monotonic()
             records = await asyncio.gather(
                 *(

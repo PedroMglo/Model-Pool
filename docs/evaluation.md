@@ -75,6 +75,10 @@ Ollama instance and MCP workers shared four logical CPUs in a transient
 network namespace with loopback only. Six 25-second windows alternate
 unloaded, resident idle and resident actively generating. Each window
 reuses the existing traffic, with three connections across two consumers.
+The receipt preserves the source digests of the measured
+[`e3be83b`](https://github.com/PedroMglo/Model-Pool/tree/e3be83b34753e3175fd3864b5c299e7203b44fa7)
+revision. The runner now attaches its observer without changing the historical
+queue harness used by the earlier receipts.
 
 | Qwen state | Completed MCP calls across two windows | E5 vectors | Highest consumer p95 |
 |---|---:|---:|---:|
