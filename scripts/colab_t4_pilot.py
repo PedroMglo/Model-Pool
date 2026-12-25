@@ -445,6 +445,8 @@ async def _execute(session, attempt, plan, target, code, measure):
     except asyncio.CancelledError:
         outcome, error_code = "cancelled", "operator-cancelled"
         raise
+    except e5_pilot_fixture.E5ProbeFailure as error:
+        error_code = str(error)
     except Exception:  # noqa: BLE001 - redact unexpected work or storage failures before cleanup
         error_code = "pilot-failed"
     finally:

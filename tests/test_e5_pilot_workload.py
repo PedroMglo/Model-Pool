@@ -1,5 +1,6 @@
 import hashlib
 import io
+import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
@@ -11,6 +12,19 @@ from scripts import e5_pilot_workload as workload
 
 
 class ReleaseRuntimeTest(TestCase):
+    def test_colab_bootstrap_reports_only_a_bounded_failure(self):
+        with patch.object(e5_colab_bootstrap.platform, "system", return_value="other"):
+            result = e5_colab_bootstrap.bootstrap_result(
+                "private output", {}, workload.FIXTURE_ID
+            )
+        self.assertEqual(
+            result, {"fixture": workload.FIXTURE_ID, "failure": "e5-t4-python-platform"}
+        )
+        with self.assertRaisesRegex(
+            e5_pilot_fixture.E5ProbeFailure, "e5-t4-python-platform"
+        ):
+            e5_pilot_fixture.measure_fixture(json.dumps(result), {})
+
     def test_release_lock_includes_the_pinned_e5_cpu_reference(self):
         lock = Path(__file__).resolve().parents[1] / "deploy/hpc/requirements-vps.lock"
         pins = set(lock.read_text().splitlines())

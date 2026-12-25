@@ -39,7 +39,7 @@ COMMON_WHEELS = (
         "369cc9fc8cc10cb24143873a0d95438bb8ee257bb80c71989e3ee290e8d72c67",
     ),
     (
-        "e6/7f/bcc7654037a71c703a330be75a85a76b0b548c8d0ed9ae3fe96195edd53e6b3/flatbuffers-26.12.11-py3-none-any.whl",
+        "e6/7f/bcc7654037a71c703a330be75a85a76b0b548c8d0edbfe092a662d268724/flatbuffers-26.12.11-py3-none-any.whl",
         "d66fbef33012bcb895eed8254f91ced8c3d5ef4ed6019ae3fe96195edd53e6b3",
     ),
     (
@@ -51,6 +51,19 @@ COMMON_WHEELS = (
         "bd78ca54d30a0569dafd4230d20891906145c06a98343e83bf71b186fca81417",
     ),
 )
+
+
+BOOTSTRAP_FAILURES = {
+    "e5-t4-python-platform",
+    "e5-t4-wheel-install",
+    "e5-t4-native-runtime",
+    "e5-t4-worker-timeout",
+    "e5-t4-worker-failed",
+}
+
+
+class BootstrapFailure(ValueError):
+    """A bounded diagnostic safe to include in a provider receipt."""
 
 
 def build_requirements(python_version):
@@ -70,14 +83,26 @@ def runtime_ready(pins):
         return False
 
 
+def timed_run(error_code, *args, **kwargs):
+    try:
+        return subprocess.run(*args, **kwargs)
+    except subprocess.TimeoutExpired:
+        raise BootstrapFailure(error_code) from None
+
+
 def bootstrap_probe(payload, pins):
     """Run from a private temporary directory on the same assigned T4."""
     import os
 
     started = perf_counter()
-    if platform.system() != "Linux" or platform.machine() != "x86_64":
-        raise ValueError("The reviewed T4 bootstrap requires Linux x86_64")
-    requirements = build_requirements(sys.version_info[:2])
+    python_version = sys.version_info[:2]
+    if (
+        platform.system() != "Linux"
+        or platform.machine() != "x86_64"
+        or python_version not in PINNED_WHEELS
+    ):
+        raise BootstrapFailure("e5-t4-python-platform")
+    requirements = build_requirements(python_version)
     with TemporaryDirectory(prefix="model-pool-e5-runtime-") as directory:
         work = Path(directory)
         vendor = work / "vendor"
@@ -86,7 +111,8 @@ def bootstrap_probe(payload, pins):
         if not runtime_ready(pins):
             lock = work / "requirements.txt"
             lock.write_text(requirements)
-            installed = subprocess.run(
+            installed = timed_run(
+                "e5-t4-wheel-install",
                 [
                     sys.executable,
                     "-m",
@@ -111,7 +137,7 @@ def bootstrap_probe(payload, pins):
                 timeout=45,
             )
             if installed.returncode:
-                raise ValueError("The reviewed T4 wheels could not be installed")
+                raise BootstrapFailure("e5-t4-wheel-install")
             env["PYTHONPATH"] = str(vendor)
         script = work / "probe.py"
         script.write_text(
@@ -122,7 +148,8 @@ def bootstrap_probe(payload, pins):
             "    onnxruntime.preload_dlls(msvc=False)\n" + payload
         )
         bootstrap_seconds = perf_counter() - started
-        worker = subprocess.run(
+        worker = timed_run(
+            "e5-t4-worker-timeout",
             [sys.executable, "-B", str(script)],
             text=True,
             capture_output=True,
@@ -130,10 +157,29 @@ def bootstrap_probe(payload, pins):
             timeout=max(1, 72 - bootstrap_seconds),
         )
         if worker.returncode:
-            raise ValueError(
-                "The T4 worker failed its native runtime or fixture checks"
+            is_runtime_error = any(
+                text in worker.stderr
+                for text in (
+                    "CUDA libraries cannot load",
+                    "runtime lacks the reviewed E5 CUDA dependencies",
+                    "ImportError:",
+                    "ModuleNotFoundError:",
+                )
             )
-        report = json.loads(worker.stdout)
+            raise BootstrapFailure(
+                "e5-t4-native-runtime" if is_runtime_error else "e5-t4-worker-failed"
+            )
+        try:
+            report = json.loads(worker.stdout)
+        except ValueError:
+            raise BootstrapFailure("e5-t4-worker-failed") from None
         report["bootstrap_ms"] = bootstrap_seconds * 1000
         report["pipeline_ms"] += report["bootstrap_ms"]
         return report
+
+
+def bootstrap_result(payload, pins, fixture_id):
+    try:
+        return bootstrap_probe(payload, pins)
+    except BootstrapFailure as error:
+        return {"fixture": fixture_id, "failure": str(error)}

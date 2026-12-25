@@ -468,6 +468,7 @@ class PilotTest(IsolatedAsyncioTestCase):
             "setup_ms": 150,
             "embedding_ms": 120,
             "pipeline_ms": 2400,
+            "bootstrap_ms": 100,
             "memory": {
                 "process_peak_rss_kib": 1228800,
                 "device_total_mib": 14931,
@@ -547,9 +548,17 @@ class PilotTest(IsolatedAsyncioTestCase):
                         receipt.embedding_measurement.representation, REPRESENTATION
                     )
                     self.assertEqual(job.measurement, receipt.embedding_measurement)
+                    self.assertEqual(job.measurement.bootstrap_ms, 100)
                     self.assertEqual(
                         job.measurement.memory.device_used_mib, (18, 904, 1398)
                     )
+                    with self.ledger._open() as db:
+                        (stored,) = db.execute(
+                            "SELECT body FROM receipt WHERE id=?", (job_id.hex,)
+                        ).fetchone()
+                    portable = json.loads(stored)["embedding_measurement"]
+                    self.assertNotIn("memory", portable)
+                    self.assertNotIn("bootstrap_ms", portable)
                     self.assertEqual(timings["public_artifact_acquisition_ms"], 2000)
                     self.assertEqual(timings["embedding_pass_ms"], 120)
                     self.assertIsNone(timings["computation_ms"])
