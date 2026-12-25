@@ -39,9 +39,14 @@ Provider credentials, account settings and caller files stay on the HPC host.
 `e5-near-limit-passages-v1` runs the existing fixed synthetic E5 Small
 embedding probe on Colab Free T4. Submit it with `hpc_run` and your UUIDv4
 without a `batch`. The HPC host needs the pinned E5 CPU snapshot and parity
-runtime described by the fixture. The existing dispatch applies eligibility
-and local hour gates, checks the remote representation against the CPU
-reference and verifies release before returning the measurement. Check
+runtime described by the fixture. The HPC deployment lock supplies the
+CPU packages. The probe verifies the existing snapshot in
+`MODEL_POOL_HOME` (default `~/.local/share/model-pool-mcp`). Colab also
+needs the matching CUDA runtime and Python packages. The probe checks
+those versions before downloading the model artifacts. The existing
+dispatch applies eligibility and local hour gates, checks the remote
+representation against the CPU reference and verifies release before
+returning the measurement. Check
 `hpc_capabilities` for availability on the deployed version. Only fixture
 data goes to Colab. The job reports timing and parity metadata.
 
