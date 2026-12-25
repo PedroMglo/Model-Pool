@@ -95,6 +95,27 @@ class HPCProtocolTest(IsolatedAsyncioTestCase):
         self.assertEqual((result.status, result.error_code), ("refused", "disabled"))
         self.assertEqual(hpc_mcp.hpc_status(job_id).status, "not-found")
 
+    async def test_e5_reference_failure_refuses_before_provider_authentication(self):
+        workload = hpc_mcp.e5_pilot_fixture.FIXTURE_ID
+        job_id = uuid4()
+        with (
+            patch.object(
+                hpc_mcp.e5_pilot_fixture, "fixture_source", return_value="fixture"
+            ),
+            patch.object(
+                hpc_mcp.e5_pilot_fixture, "local_reference", side_effect=ValueError
+            ),
+            patch.object(hpc_mcp, "_colab_auth") as authenticate,
+            patch.object(hpc_mcp.provider_mcp, "_session") as session,
+        ):
+            result = await hpc_mcp.hpc_run(job_id, workload)
+        self.assertEqual(
+            (result.status, result.error_code), ("refused", "e5-reference-unavailable")
+        )
+        self.assertEqual(hpc_mcp.hpc_status(job_id).status, "not-found")
+        authenticate.assert_not_called()
+        session.assert_not_called()
+
     async def test_gpu_job_survives_retry_and_can_be_read_by_another_client(self):
         provider = CatalogueSession()
         self.use_provider(provider)
