@@ -186,9 +186,9 @@ class E5ReferenceUnavailable(Exception):
     """The reviewed fixture or its local CPU reference could not be prepared."""
 
 
-async def prepare_e5_probe():
+async def prepare_e5_probe(*, bootstrap=False):
     try:
-        source = e5_pilot_fixture.fixture_source()
+        source = e5_pilot_fixture.fixture_source(bootstrap=bootstrap)
         reference = await asyncio.to_thread(e5_pilot_fixture.local_reference)
     except (
         OSError,

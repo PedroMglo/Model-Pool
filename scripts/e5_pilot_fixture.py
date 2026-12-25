@@ -11,6 +11,7 @@ from model_pool_mcp.catalog import candidate, installed
 from model_pool_mcp.compute.contracts import EmbeddingProbeMeasurement, Workload
 from model_pool_mcp.contracts import PoolError
 from model_pool_mcp.provision import verify_artifacts
+from scripts import e5_colab_bootstrap
 from scripts.e5_cuda_study import _sample
 from scripts.e5_inputs import fixture_texts
 from scripts.e5_pilot_workload import (
@@ -70,10 +71,24 @@ def fixture_definitions():
     return "\n\n".join(parts)
 
 
-def fixture_source():
-    return fixture_definitions() + (
+def fixture_source(*, bootstrap=False):
+    payload = fixture_definitions() + (
         "\nprint(json.dumps(run_probe(fixture_texts(SIZE, REPETITIONS), "
         "CudaEngine, encode_passages, padded_embeddings, profiled_cuda_operations), allow_nan=False))\n"
+    )
+    if not bootstrap:
+        return payload
+    boot = Path(e5_colab_bootstrap.__file__).read_bytes()
+    if hashlib.sha256(boot).hexdigest() != "6c3d07f0f0693ed7a8f6d75e30a667d9e3339d1101385c6f238e12db4224661d":
+        raise ValueError("The reviewed E5 wheel bootstrap changed")
+    pins = {
+        "onnxruntime-gpu": RUNTIME_VERSION,
+        "tokenizers": TOKENIZERS_VERSION,
+        "numpy": NUMPY_VERSION,
+    }
+    return (
+        boot.decode()
+        + f"\nprint(json.dumps(bootstrap_probe({payload!r}, {pins!r}), allow_nan=False))\n"
     )
 
 
@@ -182,6 +197,7 @@ def measure_fixture(stdout, reference):
         setup_ms=observed["setup_ms"],
         embedding_ms=observed["embedding_ms"],
         pipeline_ms=observed["pipeline_ms"],
+        bootstrap_ms=observed.get("bootstrap_ms", 0),
         memory=observed.get("memory"),
     )
     return measured, measured.pipeline_ms

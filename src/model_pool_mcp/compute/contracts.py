@@ -374,12 +374,17 @@ class EmbeddingProbeMeasurement(Contract):
     setup_ms: NonNegative
     embedding_ms: NonNegative
     pipeline_ms: NonNegative
+    bootstrap_ms: NonNegative = 0
     memory: EmbeddingMemoryObservation | None = None
 
     @model_validator(mode="after")
     def check_phase_bounds(self):
         serial_ms = (
-            self.dependency_ms + self.artifact_ms + self.setup_ms + self.embedding_ms
+            self.bootstrap_ms
+            + self.dependency_ms
+            + self.artifact_ms
+            + self.setup_ms
+            + self.embedding_ms
         )
         if serial_ms > self.pipeline_ms + 1:
             raise ValueError("Serial embedding phases exceed fixture wall time")

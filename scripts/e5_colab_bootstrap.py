@@ -1,0 +1,139 @@
+"""Temporary, wheel-only bootstrap for the reviewed Colab E5 fixture."""
+
+import json
+import platform
+import subprocess
+import sys
+from importlib.metadata import PackageNotFoundError, version
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from time import perf_counter
+
+# Public PyPI wheel records. The native vehicle is the hosted CUDA 13 runtime.
+PYPI_FILES = "https://files.pythonhosted.org/packages/"
+PINNED_WHEELS = {
+    (3, 12): (
+        (
+            "ce/8b/c48e90baf9b9389c4c709dae202938e03a01c7ffc792888bafcf60e9a6b6/onnxruntime_gpu-1.32.0-cp312-cp312-manylinux_2_28_x86_64.whl",
+            "09637f3e38a1addc308dec5ef825a36eeb786e9615f45ec76aa29909df5cdd36",
+        ),
+        (
+            "99/61/522b973ba38987b22a4a71beaed2ea6ac9fd4f687baaa2bc9a45100625e0/numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+            "704d819265e5d1064d932968e9ee85fff2103ccc78c05b878c06943ba27b8507",
+        ),
+    ),
+    (3, 13): (
+        (
+            "a9/b6/759cc7838e5640d30e365e3b8466987172526faabf1779f0bf776f566b1e/onnxruntime_gpu-1.32.0-cp313-cp313-manylinux_2_28_x86_64.whl",
+            "d3cec70e7a7dcfb085e0e6458210211541a33ffbf89c6a6e4e3d6adf7262cd6d",
+        ),
+        (
+            "40/d6/68dd5a83914bbcaf32b3165993f7955979916708cb0156d1e28231e18803/numpy-2.5.5-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+            "824025655df929268bfe6b47ed91a00d14209a6f760847cf150be446829e1ce4",
+        ),
+    ),
+}
+COMMON_WHEELS = (
+    (
+        "2e/76/932be4b50ef6ccedf9d3c6639b056a967a86258c6d9200643f01269211ca/tokenizers-0.22.2-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+        "369cc9fc8cc10cb24143873a0d95438bb8ee257bb80c71989e3ee290e8d72c67",
+    ),
+    (
+        "e6/7f/bcc7654037a71c703a330be75a85a76b0b548c8d0ed9ae3fe96195edd53e6b3/flatbuffers-26.12.11-py3-none-any.whl",
+        "d66fbef33012bcb895eed8254f91ced8c3d5ef4ed6019ae3fe96195edd53e6b3",
+    ),
+    (
+        "ba/7b/5504f91c9c2733f693d7759e50ede5d27119d4da7e5836c46d3b5ff81d56/packaging-26.4-py3-none-any.whl",
+        "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2",
+    ),
+    (
+        "75/4d/b7a3fe939b2401acba4492e7b19881c001cc3de7a2e500147cb7832b880c/protobuf-7.37.1-cp310-abi3-manylinux2014_x86_64.whl",
+        "bd78ca54d30a0569dafd4230d20891906145c06a98343e83bf71b186fca81417",
+    ),
+)
+
+
+def build_requirements(python_version):
+    rows = PINNED_WHEELS.get(python_version)
+    if rows is None:
+        raise ValueError("The reviewed T4 bootstrap requires CPython 3.12 or 3.13")
+    return "".join(
+        f"{PYPI_FILES}{filename} --hash=sha256:{sha256}\n"
+        for filename, sha256 in (*rows, *COMMON_WHEELS)
+    )
+
+
+def runtime_ready(pins):
+    try:
+        return all(version(package) == expected for package, expected in pins.items())
+    except PackageNotFoundError:
+        return False
+
+
+def bootstrap_probe(payload, pins):
+    """Run from a private temporary directory on the same assigned T4."""
+    import os
+
+    started = perf_counter()
+    if platform.system() != "Linux" or platform.machine() != "x86_64":
+        raise ValueError("The reviewed T4 bootstrap requires Linux x86_64")
+    requirements = build_requirements(sys.version_info[:2])
+    with TemporaryDirectory(prefix="model-pool-e5-runtime-") as directory:
+        work = Path(directory)
+        vendor = work / "vendor"
+        env = {**os.environ, "PYTHONDONTWRITEBYTECODE": "1"}
+        env.pop("PYTHONPATH", None)
+        if not runtime_ready(pins):
+            lock = work / "requirements.txt"
+            lock.write_text(requirements)
+            installed = subprocess.run(
+                [
+                    sys.executable,
+                    "-m",
+                    "pip",
+                    "--isolated",
+                    "--disable-pip-version-check",
+                    "install",
+                    "--no-index",
+                    "--no-deps",
+                    "--only-binary=:all:",
+                    "--require-hashes",
+                    "--timeout",
+                    "8",
+                    "--retries",
+                    "1",
+                    "--target",
+                    str(vendor),
+                    "-r",
+                    str(lock),
+                ],
+                capture_output=True,
+                timeout=45,
+            )
+            if installed.returncode:
+                raise ValueError("The reviewed T4 wheels could not be installed")
+            env["PYTHONPATH"] = str(vendor)
+        script = work / "probe.py"
+        script.write_text(
+            "from contextlib import redirect_stdout\n"
+            "from io import StringIO\n"
+            "import onnxruntime\n"
+            "with redirect_stdout(StringIO()):\n"
+            "    onnxruntime.preload_dlls(msvc=False)\n" + payload
+        )
+        bootstrap_seconds = perf_counter() - started
+        worker = subprocess.run(
+            [sys.executable, "-B", str(script)],
+            text=True,
+            capture_output=True,
+            env=env,
+            timeout=max(1, 72 - bootstrap_seconds),
+        )
+        if worker.returncode:
+            raise ValueError(
+                "The T4 worker failed its native runtime or fixture checks"
+            )
+        report = json.loads(worker.stdout)
+        report["bootstrap_ms"] = bootstrap_seconds * 1000
+        report["pipeline_ms"] += report["bootstrap_ms"]
+        return report
