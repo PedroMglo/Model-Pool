@@ -51,3 +51,29 @@ PYTHONPATH="$PWD/src" MODEL_POOL_HOME="$PWD/artifacts/store" .venv/bin/python be
 O [diagnóstico stdio](preflight.py) usa as verificações originais de `check.py --stdio`. A primeira chamada usa uma pasta temporária vazia. A opção `--shared` usa o armazenamento indicado e mede também a disponibilidade nessa instalação. A política do lançador mantém-se em ambos os casos. Em caso de recusa de `stats`, procurar o código e a fase na última linha de stderr. Uma recusa `busy` é uma falha de admissão. O comando termina com erro sem repetir o pedido.
 
 A última linha usa os três ficheiros locais de `artifacts/benchmarks/v1/Q02/`. Para reproduzir noutro ambiente, o [registo de dados](v1/q02.json) fornece o URL base e o caminho de cada entrada, o nome local e o SHA-256 esperado. Conservar a licença. Os comandos não descarregam dados. Os relatórios saem em JSON e os registos do servidor em stderr. Verificar os hashes e as contagens em cada reprodução. Latências e memória podem variar.
+
+## Comparação de encoders de texto
+
+`python -m benchmarks.embedding_candidates` compara os adaptadores E5 Small
+e MiniLM com um checkpoint Qwen3 local. Executar na raiz do repositório com
+`PYTHONPATH=src:.` e `OPENBLAS_NUM_THREADS=1`. Indicar o candidato em `--arm`,
+a pasta do modelo em `--model`, os CSV Pirá em `--pira` e um caminho JSON
+ainda livre em `--output`.
+
+O ensaio reutiliza o leitor Pirá, a segmentação e as métricas de pesquisa.
+As três execuções usam o mesmo subconjunto público e as mesmas janelas de
+texto. O relatório regista as métricas por idioma, o digest do conjunto
+comum, a taxa de codificação e o pico de RSS do processo. O vetor Qwen3
+completo e a projeção de 384 dimensões são normalizados e avaliados
+separadamente. O ensaio cobre encoding em CPU e ranking de origens em
+memória. O tamanho real dos índices PostgreSQL, as perguntas sem resposta
+e a transferência entre domínios requerem provas próprias.
+
+No [resultado emparelhado Pirá](results/embedding-candidates-pira-v1.json),
+os três encoders recuperaram a origem anotada nas primeiras quatro
+posições das 28 consultas. O Qwen3 ficou em primeiro nas 28 consultas com
+ambas as dimensões. E5 Small e MiniLM ficaram em primeiro em 25. Em lotes
+de 16, o Qwen3 codificou 3,6 excertos/s com pico de 3,82 GiB de RSS. E5
+codificou 114,4/s e MiniLM 125,1/s, ambos com cerca de 1,18 GiB. Os pesos
+e as representações Qwen3 ficam na experiência. A comparação de contextos
+mais longos fica para um ensaio com segmentação própria por modelo.

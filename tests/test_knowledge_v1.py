@@ -286,3 +286,45 @@ class KnowledgeContracts(unittest.TestCase):
         self.assertEqual(out["status"], "partial")
         self.assertEqual(len(out["hits"]), 2)
         self.assertEqual(out["claims"][0]["status"], "insufficient_evidence")
+
+    def test_completed_empty_entity_search_keeps_retrieval_available(self):
+        requests = KnowledgeRequest(
+            rankings=[
+                {
+                    "id": "input",
+                    "channel": "provided",
+                    "hits": [{"candidate": candidate("a")}],
+                }
+            ],
+            entity_labels=["person", "city"],
+        )
+        receipt = {
+            "capability": "extract_entities",
+            "model": "gliner-multi",
+            "revision": "r1",
+            "elapsed_ms": 10,
+            "peak_tree_rss_kib": 1024,
+        }
+        for matches in ([receipt], []):
+            with self.subTest(matches=bool(matches)), patch(
+                "model_pool_mcp.knowledge.execute",
+                return_value={
+                    "status": "abstain",
+                    "error": {"code": "empty_result"},
+                    "execution": {"no_matches": matches},
+                },
+            ):
+                out = compose(requests, ProviderRegistry())
+            stage = out["stages"]["entities"]
+            if matches:
+                self.assertEqual(out["status"], "ok")
+                self.assertFalse(out["abstained"])
+                self.assertEqual(stage["reviewed"], 1)
+                self.assertEqual(stage["mentions"], 0)
+                self.assertEqual(stage["provenance"]["revision"], "r1")
+                self.assertEqual(out["hits"][0]["entities"], [])
+            else:
+                self.assertEqual(out["status"], "partial")
+                self.assertTrue(out["abstained"])
+                self.assertEqual(stage["code"], "empty_result")
+                self.assertNotIn("entities", out["hits"][0])

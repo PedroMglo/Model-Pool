@@ -387,6 +387,25 @@ class _Review:
             return None, {"status": "unavailable", "code": "deadline_or_cancelled"}
         if out["status"] != "ok":
             errors = _errors(out)
+            # The worker distinguishes a completed empty entity search from
+            # a refusal. An empty result still covers every supplied excerpt.
+            if (
+                capability == "extract_entities"
+                and out["status"] == "abstain"
+                and [error.get("code") for error in errors] == ["empty_result"]
+            ):
+                matches = out.get("execution", {}).get("no_matches", [])
+                if len(matches) == 1 and matches[0]["capability"] == capability:
+                    receipt = matches[0]
+                    return {"text_count": len(inputs.texts), "entities": []}, {
+                        "status": "ok",
+                        "provenance": {
+                            "model": receipt["model"],
+                            "revision": receipt["revision"],
+                        },
+                        "elapsed_ms": receipt["elapsed_ms"],
+                        "peak_tree_rss_kib": receipt["peak_tree_rss_kib"],
+                    }
             code = (
                 errors[0].get("code", "inference_unavailable")
                 if errors

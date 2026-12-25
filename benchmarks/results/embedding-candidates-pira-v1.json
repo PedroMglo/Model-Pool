@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "host": "Fedora ASUS ProArt PX13, CPU",
+  "arms": [
+    {
+      "arm": "e5-small",
+      "checkpoint": "e5-small",
+      "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+      "sha256": {
+        "onnx/model.onnx": "ca456c06b3a9505ddfd9131408916dd79290368331e7d76bb621f1cba6bc8665",
+        "onnx/config.json": "bbb7c1333fc4b3e27fbc9cd5d2070aabcc1d4dfb99917c3633e772f97545a6b6",
+        "onnx/tokenizer.json": "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39"
+      },
+      "corpus_revision": "4666d88f1ecec8c3662de3ffaa0d313d924529c2",
+      "fixture_sha256": "0fa21e42aff1f47909c0bff30c2069ffd74ea44ae8bfaa73ccc9b8507d1da338",
+      "scope": "Pirá bilingual source holdout; same-language, distinct-parent cosine, float32 CPU",
+      "runtime": {
+        "onnxruntime": "1.32.0",
+        "tokenizers": "0.22.2"
+      },
+      "k": 4,
+      "threads": 4,
+      "batch_size": 16,
+      "passages": 729,
+      "queries": 28,
+      "load_seconds": 0.676417703001789,
+      "peak_process_rss_kib": 1232432,
+      "passage_cost": {
+        "batches": {
+          "n": 46,
+          "p50_ms": 134.005,
+          "p95_ms": 188.462,
+          "total_ms": 6371.108
+        },
+        "items_per_second": 114.42279330386486
+      },
+      "query_cost": {
+        "batches": {
+          "n": 2,
+          "p50_ms": 60.997,
+          "p95_ms": 69.992,
+          "total_ms": 121.995
+        },
+        "items_per_second": 229.51835572687543
+      },
+      "dimensions": {
+        "384": {
+          "ranking_seconds": 0.006860732999484753,
+          "languages": {
+            "en": {
+              "cases": 14,
+              "recall": 1.0,
+              "mrr": 0.9642857142857143,
+              "ndcg": 0.9736378395408184
+            },
+            "pt": {
+              "cases": 14,
+              "recall": 1.0,
+              "mrr": 0.9285714285714286,
+              "ndcg": 0.9472756790816368
+            }
+          }
+        }
+      }
+    },
+    {
+      "arm": "paraphrase-minilm",
+      "checkpoint": "paraphrase-minilm",
+      "revision": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
+      "sha256": {
+        "config.json": "6300193cb75e01cf80c96decef7187dfb33094d97cc1490b7ead6ff134476e4e",
+        "tokenizer.json": "2c3387be76557bd40970cec13153b3bbf80407865484b209e655e5e4729076b8",
+        "onnx/model.onnx": "10f7a088420252b26caf819236ca2c9d2987afd0fc06fec7553b542a5655a05a"
+      },
+      "corpus_revision": "4666d88f1ecec8c3662de3ffaa0d313d924529c2",
+      "fixture_sha256": "0fa21e42aff1f47909c0bff30c2069ffd74ea44ae8bfaa73ccc9b8507d1da338",
+      "scope": "Pirá bilingual source holdout; same-language, distinct-parent cosine, float32 CPU",
+      "runtime": {
+        "onnxruntime": "1.32.0",
+        "tokenizers": "0.22.2"
+      },
+      "k": 4,
+      "threads": 4,
+      "batch_size": 16,
+      "passages": 729,
+      "queries": 28,
+      "load_seconds": 1.0723568409994186,
+      "peak_process_rss_kib": 1231868,
+      "passage_cost": {
+        "batches": {
+          "n": 46,
+          "p50_ms": 116.914,
+          "p95_ms": 225.665,
+          "total_ms": 5825.85
+        },
+        "items_per_second": 125.13196440178825
+      },
+      "query_cost": {
+        "batches": {
+          "n": 2,
+          "p50_ms": 53.809,
+          "p95_ms": 62.893,
+          "total_ms": 107.618
+        },
+        "items_per_second": 260.17877682676465
+      },
+      "dimensions": {
+        "384": {
+          "ranking_seconds": 0.005269442997814622,
+          "languages": {
+            "en": {
+              "cases": 14,
+              "recall": 1.0,
+              "mrr": 0.9642857142857143,
+              "ndcg": 0.9736378395408184
+            },
+            "pt": {
+              "cases": 14,
+              "recall": 1.0,
+              "mrr": 0.9285714285714286,
+              "ndcg": 0.9472756790816368
+            }
+          }
+        }
+      }
+    },
+    {
+      "arm": "qwen3",
+      "checkpoint": "Qwen/Qwen3-Embedding-0.6B",
+      "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+      "sha256": {
+        "config.json": "b5bf1f51fc45be473a54718cef92448d90a1be001bf9b9a44b8c7f10a19feaa9",
+        "model.safetensors": "0437e45c94563b09e13cb7a64478fc406947a93cb34a7e05870fc8dcd48e23fd",
+        "tokenizer.json": "def76fb086971c7867b829c23a26261e38d9d74e02139253b38aeb9df8b4b50a",
+        "tokenizer_config.json": "253153d0738ceb4c668d2eff957714dd2bea0b56de772a9fdccd96cbf517e6a0"
+      },
+      "corpus_revision": "4666d88f1ecec8c3662de3ffaa0d313d924529c2",
+      "fixture_sha256": "0fa21e42aff1f47909c0bff30c2069ffd74ea44ae8bfaa73ccc9b8507d1da338",
+      "scope": "Pirá bilingual source holdout; same-language, distinct-parent cosine, float32 CPU",
+      "runtime": {
+        "torch": "2.9.1+cpu",
+        "transformers": "4.57.6"
+      },
+      "k": 4,
+      "threads": 4,
+      "batch_size": 16,
+      "passages": 729,
+      "queries": 28,
+      "load_seconds": 3.1633229030012444,
+      "peak_process_rss_kib": 4000928,
+      "passage_cost": {
+        "batches": {
+          "n": 46,
+          "p50_ms": 4370.477,
+          "p95_ms": 5549.466,
+          "total_ms": 203014.754
+        },
+        "items_per_second": 3.590872020011271
+      },
+      "query_cost": {
+        "batches": {
+          "n": 2,
+          "p50_ms": 2158.739,
+          "p95_ms": 2246.917,
+          "total_ms": 4317.479
+        },
+        "items_per_second": 6.485266608837455
+      },
+      "dimensions": {
+        "1024": {
+          "ranking_seconds": 0.00499011700230767,
+          "languages": {
+            "en": {
+              "cases": 14,
+              "recall": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0
+            },
+            "pt": {
+              "cases": 14,
+              "recall": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0
+            }
+          }
+        },
+        "384": {
+          "ranking_seconds": 0.0037331169987737667,
+          "languages": {
+            "en": {
+              "cases": 14,
+              "recall": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0
+            },
+            "pt": {
+              "cases": 14,
+              "recall": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0
+            }
+          }
+        }
+      }
+    }
+  ]
+}
