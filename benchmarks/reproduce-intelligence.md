@@ -198,6 +198,45 @@ independent full inputs named `full-fixture.json` and `live-campaign.json`.
 python -m benchmarks.campaign_report --folder "$d" --output "$d/public-comparison.json"
 ```
 
+## Embedding candidates on GNOME Help
+
+The [GNOME Help comparison](results/embedding-candidates-gnome-help-v1.json)
+uses the local `gnome-user-docs 50.7-1.fc44` Mallard pages in `pt` and `C`.
+The fixed selection has 32 title-to-excerpt queries per language and 24
+additional paired topics. Excerpts omit the title markup. Query targets
+also exclude titles present verbatim in either excerpt. Targets are source
+IDs. This closed task does not label all relevant excerpts or test long
+input, cross-language search or question answering.
+
+Use the disposable fixture above, including the `complex_databases` setup.
+Point the three model variables to the local, pinned snapshots used by the
+[Pirá comparison](results/embedding-candidates-pira-v1.json). For E5 and
+MiniLM use the model directory containing `manifest.json` and `snapshot`.
+For Qwen3 use the checkpoint directory containing the safetensors and
+tokenizer files. Run the arms sequentially.
+
+```bash
+export OPENBLAS_NUM_THREADS=1
+python -m benchmarks.embedding_candidates --gnome-help --postgres --arm e5-small --model "$E5_MODEL" --output "$d/help-e5.json"
+python -m benchmarks.embedding_candidates --gnome-help --postgres --arm paraphrase-minilm --model "$MINILM_MODEL" --output "$d/help-minilm.json"
+python -m benchmarks.embedding_candidates --gnome-help --postgres --arm qwen3 --model "$QWEN3_EMBEDDING" --output "$d/help-qwen3.json"
+```
+
+The client provisions a separate pgvector relation per encoding space and
+checks the stored candidate fields and float32 values before starting MCP
+with the read-only role. The registry bindings include the query and passage
+processing identities. Retrieval preserves language, source revision,
+excerpt text and offsets. Dense ranking is exact. Reported relation sizes
+include table data, TOAST and the fixture indexes. MCP latency includes
+transport and database lookup for precomputed query vectors.
+
+Qwen3 retrieved 62 of 64 source IDs in the top four at both widths. The
+384d relation used 848 KiB versus 1,656 KiB at 1024d. Both widths come from
+the same CPU inference. Qwen3 encoded 2.35 excerpts/s and peaked at 3.80 GiB
+RSS. E5 and MiniLM encoded about 80 excerpts/s and peaked at 1.15 GiB.
+Dense retrieval beat hybrid on the paired task for each arm. These
+results keep the current routing choices and the Qwen3 experiment separate.
+
 The standalone JSON results can be inspected without access to a second
 environment. After the disposable trials, stop the test container. Never
 use fixture credentials or test setup commands against an existing service.

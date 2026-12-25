@@ -13,6 +13,12 @@ BASE = "model_pool_fixture"
 READER = "fixture_reader"
 DOCS = "model_pool_complex_docs"
 MEDIA = "model_pool_complex_media"
+HELP_PROJECTIONS = {
+    ("e5-small", 384): "gnome_help_e5_v1",
+    ("paraphrase-minilm", 384): "gnome_help_minilm_v1",
+    ("qwen3", 384): "gnome_help_qwen384_v1",
+    ("qwen3", 1024): "gnome_help_qwen1024_v1",
+}
 MARKER = "Model Pool disposable cross-source qualification v1"
 # Limit targets in both directions. No command line SQL or object names.
 TARGETS = {
@@ -27,6 +33,7 @@ TARGETS = {
         "uner_pud_prefix_v1": 384,
         "uner_pud_symmetric_v1": 384,
         "read_again_csv_v1": 384,
+        **{table: width for (_, width), table in HELP_PROJECTIONS.items()},
     },
     MEDIA: {
         "complex_timeline_v1": 384,

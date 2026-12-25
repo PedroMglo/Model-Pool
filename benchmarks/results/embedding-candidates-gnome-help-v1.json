@@ -1,0 +1,470 @@
+{
+  "schema_version": 1,
+  "host": "Fedora ASUS ProArt PX13, CPU",
+  "corpus_package": "gnome-user-docs-50.7-1.fc44",
+  "arms": [
+    {
+      "arm": "e5-small",
+      "checkpoint": "e5-small",
+      "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+      "sha256": {
+        "onnx/model.onnx": "ca456c06b3a9505ddfd9131408916dd79290368331e7d76bb621f1cba6bc8665",
+        "onnx/config.json": "bbb7c1333fc4b3e27fbc9cd5d2070aabcc1d4dfb99917c3633e772f97545a6b6",
+        "onnx/tokenizer.json": "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39"
+      },
+      "corpus_revision": "gnome-help-paired-v1",
+      "fixture_sha256": "516f84f9d84267f8331d1296f154a3fd061d8fc36f8f4aa5326a75511335280d",
+      "scope": "GNOME Help PT-PT and EN title-to-excerpt source retrieval; same-language, distinct-parent cosine, float32 CPU",
+      "runtime": {
+        "onnxruntime": "1.32.0",
+        "tokenizers": "0.22.2"
+      },
+      "k": 4,
+      "threads": 4,
+      "batch_size": 16,
+      "passages": 212,
+      "queries": 64,
+      "load_seconds": 1.3345044199995755,
+      "peak_process_rss_kib": 1209636,
+      "passage_cost": {
+        "batches": {
+          "n": 14,
+          "p50_ms": 197.783,
+          "p95_ms": 244.582,
+          "total_ms": 2637.129
+        },
+        "items_per_second": 80.39045653817058
+      },
+      "query_cost": {
+        "batches": {
+          "n": 4,
+          "p50_ms": 81.458,
+          "p95_ms": 93.792,
+          "total_ms": 335.661
+        },
+        "items_per_second": 190.66853757703578
+      },
+      "dimensions": {
+        "384": {
+          "ranking_seconds": 0.005242723000264959,
+          "languages": {
+            "en": {
+              "cases": 32,
+              "recall": 0.96875,
+              "mrr": 0.8671875,
+              "ndcg": 0.8932914164353337
+            },
+            "pt": {
+              "cases": 32,
+              "recall": 0.84375,
+              "mrr": 0.7708333333333334,
+              "ndcg": 0.7894331095982161
+            }
+          },
+          "postgres": {
+            "representation": {
+              "representation_id": "intfloat/multilingual-e5-small@614241f622f53c4eeff9890bdc4f31cfecc418b3:onnx-fp32:e5-mean-l2-v1",
+              "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+              "dimension": 384
+            },
+            "relation": "model_pool_eval_v1.gnome_help_e5_v1",
+            "postgres": "17.12 (Debian 17.12-1.pgdg13+1)",
+            "pgvector": "1.0.0",
+            "total_bytes": 868352,
+            "index_bytes": 172032,
+            "projection_verified": 212,
+            "incompatible_representation_rejected": true,
+            "strategies": {
+              "dense": {
+                "languages": {
+                  "pt": {
+                    "cases": 32,
+                    "recall": 0.84375,
+                    "mrr": 0.7708333333333334,
+                    "ndcg": 0.7894331095982161
+                  },
+                  "en": {
+                    "cases": 32,
+                    "recall": 0.96875,
+                    "mrr": 0.8671875,
+                    "ndcg": 0.8932914164353337
+                  }
+                },
+                "elapsed_ms": {
+                  "n": 64,
+                  "p50_ms": 32.108,
+                  "p95_ms": 38.744,
+                  "total_ms": 2091.031
+                }
+              },
+              "hybrid": {
+                "languages": {
+                  "pt": {
+                    "cases": 32,
+                    "recall": 0.8125,
+                    "mrr": 0.734375,
+                    "ndcg": 0.7548327739955403
+                  },
+                  "en": {
+                    "cases": 32,
+                    "recall": 0.96875,
+                    "mrr": 0.8151041666666666,
+                    "ndcg": 0.8538583068371177
+                  }
+                },
+                "elapsed_ms": {
+                  "n": 64,
+                  "p50_ms": 37.663,
+                  "p95_ms": 45.855,
+                  "total_ms": 2457.578
+                }
+              },
+              "lexical": {
+                "languages": {
+                  "pt": {
+                    "cases": 32,
+                    "recall": 0.71875,
+                    "mrr": 0.6302083333333334,
+                    "ndcg": 0.6528996643973242
+                  },
+                  "en": {
+                    "cases": 32,
+                    "recall": 0.875,
+                    "mrr": 0.7057291666666666,
+                    "ndcg": 0.7483337013149208
+                  }
+                },
+                "elapsed_ms": {
+                  "n": 64,
+                  "p50_ms": 25.842,
+                  "p95_ms": 33.131,
+                  "total_ms": 1778.786
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "arm": "paraphrase-minilm",
+      "checkpoint": "paraphrase-minilm",
+      "revision": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
+      "sha256": {
+        "config.json": "6300193cb75e01cf80c96decef7187dfb33094d97cc1490b7ead6ff134476e4e",
+        "tokenizer.json": "2c3387be76557bd40970cec13153b3bbf80407865484b209e655e5e4729076b8",
+        "onnx/model.onnx": "10f7a088420252b26caf819236ca2c9d2987afd0fc06fec7553b542a5655a05a"
+      },
+      "corpus_revision": "gnome-help-paired-v1",
+      "fixture_sha256": "516f84f9d84267f8331d1296f154a3fd061d8fc36f8f4aa5326a75511335280d",
+      "scope": "GNOME Help PT-PT and EN title-to-excerpt source retrieval; same-language, distinct-parent cosine, float32 CPU",
+      "runtime": {
+        "onnxruntime": "1.32.0",
+        "tokenizers": "0.22.2"
+      },
+      "k": 4,
+      "threads": 4,
+      "batch_size": 16,
+      "passages": 212,
+      "queries": 64,
+      "load_seconds": 1.4611516320001101,
+      "peak_process_rss_kib": 1209436,
+      "passage_cost": {
+        "batches": {
+          "n": 14,
+          "p50_ms": 200.016,
+          "p95_ms": 223.249,
+          "total_ms": 2642.741
+        },
+        "items_per_second": 80.21973295786691
+      },
+      "query_cost": {
+        "batches": {
+          "n": 4,
+          "p50_ms": 82.421,
+          "p95_ms": 86.008,
+          "total_ms": 329.52
+        },
+        "items_per_second": 194.2221507828969
+      },
+      "dimensions": {
+        "384": {
+          "ranking_seconds": 0.006357831000059377,
+          "languages": {
+            "en": {
+              "cases": 32,
+              "recall": 0.96875,
+              "mrr": 0.8359375,
+              "ndcg": 0.8694833068371177
+            },
+            "pt": {
+              "cases": 32,
+              "recall": 0.875,
+              "mrr": 0.75,
+              "ndcg": 0.7819912191964322
+            }
+          },
+          "postgres": {
+            "representation": {
+              "representation_id": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2@e8f8c211226b894fcb81acc59f3b34ba3efd5f42:onnx-fp32:paraphrase-mean-l2-128-v1",
+              "revision": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
+              "dimension": 384
+            },
+            "relation": "model_pool_eval_v1.gnome_help_minilm_v1",
+            "postgres": "17.12 (Debian 17.12-1.pgdg13+1)",
+            "pgvector": "1.0.0",
+            "total_bytes": 876544,
+            "index_bytes": 172032,
+            "projection_verified": 212,
+            "incompatible_representation_rejected": true,
+            "strategies": {
+              "dense": {
+                "languages": {
+                  "pt": {
+                    "cases": 32,
+                    "recall": 0.875,
+                    "mrr": 0.75,
+                    "ndcg": 0.7819912191964322
+                  },
+                  "en": {
+                    "cases": 32,
+                    "recall": 0.96875,
+                    "mrr": 0.8359375,
+                    "ndcg": 0.8694833068371177
+                  }
+                },
+                "elapsed_ms": {
+                  "n": 64,
+                  "p50_ms": 30.782,
+                  "p95_ms": 37.787,
+                  "total_ms": 2102.625
+                }
+              },
+              "hybrid": {
+                "languages": {
+                  "pt": {
+                    "cases": 32,
+                    "recall": 0.78125,
+                    "mrr": 0.6927083333333334,
+                    "ndcg": 0.7153996643973242
+                  },
+                  "en": {
+                    "cases": 32,
+                    "recall": 0.96875,
+                    "mrr": 0.796875,
+                    "ndcg": 0.8403996643973242
+                  }
+                },
+                "elapsed_ms": {
+                  "n": 64,
+                  "p50_ms": 37.439,
+                  "p95_ms": 43.437,
+                  "total_ms": 2408.768
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "arm": "qwen3",
+      "checkpoint": "Qwen/Qwen3-Embedding-0.6B",
+      "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+      "sha256": {
+        "config.json": "b5bf1f51fc45be473a54718cef92448d90a1be001bf9b9a44b8c7f10a19feaa9",
+        "model.safetensors": "0437e45c94563b09e13cb7a64478fc406947a93cb34a7e05870fc8dcd48e23fd",
+        "tokenizer.json": "def76fb086971c7867b829c23a26261e38d9d74e02139253b38aeb9df8b4b50a",
+        "tokenizer_config.json": "253153d0738ceb4c668d2eff957714dd2bea0b56de772a9fdccd96cbf517e6a0"
+      },
+      "corpus_revision": "gnome-help-paired-v1",
+      "fixture_sha256": "516f84f9d84267f8331d1296f154a3fd061d8fc36f8f4aa5326a75511335280d",
+      "scope": "GNOME Help PT-PT and EN title-to-excerpt source retrieval; same-language, distinct-parent cosine, float32 CPU",
+      "runtime": {
+        "torch": "2.9.1+cpu",
+        "transformers": "4.57.6"
+      },
+      "k": 4,
+      "threads": 4,
+      "batch_size": 16,
+      "passages": 212,
+      "queries": 64,
+      "load_seconds": 7.9636019930003386,
+      "peak_process_rss_kib": 3985024,
+      "passage_cost": {
+        "batches": {
+          "n": 14,
+          "p50_ms": 6800.395,
+          "p95_ms": 9273.505,
+          "total_ms": 90287.409
+        },
+        "items_per_second": 2.3480572026605424
+      },
+      "query_cost": {
+        "batches": {
+          "n": 4,
+          "p50_ms": 3861.783,
+          "p95_ms": 4199.945,
+          "total_ms": 14993.669
+        },
+        "items_per_second": 4.268468289526351
+      },
+      "dimensions": {
+        "1024": {
+          "ranking_seconds": 0.008532056999683846,
+          "languages": {
+            "en": {
+              "cases": 32,
+              "recall": 0.96875,
+              "mrr": 0.9375,
+              "ndcg": 0.9456831095982161
+            },
+            "pt": {
+              "cases": 32,
+              "recall": 0.96875,
+              "mrr": 0.8489583333333334,
+              "ndcg": 0.8788503944778031
+            }
+          },
+          "postgres": {
+            "representation": {
+              "representation_id": "Qwen/Qwen3-Embedding-0.6B@97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3:torch-fp32:instruction-last-token-mrl-1024-l2-v1",
+              "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+              "dimension": 1024
+            },
+            "relation": "model_pool_eval_v1.gnome_help_qwen1024_v1",
+            "postgres": "17.12 (Debian 17.12-1.pgdg13+1)",
+            "pgvector": "1.0.0",
+            "total_bytes": 1695744,
+            "index_bytes": 172032,
+            "projection_verified": 212,
+            "incompatible_representation_rejected": true,
+            "strategies": {
+              "dense": {
+                "languages": {
+                  "pt": {
+                    "cases": 32,
+                    "recall": 0.96875,
+                    "mrr": 0.8489583333333334,
+                    "ndcg": 0.8788503944778031
+                  },
+                  "en": {
+                    "cases": 32,
+                    "recall": 0.96875,
+                    "mrr": 0.9375,
+                    "ndcg": 0.9456831095982161
+                  }
+                },
+                "elapsed_ms": {
+                  "n": 64,
+                  "p50_ms": 33.047,
+                  "p95_ms": 40.711,
+                  "total_ms": 2262.111
+                }
+              },
+              "hybrid": {
+                "languages": {
+                  "pt": {
+                    "cases": 32,
+                    "recall": 0.78125,
+                    "mrr": 0.7083333333333334,
+                    "ndcg": 0.7269331095982161
+                  },
+                  "en": {
+                    "cases": 32,
+                    "recall": 0.96875,
+                    "mrr": 0.8307291666666666,
+                    "ndcg": 0.8661329712344418
+                  }
+                },
+                "elapsed_ms": {
+                  "n": 64,
+                  "p50_ms": 39.534,
+                  "p95_ms": 46.328,
+                  "total_ms": 2552.317
+                }
+              }
+            }
+          }
+        },
+        "384": {
+          "ranking_seconds": 0.005317366001690971,
+          "languages": {
+            "en": {
+              "cases": 32,
+              "recall": 1.0,
+              "mrr": 0.9401041666666666,
+              "ndcg": 0.9550501972389016
+            },
+            "pt": {
+              "cases": 32,
+              "recall": 0.9375,
+              "mrr": 0.8385416666666666,
+              "ndcg": 0.8642077739955403
+            }
+          },
+          "postgres": {
+            "representation": {
+              "representation_id": "Qwen/Qwen3-Embedding-0.6B@97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3:torch-fp32:instruction-last-token-mrl-384-l2-v1",
+              "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+              "dimension": 384
+            },
+            "relation": "model_pool_eval_v1.gnome_help_qwen384_v1",
+            "postgres": "17.12 (Debian 17.12-1.pgdg13+1)",
+            "pgvector": "1.0.0",
+            "total_bytes": 868352,
+            "index_bytes": 172032,
+            "projection_verified": 212,
+            "incompatible_representation_rejected": true,
+            "strategies": {
+              "dense": {
+                "languages": {
+                  "pt": {
+                    "cases": 32,
+                    "recall": 0.9375,
+                    "mrr": 0.8385416666666666,
+                    "ndcg": 0.8642077739955403
+                  },
+                  "en": {
+                    "cases": 32,
+                    "recall": 1.0,
+                    "mrr": 0.9401041666666666,
+                    "ndcg": 0.9550501972389016
+                  }
+                },
+                "elapsed_ms": {
+                  "n": 64,
+                  "p50_ms": 35.907,
+                  "p95_ms": 42.132,
+                  "total_ms": 2387.881
+                }
+              },
+              "hybrid": {
+                "languages": {
+                  "pt": {
+                    "cases": 32,
+                    "recall": 0.8125,
+                    "mrr": 0.7213541666666666,
+                    "ndcg": 0.7444833068371177
+                  },
+                  "en": {
+                    "cases": 32,
+                    "recall": 0.96875,
+                    "mrr": 0.8229166666666666,
+                    "ndcg": 0.8608574383928644
+                  }
+                },
+                "elapsed_ms": {
+                  "n": 64,
+                  "p50_ms": 43.925,
+                  "p95_ms": 51.516,
+                  "total_ms": 2767.597
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

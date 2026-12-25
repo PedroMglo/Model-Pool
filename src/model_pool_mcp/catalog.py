@@ -7,6 +7,8 @@ from pathlib import Path
 
 from .contracts import PoolError
 
+EXTERNAL_ROOTS = tuple(map(Path, ("/mnt", "/media", "/run/media")))
+
 
 def root() -> Path:
     configured = os.environ.get("MODEL_POOL_HOME")
@@ -17,7 +19,13 @@ def root() -> Path:
             "Selected MODEL_POOL_HOME is not available; mount/create it explicitly",
         )
     resolved = path.resolve()
-    for prefix in map(Path, ("/mnt", "/media", "/run/media")):
+    if any(
+        path.absolute().is_relative_to(prefix) for prefix in EXTERNAL_ROOTS
+    ) and not any(resolved.is_relative_to(prefix) for prefix in EXTERNAL_ROOTS):
+        raise PoolError(
+            "invalid_storage", "External store resolves outside mount roots"
+        )
+    for prefix in EXTERNAL_ROOTS:
         if resolved.is_relative_to(prefix) and not any(
             x.is_mount()
             for x in (resolved, *resolved.parents)

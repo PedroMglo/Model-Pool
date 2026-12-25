@@ -1,4 +1,4 @@
-"""Compare existing CPU encoders and a local Qwen3 checkpoint on matched Pirá inputs."""
+"""Compare existing CPU encoders and a local Qwen3 checkpoint on matched inputs."""
 
 import argparse
 import asyncio
@@ -13,9 +13,12 @@ from pathlib import Path
 
 import numpy as np
 
+from benchmarks import complex_databases as db
 from benchmarks.campaign_report import timing
+from benchmarks.help_pages import pages
 from benchmarks.independent_multimodal import registered_mcp_session
-from benchmarks.parallel_qa import REVISION, groups, read_inputs, segments
+from benchmarks.parallel_qa import PROFILE, REVISION, groups, read_inputs, segments
+from benchmarks.public_postgres_pilot import SCHEMA
 from benchmarks.ranking_metrics import rank_metrics
 from model_pool_mcp.chunking import chunk
 from model_pool_mcp.knowledge_contracts import ChunkRequest
@@ -23,6 +26,16 @@ from model_pool_mcp.onnx_adapter import Engine
 from model_pool_mcp.provision import digest
 
 QWEN = "Qwen/Qwen3-Embedding-0.6B"
+ONNX_CHECKPOINTS = {
+    "e5-small": (
+        "intfloat/multilingual-e5-small",
+        "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    ),
+    "paraphrase-minilm": (
+        "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+        "e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
+    ),
+}
 REV = "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3"
 WEIGHTS = {
     "config.json": 727,
@@ -40,6 +53,57 @@ K = 4
 QUERY_INSTRUCTION = (
     "Given a web search query, retrieve relevant passages that answer the query"
 )
+
+
+def help_fixture():
+    root = Path("/usr/share/help")
+    locales = {
+        lang: pages(root / folder / "gnome-help")
+        for lang, folder in (("pt", "pt"), ("en", "C"))
+    }
+    shared = locales["pt"].keys() & locales["en"].keys()
+    ordered = sorted(
+        shared,
+        key=lambda key: hashlib.sha256(f"paired-help-v1:{key}".encode()).digest(),
+    )
+    targets = [
+        key
+        for key in ordered
+        if all(
+            len(title.split()) >= 3 and title.casefold() not in body.casefold()
+            for title, body, _ in (items[key] for items in locales.values())
+        )
+    ][:32]
+    if len(targets) != 32:
+        raise ValueError("Expected 32 paired GNOME Help topics")
+    selected = targets + [key for key in ordered if key not in targets][:24]
+    inputs, questions = [], []
+    for lang, items in locales.items():
+        for key in selected:
+            title, body, revision = items[key]
+            inputs.append(
+                {
+                    "id": f"{lang}-{key}",
+                    "source": {
+                        "source_id": "gnome-help",
+                        "document_id": f"{lang}-{key}",
+                        "parent_id": key,
+                        "revision": revision,
+                        "modality": "text",
+                    },
+                    "text": body,
+                    "derivation": "native_text" if lang == "en" else "translated_text",
+                    "metadata": {"language": lang},
+                }
+            )
+            if key in targets:
+                questions.append({"language": lang, "query": title, "parent": key})
+    chunks = []
+    for batch in groups(inputs, 16):
+        chunks.extend(
+            chunk(ChunkRequest(segments=batch, size=260, overlap=32))["chunks"]
+        )
+    return chunks, questions
 
 
 async def fixture(folder):
@@ -71,12 +135,8 @@ def onnx_encoder(directory, arm):
     hashes = {name: digest(snapshot / name) for name in manifest["files"]}
     if hashes != manifest["sha256"]:
         raise ValueError(f"{arm} artifact mismatch")
-    expected = {
-        "e5-small": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
-        "paraphrase-minilm": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
-    }
-    if manifest["revision"] != expected[arm]:
-        raise ValueError(f"{arm} revision mismatch")
+    if (manifest["source"], manifest["revision"]) != ONNX_CHECKPOINTS[arm]:
+        raise ValueError(f"{arm} checkpoint mismatch")
     started = time.perf_counter()
     engine = Engine(snapshot, THREADS, {Path(name).name: name for name in hashes})
     engine.symmetric = arm == "paraphrase-minilm"
@@ -174,6 +234,10 @@ def score(queries, passages, questions, chunks):
             )
         )
         output[lang].append(rank_metrics(parents, {question["parent"]: 1}, K))
+    return summarize(output), time.perf_counter() - started
+
+
+def summarize(output):
     return {
         lang: {
             "cases": len(rows),
@@ -183,7 +247,177 @@ def score(queries, passages, questions, chunks):
             },
         }
         for lang, rows in output.items()
-    }, time.perf_counter() - started
+    }
+
+
+def projection(arm, revision, width):
+    if arm == "qwen3":
+        source = QWEN
+        suffix = f"torch-fp32:instruction-last-token-mrl-{width}-l2-v1"
+        routes = ("qwen3_retrieval_instruction", "qwen3_passage")
+    else:
+        source = ONNX_CHECKPOINTS[arm][0]
+        if arm == "e5-small":
+            suffix = "onnx-fp32:e5-mean-l2-v1"
+            routes = (
+                PROFILE["queries"][0]["processing"],
+                PROFILE["indexed"][0]["processing"],
+            )
+        else:
+            suffix = "onnx-fp32:paraphrase-mean-l2-128-v1"
+            routes = ("paraphrase_symmetric", "paraphrase_symmetric")
+    representation = {
+        "representation_id": f"{source}@{revision}:{suffix}",
+        "revision": revision,
+        "dimension": width,
+    }
+    return representation, {
+        key: [{"modality": "text", "processing": processing}]
+        for key, processing in zip(("queries", "indexed"), routes, strict=True)
+    }
+
+
+async def postgres_score(arm, revision, width, queries, passages, questions, chunks):
+    import psycopg
+
+    table = db.HELP_PROJECTIONS[arm, width]
+    representation, profile = projection(arm, revision, width)
+    rows = [
+        {
+            "candidate": {
+                **item,
+                "representation": representation,
+                "embedding_processing": profile["indexed"][0]["processing"],
+            },
+            "vector": vector.tolist(),
+        }
+        for item, vector in zip(chunks, passages, strict=True)
+    ]
+    tables = {table: rows}
+    reader = db.provision(db.DOCS, tables, insert=True)
+    with psycopg.connect(reader) as conn:
+        conn.execute("SET TRANSACTION READ ONLY")
+        versions = conn.execute(
+            "SELECT current_setting('server_version'),extversion FROM pg_extension WHERE extname='vector'"
+        ).fetchone()
+        total_bytes, index_bytes = conn.execute(
+            "SELECT pg_total_relation_size(%s::regclass),pg_indexes_size(%s::regclass)",
+            (f"{SCHEMA}.{table}", f"{SCHEMA}.{table}"),
+        ).fetchone()
+
+    methods = ["dense", "hybrid"]
+    if arm == "e5-small":
+        methods.append("lexical")
+    scores = {method: {"pt": [], "en": []} for method in methods}
+    latencies = {method: [] for method in methods}
+    inventory = {item["id"]: item for item in chunks}
+    async with registered_mcp_session(
+        reader, tables, profiles={table: profile}
+    ) as session:
+        for pos, (values, question) in enumerate(zip(queries, questions, strict=True)):
+            lang = question["language"]
+            vector = {
+                "representation": representation,
+                **profile["queries"][0],
+                "values": values.tolist(),
+            }
+            request = {
+                "query": question["query"],
+                "provider_id": table,
+                "selection": "distinct_parents",
+                "limit": K,
+                "search": {
+                    "query": question["query"],
+                    "filters": {"metadata": {"language": lang}},
+                    "pool_size": 64,
+                },
+            }
+            if pos == 0:
+                # Even matrices of the same width must remain distinct.
+                other = {**representation, "revision": "incompatible-revision"}
+                wrong = {
+                    **request,
+                    "search": {
+                        **request["search"],
+                        "strategy": "dense",
+                        "vector": {**vector, "representation": other},
+                    },
+                }
+                reply = await session.call_tool("knowledge_v1", {"request": wrong})
+                out = reply.structuredContent
+                if (
+                    reply.isError
+                    or not out
+                    or out["status"] != "error"
+                    or out.get("hits")
+                    or out["errors"][0]["code"] != "representation_mismatch"
+                ):
+                    raise ValueError("An incompatible representation crossed the route")
+            offset = pos % len(methods)
+            for method in methods[offset:] + methods[:offset]:
+                search = {**request["search"], "strategy": method}
+                if method != "lexical":
+                    search["vector"] = vector
+                started = time.perf_counter()
+                reply = await session.call_tool(
+                    "knowledge_v1", {"request": {**request, "search": search}}
+                )
+                latencies[method].append((time.perf_counter() - started) * 1000)
+                out = reply.structuredContent
+                if (
+                    reply.isError
+                    or not out
+                    or out["status"]
+                    not in (
+                        ("ok", "insufficient_evidence")
+                        if method == "lexical"
+                        else ("ok",)
+                    )
+                ):
+                    raise ValueError(f"{table} {method} search failed: {out}")
+                parents = []
+                for hit in out.get("hits", []):
+                    item = hit["candidate"]
+                    expected = inventory[item["id"]]
+                    source = {
+                        key: value
+                        for key, value in item["source"].items()
+                        if value is not None
+                    }
+                    if (
+                        item["metadata"]["language"] != lang
+                        or source != expected["source"]
+                        or any(
+                            item[key] != expected[key]
+                            for key in ("text", "start", "end")
+                        )
+                    ):
+                        raise ValueError(
+                            "Language filter or retrieved provenance changed"
+                        )
+                    parents.append(source["parent_id"])
+                if len(parents) != len(set(parents)):
+                    raise ValueError("Duplicate parent returned")
+                scores[method][lang].append(
+                    rank_metrics(parents, {question["parent"]: 1}, K)
+                )
+    return {
+        "representation": representation,
+        "relation": f"{SCHEMA}.{table}",
+        "postgres": versions[0],
+        "pgvector": versions[1],
+        "total_bytes": total_bytes,
+        "index_bytes": index_bytes,
+        "projection_verified": len(rows),
+        "incompatible_representation_rejected": True,
+        "strategies": {
+            method: {
+                "languages": summarize(scores[method]),
+                "elapsed_ms": timing(latencies[method]),
+            }
+            for method in methods
+        },
+    }
 
 
 def main():
@@ -192,11 +426,18 @@ def main():
         "--arm", required=True, choices=["e5-small", "paraphrase-minilm", "qwen3"]
     )
     parser.add_argument("--model", required=True, type=Path)
-    parser.add_argument("--pira", required=True, type=Path)
+    corpus = parser.add_mutually_exclusive_group(required=True)
+    corpus.add_argument("--pira", type=Path)
+    corpus.add_argument("--gnome-help", action="store_true")
+    parser.add_argument("--postgres", action="store_true")
     parser.add_argument("--output", required=True, type=Path)
     args = parser.parse_args()
     os.environ.update(HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1")
-    chunks, questions = asyncio.run(fixture(args.pira))
+    if args.postgres and not args.gnome_help:
+        parser.error("--postgres requires --gnome-help")
+    chunks, questions = (
+        help_fixture() if args.gnome_help else asyncio.run(fixture(args.pira))
+    )
     encode, revision, hashes, load_seconds = (
         qwen_encoder(args.model)
         if args.arm == "qwen3"
@@ -208,16 +449,33 @@ def main():
     for width in passages:
         scores, seconds = score(queries[width], passages[width], questions, chunks)
         results[width] = {"ranking_seconds": seconds, "languages": scores}
+        if args.postgres:
+            results[width]["postgres"] = asyncio.run(
+                postgres_score(
+                    args.arm,
+                    revision,
+                    width,
+                    queries[width],
+                    passages[width],
+                    questions,
+                    chunks,
+                )
+            )
     report = {
         "arm": args.arm,
         "checkpoint": QWEN if args.arm == "qwen3" else args.arm,
         "revision": revision,
         "sha256": hashes,
-        "corpus_revision": REVISION,
+        "corpus_revision": "gnome-help-paired-v1" if args.gnome_help else REVISION,
         "fixture_sha256": hashlib.sha256(
             json.dumps([chunks, questions], sort_keys=True).encode()
         ).hexdigest(),
-        "scope": "Pirá bilingual source holdout; same-language, distinct-parent cosine, float32 CPU",
+        "scope": (
+            "GNOME Help PT-PT and EN title-to-excerpt source retrieval"
+            if args.gnome_help
+            else "Pirá bilingual source holdout"
+        )
+        + "; same-language, distinct-parent cosine, float32 CPU",
         "runtime": {
             name: version(name)
             for name in (

@@ -37,6 +37,25 @@ and [capability readiness](../benchmarks/readiness.md).
 | 9. Advanced research | Compare layout/table chunks, parent-child, semantic dedupe, query decomposition, multi-query and iterative recovery individually. Evaluate deterministic/adaptive controls before adding GraphRAG, corrective RAG or SQL composition. Advance a technique when it improves a stated metric at an acceptable incremental cost. | #8, #11, #21 |
 | 10. Qualification | Independent PT/EN datasets, resource and concurrent-load measurements, reproducible CLI/MCP examples and an owner-approved real PostgreSQL pilot. | #7, #8, #14, #15, #21 |
 
+## Scope for stable release review
+
+- The [contract tests](../tests/test_knowledge_postgres.py) exercise
+  source offsets, scoped provider discovery, exact vector identity, and
+  lexical, dense and hybrid search through the read-only pgvector adapter.
+- The [public retrieval comparison](../benchmarks/results/public-qualification-v1.json)
+  documents the E5 CPU and reranking baseline. The
+  [GNOME Help comparison](../benchmarks/results/embedding-candidates-gnome-help-v1.json)
+  adds PT-PT and English source retrieval with the same API. Keep hybrid
+  search and reranking explicit. Their benefit varies by corpus and task.
+- Read-only code inspection, native PDF page reading and scoped literal
+  retrieval have separate [bilingual evidence](../benchmarks/readiness.md).
+  Preserve exact revisions and offsets when composing results.
+- Broader contradiction verification, OCR and table transfer, entity
+  extraction, alternate encoders, and external GPU execution still have
+  open qualification gates. Keep their experimental settings opt-in where
+  applicable. Acceptance at the reference database does not confer access
+  to a consumer database.
+
 Paperless data and outputs are optional evaluation inputs supplied by the
 owner. Searchable PDF and PDF/A are research items pending consumer demand.
 Run synthetic and independent trials separately. Keep the existing roadmap
