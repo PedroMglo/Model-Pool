@@ -245,7 +245,9 @@ async def _dispatch(provider, workload, ledger, job_id, account, setting, batch)
     options = {}
     if workload == e5_pilot_fixture.FIXTURE_ID:
         run = colab_t4_pilot.run_e5_probe
-        options["prepared"] = await colab_t4_pilot.prepare_e5_probe()
+        options["prepared"] = await colab_t4_pilot.prepare_e5_probe(
+            bootstrap=os.environ.get("HPC_E5_COLAB_BOOTSTRAP") == "1"
+        )
     headers, credential_scope = await _colab_auth(setting, account)
     async with provider_mcp._session(provider, headers=headers, timeout=105) as session:
         if batch is not None:

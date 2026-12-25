@@ -63,6 +63,15 @@ process peak RSS and three whole-device VRAM observations taken before model
 acquisition, after session setup and after inference. These are point
 observations, so transient VRAM allocations between samples can be missed.
 
+An operator can set `HPC_E5_COLAB_BOOTSTRAP=1` for one candidate process
+when the reviewed Colab image lacks the pinned Python wheels. The bootstrap
+accepts Linux x86_64 and CPython 3.12 or 3.13, verifies the fixed wheel hashes
+and installs into a private temporary directory. It uses the hosted CUDA 13
+libraries, verifies that the provider can load them and measures the
+bootstrap time in the job receipt. It leaves the hosted Python environment
+and the Contabo installation untouched. An ineligible account or an
+exhausted budget still blocks the existing runner before allocation.
+
 Use the same job ID after a timeout. Matching requests read the existing
 receipt, including during allocation. A request that reuses the ID with a
 different workload, provider or account is refused. Allow at least 330 seconds
