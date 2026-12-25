@@ -1,0 +1,13 @@
+#!/bin/sh
+set -eu
+umask 077
+
+export MODEL_POOL_CONSUMER="$(id -un)"
+export MODEL_POOL_HOME="${HOME:?}/.local/share/model-pool-mcp"
+unset MODEL_POOL_PG_CONFIG
+provider_config="$MODEL_POOL_HOME/postgres-provider.json"
+if [ -f "$provider_config" ]; then
+    export MODEL_POOL_PG_CONFIG="$provider_config"
+fi
+
+exec "$HOME/.local/opt/model-pool-mcp/bin/model-pool-mcp"

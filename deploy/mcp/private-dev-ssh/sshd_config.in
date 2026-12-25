@@ -1,0 +1,36 @@
+Port 2222
+ListenAddress @PRIVATE_LISTEN_IP@
+HostKey /etc/model-pool-mcp/dev-ssh/ssh_host_ed25519_key
+PidFile /run/model-pool-mcp-dev-ssh/sshd.pid
+AuthorizedKeysFile /etc/model-pool-mcp/dev-ssh/authorized_keys/%u
+
+AllowUsers @HOME_USER@@@PRIVATE_CLIENT_IP@ @PERSONAL_USER@@@PRIVATE_CLIENT_IP@
+StrictModes yes
+AuthenticationMethods publickey
+PubkeyAuthentication yes
+PubkeyAcceptedAlgorithms ssh-ed25519
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+PermitEmptyPasswords no
+PermitRootLogin no
+UsePAM no
+
+ForceCommand /usr/local/libexec/model-pool-dev-stdio
+AllowTcpForwarding remote
+AllowStreamLocalForwarding no
+PermitOpen none
+PermitListen none
+GatewayPorts no
+PermitTTY no
+AllowAgentForwarding no
+X11Forwarding no
+PermitUserRC no
+MaxSessions 1
+LoginGraceTime 20
+MaxStartups 4:30:8
+
+Match User @HOME_USER@
+    PermitListen 127.0.0.1:@HOME_RETURN_PORT@
+
+Match User @PERSONAL_USER@
+    PermitListen 127.0.0.1:@PERSONAL_RETURN_PORT@
