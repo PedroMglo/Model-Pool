@@ -343,6 +343,18 @@ class TensorCapacityMeasurement(Contract):
         return self
 
 
+class EmbeddingMemoryObservation(Contract):
+    process_peak_rss_kib: Annotated[int, Field(gt=0)]
+    device_total_mib: Annotated[int, Field(gt=0)]
+    device_used_mib: tuple[Count, Count, Count]
+
+    @model_validator(mode="after")
+    def check_capacity(self):
+        if max(self.device_used_mib) > self.device_total_mib:
+            raise ValueError("Sampled device memory exceeds capacity")
+        return self
+
+
 class EmbeddingProbeMeasurement(Contract):
     fixture_id: Slug
     revision: Annotated[str, Field(pattern=r"^[a-f0-9]{40}$")]
@@ -362,6 +374,7 @@ class EmbeddingProbeMeasurement(Contract):
     setup_ms: NonNegative
     embedding_ms: NonNegative
     pipeline_ms: NonNegative
+    memory: EmbeddingMemoryObservation | None = None
 
     @model_validator(mode="after")
     def check_phase_bounds(self):

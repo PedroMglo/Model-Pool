@@ -4,6 +4,7 @@ import argparse
 import json
 import math
 import os
+import resource
 import statistics
 import subprocess
 import sys
@@ -84,6 +85,7 @@ def _worker(backend, size, role, profile_prefix, batch, repetitions):
         "runtime_version": onnxruntime.__version__,
         "model_setup_ms": model_setup_ms,
         "request_ms": request_ms,
+        "peak_process_rss_kib": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
         "dimension": result["dimension"],
         "role": result["role"],
         "token_counts": token_counts,

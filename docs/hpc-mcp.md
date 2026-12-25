@@ -50,6 +50,19 @@ returning the measurement. Check
 `hpc_capabilities` for availability on the deployed version. Only fixture
 data goes to Colab. The job reports timing and parity metadata.
 
+On the CPU coordinator, `python -m scripts.hpc_mcp e5-cpu-reference`
+uses the installed snapshot and the same reference that gates dispatch.
+It prints input and parity digests, token counts, setup and embedding times,
+throughput and worker RSS. It loads no provider credentials and sends no
+request. Run it on Contabo for a matched CPU baseline. A Fedora observation
+only describes the developer workstation.
+
+The T4 probe checks that the pinned GPU ONNX Runtime can load its native
+dependencies before fetching model artifacts. A successful receipt can include
+process peak RSS and three whole-device VRAM observations taken before model
+acquisition, after session setup and after inference. These are point
+observations, so transient VRAM allocations between samples can be missed.
+
 Use the same job ID after a timeout. Matching requests read the existing
 receipt, including during allocation. A request that reuses the ID with a
 different workload, provider or account is refused. Allow at least 330 seconds
@@ -62,6 +75,14 @@ scope are blocked by the existing ledger.
 The client can measure full RPC latency including credentials and local
 reference preparation. Computation remains separately reported in the workload
 measurement.
+
+The existing placement simulation can exclude a local candidate with a
+declared host-memory requirement when a fresh host observation shows that
+the working set does not fit. In that case a slower eligible external
+resource may be selected for capacity. The same account, visibility,
+quota, price, latency and release checks still apply to the external
+candidate. Production dispatch keeps using the existing workload allowlist
+and provider admission.
 
 ## Restart and provider handoff
 

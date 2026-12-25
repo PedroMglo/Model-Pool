@@ -171,6 +171,38 @@ class ComputeTest(TestCase):
         self.base = Path(directory.name)
         self.ledger = Ledger(self.base)
 
+    def test_external_capacity_can_win_when_cpu_memory_is_insufficient(self):
+        workload, cpu, gpu, policy = fixture()
+        observed = Observation(
+            target=cpu.target,
+            observed_at=policy.as_of,
+            source="local-device-probe",
+            eligibility="eligible",
+            availability="available",
+            host_memory_free_bytes=4096,
+        )
+        roomy = cpu.model_copy(
+            update={"host_required_bytes": 2048, "observation": observed}
+        )
+        tight = roomy.model_copy(update={"host_required_bytes": 8192})
+        stale = tight.model_copy(update={"observation": None})
+        slower = gpu.model_copy(
+            update={"estimate": gpu.estimate.model_copy(update={"p95_ms": 2000})}
+        )
+        self.assertEqual(
+            decide(workload, (roomy, slower), policy).selection.target, cpu.target
+        )
+        decision = decide(workload, (tight, slower), policy)
+        self.assertEqual(
+            decision.alternatives[0].reasons, ("host-memory-insufficient",)
+        )
+        self.assertEqual(decision.selection.target, gpu.target)
+        self.assertIsNone(fallback(decision, policy))
+        self.assertIn(
+            "host-memory-unknown",
+            decide(workload, (stale,), policy).alternatives[0].reasons,
+        )
+
     def test_pr19_contract_and_projection(self):
         if find_spec("jsonschema") is None:
             self.skipTest("JSON Schema development validation")

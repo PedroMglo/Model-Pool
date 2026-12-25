@@ -2,6 +2,7 @@
 
 import argparse
 import asyncio
+import json
 import logging
 import os
 import re
@@ -720,6 +721,9 @@ def main():
         "batch-status", help="Read durable chunk and GPU status"
     )
     batch_parser.add_argument("batch_id", type=UUID)
+    commands.add_parser(
+        "e5-cpu-reference", help="Measure the fixed synthetic E5 probe on this host's CPU"
+    )
     dashboard_parser = commands.add_parser(
         "dashboard", help="Serve the usage dashboard on loopback"
     )
@@ -730,6 +734,10 @@ def main():
         mcp.run(transport="stdio")
         return
     try:
+        if args.command == "e5-cpu-reference":
+            _, report = e5_pilot_fixture.cpu_reference()
+            print(json.dumps(report, indent=2, allow_nan=False))
+            return
         if args.command == "dashboard":
             from model_pool_mcp.compute.dashboard import make_server
             from scripts.hpc_dashboard import render

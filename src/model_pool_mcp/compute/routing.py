@@ -159,6 +159,27 @@ def has_comparable_measurements(estimate, as_of):
     )
 
 
+def _local_host_memory_reason(candidate, as_of):
+    if candidate.host_required_bytes is None:
+        return None
+    observation = candidate.observation
+    if (
+        observation is None
+        or observation.target != candidate.target
+        or observation.source != "local-device-probe"
+        or observation.host_memory_free_bytes is None
+    ):
+        return "host-memory-unknown"
+    expiry = observation.observed_at + timedelta(minutes=15)
+    if observation.valid_until is not None:
+        expiry = min(expiry, observation.valid_until)
+    if not observation.observed_at <= as_of < expiry:
+        return "host-memory-unknown"
+    if candidate.host_required_bytes > observation.host_memory_free_bytes:
+        return "host-memory-insufficient"
+    return None
+
+
 def _external_reasons(candidate, workload, policy, estimate):
     account, observation, target = (
         candidate.account,
@@ -267,6 +288,8 @@ def decide(
             reasons.extend(_external_reasons(candidate, workload, policy, estimate))
             if implementation.semantics is None or implementation.precision is None:
                 reasons.append("equivalence-unknown")
+        elif reason := _local_host_memory_reason(candidate, policy.as_of):
+            reasons.append(reason)
         if policy.deadline_ms is not None:
             if estimate is None:
                 reasons.append("deadline-unknown")
