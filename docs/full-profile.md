@@ -26,15 +26,15 @@ The new specialized model adapters are implemented and provisionable but have **
 
 ## Installation and disk policy
 
-Use `bash scripts/setup.sh /existing/model/storage full` from repository root (or omit the path for the existing default model store). The script checks system Tesseract first for documents/full; install on Fedora with `sudo dnf install tesseract` only if missing. It installs optional Python packages using uv CPU PyTorch backend. Optional `MODEL_POOL_VENV` can place the Python environment on a different existing filesystem. The uv download cache is placed on the chosen model filesystem. Package reserve is an estimate, not exact package resolution size.
+Use `bash scripts/setup.sh /existing/model/storage full` from the repository root. Omit the path to use the default model store. For documents or full, the script checks for system Tesseract before installing Python dependencies with uv's CPU PyTorch backend. The default venv lives in the checkout, and the uv cache defaults to `$HOME/.local/share/model-pool-mcp/cache/uv`. Use `MODEL_POOL_VENV` and `UV_CACHE_DIR` to select an existing location for each independently of the weights. The package reserve is an estimate.
 
 The CLI supports:
 - `model-pool --home /existing/model/storage plan full`: metadata only, exact sizes, selected filesystem and free bytes, no model weights downloaded.
-- `model-pool --home /existing/model/storage install full`: checks the entire pending profile before downloads, then rechecks remaining weights before each model. Skips valid installations, pins publisher revisions, downloads only allowlisted files, confirms sizes and records SHA-256; a failed artifact does not publish an incomplete manifest.
+- `model-pool --home /existing/model/storage install full`: checks space for the pending profile, verifies the digests of retained installations before downloading and rechecks space before staging each new model. Downloads use immutable publisher revisions and allowlisted files. The installer checks sizes, records SHA-256 and publishes a model only after its files pass verification.
 - `model-pool --home /existing/model/storage status`, `verify MODEL_ID`: inspect installed files.
 - Profiles: core (original three), documents (GLiNER, Docling, OCR and dependencies), code (Jina), audio (Whisper), full (all catalog artifacts). Math and code tooling dependencies are installed via full; no extra weights.
 - `MODEL_POOL_HOME` selects the same model store for every invocation. CLI --home accepts only an existing directory. Always verify the external SSD is mounted with `findmnt -T /chosen/path`. A missing volume will not be substituted by a different configured directory. Do not select an unmounted but existing mount point.
-- HF authentication unchanged; HF Hub/Xet and temporary caches are redirected to the selected store before SDK import and Xet disabled for bounded staging. The disk rule reserves twice the pending artifact bytes plus 1 GiB when any download is needed. It is conservative, not a filesystem quota; changes by other programs can still cause failure. Check venv/cache space separately. The installer does not migrate or delete existing stores automatically. If switching SSDs, existing models on another store are not counted as installed.
+- HF authentication stays in its configured location. The Hub cache and model download staging live within the selected store. Redirects outside that store or onto another filesystem are refused. The disk rule reserves twice the pending artifact bytes plus 1 GiB when a download is needed. Check venv/cache space separately. Installations stay in their selected store when switching SSDs.
 
 ## Run examples
 

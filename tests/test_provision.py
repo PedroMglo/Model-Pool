@@ -8,7 +8,13 @@ from unittest.mock import Mock, patch
 
 from model_pool_mcp.catalog import candidate, installed
 from model_pool_mcp.contracts import PoolError
-from model_pool_mcp.provision import install, verify_artifacts, expand, plan_install, install_many
+from model_pool_mcp.provision import (
+    expand,
+    install,
+    install_many,
+    plan_install,
+    verify_artifacts,
+)
 
 REVISION = "a" * 40
 
@@ -82,6 +88,36 @@ class ProvisionTests(unittest.TestCase):
         self.assertEqual(plan_install(["mmarco-minilm"])["storage"]["download_bytes"],0)
         install("mmarco-minilm")
         self.download.assert_called_once()
+
+    def test_existing_corrupt_artifact_refuses_before_other_downloads(self):
+        install("mmarco-minilm")
+        artifact = Path(self.home.name) / "models/mmarco-minilm/snapshot/config.json"
+        artifact.write_bytes(b"corrupt")
+        self.api.model_info.return_value.siblings = [
+            SimpleNamespace(rfilename=f, size=7)
+            for f in candidate("e5-small")["files"]
+        ]
+        with self.assertRaises(PoolError) as ctx:
+            install_many(["e5-small", "mmarco-minilm"])
+        self.assertEqual(ctx.exception.code, "artifact_digest_mismatch")
+        self.download.assert_called_once()
+        self.assertEqual(artifact.read_bytes(), b"corrupt")
+
+    def test_store_redirects_refused_before_creating_external_directories(self):
+        for directory in ("cache", "models"):
+            with self.subTest(directory=directory), tempfile.TemporaryDirectory() as home:
+                root = Path(home)
+                target = Path(self.home.name) / directory
+                (root / directory).symlink_to(target, target_is_directory=True)
+                with (
+                    patch.dict(os.environ, MODEL_POOL_HOME=home),
+                    self.assertRaises(PoolError) as ctx,
+                ):
+                    plan_install(["mmarco-minilm"])
+                self.assertEqual(ctx.exception.code, "storage_mismatch")
+                self.assertFalse(target.exists())
+        self.api.model_info.assert_not_called()
+        self.download.assert_not_called()
 
     def test_whole_profile_rejected_before_first_download(self):
         def fake_metadata(model, revision):

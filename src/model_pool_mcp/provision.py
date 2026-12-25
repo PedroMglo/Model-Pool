@@ -59,11 +59,7 @@ def prepare_cache():
     home = _storage()
     # Do NOT change HF_HOME: saved authentication remains available.
     for name, folder in {"HF_HUB_CACHE": "hub", "HF_XET_CACHE": "xet", "TMPDIR": "tmp"}.items():
-        target = home / "cache" / folder
-        target.mkdir(parents=True, exist_ok=True)
-        if target.resolve().stat().st_dev != home.stat().st_dev:
-            raise PoolError("storage_mismatch", f"{name} must be on selected filesystem")
-        os.environ[name] = str(target)
+        os.environ[name] = str(_storage_directory(home, Path("cache") / folder))
     os.environ["HF_HUB_DISABLE_XET"] = "1"  # avoid unbounded chunk cache
 
 def github_json(url):
@@ -103,13 +99,22 @@ def metadata(model, revision=None):
         raise PoolError("metadata_unavailable", f"{model['id']}: exact artifact sizes unavailable; no download started")
     return {"revision": resolved, "sizes": {name: sizes[name] for name in model["files"]}}
 
+def _storage_directory(home, relative):
+    target = (home / relative).resolve()
+    if not target.is_relative_to(home) or target == home:
+        raise PoolError("storage_mismatch", f"{relative} must stay within the selected store")
+    # Check the nearest existing ancestor before creating anything below it.
+    existing = next(path for path in (target, *target.parents) if path.exists())
+    if existing.stat().st_dev != home.stat().st_dev:
+        raise PoolError("storage_mismatch", f"{relative} must be on the selected filesystem")
+    target.mkdir(parents=True, exist_ok=True)
+    return target
+
+
 def _storage():
     home = root().resolve()
     home.mkdir(parents=True, exist_ok=True)
-    models = home / "models"
-    models.mkdir(exist_ok=True)
-    if models.resolve().stat().st_dev != home.stat().st_dev:
-        raise PoolError("storage_mismatch", "Models directory is not on selected filesystem")
+    _storage_directory(home, Path("models"))
     return home
 
 def check_space(plans):
@@ -180,6 +185,12 @@ def install_many(ids, revision=None):
     parent = root() / "models"
     results = {}
     pending = plan["models"]
+    for item in pending:
+        if item["installed"] and verify_artifacts(item["id"])["status"] != "ok":
+            raise PoolError(
+                "artifact_digest_mismatch",
+                f"{item['id']}: existing artifacts failed verification; inspect the installation",
+            )
     for i, item in enumerate(pending):
         mid = item["id"]
         model = candidate(mid)

@@ -271,7 +271,9 @@ parent tuple. This selection runs after any reranking.
   object, inferred caption, translation or truncated excerpt as a premise.
 * `entity_labels` requests GLiNER observations with exact character spans,
   specialist provenance and source-relative offsets when available. They
-  remain separate from the source text.
+  remain separate from the source text. A completed search with no mentions
+  returns empty entity lists for the reviewed excerpts and preserves the
+  retrieval status. A failed entity stage returns a partial response.
 * [Cited quantities](../examples/knowledge-quantities.json) compare up to
   eight groups of up to 16 versioned citations. Use the same caller-defined
   field and measurement period, with an explicit unit and decimal separator
