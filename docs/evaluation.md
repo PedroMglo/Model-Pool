@@ -67,6 +67,39 @@ HOME="$PWD/artifacts/ollama" OLLAMA_MODELS="$PWD/artifacts/ollama/models" \
 
 The experimental adapter uses [structured outputs](https://docs.ollama.com/capabilities/structured-outputs) for bounded interpretation. The pilot compared a two-equation system, a three-item knapsack and a Python import count. Each has a known integer answer. The first free-string exact-answer trial scored zero matches in 18 generations, with both invalid outputs and non-matches. This measures a brittle output contract. A second trial constrained the answer to an integer and explicitly specified evidence indices. The initial automatic GPU attempt exceeded 45 seconds. CPU requests were used for the paired comparison. No assertion about general GPU performance follows from the timeout.
 
+### Resident CPU load
+
+The [resident Qwen receipt](../benchmarks/results/resident-qwen-cpu-v1.json)
+uses the local Qwen3 0.6B Q4_K_M weights as a competing process. The
+Ollama instance and MCP workers shared four logical CPUs in a transient
+network namespace with loopback only. Six 25-second windows alternate
+unloaded, resident idle and resident actively generating. Each window
+reuses the existing traffic, with three connections across two consumers.
+The receipt preserves the source digests of the measured
+[`e3be83b`](https://github.com/PedroMglo/Model-Pool/tree/e3be83b34753e3175fd3864b5c299e7203b44fa7)
+revision. The runner now attaches its observer without changing the historical
+queue harness used by the earlier receipts.
+
+| Qwen state | Completed MCP calls across two windows | E5 vectors | Highest consumer p95 |
+|---|---:|---:|---:|
+| Unloaded | 31 | 136 | 7.07 s |
+| Resident idle | 30 | 135 | 6.72 s |
+| Resident active | 24 | 108 | 9.68 s |
+
+Both consumers completed work in every window, with identical embedding
+digests across windows and zero busy refusals. The active windows recorded
+1,246 Qwen tokens and up to 0.98 GiB of Ollama process-tree RSS. The model
+reported zero VRAM. The runner verified unload and ended its process.
+These results cover the measured 0.6B regime on Fedora. They do not predict
+contention for larger models, longer contexts or the Contabo CPU.
+
+```bash
+PYTHONPATH="$PWD/src:$PWD/benchmarks:$PWD" \
+unshare --user --map-root-user --net -- sh -c 'ip link set lo up && exec "$@"' bench \
+  .venv/bin/python benchmarks/resident_qwen.py --ollama-models "$QWEN_STORE" \
+  --seconds 25 --output "$OUT"
+```
+
 | Path | Exact integer answers | Median latency (ms) | Max observed tree RSS (MiB) |
 | --- | --- | --- | --- |
 | specialist  | 3/3 | 557 | 103.5 |

@@ -1,0 +1,412 @@
+{
+  "protocol": "55a4f72ced1fffc67cd7017a31a62ff429731f8ea7018b0a9d3ac7c3cde95db4",
+  "adapter": "9d9fe8331faad7751591641986a76c70b280fb9a855fcef9eeb3fb3823910022",
+  "traffic": "b0213719e55dcb9e12ca6415ba506860d16bfc6d06fc198c927f2bb9e6166218",
+  "isolation": {
+    "interfaces": [
+      "lo"
+    ],
+    "ipv4_routes": 0,
+    "external_ipv6_routes": 0
+  },
+  "ollama_version": "0.40.13",
+  "shared_logical_cpus": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "duration_seconds_per_arm": 25,
+  "embedding_digests": [
+    "4acd8662d4a36a42577a0d4321fb60c9a3e7337281b12da0b020704e2e59dc38",
+    "9676a6f8248fa40f54df77ac9a2cbee3c2b28678dae88f29d0a9447c509a171b",
+    "44a15ebe884b17bb9f6299ecf18551901db89999c8346468a48ba290c1b139f5"
+  ],
+  "released": true,
+  "cases": [
+    {
+      "mode": "baseline",
+      "resident": null,
+      "qwen_peak_tree_rss_kib": 38736,
+      "host_min_available_kib": 18158036,
+      "qwen_requests": 0,
+      "qwen_tokens": 0,
+      "qwen_generation_ns": 0,
+      "per_consumer": true,
+      "heavy": 0,
+      "model": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+      "warmup_operation_ms": [
+        1839,
+        1739,
+        916
+      ],
+      "elapsed": 29.042436517000056,
+      "stderr_bytes": 5022,
+      "markers_disclosed": 0,
+      "consumers": [
+        {
+          "attempts": 10,
+          "served": 8,
+          "busy": 0,
+          "drained": 2,
+          "p50": 5.842386660499983,
+          "p95": 6.455379354999991,
+          "longest_gap": 3.2670724170000085,
+          "longest_request": 6.455379354999991,
+          "batch": 8,
+          "vectors": 64,
+          "operation_ms": 15436,
+          "p50_operation_ms": 1898.5,
+          "peak_kib": 1186696
+        },
+        {
+          "attempts": 9,
+          "served": 8,
+          "busy": 0,
+          "drained": 1,
+          "p50": 2.939583293499993,
+          "p95": 3.271868943999948,
+          "longest_gap": 3.272329271999979,
+          "longest_request": 3.283570816000065,
+          "batch": 1,
+          "vectors": 8,
+          "operation_ms": 8198,
+          "p50_operation_ms": 1021.0,
+          "peak_kib": 1186624
+        }
+      ],
+      "jain_requests": 1.0,
+      "jain_operation_ms": 0.9142511669443196
+    },
+    {
+      "mode": "idle",
+      "resident": {
+        "name": "qwen3:0.6b",
+        "digest": "6f76d4346c34ba89df6e137fb661b4bb4daf322c1151b6ef0dfda981070a851f",
+        "size": 783663757,
+        "size_vram": 0,
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "qwen3",
+          "families": [
+            "qwen3"
+          ],
+          "parameter_size": "751.63M",
+          "quantization_level": "Q4_K_M"
+        }
+      },
+      "qwen_peak_tree_rss_kib": 848624,
+      "host_min_available_kib": 17803436,
+      "qwen_requests": 0,
+      "qwen_tokens": 0,
+      "qwen_generation_ns": 0,
+      "per_consumer": true,
+      "heavy": 0,
+      "model": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+      "warmup_operation_ms": [
+        1825,
+        2013,
+        1186
+      ],
+      "elapsed": 28.530211837000024,
+      "stderr_bytes": 4698,
+      "markers_disclosed": 0,
+      "consumers": [
+        {
+          "attempts": 9,
+          "served": 7,
+          "busy": 0,
+          "drained": 2,
+          "p50": 6.227219500999922,
+          "p95": 6.719079792000002,
+          "longest_gap": 3.552382413000032,
+          "longest_request": 6.998335008000026,
+          "batch": 8,
+          "vectors": 56,
+          "operation_ms": 14905,
+          "p50_operation_ms": 2058,
+          "peak_kib": 1186716
+        },
+        {
+          "attempts": 8,
+          "served": 7,
+          "busy": 0,
+          "drained": 1,
+          "p50": 3.360941475000004,
+          "p95": 3.6006215969999857,
+          "longest_gap": 3.6095048319999705,
+          "longest_request": 3.6006215969999857,
+          "batch": 1,
+          "vectors": 7,
+          "operation_ms": 8015,
+          "p50_operation_ms": 1108,
+          "peak_kib": 1186752
+        }
+      ],
+      "jain_requests": 1.0,
+      "jain_operation_ms": 0.9171225134144031
+    },
+    {
+      "mode": "active",
+      "resident": {
+        "name": "qwen3:0.6b",
+        "digest": "6f76d4346c34ba89df6e137fb661b4bb4daf322c1151b6ef0dfda981070a851f",
+        "size": 783663757,
+        "size_vram": 0,
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "qwen3",
+          "families": [
+            "qwen3"
+          ],
+          "parameter_size": "751.63M",
+          "quantization_level": "Q4_K_M"
+        }
+      },
+      "qwen_peak_tree_rss_kib": 938680,
+      "host_min_available_kib": 17466096,
+      "qwen_requests": 5,
+      "qwen_tokens": 640,
+      "qwen_generation_ns": 30497570000,
+      "per_consumer": true,
+      "heavy": 0,
+      "model": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+      "warmup_operation_ms": [
+        2206,
+        2175,
+        1051
+      ],
+      "elapsed": 30.89818922500001,
+      "stderr_bytes": 4536,
+      "markers_disclosed": 0,
+      "consumers": [
+        {
+          "attempts": 8,
+          "served": 6,
+          "busy": 0,
+          "drained": 2,
+          "p50": 7.779501776000075,
+          "p95": 8.232455419999951,
+          "longest_gap": 4.208846433999952,
+          "longest_request": 8.232455419999951,
+          "batch": 8,
+          "vectors": 48,
+          "operation_ms": 15211,
+          "p50_operation_ms": 2478.0,
+          "peak_kib": 1187000
+        },
+        {
+          "attempts": 8,
+          "served": 7,
+          "busy": 0,
+          "drained": 1,
+          "p50": 3.770088390000069,
+          "p95": 4.192686875000049,
+          "longest_gap": 4.192935293999994,
+          "longest_request": 4.192686875000049,
+          "batch": 1,
+          "vectors": 7,
+          "operation_ms": 9419,
+          "p50_operation_ms": 1403,
+          "peak_kib": 1186708
+        }
+      ],
+      "jain_requests": 0.9941176470588236,
+      "jain_operation_ms": 0.9475974791528895
+    },
+    {
+      "mode": "active",
+      "resident": {
+        "name": "qwen3:0.6b",
+        "digest": "6f76d4346c34ba89df6e137fb661b4bb4daf322c1151b6ef0dfda981070a851f",
+        "size": 783663757,
+        "size_vram": 0,
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "qwen3",
+          "families": [
+            "qwen3"
+          ],
+          "parameter_size": "751.63M",
+          "quantization_level": "Q4_K_M"
+        }
+      },
+      "qwen_peak_tree_rss_kib": 1024024,
+      "host_min_available_kib": 17020408,
+      "qwen_requests": 5,
+      "qwen_tokens": 606,
+      "qwen_generation_ns": 32362378000,
+      "per_consumer": true,
+      "heavy": 0,
+      "model": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+      "warmup_operation_ms": [
+        1792,
+        1849,
+        1051
+      ],
+      "elapsed": 32.611611993999986,
+      "stderr_bytes": 4212,
+      "markers_disclosed": 0,
+      "consumers": [
+        {
+          "attempts": 8,
+          "served": 6,
+          "busy": 0,
+          "drained": 2,
+          "p50": 8.307069119500056,
+          "p95": 9.675287055000013,
+          "longest_gap": 5.172673795000037,
+          "longest_request": 9.776276791999976,
+          "batch": 8,
+          "vectors": 48,
+          "operation_ms": 17000,
+          "p50_operation_ms": 2836.5,
+          "peak_kib": 1186772
+        },
+        {
+          "attempts": 6,
+          "served": 5,
+          "busy": 0,
+          "drained": 1,
+          "p50": 4.335872498999947,
+          "p95": 5.000418112000034,
+          "longest_gap": 5.0007486660000495,
+          "longest_request": 5.000418112000034,
+          "batch": 1,
+          "vectors": 5,
+          "operation_ms": 7307,
+          "p50_operation_ms": 1525,
+          "peak_kib": 1186956
+        }
+      ],
+      "jain_requests": 0.9918032786885246,
+      "jain_operation_ms": 0.862797348254224
+    },
+    {
+      "mode": "idle",
+      "resident": {
+        "name": "qwen3:0.6b",
+        "digest": "6f76d4346c34ba89df6e137fb661b4bb4daf322c1151b6ef0dfda981070a851f",
+        "size": 783663757,
+        "size_vram": 0,
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "qwen3",
+          "families": [
+            "qwen3"
+          ],
+          "parameter_size": "751.63M",
+          "quantization_level": "Q4_K_M"
+        }
+      },
+      "qwen_peak_tree_rss_kib": 1041936,
+      "host_min_available_kib": 17452904,
+      "qwen_requests": 0,
+      "qwen_tokens": 0,
+      "qwen_generation_ns": 0,
+      "per_consumer": true,
+      "heavy": 0,
+      "model": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+      "warmup_operation_ms": [
+        1843,
+        1777,
+        962
+      ],
+      "elapsed": 29.907194754000102,
+      "stderr_bytes": 5022,
+      "markers_disclosed": 0,
+      "consumers": [
+        {
+          "attempts": 10,
+          "served": 8,
+          "busy": 0,
+          "drained": 2,
+          "p50": 6.174232086499956,
+          "p95": 6.679112410000016,
+          "longest_gap": 3.3957527119999895,
+          "longest_request": 6.679112410000016,
+          "batch": 8,
+          "vectors": 64,
+          "operation_ms": 16370,
+          "p50_operation_ms": 2089.5,
+          "peak_kib": 1186720
+        },
+        {
+          "attempts": 9,
+          "served": 8,
+          "busy": 0,
+          "drained": 1,
+          "p50": 3.0799471994999976,
+          "p95": 3.405793700000004,
+          "longest_gap": 3.4061540800000785,
+          "longest_request": 3.405793700000004,
+          "batch": 1,
+          "vectors": 8,
+          "operation_ms": 8567,
+          "p50_operation_ms": 1068.0,
+          "peak_kib": 1186856
+        }
+      ],
+      "jain_requests": 1.0,
+      "jain_operation_ms": 0.9108200198934068
+    },
+    {
+      "mode": "baseline",
+      "resident": null,
+      "qwen_peak_tree_rss_kib": 38940,
+      "host_min_available_kib": 18370656,
+      "qwen_requests": 0,
+      "qwen_tokens": 0,
+      "qwen_generation_ns": 0,
+      "per_consumer": true,
+      "heavy": 0,
+      "model": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+      "warmup_operation_ms": [
+        1844,
+        1920,
+        1122
+      ],
+      "elapsed": 28.28774392699995,
+      "stderr_bytes": 4860,
+      "markers_disclosed": 0,
+      "consumers": [
+        {
+          "attempts": 9,
+          "served": 7,
+          "busy": 0,
+          "drained": 2,
+          "p50": 5.999792229000036,
+          "p95": 7.068128735999949,
+          "longest_gap": 3.646714383000017,
+          "longest_request": 7.068128735999949,
+          "batch": 8,
+          "vectors": 56,
+          "operation_ms": 14517,
+          "p50_operation_ms": 1975,
+          "peak_kib": 1186840
+        },
+        {
+          "attempts": 9,
+          "served": 8,
+          "busy": 0,
+          "drained": 1,
+          "p50": 3.0086093790000064,
+          "p95": 3.6668260160000727,
+          "longest_gap": 3.667192587000045,
+          "longest_request": 3.6668260160000727,
+          "batch": 1,
+          "vectors": 8,
+          "operation_ms": 8663,
+          "p50_operation_ms": 1030.0,
+          "peak_kib": 1186708
+        }
+      ],
+      "jain_requests": 0.995575221238938,
+      "jain_operation_ms": 0.9400447651827967
+    }
+  ]
+}
