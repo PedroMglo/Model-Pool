@@ -68,3 +68,16 @@ detections and generated inferences remain directly traceable evidence.
 [Independent PT/EN media and mixed search](../benchmarks/independent-multimodal-report.md) ·
 [Acoustic similarity experiment](../benchmarks/acoustic-retrieval-report.md) ·
 [Held-out PDFs, cuts, OCR regions and voice activity](../benchmarks/public-qualification-report.md).
+
+The [cut-cadence trial](../benchmarks/results/video-cut-cadence-v1.json)
+held the earlier annotations, threshold (0.16), cooldown (0.70 s) and
+tolerance (0.32 s) fixed on both public clips. The 0.24 s interval matched
+22 of 27 annotated cuts with zero unmatched detections. Doubling comparison
+frequency to 0.12 s matched 21 with zero unmatched detections. The 0.48 s
+interval matched 18 with four unmatched detections. Keep the existing
+interval. The result covers these clips and the offline frame-difference
+probe. It supports no change to default cut detection or production routing.
+
+```bash
+python -m benchmarks.video_qualification --assets "$ASSETS" --cadence-only --output "$OUT"
+```

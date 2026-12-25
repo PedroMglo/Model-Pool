@@ -65,7 +65,7 @@ ASSETS = {
 TOLERANCE_SECONDS = 0.32
 
 
-def probe(path, phrases):
+def probe(path, phrases, *, cadence=0.24):
     import av
     import numpy as np
 
@@ -76,7 +76,7 @@ def probe(path, phrases):
         origin = (media.start_time or 0) / av.time_base
         for frame in media.decode(video=0):
             at = round(frame.time - origin, 4)
-            if at - last >= 0.24:
+            if at - last >= cadence:
                 thumb = frame.reformat(width=64, height=36, format="rgb24")
                 thumb = thumb.to_ndarray().astype(np.float32)
                 if previous is not None:
@@ -220,14 +220,53 @@ def observe_campaign(folder):
     return cases
 
 
+def verified_asset(folder, key, config):
+    path = folder / f"{key}.webm"
+    if path.stat().st_size > 26_000_000:
+        raise ValueError(f"Oversize fixture: {key}")
+    with path.open("rb") as stream:
+        if hashlib.file_digest(stream, "sha256").hexdigest() != config["sha256"]:
+            raise ValueError(f"Unverified fixture: {key}")
+    return path
+
+
+def evaluate_cadence(folder):
+    """Keep labelled cuts, cooldown and threshold fixed across frame budgets."""
+    import av
+
+    orders = ((0.24, 0.12, 0.48), (0.48, 0.12, 0.24))
+    threshold, cooldown = 0.16, 0.7
+    results = {}
+    for key, config in ASSETS.items():
+        path = verified_asset(folder, key, config)
+        runs = {cadence: [] for cadence in orders[0]}
+        for order in orders:
+            for cadence in order:
+                started = perf_counter()
+                differences, _ = probe(path, (), cadence=cadence)
+                elapsed = perf_counter() - started
+                score = cut_score(differences, config["cuts"], threshold, cooldown)
+                runs[cadence].append(
+                    {
+                        "comparisons": len(differences),
+                        "decode_and_probe_ms": round(elapsed * 1000, 3),
+                        **score,
+                    }
+                )
+        results[key] = {"asset_sha256": config["sha256"], "arms": runs}
+    return {
+        "schema_version": 1,
+        "tolerance_seconds": TOLERANCE_SECONDS,
+        "scope": "Fixed prior cut annotations on two public clips",
+        "pyav": av.__version__,
+        "runs": results,
+    }
+
+
 def evaluate(folder, tessdata, *, runtime=False):
     results = {}
     for key, config in ASSETS.items():
-        path = folder / f"{key}.webm"
-        with path.open("rb") as stream:
-            checksum = hashlib.file_digest(stream, "sha256").hexdigest()
-        if path.stat().st_size > 26_000_000 or checksum != config["sha256"]:
-            raise ValueError(f"Unverified fixture: {key}")
+        path = verified_asset(folder, key, config)
         differences, anchors = probe(path, config["phrases"])
         results[key] = {
             "asset": config,
@@ -251,15 +290,22 @@ def evaluate(folder, tessdata, *, runtime=False):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--assets", required=True, type=Path)
-    parser.add_argument("--tessdata", required=True, type=Path)
+    parser.add_argument("--tessdata", type=Path)
     parser.add_argument("--output", required=True, type=Path)
-    parser.add_argument(
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--cadence-only", action="store_true")
+    mode.add_argument(
         "--runtime",
         action="store_true",
         help="Run both observation modes with installed models",
     )
     args = parser.parse_args()
-    result = evaluate(args.assets, args.tessdata, runtime=args.runtime)
+    if args.cadence_only:
+        result = evaluate_cadence(args.assets)
+    else:
+        if args.tessdata is None:
+            parser.error("--tessdata is required for OCR")
+        result = evaluate(args.assets, args.tessdata, runtime=args.runtime)
     args.output.write_text(json.dumps(result, indent=2, allow_nan=False) + "\n")
 
 
