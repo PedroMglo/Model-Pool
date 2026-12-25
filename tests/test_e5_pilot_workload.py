@@ -8,6 +8,15 @@ from unittest.mock import patch
 from scripts import e5_pilot_workload as workload
 
 
+class ReleaseRuntimeTest(TestCase):
+    def test_release_lock_includes_the_pinned_e5_cpu_reference(self):
+        lock = Path(__file__).resolve().parents[1] / "deploy/hpc/requirements-vps.lock"
+        pins = set(lock.read_text().splitlines())
+        self.assertIn(f"onnxruntime=={workload.RUNTIME_VERSION}", pins)
+        self.assertIn(f"numpy=={workload.NUMPY_VERSION}", pins)
+        self.assertIn(f"tokenizers=={workload.TOKENIZERS_VERSION}", pins)
+
+
 class PublicArtifactTest(TestCase):
     def test_artifact_download_checks_the_exact_allowlisted_bytes(self):
         body = b"reviewed artifact"
