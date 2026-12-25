@@ -16,6 +16,8 @@ from .contracts import QueueTransition, Receipt, utcnow
 
 LOG = logging.getLogger(__name__)
 MAX_WINDOW_ROWS = 2500
+_E5_OBSERVATION = "e5_observation"
+_E5_OBSERVATION_FIELDS = {"bootstrap_ms", "memory"}
 _FILTERS = {
     "source": "source",
     "provider": "target.provider_id",
@@ -95,6 +97,18 @@ class Ledger:
     ) -> bool:
         # Private handles and the corresponding public sequence commit together.
         receipt = Receipt.model_validate_json(receipt.model_dump_json())
+        measurement = receipt.embedding_measurement
+        observation = (
+            measurement.model_dump(
+                mode="json", include=_E5_OBSERVATION_FIELDS, exclude_defaults=True
+            )
+            if measurement is not None
+            else {}
+        )
+        # A concurrent older HPC process must still parse production receipts.
+        portable_body = receipt.model_dump_json(
+            exclude={"embedding_measurement": _E5_OBSERVATION_FIELDS}
+        )
         closed = _closed(receipt)
         with self._open(write=True) as db:
             if guard is not None:
@@ -105,7 +119,7 @@ class Ledger:
                 _stamp(receipt.created_at),
                 _stamp(closed) if closed else None,
                 receipt.sequence,
-                receipt.model_dump_json(),
+                portable_body,
             )
             if previous is None:
                 cursor = db.execute(
@@ -121,10 +135,18 @@ class Ledger:
                        WHERE id=? AND sequence=?""",
                     (*args[2:], receipt.attempt_id, previous),
                 )
-            if cursor.rowcount == 1 and recovery is not None:
+            if cursor.rowcount == 1 and (recovery is not None or observation):
                 db.execute("""CREATE TABLE IF NOT EXISTS provider_recovery (
                     id TEXT PRIMARY KEY, body TEXT NOT NULL
                 )""")
+                if observation:
+                    if recovery is None:
+                        existing = db.execute(
+                            "SELECT body FROM provider_recovery WHERE id=?",
+                            (receipt.attempt_id,),
+                        ).fetchone()
+                        recovery = json.loads(existing[0]) if existing else {}
+                    recovery = {**recovery, _E5_OBSERVATION: observation}
                 db.execute(
                     "INSERT OR REPLACE INTO provider_recovery VALUES (?, ?)",
                     (receipt.attempt_id, json.dumps(recovery)),
@@ -147,9 +169,14 @@ class Ledger:
                 recovery = db.execute(
                     "SELECT body FROM provider_recovery WHERE id=?", (attempt_id,)
                 ).fetchone()
-        return Receipt.model_validate_json(row[0]), json.loads(
-            recovery[0]
-        ) if recovery else None
+        handle = json.loads(recovery[0]) if recovery else {}
+        observation = handle.pop(_E5_OBSERVATION, None)
+        if observation:
+            data = json.loads(row[0])
+            if data.get("embedding_measurement") is not None:
+                data["embedding_measurement"].update(observation)
+            return Receipt.model_validate(data), handle or None
+        return Receipt.model_validate_json(row[0]), handle or None
 
     def save_portfolio(self, study_id, result):
         body = json.dumps(result, separators=(",", ":"), allow_nan=False)

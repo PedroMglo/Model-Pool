@@ -71,6 +71,10 @@ libraries, verifies that the provider can load them and measures the
 bootstrap time in the job receipt. It leaves the hosted Python environment
 and the Contabo installation untouched. An ineligible account or an
 exhausted budget still blocks the existing runner before allocation.
+Known bootstrap failures are recorded by phase without saving raw provider
+output. The bootstrap and memory observations extend the existing attempt
+details. The core receipt remains readable by the previously deployed HPC
+while the candidate is tested against its ledger.
 
 Use the same job ID after a timeout. Matching requests read the existing
 receipt, including during allocation. A request that reuses the ID with a

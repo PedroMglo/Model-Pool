@@ -79,7 +79,7 @@ def fixture_source(*, bootstrap=False):
     if not bootstrap:
         return payload
     boot = Path(e5_colab_bootstrap.__file__).read_bytes()
-    if hashlib.sha256(boot).hexdigest() != "6c3d07f0f0693ed7a8f6d75e30a667d9e3339d1101385c6f238e12db4224661d":
+    if hashlib.sha256(boot).hexdigest() != "3f9b1444441a3bdfa07b19fded6c552c9697814c0b9c6ba30b5a2b3040523647":
         raise ValueError("The reviewed E5 wheel bootstrap changed")
     pins = {
         "onnxruntime-gpu": RUNTIME_VERSION,
@@ -88,7 +88,7 @@ def fixture_source(*, bootstrap=False):
     }
     return (
         boot.decode()
-        + f"\nprint(json.dumps(bootstrap_probe({payload!r}, {pins!r}), allow_nan=False))\n"
+        + f"\nprint(json.dumps(bootstrap_result({payload!r}, {pins!r}, {FIXTURE_ID!r}), allow_nan=False))\n"
     )
 
 
@@ -145,8 +145,19 @@ def reference_digest(reference):
     return hashlib.sha256(json.dumps(reference, sort_keys=True).encode()).hexdigest()
 
 
+class E5ProbeFailure(ValueError):
+    """A known worker failure without provider stdout or credentials."""
+
+
 def measure_fixture(stdout, reference):
     observed = json.loads(stdout)
+    failure = observed.get("failure")
+    if (
+        observed.get("fixture") == FIXTURE_ID
+        and isinstance(failure, str)
+        and failure in e5_colab_bootstrap.BOOTSTRAP_FAILURES
+    ):
+        raise E5ProbeFailure(failure)
     if (
         observed["fixture"] != FIXTURE_ID
         or observed["revision"] != MODEL_REVISION
