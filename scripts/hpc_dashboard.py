@@ -107,6 +107,7 @@ def _account_card(provider, account, gpu_hours, show_account):
     elif (
         provider == "modal"
         and account
+        and account.status == "observed"
         and account.estimated_remaining_credit_usd is not None
     ):
         total = (
@@ -122,6 +123,13 @@ def _account_card(provider, account, gpu_hours, show_account):
             ("Crédito estimado", _usd(remaining)),
             ("Tempo de GPU · 7 dias", time_used),
         ]
+        if account.remaining_credit_cents is not None:
+            metrics.append(
+                (
+                    "Crédito para novas reservas",
+                    _usd(account.remaining_credit_cents / 100),
+                )
+            )
         if consumed is not None:
             metrics.append(("Consumo na última leitura", _usd(consumed)))
         basis = f"{_usd(total)} no ciclo · horas equivalentes na T4"
@@ -144,6 +152,24 @@ def _account_card(provider, account, gpu_hours, show_account):
         metrics = [("Tempo de GPU · 7 dias", time_used)]
         basis = "Ainda não há saldo disponível para consulta"
         display = "—"
+
+    if account:
+        if account.observed_at:
+            metrics.append(
+                (
+                    "Última leitura",
+                    account.observed_at.astimezone().strftime("%d/%m %H:%M"),
+                )
+            )
+        if account.status == "stale":
+            metrics.append(("Estado da leitura", "Expirada"))
+        elif account.observation_reason == "account-observation-missing":
+            metrics.append(("Estado da leitura", "Por verificar"))
+        elif account.status == "unavailable":
+            metrics.append(("Estado da leitura", "Indisponível para admissão"))
+        if provider == "google-colab":
+            eligibility = {True: "Elegível", False: "Indisponível", None: "Por confirmar"}
+            metrics.append(("T4", eligibility[account.eligible_t4]))
 
     known = remaining is not None and total is not None
     used = max(0, min(100, 100 * (1 - remaining / total))) if known and total else 0
@@ -229,14 +255,18 @@ def render(ledger, params):
         now - timedelta(days=TASK_DAYS), now, {"source": "provider-pilot"}
     )
     cards = []
+    pending = []
     for provider in PROVIDERS:
         state = usage(ledger, provider, 7)
+        if state.unconfirmed_release_jobs:
+            name, _ = PROVIDERS[provider]
+            pending.append(f"{name}: {len(state.unconfirmed_release_jobs)}")
         if provider == "kaggle" and not state.accounts:
             continue
         account_rows = state.accounts or (None,)
         for account in account_rows:
             gpu = state.confirmed_lease_hours
-            if len(account_rows) > 1:
+            if account is not None:
                 provider_rows, usage_truncated = ledger.read(
                     state.since,
                     state.as_of,
@@ -244,6 +274,7 @@ def render(ledger, params):
                         "source": "provider-pilot",
                         "provider": provider,
                         "account": account.account,
+                        "resource": "nvidia-t4",
                     },
                 )
                 gpu = (
@@ -255,6 +286,13 @@ def render(ledger, params):
                 )
             cards.append(_account_card(provider, account, gpu, len(account_rows) > 1))
 
+    release_notice = (
+        '<p class="empty" role="status">Libertações por confirmar · '
+        + escape(" · ".join(pending))
+        + "</p>"
+        if pending
+        else ""
+    )
     page_count = max(1, ceil(len(rows) / PAGE_SIZE))
     if page > page_count:
         raise ValueError("Invalid page")
@@ -286,6 +324,7 @@ def render(ledger, params):
 <title>Utilização de GPUs · HPC</title><style>{STYLE}</style></head>
 <body><main><header><div><h1>Utilização de GPUs</h1><p class="muted">HPC · {now.astimezone():%d/%m às %H:%M}</p></div>
 <a class="refresh" href="/?page={page}">Atualizar</a></header>
+{release_notice}
 <section class="providers" aria-label="Saldo por fornecedor">{"".join(cards)}</section>
 <section class="tasks" aria-labelledby="tasks"><div class="tasks-heading"><h2 id="tasks">Tarefas lançadas</h2>
 <small>Últimos {TASK_DAYS} dias</small></div>{body}</section></main></body></html>"""

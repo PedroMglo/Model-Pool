@@ -246,8 +246,17 @@ class Ledger:
             ).fetchall()
         return [CapacityEvidence.model_validate_json(row[0]) for row in rows]
 
-    def record_account_evidence(self, evidence: AccountEvidence) -> bool:
+    def record_account_evidence(
+        self, evidence: AccountEvidence, *, modal_workspace: str | None = None
+    ) -> bool:
         snapshot = AccountEvidence.model_validate_json(evidence.model_dump_json())
+        if modal_workspace is not None and (
+            snapshot.provider_id != "modal"
+            or not modal_workspace.strip()
+            or len(modal_workspace) > 128
+        ):
+            raise ValueError("Invalid Modal billing workspace")
+        observed = _stamp(snapshot.observed_at)
         with self._open(write=True) as db:
             db.execute("""CREATE TABLE IF NOT EXISTS account_evidence (
                 provider TEXT NOT NULL, account TEXT NOT NULL, observed TEXT NOT NULL, body TEXT NOT NULL,
@@ -260,10 +269,21 @@ class Ledger:
                 (
                     snapshot.provider_id,
                     snapshot.account_ref,
-                    _stamp(snapshot.observed_at),
+                    observed,
                     snapshot.model_dump_json(),
                 ),
             )
+            if cursor.rowcount == 1 and modal_workspace is not None:
+                # The receipt body and table stay readable by the previous release.
+                db.execute("""CREATE TABLE IF NOT EXISTS modal_billing_workspace (
+                    account TEXT PRIMARY KEY, observed TEXT NOT NULL, workspace TEXT NOT NULL
+                )""")
+                db.execute(
+                    """INSERT INTO modal_billing_workspace VALUES (?, ?, ?)
+                       ON CONFLICT(account) DO UPDATE SET
+                           observed=excluded.observed, workspace=excluded.workspace""",
+                    (snapshot.account_ref, observed, modal_workspace),
+                )
             return cursor.rowcount == 1
 
     def account_evidence(self):
