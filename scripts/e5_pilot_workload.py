@@ -2,8 +2,10 @@
 
 import hashlib
 import json
+import resource
 import subprocess
 import urllib.request
+from ctypes import CDLL, RTLD_GLOBAL
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from time import perf_counter
@@ -111,6 +113,37 @@ def t4_hardware():
     return hardware
 
 
+def check_cuda_libraries(runtime):
+    """Check that the compiled provider can load its native dependencies."""
+    libraries = Path(runtime.__file__).resolve().parent / "capi"
+    try:
+        CDLL(str(libraries / "libonnxruntime_providers_shared.so"), mode=RTLD_GLOBAL)
+        CDLL(str(libraries / "libonnxruntime_providers_cuda.so"))
+    except OSError:
+        raise ValueError(
+            "The reviewed ONNX Runtime CUDA libraries cannot load"
+        ) from None
+
+
+def t4_memory():
+    observed = subprocess.run(
+        [
+            "nvidia-smi",
+            "--query-gpu=memory.used,memory.total",
+            "--format=csv,noheader,nounits",
+        ],
+        text=True,
+        capture_output=True,
+        check=True,
+        timeout=5,
+    )
+    (row,) = observed.stdout.splitlines()
+    used, total = map(int, row.split(","))
+    if not 0 <= used <= total or total <= 0:
+        raise ValueError("Invalid T4 memory observation")
+    return used, total
+
+
 def run_probe(
     texts,
     engine_factory,
@@ -133,7 +166,9 @@ def run_probe(
         or "CUDAExecutionProvider" not in onnxruntime.get_available_providers()
     ):
         raise ValueError("The runtime lacks the reviewed E5 CUDA dependencies")
+    check_cuda_libraries(onnxruntime)
     hardware = inspect_device()
+    before_mib, total_mib = t4_memory()
     dependency_ms = (perf_counter() - started) * 1000
     artifacts = {Path(name).name: name for name in ARTIFACTS}
     with TemporaryDirectory(prefix="model-pool-e5-pilot-") as name:
@@ -146,10 +181,14 @@ def run_probe(
             snapshot, THREADS, artifacts, profile_prefix=work / "e5"
         )
         setup_ms = (perf_counter() - phase) * 1000
+        setup_mib, setup_total = t4_memory()
         phase = perf_counter()
         tokens = encode(engine.tokenizer, texts, ROLE)
         result = inference(engine, tokens, ROLE)
         embedding_ms = (perf_counter() - phase) * 1000
+        result_mib, result_total = t4_memory()
+        if total_mib != setup_total or total_mib != result_total:
+            raise ValueError("T4 capacity changed during the fixture")
         cuda_operators = profile(engine.session)["CUDAExecutionProvider"]
         rows = fingerprints(result["vectors"])
     return {
@@ -171,4 +210,9 @@ def run_probe(
         "setup_ms": setup_ms,
         "embedding_ms": embedding_ms,
         "pipeline_ms": (perf_counter() - started) * 1000,
+        "memory": {
+            "process_peak_rss_kib": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
+            "device_total_mib": total_mib,
+            "device_used_mib": (before_mib, setup_mib, result_mib),
+        },
     }

@@ -5,6 +5,7 @@ import inspect
 import json
 from importlib.metadata import version
 from pathlib import Path
+from time import perf_counter
 
 from model_pool_mcp.catalog import candidate, installed
 from model_pool_mcp.compute.contracts import EmbeddingProbeMeasurement, Workload
@@ -36,7 +37,7 @@ SOURCES = {
     "src/model_pool_mcp/onnx_adapter.py": "713776f289d55652c1e3d1f3e749ef87f6c745fb9047d96768cf298b6b528c44",
     "src/model_pool_mcp/onnx_cuda.py": "40d73be3d6320c873884a7a40b2a5e2ea9cced4436a03c6e4e3ed66f28eb50ed",
     "scripts/e5_inputs.py": "f656ed9fdd3dc7ac9f820432519e3b6e01cf6d00a5933e42e5718bc3fd32e1ca",
-    "scripts/e5_pilot_workload.py": "965039a586a4fd0c6decb3061af3ae0c397c48bdbb3cafe926699854b4f0de8b",
+    "scripts/e5_pilot_workload.py": "deb71f628348acf3131ebe236825690ed0e491578494c39a0cd9d91f2a7e0195",
 }
 WORKLOAD = Workload(
     capability="embed",
@@ -76,7 +77,8 @@ def fixture_source():
     )
 
 
-def local_reference():
+def cpu_reference():
+    started = perf_counter()
     model = candidate("e5-small")
     record = installed(model)
     if (
@@ -99,10 +101,33 @@ def local_reference():
         or sample["pooling"] != "masked_mean_l2"
     ):
         raise ValueError("CPU results do not have the reviewed E5 representation")
-    return {
+    reference = {
         "token_counts": sample["token_counts"],
         "fingerprints": fingerprints(sample["vectors"]),
     }
+    return reference, {
+        "fixture": FIXTURE_ID,
+        "representation": REPRESENTATION,
+        "input_sha256": input_digest(fixture_texts(SIZE, REPETITIONS)),
+        "cpu_reference_sha256": reference_digest(reference),
+        "runtime_version": sample["runtime_version"],
+        "passages": SIZE,
+        "token_counts": sample["token_counts"],
+        "model_setup_ms": sample["model_setup_ms"],
+        "embedding_ms": sample["request_ms"],
+        "embeddings_per_second": SIZE / (sample["request_ms"] / 1000),
+        "worker_wall_ms": sample["process_wall_ms"],
+        "wall_ms": (perf_counter() - started) * 1000,
+        "peak_process_rss_kib": sample["peak_process_rss_kib"],
+    }
+
+
+def local_reference():
+    return cpu_reference()[0]
+
+
+def reference_digest(reference):
+    return hashlib.sha256(json.dumps(reference, sort_keys=True).encode()).hexdigest()
 
 
 def measure_fixture(stdout, reference):
@@ -145,9 +170,7 @@ def measure_fixture(stdout, reference):
         revision=MODEL_REVISION,
         representation=REPRESENTATION,
         input_sha256=observed["input_sha256"],
-        cpu_reference_sha256=hashlib.sha256(
-            json.dumps(reference, sort_keys=True).encode()
-        ).hexdigest(),
+        cpu_reference_sha256=reference_digest(reference),
         runtime_version=observed["runtime_version"],
         tokenizers_version=observed["tokenizers_version"],
         numpy_version=observed["numpy_version"],
@@ -159,5 +182,6 @@ def measure_fixture(stdout, reference):
         setup_ms=observed["setup_ms"],
         embedding_ms=observed["embedding_ms"],
         pipeline_ms=observed["pipeline_ms"],
+        memory=observed.get("memory"),
     )
     return measured, measured.pipeline_ms

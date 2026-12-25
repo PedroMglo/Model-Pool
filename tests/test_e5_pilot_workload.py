@@ -2,6 +2,7 @@ import hashlib
 import io
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from types import SimpleNamespace
 from unittest import TestCase
 from unittest.mock import patch
 
@@ -15,6 +16,14 @@ class ReleaseRuntimeTest(TestCase):
         self.assertIn(f"onnxruntime=={workload.RUNTIME_VERSION}", pins)
         self.assertIn(f"numpy=={workload.NUMPY_VERSION}", pins)
         self.assertIn(f"tokenizers=={workload.TOKENIZERS_VERSION}", pins)
+
+    def test_native_loader_reports_unavailable_libraries_without_leaking_paths(self):
+        runtime = SimpleNamespace(__file__="/fixture/onnxruntime/__init__.py")
+        with patch.object(
+            workload, "CDLL", side_effect=[None, OSError("/private/path")]
+        ):
+            with self.assertRaisesRegex(ValueError, "CUDA libraries cannot load"):
+                workload.check_cuda_libraries(runtime)
 
 
 class PublicArtifactTest(TestCase):

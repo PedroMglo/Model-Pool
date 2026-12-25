@@ -468,6 +468,11 @@ class PilotTest(IsolatedAsyncioTestCase):
             "setup_ms": 150,
             "embedding_ms": 120,
             "pipeline_ms": 2400,
+            "memory": {
+                "process_peak_rss_kib": 1228800,
+                "device_total_mib": 14931,
+                "device_used_mib": [18, 904, 1398],
+            },
             **reference,
         }
         class E5Session(CatalogueSession):
@@ -520,14 +525,20 @@ class PilotTest(IsolatedAsyncioTestCase):
                 self.assertEqual(job.status, "completed" if matched else "failed")
                 receipt, _ = self.ledger.attempt(job_id.hex)
                 self.assertEqual(receipt.release_status, "confirmed")
-                created = [args for name, args in provider.calls if name == "create_runtime"]
+                created = [
+                    args for name, args in provider.calls if name == "create_runtime"
+                ]
                 self.assertEqual(len(created), 1)
                 self.assertEqual(created[0]["runtime"]["runtimeSpec"], T4_KEY)
                 self.assertEqual(
                     [name for name, _ in provider.calls[-2:]],
                     ["delete_runtime", "get_runtime"],
                 )
-                code = next(args["code"] for name, args in provider.calls if name == "execute_code")
+                code = next(
+                    args["code"]
+                    for name, args in provider.calls
+                    if name == "execute_code"
+                )
                 compile(code, "<colab-e5-fixture>", "exec")
                 timings = phases(receipt)
                 if matched:
@@ -536,6 +547,9 @@ class PilotTest(IsolatedAsyncioTestCase):
                         receipt.embedding_measurement.representation, REPRESENTATION
                     )
                     self.assertEqual(job.measurement, receipt.embedding_measurement)
+                    self.assertEqual(
+                        job.measurement.memory.device_used_mib, (18, 904, 1398)
+                    )
                     self.assertEqual(timings["public_artifact_acquisition_ms"], 2000)
                     self.assertEqual(timings["embedding_pass_ms"], 120)
                     self.assertIsNone(timings["computation_ms"])
