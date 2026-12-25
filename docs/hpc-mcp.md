@@ -36,6 +36,15 @@ similarity matrix after comparing it with a CPU reference. Only numeric vectors
 are sent to the provider. Retries must use the same vector batch and job ID.
 Provider credentials, account settings and caller files stay on the HPC host.
 
+`e5-near-limit-passages-v1` runs the existing fixed synthetic E5 Small
+embedding probe on Colab Free T4. Submit it with `hpc_run` and your UUIDv4
+without a `batch`. The HPC host needs the pinned E5 CPU snapshot and parity
+runtime described by the fixture. The existing dispatch applies eligibility
+and local hour gates, checks the remote representation against the CPU
+reference and verifies release before returning the measurement. Check
+`hpc_capabilities` for availability on the deployed version. Only fixture
+data goes to Colab. The job reports timing and parity metadata.
+
 Use the same job ID after a timeout. Matching requests read the existing
 receipt, including during allocation. A request that reuses the ID with a
 different workload, provider or account is refused. Allow at least 330 seconds

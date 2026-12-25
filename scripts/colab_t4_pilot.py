@@ -180,7 +180,9 @@ async def run_tensor_probe(
     )
 
 
-async def run_e5_probe(session, ledger, account_ref, *, credential_scope):
+async def run_e5_probe(
+    session, ledger, account_ref, *, credential_scope, dispatch_id=None, budget_hours=None
+):
     """Run the fixed public E5 workload on one approved Colab Free T4."""
     if not credential_scope:
         raise ValueError("This pilot requires a credential scope for recovery")
@@ -223,6 +225,8 @@ async def run_e5_probe(session, ledger, account_ref, *, credential_scope):
         credential_scope,
         profile="t4",
         measure=lambda stdout, _: e5_pilot_fixture.measure_fixture(stdout, reference),
+        dispatch_id=dispatch_id,
+        budget_hours=budget_hours,
     )
 
 
