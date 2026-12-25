@@ -1,11 +1,14 @@
 import asyncio
 import hashlib
 import json
+import os
+from contextlib import asynccontextmanager
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 from unittest import IsolatedAsyncioTestCase
 from unittest.mock import AsyncMock, patch
+from uuid import uuid4
 
 from mcp import types
 
@@ -21,6 +24,7 @@ from scripts import (
     colab_t4_pilot,
     colab_tensor_fixture,
     e5_pilot_fixture,
+    hpc_mcp,
     t4_capacity_fixture,
     t4_capacity_probe,
     t4_pilot_fixture,
@@ -466,6 +470,14 @@ class PilotTest(IsolatedAsyncioTestCase):
             "pipeline_ms": 2400,
             **reference,
         }
+        class E5Session(CatalogueSession):
+            def __init__(self, report):
+                super().__init__()
+                self.fixture_report = report
+
+            def report(self):
+                return self.fixture_report
+
         for matched in (True, False):
             with self.subTest(matched=matched):
                 result = (
@@ -477,30 +489,53 @@ class PilotTest(IsolatedAsyncioTestCase):
                     }
                 )
 
-                class E5Session(FixtureSession):
-                    def report(self):
-                        return result
+                provider = E5Session(result)
 
-                provider = E5Session()
-                with patch.object(
-                    e5_pilot_fixture, "local_reference", return_value=reference
+                @asynccontextmanager
+                async def provider_session(*args, fixture=provider, **kwargs):
+                    yield fixture
+
+                job_id = uuid4()
+                with (
+                    patch.object(e5_pilot_fixture, "local_reference", return_value=reference),
+                    patch.object(hpc_mcp.provider_mcp, "_session", provider_session),
+                    patch.dict(os.environ, {
+                        "HPC_ENABLE_CLOUD": "1",
+                        "HPC_HOME": str(self.ledger.directory.parent),
+                        "HPC_COLAB_ACCOUNT": "a" * 32,
+                        "HPC_COLAB_ACCESS_TOKEN": "fixture-token",
+                        "HPC_COLAB_CREDENTIALS": "",
+                        "HPC_COLAB_BILLING_DISABLED_PROJECT": "fixture-project",
+                        "HPC_COLAB_BUDGET_HOURS": "1",
+                    }),
                 ):
-                    receipt = await colab_t4_pilot.run_e5_probe(
-                        provider, self.ledger, "a" * 32, credential_scope="test"
-                    )
+                    capabilities = hpc_mcp.hpc_capabilities().providers
+                    self.assertIn(FIXTURE_ID, capabilities["google-colab"].workloads)
+                    self.assertNotIn(FIXTURE_ID, capabilities["modal"].workloads)
+                    refusal = await hpc_mcp.hpc_run(uuid4(), FIXTURE_ID, "modal")
+                    self.assertEqual(refusal.error_code, "unsupported-provider")
+                    job = await hpc_mcp.hpc_run(job_id, FIXTURE_ID)
+                    self.assertEqual(hpc_mcp.hpc_status(job_id), job)
+                    self.assertEqual(await hpc_mcp.hpc_run(job_id, FIXTURE_ID), job)
+                self.assertEqual(job.status, "completed" if matched else "failed")
+                receipt, _ = self.ledger.attempt(job_id.hex)
                 self.assertEqual(receipt.release_status, "confirmed")
-                self.assertEqual(provider.calls[1][1]["runtime"]["runtimeSpec"], T4_KEY)
+                created = [args for name, args in provider.calls if name == "create_runtime"]
+                self.assertEqual(len(created), 1)
+                self.assertEqual(created[0]["runtime"]["runtimeSpec"], T4_KEY)
                 self.assertEqual(
                     [name for name, _ in provider.calls[-2:]],
                     ["delete_runtime", "get_runtime"],
                 )
-                compile(provider.calls[3][1]["code"], "<colab-e5-fixture>", "exec")
+                code = next(args["code"] for name, args in provider.calls if name == "execute_code")
+                compile(code, "<colab-e5-fixture>", "exec")
                 timings = phases(receipt)
                 if matched:
                     self.assertEqual(receipt.outcome, "completed")
                     self.assertEqual(
                         receipt.embedding_measurement.representation, REPRESENTATION
                     )
+                    self.assertEqual(job.measurement, receipt.embedding_measurement)
                     self.assertEqual(timings["public_artifact_acquisition_ms"], 2000)
                     self.assertEqual(timings["embedding_pass_ms"], 120)
                     self.assertIsNone(timings["computation_ms"])

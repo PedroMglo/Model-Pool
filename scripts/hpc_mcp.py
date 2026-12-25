@@ -20,14 +20,15 @@ from model_pool_mcp.compute import provider_mcp
 from model_pool_mcp.compute.account_evidence import AccountEvidence
 from model_pool_mcp.compute.contracts import (
     Contract,
+    EmbeddingProbeMeasurement,
     NotebookMeasurement,
     OpaqueId,
     TensorCapacityMeasurement,
     VectorMeasurement,
     utcnow,
 )
-from model_pool_mcp.compute.ledger import DuplicateDispatch, Ledger
 from model_pool_mcp.compute.hour_budget import colab_limit
+from model_pool_mcp.compute.ledger import DuplicateDispatch, Ledger
 from model_pool_mcp.compute.recovery import (
     colab_credential_scope,
     reconcile,
@@ -36,6 +37,7 @@ from model_pool_mcp.compute.recovery import (
 )
 from scripts import (
     colab_t4_pilot,
+    e5_pilot_fixture,
     hpc_accounts,
     hpc_batch,
     hpc_usage,
@@ -50,12 +52,16 @@ from scripts.t4_vector_workload import VectorBatch
 LOG = logging.getLogger(__name__)
 API_VERSION = "1.0.0"
 Workload = Literal[
-    "t4-classifier-v1", "t4-matrix-capacity-v1", "t4-vector-similarity-v1"
+    "t4-classifier-v1",
+    "t4-matrix-capacity-v1",
+    "t4-vector-similarity-v1",
+    "e5-near-limit-passages-v1",
 ]
 WORKLOAD_CLASSES = {
     "t4-classifier-v1": t4_pilot_fixture.WORKLOAD.workload_class,
     "t4-matrix-capacity-v1": t4_capacity_fixture.FIXTURE,
     t4_vector_workload.FIXTURE: t4_vector_workload.FIXTURE,
+    e5_pilot_fixture.FIXTURE_ID: e5_pilot_fixture.WORKLOAD.workload_class,
 }
 COLAB_SCOPES = (
     "https://www.googleapis.com/auth/cloud-platform",
@@ -101,7 +107,11 @@ class Job(Contract):
     receipt_duration_ms: float | None = None
     input_sha256: str | None = None
     measurement: (
-        NotebookMeasurement | TensorCapacityMeasurement | VectorMeasurement | None
+        NotebookMeasurement
+        | TensorCapacityMeasurement
+        | VectorMeasurement
+        | EmbeddingProbeMeasurement
+        | None
     ) = None
 
 
@@ -232,6 +242,8 @@ async def _dispatch(provider, workload, ledger, job_id, account, setting, batch)
     headers, credential_scope = await _colab_auth(setting, account)
     budget = colab_limit(os.environ.get("HPC_COLAB_BUDGET_HOURS"))
     run = colab_t4_pilot.run_capacity if capacity else colab_t4_pilot.run
+    if workload == e5_pilot_fixture.FIXTURE_ID:
+        run = colab_t4_pilot.run_e5_probe
     async with provider_mcp._session(provider, headers=headers, timeout=105) as session:
         if batch is not None:
             return await colab_t4_pilot.run_similarity(
@@ -316,6 +328,7 @@ def _observe(ledger, job_id: UUID):
             receipt.vector_measurement
             or receipt.tensor_capacity_measurement
             or receipt.notebook_measurement
+            or receipt.embedding_measurement
         )
         if status == "completed"
         else None,
@@ -329,7 +342,12 @@ def hpc_capabilities() -> Capabilities:
         providers={
             provider: ProviderConfiguration(
                 configuration=_provider_config(provider)[0],
-                workloads=tuple(WORKLOAD_CLASSES),
+                workloads=tuple(
+                    workload
+                    for workload in WORKLOAD_CLASSES
+                    if workload != e5_pilot_fixture.FIXTURE_ID
+                    or provider == "google-colab"
+                ),
                 account_profiles=tuple(
                     sorted(
                         alias
@@ -378,6 +396,14 @@ async def hpc_run(
     if (batch is not None) != (workload == t4_vector_workload.FIXTURE):
         return Job(
             job_id=job_id, status="refused", error_code="incompatible-workload-input"
+        )
+    if workload == e5_pilot_fixture.FIXTURE_ID and provider != "google-colab":
+        return Job(
+            job_id=job_id,
+            provider=provider,
+            workload=workload,
+            status="refused",
+            error_code="unsupported-provider",
         )
     digest = t4_vector_workload.input_digest(batch) if batch is not None else None
     ledger = _ledger()
