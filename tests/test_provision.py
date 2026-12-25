@@ -119,6 +119,22 @@ class ProvisionTests(unittest.TestCase):
         self.api.model_info.assert_not_called()
         self.download.assert_not_called()
 
+    def test_external_store_cannot_resolve_to_internal_storage(self):
+        with tempfile.TemporaryDirectory() as external:
+            mount_root = Path(external)
+            configured = mount_root / "chosen-ssd"
+            configured.symlink_to(self.home.name, target_is_directory=True)
+            with (
+                patch("model_pool_mcp.catalog.EXTERNAL_ROOTS", (mount_root,)),
+                patch.dict(os.environ, MODEL_POOL_HOME=str(configured)),
+                self.assertRaises(PoolError) as ctx,
+            ):
+                plan_install(["mmarco-minilm"])
+            self.assertEqual(ctx.exception.code, "invalid_storage")
+            self.assertFalse((Path(self.home.name) / "models").exists())
+        self.api.model_info.assert_not_called()
+        self.download.assert_not_called()
+
     def test_whole_profile_rejected_before_first_download(self):
         def fake_metadata(model, revision):
             return {"revision":REVISION,"sizes":{name:200_000_000 for name in model["files"]}}

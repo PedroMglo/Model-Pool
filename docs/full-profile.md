@@ -34,7 +34,7 @@ The CLI supports:
 - `model-pool --home /existing/model/storage status`, `verify MODEL_ID`: inspect installed files.
 - Profiles: core (original three), documents (GLiNER, Docling, OCR and dependencies), code (Jina), audio (Whisper), full (all catalog artifacts). Math and code tooling dependencies are installed via full; no extra weights.
 - `MODEL_POOL_HOME` selects the same model store for every invocation. CLI --home accepts only an existing directory. Always verify the external SSD is mounted with `findmnt -T /chosen/path`. A missing volume will not be substituted by a different configured directory. Do not select an unmounted but existing mount point.
-- HF authentication stays in its configured location. The Hub cache and model download staging live within the selected store. Redirects outside that store or onto another filesystem are refused. The disk rule reserves twice the pending artifact bytes plus 1 GiB when a download is needed. Check venv/cache space separately. Installations stay in their selected store when switching SSDs.
+- HF authentication stays in its configured location. The Hub cache and model download staging live within the selected store. Redirects outside that store or onto another filesystem are refused. A store configured under `/mnt`, `/media` or `/run/media` must resolve to a mounted location under those roots. The disk rule reserves twice the pending artifact bytes plus 1 GiB when a download is needed. Check venv/cache space separately. Installations stay in their selected store when switching SSDs.
 
 ## Run examples
 
