@@ -64,7 +64,8 @@ else
 fi
 
 # Check the candidate directly. Existing sessions keep their own executable path.
-"$release/.venv/bin/python" "$release/smoke.py" "$release/launch.sh"
+# The MCP settings loader probes its working directory for a dotenv file.
+(cd -- "$release" && "$release/.venv/bin/python" "$release/smoke.py" "$release/launch.sh")
 printf '%s\n' "$id" > "$release/.ready"
 previous=$(readlink -- "$app/current" || true)
 pending=$(mktemp -d "$app/incoming/activate.XXXXXXXX")
