@@ -1,4 +1,5 @@
 import json
+import os
 from contextlib import asynccontextmanager
 from datetime import timedelta
 from pathlib import Path
@@ -13,7 +14,8 @@ from model_pool_mcp.compute.credits import confirm_billing, pilot_reserve_cents
 from model_pool_mcp.compute.ledger import Ledger
 from model_pool_mcp.compute.recovery import reconcile
 from model_pool_mcp.compute.reports import report
-from scripts import modal_t4_pilot, t4_capacity_fixture, t4_pilot_fixture
+from scripts import hpc_dashboard, hpc_usage, modal_t4_pilot, t4_capacity_fixture, t4_pilot_fixture
+from scripts.hpc_accounts import Profile
 
 
 class ModalPilotTest(IsolatedAsyncioTestCase):
@@ -22,7 +24,7 @@ class ModalPilotTest(IsolatedAsyncioTestCase):
         self.ledger = Ledger(Path(directory))
         self.alias = "a" * 32
 
-    def billing(self, *, minutes_ago=0, spend_cap=0, usage=0, limit=3000):
+    def billing(self, *, minutes_ago=0, spend_cap=0, usage=0, limit=3000, workspace="test"):
         now = utcnow()
         self.ledger.record_account_evidence(
             AccountEvidence(
@@ -47,7 +49,8 @@ class ModalPilotTest(IsolatedAsyncioTestCase):
                         },
                     }
                 ],
-            )
+            ),
+            modal_workspace=workspace,
         )
 
     def sdk(self):
@@ -183,6 +186,42 @@ class ModalPilotTest(IsolatedAsyncioTestCase):
             with self.assertRaises(ValueError):
                 await modal_t4_pilot.run(modal, self.ledger, self.alias)
         modal.App.assert_not_called()
+
+    async def test_scoped_dispatch_requires_billing_from_the_same_workspace(self):
+        modal, _ = self.sdk()
+        for workspace in (None, "other-workspace"):
+            self.billing(workspace=workspace)
+            with self.assertRaisesRegex(ValueError, "selected Modal workspace"):
+                await modal_t4_pilot.run(modal, self.ledger, self.alias, workspace="test")
+        modal.App.assert_not_called()
+        self.billing()
+        with patch.object(modal_t4_pilot, "workspace_name", AsyncMock(return_value="test")):
+            receipt = await modal_t4_pilot.run(
+                modal, self.ledger, self.alias, workspace="test"
+            )
+        self.assertEqual(receipt.release_status, "confirmed")
+
+    def test_usage_lists_an_unobserved_account_and_hides_stale_credit(self):
+        second = "b" * 32
+        profile = Profile(
+            provider="modal",
+            project_or_workspace="second",
+            credentials_file=Path("/unused/token-fixture"),
+        )
+        self.billing(minutes_ago=16)
+        with (
+            patch.dict(os.environ, {"HPC_MODAL_ACCOUNT": self.alias, "HPC_MODAL_WORKSPACE": "test"}),
+            patch.object(hpc_usage, "profiles", return_value={second: profile}),
+        ):
+            stale, missing = hpc_usage.usage(self.ledger, "modal", 7).accounts
+            self.assertEqual((stale.account, stale.status), (self.alias, "stale"))
+            self.assertIsNone(stale.estimated_remaining_credit_usd)
+            self.assertEqual((missing.account, missing.status), (second, "unavailable"))
+            self.assertIsNone(missing.observed_at)
+            self.assertIn("Expirada", hpc_dashboard.render(self.ledger, {}))
+            self.billing()
+            fresh, _ = hpc_usage.usage(self.ledger, "modal", 7).accounts
+            self.assertEqual((fresh.status, fresh.remaining_credit_cents), ("observed", 2700))
 
     async def test_wrong_termination_identity_remains_unresolved(self):
         self.billing()

@@ -146,10 +146,10 @@ ledger from the HPC checkout:
 ```
 
 Open `http://127.0.0.1:8890/` for the GPU dashboard. It shows a circular
-balance chart per provider, recorded GPU usage over seven days and the last
+balance chart per account, recorded GPU usage over seven days and the last
 30 days of task launches. Each row has an expandable task ID, the provider,
 the start time, the allocated GPU time and the state. The chart labels
-estimates and unknown balances. Use `refresh-limits --provider google-colab`
+estimates, missing observations and expired balances. Use `refresh-limits --provider google-colab`
 or `refresh-limits --provider kaggle` for a fresh read without allocating a GPU.
 
 - **Colab Free** exposes subscription and T4 eligibility checks. Official
@@ -164,11 +164,14 @@ or `refresh-limits --provider kaggle` for a fresh read without allocating a GPU.
   for the read-only refresh. Missing or expired evidence leaves balances
   unknown. [Kaggle MCP](https://www.kaggle.com/docs/mcp)
 
-For Modal Starter, use `record-modal-usage` with the cycle dates and monetary
-values just observed in the workspace dashboard. The command accepts integer
-USD cents and records the observation time. After 15 minutes the HPC treats
-the observation as stale and pauses new allocations until a fresh one is
-available.
+For Modal Starter, use `record-modal-usage --workspace WORKSPACE` with the
+cycle dates and monetary values just observed in that workspace dashboard.
+Select the account alias with `--account` when recording for a configured
+profile. The command requires the workspace to match the selected alias and
+accepts integer USD cents. The dispatch gate accepts the same workspace and
+an observation less than 15 minutes old. Record a fresh observation after
+upgrading from a release that recorded balances without workspace identity.
+The previous release can still read the ledger.
 
 ### Local estimates
 

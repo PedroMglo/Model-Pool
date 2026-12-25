@@ -21,6 +21,11 @@ from scripts.hpc_accounts import profiles
 
 Provider = Literal["google-colab", "modal", "kaggle"]
 Days = Annotated[int, Field(ge=1, le=31)]
+ACCOUNT_ENV = {
+    "google-colab": "HPC_COLAB_ACCOUNT",
+    "modal": "HPC_MODAL_ACCOUNT",
+    "kaggle": "HPC_KAGGLE_ACCOUNT",
+}
 
 
 class HourQuota(Contract):
@@ -33,7 +38,7 @@ class HourQuota(Contract):
 class Account(Contract):
     provider: Provider
     account: str
-    observed_at: AwareDatetime
+    observed_at: AwareDatetime | None = None
     available_gpu_hours: float | None = None
     estimated_remaining_gpu_hours: float | None = None
     estimated_remaining_credit_usd: float | None = None
@@ -129,7 +134,7 @@ def _modal_estimate(ledger, evidence, now):
     }
 
 
-def _account(ledger, evidence, now):
+def _account(ledger, evidence, now, *, modal_workspace=None):
     observations, quotas = evidence.report(now)
     observed = [
         row for row in observations if row["fresh"] and row["status"] == "observed"
@@ -139,8 +144,6 @@ def _account(ledger, evidence, now):
         "account": evidence.account_ref,
         "observed_at": evidence.observed_at,
     }
-    if evidence.provider_id == "modal":
-        account.update(_modal_estimate(ledger, evidence, now))
     if not any(row["fresh"] for row in observations):
         return Account(
             **account, status="stale", observation_reason="account-observation-expired"
@@ -166,6 +169,10 @@ def _account(ledger, evidence, now):
             else None,
         )
     if evidence.provider_id == "modal":
+        if not modal_workspace:
+            return Account(
+                **account, status="unavailable", observation_reason="workspace-required"
+            )
         facts = observed[0]["facts"]
         billing = {
             "displayed_credit_cents": facts["displayed_credits_cents"],
@@ -175,7 +182,9 @@ def _account(ledger, evidence, now):
         }
         try:
             with ledger._open() as db:
-                _, _, remaining, reserved = starter_balance(db, evidence.account_ref)
+                _, _, remaining, reserved = starter_balance(
+                    db, evidence.account_ref, workspace=modal_workspace
+                )
         except ValueError:
             return Account(
                 **account,
@@ -186,6 +195,7 @@ def _account(ledger, evidence, now):
         return Account(
             **account,
             **billing,
+            **_modal_estimate(ledger, evidence, now),
             status="observed",
             remaining_credit_cents=remaining,
             reserved_credit_cents=reserved,
@@ -222,50 +232,61 @@ def usage(ledger, provider, days):
     rows, truncated = ledger.read(start, now, filters)
     operational, operational_truncated = ledger.operational(filters)
     observed = observed_t4_usage(rows, start, now) if not truncated else {}
-    checks = [
-        _account(ledger, row, now)
+    snapshots = {
+        row.account_ref: row
         for row in ledger.account_evidence()
         if row.provider_id == provider
-    ]
-    status = "not-configured"
-    if provider == "google-colab":
-        status = "not-reported"
-        limit = colab_limit(os.environ.get("HPC_COLAB_BUDGET_HOURS"))
-        aliases = {row.account for row in checks}
-        aliases.update(
-            alias
-            for alias, profile in profiles().items()
-            if profile.provider == provider
+    }
+    registered = profiles()
+    configured = {
+        alias: profile.project_or_workspace
+        for alias, profile in registered.items()
+        if profile.provider == provider
+    }
+    default_alias = os.environ.get(ACCOUNT_ENV[provider], "")
+    if re.fullmatch(r"[a-f0-9]{32}", default_alias) and default_alias not in registered:
+        configured.setdefault(
+            default_alias,
+            os.environ.get("HPC_MODAL_WORKSPACE") if provider == "modal" else None,
         )
-        aliases.update(
-            row.target.account_ref
-            for row in rows
-            if row.target and row.target.account_ref
-        )
-        configured = os.environ.get("HPC_COLAB_ACCOUNT", "")
-        if re.fullmatch(r"[a-f0-9]{32}", configured):
-            aliases.add(configured)
-        existing = {row.account: row for row in checks}
-        checks = [
-            existing.get(
-                alias,
-                Account(
-                    provider=provider,
-                    account=alias,
-                    status="not-reported",
-                    observed_at=now,
-                ),
-            ).model_copy(
-                update={
-                    "local_hours_budget": colab_hours(ledger, alias, limit, now=now)
-                }
+    aliases = set(snapshots) | set(configured)
+    aliases.update(
+        row.target.account_ref for row in rows if row.target and row.target.account_ref
+    )
+    checks = []
+    limit = (
+        colab_limit(os.environ.get("HPC_COLAB_BUDGET_HOURS"))
+        if provider == "google-colab"
+        else None
+    )
+    for alias in sorted(aliases):
+        evidence = snapshots.get(alias)
+        if evidence is not None:
+            check = _account(
+                ledger, evidence, now, modal_workspace=configured.get(alias)
             )
-            for alias in sorted(aliases)
-        ]
-    elif checks:
-        status = (
-            "observed" if any(row.status == "observed" for row in checks) else "unknown"
-        )
+        else:
+            check = Account(
+                provider=provider,
+                account=alias,
+                status="not-reported" if provider == "google-colab" else "unavailable",
+                observation_reason="account-observation-missing",
+            )
+        if limit is not None:
+            check = check.model_copy(
+                update={"local_hours_budget": colab_hours(ledger, alias, limit, now=now)}
+            )
+        checks.append(check)
+    status = "not-configured"
+    if checks:
+        if provider == "google-colab":
+            status = "not-reported"
+        else:
+            status = (
+                "observed"
+                if any(row.status == "observed" for row in checks)
+                else "unknown"
+            )
     return Usage(
         provider=provider,
         since=start,

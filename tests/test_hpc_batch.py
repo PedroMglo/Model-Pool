@@ -12,7 +12,7 @@ from mcp import types
 
 from model_pool_mcp.compute.account_evidence import AccountEvidence
 from model_pool_mcp.compute.contracts import utcnow
-from scripts import hpc_mcp, modal_t4_pilot
+from scripts import hpc_dashboard, hpc_mcp, modal_t4_pilot
 from scripts.hpc_batch import Dispatch, Journal, worker_lock
 from scripts.t4_vector_workload import VectorBatch
 from test_colab_t4_pilot import CatalogueSession
@@ -71,7 +71,7 @@ class BatchTests(IsolatedAsyncioTestCase):
         tests = modal_fixtures.ModalPilotTest()
         tests.ledger = hpc_mcp._ledger()
         tests.alias = "b" * 32
-        tests.billing(usage=modal_usage)
+        tests.billing(usage=modal_usage, workspace="test-workspace")
         modal, sandbox = tests.sdk()
         sandbox.exec.aio.return_value.stdout.read.aio.return_value = json.dumps(
             VECTOR_RESULT
@@ -127,6 +127,10 @@ class BatchTests(IsolatedAsyncioTestCase):
         self.assertEqual(
             hpc_mcp.hpc_usage_report("google-colab").unconfirmed_release_jobs,
             orphan.reconciliation_jobs,
+        )
+        self.assertIn(
+            "Libertações por confirmar · Google Colab: 1",
+            hpc_dashboard.render(hpc_mcp._ledger(), {}),
         )
 
     async def test_exhausted_starter_credit_refuses_before_creating_a_gpu(self):

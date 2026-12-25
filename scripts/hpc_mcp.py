@@ -650,9 +650,13 @@ def _redact_sdk_notification(record):
 
 
 def _record_modal_usage(args):
-    configuration, account, _ = _provider_config("modal", args.account, dispatch=False)
-    if configuration in ("account-required", "account-profile-required"):
-        raise ValueError("Set the Modal account alias for the observed workspace")
+    configuration, account, workspace = _provider_config(
+        "modal", args.account, dispatch=False
+    )
+    if configuration != "configured" or args.workspace != workspace:
+        raise ValueError(
+            "Use the configured account alias and its observed Modal workspace"
+        )
     ledger = _ledger()
     ledger.record_account_evidence(
         AccountEvidence(
@@ -677,7 +681,8 @@ def _record_modal_usage(args):
                     },
                 }
             ],
-        )
+        ),
+        modal_workspace=workspace,
     )
     return hpc_usage.usage(ledger, "modal", 7)
 
@@ -713,6 +718,9 @@ def main():
         "--observed-at", help="Observation time with timezone; defaults to now"
     )
     modal_parser.add_argument("--account")
+    modal_parser.add_argument(
+        "--workspace", required=True, help="Workspace shown in the billing dashboard"
+    )
     modal_parser.add_argument("--cycle-start", type=date.fromisoformat, required=True)
     modal_parser.add_argument("--cycle-end", type=date.fromisoformat, required=True)
     modal_parser.add_argument("--displayed-credits-cents", type=int, required=True)

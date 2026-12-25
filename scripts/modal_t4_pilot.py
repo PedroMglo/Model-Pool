@@ -106,7 +106,7 @@ async def _run(
                 raise RuntimeError(
                     "An unresolved pilot needs reconciliation before allocating again"
                 )
-            check_budget(db, account_ref, amount)
+            check_budget(db, account_ref, amount, workspace=workspace)
 
         try:
             attempt.update(
@@ -140,6 +140,7 @@ async def _run(
                         db,
                         account_ref,
                         amount,
+                        workspace=workspace,
                         exclude_attempt=attempt.receipt.attempt_id,
                     ),
                 )

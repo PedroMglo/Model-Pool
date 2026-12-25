@@ -41,17 +41,27 @@ def pilot_reserve_cents():
     )
 
 
-def starter_balance(db, account_ref, *, exclude_attempt=None):
+def starter_balance(db, account_ref, *, workspace=None, exclude_attempt=None):
     if not db.execute(
         "SELECT 1 FROM sqlite_master WHERE name='account_evidence'"
     ).fetchone():
         raise ValueError("The approved workspace has no billing observation")
     row = db.execute(
-        "SELECT body FROM account_evidence WHERE provider='modal' AND account=?",
+        "SELECT body, observed FROM account_evidence WHERE provider='modal' AND account=?",
         (account_ref,),
     ).fetchone()
     if row is None:
         raise ValueError("The approved workspace has no billing observation")
+    if workspace is not None:
+        has_scope = db.execute(
+            "SELECT 1 FROM sqlite_master WHERE name='modal_billing_workspace'"
+        ).fetchone()
+        if not has_scope or not db.execute(
+            """SELECT 1 FROM modal_billing_workspace
+               WHERE account=? AND observed=? AND workspace=?""",
+            (account_ref, row[1], workspace),
+        ).fetchone():
+            raise ValueError("Record a billing observation for the selected Modal workspace")
     now = utcnow()
     (observation,) = AccountEvidence.model_validate_json(row[0]).observations
     facts = observation.facts
@@ -89,9 +99,9 @@ def starter_balance(db, account_ref, *, exclude_attempt=None):
     return observation.observed_at, facts, max(0, headroom - pending), pending
 
 
-def check_budget(db, account_ref, amount, *, exclude_attempt=None):
+def check_budget(db, account_ref, amount, *, workspace=None, exclude_attempt=None):
     observed_at, _, remaining, _ = starter_balance(
-        db, account_ref, exclude_attempt=exclude_attempt
+        db, account_ref, workspace=workspace, exclude_attempt=exclude_attempt
     )
     if remaining < amount:
         raise CreditsExhausted("Insufficient unreserved Modal Starter credits")
