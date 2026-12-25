@@ -1,0 +1,374 @@
+{
+  "schema_version": "1.1.0",
+  "provider_id": "kaggle",
+  "display_name": "Kaggle",
+  "plan_id": "free",
+  "scope": "remote",
+  "status": "research",
+  "enabled_by_default": false,
+  "as_of": "2026-12-19",
+  "interfaces": [
+    {
+      "kind": "mcp",
+      "reference": "https://www.kaggle.com/mcp",
+      "role": "Primary official remote MCP (HTTP; prefer OAuth 2.0, token authentication only with approved least-privilege local secret handling). Discover authenticated tools/list and validate get_notebook_info, create_notebook_session, get_notebook_session_status, cancel_notebook_session, list_notebook_session_output and download_notebook_output before opt-in. Tool documentation is not proof of Free entitlement, queue cancellation or runtime release."
+    },
+    {
+      "kind": "cli",
+      "reference": "https://github.com/Kaggle/kaggle-cli/blob/main/skills/references/kernels.md",
+      "role": "Fallback only for a documented and qualified capability unavailable or insufficient through MCP (e.g. versioned run status if exact session correlation cannot be achieved through MCP). Record rationale; never bypass access, policy, quota denial or an unresolved mutation. No automatic headless dispatch."
+    },
+    {
+      "kind": "web",
+      "reference": "https://www.kaggle.com/docs/notebooks",
+      "role": "Owner-approved interactive ML/data-science notebooks and manual discovery/cancellation/release when required; no unattended browser automation."
+    }
+  ],
+  "policy": {
+    "requires_explicit_remote_opt_in": true,
+    "allowed_data_classes": [
+      "public",
+      "synthetic"
+    ],
+    "allowed_execution_modes": [
+      "interactive"
+    ],
+    "blocked_modes": [
+      "unattended_headless_execution_until_validated",
+      "ssh_remote_control",
+      "distributed_workers",
+      "permanent_inference_server",
+      "keepalive_workaround",
+      "quota_bypass",
+      "multiple_accounts_to_extend_quota",
+      "automatic_paid_upgrade",
+      "generic_compute_farming",
+      "service_hosting",
+      "llm_endpoints"
+    ],
+    "requires_authorized_workload": true,
+    "max_concurrent_managed_jobs": 1,
+    "release_owned_resources_only": true,
+    "allowed_workload_domains": [
+      "ml_data_science"
+    ],
+    "blocked_workload_domains": [
+      "generic_compute_farming",
+      "service_hosting",
+      "llm_endpoints",
+      "image_generation_services",
+      "activity_unrelated_to_ml_data_science"
+    ]
+  },
+  "pricing": {
+    "model": "free_resource_scoped_quota",
+    "currency": "EUR",
+    "incremental_compute_hourly_price": 0,
+    "max_out_of_pocket": {
+      "currency": "EUR",
+      "amount": 0
+    },
+    "automatic_purchase": false,
+    "rate_source": "No-cost ML/data-science notebook entitlement only; verify current eligibility and free plan. AI Models dollar allowances are separate and not compute quota."
+  },
+  "limits": {
+    "published_session_ceiling_seconds": 43200,
+    "ceiling_guaranteed": false,
+    "quota_kind": "resource_scoped",
+    "quota_remaining_seconds": null,
+    "quota_reset_at": null,
+    "paid_compute_units": null,
+    "provider_concurrency_limit": null,
+    "idle_timeout_seconds": 1200,
+    "suggested_job_timeout_seconds": 1800,
+    "availability_guaranteed": false
+  },
+  "allocation_policy": {
+    "queue_possible": true,
+    "suggested_max_queue_wait_seconds": 120,
+    "requires_confirmed_cancellation_before_fallback": true,
+    "automatic_dispatch_qualified": false
+  },
+  "discovery": {
+    "capability_operation": "Official MCP tools/list (authenticated capability discovery); Notebook Settings > Accelerator for owner-observed eligible selectors until an actual official live eligibility/shape discovery is qualified.",
+    "subscription_operation": null,
+    "allocation_operation": "Prefer MCP get_notebook_session_status + exact owned session/operation correlation (QUEUED, RUNNING, COMPLETE, ERROR, CANCEL_REQUESTED, CANCEL_ACKNOWLEDGED, NEW_SCRIPT); discover/verify live schema and status/release semantics. CLI kaggle kernels status is qualified fallback only if MCP has a proven gap; never infer release or a live assignment from ambiguous notebook status.",
+    "usage_operation": "Investigate authenticated official MCP quota/usage capability; if missing, qualified official CLI only where supported, otherwise Account Quotas and notebook session controls (manual). No verified automated quota discovery; unknown stays null.",
+    "runtime_selector_must_be_discovered": true
+  },
+  "resources": [
+    {
+      "resource_id": "cpu-standard",
+      "display_name": "CPU notebook (None)",
+      "kind": "cpu",
+      "device_count": null,
+      "nominal_device_memory": null,
+      "nominal_host_memory": null,
+      "memory_bandwidth_gb_s": null,
+      "bandwidth_is_lower_bound": false,
+      "peak_compute": [],
+      "power_w": null,
+      "candidate_frameworks": [
+        "numpy",
+        "scipy",
+        "pytorch-cpu"
+      ],
+      "candidate_workloads": [
+        "ml-data-preprocessing",
+        "data-science",
+        "model-evaluation"
+      ],
+      "provider_selector": {
+        "ui_label": "None"
+      },
+      "initial_evidence": {
+        "eligible_hint": true,
+        "allocation_verified": false,
+        "as_of": "2026-12-19",
+        "source_ids": [
+          "owner-ui"
+        ]
+      },
+      "source_ids": [
+        "owner-ui",
+        "notebooks",
+        "queue-policy"
+      ],
+      "pricing_override": null,
+      "session_ceiling_seconds_override": null,
+      "quota_policy": null
+    },
+    {
+      "resource_id": "nvidia-t4-x2",
+      "display_name": "NVIDIA T4 x2",
+      "kind": "gpu",
+      "device_count": 2,
+      "nominal_device_memory": {
+        "value": 16,
+        "unit": "GB",
+        "technology": "GDDR6"
+      },
+      "nominal_host_memory": null,
+      "memory_bandwidth_gb_s": 320,
+      "bandwidth_is_lower_bound": true,
+      "peak_compute": [
+        {
+          "precision": "FP32",
+          "operation": "single-precision",
+          "value": 8.1,
+          "unit": "TFLOP/s"
+        },
+        {
+          "precision": "FP16/FP32",
+          "operation": "tensor mixed precision",
+          "value": 65,
+          "unit": "TFLOP/s"
+        }
+      ],
+      "power_w": 70,
+      "candidate_frameworks": [
+        "cuda",
+        "pytorch",
+        "jax-cuda"
+      ],
+      "candidate_workloads": [
+        "ml-experiments",
+        "deep-learning-training",
+        "model-evaluation",
+        "ml-tensor-operations"
+      ],
+      "provider_selector": {
+        "ui_label": "GPU T4 x2"
+      },
+      "initial_evidence": {
+        "eligible_hint": true,
+        "allocation_verified": true,
+        "as_of": "2026-12-19",
+        "source_ids": [
+          "owner-ui",
+          "owner-gpu-smoke"
+        ]
+      },
+      "source_ids": [
+        "owner-ui",
+        "owner-gpu-smoke",
+        "notebooks",
+        "gpu-quota",
+        "queue-policy",
+        "t4-spec"
+      ],
+      "pricing_override": null,
+      "session_ceiling_seconds_override": null,
+      "quota_policy": {
+        "scope_id": "gpu-weekly",
+        "kind": "dynamic_published",
+        "period": "weekly",
+        "published_limit_seconds": 108000,
+        "metering_basis": "provider_reported_quota_seconds",
+        "source_ids": [
+          "gpu-quota",
+          "owner-ui"
+        ]
+      }
+    },
+    {
+      "resource_id": "tpu-v5e-8",
+      "display_name": "Google TPU v5e-8",
+      "kind": "tpu",
+      "device_count": 8,
+      "nominal_device_memory": {
+        "value": 16,
+        "unit": "GiB",
+        "technology": "HBM2"
+      },
+      "nominal_host_memory": null,
+      "memory_bandwidth_gb_s": 819,
+      "bandwidth_is_lower_bound": false,
+      "peak_compute": [
+        {
+          "precision": "BF16",
+          "operation": "tensor compute",
+          "value": 197,
+          "unit": "TFLOP/s"
+        },
+        {
+          "precision": "INT8",
+          "operation": "tensor compute",
+          "value": 393,
+          "unit": "TOP/s"
+        }
+      ],
+      "power_w": null,
+      "candidate_frameworks": [
+        "jax-xla",
+        "tensorflow-xla",
+        "pytorch-xla"
+      ],
+      "candidate_workloads": [
+        "ml-experiments",
+        "deep-learning-training",
+        "ml-xla-tensor-compute"
+      ],
+      "provider_selector": {
+        "ui_label": "TPU v5e-8"
+      },
+      "initial_evidence": {
+        "eligible_hint": true,
+        "allocation_verified": false,
+        "as_of": "2026-12-19",
+        "source_ids": [
+          "owner-ui",
+          "owner-tpu-queue"
+        ]
+      },
+      "source_ids": [
+        "owner-ui",
+        "owner-tpu-queue",
+        "notebooks",
+        "tpu-quota",
+        "queue-policy",
+        "tpu-spec"
+      ],
+      "pricing_override": null,
+      "session_ceiling_seconds_override": 32400,
+      "quota_policy": {
+        "scope_id": "tpu-weekly",
+        "kind": "fixed",
+        "period": "weekly",
+        "published_limit_seconds": 72000,
+        "metering_basis": "provider_reported_quota_seconds",
+        "source_ids": [
+          "tpu-quota",
+          "owner-ui"
+        ]
+      }
+    }
+  ],
+  "excluded_options": [],
+  "sources": [
+    {
+      "id": "mcp-docs",
+      "label": "Official Kaggle MCP documentation: HTTP endpoint, OAuth/token, notebook creation, status, cancellation and outputs; authenticated live account capabilities and exact session release still unverified",
+      "url": "https://www.kaggle.com/docs/mcp",
+      "kind": "official_documentation",
+      "as_of": "2026-12-19"
+    },
+    {
+      "id": "mcp-announcement",
+      "label": "Official Kaggle MCP launch announcement and remote endpoint",
+      "url": "https://www.kaggle.com/blog/kaggles-official-mcp-server",
+      "kind": "official_documentation",
+      "as_of": "2026-12-19"
+    },
+    {
+      "id": "notebooks",
+      "label": "Kaggle notebook resource specifications and session ceilings",
+      "url": "https://www.kaggle.com/docs/notebooks",
+      "kind": "official_documentation",
+      "as_of": "2026-12-19"
+    },
+    {
+      "id": "gpu-quota",
+      "label": "Kaggle weekly GPU quota, may float with demand",
+      "url": "https://www.kaggle.com/docs/efficient-gpu-usage",
+      "kind": "official_documentation",
+      "as_of": "2026-12-19"
+    },
+    {
+      "id": "tpu-quota",
+      "label": "Kaggle weekly TPU quota and session limit (older hardware examples not used as current device specification)",
+      "url": "https://www.kaggle.com/docs/tpu",
+      "kind": "official_documentation",
+      "as_of": "2026-12-19"
+    },
+    {
+      "id": "queue-policy",
+      "label": "Kaggle staff update: queue waits, ML/data science only, no compute farming, service hosting or LLM endpoints",
+      "url": "https://www.kaggle.com/product-feedback/766456",
+      "kind": "official_documentation",
+      "as_of": "2026-12-19"
+    },
+    {
+      "id": "cli-status",
+      "label": "Official Kaggle CLI notebook run status reference; status lookup is not a verified interactive cancellation or queue prediction interface",
+      "url": "https://github.com/Kaggle/kaggle-cli/blob/main/skills/references/kernels.md",
+      "kind": "official_documentation",
+      "as_of": "2026-12-19"
+    },
+    {
+      "id": "t4-spec",
+      "label": "NVIDIA T4 technical specifications",
+      "url": "https://www.nvidia.com/en-us/data-center/tesla-t4/",
+      "kind": "manufacturer_specification",
+      "as_of": "2026-12-19"
+    },
+    {
+      "id": "tpu-spec",
+      "label": "Cloud TPU v5e technical specifications (per chip)",
+      "url": "https://docs.cloud.google.com/tpu/docs/v5e",
+      "kind": "manufacturer_specification",
+      "as_of": "2026-12-19"
+    },
+    {
+      "id": "owner-ui",
+      "label": "Owner verified account UI: None, GPU T4 x2, TPU v5e-8 selectable; GPU usage 00:00 / 30h and TPU 00:00 / 20h before tests. Historical screenshot, not a current API balance; account identifying details omitted.",
+      "url": null,
+      "kind": "owner_observation",
+      "as_of": "2026-12-19"
+    },
+    {
+      "id": "owner-gpu-smoke",
+      "label": "Owner-provided 2026-12-19 13:05:37 NVIDIA-SMI output (VM timezone not established): two Tesla T4, 15360 MiB per device reported by nvidia-smi, idle 0 MiB then; driver 580.178.04, CUDA reported 13.0. PyTorch 2.11.0+cu130 observed 2 GPUs and 14.56 GiB per device, independent 1024 x 1024 ones matmul result 1024.0 on each; correctness passed. No duration, combined parallel benchmark, or release verification supplied.",
+      "url": null,
+      "kind": "owner_observation",
+      "as_of": "2026-12-19"
+    },
+    {
+      "id": "owner-tpu-queue",
+      "label": "Owner requested TPU v5e-8 after GPU test and reports request queued; no TPU assignment, runtime output, waiting duration or eventual outcome provided. Historical queue observation; not current availability. Owner deferred the TPU smoke until hardware availability; no cancellation or later execution confirmation.",
+      "url": null,
+      "kind": "owner_observation",
+      "as_of": "2026-12-19"
+    }
+  ]
+}

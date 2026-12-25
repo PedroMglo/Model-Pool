@@ -1,0 +1,916 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:model-pool:compute-provider:1.1.0",
+  "title": "Compute Provider and Resource Declaration",
+  "description": "Static declarative research catalogue. Never grants permission or reports live eligibility.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "enum": [
+        "1.0.0",
+        "1.1.0"
+      ]
+    },
+    "provider_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9._-]*$"
+    },
+    "display_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "plan_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9._-]*$"
+    },
+    "scope": {
+      "enum": [
+        "local",
+        "remote"
+      ]
+    },
+    "status": {
+      "enum": [
+        "research",
+        "validated"
+      ]
+    },
+    "enabled_by_default": {
+      "type": "boolean"
+    },
+    "as_of": {
+      "type": "string",
+      "format": "date"
+    },
+    "interfaces": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "enum": [
+              "mcp",
+              "cli",
+              "rest",
+              "local",
+              "web"
+            ]
+          },
+          "reference": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:[^\\s]+$"
+          },
+          "role": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "kind",
+          "reference",
+          "role"
+        ]
+      },
+      "minItems": 1
+    },
+    "policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "requires_explicit_remote_opt_in": {
+          "type": "boolean"
+        },
+        "allowed_data_classes": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "public",
+              "synthetic",
+              "internal",
+              "confidential"
+            ]
+          },
+          "minItems": 1
+        },
+        "allowed_execution_modes": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "interactive",
+              "headless",
+              "local"
+            ]
+          },
+          "minItems": 1
+        },
+        "blocked_modes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0
+        },
+        "requires_authorized_workload": {
+          "type": "boolean"
+        },
+        "max_concurrent_managed_jobs": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "release_owned_resources_only": {
+          "type": "boolean"
+        },
+        "allowed_workload_domains": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "blocked_workload_domains": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "requires_explicit_remote_opt_in",
+        "allowed_data_classes",
+        "allowed_execution_modes",
+        "blocked_modes",
+        "requires_authorized_workload",
+        "max_concurrent_managed_jobs",
+        "release_owned_resources_only"
+      ]
+    },
+    "pricing": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "model": {
+          "enum": [
+            "free_dynamic_quota",
+            "free_fixed_quota",
+            "credits",
+            "pay_as_you_go",
+            "local",
+            "free_resource_scoped_quota"
+          ]
+        },
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        },
+        "incremental_compute_hourly_price": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "max_out_of_pocket": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "currency": {
+              "type": "string",
+              "pattern": "^[A-Z]{3}$"
+            },
+            "amount": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "currency",
+            "amount"
+          ]
+        },
+        "automatic_purchase": {
+          "type": "boolean"
+        },
+        "rate_source": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "model",
+        "currency",
+        "incremental_compute_hourly_price",
+        "max_out_of_pocket",
+        "automatic_purchase",
+        "rate_source"
+      ]
+    },
+    "limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "published_session_ceiling_seconds": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "ceiling_guaranteed": {
+          "type": "boolean"
+        },
+        "quota_kind": {
+          "enum": [
+            "dynamic_unpublished",
+            "fixed",
+            "credit_balance",
+            "local",
+            "resource_scoped"
+          ]
+        },
+        "quota_remaining_seconds": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "quota_reset_at": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "paid_compute_units": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "provider_concurrency_limit": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "idle_timeout_seconds": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "suggested_job_timeout_seconds": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "availability_guaranteed": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "published_session_ceiling_seconds",
+        "ceiling_guaranteed",
+        "quota_kind",
+        "quota_remaining_seconds",
+        "quota_reset_at",
+        "paid_compute_units",
+        "provider_concurrency_limit",
+        "idle_timeout_seconds",
+        "suggested_job_timeout_seconds",
+        "availability_guaranteed"
+      ]
+    },
+    "discovery": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "capability_operation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "subscription_operation": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "allocation_operation": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "usage_operation": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "runtime_selector_must_be_discovered": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "capability_operation",
+        "subscription_operation",
+        "allocation_operation",
+        "usage_operation",
+        "runtime_selector_must_be_discovered"
+      ]
+    },
+    "resources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "resource_id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9._-]*$"
+          },
+          "display_name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "enum": [
+              "cpu",
+              "gpu",
+              "tpu",
+              "other"
+            ]
+          },
+          "device_count": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "nominal_device_memory": {
+            "anyOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "value": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "unit": {
+                    "enum": [
+                      "GB",
+                      "GiB"
+                    ]
+                  },
+                  "technology": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "value",
+                  "unit",
+                  "technology"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "nominal_host_memory": {
+            "anyOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "value": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "unit": {
+                    "enum": [
+                      "GB",
+                      "GiB"
+                    ]
+                  },
+                  "technology": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "value",
+                  "unit",
+                  "technology"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "memory_bandwidth_gb_s": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "bandwidth_is_lower_bound": {
+            "type": "boolean"
+          },
+          "peak_compute": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "precision": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "operation": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "value": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "unit": {
+                  "enum": [
+                    "TFLOP/s",
+                    "TOP/s"
+                  ]
+                }
+              },
+              "required": [
+                "precision",
+                "operation",
+                "value",
+                "unit"
+              ]
+            },
+            "minItems": 0
+          },
+          "power_w": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "candidate_frameworks": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 0
+          },
+          "candidate_workloads": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 0
+          },
+          "provider_selector": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "initial_evidence": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "eligible_hint": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "allocation_verified": {
+                "type": "boolean"
+              },
+              "as_of": {
+                "type": "string",
+                "format": "date"
+              },
+              "source_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9._-]*$"
+                },
+                "minItems": 1
+              }
+            },
+            "required": [
+              "eligible_hint",
+              "allocation_verified",
+              "as_of",
+              "source_ids"
+            ]
+          },
+          "source_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9._-]*$"
+            },
+            "minItems": 1
+          },
+          "pricing_override": {
+            "anyOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "currency": {
+                    "type": "string",
+                    "pattern": "^[A-Z]{3}$"
+                  },
+                  "compute_hourly_price": {
+                    "anyOf": [
+                      {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "credit_unit": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "credits_per_hour": {
+                    "anyOf": [
+                      {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "source_id": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "currency",
+                  "compute_hourly_price",
+                  "credit_unit",
+                  "credits_per_hour",
+                  "source_id"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "session_ceiling_seconds_override": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "quota_policy": {
+            "anyOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "scope_id": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9._-]*$"
+                  },
+                  "kind": {
+                    "enum": [
+                      "dynamic_published",
+                      "fixed",
+                      "dynamic_unpublished"
+                    ]
+                  },
+                  "period": {
+                    "enum": [
+                      "weekly",
+                      "daily",
+                      "monthly",
+                      "unknown"
+                    ]
+                  },
+                  "published_limit_seconds": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "metering_basis": {
+                    "enum": [
+                      "provider_reported_quota_seconds",
+                      "unknown"
+                    ]
+                  },
+                  "source_ids": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9._-]*$"
+                    },
+                    "minItems": 1,
+                    "uniqueItems": true
+                  }
+                },
+                "required": [
+                  "scope_id",
+                  "kind",
+                  "period",
+                  "published_limit_seconds",
+                  "metering_basis",
+                  "source_ids"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "resource_id",
+          "display_name",
+          "kind",
+          "device_count",
+          "nominal_device_memory",
+          "nominal_host_memory",
+          "memory_bandwidth_gb_s",
+          "bandwidth_is_lower_bound",
+          "peak_compute",
+          "power_w",
+          "candidate_frameworks",
+          "candidate_workloads",
+          "provider_selector",
+          "initial_evidence",
+          "source_ids",
+          "pricing_override",
+          "session_ceiling_seconds_override"
+        ]
+      },
+      "minItems": 1
+    },
+    "excluded_options": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "as_of": {
+            "type": "string",
+            "format": "date"
+          },
+          "source_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9._-]*$"
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "label",
+          "reason",
+          "as_of",
+          "source_ids"
+        ]
+      },
+      "minItems": 0
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9._-]*$"
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uri",
+                "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:[^\\s]+$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "kind": {
+            "enum": [
+              "official_documentation",
+              "manufacturer_specification",
+              "owner_observation"
+            ]
+          },
+          "as_of": {
+            "type": "string",
+            "format": "date"
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "url",
+          "kind",
+          "as_of"
+        ]
+      },
+      "minItems": 1
+    },
+    "allocation_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "queue_possible": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "suggested_max_queue_wait_seconds": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "requires_confirmed_cancellation_before_fallback": {
+          "const": true
+        },
+        "automatic_dispatch_qualified": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "queue_possible",
+        "suggested_max_queue_wait_seconds",
+        "requires_confirmed_cancellation_before_fallback",
+        "automatic_dispatch_qualified"
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "provider_id",
+    "display_name",
+    "plan_id",
+    "scope",
+    "status",
+    "enabled_by_default",
+    "as_of",
+    "interfaces",
+    "policy",
+    "pricing",
+    "limits",
+    "discovery",
+    "resources",
+    "excluded_options",
+    "sources"
+  ]
+}
