@@ -1,0 +1,343 @@
+{
+  "schema_version": "1.0.0",
+  "provider_id": "google-colab",
+  "display_name": "Google Colab",
+  "plan_id": "free",
+  "scope": "remote",
+  "status": "research",
+  "enabled_by_default": false,
+  "as_of": "2026-12-19",
+  "interfaces": [
+    {
+      "kind": "mcp",
+      "reference": "https://github.com/googlecolab/colab-mcp",
+      "role": "Preferred interactive notebook bridge; validate local MCP client support."
+    },
+    {
+      "kind": "mcp",
+      "reference": "https://developers.google.com/colab/api/reference/mcp",
+      "role": "Official remote MCP discovery; execution availability and Free-tier permission require separate validation."
+    },
+    {
+      "kind": "cli",
+      "reference": "https://github.com/googlecolab/google-colab-cli",
+      "role": "Optional official status and usage tooling; do not assume headless execution is permitted."
+    },
+    {
+      "kind": "rest",
+      "reference": "https://developers.google.com/colab/api/reference/rest",
+      "role": "Official fallback reference; no custom private API."
+    }
+  ],
+  "policy": {
+    "requires_explicit_remote_opt_in": true,
+    "allowed_data_classes": [
+      "public",
+      "synthetic"
+    ],
+    "allowed_execution_modes": [
+      "interactive"
+    ],
+    "blocked_modes": [
+      "unattended_headless_execution_until_validated",
+      "ssh_remote_control",
+      "distributed_workers",
+      "permanent_inference_server",
+      "keepalive_workaround",
+      "quota_bypass",
+      "multiple_accounts_to_extend_quota",
+      "automatic_paid_upgrade"
+    ],
+    "requires_authorized_workload": true,
+    "max_concurrent_managed_jobs": 1,
+    "release_owned_resources_only": true
+  },
+  "pricing": {
+    "model": "free_dynamic_quota",
+    "currency": "EUR",
+    "incremental_compute_hourly_price": 0,
+    "max_out_of_pocket": {
+      "currency": "EUR",
+      "amount": 0
+    },
+    "automatic_purchase": false,
+    "rate_source": "Free-tier only; no credit purchase or billable cloud add-ons. If price/entitlement cannot be confirmed, do not allocate."
+  },
+  "limits": {
+    "published_session_ceiling_seconds": 43200,
+    "ceiling_guaranteed": false,
+    "quota_kind": "dynamic_unpublished",
+    "quota_remaining_seconds": null,
+    "quota_reset_at": null,
+    "paid_compute_units": null,
+    "provider_concurrency_limit": null,
+    "idle_timeout_seconds": null,
+    "suggested_job_timeout_seconds": 1800,
+    "availability_guaranteed": false
+  },
+  "discovery": {
+    "capability_operation": "list_runtime_specs",
+    "subscription_operation": "get_subscription",
+    "allocation_operation": "list_runtimes",
+    "usage_operation": "colab usage (optional, if supported and authorized)",
+    "runtime_selector_must_be_discovered": true
+  },
+  "resources": [
+    {
+      "resource_id": "cpu-standard",
+      "display_name": "CPU standard",
+      "kind": "cpu",
+      "device_count": null,
+      "nominal_device_memory": null,
+      "nominal_host_memory": null,
+      "memory_bandwidth_gb_s": null,
+      "bandwidth_is_lower_bound": false,
+      "peak_compute": [],
+      "power_w": null,
+      "candidate_frameworks": [
+        "numpy",
+        "scipy",
+        "pytorch-cpu"
+      ],
+      "candidate_workloads": [
+        "preprocessing",
+        "cpu-numerical-compute",
+        "debugging"
+      ],
+      "provider_selector": {
+        "variant": "VARIANT_CPU",
+        "accelerator": "NONE",
+        "shape": "SHAPE_STANDARD"
+      },
+      "initial_evidence": {
+        "eligible_hint": true,
+        "allocation_verified": false,
+        "as_of": "2026-12-19",
+        "source_ids": [
+          "owner-ui"
+        ]
+      },
+      "source_ids": [
+        "runtime-specs",
+        "owner-ui"
+      ],
+      "pricing_override": null,
+      "session_ceiling_seconds_override": null
+    },
+    {
+      "resource_id": "nvidia-t4",
+      "display_name": "NVIDIA T4",
+      "kind": "gpu",
+      "device_count": 1,
+      "nominal_device_memory": {
+        "value": 16,
+        "unit": "GB",
+        "technology": "GDDR6"
+      },
+      "nominal_host_memory": null,
+      "memory_bandwidth_gb_s": 320,
+      "bandwidth_is_lower_bound": true,
+      "peak_compute": [
+        {
+          "precision": "FP32",
+          "operation": "single-precision",
+          "value": 8.1,
+          "unit": "TFLOP/s"
+        },
+        {
+          "precision": "FP16/FP32",
+          "operation": "tensor mixed precision",
+          "value": 65,
+          "unit": "TFLOP/s"
+        }
+      ],
+      "power_w": 70,
+      "candidate_frameworks": [
+        "cuda",
+        "pytorch",
+        "jax-cuda"
+      ],
+      "candidate_workloads": [
+        "cuda-numerical-compute",
+        "matrix-operations",
+        "vectorized-monte-carlo",
+        "ml-experiments"
+      ],
+      "provider_selector": {
+        "variant": "VARIANT_GPU",
+        "accelerator": "T4",
+        "shape": "SHAPE_STANDARD"
+      },
+      "initial_evidence": {
+        "eligible_hint": true,
+        "allocation_verified": true,
+        "as_of": "2026-12-19",
+        "source_ids": [
+          "owner-ui"
+        ]
+      },
+      "source_ids": [
+        "runtime-specs",
+        "owner-ui",
+        "t4-spec"
+      ],
+      "pricing_override": null,
+      "session_ceiling_seconds_override": null
+    },
+    {
+      "resource_id": "tpu-v5e-1",
+      "display_name": "Google TPU v5e-1",
+      "kind": "tpu",
+      "device_count": 1,
+      "nominal_device_memory": {
+        "value": 16,
+        "unit": "GiB",
+        "technology": "HBM2"
+      },
+      "nominal_host_memory": null,
+      "memory_bandwidth_gb_s": 819,
+      "bandwidth_is_lower_bound": false,
+      "peak_compute": [
+        {
+          "precision": "BF16",
+          "operation": "tensor compute",
+          "value": 197,
+          "unit": "TFLOP/s"
+        },
+        {
+          "precision": "INT8",
+          "operation": "tensor compute",
+          "value": 393,
+          "unit": "TOP/s"
+        }
+      ],
+      "power_w": null,
+      "candidate_frameworks": [
+        "jax-xla",
+        "tensorflow-xla",
+        "pytorch-xla"
+      ],
+      "candidate_workloads": [
+        "xla-tensor-compute",
+        "vectorized-matrix-operations",
+        "vectorized-simulation",
+        "ml-experiments"
+      ],
+      "provider_selector": {
+        "variant": "VARIANT_TPU",
+        "accelerator": "V5E1",
+        "shape": "SHAPE_STANDARD"
+      },
+      "initial_evidence": {
+        "eligible_hint": true,
+        "allocation_verified": true,
+        "as_of": "2026-12-19",
+        "source_ids": [
+          "owner-ui",
+          "owner-tpu-smoke"
+        ]
+      },
+      "source_ids": [
+        "runtime-specs",
+        "owner-ui",
+        "tpu-spec",
+        "owner-tpu-smoke"
+      ],
+      "pricing_override": null,
+      "session_ceiling_seconds_override": null
+    }
+  ],
+  "excluded_options": [
+    {
+      "label": "H100 GPU",
+      "reason": "Disabled in owner's observed free account UI; do not select; re-evaluate only via fresh discovery and policy review.",
+      "as_of": "2026-12-19",
+      "source_ids": [
+        "owner-ui"
+      ]
+    },
+    {
+      "label": "G4 GPU",
+      "reason": "Disabled in owner's observed free account UI; do not select; re-evaluate only via fresh discovery and policy review.",
+      "as_of": "2026-12-19",
+      "source_ids": [
+        "owner-ui"
+      ]
+    },
+    {
+      "label": "A100 GPU",
+      "reason": "Disabled in owner's observed free account UI; do not select; re-evaluate only via fresh discovery and policy review.",
+      "as_of": "2026-12-19",
+      "source_ids": [
+        "owner-ui"
+      ]
+    },
+    {
+      "label": "L4 GPU",
+      "reason": "Disabled in owner's observed free account UI; do not select; re-evaluate only via fresh discovery and policy review.",
+      "as_of": "2026-12-19",
+      "source_ids": [
+        "owner-ui"
+      ]
+    },
+    {
+      "label": "v6e-1 TPU",
+      "reason": "Disabled in owner's observed free account UI; do not select; re-evaluate only via fresh discovery and policy review.",
+      "as_of": "2026-12-19",
+      "source_ids": [
+        "owner-ui"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "colab-faq",
+      "label": "Google Colab FAQ",
+      "url": "https://research.google.com/colaboratory/faq.html",
+      "kind": "official_documentation",
+      "as_of": "2026-12-19"
+    },
+    {
+      "id": "runtime-specs",
+      "label": "Colab MCP list_runtime_specs",
+      "url": "https://developers.google.com/colab/api/reference/mcp/tools_list/list_runtime_specs",
+      "kind": "official_documentation",
+      "as_of": "2026-12-19"
+    },
+    {
+      "id": "colab-cli",
+      "label": "Official Colab CLI",
+      "url": "https://github.com/googlecolab/google-colab-cli",
+      "kind": "official_documentation",
+      "as_of": "2026-12-19"
+    },
+    {
+      "id": "t4-spec",
+      "label": "NVIDIA T4 technical specifications",
+      "url": "https://www.nvidia.com/en-us/data-center/tesla-t4/",
+      "kind": "manufacturer_specification",
+      "as_of": "2026-12-19"
+    },
+    {
+      "id": "tpu-spec",
+      "label": "Cloud TPU v5e technical specifications",
+      "url": "https://docs.cloud.google.com/tpu/docs/v5e",
+      "kind": "manufacturer_specification",
+      "as_of": "2026-12-19"
+    },
+    {
+      "id": "owner-ui",
+      "label": "Owner reported Colab accelerator selector and successful T4 connection; not an authenticated API snapshot",
+      "url": null,
+      "kind": "owner_observation",
+      "as_of": "2026-12-19"
+    },
+    {
+      "id": "owner-tpu-smoke",
+      "label": "Owner supplied JAX 0.11.2 output: backend=tpu, 1 TpuDevice(id=0, process_index=0); owner confirmed BF16 matrix computation succeeded. No numeric result or timing supplied; smoke only, not a benchmark.",
+      "url": null,
+      "kind": "owner_observation",
+      "as_of": "2026-12-19"
+    }
+  ]
+}
