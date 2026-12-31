@@ -31,6 +31,7 @@ from .policy import (
     verify_models,
 )
 from .resources import WorkerBudget, available_mib, gpu, ram_ceiling, supervise
+from .governor import configured_worker_slot
 from .registry import embedding_representation, embedding_suffix
 
 
@@ -841,33 +842,38 @@ def _run_step(
     }
     # Resolving and verifying the model can take time. Recheck all grants on
     # the supervisor side, without adding them to the worker's input.
-    if check_access is not None:
-        check_access()
-    if deadline is not None:
-        timeout = min(timeout, deadline - time.monotonic())
-        if timeout <= 0:
-            raise PoolError("timeout", "Request deadline exceeded")
-    if cancelled and cancelled.is_set():
-        raise PoolError("cancelled", "Request cancelled")
-    response = subprocess.Popen(
-        [sys.executable, "-m", "model_pool_mcp.worker"],
-        stdin=subprocess.PIPE,
-        stdout=subprocess.PIPE,
-        stderr=subprocess.PIPE,
-        text=True,
-        env=env,
-        pass_fds=(stream.fileno(),) if stream else (),
-        start_new_session=True,
-    )
-    stdout, stderr, peak = supervise(
-        response,
-        json.dumps(job),
-        timeout,
-        budget,
-        reserve,
-        cancelled=cancelled,
-        check_access=check_access,
-    )
+    with configured_worker_slot(job, provenance, budget_mib=budget) as host_fd:
+        if check_access is not None:
+            check_access()
+        if deadline is not None:
+            timeout = min(timeout, deadline - time.monotonic())
+            if timeout <= 0:
+                raise PoolError("timeout", "Request deadline exceeded")
+        if cancelled and cancelled.is_set():
+            raise PoolError("cancelled", "Request cancelled")
+        descriptors = (stream.fileno(),) if stream else ()
+        if host_fd is not None:
+            descriptors += (host_fd,)
+            provenance["host_policy"] = "fedora"
+        response = subprocess.Popen(
+            [sys.executable, "-m", "model_pool_mcp.worker"],
+            stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            text=True,
+            env=env,
+            pass_fds=descriptors,
+            start_new_session=True,
+        )
+        stdout, stderr, peak = supervise(
+            response,
+            json.dumps(job),
+            timeout,
+            budget,
+            reserve,
+            cancelled=cancelled,
+            check_access=check_access,
+        )
     if diagnostics and stderr:
         print(stderr[-16384:], file=sys.stderr)
     if response.returncode:

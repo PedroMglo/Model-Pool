@@ -23,7 +23,7 @@ class WorkerBudget(PoolError):
         self.details = {"cause": cause, "budget_mib": budget, "peak_tree_rss_kib": peak}
 
 
-def available_mib():
+def available_mib(*, strict=False):
     available = psutil.virtual_memory().available
     root = Path("/sys/fs/cgroup")
     try:
@@ -33,6 +33,9 @@ def available_mib():
             if line.startswith("0::")
         )
         path = (root / group.lstrip("/")).resolve()
+        if strict and (not (root / "cgroup.controllers").is_file() or not path.is_dir()
+                       or not path.is_relative_to(root)):
+            raise OSError("Unverified cgroup v2 path")
         while path == root or root in path.parents:
             limit = path / "memory.max"
             if limit.exists() and (value := limit.read_text().strip()) != "max":
@@ -41,7 +44,8 @@ def available_mib():
                 )
             path = path.parent
     except (OSError, StopIteration, ValueError):
-        pass
+        if strict:
+            raise OSError("Cgroup v2 memory evidence unavailable") from None
     return max(0, available // MIB)
 
 
