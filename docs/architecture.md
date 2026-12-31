@@ -18,6 +18,14 @@ flowchart TD
 
 [ADR 0001](adr/0001-independent-pools.md) records the decision and the migration boundary. [Inference API](inference.md) gives the operator contract and OpenCode setup. [Roadmap](roadmap.md) tracks the order of work.
 
+The [Model Pool and HPC roadmap](https://github.com/PedroMglo/Model-Pool/issues/42)
+keeps specialist resolution, host admission and external capacity as separate
+decisions. A specialist decision pins its model and representation. Fedora
+and Contabo use independent host policies. HPC owns provider eligibility,
+account budgets, lifecycle and the ledger. The HPC and Model Pool release
+paths remain independent. Future workload placement is explicit and opt-in
+after qualification. Knowledge consumers can use the local path on its own.
+
 ## Request flow
 
 1. The CLI and MCP adapters validate the existing typed request. The HTTP adapter accepts a text Chat Completions request, with optional typed specialized context for a fresh `auto` request.

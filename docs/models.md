@@ -1,6 +1,11 @@
 # Model catalog
 
-The separate [specialist team research inventory](team-models.json) includes proposed providers, exact upstream revisions, declared licences, parameter counts where available and local artifact sizes. See the [Portuguese research report](team-research.md) for measured combinations and the offline explorer. Only the packaged catalog below participates in serving.
+The [specialist team research inventory](team-models.json) includes proposed providers, exact upstream revisions, declared licences, parameter counts where available and local artifact sizes. See the [Portuguese research report](team-research.md) for measured combinations and the offline explorer. The serving catalog defaults to the packaged entries. Operators can declare research candidates for the existing 384d ONNX embedding adapter through the [private specialist manifest](issue-03-04-registry.md).
+
+Serving and new evaluations require downloadable open weights, compatible
+licensing, a pinned revision and verified artifacts. API-only candidates
+belong in the historical research inventory. Deterministic capabilities
+continue to run with their own versioned engines.
 
 The packaged JSON catalog is the source of truth for current candidates. The first three have publisher-hosted ONNX files; the graph sizes below are indicative file sizes, not peak memory. Defaults are experimental, to be measured with Portuguese and English workloads.
 

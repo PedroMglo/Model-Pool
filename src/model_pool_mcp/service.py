@@ -31,6 +31,7 @@ from .policy import (
     verify_models,
 )
 from .resources import WorkerBudget, available_mib, gpu, ram_ceiling, supervise
+from .registry import embedding_representation, embedding_suffix
 
 
 class NoMatches(PoolError):
@@ -280,6 +281,10 @@ def resolve(
         raise ProviderRefusal("excluded", "Operation forbidden")
     matches = []
     models = catalog()
+    if capability == "embed" and provider_id is None:
+        provider_id = next(
+            (model["id"] for model in models if model.get("external_default")), None
+        )
     excluded = set(excluded_models())
     if policy:
         excluded.update(policy.exclude_models)
@@ -287,6 +292,8 @@ def resolve(
     blocked = False
     for model in models:
         if not model["installable"] or capability not in model["capabilities"]:
+            continue
+        if model.get("external_representation") and provider_id != model["id"]:
             continue
         if provider_id is not None and model["id"] != provider_id:
             continue
@@ -702,7 +709,19 @@ def _run_step(
         job["directory"] = str((root() / "models" / model["id"] / "snapshot").resolve())
         job["engine"] = model["engine"]
         if capability == "embed":
-            job["symmetric_embedding"] = model["id"] == "paraphrase-minilm"
+            job["symmetric_embedding"] = embedding_suffix(model).startswith(
+                "onnx-fp32:paraphrase-"
+            )
+            representation = embedding_representation(
+                model, lock["revision"], pooled=bool(options.get("pool_fragments"))
+            )
+        elif capability == "embed_code":
+            representation = f"{model['source']}@{lock['revision']}:onnx-int8:jina-code-mean-l2-v1"
+        if capability in ("embed", "embed_code") and (
+            (expected := req.inputs.expected_embedding_representation) is not None
+            and representation != expected
+        ):
+            raise PoolError("representation_mismatch", "Selected embedding representation differs")
         job["dependencies"] = {
             dep: str((root() / "models" / dep / "snapshot").resolve())
             for dep in model.get("requires", [])
@@ -732,6 +751,24 @@ def _run_step(
             or req.inputs.speech_decoding == "fixed"
             or job["asr_provider"] == "whisper-ep-x"
         )
+    if "model" in provenance and model.get("external_representation"):
+        from .provision import verify_snapshot
+
+        def check_registry_verification():
+            if cancelled is not None and cancelled.is_set():
+                raise PoolError("cancelled", "Request cancelled")
+            if deadline is not None and time.monotonic() >= deadline:
+                raise PoolError("timeout", "Deadline during artifact verification")
+
+        try:
+            verification = verify_snapshot(model, lock, check=check_registry_verification)
+        except OSError:
+            raise PoolError("profile_mismatch", "External model files unavailable") from None
+        if verification["status"] != "ok":
+            raise PoolError("profile_mismatch", "External model digest verification failed")
+        provenance["artifact_fingerprint"] = model["artifact_fingerprint"]
+        provenance["license"] = model["license"]
+        job["external_embedding"] = True
     if req.policy.profile == "reproducible":
         names = [entry["id"] for entry in provenance.get("components", {}).values()]
         if "model" in provenance:
@@ -1113,18 +1150,7 @@ def _run_step(
             }
             result["frame_processing"] = "video_probe_thumbnail_clip_center_crop_224"
     if capability in ("embed", "embed_code"):
-        suffix = (
-            "onnx-fp32:paraphrase-mean-l2-128-v1"
-            if job.get("symmetric_embedding")
-            else "onnx-fp32:e5-mean-l2-v1"
-            if capability == "embed"
-            else "onnx-int8:jina-code-mean-l2-v1"
-        )
-        if options.get("pool_fragments"):
-            suffix += ":bisect-masked-mean-v1"
-        result["representation_id"] = (
-            f"{provenance['source']}@{provenance['revision']}:{suffix}"
-        )
+        result["representation_id"] = representation
     # Cooperative scoring returns similarities for two roles. Only a
     # materialized vector batch has a single encoding route.
     if capability in ("embed", "embed_code") and "vectors" in result:

@@ -25,9 +25,11 @@ DEFAULT_INTENTS = (
 
 class Engine:
     symmetric = False
+    require_fp32 = False
 
-    def __init__(self, directory: Path, threads: int, artifacts: dict[str, str], *, claim_pairs=None):
+    def __init__(self, directory: Path, threads: int, artifacts: dict[str, str], *, claim_pairs=None, external_embedding=False):
         from tokenizers import Tokenizer
+        self.require_fp32 = external_embedding
         self.tokenizer = Tokenizer.from_file(str(directory / artifacts["tokenizer.json"]))
         self.tokenizer.no_truncation()
         self.tokenizer.no_padding()
@@ -52,7 +54,11 @@ class Engine:
         opts = ort.SessionOptions()
         opts.intra_op_num_threads = threads
         opts.inter_op_num_threads = 1
-        self.session = ort.InferenceSession(str(directory / artifacts["model.onnx"]),
+        model = directory / artifacts["model.onnx"]
+        # A registry model must be self-contained. No model filesystem path
+        # is passed to the runtime to resolve ONNX external tensors.
+        source = model.read_bytes() if external_embedding else str(model)
+        self.session = ort.InferenceSession(source,
                                             sess_options=opts, providers=["CPUExecutionProvider"])
 
     def infer(self, first: str, second: str | None = None, output: str = "logits"):
@@ -73,6 +79,8 @@ class Engine:
         if output not in [x.name for x in self.session.get_outputs()]:
             raise PoolError("incompatible_model", f"Missing ONNX output {output}")
         result = self.session.run([output], inputs)[0]
+        if self.require_fp32 and result.dtype != np.float32:
+            raise PoolError("incompatible_model", "External embedding output must be float32")
         if not np.isfinite(result).all():
             raise PoolError("invalid_output", "Non-finite ONNX output")
         return result, np.asarray(enc.attention_mask)

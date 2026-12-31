@@ -304,6 +304,9 @@ class Inputs(BaseModel):
         Field(default_factory=list, max_length=8)
     )
     embedding_role: Literal["query", "passage"] | None = None
+    expected_embedding_representation: Annotated[
+        str, Field(min_length=1, max_length=256)
+    ] | None = None
     code: str | None = Field(default=None, max_length=100000)
     code_language: Literal["python", "rust", "sql", "json", "yaml"] | None = None
     sql_dialect: str | None = Field(default=None, max_length=40)

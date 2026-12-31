@@ -116,6 +116,7 @@ def main():
                     job["threads"],
                     job["artifacts"],
                     claim_pairs=pairs,
+                    external_embedding=job.get("external_embedding", False),
                 )
                 encoder_loaded = job["capability"] in ("embed", "rerank")
                 model.symmetric = job.get("symmetric_embedding", False)

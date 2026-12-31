@@ -2,6 +2,24 @@
 
 **23 de dezembro de 2026 · 0.5.1 experimental · 0.6 em desenvolvimento.**
 
+O [roadmap consolidado de 31 de dezembro](https://github.com/PedroMglo/Model-Pool/issues/42)
+define a ordem operacional. Em P0, a prontidão HPC #45 e a proteção do
+host #9 avançam em paralelo com o catálogo e routing local #4/#3 e a
+qualificação documental e retrieval #6/#14/#21. Mantêm-se a campanha
+experimental #16 e o gate físico do SSD #13 sujeito a autorização.
+O offload opcional #44 depende dessas fundações e da qualificação
+do workload #18. As investigações #11/#17/#20 seguem os gates
+aplicáveis. A seleção do LLM Pool #43 e Coucou #10 ficam para o fim.
+
+As provas de recursos na Contabo aguardam a entrada dos consumidores
+do Mesh em produção e uma janela com consumo habitual. Só nessa janela
+começa a recolha de 7–14 dias em shadow que sustenta os limites do
+Governor e a avaliação de offload. Os ensaios locais podem avançar.
+
+A [prova do manifesto e da resolução](issue-03-04-registry.md) e a
+[validação local dos trilhos de especialistas](issue-42-local-validation.md)
+registam o que foi exercitado e o que depende do consumidor ou da operação.
+
 | Fase do projeto | Âmbito |
 | --- | --- |
 | 0 · Bloqueio arquitetural | [#22](https://github.com/PedroMglo/Model-Pool/issues/22) integra o router partilhado, o MCP Pool independente, a API opcional do LLM Pool e a mudança de nome do repositório. |

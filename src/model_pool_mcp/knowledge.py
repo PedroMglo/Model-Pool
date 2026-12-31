@@ -164,16 +164,28 @@ def encode_chunks(request: EncodeChunksRequest, *, cancelled=None):
         )
     texts = [chunk.text for chunk in chunks]
     groups = [texts[i : i + 16] for i in range(0, len(texts), 16)]
+    declared = [item.representation for item in chunks if item.representation is not None]
+    expected = request.expected_representation or next(iter(declared), None)
+    if any(item != expected for item in declared):
+        raise PoolError("representation_mismatch", "Input chunks must share the requested index space")
     out = execute(
         Request(
             capabilities=["embed"],
-            inputs=Inputs(embedding_batches=groups, embedding_role="passage"),
+            inputs=Inputs(
+                embedding_batches=groups,
+                embedding_role="passage",
+                expected_embedding_representation=expected.representation_id if expected else None,
+            ),
             language=request.language,
             policy=request.policy,
         ),
         cancelled=cancelled,
     )
     if out["status"] != "ok":
+        if (out.get("error") or {}).get("code") == "representation_mismatch":
+            raise PoolError(
+                "representation_mismatch", "Encoder output differs from requested index space"
+            )
         return {"schema_version": 1, "status": "error", "errors": _errors(out)}
     operation = out["operations"][0]
     result = out["result"]
@@ -187,11 +199,7 @@ def encode_chunks(request: EncodeChunksRequest, *, cancelled=None):
         dimension=result["dimension"],
         revision=operation["provenance"]["revision"],
     )
-    identities = [
-        request.expected_representation,
-        *(chunk.representation for chunk in chunks),
-    ]
-    if any(value is not None and value != representation for value in identities):
+    if expected is not None and expected != representation:
         raise PoolError(
             "representation_mismatch",
             "Encoder output differs from requested index space",

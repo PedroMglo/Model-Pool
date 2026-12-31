@@ -315,14 +315,18 @@ async def classify(
 
 @mcp.tool()
 async def embed(
-    texts: list[str], role: str, language: str = "multilingual"
+    texts: list[str], role: str, language: str = "multilingual",
+    expected_representation: str | None = None,
 ) -> dict[str, Any]:
-    """Embed text in a versioned representation; role must be query or passage."""
+    """Embed text as query or passage, optionally requiring an exact vector space."""
     return await analyze(
         Request(
             capabilities=["embed"],
             language=language,
-            inputs=Inputs(texts=texts, embedding_role=role),
+            inputs=Inputs(
+                texts=texts, embedding_role=role,
+                expected_embedding_representation=expected_representation,
+            ),
         )
     )
 

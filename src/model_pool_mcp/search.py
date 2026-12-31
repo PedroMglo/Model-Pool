@@ -5,6 +5,7 @@ import re
 
 from .decisions import normalize
 from .native import require
+from .registry import embedding_representation
 
 
 def retrieval_query(query):
@@ -708,16 +709,9 @@ def align(run):
                     record["revision"] == dict(policy["encoders"])[name],
                     "incompatible_model",
                 )
-                pooling = (
-                    "paraphrase-mean-l2-128-v1"
-                    if name == "paraphrase-minilm"
-                    else "e5-mean-l2-v1"
+                expected[name] = embedding_representation(
+                    model, record["revision"], pooled=run.data.alignment_overflow == "pool"
                 )
-                expected[name] = (
-                    f"{model['source']}@{record['revision']}:onnx-fp32:{pooling}"
-                )
-                if run.data.alignment_overflow == "pool":
-                    expected[name] += ":bisect-masked-mean-v1"
     batches = []
     encode = _alignment_vectors if records else _alignment_scores
     spaces, encoded = {}, {}

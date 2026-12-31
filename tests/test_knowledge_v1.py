@@ -211,6 +211,10 @@ class KnowledgeContracts(unittest.TestCase):
             )
             groups = worker.call_args.args[0].inputs.embedding_batches
             self.assertEqual(list(map(len, groups)), [16, 1])
+            self.assertEqual(
+                worker.call_args.args[0].inputs.expected_embedding_representation,
+                REP.representation_id,
+            )
             self.assertEqual(out["items"][-1]["candidate"]["id"], "16")
             result["result"]["processing"] = "paraphrase_symmetric"
             alternate = encode_chunks(EncodeChunksRequest(chunks=rows))

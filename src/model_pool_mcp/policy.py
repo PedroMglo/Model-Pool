@@ -12,6 +12,7 @@ from pathlib import Path
 from . import __version__
 from .catalog import candidate, catalog, catalog_ids, installed, root
 from .contracts import Policy, PoolError
+from .registry import external_entries
 
 
 def consumer_scope():
@@ -118,6 +119,7 @@ def fingerprint():
             else None
             for m in catalog()
         },
+        "external_registry": external_entries(),
         "settings": {
             key: value
             for key, value in os.environ.items()

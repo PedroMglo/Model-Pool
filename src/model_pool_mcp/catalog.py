@@ -6,6 +6,7 @@ from importlib.resources import files
 from pathlib import Path
 
 from .contracts import PoolError
+from .registry import external_entries
 
 EXTERNAL_ROOTS = tuple(map(Path, ("/mnt", "/media", "/run/media")))
 
@@ -39,7 +40,7 @@ def _entries():
     data = json.loads(files("model_pool_mcp").joinpath("catalog.json").read_text())
     if data["schema_version"] != 1:
         raise RuntimeError("Unsupported catalog schema")
-    return data["models"]
+    return [*data["models"], *external_entries()]
 
 
 def catalog_ids():
@@ -103,7 +104,10 @@ def usable_dependencies(model, by_id, available):
 def installed(model: dict) -> dict | None:
     base = root() / "models" / model["id"]
     try:
-        lock = json.loads((base / "manifest.json").read_text())
+        manifest = base / "manifest.json"
+        if model.get("external_representation") and manifest.resolve() != manifest:
+            return None
+        lock = json.loads(manifest.read_text())
         if (
             lock["source"] != model["source"]
             or lock["engine"] != model["engine"]
@@ -121,6 +125,12 @@ def installed(model: dict) -> dict | None:
         ):
             return None
         if not all((base / "snapshot" / name).is_file() for name in model["files"]):
+            return None
+        if model.get("external_representation") and any(
+            (path := base / "snapshot" / name).resolve() != path
+            or path.stat().st_size != model["pinned_files"][name][0]
+            for name in model["files"]
+        ):
             return None
         return lock
     except (OSError, KeyError, TypeError, ValueError):

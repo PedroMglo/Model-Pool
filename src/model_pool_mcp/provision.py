@@ -46,13 +46,17 @@ def verify_artifacts(model_id: str, *, check=None) -> dict:
     record = installed(model)
     if not record:
         raise PoolError("model_unavailable", "No complete installation")
-    base = root() / "models" / model_id / "snapshot"
+    return verify_snapshot(model, record, check=check)
+
+
+def verify_snapshot(model, record, *, check=None):
+    base = root() / "models" / model["id"] / "snapshot"
     hashes = record.get("sha256")
     checks = {
         name: isinstance(hashes, dict) and digest(base / name, check=check) == hashes.get(name)
         for name in model["files"]
     }
-    return {"model": model_id, "revision": record["revision"], "checks": checks,
+    return {"model": model["id"], "revision": record["revision"], "checks": checks,
             "status": "ok" if all(checks.values()) else "error"}
 
 def prepare_cache():

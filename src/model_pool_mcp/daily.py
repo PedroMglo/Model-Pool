@@ -48,6 +48,7 @@ from .search import (
     verify_claim,
 )
 from .service import execution_slot
+from .registry import pin_registry
 from .source_context import validate_source_options, worker_location
 
 
@@ -2098,22 +2099,23 @@ def execute_specialized(
     runs = []
     phase = "admission"
     try:
-        req = admitted_request(req)
-        budget = limits(req.policy)
-        trace = Trace(req.policy, cancelled, started + budget["budget_seconds"])
-        trace.check()
-        structured = req if isinstance(req, Request) else None
-        if structured:
-            req = AskRequest(
-                instruction=req.prompt or " ",
-                inputs=req.inputs,
-                file_ref=req.file_ref,
-                file_refs=req.file_refs,
-                policy=req.policy,
-                preview=req.preview,
-            )
-        phase = "source"
         with ExitStack() as stack:
+            stack.enter_context(pin_registry())
+            req = admitted_request(req)
+            budget = limits(req.policy)
+            trace = Trace(req.policy, cancelled, started + budget["budget_seconds"])
+            trace.check()
+            structured = req if isinstance(req, Request) else None
+            if structured:
+                req = AskRequest(
+                    instruction=req.prompt or " ",
+                    inputs=req.inputs,
+                    file_ref=req.file_ref,
+                    file_refs=req.file_refs,
+                    policy=req.policy,
+                    preview=req.preview,
+                )
+            phase = "source"
             paths = (
                 path if isinstance(path, list) else [path] if path is not None else []
             )
