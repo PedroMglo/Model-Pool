@@ -2,6 +2,7 @@
 
 import asyncio
 import logging
+import os
 from subprocess import TimeoutExpired
 from time import monotonic
 from uuid import uuid4
@@ -27,10 +28,10 @@ from model_pool_mcp.compute.contracts import (
     utcnow,
 )
 from model_pool_mcp.compute.lifecycle import DurableAttempt, external_slot
-from model_pool_mcp.compute.hour_budget import HoursExhausted, check_colab_hours
+from model_pool_mcp.compute.hour_budget import HoursExhausted, check_colab_hours, colab_limit
 from model_pool_mcp.compute.recovery import colab_assignment_id
 from model_pool_mcp.contracts import PoolError
-from scripts import colab_tensor_fixture, e5_pilot_fixture, t4_capacity_probe, t4_vector_workload
+from scripts import colab_tensor_fixture, e5_pilot_fixture, hpc_accounts, t4_capacity_probe, t4_vector_workload
 from scripts.t4_pilot_fixture import (
     fixture_source,
     measure_fixture,
@@ -288,6 +289,12 @@ async def _run(
     )
     submitted = False
     try:
+        if budget_hours is None:
+            budget_hours = colab_limit(
+                os.environ.get("HPC_COLAB_TPU_BUDGET_HOURS", "0") if profile == "tpu-v5e1"
+                else os.environ.get("HPC_COLAB_BUDGET_HOURS")
+            )
+        hpc_accounts.check_colab_approval(target.account_ref, credential_scope, profile, workload)
         summary = await provider_mcp.describe_tools(session, "google-colab")
         summary["observations"] = await provider_mcp.account_evidence(
             session, "google-colab", summary["tools"]
@@ -301,10 +308,21 @@ async def _run(
                 raise RuntimeError(
                     "An unresolved pilot needs reconciliation before allocating again"
                 )
-            if budget_hours is not None:
-                check_colab_hours(ledger, target.account_ref, budget_hours)
+            check_colab_hours(ledger, target.account_ref, budget_hours, resource=target.resource_id)
             if await _lookup(session, plan) is not None:
                 raise ValueError("The generated runtime name is already in use")
+
+            hpc_accounts.check_colab_approval(
+                target.account_ref, credential_scope, profile, workload
+            )
+            check_colab_hours(ledger, target.account_ref, budget_hours, resource=target.resource_id)
+
+            def recheck(db):
+                if ledger.unresolved_provider_pilot(db, target):
+                    raise RuntimeError("The account has an unresolved allocation")
+                readiness = provider_mcp.colab_remote_readiness(summary, profile=profile)
+                plan.check_readiness(readiness)
+
             attempt.update(
                 decision=decision,
                 recovery={
@@ -314,6 +332,7 @@ async def _run(
                 },
                 state="allocating",
                 allocation_requested_at=attempt.stamp(),
+                guard=recheck,
                 **session.timings(),
             )
             submitted = True

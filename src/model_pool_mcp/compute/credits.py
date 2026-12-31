@@ -1,8 +1,8 @@
 """Modal Starter credit admission and confirmed billing evidence in USD cents."""
 
-from datetime import timedelta
 from decimal import Decimal, ROUND_CEILING
-from .account_evidence import AccountEvidence
+
+from .account_evidence import AccountEvidence, observation_is_fresh
 from .contracts import utcnow
 
 USAGE_LIMIT_CENTS = 3000
@@ -41,7 +41,7 @@ def pilot_reserve_cents():
     )
 
 
-def starter_balance(db, account_ref, *, workspace=None, exclude_attempt=None):
+def starter_balance(db, account_ref, *, workspace=None, exclude_attempt=None, now=None):
     if not db.execute(
         "SELECT 1 FROM sqlite_master WHERE name='account_evidence'"
     ).fetchone():
@@ -62,14 +62,12 @@ def starter_balance(db, account_ref, *, workspace=None, exclude_attempt=None):
             (account_ref, row[1], workspace),
         ).fetchone():
             raise ValueError("Record a billing observation for the selected Modal workspace")
-    now = utcnow()
+    now = now or utcnow()
     (observation,) = AccountEvidence.model_validate_json(row[0]).observations
     facts = observation.facts
     if (
         facts is None
-        or not observation.observed_at
-        <= now
-        < observation.observed_at + timedelta(minutes=15)
+        or not observation_is_fresh(observation.observed_at, now)
         or facts.net_spend_limit_cents != 0
         or not 0 < facts.usage_limit_cents <= USAGE_LIMIT_CENTS
         or not facts.cycle_start <= now.date() <= facts.cycle_end_inclusive

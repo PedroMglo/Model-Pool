@@ -3,6 +3,7 @@ import hashlib
 import json
 import os
 from contextlib import asynccontextmanager
+from datetime import timedelta
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
@@ -25,6 +26,7 @@ from scripts import (
     colab_tensor_fixture,
     e5_pilot_fixture,
     hpc_mcp,
+    hpc_accounts,
     t4_capacity_fixture,
     t4_capacity_probe,
     t4_pilot_fixture,
@@ -184,6 +186,9 @@ class PilotTest(IsolatedAsyncioTestCase):
         self.ledger = Ledger(Path(temp))
         self.describe_tools = provider_mcp.describe_tools
         self.account_evidence = provider_mcp.account_evidence
+        self.enterContext(patch.dict(os.environ, {"HPC_COLAB_TPU_BUDGET_HOURS": "1"}))
+        self.enterContext(patch.object(hpc_accounts, "check_colab_approval"))
+        stamp = provider_mcp.utcnow().isoformat()
         self.enterContext(
             patch.object(
                 provider_mcp,
@@ -198,15 +203,50 @@ class PilotTest(IsolatedAsyncioTestCase):
                 provider_mcp,
                 "account_evidence",
                 return_value=[
-                    {"tool": "get_subscription", "status": "observed", "facts": "free"},
+                    {"tool": "get_subscription", "status": "observed", "facts": "free",
+                     "observed_at": stamp},
                     {
                         "tool": "list_runtime_specs",
                         "status": "observed",
+                        "observed_at": stamp,
                         "facts": {"eligible_t4": [T4_KEY]},
                     },
                 ],
             )
         )
+
+    async def test_observations_expiring_after_lookup_never_submit_create(self):
+        provider = FixtureSession()
+        current = provider_mcp.utcnow()
+        dispatch_id = uuid4().hex
+
+        async def late_lookup(*args):
+            provider_mcp.utcnow.return_value = current + timedelta(minutes=15)
+            return None
+
+        with (
+            patch.object(provider_mcp, "utcnow", return_value=current),
+            patch.object(colab_t4_pilot, "_lookup", side_effect=late_lookup),
+            self.assertRaisesRegex(ValueError, "eligibility"),
+        ):
+            await colab_t4_pilot.run(
+                provider, self.ledger, "a" * 32, dispatch_id=dispatch_id
+            )
+        receipt, recovery = self.ledger.attempt(dispatch_id)
+        self.assertEqual((receipt.state, receipt.outcome), ("final", "refused"))
+        self.assertIsNone(receipt.allocation_requested_at)
+        self.assertIsNone(recovery)
+        self.assertEqual(provider.calls, [])
+
+    async def test_tpu_local_budget_is_separate_and_defaults_to_zero(self):
+        self.tpu_evidence(True)
+        provider = FixtureSession()
+        with patch.dict(os.environ), self.assertRaisesRegex(ValueError, "budget"):
+            del os.environ["HPC_COLAB_TPU_BUDGET_HOURS"]
+            await colab_t4_pilot.run_tensor_probe(
+                provider, self.ledger, "a" * 32, credential_scope="test"
+            )
+        self.assertEqual(provider.calls, [])
 
     async def test_success_records_compute_and_separate_release(self):
         provider = FixtureSession()

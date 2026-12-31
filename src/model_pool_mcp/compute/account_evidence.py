@@ -9,6 +9,14 @@ from .contracts import Contract, OpaqueId, Slug
 
 QuotaSeconds = Annotated[int, Field(ge=0, strict=True)]
 UsdCents = Annotated[int, Field(ge=0, strict=True)]
+ACCOUNT_EVIDENCE_TTL = timedelta(minutes=15)
+
+
+def observation_is_fresh(observed_at, as_of):
+    return (
+        observed_at.tzinfo is not None
+        and observed_at <= as_of < observed_at + ACCOUNT_EVIDENCE_TTL
+    )
 
 
 class QuotaScope(Contract):
@@ -146,11 +154,7 @@ class AccountEvidence(Contract):
         observations = []
         quota = []
         for observation in self.observations:
-            fresh = (
-                observation.observed_at
-                <= as_of
-                < observation.observed_at + timedelta(minutes=15)
-            )
+            fresh = observation_is_fresh(observation.observed_at, as_of)
             details = observation.model_dump(mode="json")
             details["fresh"] = fresh
             if not fresh:

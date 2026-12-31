@@ -36,15 +36,19 @@ class ColabPilotPlan(Contract):
     @classmethod
     def from_readiness(cls, readiness, *, profile: ColabProfile = "t4"):
         plan = cls(request_id=uuid4(), execution_id=uuid4(), profile=profile)
+        plan.check_readiness(readiness)
+        return plan
+
+    def check_readiness(self, readiness):
+        profile = self.profile
         expected_spec = (
             "standard_t4_spec" if profile == "t4" else "standard_tpu_v5e1_spec"
         )
         if (
             readiness.get("status") != f"eligible-{profile}-observed"
-            or readiness.get(expected_spec) != plan.runtime_spec
+            or readiness.get(expected_spec) != self.runtime_spec
         ):
             raise ValueError(f"Current standard {profile} eligibility was not verified")
-        return plan
 
     @property
     def runtime_spec(self):

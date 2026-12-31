@@ -121,16 +121,17 @@ class DurableAttempt(Attempt):
         return observed
 
     def update(self, *, recovery=None, guard=None, previous=None, **changes):
-        self.receipt = self.receipt.model_copy(
+        candidate = self.receipt.model_copy(
             update={"sequence": self.receipt.sequence + 1, **changes}
         )
         if not self.ledger.save(
-            self.receipt,
+            candidate,
             recovery=recovery,
             guard=guard,
             previous=previous,
         ):
             raise RuntimeError("External attempt receipt was superseded")
+        self.receipt = candidate
 
 
 def _verify_owned(obj, target, attempt_id):

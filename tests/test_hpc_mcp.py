@@ -16,6 +16,7 @@ from test_colab_t4_pilot import CatalogueSession
 class HPCProtocolTest(IsolatedAsyncioTestCase):
     async def asyncSetUp(self):
         state = self.enterContext(TemporaryDirectory())
+        self.enterContext(patch.object(hpc_mcp.hpc_accounts, "check_colab_approval"))
         self.enterContext(
             patch.dict(
                 os.environ,

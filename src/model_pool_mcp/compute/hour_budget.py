@@ -8,7 +8,7 @@ from .recovery import unresolved
 
 COLAB_DEFAULT_BUDGET_HOURS = 30.0
 WINDOW_DAYS = 7
-COLAB_ATTEMPT_RESERVE_SECONDS = 300
+RESERVE_SECONDS = {"nvidia-t4": 300, "tpu-v5e-1": 360}
 
 
 class HoursExhausted(ValueError):
@@ -30,7 +30,7 @@ def colab_limit(value):
     return hours
 
 
-def colab_hours(ledger, account, limit_hours, *, now=None):
+def colab_hours(ledger, account, limit_hours, *, resource="nvidia-t4", now=None):
     now = now or utcnow()
     start = now - timedelta(days=WINDOW_DAYS)
     rows, truncated = ledger.read(
@@ -40,7 +40,7 @@ def colab_hours(ledger, account, limit_hours, *, now=None):
             "provider": "google-colab",
             "account": account,
             "source": "provider-pilot",
-            "resource": "nvidia-t4",
+            "resource": resource,
         },
     )
     if truncated:
@@ -57,7 +57,7 @@ def colab_hours(ledger, account, limit_hours, *, now=None):
         else:
             elapsed = max(0, (now - requested).total_seconds())
             used += max(0, (now - max(start, requested)).total_seconds())
-            reserved += max(0, COLAB_ATTEMPT_RESERVE_SECONDS - elapsed)
+            reserved += max(0, RESERVE_SECONDS[resource] - elapsed)
     return HoursBudget(
         limit_hours=limit_hours,
         accounted_hours=used / 3600,
@@ -66,9 +66,11 @@ def colab_hours(ledger, account, limit_hours, *, now=None):
     )
 
 
-def check_colab_hours(ledger, account, limit_hours):
-    remaining = colab_hours(ledger, account, limit_hours).estimated_remaining_hours
-    if remaining is None or remaining < COLAB_ATTEMPT_RESERVE_SECONDS / 3600:
+def check_colab_hours(ledger, account, limit_hours, *, resource="nvidia-t4"):
+    balance = colab_hours(ledger, account, limit_hours, resource=resource)
+    if balance.estimated_remaining_hours is None or (
+        balance.estimated_remaining_hours < RESERVE_SECONDS[resource] / 3600
+    ):
         raise HoursExhausted(
-            "The local Colab hours budget cannot reserve another GPU attempt"
+            "The local Colab hours budget cannot reserve another attempt"
         )

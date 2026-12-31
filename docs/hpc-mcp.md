@@ -249,3 +249,6 @@ existing operator `model-pool compute-report` and `model-pool compute-reconcile`
 commands against these receipts. The reconcile CLI uses the job UUID without
 hyphens. Keep the process under a dedicated operational identity and treat the
 ledger and provider configuration as private.
+
+See [HPC operational readiness](issue-45-readiness.md) for the candidate
+policy, account evidence, compatibility and release gates.

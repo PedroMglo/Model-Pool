@@ -112,18 +112,26 @@ class ResultTest(TestCase):
                 ]
             }
         )
+        now = provider_mcp.utcnow()
         report = provider_mcp.colab_remote_readiness(
             {
                 "tools": names,
                 "observations": [
-                    {"tool": "get_subscription", "status": "observed", "facts": "free"},
+                    {
+                        "tool": "get_subscription",
+                        "status": "observed",
+                        "facts": "free",
+                        "observed_at": now.isoformat(),
+                    },
                     {
                         "tool": "list_runtime_specs",
                         "status": "observed",
                         "facts": facts,
+                        "observed_at": now.isoformat(),
                     },
                 ],
-            }
+            },
+            as_of=now,
         )
         self.assertEqual(report["standard_t4_spec"], key)
         self.assertFalse(report["headless_dispatch_enabled"])

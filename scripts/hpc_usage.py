@@ -10,7 +10,6 @@ from pydantic import AwareDatetime, Field
 
 from model_pool_mcp.compute.contracts import Contract, utcnow
 from model_pool_mcp.compute.credits import (
-    USAGE_LIMIT_CENTS,
     estimated_t4_usd_per_second,
     starter_balance,
 )
@@ -72,68 +71,6 @@ class Usage(Contract):
     documented_included_compute_usd_per_month: int | None = None
 
 
-def _modal_estimate(ledger, evidence, now):
-    observation = evidence.observations[0]
-    facts = observation.facts
-    if (
-        facts is None
-        or observation.observed_at > now
-        or not facts.cycle_start <= now.date() <= facts.cycle_end_inclusive
-    ):
-        return {}
-    rows, truncated = ledger.read(
-        observation.observed_at,
-        now,
-        {
-            "provider": "modal",
-            "account": evidence.account_ref,
-            "source": "provider-pilot",
-            "resource": "nvidia-t4",
-        },
-    )
-    if truncated:
-        return {}
-    rate = float(estimated_t4_usd_per_second())
-    base = (
-        max(
-            0,
-            min(
-                USAGE_LIMIT_CENTS - facts.usage_cents,
-                facts.usage_limit_cents - facts.usage_cents,
-                facts.displayed_credits_cents,
-            ),
-        )
-        / 100
-    )
-    observed_seconds = sum(
-        max(
-            0,
-            (
-                min(now, row.released_at)
-                - max(observation.observed_at, row.assigned_at)
-            ).total_seconds(),
-        )
-        for row in rows
-        if row.owned
-        and row.release_status == "confirmed"
-        and row.assigned_at
-        and row.released_at
-    )
-    pending = sum(
-        row.credit.reserved_cents / 100
-        for row in rows
-        if row.credit
-        and row.credit.status == "pending"
-        and row.release_status != "confirmed"
-    )
-    remaining = max(0, base - observed_seconds * rate - pending)
-    return {
-        "estimated_remaining_credit_usd": remaining,
-        "estimated_t4_usd_per_hour": rate * 3600,
-        "estimated_remaining_gpu_hours": remaining / (rate * 3600),
-    }
-
-
 def _account(ledger, evidence, now, *, modal_workspace=None):
     observations, quotas = evidence.report(now)
     observed = [
@@ -173,29 +110,27 @@ def _account(ledger, evidence, now, *, modal_workspace=None):
             return Account(
                 **account, status="unavailable", observation_reason="workspace-required"
             )
-        facts = observed[0]["facts"]
-        billing = {
-            "displayed_credit_cents": facts["displayed_credits_cents"],
-            "usage_limit_cents": facts["usage_limit_cents"],
-            "net_spend_limit_cents": facts["net_spend_limit_cents"],
-            "usage_cents": facts["usage_cents"],
-        }
         try:
             with ledger._open() as db:
-                _, _, remaining, reserved = starter_balance(
-                    db, evidence.account_ref, workspace=modal_workspace
+                observed_at, facts, remaining, reserved = starter_balance(
+                    db, evidence.account_ref, workspace=modal_workspace, now=now
                 )
         except ValueError:
             return Account(
                 **account,
-                **billing,
                 status="unavailable",
                 observation_reason="starter-admission-unverified",
             )
+        rate = float(estimated_t4_usd_per_second()) * 3600
         return Account(
-            **account,
-            **billing,
-            **_modal_estimate(ledger, evidence, now),
+            **{**account, "observed_at": observed_at},
+            displayed_credit_cents=facts.displayed_credits_cents,
+            usage_limit_cents=facts.usage_limit_cents,
+            net_spend_limit_cents=facts.net_spend_limit_cents,
+            usage_cents=facts.usage_cents,
+            estimated_remaining_credit_usd=remaining / 100,
+            estimated_t4_usd_per_hour=rate,
+            estimated_remaining_gpu_hours=remaining / 100 / rate,
             status="observed",
             remaining_credit_cents=remaining,
             reserved_credit_cents=reserved,

@@ -63,6 +63,7 @@ class BatchTests(IsolatedAsyncioTestCase):
 
     def set_clouds(self, colab, *, modal_usage=0):
         self.set_environment()
+        self.enterContext(patch.object(hpc_mcp.hpc_accounts, "check_colab_approval"))
 
         @asynccontextmanager
         async def open_session(*args, **kwargs):

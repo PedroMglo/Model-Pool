@@ -7,6 +7,7 @@ import os
 import re
 import sys
 from contextlib import asynccontextmanager
+from datetime import datetime
 
 from httpx import HTTPStatusError, TransportError
 from mcp import ClientSession, types
@@ -14,6 +15,7 @@ from mcp.client.streamable_http import streamablehttp_client
 from mcp.shared.exceptions import McpError
 from pydantic import ValidationError
 
+from .account_evidence import observation_is_fresh
 from .colab_headless import T4_KEY, TPU_V5E1_KEY, ColabProfile, lifecycle_tools
 from .contracts import utcnow
 from .provider_profiles import profile_for
@@ -410,13 +412,22 @@ def kaggle_t4_readiness(summary):
     }
 
 
-def colab_remote_readiness(summary, *, profile: ColabProfile = "t4"):
+def colab_remote_readiness(summary, *, profile: ColabProfile = "t4", as_of=None):
     names = set(lifecycle_tools())
     advertised = set(summary["tools"])
     observations = {item["tool"]: item for item in summary.get("observations", [])}
     subscription = observations.get("get_subscription", {})
     specs = observations.get("list_runtime_specs", {})
     facts = specs.get("facts") or {}
+    as_of = as_of or utcnow()
+
+    def fresh(observation):
+        try:
+            stamp = datetime.fromisoformat(observation["observed_at"])
+        except (KeyError, TypeError, ValueError):
+            return False
+        return observation_is_fresh(stamp, as_of)
+
     if profile == "t4":
         standard = T4_KEY if T4_KEY in facts.get("eligible_t4", []) else None
         spec_field = "standard_t4_spec"
@@ -429,6 +440,8 @@ def colab_remote_readiness(summary, *, profile: ColabProfile = "t4"):
         status = "lifecycle-tool-missing"
     elif subscription.get("status") != "observed" or specs.get("status") != "observed":
         status = "account-evidence-unverified"
+    elif not fresh(subscription) or not fresh(specs):
+        status = "account-evidence-stale"
     elif subscription.get("facts") != "free":
         status = "free-plan-unverified"
     elif standard is None:

@@ -7,9 +7,11 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Annotated, Literal
 
-from pydantic import Field, SecretStr, TypeAdapter
+from pydantic import AwareDatetime, Field, SecretStr, StrictBool, TypeAdapter
 
-from model_pool_mcp.compute.contracts import Contract, OpaqueId
+from model_pool_mcp.compute.account_evidence import observation_is_fresh
+from model_pool_mcp.compute.colab_headless import ColabProfile
+from model_pool_mcp.compute.contracts import Contract, OpaqueId, Slug, utcnow
 
 
 class Profile(Contract):
@@ -21,6 +23,17 @@ class Profile(Contract):
 class ModalCredentials(Contract):
     token_id: SecretStr
     token_secret: SecretStr
+
+
+class ColabBillingApproval(Contract):
+    schema_version: Literal[1]
+    account: OpaqueId
+    credential_scope: Annotated[str, Field(pattern=r"^[a-f0-9]{64}$")]
+    source: Literal["operator-verified-google-cloud-billing"]
+    billing_disabled: StrictBool
+    observed_at: AwareDatetime
+    resource: ColabProfile
+    workloads: Annotated[tuple[Slug, ...], Field(min_length=1, max_length=16)]
 
 
 def private_json(path):
@@ -55,6 +68,34 @@ def profiles():
 
 def profile(alias):
     return profiles().get(alias)
+
+
+def check_colab_approval(account, credential_scope, resource, workload):
+    path = os.environ.get("HPC_COLAB_BILLING_EVIDENCE")
+    if path and workload.visibility in {"public", "synthetic"}:
+        try:
+            approvals = TypeAdapter(
+                Annotated[tuple[ColabBillingApproval, ...], Field(max_length=32)]
+            ).validate_python(private_json(path))
+        except (OSError, ValueError):
+            raise ValueError("Invalid private Colab billing evidence") from None
+        now = utcnow()
+        matching = [
+            approval
+            for approval in approvals
+            if approval.account == account
+            and approval.credential_scope == credential_scope
+            and approval.resource == resource
+        ]
+        if len(matching) == 1:
+            (approval,) = matching
+            if (
+                approval.billing_disabled
+                and workload.workload_class in approval.workloads
+                and observation_is_fresh(approval.observed_at, now)
+            ):
+                return
+    raise ValueError("Fresh disabled-billing and workload approval required for Colab")
 
 
 @asynccontextmanager
